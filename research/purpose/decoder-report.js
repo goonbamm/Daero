@@ -230,20 +230,24 @@ function summary({ rows, meta }) {
       n +
       '. ' +
       alone.length +
-      ' requests produced a terminal outline without a second generation, of which ' +
+      (alone.length === 1 ? ' request' : ' requests') +
+      ' produced a terminal outline without a second generation. Of those, ' +
       alone.filter((r) => !r.failed.compact).length +
       ' passed. ' +
       fallbacks.length +
       ' emitted full program text after the compact attempt.' +
       (meta.mode === 'adaptive'
-        ? ' The selector sent ' + bypassed.length + ' requests directly to full generation.'
+        ? ' The selector sent ' +
+          bypassed.length +
+          (bypassed.length === 1 ? ' request' : ' requests') +
+          ' directly to full generation.'
         : ''),
     ...(fallbacks.length
       ? [
           '',
-          'On the ' +
-            fallbacks.length +
-            ' fallback requests the elapsed medians were ' +
+          (fallbacks.length === 1
+            ? 'On the single fallback request the elapsed times were '
+            : 'On the ' + fallbacks.length + ' fallback requests the elapsed medians were ') +
             time(fallbacks, 'full') +
             ' s for full generation and ' +
             time(fallbacks, 'compact') +

@@ -23,6 +23,8 @@ For each request, use the same loaded local model, fixed-temperature decoding, g
 
 ## Reproduction
 
+The [first paired results](DECODER-RESULTS.md) show how often a short answer caused another generation. On the original 20 tasks only one draft finished on the first attempt. Both routes passed the same 13 tasks. Median elapsed time increased from 12.84 to 20.10 seconds. For the eight additional goals the corresponding figures were 1/8 and 21.79 to 32.72 seconds. We kept the failures and tried [binding names where they are used](IMPLICIT.md) in a separate experiment.
+
 The collector needs Node 22 or newer and [a local inference environment](../../docs/model.md). Use your own local GGUF file matching the filename and digest in the raw header. The replay checks work without a model.
 
 ```sh

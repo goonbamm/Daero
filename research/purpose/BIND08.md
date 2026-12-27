@@ -22,7 +22,7 @@ A comparison within the same run is more informative than dividing the historica
 
 The first two times condition on emitting text. The span includes any gap between attempts. The nearest-rank p95 includes all responses and is sensitive to individual requests at these sample sizes.
 
-The browser planner passed 20/20 without the worker. The two model routes both passed 0/20. 8 requests produced a terminal outline without a second generation, of which 0 passed. 12 emitted full program text after the compact attempt.
+The browser planner passed 20/20 without the worker. The two model routes both passed 0/20. 8 requests produced a terminal outline without a second generation. Of those, 0 passed. 12 emitted full program text after the compact attempt.
 
 On the 12 fallback requests the elapsed medians were 3.00 s for full generation and 4.25 s including the first attempt.
 
@@ -80,9 +80,9 @@ This is a retrospective calculation over the existing measurements. The selector
 
 The first two times condition on emitting text. The span includes any gap between attempts. The nearest-rank p95 includes all responses and is sensitive to individual requests at these sample sizes.
 
-The browser planner passed 1/8 without the worker. The two model routes both passed 0/8. 7 requests produced a terminal outline without a second generation, of which 2 passed. 1 emitted full program text after the compact attempt.
+The browser planner passed 1/8 without the worker. The two model routes both passed 0/8. 7 requests produced a terminal outline without a second generation. Of those, 2 passed. 1 emitted full program text after the compact attempt.
 
-On the 1 fallback requests the elapsed medians were 3.32 s for full generation and 4.54 s including the first attempt.
+On the single fallback request the elapsed times were 3.32 s for full generation and 4.54 s including the first attempt.
 
 Warmup took 10.88 s. The worker reported 0 restored prefixes. [Raw attempts](../results/purpose/bind08-extra.jsonl).
 
