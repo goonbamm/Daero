@@ -458,9 +458,27 @@ export function createRenderer(surface, { language } = {}) {
     const source = active.find((w) => w.spec.type === 'tracker')
     recipient.setTotal(source.sums.get(recipient.spec.amount.sum))
   }
-  function render(specs, committed = specs, { sameTurn = false } = {}) {
+  // A hypothesis can disappear between two matching revisions. Within that
+  // one turn, remember at most four exact program bodies that the user has
+  // actually edited. Never transfer a row to a different data model.
+  const branches = new Map()
+  let activeTurn
+  function render(specs, committed = specs, { sameTurn = false, turn } = {}) {
     if (destroyed) throw new Error('Renderer disposed')
     if (!valid(specs) || !valid(committed)) throw new TypeError('Invalid app definition')
+    if (!turn || turn.id !== activeTurn || turn.phase === 'cancelled') branches.clear()
+    const before = active.find((w) => w.machine)
+    if (
+      turn &&
+      turn.id === activeTurn &&
+      before?.branch &&
+      (turn.phase === 'waiting' || turn.phase === 'preview' || turn.phase === 'committed')
+    ) {
+      branches.delete(before.branch)
+      if (before.machine.canUndo) branches.set(before.branch, before.machine)
+      if (branches.size > 4) branches.delete(branches.keys().next().value)
+    }
+    activeTurn = turn?.id
     // Streaming a new view must not steal the caret from an existing field.
     // Only restore focus for an extension of this exact prefix. Never move
     // focus from the request bar, a dialog, or a different application.
@@ -502,6 +520,12 @@ export function createRenderer(surface, { language } = {}) {
         (sameTurn || previous.machine.title === w.machine.title)
       )
         w = null
+      const branch =
+        t === 'program' && turn && proposalFor(specs) && key !== lastCommittedProgram
+          ? spec.source.slice(spec.source.indexOf('\n'))
+          : null
+      const resume = branch && branches.get(branch)
+      if (resume && resume !== w?.machine) w = null
       if (!w) {
         if (t === 'program' && proposalFor(specs) && !pool.has(key)) provisional.add(key)
         const node = el('article', 'widget ' + t)
@@ -513,15 +537,27 @@ export function createRenderer(surface, { language } = {}) {
         if (t === 'program') {
           w = {
             node,
-            ...programView(node, spec, ko, previous?.machine, sameTurn, proposalFor(specs)),
+            ...programView(
+              node,
+              spec,
+              ko,
+              resume || previous?.machine,
+              sameTurn || !!resume,
+              proposalFor(specs)
+            ),
           }
         } else w = { node, ...kinds[t](node, spec, ko, refreshBindings) }
       } else if (JSON.stringify(spec) !== JSON.stringify(w.spec)) w.update?.(spec, w.spec)
+      w.branch = turn?.phase === 'preview' ? branch : null
       w.spec = spec
       pool.delete(key)
       pool.set(key, w)
       return w
     })
+    if (turn?.phase !== 'preview' && turn?.phase !== 'waiting') {
+      branches.clear()
+      activeTurn = undefined
+    }
     const base = committed.find((s) => s.type === 'program')
     lastCommittedProgram = base && identity(base)
     // A cancelled hypothesis may be the first words of a later request.
@@ -572,6 +608,7 @@ export function createRenderer(surface, { language } = {}) {
     destroyed = true
     active = []
     pool.clear()
+    branches.clear()
     root.remove()
   }
   return { render, destroy }

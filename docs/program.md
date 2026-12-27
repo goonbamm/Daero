@@ -77,6 +77,7 @@ Inputs and state have initialization expressions. A numeric declaration derived 
 | `alert a < 0 => "Below zero"` | Visible only when the guard is true |
 | `button Trade if a >= 5 => a -= 5; b += 2` | Optional guard and a sequence of writes |
 | `list Names = names => names = remove(names,i)` | Tapping a row uses its zero-based `i` and value `it` |
+| `table Results = ["Shop","Count"], rows` | A read-only table. Provide 1–12 nonblank header strings as a JSON array, each at most 48 UTF-16 units. Every row needs exactly that many scalar cells. |
 | `grid Switches = 4, bits => bits = set(bits,i,1-it)` | Row-major cells with 1–16 columns. Events also receive `row` and `col`. |
 | `chart Pressure = values` | Bars scaled by absolute value. Inspect the signed cell label for negative values. |
 | `draw Paper = marks => marks = append(marks,["dot",px,py,3,"teal"])` | A 100 by 100 drawing surface with coordinates `px` and `py` |
@@ -95,6 +96,23 @@ button Clear => marks = []
 ```
 
 The drawing renderer accepts up to 160 shapes in an array. A shape is `["dot",x,y,r,color]`, `["box",x,y,width,height,color]`, `["line",x1,y1,x2,y2,color]` or `["text",x,y,caption,color]`. Use `#RRGGBB` or blue, teal, red, gold, pink, green, purple, gray, white, black, orange. Negative radii and dimensions display as zero. Keyboard activation places a point in the center. Programs cannot set DOM attributes, URLs, fonts or CSS.
+
+### From a question to a table
+
+Try `Which cafe has the shortest average wait time?` in the playground. The planner proposes fields, actions, ranking, ties and a removable history. The smaller program below illustrates the calculations. Record two waits at one cafe and one at another. The first column groups visits and the second sorts averages from low to high.
+
+```text
+app Cafe visits
+text Cafe = ""
+num Minutes = 1
+state visits = []
+button Record if len(trim(Cafe))>0 && len(visits)<100 => visits = append(visits,[trim(Cafe),Minutes])
+let groups = groupBy(visits,1)
+let averages = map(groups,[it[0][0],mean(map(it,it[1]))])
+table Results = ["Cafe","Average minutes"], orderBy(averages,1,false)
+```
+
+`groupBy(rows,width)` returns groups in order of first occurrence. It compares the first 1–8 scalar cells as a tuple, preserving types and input order. `orderBy(rows,column,descending)` returns a stable sorted copy. The column is a zero-based integer and must contain numbers. `descending` must be a boolean. The interpreter checks the shape of every table after each edit or action and rolls back a change that would produce invalid rows.
 
 ### Expressions
 

@@ -10,9 +10,15 @@ Enter 30 pages and press **Record**. The remaining work falls to 330. Set the da
 
 ![Genlet running offline in Korean, after saving 45,000 towards a 450,000 goal over 90 days](docs/media/goals.jpg)
 
+> Which cafe has the shortest average wait time?
+
+Genlet infers a text field for the cafe, a numeric field for each wait, an action to log a visit, and a ranked table. Record 12 at Neuti, 15 at Pado and 20 at Neuti. Pado takes the lead as Neuti's average reaches 16. The results use your entries. No live data is fetched.
+
+![Ranking two cafes in the Korean version after three visits](docs/media/questions.jpg)
+
 ## How close to instant?
 
-**It depends on the goal.** Three small learned models run in the browser. They infer relations, numerical roles and measurements without generating text token by token. A solver uses the quantities in the utterance, fills in missing inputs and constructs a program for a [bounded interpreter](docs/program.md). The number of resources, their names and paths between units can come from the user. An optional server can generate one equation or write a whole program if local inference declines.
+**It depends on the goal.** Three small models in the browser infer relations, numerical roles and measurements. A fourth model locates the fields in comparison questions. A solver uses the quantities in the utterance, fills in missing inputs and constructs a program for a [bounded interpreter](docs/program.md). The number of resources, their names and paths between units can come from the user. An optional server can generate one equation or write a whole program if local inference declines.
 
 The speed comes from moving useful inference into the browser and starting on partial speech. The vocabulary of the local models and solvers is finite. Free-form generation can still take tens of seconds and produce a plausible but wrong answer.
 
@@ -27,8 +33,12 @@ The speed comes from moving useful inference into the browser and starting on pa
 | 16 synthetic Korean utterances, first attempt | 8/16 | 5 before speech ended |
 | Same clips, after revisions and conditional recognition retry | 16/16 | 15 before speech ended |
 | Same 16 requests, two other synthesized voices | 15/16 | 14 before speech ended |
+| 16 new comparison questions, first attempt | 11/16 | 11 within 250 ms |
+| Korean subset of those questions, synthesized speech | 4/8 | 3 before speech ended |
 
 The old 4B run passed 9/20 behavioral probes. On those **seen** requests, the new warm browser-only run took a median **46.3 ms** through an actual interaction, p95 **82.7 ms**. These are different procedures. The new text sets and speech clips give a better picture of transfer. For the same last 20 prompts, time to stop including failures was 42.45 s at the median with full generation, 8.32 s on the first mixed attempt and 36.2 ms after revisions. Even then the p95 was 43.89 s. One of the revised speech trials took an extra 8.51 s. With different voices, one clip took an extra 9.05 s and a missed sales cue led to a wrong app. These small author-written tests exclude setup and use synthesized speech. We have no estimate for arbitrary users or human voices.
+
+In the [comparison study](research/questions/README.md) the 11 passing cases on new text took a median **61.3 ms** through verification. Failures include inferring a day-of-week field from two named days, losing a word in “charging speed” and mishearing the grouping cue in Korean speech.
 
 [Inspect the data, methods, failure cases and prior work](research/goals/README.md) or [download the offline trial reader](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip). Scrub to the end of speech, switch between versions of a trial and change values in the resulting program.
 

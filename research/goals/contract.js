@@ -45,6 +45,26 @@ const calculations = {
 }
 
 export function contract(sample) {
+  if (sample.measures) {
+    const labels = {
+      net: '합계(매출에서 재료비 차감)',
+      sum: '합계',
+      mean: '평균',
+      min: '최솟값',
+      max: '최댓값',
+      rate: '발생 비율',
+      count: '횟수',
+    }
+    const metrics = sample.measures.map(([op, label]) => '‘' + label + '’ ' + labels[op]).join(', ')
+    return (
+      sample.keys.join(' · ') +
+      ' 항목을 바꿔 여러 번 기록합니다. ' +
+      metrics +
+      ' 및 표의 값을 매번 확인합니다. ' +
+      (sample.rank ? '첫 행과 선두 표시를 확인합니다. ' : '') +
+      '마지막 행을 지우고 실행 취소해 다시 검사합니다.'
+    )
+  }
   const key = sample.test
   if (!key) return ''
   if (Object.hasOwn(checks, key)) return checks[key]

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createMachine, designGoal, isProgram, plan } from '../public/index.js'
-import { question } from '../public/questions.js'
+import { question, questionReady } from '../public/questions.js'
+import { fieldNames, preferReview } from '../public/question-review.js'
 import { jsonl } from '../research/generation/score.js'
 import { verify, fromVM } from '../research/questions/probe.js'
 
@@ -135,6 +136,7 @@ test('no grouping guess for external data, excluded conditions or unrelated requ
     '월별 평균 금액 2000원 이상만 보여 줘',
     'How much does the average suitcase weigh?',
     'Which laptop should I buy?',
+    'Which size sack of gravel would give us the best value?',
     'What is the forecast by city?',
     'Give me the median by day',
     'I want total profit by store except branch B',
@@ -147,5 +149,75 @@ test('no grouping guess for external data, excluded conditions or unrelated requ
     '목표 금액 100만 원을 팀별로 나눠 줘',
   ]) {
     assert.equal(question(q), null, q)
+  }
+})
+test('an implied aggregation can change without losing the observations', () => {
+  const m = open('테라스마다 바질 수확량이 얼마나 다른지 궁금해.')
+  m.set('테라스', '서쪽')
+  for (const n of [6, 24]) {
+    m.set('바질_수확량', n)
+    assert.ok(m.press('기록'))
+  }
+  for (const [choice, value] of [
+    ['합계', 30],
+    ['평균', 15],
+    ['최소', 6],
+    ['최대', 24],
+  ]) {
+    m.set('집계', choice)
+    assert.deepEqual(table(m).value, [['서쪽', 2, value]])
+  }
+})
+test('three independent labels and three measurements can be recorded up to the limit', () => {
+  const m = open('Compare average density, total cost and minimum volume by bin, cycle and lab')
+  for (const field of ['Bin', 'Cycle', 'Lab']) m.set(field, 'A')
+  for (let i = 0; i < 100; i++) {
+    m.set('Bin', 'B' + i)
+    assert.ok(m.press('Record'))
+  }
+  assert.equal(m.press('Record'), false)
+  assert.equal(table(m).value.length, 100)
+  assert.ok(m.view.find((v) => v.kind === 'alert').enabled)
+  assert.ok(m.press(m.view.find((v) => v.kind === 'list').id, 0))
+  assert.ok(m.press('Record'))
+})
+test('a measurement suffix can continue in the next speech fragment', () => {
+  const q = designGoal('노선별 평균 길이')
+  assert.ok(q.features.includes('mean:길이'))
+  assert.equal(questionReady('노선별 평균 길이', q.features), false)
+  assert.equal(questionReady('노선별 평균 길이가 궁금해', q.features), true)
+  assert.equal(questionReady('평균 수입을', ['amount']), true)
+})
+test('speech review may change one observed field but cannot change a measure or ranking', () => {
+  const a = designGoal('노선별 평균 길이가 궁금해')
+  const b = designGoal('노선별 평균 높이가 궁금해')
+  const c = designGoal('노선별 최대 길이가 궁금해')
+  const d = designGoal('어느 노선의 평균 길이가 가장 짧을까?')
+  const e = designGoal('지점별 평균 높이가 궁금해')
+  const seen = new Set([b, c, d, e].map(fieldNames))
+  assert.equal(preferReview(a, b, seen), true)
+  for (const other of [c, d, e, null]) assert.equal(preferReview(a, other, seen), false)
+  assert.equal(preferReview(a, b, new Set()), false)
+  seen.add(fieldNames(a))
+  assert.equal(preferReview(a, b, seen), false)
+})
+test('unregistered field names compose with the same arithmetic', () => {
+  for (const [k1, k2, v1, v2] of [
+    ['wur', 'qux', 'dax', 'zif'],
+    ['worg', 'qux', 'bina', 'zifo'],
+  ]) {
+    const request = 'Compare average ' + v1 + ' and total ' + v2 + ' by ' + k1 + ' and ' + k2
+    assert.ok(
+      verify(
+        {
+          keys: [k1, k2],
+          measures: [
+            ['mean', v1],
+            ['sum', v2],
+          ],
+        },
+        fromVM(open(request))
+      )
+    )
   }
 })

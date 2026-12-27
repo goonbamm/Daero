@@ -14,8 +14,8 @@ import { jsonl, hash } from '../generation/score.js'
 import { verifies, live } from './probe.js'
 const args = process.argv.slice(2)
 const questions = args.find((x) => x.startsWith('--questions='))?.slice(12)
-if (questions != null && !['pilot', 'challenge'].includes(questions))
-  throw Error('Expected --questions=pilot or --questions=challenge')
+if (questions != null && !['pilot', 'challenge', 'more'].includes(questions))
+  throw Error('Expected --questions=pilot, --questions=challenge or --questions=more')
 const field = args.includes('--field') || !!questions
 const speakers = args.includes('--speakers')
 if (speakers && !field) throw Error('--speakers needs --field')
@@ -45,6 +45,7 @@ const review = args.find((x) => x.startsWith('--review='))?.slice(9)
 const suite =
   (speakers ? 'speakers-' : '') +
   (args.includes('--retest') ? 'retest-' : '') +
+  (args.includes('--guarded') ? 'guarded-' : '') +
   (questions ? 'questions-' + questions + '-' : field ? 'field-' : '') +
   (speech
     ? (zipformer ? 'zipformer' : 'vosk') +
@@ -54,8 +55,8 @@ const suite =
       (early ? '-early' : '') +
       (refine ? '-refine' : '')
     : 'text')
-if (speech && questions && (questions !== 'challenge' || lang !== 'ko'))
-  throw Error('Question audio uses the Korean challenge')
+if (speech && questions && (!['challenge', 'more'].includes(questions) || lang !== 'ko'))
+  throw Error('Question audio uses the Korean rows of challenge or more')
 if (speech && (!model || !audio || !['ko', 'en'].includes(lang)))
   throw Error('Expected language, model and synthetic WAV directory')
 const logs = []

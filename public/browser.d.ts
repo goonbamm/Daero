@@ -1,9 +1,13 @@
-import type { App, Session, SessionOptions } from './index.js'
+import type { App, Session, SessionOptions, Snapshot } from './index.js'
 export interface RenderOptions {
   language?: 'en' | 'ko'
 }
 export interface Renderer {
-  render(specs: App, committed?: App, options?: { sameTurn?: boolean }): void
+  render(
+    specs: App,
+    committed?: App,
+    options?: { sameTurn?: boolean; turn?: Pick<Snapshot, 'id' | 'phase'> }
+  ): void
   destroy(): void
 }
 export function createRenderer(surface: HTMLElement, options?: RenderOptions): Renderer

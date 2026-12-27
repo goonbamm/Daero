@@ -17,6 +17,8 @@ Genlet is experimental. The Node and Python servers are development tools for on
 - Tab-local history, remembered standalone generations, renderer instances and live inputs disappear on refresh. Existing widgets can retain edits across cancelled turns. Use separate sessions and renderers for different users. Destroy them on logout.
 - Bookmarks and standalone exports contain the initial definition. They omit live inputs but can disclose anything in the source, including example data. HTML files are executable documents. Only open exports from trusted sources.
 
+During one speech or typing turn, the renderer can keep up to four edited provisional programs with their input values and undo history in memory to survive a recognition reversal. It clears this recovery map on commit, cancellation, a different turn or renderer disposal. Ordinary committed state can survive in the tab. Copied field names are validated as identifiers. Table headers and cells render as plain text.
+
 ## Program boundary
 
 Generated source, URL fragments, Markdown and model packets are untrusted. The interpreter uses a closed expression grammar, bounded arrays, operation budgets and atomic event updates. It does not invoke a JavaScript evaluator. The renderer chooses elements and listeners and uses text or validated values for content and shapes. A program cannot fetch, submit a form, select a URL or act on a device. The host application is responsible for the security of any additional effects it connects to these APIs.

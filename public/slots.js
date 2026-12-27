@@ -25,7 +25,13 @@ const token = new RegExp(patterns.join('|') + '|[a-z]+|[가-힣]|[,]', 'gi')
 export function lex(text) {
   return [...text.matchAll(token)].map((m) => {
     const raw = m[0].toLowerCase()
-    const cue = terms.get(raw)
+    const cue =
+      raw === '율' &&
+      m.index > 0 &&
+      /[가-힣]/.test(text[m.index - 1]) &&
+      !/[효비]$/.test(text.slice(0, m.index))
+        ? 'rate'
+        : terms.get(raw)
     const end = m.index + raw.length
     const word = cue ? '#' + cue : raw
     return {

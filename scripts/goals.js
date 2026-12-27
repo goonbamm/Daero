@@ -94,6 +94,63 @@ for (const [suite, name] of [
     })),
   })
 }
+// Observation questions share the same clocks for speech. Text was
+// measured through a DOM exercise, with no separate stop timestamp.
+const questionSets = [
+  ['questions-pilot-text', '연습 12개'],
+  ['questions-challenge-text', '텍스트 · 처음'],
+  ['retest-questions-challenge-text', '텍스트 · 개선 후'],
+  ['questions-challenge-zipformer-ko-review-early-refine', '음성 · 처음'],
+  ['retest-questions-challenge-zipformer-ko-review-early-refine', '음성 · 개선 후'],
+  ['guarded-questions-challenge-zipformer-ko-review-early-refine', '음성 · 표시 조정'],
+  ['questions-more-text', '새 텍스트 16개'],
+  ['questions-more-zipformer-ko-review-early-refine', '새 음성 8건'],
+]
+for (const [suite, name] of questionSets) {
+  const root = 'research/results/questions/' + suite
+  const { questions, synthetic, logs } = JSON.parse(await read(root + '.json'))
+  const tasks = await one('questions/' + questions)
+  const frozen = synthetic && JSON.parse(await read(root + '-frames.json'))
+  const passes = logs.filter((r) => r.passed)
+  const summary = synthetic
+    ? spoken(logs)
+    : {
+        n: logs.length,
+        passed: passes.length,
+        within250: passes.filter((r) => r.finished <= 250).length,
+        verified: distribution(passes.map((r) => r.finished)),
+      }
+  const cases = logs.map((row, i) => {
+    const { id, passed, finished, source } = row
+    const task = tasks.find((t) => t.id === id)
+    const info = { id, passed, finished, request: task.request, contract: contract(task) }
+    if (!synthetic) return { ...info, stage: source ? 'local' : 'other', source, first: row.ready }
+    return {
+      ...info,
+      speaker: row.speaker,
+      frames: replayFrames(row, i, frozen),
+      end: end(row),
+      asrEnd: row.final,
+      done: row.final,
+      final: Math.max(row.checked, end(row), row.final),
+      refined: row.refined,
+      lead: relative(row),
+      lost: row.lost,
+      wrong: row.wrong,
+      review: !!row.review?.[3],
+    }
+  })
+  sets.push({
+    questions,
+    suite,
+    name,
+    cases,
+    summary,
+    speech: synthetic,
+    retest: suite.startsWith('retest-'),
+  })
+}
+
 const result = await build({
   entryPoints: [fixtures + 'study.js'],
   write: false,

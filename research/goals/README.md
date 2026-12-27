@@ -1,5 +1,7 @@
 # From a goal to a working app
 
+This study describes the v0.4 goal planner and its 216 viewer trials. The [follow-up on comparison questions](../questions/README.md) adds a sequence model and 106 trials to the same offline reader. The browser tests cover all 322 entries. Historical measurements refer to the versions used when captured.
+
 [한국어 요약](../../docs/goals.md) · [Offline reader](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip) · [Traces](../results/goals) · [Scoring code](report.js)
 
 **Question.** If someone says “I want to finish a 360 page novel in 12 days”, can we infer what to record, the relevant state and the live outputs, and let them use the result before the recognizer declares the sentence final?
@@ -136,6 +138,7 @@ Run in a fresh checkout. Trials used Linux on a virtualized Intel Xeon Platinum 
 ```sh
 npm ci
 npm run report:goals
+npm run report:questions
 npm run check:data
 npm run study
 npx playwright install chromium

@@ -1,5 +1,6 @@
 import { synthesize } from './synthesis.js'
 import { designGoal } from './goals.js'
+import { questionReady } from './questions.js'
 import { weighted } from './records.js'
 import { valid, markProposal, proposalFor } from './schema.js'
 import { normalizeAlias, indexPatterns, bindPattern, compileRecipes } from './lines.js'
@@ -183,6 +184,7 @@ export function ready(input, next, previous = [], recipes = presets) {
     if (/\d\s*(?:리|밀리|밀리리|킬로미|킬로그|퍼센|페이)$/u.test(text)) return false
     const proposal = proposalFor(next)
     if (proposal) {
+      if (!questionReady(text, proposal.features)) return false
       // A generic log or an isolated object often becomes a more
       // specific operation in the next few syllables.
       const simple = proposal.features.every(

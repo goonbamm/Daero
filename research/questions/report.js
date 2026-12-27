@@ -15,6 +15,7 @@ const data = (name) => '../results/questions/' + name
 const digest = async (name) => hash(await input(name))
 const pilot = await jsonl(file('pilot.jsonl'))
 const challenge = await jsonl(file('challenge.jsonl'))
+const more = await jsonl(file('more.jsonl'))
 const check = (task, source) => !!source && verify(task, fromVM(createMachine(source)))
 const [meta, ...full] = await jsonl(file(data('pilot-model.jsonl')))
 assert.equal(meta.instructions, await digest('../../examples/model/designer.txt'))
@@ -45,12 +46,26 @@ console.log(
 )
 
 const voice = 'questions-challenge-zipformer-ko-review-early-refine'
-const sets = ['questions-pilot-text', 'questions-challenge-text', voice]
+const sets = [
+  'questions-pilot-text',
+  'questions-challenge-text',
+  voice,
+  'retest-questions-challenge-text',
+  'retest-' + voice,
+  'guarded-' + voice,
+  'questions-more-text',
+  voice.replace('challenge', 'more'),
+]
 for (const name of sets) {
   const raw = await input(data(name + '.json'))
   const { suite, synthetic, logs, questions, slots, planner } = JSON.parse(raw)
   assert.equal(suite, name)
-  const source = questions === 'pilot' ? pilot : challenge
+  const source = questions === 'pilot' ? pilot : questions === 'more' ? more : challenge
+  assert.equal(name.includes('-' + questions + '-'), true)
+  if (questions === 'more' || name.startsWith('guarded-')) {
+    assert.equal(slots, await digest('../../public/slot-weights.js'))
+    assert.equal(planner, await digest('../../public/questions.js'))
+  }
   const tasks = synthetic ? source.filter((t) => t.id.startsWith('ko-')) : source
   assert.deepEqual(
     logs.map((r) => r.id),

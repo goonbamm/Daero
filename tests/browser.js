@@ -274,6 +274,21 @@ try {
   await page.goto(address)
   await page.evaluate(axe.source)
   await audit('body')
+  await prompt('어느 카페의 평균 대기 시간이 가장 짧을까?')
+  const comparison = page.locator('#surface')
+  await comparison.getByLabel('카페', { exact: true }).fill('가'.repeat(40))
+  await comparison.getByLabel('대기 시간', { exact: true }).fill('12')
+  await comparison.locator('.pg-actions button').first().click()
+  assert.deepEqual(await comparison.locator('tbody td').allTextContents(), [
+    '가'.repeat(40),
+    '1',
+    '12',
+  ])
+  await audit('body')
+  for (const width of [320, 390, 1366]) {
+    await page.setViewportSize({ width, height: 820 })
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  }
   await page.click('#lab-link')
   await check('#seek')
   await seek(2650)

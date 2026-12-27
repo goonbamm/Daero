@@ -1,5 +1,7 @@
 # When should a generated app appear?
 
+The [comparison question experiment](questions/README.md) tests whether a question alone identifies what to record, how to group observations and what to compute. It includes two rounds of unseen prompts and Korean synthesized speech.
+
 The [goal inference study](goals/README.md) measures how often a high-level goal becomes a working program by the end of speech. [Recompute the scores](goals/README.md#reproduction) or [read the Korean summary](../docs/goals.md).
 
 The [open-ended program study](generation/README.md) covers behavior synthesis, inference from examples, speech and the paired v0.2 browser baseline. The experiments below use the original catalog.

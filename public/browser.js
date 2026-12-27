@@ -12,8 +12,13 @@ export function mount(surface, options = {}) {
         !!event.design &&
         preview === event.id &&
         (event.phase === 'preview' || event.phase === 'committed')
-      if (event.changed || event.phase === 'committed')
-        view.render(event.visible, event.committed, { sameTurn })
+      if (
+        event.changed ||
+        event.phase === 'committed' ||
+        event.phase === 'cancelled' ||
+        event.phase === 'unrecognized'
+      )
+        view.render(event.visible, event.committed, { sameTurn, turn: event })
       preview = event.design && event.phase === 'preview' ? event.id : null
       options.onChange?.(event)
     },

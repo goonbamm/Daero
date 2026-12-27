@@ -1,0 +1,16 @@
+{"id":"ko-craft","request":"공정별 평균 건조 시간과 최대 건조 시간이 궁금해.","keys":["공정"],"measures":[["mean","건조 시간"],["max","건조 시간"]]}
+{"id":"ko-pollen","request":"어느 화단에 나비가 가장 많이 왔을까?","keys":["화단"],"measures":[["sum","나비"]],"rank":"high"}
+{"id":"ko-coach","request":"훈련 방식마다 슛 성공률이 어떻게 달라질까?","keys":["훈련 방식"],"measures":[["rate","슛 성공"]]}
+{"id":"ko-roast","request":"원두 종류랑 분쇄도별 평균 추출 시간을 알고 싶어.","keys":["원두 종류","분쇄도"],"measures":[["mean","추출 시간"]]}
+{"id":"ko-paddle","request":"어떤 선수가 평균 완주 시간이 제일 짧아?","keys":["선수"],"measures":[["mean","완주 시간"]],"rank":"low"}
+{"id":"ko-tenant","request":"누가 결석을 제일 많이 했는지 궁금해.","keys":["이름"],"measures":[["count","결석"]],"rank":"high"}
+{"id":"ko-project","request":"프로젝트마다 교통비를 얼마나 썼는지 보고 싶네.","keys":["프로젝트"],"measures":[["sum","교통비"]]}
+{"id":"ko-commute","request":"월요일이랑 금요일 중에 어느 쪽이 출근길이 더 오래 걸릴까?","keys":["요일"],"measures":[["mean","출근 시간"]],"rank":"high"}
+{"id":"en-rack","request":"Compare the peak strain and mean deflection by rack and shelf.","keys":["rack","shelf"],"measures":[["max","strain"],["mean","deflection"]]}
+{"id":"en-fund","request":"Which fundraiser brought in the most donations?","keys":["fundraiser"],"measures":[["sum","donations"]],"rank":"high"}
+{"id":"en-line","request":"I'm curious about the total minutes lost per bus line.","keys":["bus line"],"measures":[["sum","minutes lost"]]}
+{"id":"en-bench","request":"Which workbench has the lowest failure rate?","keys":["workbench"],"measures":[["rate","failure"]],"rank":"low"}
+{"id":"en-charger","request":"How does the average charging speed vary across sites?","keys":["sites"],"measures":[["mean","charging speed"]]}
+{"id":"en-nest","request":"How often does each nest get a visit?","keys":["nest"],"measures":[["count","visit"]]}
+{"id":"en-van","request":"Total distance, total tolls and minimum temperature by van.","keys":["van"],"measures":[["sum","distance"],["sum","tolls"],["min","temperature"]]}
+{"id":"en-sale","request":"Where are we making the most profit once we take out the cost of materials?","keys":["location"],"measures":[["net","profit"]],"rank":"high"}

@@ -15,12 +15,15 @@ def main():
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--audio", type=Path)
     parser.add_argument("--wishes", action="store_true", help="speak the goal-only corpus")
+    parser.add_argument("--more", action="store_true", help="use the later set with --questions")
     parser.add_argument("--questions", action="store_true", help="new grouped questions in Korean")
     parser.add_argument("--field", action="store_true", help="new Korean goals, alternate F1/M1")
     parser.add_argument("--speakers", action="store_true", help="same field goals, alternate F4/M4")
     args = parser.parse_args()
     if args.speakers and not (args.field or args.questions):
         parser.error("--speakers needs --field or --questions")
+    if args.more and not args.questions:
+        parser.error("--more needs --questions")
     if args.questions and args.field:
         parser.error("Choose one experiment")
     if args.audio:
@@ -33,7 +36,7 @@ def main():
     if args.field or args.questions:
         if not args.audio or args.wishes:
             parser.error("This run needs --audio and is separate from --wishes")
-        corpus = ("questions", "challenge.jsonl") if args.questions else ("goals", "field.jsonl")
+        corpus = ("questions", "more.jsonl" if args.more else "challenge.jsonl") if args.questions else ("goals", "field.jsonl")
         rows = HERE.parent.joinpath(*corpus).read_text().splitlines()
         for i, row in enumerate(map(json.loads, rows)):
             if args.questions and not row["id"].startswith("ko-"):

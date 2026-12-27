@@ -1,0 +1,90 @@
+# Inferring observations from a question
+
+[한국어](../../docs/goals.md#무엇이-궁금한지만-말하기) · [Raw records](../results/questions) · [Offline replay](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip) · [Earlier goal experiments](../goals/README.md)
+
+**Can the question someone wants to answer specify a whole interactive app?** “Which cafe has the shortest average wait time?” implies that each visit needs a name and a wait, the same cafe can appear several times, and the shortest mean wins. No interaction instructions were supplied. A useful app still needs to accept an observation, update the ranking and let a user correct a mistake.
+
+Enter that question in Genlet or choose **대기 시간** for the Korean version. Log visits A 12, B 15, A 20. B wins with 15 versus A's 16. Delete the last row. A wins again. Undo restores B. The generated app starts with an empty history. No observations are fetched or fabricated.
+
+## How it works
+
+1. A [sequence model](../../public/slots.js) assigns five possible labels to cues, Korean syllables and English words. They mark the beginning and continuation of a grouping field, the beginning and continuation of a measure, and everything else. A constrained Viterbi pass recovers spans. The computation grows linearly with the number of tokens for this fixed tag set. Input offsets let us reuse names we have never seen.
+2. [Deterministic code](../../public/questions.js) connects nearby operators to spans and checks for incompatible uses, ambiguity and unsupported conditions. It derives text, number and checkbox inputs, groups observations by a tuple of keys, calculates statistics, optionally ranks rows, displays ties and supplies deletion and undo. Minimum and maximum of the same field share a single input. A rate means the percentage of marked attempts. A count logs one occurrence per action. Some underspecified numeric questions offer a choice among sum, mean, min and max without losing records.
+3. [Program execution](../../docs/program.md#from-a-question-to-a-table) uses the same bounded interpreter as all synthesized programs. The new operations are grouping, numeric ordering and a typed table. They can also be used by hand. Identifiers are validated. Labels and user-entered data remain text. A failed table shape check rolls back the update.
+4. Partial speech can contain a noun that is still growing. For Korean, a guard can wait for the next particle or other evidence before showing the fields. On a temporary reversal, the renderer may recover an edited preview with the same program body within that turn. A [review heuristic](../../public/question-review.js) can prefer an alternative whole transcript for one changed field when an earlier secondary decode agrees on its fields, operations and rank. It never splices transcripts. No previous audio or data from other turns trains this decision.
+
+The [trainer](../../scripts/slots.js) uses an averaged structured perceptron, following [Collins (2002)](https://aclanthology.org/W02-1001/). The [272 authored constructions](spans.txt) mark fields as `K` and measurements as `V`. Seed 4134 controls substitutions and shuffling. Korean spans vary in length, syllables and word breaks. English placeholders use one to three unknown words. Twelve substitutions each give 3,264 training rows, with repeats possible. Eight passes update the scores of predicted and gold paths. The resulting [weight file](../../public/slot-weights.js) has 6,010 retained feature rows and occupies 153,927 bytes. These weights locate spans. The operator cues, corrections, defaults, compiler and allowed operations are hand-written.
+
+## Evaluation
+
+A developer wrote these questions and their expected behaviors. The [pilot](pilot.jsonl) was visible throughout development. The [challenge](challenge.jsonl) came after the first 178-construction design. The [first implementation and results](https://github.com/goonbamm/realtime-genapp/commit/43c9b9bbfb7e3c3c77eaea3c1678575c13c626a8) precede extensions to the constructions, parsing, review and preview recovery. After inspecting failures we repeated the challenge. A third speech run used a stronger interim display guard. We froze the revised model and planner before writing [16 more](more.jsonl), eight in each language. These are small, related sets with one pass per condition. Neither users nor independent evaluators were recruited.
+
+### Text
+
+| Browser run | Pass | ≤100 ms | ≤250 ms | Passing median | Passing p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pilot, seen | 12/12 | 7 | 12 | 91.7 ms | 216.6 ms |
+| Challenge, first attempt | 12/20 | 9 | 12 | 68.4 ms | 131.6 ms |
+| Same challenge after tuning | 19/20 | 9 | 18 | 107.2 ms | 325.1 ms |
+| Additional 16, first attempt | 11/16 | 10 | 11 | 61.3 ms | 101.9 ms |
+
+The [browser driver](../goals/browser.js) creates a fresh document per request in running Chromium on loopback, starts from an unrelated tracker, then dispatches text input and submission. No server generation runs in these rows. The measured interval includes two animation frames and the [DOM exercise](probe.js). It excludes loading the page and models. Latency percentiles here include only passing requests. Threshold counts use the entire set. A quick failure is never a fast pass.
+
+The probe looks for the expected text fields and numeric or binary observations. It normalizes spacing, underscores and case. It changes inputs across several rows, tests tuples differing in one field and independently evaluates the table after every addition, deletion and undo. Ranking checks require a winning group first and all leaders visible. The probe checks particular controls and labels, so an alternate usable implementation can fail. It does not check every possible user interaction. The application only receives the request. The judge runs separately in the same tab.
+
+**Full program pilot.** A warm Qwen3-4B-Instruct-2507 Q4_K_M worker using two CPU threads, cached instructions and the previous generation grammar returned `UNSUPPORTED` on 10 of the 12 pilot questions. The other two programs had fixed numeric fields. Neither let a person record observations. None passed. The [raw worker log](../results/questions/pilot-model.jsonl) shows a median completion of 4.65 s and a p95 of 88.81 s, including abstentions. The old prompt and grammar did not teach the new table operation. This is a diagnostic of the prior pipeline. It cannot measure the benefit of the span model in isolation. The 41.34 s historical reference uses a [different set of requests](../goals/README.md#experimental-design).
+
+### Synthesized Korean speech
+
+| Live replay | Pass | By end | Within 500 ms | Median offset on successes | Lost work | Failed intermediate check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Challenge, first attempt | 4/10 | 4 | 4 | −425 ms | 1 | 8 |
+| Same clips after revisions | 8/10 | 6 | 7 | −173 ms | 1 | 8 |
+| Same clips with display guard | 8/10 | 7 | 7 | −231 ms | 1 | 4 |
+| Additional questions, first attempt | 4/8 | 3 | 3 | −369 ms | 0 | 4 |
+
+Supertonic 2 speakers F1 and M1 alternate. The real-time tests feed trimmed synthesized audio into a MediaStream, through the normal worklet, speech bridge, streaming Zipformer, early and final second-pass decodes and conditional Whisper Small recognition. The driver receives the reference. The recognizers only receive audio. As in the [speech protocol](../goals/README.md#reading-the-clock), the end is the earlier of trimmed duration and the playback callback. A passing observation must survive all later checked revisions. A negative offset means the interaction was verified before the end. The last two columns count clips with at least one event of each kind. Clips can have both. Short unobserved flashes can be missed.
+
+The early guard coincided with fewer failed previews. Run-to-run recognition and scheduling vary. The measurements do not isolate a causal effect. On the last eight, final recognition arrived a median 1.84 s after the end, with one 11.45 s delay. Three apps were usable by the end. One more passed after 636 ms. Human voices, background noise and non-loopback network costs remain unmeasured.
+
+### Where it breaks
+
+- The revised challenge missed the implied category and spend in “Where is most of our monthly catering budget going?” Speech also confused 수온 with 수원 and 지연 시간 with 지원. A recovery on 층마다 took 1.78 s after speech ended.
+- The new text misses were `ko-pollen`, `ko-commute`, `en-line`, `en-charger` and `en-sale`. The system misread butterflies per flower bed, failed to infer weekday and commute duration from two named days, missed a bus-line construction, truncated “charging speed” to “charging”, and missed that profit by location required subtracting material costs.
+- Six of the eight new Korean texts worked. In speech, 공정별 became 공정멸 and 슛 became 슈. Review recovered the first cue in its alternative transcript but the app kept an already executable, incorrect proposal. The strict field check also penalizes the missing consonant in 슛. A usable calculation can still have a misleading caption.
+- The local question path is bounded to 160 UTF-16 units, 100 tokens, 1–3 grouping fields, 1–3 statistics, 100 rows, and ranking by a single statistic. It cannot generally infer missing domain facts, new algorithms or a data source. Users must supply observations and choose consistent units. A default of 1 is labeled as an example and enters the history only if the user records it. Closing the page drops live entries.
+
+## Reproduce
+
+Use Node 22+ and follow the [machine and dependency notes](../goals/README.md#reproduction). The archived traces and browser viewer need no model downloads.
+
+```sh
+npm ci
+npm run check:data
+npm run report:questions
+npm run study
+npx playwright install chromium
+node tests/goal-study.js
+```
+
+`npm run train` regenerates the four browser models. The [report](report.js) checks fingerprints of the latest question model and planner, matches each log to its corpus, checks frame and timeline consistency, runs the saved terminal programs in the VM and compares their outcomes with the recorded browser judgments. It verifies records without remeasuring latency. The reader contains 106 comparison runs alongside 216 earlier trials. Choose **그룹별 비교 질문** to inspect the new trials. Replay uses captured timestamps and planner states reconstructed at collection time. No audio or third-party weights are in the reader.
+
+To collect live runs, set `CHROMIUM_PATH` for a system Chromium if needed. Use the [CPU model](../generation/README.md#collect-fresh-cpu-runs), [synthesis](../README.md#regenerate-the-synthetic-traces) and [speech setup](../goals/README.md#measure-synthetic-speech) from the earlier studies. Set `PYTHON` and `GENLET_PYTHON` to the recognition and model interpreters. Synthesis can run in a separate environment. Adjust the model paths. The local text runs need only Chromium and npm dependencies.
+
+```sh
+node research/goals/browser.js --questions=pilot
+node research/goals/browser.js --questions=challenge
+node research/goals/browser.js --questions=more
+
+out="$(mktemp -d)"
+models=../models
+export PYTHON="$(command -v python)"
+export GENLET_PYTHON="$PYTHON" GENLET_THREADS=2 OPENBLAS_NUM_THREADS=1
+node research/questions/model.js "$models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf" > "$out/full.jsonl"
+python research/generation/speech.py --questions --models "$models" --audio "$out/audio"
+python research/generation/speech.py --questions --more --models "$models" --audio "$out/audio"
+node research/goals/browser.js ko "$models/zip-stream" "$out/audio" "$models/faster-whisper-small" --zipformer --review="$models/zip-batch" --early --questions=challenge --guarded
+node research/goals/browser.js ko "$models/zip-stream" "$out/audio" "$models/faster-whisper-small" --zipformer --review="$models/zip-batch" --early --questions=more
+```
+
+These commands use the current code. The `--guarded` and `--retest` flags only label files, so use the matching revision to measure an older design. In a disposable checkout add `--write` to the browser driver to replace a corresponding record under [results](../results/questions). For speech, immediately run `node research/goals/freeze.js questions-more-zipformer-ko-review-early-refine` or supply the matching suite name without the extension to preserve the frames. The checked-in results use a warm CPU worker with the optional fixed instruction cache for the pilot and no generation worker on the browser trials.

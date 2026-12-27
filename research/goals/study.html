@@ -112,6 +112,26 @@
       margin: 9px 0 23px;
       word-break: keep-all;
     }
+    .families {
+      display: flex;
+      align-items: stretch;
+      gap: clamp(8px, 3vw, 32px);
+      margin: 0 0 12px;
+      border-bottom: 1px solid var(--edge);
+    }
+    .families button {
+      padding: 8px 0 10px;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      color: var(--sub);
+      background: none;
+      font-size: clamp(13px, 2.8vw, 16px);
+      word-break: keep-all;
+    }
+    .families [aria-pressed='true'] {
+      color: var(--accent);
+      border-color: currentColor;
+    }
     .switches {
       flex-wrap: wrap;
       gap: 4px;
@@ -164,8 +184,14 @@
         padding: 10px 3px;
         text-wrap: balance;
       }
-      .switches button:nth-child(-n + 5) {
+      .switches[data-count='5'] button {
         grid-column: span 6;
+      }
+      .switches[data-count='8'] {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .switches[data-count='8'] button {
+        grid-column: span 1;
       }
     }
     button:hover {
@@ -498,7 +524,8 @@
       .switches button {
         padding: 9px 4px;
       }
-      .switches button:nth-child(5) {
+      .switches[data-count='5'] button:nth-child(5),
+      .switches[data-count='5'] button:last-child {
         grid-column: 1/-1;
       }
       .panel {
@@ -587,6 +614,7 @@
         실제 브라우저 실험에서 기록한 문장과 시간을 재생합니다. 음성은 합성했고, 소리 없이 인식
         과정과 실행 화면을 확인할 수 있습니다.
       </p>
+      <div class="families" id="families" role="group" aria-label="연구 주제"></div>
       <div class="switches" role="group" aria-label="실험 선택" id="sets"></div>
       <div class="summary" id="summary"></div>
       <div class="board">

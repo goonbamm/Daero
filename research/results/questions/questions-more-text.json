@@ -1,0 +1,331 @@
+{
+  "suite": "questions-more-text",
+  "version": "156.0.8078.79",
+  "synthetic": false,
+  "measures": "e4ac2d5f2400a1f3712be4bccd6e78a4add49b4a2c95f1148997c062303e96ca",
+  "questions": "more",
+  "slots": "8744739368f17ee40e3826519cde734da524392713475116c4abd2f20fdece4f",
+  "planner": "3422dd1c94727d5051cf669826c4ad5b71dbb82a611c9caaacb29c0358e2237c",
+  "logs": [
+    {
+      "id": "ko-craft",
+      "speaker": null,
+      "events": [
+        [
+          37.3,
+          "공정별 평균 건조 시간과 최대 건조 시간이 궁금해."
+        ]
+      ],
+      "ready": 43.6,
+      "finished": 57.8,
+      "earliest": 57.8,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 37.3,
+      "passed": true,
+      "checked": 58.1,
+      "source": "app 공정별 평균 건조 시간과 최대 건조 시간이 궁금해\ntext 공정 = \"\"\nnum 건조_시간 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(공정))>0 && len(trim(공정))<=40 && abs(건조_시간)<=1000000000 => _records = append(_records,[trim(공정),건조_시간])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1])),max(map(it,it[1]))])\ntable 그룹별 결과 = [\"공정\",\"기록 수\",\"건조 시간 평균\",\"건조 시간 최대\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(공정))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-pollen",
+      "speaker": null,
+      "events": [
+        [
+          34,
+          "어느 화단에 나비가 가장 많이 왔을까?"
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 1,
+      "refined": false,
+      "final": 34,
+      "passed": false,
+      "checked": 49.3,
+      "source": "app 어느 화단에 나비가 가장 많이 왔을까\nnum 측정값 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 => entries = append(entries,측정값)\nshow 최근 = len(samples)>0 ? samples[-1] : \"—\"\nshow 처음과 차이 = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow 최소 = len(samples)>0 ? min(samples) : \"—\"\nshow 최대 = len(samples)>0 ? max(samples) : \"—\"\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+    },
+    {
+      "id": "ko-coach",
+      "speaker": null,
+      "events": [
+        [
+          35.4,
+          "훈련 방식마다 슛 성공률이 어떻게 달라질까?"
+        ]
+      ],
+      "ready": 39.4,
+      "finished": 53,
+      "earliest": 53,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 35.4,
+      "passed": true,
+      "checked": 53.2,
+      "source": "app 훈련 방식마다 슛 성공률이 어떻게 달라질까\nsection 한 건씩 기록하세요. 해당하면 체크해 주세요.\ntext 훈련_방식 = \"\"\ncheck 슛_성공 = false\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(훈련_방식))>0 && len(trim(훈련_방식))<=40 => _records = append(_records,[trim(훈련_방식),(슛_성공?1:0)])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),100*mean(map(it,it[1]))])\ntable 그룹별 결과 = [\"훈련 방식\",\"기록 수\",\"슛 성공 비율 %\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(훈련_방식))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-roast",
+      "speaker": null,
+      "events": [
+        [
+          46.1,
+          "원두 종류랑 분쇄도별 평균 추출 시간을 알고 싶어."
+        ]
+      ],
+      "ready": 53.9,
+      "finished": 72.4,
+      "earliest": 72.4,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 46.1,
+      "passed": true,
+      "checked": 72.8,
+      "source": "app 원두 종류랑 분쇄도별 평균 추출 시간을 알고 싶어\ntext 원두_종류 = \"\"\ntext 분쇄도 = \"\"\nnum 추출_시간 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(원두_종류))>0 && len(trim(원두_종류))<=40 && len(trim(분쇄도))>0 && len(trim(분쇄도))<=40 && abs(추출_시간)<=1000000000 => _records = append(_records,[trim(원두_종류),trim(분쇄도),추출_시간])\nlet _groups = groupBy(_records,2)\nlet _stats = map(_groups,[it[0][0],it[0][1],len(it),mean(map(it,it[2]))])\ntable 그룹별 결과 = [\"원두 종류\",\"분쇄도\",\"기록 수\",\"추출 시간 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(원두_종류))>40 || len(trim(분쇄도))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-paddle",
+      "speaker": null,
+      "events": [
+        [
+          37.7,
+          "어떤 선수가 평균 완주 시간이 제일 짧아?"
+        ]
+      ],
+      "ready": 43.4,
+      "finished": 61.3,
+      "earliest": 61.3,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 37.7,
+      "passed": true,
+      "checked": 61.5,
+      "source": "app 어떤 선수가 평균 완주 시간이 제일 짧아\ntext 선수 = \"\"\nnum 완주_시간 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(선수))>0 && len(trim(선수))<=40 && abs(완주_시간)<=1000000000 => _records = append(_records,[trim(선수),완주_시간])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"선수\",\"기록 수\",\"완주 시간 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(선수))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-tenant",
+      "speaker": null,
+      "events": [
+        [
+          42.7,
+          "누가 결석을 제일 많이 했는지 궁금해."
+        ]
+      ],
+      "ready": 48.9,
+      "finished": 60.8,
+      "earliest": 60.8,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 42.7,
+      "passed": true,
+      "checked": 61,
+      "source": "app 누가 결석을 제일 많이 했는지 궁금해\ntext 이름 = \"\"\nstate _records = []\nbutton 결석 한 번 기록 if len(_records)<100 && len(trim(이름))>0 && len(trim(이름))<=40 => _records = append(_records,[trim(이름)])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it)])\nlet _ranked = orderBy(_stats,1,true)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[1]==_ranked[0][1]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 값 = len(_ranked)>0 ? _ranked[0][1] : \"—\"\ntable 그룹별 결과 = [\"이름\",\"결석 횟수\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(이름))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-project",
+      "speaker": null,
+      "events": [
+        [
+          56.3,
+          "프로젝트마다 교통비를 얼마나 썼는지 보고 싶네."
+        ]
+      ],
+      "ready": 62.2,
+      "finished": 79.6,
+      "earliest": 79.6,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 56.3,
+      "passed": true,
+      "checked": 79.6,
+      "source": "app 프로젝트마다 교통비를 얼마나 썼는지 보고 싶네\ntext 프로젝트 = \"\"\nnum 교통비 = 1\nchoice 집계 = [\"합계\",\"평균\",\"최소\",\"최대\"]\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(프로젝트))>0 && len(trim(프로젝트))<=40 && abs(교통비)<=1000000000 => _records = append(_records,[trim(프로젝트),교통비])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),집계==\"합계\"?sum(map(it,it[1])):집계==\"평균\"?mean(map(it,it[1])):집계==\"최소\"?min(map(it,it[1])):max(map(it,it[1]))])\ntable 그룹별 결과 = [\"프로젝트\",\"기록 수\",\"교통비\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(프로젝트))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-commute",
+      "speaker": null,
+      "events": [
+        [
+          31.5,
+          "월요일이랑 금요일 중에 어느 쪽이 출근길이 더 오래 걸릴까?"
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 31.5,
+      "passed": false,
+      "checked": 35.3,
+      "source": null
+    },
+    {
+      "id": "en-rack",
+      "speaker": null,
+      "events": [
+        [
+          38.8,
+          "Compare the peak strain and mean deflection by rack and shelf."
+        ]
+      ],
+      "ready": 50.2,
+      "finished": 74.6,
+      "earliest": 74.6,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 38.8,
+      "passed": true,
+      "checked": 75.6,
+      "source": "app Compare the peak strain and mean…\ntext Rack = \"\"\ntext Shelf = \"\"\nnum Strain = 1\nnum Deflection = 1\nstate _records = []\nbutton Record if len(_records)<100 && len(trim(Rack))>0 && len(trim(Rack))<=40 && len(trim(Shelf))>0 && len(trim(Shelf))<=40 && abs(Strain)<=1000000000 && abs(Deflection)<=1000000000 => _records = append(_records,[trim(Rack),trim(Shelf),Strain,Deflection])\nlet _groups = groupBy(_records,2)\nlet _stats = map(_groups,[it[0][0],it[0][1],len(it),max(map(it,it[2])),mean(map(it,it[3]))])\ntable Results by group = [\"Rack\",\"Shelf\",\"Rows\",\"Maximum · Strain\",\"Mean · Deflection\"], _stats\nalert len(_records)>=100 => \"100 rows. Remove a record to add another.\"\nalert len(trim(Rack))>40 || len(trim(Shelf))>40 => \"Use up to 40 characters for each name.\"\nlist Records · tap to remove = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "en-fund",
+      "speaker": null,
+      "events": [
+        [
+          46.7,
+          "Which fundraiser brought in the most donations?"
+        ]
+      ],
+      "ready": 59.6,
+      "finished": 79.5,
+      "earliest": 79.5,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 46.7,
+      "passed": true,
+      "checked": 79.6,
+      "source": "app Which fundraiser brought in the most…\ntext Fundraiser = \"\"\nnum Donations = 1\nchoice Calculation = [\"Total\",\"Mean\",\"Minimum\",\"Maximum\"]\nstate _records = []\nbutton Record if len(_records)<100 && len(trim(Fundraiser))>0 && len(trim(Fundraiser))<=40 && abs(Donations)<=1000000000 => _records = append(_records,[trim(Fundraiser),Donations])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),Calculation==\"Total\"?sum(map(it,it[1])):Calculation==\"Mean\"?mean(map(it,it[1])):Calculation==\"Minimum\"?min(map(it,it[1])):max(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,true)\nshow Leading group = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow Highest = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable Results by group = [\"Fundraiser\",\"Rows\",\"Donations\"], _ranked\nalert len(_records)>=100 => \"100 rows. Remove a record to add another.\"\nalert len(trim(Fundraiser))>40 => \"Use up to 40 characters for each name.\"\nlist Records · tap to remove = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "en-line",
+      "speaker": null,
+      "events": [
+        [
+          23.4,
+          "I'm curious about the total minutes lost per bus line."
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 23.4,
+      "passed": false,
+      "checked": 34.9,
+      "source": null
+    },
+    {
+      "id": "en-bench",
+      "speaker": null,
+      "events": [
+        [
+          33.5,
+          "Which workbench has the lowest failure rate?"
+        ]
+      ],
+      "ready": 40.1,
+      "finished": 53.6,
+      "earliest": 53.6,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 33.5,
+      "passed": true,
+      "checked": 53.8,
+      "source": "app Which workbench has the lowest failure rate\nsection One row per attempt. Check if applicable.\ntext Workbench = \"\"\ncheck Failure = false\nstate _records = []\nbutton Record if len(_records)<100 && len(trim(Workbench))>0 && len(trim(Workbench))<=40 => _records = append(_records,[trim(Workbench),(Failure?1:0)])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),100*mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow Leading group = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow Lowest = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable Results by group = [\"Workbench\",\"Rows\",\"Rate % · Failure\"], _ranked\nalert len(_records)>=100 => \"100 rows. Remove a record to add another.\"\nalert len(trim(Workbench))>40 => \"Use up to 40 characters for each name.\"\nlist Records · tap to remove = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "en-charger",
+      "speaker": null,
+      "events": [
+        [
+          45.3,
+          "How does the average charging speed vary across sites?"
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 1,
+      "refined": false,
+      "final": 45.3,
+      "passed": false,
+      "checked": 57.7,
+      "source": "app How does the average charging speed vary…\ntext Sites = \"\"\nnum Charging = 1\nstate _records = []\nbutton Record if len(_records)<100 && len(trim(Sites))>0 && len(trim(Sites))<=40 && abs(Charging)<=1000000000 => _records = append(_records,[trim(Sites),Charging])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\ntable Results by group = [\"Sites\",\"Rows\",\"Mean · Charging\"], _stats\nalert len(_records)>=100 => \"100 rows. Remove a record to add another.\"\nalert len(trim(Sites))>40 => \"Use up to 40 characters for each name.\"\nlist Records · tap to remove = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "en-nest",
+      "speaker": null,
+      "events": [
+        [
+          30,
+          "How often does each nest get a visit?"
+        ]
+      ],
+      "ready": 37.1,
+      "finished": 47.9,
+      "earliest": 47.9,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 30,
+      "passed": true,
+      "checked": 48.2,
+      "source": "app How often does each nest get a visit\ntext Nest = \"\"\nstate _records = []\nbutton Log Visit if len(_records)<100 && len(trim(Nest))>0 && len(trim(Nest))<=40 => _records = append(_records,[trim(Nest)])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it)])\ntable Results by group = [\"Nest\",\"Count · Visit\"], _stats\nalert len(_records)>=100 => \"100 rows. Remove a record to add another.\"\nalert len(trim(Nest))>40 => \"Use up to 40 characters for each name.\"\nlist Records · tap to remove = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "en-van",
+      "speaker": null,
+      "events": [
+        [
+          57.6,
+          "Total distance, total tolls and minimum temperature by van."
+        ]
+      ],
+      "ready": 68.6,
+      "finished": 101.9,
+      "earliest": 101.9,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "final": 57.6,
+      "passed": true,
+      "checked": 102.1,
+      "source": "app Total distance total tolls and minimum…\ntext Van = \"\"\nnum Distance = 1\nnum Tolls = 1\nnum Temperature = 1\nstate _records = []\nbutton Record if len(_records)<100 && len(trim(Van))>0 && len(trim(Van))<=40 && abs(Distance)<=1000000000 && abs(Tolls)<=1000000000 && abs(Temperature)<=1000000000 => _records = append(_records,[trim(Van),Distance,Tolls,Temperature])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),sum(map(it,it[1])),sum(map(it,it[2])),min(map(it,it[3]))])\ntable Results by group = [\"Van\",\"Rows\",\"Total · Distance\",\"Total · Tolls\",\"Minimum · Temperature\"], _stats\nalert len(_records)>=100 => \"100 rows. Remove a record to add another.\"\nalert len(trim(Van))>40 => \"Use up to 40 characters for each name.\"\nlist Records · tap to remove = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "en-sale",
+      "speaker": null,
+      "events": [
+        [
+          29.9,
+          "Where are we making the most profit once we take out the cost of materials?"
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 1,
+      "refined": false,
+      "final": 29.9,
+      "passed": false,
+      "checked": 39,
+      "source": "app Where are we making the most profit once…\nnum price = 5\nnum cost = 2\nnum quantity = 20\nnum fixedCost = 30\nlet profit = (price-cost)*quantity-fixedCost\nshow profit = profit"
+    }
+  ]
+}

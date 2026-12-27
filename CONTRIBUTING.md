@@ -8,6 +8,8 @@ Start with a short statement of purpose and a small behavioral test. Show what s
 
 The browser models use [authored relation phrases](research/goals/README.md#training-and-distribution). To extend a relation, add positive and ambiguous examples, run `npm run train`, test the generated program with `createMachine` and run `npm run check`. Use the smallest change that generalizes. Never place test answers or recorded apps in the production planner. Keep original captures and use a new run name when you remeasure. Do not include real speech, user prompts or downloaded weights in a PR.
 
+For grouped questions, the [sequence trainer](scripts/slots.js) uses `K` for a grouping field and `V` for a measure in [annotated constructions](research/questions/spans.txt). Include a new synthetic example or a counterexample and keep new evaluation requests separate. Use `npm run train` and `npm run report:questions`. If changing the planner, preserve the old trace metadata and explicitly version or capture the new results before changing hash assertions. See the [protocol](research/questions/README.md).
+
 ## Local setup
 
 For new program behavior, prefer an example in the existing [language](docs/program.md). If you extend the interpreter, test the cost bound, invalid inputs, undo, migration, the browser renderer and offline exports. For an open-ended request, supply an independent action sequence with expected outputs. Keep task-specific solutions outside the generator. See the [program study](research/generation/README.md).

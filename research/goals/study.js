@@ -3,6 +3,7 @@ import { icon } from '../../public/icons.js'
 import { markProposal } from '../../public/schema.js'
 const $ = (id) => document.getElementById(id)
 const sets = JSON.parse($('data').textContent)
+const category = (g) => (g.questions ? 2 : g.speech ? 0 : 1)
 const duration = (ms) =>
   ms == null ? '—' : ms < 1000 ? Number(ms.toFixed(1)) + 'ms' : (ms / 1000).toFixed(2) + '초'
 const delta = (n) =>
@@ -51,7 +52,10 @@ function show(specs, stable) {
     group.speech && clock < trial.final
       ? '목적을 알아볼 단서를 기다리고 있어요.'
       : '실행 가능한 앱이 완성되지 않았습니다.'
-  renderer.render(specs, stable ? specs : [], { sameTurn: !!group.speech })
+  renderer.render(specs, stable ? specs : [], {
+    sameTurn: !!group.speech,
+    turn: group.speech ? { id: 1, phase: stable ? 'committed' : 'preview' } : undefined,
+  })
   $('code').textContent = has
     ? specs.map((s) => s.source ?? JSON.stringify(s, null, 2)).join('\n')
     : '—'
@@ -110,10 +114,16 @@ function select(index) {
   $('judge').hidden = !trial.contract
   $('criterion').textContent = trial.contract
   const alternatives = sets.filter(
-    (g) => g !== group && g.cases[index]?.id === trial.id && g.cases[index].request === request
+    (g) =>
+      g !== group &&
+      !!g.speech === !!group.speech &&
+      g.cases[index]?.id === trial.id &&
+      g.cases[index].request === request
   )
   const match =
-    group.speakers || group.suite === 'fresh-full' ? alternatives.at(-1) : alternatives[0]
+    group.speakers || group.suite === 'fresh-full' || group.suite?.startsWith('guarded-')
+      ? alternatives.at(-1)
+      : alternatives[0]
   const compare = $('compare')
   compare.hidden = !match
   if (match) {
@@ -140,8 +150,8 @@ function select(index) {
         ['조작 상태가 바뀐 횟수', trial.lost + '회'],
       ]
     : [
-        ['첫 조작 가능', duration(trial.first)],
-        ['생성 종료', duration(trial.done)],
+        [group.questions ? '검사 전 화면 확인' : '첫 조작 가능', duration(trial.first)],
+        ...(group.questions ? [] : [['생성 종료', duration(trial.done)]]),
         ['동작 확인', passed ? duration(trial.finished) : '미통과'],
       ]
   $('stats').replaceChildren(...stats.flatMap(([k, v]) => [node('dt', k), node('dd', v)]))
@@ -188,8 +198,14 @@ function select(index) {
 function choose(index, selected = 0) {
   group = sets[index]
   const { speech, summary: s } = group
-  for (const [i, b] of Array.from($('sets').children).entries())
+  const family = category(group)
+  for (const [i, b] of Array.from($('families').children).entries())
+    b.setAttribute('aria-pressed', String(i === family))
+  for (const [i, b] of Array.from($('sets').children).entries()) {
     b.setAttribute('aria-pressed', String(i === index))
+    b.hidden = category(sets[i]) !== family
+  }
+  $('sets').dataset.count = sets.filter((g) => category(g) === family).length
   const metrics = [
     ['동작 검사 통과', s.passed + ' / ' + s.n],
     ...(speech
@@ -200,8 +216,15 @@ function choose(index, selected = 0) {
         ]
       : [
           ['0.25초 내 통과', s.within250 + ' / ' + s.n],
-          ['생성 종료 중앙값', duration(s.done.p50)],
-          ['생성 종료 95백분위', duration(s.done.p95)],
+          ...(group.questions
+            ? [
+                ['통과 시간 중앙값', duration(s.verified.p50)],
+                ['통과 시간 95백분위', duration(s.verified.p95)],
+              ]
+            : [
+                ['생성 종료 중앙값', duration(s.done.p50)],
+                ['생성 종료 95백분위', duration(s.done.p95)],
+              ]),
         ]),
   ]
   $('summary').replaceChildren(
@@ -228,6 +251,28 @@ function choose(index, selected = 0) {
       return b
     })
   )
+  if (group.questions) {
+    $('method').textContent =
+      (group.questions === 'pilot'
+        ? '개발 중에 확인한 연습 문장입니다. '
+        : group.suite.startsWith('guarded-')
+          ? '같은 녹음으로 명사가 끝날 때까지 표시를 미룬 효과를 확인했습니다. '
+          : group.questions === 'more'
+            ? '모델과 표시 규칙을 고정한 뒤 새로 쓴 질문입니다. '
+            : group.retest
+              ? '같은 질문의 실패를 보고 개선한 뒤 다시 검사했습니다. '
+              : '생성기를 고정한 뒤 만든 새 질문입니다. ') +
+      '브라우저 안에서 앱을 설계했습니다. 이름과 값을 입력하고 결과 표와 순위, 삭제, 실행 취소까지 확인했습니다. 통과 시간은 성공한 경우만 포함합니다.' +
+      (speech
+        ? ' 말끝 이전까지 조작이 바뀐 뒤 최종 시점까지 유지되지 않았다면 그 첫 시점은 인정하지 않습니다. 중간 동작 검사에 실패한 경우는 ' +
+          s.wrong +
+          '건, 입력값이나 화면 구성이 바뀐 경우는 ' +
+          s.lost +
+          '건입니다.'
+        : '')
+    select(selected)
+    return
+  }
   $('method').textContent = speech
     ? '말끝 기준 통과 시점의 중앙값은 최종 동작이 맞은 경우만 포함합니다. ' +
       (group.field
@@ -267,6 +312,11 @@ function choose(index, selected = 0) {
         : '')
   select(selected)
 }
+$('families').replaceChildren(
+  ...['목적만 말하기', '생성 속도 비교', '그룹별 비교 질문'].map((name, family) =>
+    button(name, false, () => choose(sets.findIndex((s) => category(s) === family)))
+  )
+)
 $('sets').replaceChildren(
   ...sets.map((s, i) =>
     button(s.name, false, () => {

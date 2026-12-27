@@ -14,6 +14,7 @@ import { synthesize } from './synthesis.js'
 import { answerExample } from './induce.js'
 import { createPrefill } from './prefill.js'
 import { speechClock } from './speech-clock.js'
+import { fieldNames, preferReview } from './question-review.js'
 import { icon } from './icons.js'
 
 const $ = (s) => document.querySelector(s)
@@ -55,6 +56,7 @@ const examples = [
 ]
 const goals = [
   ['coins', '자전거 자금', '90일 안에 자전거 살 돈 45만 원을 모으고 싶어'],
+  ['timer', '대기 시간', '어느 카페의 평균 대기 시간이 가장 짧을까?'],
   ['history', '설거지 당번', '식구들이 설거지 당번을 공평하게 맡았으면 좋겠어'],
   ['calculator', '축제 장사', '축제 때 레모네이드를 몇 잔 팔아야 본전일까?'],
   ['checklist', '빌려준 물건', '친구들에게 빌려준 물건을 자꾸 까먹어'],
@@ -290,7 +292,7 @@ function paint(specs, start = performance.now(), measure = true) {
   const design = proposalFor(specs)
   const inferred = !!design
   const sameTurn = !!inferred && lastGoal === session.state.id
-  render(specs, session.state.committed, { sameTurn })
+  render(specs, session.state.committed, { sameTurn, turn: session.state })
   lastGoal = inferred && session.state.phase === 'preview' ? session.state.id : null
   current = specs
   $('#empty').hidden = specs.length !== 0
@@ -643,7 +645,7 @@ $('#mic').onclick = () => {
       meter?.confirm()
       stop()
       update(true, rec.prefetched, meter)
-      if (rec.quantityChanged) warnAboutNumbers()
+      warnAboutReview(rec)
     } else {
       update(false, false, meter)
       maybePrepare(rec, input.value)
@@ -665,7 +667,7 @@ $('#mic').onclick = () => {
       meter?.confirm()
       stop()
       update(true, rec.prefetched, meter)
-      if (rec.quantityChanged) warnAboutNumbers()
+      warnAboutReview(rec)
     } else restore()
   }
   $('#prompt').classList.add('listening')
@@ -674,17 +676,31 @@ $('#mic').onclick = () => {
     message(hosted ? '서버 음성 인식을 준비 중이에요.' : '기기 내 음성 인식을 준비 중이에요.')
     rec.accept = (text) => Boolean(reply(text) || planner(text, saved.specs))
     rec.hold = (draft, primary) => trailingHypothesis(draft, primary) && !rec.accept(primary)
+    const earlyFields = new Set()
     rec.suggest = (partial, primary) => {
       if (followUp || rec.continuous || !partial || rec.accept(primary)) return false
       const candidate = interimPlanner(partial, saved.specs)
-      return (
-        (proposalFor(candidate)?.score ?? 0) >= 0.75 && book.guard(partial, candidate, saved.specs)
-      )
+      const proposal = proposalFor(candidate)
+      const accepted = (proposal?.score ?? 0) >= 0.75 && book.guard(partial, candidate, saved.specs)
+      if (accepted && proposal.features.includes('groupBy') && earlyFields.size < 12)
+        earlyFields.add(fieldNames(proposal))
+      return accepted
     }
     rec.review = (first, second) => {
       // Prefer a working full-utterance interpretation only when the
       // stream failed, or when the recognized quantities disagree.
       if (!rec.accept(second)) return false
+      // An early observation and a full-utterance review sometimes agree
+      // on a field name while the streaming decoder revises one noun.
+      // Never splice transcripts or use this signal to alter a quantity.
+      if (earlyFields.size) {
+        const a = proposalFor(planner(first, saved.specs))
+        const b = proposalFor(planner(second, saved.specs))
+        if (preferReview(a, b, earlyFields)) {
+          rec.fieldChanged = true
+          return true
+        }
+      }
       const numbers = (text) => {
         const proposal = designGoal(text)
         if (!proposal) return null
@@ -720,8 +736,13 @@ $('#mic').onclick = () => {
   }
 }
 
-function warnAboutNumbers() {
-  if (!request)
+function warnAboutReview(rec) {
+  if (request) return
+  if (rec.fieldChanged)
+    message(
+      '두 인식 결과의 항목 이름이 달라요. 앞에서 들은 이름을 전체 음성으로 다시 확인했습니다. 입력칸을 확인해 주세요.'
+    )
+  else if (rec.quantityChanged)
     message(
       '두 음성 인식 결과에서 숫자가 달랐어요. 전체 발화를 다시 인식한 값을 적용했으니 확인해 주세요.'
     )

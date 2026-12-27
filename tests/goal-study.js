@@ -19,8 +19,17 @@ try {
   const sets = await page.evaluate(() => JSON.parse(document.querySelector('#data').textContent))
   assert.deepEqual(
     sets.map((s) => s.cases.length),
-    [24, 16, 16, 16, 16, 20, 24, 24, 20, 20, 20]
+    [24, 16, 16, 16, 16, 20, 24, 24, 20, 20, 20, 12, 20, 20, 10, 10, 10, 16, 8]
   )
+  async function chooseSet(i) {
+    const button = page.locator('#sets button').nth(i)
+    if (!(await button.isVisible()))
+      await page
+        .locator('#families button')
+        .nth(sets[i].questions ? 2 : sets[i].speech ? 0 : 1)
+        .click()
+    await button.click()
+  }
 
   const scrub = (ms) =>
     page.locator('#time').evaluate((r, ms) => {
@@ -72,26 +81,34 @@ try {
     return seen
   })
   assert.ok(results.every(Boolean), JSON.stringify(results))
-  await page.locator('#sets button').nth(2).click()
+  await chooseSet(11)
+  await page.locator('#view input').nth(0).fill('A')
+  await page.locator('#view input').nth(1).fill('12')
+  await page.locator('#view .pg-actions button').first().click()
+  assert.match(await page.locator('#view table').textContent(), /A.*12/)
+  await chooseSet(16)
+  await page.click('#compare')
+  assert.equal(await page.locator('#sets button').nth(15).getAttribute('aria-pressed'), 'true')
+  await chooseSet(2)
   await page.locator('#cases button').nth(4).click()
   await page.click('#compare')
   assert.equal(await page.locator('#request').textContent(), sets[2].cases[4].request)
   assert.equal(await page.locator('#sets button').nth(3).getAttribute('aria-pressed'), 'true')
   await page.click('#compare')
   assert.equal(await page.locator('#cases button').nth(4).getAttribute('aria-pressed'), 'true')
-  await page.locator('#sets button').nth(8).click()
+  await chooseSet(8)
   await page.locator('#cases button').nth(12).click()
   await page.click('#compare')
   assert.equal(await page.locator('#request').textContent(), sets[8].cases[12].request)
   assert.equal(await page.locator('#sets button').nth(9).getAttribute('aria-pressed'), 'true')
-  await page.locator('#sets button').nth(10).click()
+  await chooseSet(10)
   assert.equal(await page.locator('#request').textContent(), sets[8].cases[12].request)
   await page.click('#compare')
   assert.equal(await page.locator('#sets button').nth(9).getAttribute('aria-pressed'), 'true')
   for (const width of [320, 390, 768, 890, 1366]) {
     await page.setViewportSize({ width, height: 870 })
     for (const i of sets.keys()) {
-      await page.locator('#sets button').nth(i).click()
+      await chooseSet(i)
       assert.ok(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         width + 'px group ' + i

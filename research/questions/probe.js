@@ -5,6 +5,7 @@ const normalize = (s) => s.toLowerCase().replace(/[ _]/g, '')
 const aggregate = (op, xs) => {
   const sum = xs.reduce((a, b) => a + b, 0)
   switch (op) {
+    case 'net':
     case 'sum':
       return sum
     case 'min':
@@ -26,8 +27,12 @@ export function verify(goal, client) {
     const keys = goal.keys.map(normalize)
     const measures = goal.measures.map(([op, v]) => [op, normalize(v)])
     const fields = new Map()
-    for (const [op, v] of measures)
-      if (op !== 'count') fields.set(v, op === 'rate' ? 'check' : 'num')
+    for (const [op, v] of measures) {
+      if (op === 'net') {
+        fields.set('revenue', 'num')
+        fields.set('materialcost', 'num')
+      } else if (op !== 'count') fields.set(v, op === 'rate' ? 'check' : 'num')
+    }
     const names = [...fields.keys()]
     const shape = client.shape()
     if (
@@ -57,7 +62,9 @@ export function verify(goal, client) {
         numbers: measures.map(([op, v]) =>
           aggregate(
             op,
-            list.map((item) => item.get(v))
+            list.map((item) =>
+              op === 'net' ? item.get('revenue') - item.get('materialcost') : item.get(v)
+            )
           )
         ),
       }))

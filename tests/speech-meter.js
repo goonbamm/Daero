@@ -83,6 +83,44 @@ try {
   await page.click('#mic')
   await page.evaluate((t) => mic.say(t, true), request)
   assert.deepEqual(await read(), [])
+  // A transient label regression must not leak records to a different
+  // field, and reverting to the exact same data model restores history.
+  const prompt = '공방별 평균 소요 시간이'
+  const finished = prompt + ' 궁금해.'
+  const other = '동네별 평균 소요 시간이 궁금해'
+  const count = () => page.locator('#surface .pg-list button').count()
+  await page.click('#mic')
+  await page.evaluate((q) => {
+    if (!mic.suggest(q, '')) throw Error('Expected a usable interim')
+    mic.say(q)
+  }, prompt)
+  await page.locator('#surface').getByLabel('공방', { exact: true }).fill('초록')
+  await page.locator('#surface').getByLabel('소요 시간', { exact: true }).fill('24')
+  await page.locator('#surface .pg-actions button').first().click()
+  assert.equal(await count(), 1)
+  await page.evaluate((t) => mic.say(t), other)
+  assert.equal(await count(), 0)
+  assert.equal(await page.locator('#surface').getByLabel('동네', { exact: true }).inputValue(), '')
+  await page.evaluate(() => mic.say('공'))
+  assert.equal(await page.evaluate(([a, b]) => mic.review(a, b), [other, finished]), true)
+  await page.evaluate((t) => mic.say(t, true), finished)
+  assert.match(await page.textContent('#message'), /항목 이름/)
+  assert.equal(await count(), 1)
+  assert.match(await page.locator('#surface table').textContent(), /초록.*24/)
+  await page.locator('#surface .pg-back').first().click()
+  assert.equal(await count(), 0)
+
+  await page.click('#mic')
+  await page.evaluate((t) => mic.say(t), other)
+  await page.locator('#surface').getByLabel('동네', { exact: true }).fill('다른 기록')
+  await page.locator('#surface .pg-actions button').first().click()
+  await page.evaluate(() => mic.say('이번에도 앞에서'))
+  await page.keyboard.press('Escape')
+  await page.click('#mic')
+  await page.evaluate((t) => mic.say(t, true), other)
+  assert.equal(await count(), 0)
+  assert.equal(await page.locator('#surface').getByLabel('동네', { exact: true }).inputValue(), '')
+  assert.ok(!(await page.textContent('#surface')).includes('다른 기록'))
   assert.deepEqual(errors, [])
   console.log('Verified the live speech timing panel for early, model and silent turns')
 } finally {

@@ -7,9 +7,10 @@ import { isName } from './expr.js'
 
 const known = new Set(vocab)
 const operations = new Set(['avg', 'sum', 'max', 'min', 'rate', 'count'])
-const link = /별|마다|어느|어떤|에 따|각\s|\b(?:by|per|each|every|across|among|which|between)\b/i
+const link =
+  /별|마다|어느|어떤|누가|누구의|에 따|각\s|\b(?:by|per|each|every|different|across|among|which|between|who)\b/i
 const forbidden =
-  /[\d:()[\]{}~$₩/\\]|조건|이상|미만|이하|초과|제외|예측|검색|환율|날씨|환전|현재|실시간|확률|중앙값|목표|표준편차|줄이고|고 싶지|총 얼마|하루에|나눠|가격이 더|싼지|\b(?:health|heart rate|exchange|current|weather|predict|probability|odds|fetch|bank|best price|cheaper|budget|under|less than|more than|median|range|variance|deviation|over|today|except|exclude|convert|percentage of|currency|historical|online|random|save up)\b/i
+  /[\d:()[\]{}~$₩/\\]|조건|금리|수익률|증가율|감소율|비중|이자율|성장률|할인율|변화율|세율|이상|미만|이하|초과|제외|예측|검색|환율|날씨|환전|현재|실시간|확률|중앙값|목표|표준편차|줄이고|고 싶지|총 얼마|하루에|나눠|가격이 더|싼지|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|top|web|live|online|interest rate|hourly rate|growth rate|cheapest|health|heart rate|exchange|current|weather|predict|probability|odds|fetch|bank|best (?:price|value|deal)|per (?:person|head|share)|between .+ and |cheaper|budget|under|less than|more than|median|range|variance|deviation|over|today|except|exclude|convert|percentage of|currency|historical|random|save up)\b/i
 
 function fields(text, tokens, path) {
   const slots = []
@@ -18,12 +19,37 @@ function fields(text, tokens, path) {
     if (!role) continue
     const start = i
     while (path[i + 1] === role + 1) i++
-    const raw = text.slice(tokens[start].start, tokens[i].end).trim().replace(/\s+/g, ' ')
+    // Some English nouns are also verbs. At the end of a measurement
+    // phrase, a nominal suffix belongs to that field ("power use").
+    let end = tokens[i].end
+    if (
+      role === 3 &&
+      !path[i + 1] &&
+      /^(?:use|change|cost|level|amount|time|score)$/.test(tokens[i + 1]?.word) &&
+      (!tokens[i + 2] ||
+        ['group', 'plus'].includes(tokens[i + 2].cue) ||
+        tokens[i + 2].word === ',')
+    )
+      end = tokens[i + 1].end
+    // A final syllable can be either a Korean particle or part of the
+    // noun. In front of another particle, or at a bare noun ending, keep
+    // ambiguous measurement suffixes with their stem.
+    const tail = text.slice(end)
+    if (
+      role === 3 &&
+      /[가-힣]/.test(text[end - 1]) &&
+      (/^[량액용치료비점금질값성간](?=[이가은는을를와과의]|[^가-힣]|$)/u.test(tail) ||
+        /^[이도](?=[가의는를와](?:[^가-힣]|$))/u.test(tail) ||
+        /^도[.,?!]?$/.test(tail) ||
+        (/^이[.,?!]?$/.test(tail) && /[길높깊넓차벌굵먹]/.test(text[end - 1])))
+    )
+      end++
+    const raw = text.slice(tokens[start].start, end).trim().replace(/\s+/g, ' ')
     // A label is copied only as a name. Do not let markup or reserved
     // words cross the code boundary. Reject overlong or uncertain spans.
     if (
       !/^[a-zA-Z가-힣 ]{1,28}$/.test(raw) ||
-      /\b(?:the|and|than|of|with|from|for|which|who|we|you|what|when|is|are|how|can|could|my|their|has|have|by|at|in|most|about|please)\b/i.test(
+      /\b(?:a|an|the|am|us|comes|often|and|than|of|with|from|for|which|who|we|you|what|when|is|are|how|can|could|my|their|has|have|by|at|in|most|about|please)\b/i.test(
         raw
       ) ||
       /^(?:를|을|의|제일|가장|각|싶어|얼마|중에|중|어느|어떤|알고|있을까|비교|비교해|알려|얼마나)$/.test(
@@ -44,6 +70,22 @@ function fields(text, tokens, path) {
 function extract(text) {
   if (!link.test(text) || forbidden.test(text) || text.length > 160) return null
   const ko = /[가-힣]/.test(text)
+  // Keep the whole utterance for the title and safety checks. Strip
+  // conversational framing only before an explicit question word.
+  if (ko)
+    text = text
+      .replace(
+        /^.*?(?:할 때|했을 때|할때|라면|할 때마다|에서|다면|으로|는데|하고 나서)[, ]+(?=어느|어떤|누가|누구의)/u,
+        ''
+      )
+      .replace(/([가-힣])\s+별(?:로)?[.]?\s+/g, (_, left) => left + '별 ')
+      .replace(/\s*(별로|마다|별)\.\s+/g, '$1 ')
+  const person = /^누가\s|^누구의\s|^who\s/i.test(text)
+  if (person)
+    text = text
+      .replace(/^누가\s+/, '어느 이름이 ')
+      .replace(/^누구의\s+/, '어느 이름의 ')
+      .replace(/^who\s+/i, 'which name ')
   const tokens = lex(text)
   if (!tokens.length || tokens.length > 100) return null
   const path = decode(observations(tokens, known), weights)
@@ -60,7 +102,10 @@ function extract(text) {
   if (high && low) return null
   const rank = high ? 'high' : low ? 'low' : null
   if (rank && values.length > 1) return null
-  const group = cues.includes('group') || /에 따|각\s|\beach\b/i.test(text)
+  if (values.some((v) => /(?:해줘|해져|궁금|싶은|싶어)$/.test(v.label))) return null
+  const group =
+    cues.includes('group') ||
+    /에 따|각\s|\beach\b|\bdifferent [a-z ]{1,38} (?:have|show) different\b/i.test(text)
   if (!group && !(rank && cues.includes('which'))) return null
   if (cues.includes('which') && !rank) return null
   // A single scalar comparison or a conversion rate often contains "per".
@@ -69,33 +114,49 @@ function extract(text) {
   if (
     !explicit &&
     !rank &&
-    !/비교|다른|다를|차이|달라|얼마나 썼|\b(?:vary|differ|compare)\b/i.test(text)
+    !/비교|다른|다를|차이|달라|얼마나 (?:썼|모았|받았|사용|보냈|들었)|\b(?:vary|differ|compare)\b/i.test(
+      text
+    )
   )
     return null
-  if (!explicit && /\bper\b/i.test(text)) return null
+  if (!explicit && /\b(?:per|between)\b/i.test(text)) return null
+  const implicitCount =
+    person && !explicit && /(?:을|를)\s*(?:제일|가장)\s*(?:많이|적게)\s*(?:했|한|하)/.test(text)
   for (let i = 0; i < tokens.length; i++) {
     const { cue } = tokens[i]
     if (!operations.has(cue)) continue
     // Attach within the same phrase, before or after a noun. A second
     // reduction of the same input can be written by repeating its name.
-    const candidates = values.filter((s) => {
-      const a = Math.min(i, s.end),
-        b = Math.max(i, s.start)
-      return (
-        b - a <= 5 &&
-        !tokens
-          .slice(a + 1, b)
-          .some(
-            (t, j) => path[a + j + 1] || t.word === ',' || t.cue === 'plus' || t.cue === 'group'
-          )
-      )
-    })
+    const candidates =
+      cue === 'count' && values.length === 1
+        ? values
+        : values.filter((s) => {
+            const a = Math.min(i, s.end),
+              b = Math.max(i, s.start)
+            return (
+              b - a <= 5 &&
+              !tokens
+                .slice(a + 1, b)
+                .some(
+                  (t, j) =>
+                    path[a + j + 1] || t.word === ',' || t.cue === 'plus' || t.cue === 'group'
+                )
+            )
+          })
     if (candidates.length !== 1 || candidates[0].op) return null
     candidates[0].op = cue === 'avg' ? 'mean' : cue
   }
   const used = new Map()
   for (const v of values) {
-    v.op ??= 'sum'
+    // Unknown measures support an editable calculation. Prefer a mean
+    // for an intensive measurement and a sum for accumulated quantities.
+    v.op ??= implicitCount
+      ? 'count'
+      : /시간|기간|온도|점수|무게|거리|길이|크기|가격|연비|품질|달성도|밀도|속도|평점|압력|\b(?:value|score|speed|quality|size|time|length|rating|weight|pressure|rent|height|mileage|duration|temperature|price)\b/i.test(
+            v.label
+          )
+        ? 'mean'
+        : 'sum'
     const prior = used.get(v.name) ?? new Set()
     if (
       prior.has(v.op) ||
@@ -105,7 +166,7 @@ function extract(text) {
     prior.add(v.op)
     used.set(v.name, prior)
   }
-  return { ko, keys, values, rank }
+  return { ko, keys, values, rank, optional: !explicit && !implicitCount && values.length === 1 }
 }
 
 const operationsKo = {
@@ -124,7 +185,7 @@ const operationsEn = {
   count: 'Count',
   rate: 'Rate %',
 }
-function compile({ ko, keys, values, rank }) {
+function compile({ ko, keys, values, rank, optional }) {
   const tr = (a, b) => (ko ? a : b)
   const lines = []
   const line = (s) => lines.push(s)
@@ -134,12 +195,23 @@ function compile({ ko, keys, values, rank }) {
   const headers = keys.map((k) => k.label)
   const checks = ['len(_records)<100']
   const record = []
+  if (values.some((v) => v.op === 'rate'))
+    line(
+      'section ' +
+        tr(
+          '한 건씩 기록하세요. 해당하면 체크해 주세요.',
+          'One row per attempt. Check if applicable.'
+        )
+    )
   for (const key of names) {
     line('text ' + key + ' = ""')
     checks.push('len(trim(' + key + '))>0 && len(trim(' + key + '))<=40')
     record.push('trim(' + key + ')')
   }
   const expressions = keys.map((_, i) => 'it[0][' + i + ']')
+  const modes = optional ? [...new Set([values[0].op, 'sum', 'mean', 'min', 'max'])] : []
+  const choice = tr('집계', 'Calculation')
+  const captions = ko ? operationsKo : operationsEn
   const hasCount = values.some((v) => v.op === 'count')
   if (!hasCount) {
     headers.push(tr('기록 수', 'Rows'))
@@ -147,7 +219,9 @@ function compile({ ko, keys, values, rank }) {
   }
   const axis = expressions.length
   for (const { op, name, label } of values) {
-    headers.push(ko ? label + ' ' + operationsKo[op] : operationsEn[op] + ' · ' + label)
+    headers.push(
+      optional ? label : ko ? label + ' ' + operationsKo[op] : operationsEn[op] + ' · ' + label
+    )
     if (op === 'count') {
       expressions.push('len(it)')
       continue
@@ -165,7 +239,22 @@ function compile({ ko, keys, values, rank }) {
     }
     const sample = 'map(it,it[' + fields.get(name) + '])'
     const aggregate = op === 'rate' ? '100*mean(' + sample + ')' : op + '(' + sample + ')'
-    expressions.push(aggregate)
+    if (optional) {
+      if (name === choice || names.includes(choice)) return null
+      line('choice ' + choice + ' = ' + JSON.stringify(modes.map((m) => captions[m])))
+      expressions.push(
+        modes
+          .map(
+            (m, i) =>
+              (i === modes.length - 1 ? '' : choice + '=="' + captions[m] + '"?') +
+              m +
+              '(' +
+              sample +
+              ')'
+          )
+          .join(':')
+      )
+    } else expressions.push(aggregate)
   }
   line('state _records = []')
   const label =
@@ -238,9 +327,31 @@ export function question(text) {
     ...values.map((v) => v.op + ':' + v.name),
   ]
   if (rank) labels.push(rank)
+  const lines = compile(analysis)
+  if (!lines) return null
   return {
-    lines: compile(analysis),
-    confidence: 0.9,
+    lines,
+    // Routing priority for a guarded interim, not a probability.
+    confidence: analysis.optional ? 0.78 : 0.9,
     options: { bindings: new Set(), flags: new Set(labels), equations: new Map() },
   }
+}
+
+// While speaking, an unclosed noun can still turn into a different
+// measurement. This guard never delays a submitted text or final ASR result.
+export function questionReady(text, features) {
+  if (!features.includes('groupBy')) {
+    const grouping =
+      /별(?:로)?(?=[ .]|$)|마다.*(?:합계|평균|최고|최저)|(?:누가|어느|어떤).*(?:가장|제일|평균)/.test(
+        text
+      )
+    return !(grouping && features.includes('amount') && !features.includes('target'))
+  }
+  if (/(?:와|과|이랑|하고|그리고|또는|또|별로|마다|,|\band)$/i.test(text)) return false
+  if (/누가.*(?:제일|가장)\s*(?:많이|적게)$/.test(text)) return false
+  if (!/[가-힣]/.test(text)) return true
+  const words = text.replace(/\s/g, '')
+  return !features.some(
+    (t) => t.includes(':') && words.endsWith(t.split(':')[1].replaceAll('_', ''))
+  )
 }
