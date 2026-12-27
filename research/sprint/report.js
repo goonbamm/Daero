@@ -9,6 +9,7 @@ import { join } from 'node:path'
 const original = '991ddb78862658adc5da5d58a377e471b15854c8c0ede434b49f0e209f4f69d6'
 const reserve = 'e3f5f7a2874e450ba0a9d79f6cb823129d0bca83767721321b48f52867e6faa8'
 const third = '13116ef6adf171d026e50c199e4769accc452686430d6c12aa51d47bfa43612b'
+const fourth = '7899fdfec2c88aeafeef3b8487d9208000b822e08de1ada3beaba94ae198579a'
 const prior = ['newgear', 'archive', 'marathon', 'buddy', 'outing', 'booth']
 const everyday = {
   basic: ['newgear', 'studio', 'archive', 'marathon', 'buddy', 'bags', 'outing', 'booth'],
@@ -271,7 +272,7 @@ export function loadRuns(args = []) {
     .map((arg) => arg.replace(/\.json$/, ''))
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
   const dev = corpus(read('../goals/everyday.jsonl'))
-  const blind = corpus(read('holdout.jsonl'), sha?.slice(9) ?? third)
+  const blind = corpus(read('holdout.jsonl'), sha?.slice(9) ?? fourth)
   const runs = []
   let version
   for (const [set, names] of [
@@ -281,6 +282,7 @@ export function loadRuns(args = []) {
       : [
           [corpus(read('retired.jsonl'), original), ['retired-before', 'retired-run2']],
           [corpus(read('second.jsonl'), reserve), ['second-before', 'second-run3']],
+          [corpus(read('third.jsonl'), third), ['third-before', 'third-run4']],
         ]),
     [blind, ['blind-before', 'blind-after']],
   ]) {

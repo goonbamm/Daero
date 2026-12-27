@@ -100,3 +100,22 @@ test('calculate a per-unit value from a total with explicit units', () => {
   rate({ 총_가격_원: 27000, 총_수량_개: 12 }, /개당/, 2250)
   rate({ 총_수량_개: 0 }, /개당/, '—')
 })
+
+test('use consistent time, storage and measurement scales', () => {
+  const storage = solve('남은 저장공간에 사진을 몇 장 넣을 수 있을까?', 'data')
+  storage({ 남은_공간_GB: 4, 사진_한장_MB: 3 }, /저장 가능/, 1333)
+  const time = solve('파일을 다운로드하는 데 몇 분 걸릴까?', 'data')
+  time({ 파일_용량_MB: 180, 초당_전송량_MB: 2 }, /분/, 1.5)
+  const charge = solve('배터리 잔량으로 얼마나 오래 쓸 수 있어?', 'energy')
+  charge({ 배터리_용량_Wh: 60, 현재_잔량_퍼센트: 50, 소비_전력_W: 12 }, /사용 시간/, 2.5)
+  charge({ 소비_전력_W: 0 }, /시간/, '—')
+  const index = solve('키랑 몸무게로 체질량지수 알고 싶어', 'index')
+  index({ 키_cm: 160, 몸무게_kg: 64 }, /BMI/, 25)
+})
+test('distinguish absence from attendance, and account for prior progress', () => {
+  const absent = solve('학급에서 결석률이 궁금해', 'ratio')
+  absent({ 전체_학생수: 32, 결석_인원: 4 }, /결석/, 12.5)
+  absent({ 결석_인원: 33 }, /결석/, '—')
+  const pace = solve('이미 읽은 페이지를 빼고, 매일 읽으면 며칠 걸릴까?', 'pace')
+  pace({ 전체_페이지_쪽: 253, 이미_읽은_쪽수_쪽: 50, 하루_독서량_쪽: 20 }, /일수/, 11)
+})

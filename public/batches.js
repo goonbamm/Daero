@@ -18,7 +18,7 @@ const singular = new RegExp('한\\s*' + units + '\\s*(?=당|에|마다|기준|�
 const amount = new RegExp(
   '(?:다섯|여섯|일곱|여덟|아홉|두|세|네|열|스무|스물|서른|마흔|(?:^|[^가-힣])(?:한|[일이삼사오육칠팔구십백천만]+))\\s*(?:' +
     units +
-    '|리터|그램|미터|시간|킬로|종류|가지)'
+    '|리터|그램|미터|시간|킬로|종류|가지|끼|kg|ml|g)'
 )
 
 function calculator(kind) {
@@ -49,14 +49,16 @@ function calculator(kind) {
 
 function measure(s) {
   if (/밀리리터|ml/.test(s)) return 'mL'
+  if (/킬로그램|키로그램|kg/.test(s)) return 'kg'
+  if (/그램|몇g|g씩/.test(s)) return 'g'
+  if (/몇l|l씩/.test(s)) return 'L'
   if (
     /리터|용량|음료|주스|우유|생수|액체|기름|(?<!선|화|동|식|사|작|내|산)물(?:을|이|만|의|로|통)/.test(
       s
     )
   )
     return 'L'
-  if (/킬로그램|키로그램|kg/.test(s)) return 'kg'
-  if (/그램|밀가루|반죽|원두|사료|쌀|무게|중량/.test(s)) return 'g'
+  if (/밀가루|반죽|원두|사료|쌀|무게|중량/.test(s)) return 'g'
   if (/센티미터|cm/.test(s)) return 'cm'
   if (/미터|길이|원단|천을|리본|끈을|목재|철사|테이프/.test(s)) return 'm'
   return null
@@ -128,6 +130,92 @@ function printing(s) {
   const total = copies ? sheets + '*' + field('인쇄_부수', 4) : sheets
   show('필요한 용지 · 장', total)
   return finish((duplex ? '양면' : '단면') + ' 인쇄 기준 · 각 부의 마지막 장은 올림')
+}
+
+function batches(amount, size, whole, roundDown) {
+  const ratio = '(' + amount + ')/(' + size + ')'
+  return (roundDown ? 'floor' : 'ceil') + '(' + (whole ? ratio : 'round(' + ratio + ',8)') + ')'
+}
+
+// A rate may describe an entire day or just one use. Only expand it
+// into multiple uses when the speaker supplies a per-use scope.
+function consumption(s) {
+  const session =
+    /매번|매회|매끼|한끼|끼니마다|식사마다|끼당|끼에|끼니당|회당|번당|한번에|할때마다|줄때마다|먹을때마다|쓸때마다|급여횟수|사용횟수|한번분량|한번먹/.test(
+      s
+    )
+  const daily = /하루|매일|날마다|일일|일당|하루치|매끼/.test(s)
+  const span = /여행|캠핑|출장|기간|일수|일정|휴가|숙박|합숙|며칠동안|여러날|여러일/.test(s)
+  const duration = /며칠(?!동안|간|치|분)|몇일(?!동안|간|치|분)|얼마나오래/.test(s)
+  if (
+    !(session || daily || span) ||
+    /몇명|몇마리|얼마씩|몇[가-힣]{1,3}씩|[주달]말|공부|문제집|독서|페이지|생산|조립|포장무게|인쇄|목표|작업량/.test(
+      s
+    )
+  )
+    return null
+  const mass = measure(s)
+  const supplies =
+    /소모|소비|먹|마시|마실|사료|끼니|식량|급여량|물통|생수|원두|기저귀|물티슈|세제|샴푸|소모품|간식|식재료|사용량|챙겨|챙길/.test(
+      s
+    )
+  if (!supplies && !(mass && /필요|준비|사용|챙|쓸|쓰/.test(s))) return null
+  if (!duration && !/필요|준비|사야|구입|챙|얼마|총|사용량|소모량|주문|가져|몇|합계/.test(s))
+    return null
+  const askUnit = s.match(ask)?.[1]
+  if (askUnit && /^(?:회|번|사람|명|마리|팀|조|그룹|대)$/.test(askUnit)) return null
+  const pack =
+    askUnit && packageName.test(askUnit) && (mass || /[장개알]씩|당개수|당수량/.test(s))
+      ? askUnit
+      : null
+  const counted = s.match(/(장|개|알|잔|컵|병|포|팩)씩/)?.[1]
+  const unit = (pack ? null : askUnit) ?? counted ?? mass ?? (/기저귀|물티슈/.test(s) ? '장' : '개')
+  const whole = unit !== mass
+  const dayOnly =
+    !span &&
+    !duration &&
+    /하루(?:에|동안|치|분|전체)?(?:총|모두|필요|얼마|몇|사용량|소비량|먹는양)|일일총/.test(s)
+  const perPerson = /인당|명당|사람당|한명에|한사람에|인원수/.test(s)
+  const perPet = /마리당|한마리에|마릿수|여러마리/.test(s)
+  const extra = /여유분|여분|예비분|추가분|여유있게|넉넉하게|비상용/.test(s)
+  if (dayOnly && !session && !perPerson && !perPet && !extra && !pack) return null
+  const { field, show, finish } = calculator(
+    duration ? 'capacity' : pack ? 'coverage' : 'consumption'
+  )
+  const quantity = (label, value, positive = false) =>
+    field(label + '_' + unit, value, positive, whole)
+  let rate = quantity(session ? '회당_사용량' : '하루당_사용량', 30, true)
+  const multiplyDays = !dayOnly && (span || duration || daily)
+  if (session) rate += '*' + field(multiplyDays || daily ? '하루_횟수' : '총_횟수', 3, true)
+  if (perPerson || perPet) rate += '*' + field(perPet ? '마릿수' : '인원', 2, true)
+  if (duration) {
+    const have = quantity('보유량', 500)
+    const days = batches(have, rate, whole, true)
+    show('사용 가능 기간 · 일', days)
+    show('하루 사용량 · ' + unit, rate)
+    show('남는 양 · ' + unit, have + '-' + days + '*' + rate)
+    return finish('하루 사용량이 일정한 경우 · 온전히 사용할 수 있는 날짜만 계산')
+  }
+  let total = rate
+  if (multiplyDays) total += '*' + field('일수', 4)
+  if (extra) total += '+' + quantity('여유분', 10)
+  show((dayOnly ? '하루 필요량' : '총 필요량') + ' · ' + unit, total)
+  if (multiplyDays && (session || perPerson || perPet)) show('하루 사용량 · ' + unit, rate)
+  if (/이미|보유량|사둔|남아있는|기존재고/.test(s)) {
+    total = 'max(0,' + total + '-' + quantity('보유량', 20) + ')'
+    show('추가 필요량 · ' + unit, total)
+  }
+  if (pack) {
+    const size = quantity(pack + '당_용량', 100, true)
+    const count = batches(total, size, whole, false)
+    show('필요 수량 · ' + pack, count)
+    show('남는 양 · ' + unit, count + '*' + size + '-(' + total + ')')
+  }
+  return finish(
+    (session ? '매번 같은 양을 사용' : '매일 같은 양을 사용') +
+      (extra ? ' · 여유분은 한 번만 추가' : '') +
+      (pack ? ' · 포장 수량은 올림' : '')
+  )
 }
 
 function plan(s) {
@@ -244,9 +332,7 @@ function plan(s) {
     if (stock && !capacity) amount = 'max(0,' + amount + '-' + quantity('이미_있는_수량', 3) + ')'
     let size = quantity((days ? '하루' : outer) + '당_' + (capacity ? '사용량' : '용량'), 6, true)
     if (consumer && capacity) size += '*' + field('인원', 3, true)
-    const ratio = '(' + amount + ')/(' + size + ')'
-    const count =
-      (capacity ? 'floor' : 'ceil') + '(' + (whole ? ratio : 'round(' + ratio + ',8)') + ')'
+    const count = batches(amount, size, whole, capacity)
     if (demand) show('필요량 · ' + inner, amount)
     show((capacity ? '최대 수량' : '필요 수량') + ' · ' + outer, count)
     const used = count + '*' + size
@@ -335,13 +421,16 @@ export function inferBatches(text) {
     .replace(/[\s,.!?。]/g, '')
     .replace(/갯수/g, '개수')
   if (
-    /[\d%₩$=<>{}[\]\x00-\x1f]|기록|순위|평균|비교|확률|가격|금액|이익|요금|정산|매출|예산|비용|단가|할인|원씩|원짜리|몇원|수수료|퍼센트|비율|농도|연비|전력|부피|넓이|가로|세로|면적|거리|속도|몇시간|몇분|몇초|기한|목표|달성|입력|목록|명단|매번|당번|돌아가|랜덤|무작위|투표|순서|시간표|말고|하지마|취소|삭제|지우|알림|서로다른|각각다른/.test(
+    /[\d%₩$=<>{}[\]\x00-\x1f]|기록|순위|평균|비교|확률|가격|금액|이익|요금|정산|매출|예산|비용|단가|할인|원씩|원짜리|몇원|수수료|퍼센트|비율|농도|연비|전력|부피|넓이|가로|세로|면적|거리|속도|몇시간|몇분|몇초|기한|목표|달성|입력|목록|명단|당번|돌아가|랜덤|무작위|투표|순서|시간표|말고|하지마|취소|삭제|지우|알림|서로다른|각각다른/.test(
       s
     )
   )
     return null
   if (/[\x00-\x1f]/.test(text)) return null
-  const unbound = text.replace(singular, ' ')
+  const unbound = text
+    .toLowerCase()
+    .replace(singular, ' ')
+    .replace(/한\s*끼(?:니)?\s*(?=에|당|마다|기준)/g, ' ')
   if (amount.test(unbound) || quantities(unbound).length) return null
   if (
     /기록|변화|분담금|나눠내|더치|회비|시급|수입|월급|용돈|저축|총액|거스름|지불|내야|결제|배달비|배송비|시간당|분당|초당|칼로리|열량|매주|매달|이자|주식|구간|최저|비교|반반|반씩|반으로|할인|작년|날짜|어제|추첨/.test(
@@ -351,5 +440,12 @@ export function inferBatches(text) {
     return null
   if (/인쇄|프린트|출력|복사/.test(s) && /페이지|쪽수|양면|단면|부수|매수|복사본/.test(s))
     return printing(s)
+  if (
+    /하루|매일|날마다|며칠|몇일/.test(s) &&
+    /공부|문제집|독서|페이지|읽어|읽을|저금|저축|외우|진도|생산|제작/.test(s)
+  )
+    return null
+  const use = consumption(s)
+  if (use || /매번/.test(s)) return use
   return weight(s) ?? balance(s) ?? plan(s)
 }

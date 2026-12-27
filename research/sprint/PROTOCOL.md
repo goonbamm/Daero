@@ -19,3 +19,7 @@ The candidate for the reserve set is `eac8893`. If that set is inspected and fur
 ## Next independent set
 
 The third validation attempt on `f676c8c` scored 2/4 applied and 1/4 novel. A separate evaluator authored a fourth set while that test was running, with access to past questions to avoid identical prompts. Final SHA-256 `7899fdfec2c88aeafeef3b8487d9208000b822e08de1ada3beaba94ae198579a`. Lock the fourth set before opening the third for development. Since generalization was the remaining hurdle, from attempt three on we run independent speech first, then the everyday regression gate on the identical code if it passes. Failed attempts remain visible.
+
+## Transfer reserve
+
+An additional author fixed SHA-256 `cd315b5f88e176e943f75dbdb6bb830dae7495ac5be9e906b25bf86bbf1792c8` before the fourth validation run. Only open this reserve if another development round becomes necessary. It covers a household cost, time, quantity and measurement in each group. Keep all eight and the same grading rules. A later passing set cannot erase any earlier failures. Report outcomes on all first attempts as well.

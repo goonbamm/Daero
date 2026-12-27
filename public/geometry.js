@@ -57,6 +57,8 @@ export function inferGeometry(text) {
   const s = text
     .replace(/[\s,.?!]/g, '')
     .replace(/사(?:가경|각경)/g, '사각형')
+    .replace(/[제째재]곱(?:미터|미터스|미타)/g, '제곱미터')
+    .replace(/(원|직사각형|정사각형|삼각형)의?너비가몇제곱/g, '$1의면적이몇제곱')
     .replace(/대각서(?:는|니|늘)/g, '대각선')
     .replace(/(?:사|4)다리(?:꼴|골|꼬리)/g, '사다리꼴')
   const metric = /센티|센치|cm/i.test(s) ? 'cm' : /밀리미터|mm/i.test(s) ? 'mm' : 'm'
@@ -123,7 +125,9 @@ export function inferGeometry(text) {
   const combine = remove || /합친|합계|합하|합치|더한|더하면/.test(s)
   if (combine !== (words.length === 2)) return null
   const perimeter = /[테태]두|둘레|원주|가장자리|울타리/.test(s)
-  const area = /넓이|면적|제곱미터|도배|덮|칠할|페인트|시공/.test(s.replaceAll('세제곱미터', ''))
+  const area = /넓이|면적|제곱|너비가얼마나넓|얼마나넓|도배|덮|칠할|페인트|시공/.test(
+    s.replaceAll('세제곱미터', '')
+  )
   const solid = litres || /기둥|원통|원뿔|육면체|부피|세제곱미터|용량/.test(s)
   const pump = /펌프|모터|유량/.test(s)
   const fill = /채우|채울|채워|채운|비우|비울|가득|배수/.test(s)

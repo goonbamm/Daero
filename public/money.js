@@ -38,7 +38,7 @@ const tax = /부가세|부가가치세|세금|세율|원천징수|소득세|세�
 const discount = /할인|세일/
 const freight = /배송비|배달비|택배비|운송비|배달료|배송료/
 const quantity = /판매량|판매수(?!수료)|수량|개수|갯수|팔린수|팔린개|판개|팔았|주식수|주수|장수/
-const split = /나눠|나누|각자|더치페이|균등|똑같이|한명당얼마|인당얼마/
+const split = /나눠|나누|각자|더치페이|균등|똑같이(?:분배|부담|정산)|한명당얼마|인당얼마/
 
 function commission(s, b, amount, sign) {
   if (!fee.test(s)) return amount
@@ -167,17 +167,29 @@ function exchange(s, b) {
   ].filter(([pattern]) => pattern.test(s))
   if (currencies.length !== 1 || /우대|시세|매매|관세|오늘|최신|지금|찾아|조회/.test(s)) return null
   const [, currency, example] = currencies[0]
+  // "달러로 결제" describes the source of a payment, but "달러로
+  // 바꿔" names the destination. A spoken purchase can contain both.
+  const paying = /결제|구매|직구|지불|내야|청구/.test(s)
+  const buying = /(?:달러|유로|엔화?|위안화?|파운드)(?:를|을)?(?:사면|살때|살수|바꿔받|받을)/.test(
+    s
+  )
+  const toWon =
+    /(?:원화|한화|한국돈|우리돈|원)(?:로|으로)(?:바꾸|바꿔|환전|환산|계산|얼마|따지)|몇원/.test(s)
   const fromWon =
-    /원화(?:를|로부터)|원(?:을|으로몇)|한화(?:를|로부터)|달러로|유로로|엔화?로|엔으로|위안으로|파운드로|몇달러/.test(
-      s
-    )
+    buying ||
+    (!toWon &&
+      !paying &&
+      /(?:원화|한국돈|한화|우리돈|원)(?:을|를|로부터)|달러로|유로로|엔화로|엔으로|위안으로|파운드로|몇달러/.test(
+        s
+      ))
   const rate = b.input(currency + '당_환율_원', example, '>0')
   const amount = fromWon
     ? b.won('환전_금액', 135000) + '/' + rate
     : b.input('금액_' + currency, 100) + '*' + rate
-  const paying = /결제|구매|직구|지불|내야|청구/.test(s)
   if (fee.test(s) && /고정수수료|정액/.test(s)) return null
-  let net = commission(s, b, amount, paying && !fromWon ? '+' : '-')
+  if (fromWon && (freight.test(s) || discount.test(s) || tax.test(s))) return null
+  let net = commission(s, b, markedDown(s, b, amount), paying && !fromWon ? '+' : '-')
+  if (tax.test(s)) net += '*(1+' + b.rate('세율') + ')'
   if (freight.test(s) && !fromWon) net += '+' + b.won('배송비', 3000)
   return b.result(
     'exchange',
@@ -189,23 +201,34 @@ function exchange(s, b) {
 }
 
 function interest(s, b) {
-  if (/적금|상환|대출|매달|매월|연금|중도|변동|일수|월복리/.test(s)) return null
+  if (
+    /적금|상환|대출|매달|매월|연금|중도|변동|월복리|금리가얼마|이자율이얼마|이율을구|몇퍼센트/.test(
+      s
+    )
+  )
+    return null
   const principal = b.won('원금', 1000000)
   const r = b.rate('연이율', 4, null)
-  const months = /개월|달동안|달간/.test(s)
-  const term = months ? b.count('기간_개월', 6) + '/12' : b.count('기간_년', 2)
+  const days = /일수|며칠간|날짜수|일단위/.test(s)
+  const months = /개월|달동안|달간|월단위/.test(s)
+  if (months && days) return null
+  const term = days
+    ? b.count('기간_일', 90) + '/365'
+    : months
+      ? b.count('기간_개월', 6) + '/12'
+      : b.count('기간_년', 2)
   const compound = /복리/.test(s)
-  if (months && compound) return null
+  if ((months || days) && compound) return null
   let earned = compound
     ? principal + '*(pow(1+' + r + ',' + term + ')-1)'
     : principal + '*' + r + '*' + term
   if (tax.test(s)) earned += '*(1-' + b.rate('이자_세율', 15.4) + ')'
-  const total = /원리금|합친|합계|이자까지|수령액|만기금액|총액|총얼마/.test(s)
+  const total = /원리금|합친|합쳐|합계|이자까지|수령액|만기금액|총액|총얼마|만기에?받/.test(s)
   return b.result(
     'interest',
     total ? '원리금 합계' : '이자',
     total ? principal + '+' + earned : earned,
-    (compound ? '연 복리' : '단리') + ' 기준 · 연이율과 이자 세율은 %'
+    (compound ? '연 복리' : days ? '365일 단리' : '단리') + ' 기준 · 연이율과 이자 세율은 %'
   )
 }
 
@@ -322,23 +345,60 @@ function pooled(s, b) {
   )
 }
 
+// Sum charges with a shared billing period before applying the duration.
+// One-time expenses stay outside the product and any subsequent split.
 function recurring(s, b) {
   const rent = /월세|월임대료/.test(s)
+  const monthly =
+    rent || /매달|달마다|매월|월마다|월요금|월정액|월이용료|월구독료|월회비|한달에/.test(s)
+  const daily = /매일|날마다|하루|일일요금|일일비용/.test(s)
+  const weekly = /매주|주마다|일주일에/.test(s)
+  if (+monthly + +daily + +weekly !== 1) return null
+  if (
+    /이자|이득|대신|구입|구매|몇달|몇개월|나을|위약|절약|환불|바꾸|몇주|인상|얼마씩|회수|저축|임금|월급|시급|매출|수익|제외한|남는돈/.test(
+      s
+    )
+  )
+    return null
+  const period = monthly ? '월' : daily ? '하루' : '주'
+  const span = monthly ? '개월' : daily ? '일수' : '주'
+  const charges = [
+    [/구독/, '구독료'],
+    [/관리비/, '관리비'],
+    [/공과금/, '공과금'],
+    [/통신비|휴대폰요금|핸드폰요금/, '통신비'],
+    [/교통비|(?<!주)차비|버스비/, '교통비'],
+    [/주차비|주차료/, '주차비'],
+    [/숙박비|숙소비/, '숙박비'],
+    [/(?<!간)식비|식대|밥값|식사비|점심값/, '식비'],
+    [/간식비|간식값/, '간식비'],
+    [/커피값|커피비/, '커피값'],
+    [/회비/, '회비'],
+    [/생활비/, '생활비'],
+  ].filter(([pattern]) => pattern.test(s))
+  if (
+    !rent &&
+    !charges.length &&
+    !/요금|비용|사용료|이용료|월정액|렌탈|할부|대여료|임대료|지출액/.test(s)
+  )
+    return null
+  const items = charges.map(([, key]) => b.won(period + '_' + key, 5000))
+  if (rent) items.unshift(b.won('월세', 500000))
+  if (!items.length) items.push(b.won(period + '_요금', 15000))
   const fixed = /가입비|설치비|초기비|보증금|등록비|입회비/.test(s)
-  if (!rent && !/매달|매월|월요금|월정액|월이용료|월구독료|월회비|한달에/.test(s)) return null
-  if (!/요금|비용|월세|구독|회비|사용료|이용료|월정액|렌탈|할부|대여료|임대료/.test(s)) return null
-  if (/이자|이득|대신|구입|구매|몇달|몇개월|나을|위약|절약|환불|바꾸/.test(s)) return null
-  const monthly = rent ? '월세' : /구독/.test(s) ? '월_구독료' : '월_요금'
-  let amount = b.won(monthly, rent ? 500000 : 15000)
-  if (/관리비/.test(s)) amount += '+' + b.won('월_관리비', 50000)
-  if (/공과금/.test(s)) amount += '+' + b.won('월_공과금', 20000)
-  if (/연간|일년|한해/.test(s)) amount = '(' + amount + ')*12'
-  else if (/기간|개월|달간|동안|총액|총비용|전체/.test(s) || (!rent && fixed))
-    amount = '(' + amount + ')*' + b.count('이용_개월', 6)
+  let amount = '(' + items.join('+') + ')'
+  if (monthly && /연간|일년|한해/.test(s)) amount += '*12'
+  else if (
+    /기간|개월|달간|동안|총액|총비용|전체|일수|주수|며칠간|여러날/.test(s) ||
+    (!rent && fixed)
+  )
+    amount += '*' + b.count('이용_' + span, daily ? 7 : 6)
+  amount = markedDown(s, b, amount)
+  if (tax.test(s)) amount += '*(1+' + b.rate('세율') + ')'
   if (/가입비|등록비|입회비/.test(s)) amount += '+' + b.won('가입비')
   if (/설치비|초기비/.test(s)) amount += '+' + b.won('설치비', 30000)
   if (/보증금/.test(s) && !/돌려|제외|뺀|빼/.test(s)) amount += '+' + b.won('보증금', 1000000)
-  return payable(s, b, 'recurring', amount, '월 비용을 합산하고 초기 비용은 한 번만 반영')
+  return payable(s, b, 'recurring', amount, period + ' 비용 합산 · 초기 비용은 한 번만 반영')
 }
 
 function checkout(s, b) {
@@ -443,13 +503,23 @@ export function inferMoney(text) {
   const bill = pooled(s, b) ?? usageBill(s, b)
   if (bill) return bill
   if (
-    !/얼마|계산|구하|구해|알고|궁금|보여|알려|받을|받나|내야|남을|실수령|총액|총비용|총매출|마진[률율]|수익[률율]|잔금/.test(
+    /환율|환전|환산|원화로|한국돈으로|우리돈으로/.test(s) &&
+    /환전|환산|바꾸|바꿔|결제|구매|가격|수수료|원화|한국돈|우리돈/.test(s)
+  )
+    return exchange(s, b)
+  if (/원금|예금/.test(s) && /금리|이자율|이율|복리|단리/.test(s)) return interest(s, b)
+  if (/기간|개월|달간|동안|일수|주수|여러날|며칠간|연간|초기비|가입비|설치비/.test(s)) {
+    const cost = recurring(s, budget())
+    if (cost) return cost
+  }
+  if (
+    !/얼마|계산|구하|구해|알고|궁금|보여|알려|받을|받나|내야|남을|실수령|총액|총비용|총매출|합쳐|합산|다합|모두합|총합|이익|순익|마진[률율]|수익[률율]|잔금/.test(
       s
     )
   )
     return null
   if (/환율|환전|원화|달러|엔화|유로|위안|파운드/.test(s)) return exchange(s, b)
-  if (/이자|금리|단리|복리|원리금/.test(s)) return interest(s, b)
+  if (/이자|금리|단리|복리|원리금|연이율/.test(s)) return interest(s, b)
   if (/급여|월급|연봉|시급|일당|일급|임금|알바비/.test(s)) return wages(s, b)
   return trade(s, b) ?? recurring(s, b) ?? checkout(s, b)
 }

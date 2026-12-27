@@ -70,3 +70,7 @@ test('decline ambiguous directions, units, quantities and out-of-scope goals', (
   ])
     assert.equal(inferMotion(goal), null, goal)
 })
+
+test('a fixed stop is not doubled with a return trip', () => {
+  scenario('편도 거리와 속도를 알면 휴식까지 합쳐 왕복 몇 분이 걸릴까?')([40, 80, 15], 75, /분/)
+})

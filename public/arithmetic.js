@@ -1,6 +1,7 @@
 // Make a small quantity graph from Korean evidence. All expressions are
 // composed from internal symbols. User text never becomes executable source.
 import { quantities } from './ground.js'
+import { conversion } from './conversion.js'
 
 function calculation(kind) {
   const fields = new Map()
@@ -291,8 +292,8 @@ function bill(s) {
 function pace(s) {
   const reading = /페이지|쪽수|몇쪽|장씩|책을|독서/.test(s)
   const production = /생산|제작|처리|작업|만들|포장|인쇄|출력/.test(s)
-  const learning = /공부|단어|문제집|학습|진도|외우/.test(s)
-  const saving = /목표금액|저금|저축|모으|모을/.test(s)
+  const learning = /공부|단어|문제집|학습|외우/.test(s)
+  const saving = /목표금액|저금|저축|모으|모을|모아|모았/.test(s)
   if (Number(reading) + Number(production) + Number(learning) + Number(saving) !== 1) return null
   if (
     /매번|기록|체크|표시|언제까지|달성률|나아|전력|함께|동시|수입|단축|이자|최대|쉬는|주말|이틀|반씩|몇명/.test(
@@ -320,27 +321,44 @@ function pace(s) {
   const fullLabel = reading ? '전체_페이지' : saving ? '목표_금액' : '전체_수량'
   const remaining = /남은|남아/.test(s)
   let amount = input((remaining ? '남은_분량' : fullLabel) + '_' + unit, saving ? 500000 : 150)
-  if (!remaining && /이미|지금까지|완료한|현재까지/.test(s))
-    amount += '-' + input((saving ? '현재_금액' : '완료한_분량') + '_' + unit, saving ? 10000 : 30)
+  if (
+    !remaining &&
+    /이미|지금까지|완료한|현재까지|중간까지|읽다가?말|읽은|해놓은|해둔|모아둔|모은돈|모았|진도|풀다가?말|푼문제/.test(
+      s
+    )
+  )
+    amount +=
+      '-' +
+      input(
+        (saving ? '현재_금액' : reading ? '이미_읽은_쪽수' : '완료한_분량') + '_' + unit,
+        saving ? 10000 : 30
+      )
   const scale = askTime
-    ? input(each + '당_분량_' + unit, saving ? 50000 : 20)
+    ? input(
+        each + (saving ? '_저축액_' : reading ? '_독서량_' : '당_분량_') + unit,
+        saving ? 50000 : 20
+      )
     : input('남은_기간_' + time, 7)
   const discrete = askTime ? !/시간|분/.test(time) : true
   return show(
-    askTime ? '필요한 기간 · ' + time : each + '당 필요량 · ' + unit,
+    askTime
+      ? (time === '일' ? '필요한 일수' : '필요한 기간') + ' · ' + time
+      : each + '당 필요량 · ' + unit,
     fraction('max(0,' + amount + ')', scale, discrete ? 'ceil' : null),
     '일정한 속도 기준' + (discrete ? ' · 소수점 올림' : '')
   )
 }
 
 function comparison(s) {
-  if (/기록|어느|매일|가장|누가|가격차|세금|퍼센트포인트/.test(s)) return null
+  if (/기록|어느|매일|가장|누가|가격차|세금|퍼센트포인트|남은양|완료한목록/.test(s)) return null
   const difference =
     /증가율|증감률|변화율|성장률|감소율|몇퍼센트(?:늘|줄|오르|올라|오른|올랐|떨어|내렸|증가|감소)|(?:작년|지난달|이전).*(?:올해|이번달|현재).*퍼센트/.test(
       s
     )
   const share =
-    /비율|차지|몇퍼센트|퍼센트인지|참석률|출석률|정답률|불량률|합격률|성공률|점유율/.test(s)
+    /비율|차지|몇퍼센트|퍼센트인지|참석률|결석률|출석률|실패율|오답률|할당률|승률|불참률|도달률|완료율|달성률|진행률|정답률|불량률|합격률|성공률|점유율/.test(
+      s
+    )
   if (!difference && !share) return null
   const { input, fraction, show, guards } = calculation('ratio')
   if (difference) {
@@ -370,6 +388,12 @@ function comparison(s) {
     )
   }
   const entities = [
+    [/결석|빠진학생|안온학생/, '전체_학생수', '결석_인원', '결석률'],
+    [/불참|안온사람/, '전체_인원', '불참_인원', '불참률'],
+    [/실패/, '시도_횟수', '실패_횟수', '실패율'],
+    [/승률|이긴/, '전체_경기수', '이긴_경기수', '승률'],
+    [/오답|틀린/, '전체_문제수', '오답_수', '오답률'],
+    [/완료|진행률/, '전체_수량', '완료한_수량', '진행률'],
     [/출석|참석|참여/, '전체_인원', '참석_인원', '참석률'],
     [/정답|맞힌|맞은문제/, '전체_문제_수', '정답_수', '정답률'],
     [/합격/, '응시자_수', '합격자_수', '합격률'],
@@ -502,6 +526,7 @@ export function inferArithmetic(text) {
   )
     return null
   return (
+    conversion(s, calculation) ??
     recovery(s) ??
     proportion(s) ??
     flow(s) ??

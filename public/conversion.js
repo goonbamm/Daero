@@ -1,0 +1,88 @@
+// Invert a single physical relation by its requested unit. Quantities
+// supplied in the utterance are handled separately by the grounded path.
+export function conversion(s, calculation) {
+  if (/절약|저렴|누진|월별|효율|손실|예약|이자|매출|목표금액|주문|평균|순위|비교|가장|기록/.test(s))
+    return null
+  if (/체질량지수|비엠아이|bmi/i.test(s)) {
+    if (/몇키로|몇킬로|몇센티|목표|정상|적정|예상/.test(s)) return null
+    const { input, fraction, show } = calculation('index')
+    const height = input('키_cm', 170, '>0')
+    return show(
+      '체질량지수 BMI · kg/m²',
+      fraction(input('몸무게_kg', 65) + '*10000', height + '*' + height),
+      '키는 cm, 체중은 kg · 지수만 계산'
+    )
+  }
+  if (
+    /배터리|보조전원|충전량/.test(s) &&
+    /몇시간|몇분|얼마나(?:오래|쓸|사용|걸|갈)|사용시간|몇번/.test(s)
+  ) {
+    if (/전압|전류|밀리암페어|전기차|암페어시|와트당|용량차이|전기요금/.test(s)) return null
+    const { input, fraction, show, guards } = calculation('energy')
+    const pct = /퍼센트|잔량|남은비율|남은전력|충전율/.test(s)
+    const recharge = /다시충전|충전하려면|충전하는데|완충|가득충전/.test(s)
+    const repeats = /몇번|몇회/.test(s)
+    if (repeats && !/충전/.test(s)) return null
+    let charge = input('배터리_용량_Wh', 60, '>0')
+    if (pct) {
+      const remaining = input('현재_잔량_퍼센트', 60)
+      guards.add(remaining + '<=100')
+      charge += '*(' + (recharge && !repeats ? '100-' : '') + remaining + ')/100'
+    }
+    if (repeats)
+      return show(
+        '완충 가능 횟수',
+        fraction(charge, input('한번_충전량_Wh', 15), 'floor'),
+        '충전 손실 제외 · 한 기기 기준'
+      )
+    const rate = input(recharge ? '충전_전력_W' : '소비_전력_W', 20)
+    const minute = /몇분/.test(s)
+    return show(
+      (recharge ? '충전' : '사용') + ' 시간 · ' + (minute ? '분' : '시간'),
+      fraction(charge, rate) + (minute ? '*60' : ''),
+      '전력은 일정하고 변환 손실이 없는 경우'
+    )
+  }
+  if (/파일|저장공간|데이터|사진용량|사진한장|동영상용량|메모리|다운로드|업로드/.test(s)) {
+    if (/화질|속도차|증가율|디스크사용률/.test(s)) return null
+    const { input, fraction, show, guards } = calculation('data')
+    const binary = /이진|키비|기가바이트가이진|gib|mib/i.test(s)
+    const base = binary ? 1024 : 1000
+    const note = binary ? 'GiB는 1024 MiB' : 'GB는 1000 MB'
+    const unit = binary ? 'MiB' : 'MB'
+    const store = binary ? 'GiB' : 'GB'
+    const single = /사진/.test(s) ? '사진_한장' : /동영상/.test(s) ? '영상_한편' : '파일_하나'
+    if (/전송|다운로드|업로드|받는|내려받/.test(s) && /걸릴|몇분|몇초|얼마나|시간/.test(s)) {
+      const large = /기가|gb/i.test(s)
+      const size = input('파일_용량_' + (large ? store : unit), 100)
+      const bits = /비트|mbps/i.test(s)
+      const per = input(bits ? '전송속도_Mbps' : '초당_전송량_' + unit, 10)
+      const mins = /몇분|분단위/.test(s)
+      if (bits && binary) return null
+      return show(
+        '전송 시간 · ' + (mins ? '분' : '초'),
+        fraction(size + '*' + (bits ? 8 : 1) + '*' + (large ? base : 1), per) + (mins ? '/60' : ''),
+        note + ' · 일정한 전송 속도'
+      )
+    }
+    if (/몇(?:개|장|편)|최대(?:수량|개수)/.test(s)) {
+      const available = input('남은_공간_' + store, 4)
+      const per = input(single + '_' + unit, 25)
+      return show(
+        '저장 가능 수량 · ' + (/사진/.test(s) ? '장' : '개'),
+        fraction(available + '*' + base, per, 'floor'),
+        note + ' · 각 파일의 크기가 같은 경우'
+      )
+    }
+    if (
+      /총|전체|몇기가|얼마나필요/.test(s) &&
+      /한장|한개|하나|개당|장당|파일당|개수|장수/.test(s)
+    ) {
+      const per = input(single + '_' + unit, 5)
+      const count = input('파일_개수', 200)
+      guards.add('floor(' + count + ')==' + count)
+      return show('총 용량 · ' + store, per + '*' + count + '/' + base, note)
+    }
+  }
+  return null
+}

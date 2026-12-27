@@ -114,6 +114,31 @@ function arity(text) {
 export function inferMotion(text) {
   if (typeof text !== 'string' || text.length > 320) return null
   const s = text.replace(/[\s,.?!。]/g, '')
+  // Solve one continuous journey with a possible stop. A repeated leg
+  // scales the variable time only. Do not average rates in this branch.
+  if (
+    !/\d|거리당|가속|몇시(?!간)|추월|중간속도|몇회|서로|구간|평균|속력차|분속|초속|비용|금액|기름|연비|제외/.test(
+      s
+    ) &&
+    /거리|편도|출발지/.test(s) &&
+    /시속|속력|속도/.test(s) &&
+    /몇분|몇시간|얼마나걸|걸릴|소요시간|걸리나|몇분이나/.test(s) &&
+    /왕복|쉬|휴식|정차|머무|체류/.test(s) &&
+    !/달랐|다르|각각|갈때|올때/.test(s) &&
+    !quantities(text).length
+  ) {
+    const round = /왕복/.test(s) && !/전체거리|왕복거리|총거리/.test(s)
+    const stop = /쉬|휴식|정차|머무|체류/.test(s)
+    const { field, result } = calculation(
+      'journey',
+      '속도는 km/h · 일정한 속도로 이동' + (stop ? ' · 전체 정지 시간을 한 번 합산' : '')
+    )
+    const km = field(round ? '편도_거리_km' : '거리_km', 20)
+    const speed = field('속도_kmh', 60)
+    const hours = km + (round ? '*2' : '') + '/' + speed
+    const wait = stop ? '+' + field('총_휴식시간_분', 15) + '/60' : ''
+    return duration(result, s, hours + wait)
+  }
   if (
     !/속도|속력|시속|거리|왕복|구간|마주|서로|양쪽|양끝|뒤쫓|따라잡|따라붙|추월|동시|함께|같이/.test(
       s

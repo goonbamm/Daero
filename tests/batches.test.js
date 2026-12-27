@@ -84,3 +84,39 @@ test('leave explicit amounts, assignments, activity logs and other domains alone
   ])
     assert.equal(inferBatches(request), null, request)
 })
+
+test('recurring use distinguishes a single session, a full day and a whole trip', () => {
+  for (const unit of ['그램', 'g']) {
+    const trip = calculator(
+      '매번 같은 양으로 주는 사료를 캠핑 갈 때 몇 ' + unit + ' 챙길까?',
+      'consumption'
+    )
+    assert.equal(trip({ 회당_사용량_g: 32.5, 하루_횟수: 3, 일수: 4 }, /총 필요량/), 390)
+    assert.equal(trip({}, /하루 사용량/), 97.5)
+    assert.equal(trip({ 하루_횟수: 1.5 }, /총 필요량/), '—')
+    assert.equal(trip({ 하루_횟수: 2, 일수: -1 }, /총 필요량/), '—')
+  }
+  const day = calculator('한 번에 먹는 사료로 하루 총 몇 그램이 필요할까?', 'consumption')
+  assert.equal(day({ 회당_사용량_g: 21, 하루_횟수: 4 }, /하루 필요량/), 84)
+  const reserve = calculator('매일 쓰는 기저귀는 여유분까지 여행에 몇 장 챙겨?', 'consumption')
+  assert.equal(reserve({ 하루당_사용량_장: 7, 여유분_장: 5, 일수: 4 }, /총 필요량/), 33)
+  assert.equal(reserve({ 하루당_사용량_장: 0.5 }, /총 필요량/), '—')
+})
+
+test('recurring consumption rounds only after combining the full daily rate', () => {
+  const supply = calculator('매끼 사료를 같은 양으로 먹으면 며칠 먹을 수 있지?', 'capacity')
+  assert.equal(supply({ 보유량_g: 452, 회당_사용량_g: 50, 하루_횟수: 3 }, /사용 가능/), 3)
+  assert.equal(supply({}, /남는/), 2)
+  assert.equal(supply({ 회당_사용량_g: 0 }, /사용 가능/), '—')
+  const pack = calculator('캠핑 동안 한 사람당 매일 마실 생수는 몇 병 사야 할까?', 'coverage')
+  assert.equal(pack({ 인원: 3, 하루당_사용량_L: 1.5, 일수: 3, 병당_용량_L: 2 }, /필요 수량/), 7)
+  assert.equal(pack({}, /남는/), 0.5)
+  assert.equal(pack({ 병당_용량_L: 0 }, /필요 수량/), '—')
+  for (const request of [
+    '매번 두 끼씩 먹고 여행에 사료 몇 g 챙겨?',
+    '매번 삼십 g 먹는 사료를 총 몇 그램 준비하지?',
+    '매번 운동 기록을 추가할래',
+    '남은 페이지를 하루에 몇 쪽씩 읽어야 할까?',
+  ])
+    assert.equal(inferBatches(request), null, request)
+})
