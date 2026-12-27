@@ -144,3 +144,11 @@ test('alternative journeys use differences of travel times with the same length'
   scenario('같은 코스에서 두 가지 속력으로 이동할 때 몇 초 차이 날까')([1, 10, 15], 120, /차이.*초/)
   scenario('같은 거리에서 걷는 속도랑 자전거 속도로 걸리는 시간 비교')([3, 5, 15], 24, /차이.*분/)
 })
+
+test('a remaining length may contain fractional kilometres', () => {
+  const text = '목표 시간과 지금까지 달린 시간, 남은 거리로 '
+  scenario(text + '필요한 페이스를 알려줘')([60, 25, 7.5], 35 / 7.5, /분\/km$/)
+  scenario(text + '평균 시속이 얼마나 되어야 할까')([60, 25, 7], 12, /km\/h$/)
+  scenario(text + '몇 초씩 뛰어야 할까')([45, 0, 10], 270, /초\/km$/)
+  scenario(text + '필요한 페이스를 알려줘')([45, 46, 2], null, /분\/km$/)
+})

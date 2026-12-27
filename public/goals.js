@@ -182,7 +182,12 @@ function infer(text, evidence = text, interim = false) {
     connect(equations, expressions)
     // A comparison belongs to its operand, not to a nearby unrelated word.
     if (weight('compare') < strongest * 0.9) flags.delete('compare')
-    return { options, confidence: strongest, lines: equationsFor(options) }
+    const lines = equationsFor(options)
+    if (ko && lines && equations.has('tip') && /달러|유로|엔화/.test(text)) {
+      const currency = text.match(/달러|유로|엔화/)[0]
+      lines.unshift('section 금액 단위는 ' + currency + ' · 비율은 %')
+    }
+    return { options, confidence: strongest, lines }
   }
   if (!flags.has('write')) return null
   if (flags.has('duration')) {

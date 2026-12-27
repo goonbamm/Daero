@@ -262,6 +262,35 @@ function pace(s) {
   return result('평균 페이스 · 분/km', minutes + '/(' + km + ')')
 }
 
+// Pace over a remaining length may use a fractional number of km. The
+// duration planner handles discrete units such as circuits and sections.
+function remainingDistance(s) {
+  if (!/목표시간|제한시간|완주시간|시간안에|시간내에/.test(s)) return null
+  if (!/남은거리|남은(?:킬로|키로|km)|잔여거리|거리가얼마나남/.test(s)) return null
+  if (!/경과|현재까지|지금까지|달린시간|뛴시간|걸린시간|지난시간|누적|소요된시간/.test(s))
+    return null
+  if (/바퀴|휴식|쉬는|구간수|구간당|왕복|배속|연비/.test(s)) return null
+  const speed = /시속|평균속력|평균속도|km\/h/.test(s)
+  const pace = /페이스|(?:킬로미터|키로미터|킬로|키로|km)당|몇분씩|몇초씩/.test(s)
+  if (speed && pace) return null
+  const { field, result } = calculation(
+    'remaining',
+    '목표 시간에서 경과 시간을 차감 · 남은 거리 기준'
+  )
+  const total = field('목표시간_분', 60)
+  const spent = field('경과시간_분', 25, '>=0')
+  const km = metres.test(s) ? '(' + field('남은_거리_m', 800) + '/1000)' : field('남은_거리_km', 5)
+  const available = '(' + total + '-' + spent + ')'
+  const valid = total + '>' + spent
+  if (speed) return result('필요한 평균 속도 · km/h', km + '*60/' + available, valid)
+  const seconds = /몇초|초단위/.test(s)
+  return result(
+    '필요한 페이스 · ' + (seconds ? '초' : '분') + '/km',
+    available + (seconds ? '*60' : '') + '/' + km,
+    valid
+  )
+}
+
 // A leg can be specified by its speed and either time or distance.
 // Equal-weight legs share a symbolic unit, so no arbitrary distance or
 // duration is needed to calculate their average speed.
@@ -362,6 +391,10 @@ export function inferMotion(text) {
     /\d|(?:두|세|네|다섯|여섯|일곱|여덟|아홉|열|십|백|천)\s*(?:번|회|바퀴|걸음|미터|킬로|키로|분|초|시간|km)|시속\s*[영일이삼사오육칠팔구십백천만]+(?:\s*(?:킬로|키로|으로|로)|$)/i.test(
       normalized
     )
+  if (!explicit && /남은|잔여|거리.*남/.test(s) && !quantities(normalized).length) {
+    const remaining = remainingDistance(s)
+    if (remaining) return remaining
+  }
   if (!explicit && /시속|속도|속력|분속|초속|페이스/.test(s) && arity(normalized) === 2) {
     const comparison = compareTimes(s)
     if (comparison) return comparison

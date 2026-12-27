@@ -192,3 +192,33 @@ test('periodic events count gaps and include the first event only when stated', 
   scenario('시작하자마자 찍고 몇 초 간격으로 몇 분 동안 사진 몇 장 찍을까')([1, 15], 5, /횟수/)
   scenario('몇 분 동안 몇 초 간격으로 측정하면 총 몇 번이야')([1, 15], 4, /횟수/)
 })
+
+test('equal sequential turns multiply participants by the time for each turn', () => {
+  const early = '다들 발표 시간이 똑같아. 발표자 수랑 한 사람당 몇 분인지'
+  scenario(early)([4, 3.5], 14, /시간.*분$/)
+  scenario(early + ' 알면 발표만 총 몇 분 걸려?')([12, 6.5], 78, /시간.*분$/)
+  scenario('지원자들이 한 명씩 면접을 보면 한 명당 몇 분인지로 총 몇 시간인지 궁금해')(
+    [12, 10],
+    2,
+    /시간$/
+  )
+  scenario('각자 발언 시간이 같고 사람당 몇 초인지 알면 총 몇 분인가')([8, 45], 6, /분$/)
+  scenario('한 팀당 발표 시간이 같으면 전부 몇 분 걸릴까')([6, 3], 18, /분$/)
+  scenario('제한 시간 안에 한 사람당 몇 분씩 발표해야 할까')([5, 20], 4, /명당.*분$/)
+  assert.equal(inferDurations('면접자마다 시간이 다른데 총 몇 분 걸릴까'), null)
+})
+
+test('deduct elapsed time before dividing over the remaining discrete units', () => {
+  const prefix = '목표 시간이랑 지금까지 뛴 시간, 남은 바퀴 수'
+  const laps = scenario(prefix + '를 보면 한 바퀴에 평균 몇 분씩 뛰어야 딱 맞아?')
+  scenario(prefix)([45, 21, 4], 6, /바퀴당.*분$/)
+  laps([38, 15.5, 5], 4.5, /바퀴당.*분$/)
+  laps([30, 30, 1], '—', /바퀴당/)
+  laps([30, 20, 0], '—', /바퀴당/)
+  laps([30, 20, 2.5], '—', /바퀴당/)
+  scenario('제한 시간과 경과 시간으로 남은 문제당 몇 초씩 배분할까')(
+    [60, 45, 20],
+    45,
+    /문제당.*초$/
+  )
+})

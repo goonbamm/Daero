@@ -191,3 +191,34 @@ test('count individual parts before purchasing whole packages', () => {
     assert.equal(order({ 팩당_손잡이: 5, 서랍장당_서랍: -1 }, /총 필요량/), '—')
   }
 })
+
+test('equal measured shares keep fractional units and use the recipient count', () => {
+  for (const unit of ['밀리리터', 'mL', '미리리터']) {
+    const tea = calculator(
+      '차가 몇 ' + unit + '인지와 컵이 몇 개인지 알아. 나눠 따르면 한 컵에 몇 ' + unit + '씩이지?',
+      'share'
+    )
+    assert.equal(tea({ 전체_분량_mL: 997, 컵_수: 4 }, /컵당 분량/), 249.25)
+    assert.equal(tea({ 컵_수: 0 }, /컵당 분량/), '—')
+    assert.equal(tea({ 컵_수: 2.5 }, /컵당 분량/), '—')
+    assert.equal(tea({ 전체_분량_mL: -20, 컵_수: 3 }, /컵당 분량/), '—')
+  }
+  const bottles = calculator('전체 리터 수를 여러 병에 균등하게 나눠 담으면 병당 몇 ml야?', 'share')
+  assert.equal(bottles({ 전체_분량_L: 2.5, 병_수: 4 }, /병당/), 625)
+  const rice = calculator('쌀을 그릇에 똑같이 나누면 한 그릇에 몇 그램씩이지?', 'share')
+  assert.equal(rice({ 전체_분량_g: 705, 그릇_수: 2 }, /그릇당/), 352.5)
+})
+
+test('when only full packages are sold, report the unused part of the purchase', () => {
+  const order = calculator(
+    '스티커를 팩으로만 살 수 있어. 필요한 장수와 한 팩에 든 장수로 몇 장이 남을까?',
+    'coverage'
+  )
+  assert.equal(order({ 필요량_장: 29, 팩당_용량_장: 8 }, /남는/), 3)
+  assert.equal(order({}, /구매 수량/), 4)
+  assert.equal(order({ 필요량_장: 32 }, /남는/), 0)
+  assert.equal(order({ 필요량_장: 0 }, /구매 수량/), 0)
+  assert.equal(order({ 팩당_용량_장: 0 }, /남는/), '—')
+  const bean = calculator('원두를 봉지 단위로 사면 필요량을 쓰고 몇 그램 남을까?', 'coverage')
+  assert.equal(bean({ 필요량_g: 160.5, 봉지당_용량_g: 100 }, /남는/), 39.5)
+})

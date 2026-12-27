@@ -270,10 +270,12 @@ export function plan(input, previous = [], recipes = presets, interim = false) {
   // A count can also be an operand of a larger calculation.
   if (
     known?.length === 1 &&
-    known[0].type === 'counter' &&
+    ['counter', 'split'].includes(known[0].type) &&
     !recipes.has(normalizeAlias(input)) &&
-    !/카운터|카운팅|계수기/.test(input) &&
-    /평균|왕복|거리|소요|단가|이동|입장료|총량|가격|비용|요금|값이|얼마꼴/.test(input)
+    !/카운터|카운팅|계수기|나눗셈|나누기|더치페이\s*계산기/.test(input) &&
+    /평균|왕복|거리|소요|단가|이동|입장료|총량|가격|비용|요금|값이|얼마꼴|배송비|배달비|회비|식비|교통비|시간|몇\s*분|몇\s*번|몇\s*개|리터|잔액/.test(
+      input
+    )
   ) {
     const calculation = proposeGoal(input, interim)
     if (

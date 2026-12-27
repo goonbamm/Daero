@@ -48,7 +48,7 @@ function calculator(kind) {
 }
 
 function measure(s) {
-  if (/밀리리터|ml/.test(s)) return 'mL'
+  if (/밀리리터|ml|㎖|cc/.test(s)) return 'mL'
   if (/킬로그램|키로그램|kg/.test(s)) return 'kg'
   if (/그램|몇g|g씩/.test(s)) return 'g'
   if (/몇l|l씩/.test(s)) return 'L'
@@ -347,8 +347,63 @@ function namedCounts(text, s) {
   )
 }
 
+// A question such as "the number of cups ... how many mL in each?"
+// contains two counters. The last one asks for the continuous share,
+// while the earlier cup count is an editable whole-number divisor.
+const vessels = '물병|물통|용기|그릇|수통|컵|잔|병|통|봉지|팩|캔|접시|공기'
+const perVessel = new RegExp('(?:한|각)?(' + vessels + ')(?:당|마다|에|에는|은|는|의)')
+const vesselName = new RegExp(vessels)
+function measuredShare(s) {
+  if (
+    !/나누|나눠|나눌|배분|분배|분할|공평|동일|균등|똑같|고르게|소분|따르|따라|부어/.test(s) ||
+    /가득|최대|최소|필요한병|몇개까지|얼마나남|몇명까지|구입|구매|주문|각기다른|섞어/.test(s)
+  )
+    return null
+  const question = s.slice(s.lastIndexOf('몇'))
+  const kind = /^(?:몇)(?:밀리리터|리터|킬로그램|그램|센티미터|미터|ml|㎖|cc|l|kg|g|cm|m)/.test(
+    question
+  )
+  const each = /얼마씩|얼마나씩|얼마가|얼마나들|당얼마|한잔분량|나눈양|담을양|각각얼마/.test(s)
+  if (!kind && !each) return null
+  const vessel = s.match(perVessel)?.[1] ?? s.match(vesselName)?.[0]
+  const person = /인당|한명당|사람당|각자|한사람에|한명에/.test(s)
+  if (!vessel && !person) return null
+  const output = kind ? measure(question) : measure(s)
+  if (!output) return null
+  const prefix = kind ? s.slice(0, s.lastIndexOf('몇')) : s
+  const source = /밀리리터|리터|킬로그램|그램|센티미터|미터|ml|㎖|cc|kg|cm|몇[lgm]/.test(prefix)
+    ? measure(prefix)
+    : output
+  const scale = { L: 1000, mL: 1, kg: 1000, g: 1, m: 100, cm: 1 }
+  const family = { L: 'volume', mL: 'volume', kg: 'mass', g: 'mass', m: 'length', cm: 'length' }
+  if (family[source] !== family[output]) return null
+  const { field, show, finish, checks } = calculator('share')
+  let amount = field('전체_분량_' + source, 900, false, false)
+  if (/빼고|제외|남겨|따로두/.test(s)) {
+    const reserve = field('제외할_분량_' + source, 20, false, false)
+    checks.push(amount + '>=' + reserve)
+    amount = '(' + amount + '-' + reserve + ')'
+  }
+  const divisor = field(person ? '인원' : vessel + '_수', 5, true)
+  if (source !== output) amount += '*' + scale[source] / scale[output]
+  show((person ? '한 명' : vessel) + '당 분량 · ' + output, amount + '/' + divisor)
+  return finish('같은 양으로 나누기 · 나눈 분량은 소수점까지 계산')
+}
+
+const saleUnit = new RegExp('(' + containers + ')(?:당|마다|단위|으로만|로만|씩만|에든|에들|에담)')
+function purchasedPack(s) {
+  if (
+    !/사야|사면|살때|사서|살수|구매|주문|구입|묶음판매|단위로만|으로만팔|로만팔/.test(s) ||
+    !/남[아을는지나게니고았]|나머지|여분|잔량|잉여|초과|더사게/.test(s) ||
+    /몇[가-힣]{1,3}씩나누|최대|팔면|팔고/.test(s)
+  )
+    return null
+  return s.match(saleUnit)?.[1] ?? s.match(packageName)?.[0]
+}
+
 function plan(s) {
-  const target = s.match(ask)?.[1]
+  const purchase = purchasedPack(s)
+  const target = purchase ?? s.match(ask)?.[1]
   const scopes = [...new Set(Array.from(s.matchAll(per), (m) => m[1] ?? m[2]))]
   const ratePerson =
     /인당|사람당|명당|학생당|손님당|참가자당|직원당|친구당|한사람에|한명에|각자|한명씩|한사람씩/.test(
@@ -407,19 +462,23 @@ function plan(s) {
     /이미|사둔|사놓|사둬|샀|보유|가지고있|남아있|남은수량|기존|재고|있는것|갖고있|남은거|남은것|미리산|있는분량/.test(
       s
     )
-  const extra = /여유분|여분|예비분|추가분|여유있게|넉넉하게|비상용|여유수량|예비로/.test(s)
+  const extra =
+    /여유분|예비분|추가분|여유있게|넉넉하게|비상용|여유수량|예비로/.test(s) ||
+    (purchase ? /여분(?:까지|을더|도더)/.test(s) : /여분/.test(s))
 
   // A supply is exhausted only after whole days / runs / servings.
   const days = /며칠|몇일/.test(s) && /먹|소비|소모|쓸|쓰|사용|버틸|가능|지속/.test(s)
   const capacity =
     days ||
-    (!need &&
+    (!purchase &&
+      !need &&
       !(distribute && (byUnit || remainder)) &&
       (produce || complete) &&
       (mass || pack || box || group || /재료|부품|수량|보유|재고/.test(s)))
   const coverage =
     !capacity &&
-    (askGroup ||
+    (purchase ||
+      askGroup ||
       (seats && target !== '명' && need) ||
       (box && need && !byUnit && !total && target !== '명' && !ratePerson && !scopes.length))
   if (capacity || coverage) {
@@ -443,6 +502,7 @@ function plan(s) {
       !group &&
       !consumer &&
       !remainder &&
+      !purchase &&
       !reserved &&
       !extra &&
       !stock &&
@@ -460,14 +520,18 @@ function plan(s) {
           : /자루수/.test(s)
             ? '자루'
             : '개'
+    const remainderUnit =
+      purchase &&
+      Array.from(s.matchAll(new RegExp(ask.source, 'g')), (m) => m[1]).find((u) => u !== purchase)
     const inner =
-      seats || (group && people)
+      remainderUnit ||
+      (seats || (group && people)
         ? '명'
         : pieces && pieces !== outer
           ? pieces
           : discrete
             ? counted
-            : (mass ?? (item === outer ? '개' : item))
+            : (mass ?? (item === outer ? '개' : item)))
     const whole = inner !== mass
     const { field, show, finish, checks } = calculator(capacity ? 'capacity' : 'coverage')
     const quantity = (name, value, positive = false) =>
@@ -475,7 +539,7 @@ function plan(s) {
     const demand = consumer && !capacity
     let amount = demand
       ? field('인원', 12) + '*' + quantity('인당_필요량', 2, true)
-      : quantity(capacity ? '보유량' : '전체', 25)
+      : quantity(capacity ? '보유량' : purchase ? '필요량' : '전체', 25)
     // Extra demand is a single addition. Existing stock is subtracted
     // before rounding, even if it already covers the entire request.
     if (extra && !capacity) amount += '+' + quantity('여유분', 2)
@@ -495,14 +559,23 @@ function plan(s) {
     const count = batches(amount, size, whole, capacity)
     if (demand || existing) show('총 필요량 · ' + inner, gross)
     if (existing) show('추가 필요량 · ' + inner, amount)
-    show((capacity ? '최대 수량' : '필요 수량') + ' · ' + outer, count)
+    show(
+      (capacity ? '최대 수량' : purchase ? '최소 구매 수량' : '필요 수량') + ' · ' + outer,
+      count
+    )
     const used = count + '*' + size
     show(
-      (capacity || existing ? '남는 양' : seats ? '빈자리' : '여유 용량') + ' · ' + inner,
+      (capacity || existing || purchase ? '남는 양' : seats ? '빈자리' : '여유 용량') +
+        ' · ' +
+        inner,
       capacity ? amount + '-' + used : used + (existing ? '+' + existing : '') + '-(' + gross + ')'
     )
     return finish(
-      capacity ? '온전히 채울 수 있는 단위만 계산' : '전체를 담도록 올림 · 마지막 단위의 여유 포함'
+      capacity
+        ? '온전히 채울 수 있는 단위만 계산'
+        : purchase
+          ? '포장 단위로 올려 구매 · 사용 후 남는 양 계산'
+          : '전체를 담도록 올림 · 마지막 단위의 여유 포함'
     )
   }
 
@@ -581,6 +654,10 @@ export function inferBatches(text) {
     .toLowerCase()
     .replace(/[\s,.!?。]/g, '')
     .replace(/갯수/g, '개수')
+    .replace(
+      /(?:미리리터|밀리리터|밀리리타|미리리타|밀리ℓ|밀리리틀|밀리(?=씩|야|지|가|를|인지|$))/g,
+      'ml'
+    )
   if (
     /[\d%₩$=<>{}[\]\x00-\x1f]|기록|순위|평균|비교|확률|가격|금액|이익|요금|정산|매출|예산|비용|단가|할인|원씩|원짜리|몇원|수수료|퍼센트|비율|농도|연비|전력|부피|넓이|가로|세로|면적|거리|속도|몇시간|몇분|몇초|기한|목표|달성|입력|목록|명단|당번|돌아가며|돌아가면서|랜덤|무작위|투표|순서|시간표|말고|하지마|취소|삭제|지우|알림|서로다른|각각다른/.test(
       s
@@ -591,6 +668,7 @@ export function inferBatches(text) {
   const unbound = text
     .toLowerCase()
     .replace(singular, ' ')
+    .replace(/한\s*(?:컵|잔|병|통|그릇|용기|접시)\s*(?=은|는|마다|당|에|의)/g, ' ')
     .replace(/한\s*(?:명|사람)(?:이|은|는|에게)\s*(?=몇|얼마)/g, ' ')
     .replace(/한\s*끼(?:니)?\s*(?=에|당|마다|기준)/g, ' ')
   if (amount.test(unbound) || quantities(unbound).length) return null
@@ -607,7 +685,7 @@ export function inferBatches(text) {
     /공부|문제집|독서|페이지|읽어|읽을|저금|저축|외우|진도|생산|제작/.test(s)
   )
     return null
-  const use = consumption(s)
+  const use = measuredShare(s) ?? consumption(s)
   if (use || /매번/.test(s)) return use
   return weight(s) ?? balance(s) ?? namedCounts(text, s) ?? plan(s)
 }

@@ -390,3 +390,47 @@ test('per-person shortfall deducts an existing pool exactly once', () => {
   )
   for (const 인원 of [0, 2.5]) check(prefix, /추가 부담금/, { 인원 }, '—')
 })
+
+test('metered services accept excess directly or derive it from the allowance', () => {
+  const prefix = '기본료에 데이터가 몇 기가 넘었는지'
+  for (const text of [prefix, prefix + '랑 기가당 추가 요금으로 이번 달 낼 돈 계산']) {
+    for (const extra of [0, 2.5])
+      check(
+        text,
+        /요금/,
+        { 기본요금_원: 35000, 초과량_GB: extra, GB당_요금_원: 4000 },
+        35000 + extra * 4000
+      )
+  }
+  check(
+    '기본료에 총사용량과 기본 제공량, GB당 초과 요금으로 계산',
+    /요금/,
+    { 기본요금_원: 20000, 사용량_GB: 11, 무료_GB: 9, GB당_요금_원: 3000 },
+    26000
+  )
+  check(
+    '기본비와 시간당 추가 비용으로 이용 시간만큼 대여하면',
+    /요금/,
+    { 기본요금_원: 18000, 이용시간_시간: 2.5, 시간당_요금_원: 3500 },
+    26750
+  )
+  check(
+    '주차 기본요금과 무료 시간 이후 분 단위로 올림해서 추가 요금 계산',
+    /주차/,
+    { 기본요금_원: 1000, 무료_분: 15, 이용시간_분: 26, 과금단위_분: 10, 단위당_요금_원: 200 },
+    1400
+  )
+  check('기본료에 사용량을 과금 단위마다 올림하면 총요금은?', /요금/, { 과금단위_단위: 0 }, '—')
+})
+
+test('an unpaid break is deducted from each shift before calculating pay', () => {
+  const text = '시급으로 근무시간에서 무급 휴게시간을 빼면 지급액이 얼마야?'
+  check(text, /급여/, { 시급_원: 14000, 근무_시간: 8, 휴게_시간: 0.5 }, 105000)
+  check(text, /급여/, { 근무_시간: 2, 휴게_시간: 3 }, '—')
+  check(
+    '하루 근무시간과 시급, 근무일수에 쉬는 시간을 분으로 빼서 월급 계산',
+    /급여/,
+    { 시급_원: 12000, 하루_근무시간: 8, 근무_일수: 20, 휴게_분: 45 },
+    1740000
+  )
+})

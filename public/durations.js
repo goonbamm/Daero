@@ -316,7 +316,18 @@ function recurring(s, target) {
   return result(perDay ? '하루 필요 시간' : '총 시간', total, target ?? unit)
 }
 
+// Independent speakers are sequential unless the request explicitly
+// describes simultaneous activity. A team can itself be the timed unit.
+const people =
+  /발표자|발표|발언|참가자|참여자|지원자|면접자|면접|상담|연사|참석자|사람당|명당|인당|인원|한사람|한명|몇명|몇사람/
+const team = /팀당|한팀|팀수|몇팀|조마다|조당|한조|발표팀/
+const equalDurations =
+  /시간(?:은|이|을)?(?:다|전부)?(?:똑같|같|동일)|동일한시간|같은시간|똑같은시간|한명씩|차례로|각자|한사람씩/
 const items = [
+  [/바퀴|랩타임|한랩|랩당|남은랩|랩수/, '바퀴'],
+  [/구간당|남은구간|구간수|한구간/, '구간'],
+  [team, '팀'],
+  [people, '명'],
   [/판당|판마다|몇판|여러판|판수|한판|판씩|트레이/, '판'],
   [/배치당|배치마다|여러배치|몇배치/, '배치'],
   [/페이지|쪽수|몇쪽|쪽당|한쪽|책을|독서/, '쪽'],
@@ -324,12 +335,41 @@ const items = [
   [/세트|운동세트/, '세트'],
   [/라운드/, '라운드'],
   [/인쇄|출력|몇장|장당|한장/, '장'],
-  [/상담|몇명|인당|명당|발표자/, '명'],
   [/몇건|건당|한건|건수/, '건'],
   [/강의|수업|영상|에피소드|몇편|편당/, '편'],
   [/반복|횟수|회당|매회|몇회|몇번|한번|사이클|여러번|여러차례|회차|차례마다|뽀모도로/, '회'],
   [/생산|제작|처리|작업|만들|포장|단어|몇개|개당|한개|수량/, '개'],
 ]
+
+// Distribute the unused part of a time limit over the *remaining*
+// units. Elapsed time is measured, not inferred from completed units.
+function remainingPace(s, item, target) {
+  if (!item || /속력|시속|시간당|며칠|하루|매일|동시(?!간)|예열|휴식|쉬는|준비시간/.test(s))
+    return null
+  if (!/목표시간|완주시간|제한시간|정해진시간|주어진시간|전체시간|총시간|시간안에|시간내에/.test(s))
+    return null
+  if (!/남은|남아|남았|남는|잔여|남겨/.test(s)) return null
+  if (
+    !/지금까지|여태|경과|지나간|지난시간|지났|누적|현재까지|사용한시간|걸린시간|쓴시간|소요된시간|뛴시간|달린시간|이미.*시간/.test(
+      s
+    )
+  )
+    return null
+  if (/몇(?:개|장|문제|명|회|바퀴)(?:나|를|까지)?(?:할수|가능|해야|돌아야|풀어야)/.test(s))
+    return null
+  const { time, count, result, notes, checks } = calculation('remaining')
+  const unit = /목표초|초단위로입력|몇초인지/.test(s)
+    ? '초'
+    : /몇시간인지|시간단위로입력/.test(s)
+      ? '시간'
+      : '분'
+  const goal = time('목표시간', unit, unit === '시간' ? 2 : 40)
+  const spent = time('경과시간', unit, unit === '시간' ? 1 : 15, '>=0')
+  const remaining = count('남은_' + item + '_수', 5)
+  checks.push(goal + '>' + spent)
+  notes.push('목표에서 경과 시간을 뺀 뒤 남은 수량에 균등 배분')
+  return result(item + '당 필요 시간', '(' + goal + '-' + spent + ')/' + remaining, target ?? unit)
+}
 
 // A changeover occurs between units. Setup occurs once at the start.
 // The gap label comes from the action, independent of its spoken object.
@@ -346,13 +386,16 @@ const repeated = /세트|반복|횟수|여러|라운드|편수|사이클|판당|
 
 // T = setup + n * (duration + break) - break. Solve for T, for n,
 // or for duration. A throughput is the reciprocal of a unit duration.
-function tasks(s, target) {
-  const item = items.find(([p]) => p.test(s))?.[1]
+function tasks(s, target, item) {
   if (!item || /매주|매달|몇주|몇달|주당|매월|같이|동시(?!간)|함께|며칠|몇일/.test(s)) return null
+  const participants = item === '명' || item === '팀'
+  if (participants && /각기다른|서로다른|제각각|시간이다르|시간이다달라|시간이다른/.test(s))
+    return null
+  const equal = participants && equalDurations.test(s)
   const rateUnit = s.match(/(시간|분|초)당|한(시간|분|초)에/)
   const period = rateUnit?.[1] ?? rateUnit?.[2]
   const countQuestion =
-    /몇(?:쪽|페이지|문제|문항|세트|라운드|장|명|건|편|회|번|개|판|배치)|최대(?:수량|횟수)|얼마나(?:많이|읽|풀|처리|생산)/.test(
+    /몇(?:쪽|페이지|문제|문항|세트|라운드|장|명|사람|팀|건|편|회|번|개|판|배치)|최대(?:수량|횟수)|얼마나(?:많이|읽|풀|처리|생산)/.test(
       s
     )
   // A rate mentioned as evidence may precede an explicit time question.
@@ -365,17 +408,21 @@ function tasks(s, target) {
     )
   const howMany = countQuestion && !askDuration
   const perItem =
-    /(?:한|매)(?:쪽|개|문제|문항|페이지|건|세트|장|편|명|번|회|판|배치)|하나|(?:쪽|개|문제|문항|건|세트|장|편|인|명|회|번|페이지|판|배치)당|각각/.test(
+    equal ||
+    /(?:한|매)(?:쪽|개|문제|문항|페이지|건|세트|장|편|명|번|회|판|배치|사람|팀|조|바퀴)|하나|(?:쪽|개|문제|문항|건|세트|장|편|인|명|회|번|페이지|판|배치|사람|팀|조|바퀴|구간|발표자|참가자)당|각각/.test(
       s
     )
   const split =
     perItem &&
     !howMany &&
     !period &&
+    !/몇(?:시간|분|초)(?:씩)?(?:인지|걸리는지|걸릴지|이면|하면)|총몇|총시간|총발표|총소요|다합|전부합/.test(
+      s
+    ) &&
     /몇(?:시간|분|초)씩|배분|배정|배당|할애|균등|나눠|평균|쓸수|써야|안에.*(?:하나|한문제|한개|당)|당몇(?:시간|분|초)/.test(
       s
     ) &&
-    !/총몇|모두몇|전체는/.test(s)
+    !/전부몇|전체는/.test(s)
   if (
     daily.test(s) ||
     (!period && !perItem && !howMany && !repeated.test(s) && !/전부|다풀|다읽/.test(s))
@@ -385,7 +432,7 @@ function tasks(s, target) {
     !howMany &&
     !askRate &&
     !split &&
-    !(repeated.test(s) && /시간|분씩|초씩/.test(s)) &&
+    !((repeated.test(s) || equal) && /시간|분씩|초씩/.test(s)) &&
     !/얼마나걸|걸리|걸릴|걸려|몇시간|몇분|몇초|총시간|소요시간|전체시간|필요한시간/.test(s)
   )
     return null
@@ -399,9 +446,8 @@ function tasks(s, target) {
   )
   const progress = /이미|지금까지|완료한|마친/.test(s) && /남은|남았|남을|남아/.test(s)
   if (progress && (capacity || split || askRate || setup.test(s))) return null
-  let n = capacity
-    ? null
-    : count((!progress && /남은/.test(s) ? '남은' : '전체') + '_수량_' + item, 5)
+  const amount = item === '명' ? '인원_명' : item === '팀' ? '팀_수' : '수량_' + item
+  let n = capacity ? null : count((!progress && /남은/.test(s) ? '남은_' : '전체_') + amount, 5)
   const budgetUnit = /초안에|초동안/.test(s)
     ? '초'
     : /시간단위|시간동안/.test(s) || period === '시간'
@@ -416,13 +462,17 @@ function tasks(s, target) {
     } else {
       const u = /초씩|초걸|초단위|한쪽에몇초|당몇초|초가걸/.test(s)
         ? '초'
-        : /시간씩/.test(s)
+        : /시간씩|당몇시간/.test(s)
           ? '시간'
           : '분'
-      each = time(item + '당_시간', u, 5)
+      each = time((item === '명' ? '한_사람' : item) + '당_시간', u, 5)
     }
   }
-  notes.push(item + '당 소요 시간 일정')
+  notes.push(
+    participants
+      ? (item === '명' ? '한 명' : '한 팀') + '씩 같은 시간 사용'
+      : item + '당 소요 시간 일정'
+  )
   if (progress) {
     const done = input('완료_수량_' + item, 2, '>=0')
     checks.push('floor(' + done + ')==' + done, done + '<=' + n)
@@ -462,12 +512,15 @@ export function inferDurations(text) {
   if (typeof text !== 'string' || text.length > 320) return null
   const s = text.replace(/[\s,.?!。]/g, '').replace(/모두/g, '전부')
   const play = speedCue.test(s)
+  const item = items.find(([p]) => p.test(s))?.[1]
   const series =
     media.test(s) && multiple(s) && !daily.test(s) && !/당몇|몇편|몇개|분당|시간당/.test(s)
   const parts = dayParts
     .filter((name) => s.includes(name))
     .sort((a, b) => s.indexOf(a) - s.indexOf(b))
   const preview =
+    ((people.test(s) || team.test(s)) && equalDurations.test(s) && /시간/.test(s)) ||
+    (!!item && /남은|잔여/.test(s) && /목표시간|제한시간|완주시간/.test(s)) ||
     (cadence.test(s) && bounds.test(s)) ||
     (allowance.test(s) && used.some(([p]) => p.test(s))) ||
     (play && media.test(s)) ||
@@ -490,7 +543,7 @@ export function inferDurations(text) {
   // A unit denominator ("한 시간에", "한 문제당") is a role, not a
   // measurement. Leave explicit amounts to the grounding planner.
   const ungrounded = text.replace(
-    /한\s*(?:시간(?=\s*(?:에|당))|주|달|개|명|장|쪽|페이지|번|세트|회)/g,
+    /한\s*(?:시간(?=\s*(?:에|당))|주|달|개|명|장|쪽|페이지|번|세트|회|팀|조)/g,
     ''
   )
   if (
@@ -507,6 +560,8 @@ export function inferDurations(text) {
     ...s.matchAll(/몇(시간|분|초)(?!씩)|(?:단위는)?(시간|분|초)(?:단위로|으로계산|으로환산)/g),
   ].at(-1)
   const unit = target?.[1] ?? target?.[2] ?? s.match(/몇(시간|분|초)씩/)?.[1]
+  const pace = remainingPace(s, item, s.match(/몇(시간|분|초)씩/)?.[1] ?? unit)
+  if (pace) return pace
   if (cadence.test(s)) return intervals(s)
   if (allowance.test(s)) {
     const plan = remainder(s, unit)
@@ -515,5 +570,5 @@ export function inferDurations(text) {
   if (weekdays.test(s) || weekend.test(s)) return play || parts.length > 1 ? null : weekly(s, unit)
   if (play || (series && (preview || durationCue.test(s)))) return playback(s, unit)
   if (parts.length >= 2) return sessions(s, parts, unit)
-  return work(s, unit) ?? recurring(s, unit) ?? tasks(s, unit)
+  return work(s, unit) ?? recurring(s, unit) ?? tasks(s, unit, item)
 }

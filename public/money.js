@@ -1,6 +1,7 @@
 // Monetary inputs are examples, never facts. Keep rates, amounts and counts
 // distinct, and only emit identifiers from the vocabulary below.
 import { quantities } from './ground.js'
+import { components } from './charges.js'
 
 function budget() {
   const fields = new Map()
@@ -252,7 +253,9 @@ function interest(s, b) {
 }
 
 function wages(s, b) {
-  if (/초과|야간|주휴|최저|연장|누진|보험|퇴직|역산|휴게|쉬는시간/.test(s)) return null
+  if (/초과|야간|주휴|최저|연장|누진|보험|퇴직|역산/.test(s)) return null
+  const rest = /휴게|휴식|쉰시간|쉬는시간|점심시간|쉬었던시간|쉬었던분/.test(s) && !/유급/.test(s)
+  if (rest && !/시급|시간당/.test(s)) return null
   const hours = /시급|시간당/.test(s)
   const daily = !hours && /일당|일급/.test(s)
   // A shift's actual hours already cover the whole day. Only multiply
@@ -267,7 +270,17 @@ function wages(s, b) {
     hours ? '시급' : daily ? '일당' : yearly ? '연봉' : '세전_급여',
     hours ? 12000 : 3000000
   )
-  if (hours) amount += '*' + b.input(days ? '하루_근무시간' : '근무_시간', 8)
+  if (hours) {
+    const shift = b.input(days ? '하루_근무시간' : '근무_시간', 8)
+    let work = shift
+    if (rest) {
+      const minutes = /분으로|몇분|분단위|휴게분|휴식분|분을빼/.test(s)
+      const pause = minutes ? b.input('휴게_분', 30) + '/60' : b.input('휴게_시간', 1)
+      b.guards.add(shift + '>=' + pause)
+      work = '(' + shift + '-' + pause + ')'
+    }
+    amount += '*' + work
+  }
   if (daily || (hours && days)) amount += '*' + b.count('근무_일수', 20)
   if (yearly && /매월|한달|월급|월실수령/.test(s)) amount += '/12'
   amount = commission(s, b, amount, '-')
@@ -276,38 +289,85 @@ function wages(s, b) {
     'pay',
     taxed ? '실수령액' : hours && !days && /하루|오늘|일당|일급/.test(s) ? '하루 급여' : '급여',
     amount,
-    taxed ? '수수료 차감 후 단일 공제율(%) 적용 · 추정액' : '기본 급여 기준 · 별도 수당 제외'
+    rest
+      ? '근무시간에서 무급 휴게시간 차감' + (taxed ? ' 후 공제율(%) 적용' : '')
+      : taxed
+        ? '수수료 차감 후 단일 공제율(%) 적용 · 추정액'
+        : '기본 급여 기준 · 별도 수당 제외'
   )
 }
 
-// Allowances apply to usage before multiplying by the unit price.
-// A fixed fee remains due even if all usage fits in the allowance.
+// A metered service can quote usage directly, an excess already measured,
+// or a total with a covered allowance. Subtract that allowance only once.
 function usageBill(s, b) {
-  const fixed = /기본(?:요금|료|비용|금액|비)|고정(?:요금|비|료)|시작요금|입장료/.test(s)
-  const free = /무료|공짜|기본(?:제공|시간|사용량|거리)|포함된시간|면제시간/.test(s)
-  if (!fixed && !free) return null
-  if (!/요금|주차비|비용|기본료|단가|이용료|사용료|대여료|과금|얼마/.test(s)) return null
-  if (/할인|세금|부가세|상한|올림|구간|누진|부터무료|이상무료|전액무료|기본요금도무료|몇분/.test(s))
+  const fixed =
+    /기본(?:요금|료|비|금|대여|이용|사용|가격)|고정(?:요금|비|료|금)|시작(?:요금|비)|초기(?:비|요금)|입장료|월정액|정액료|약정료|가입비|출장비|출동비|대관료/.test(
+      s
+    )
+  const included =
+    /무료|공짜|기본(?:제공|시간|사용량|거리|용량)|포함된(?:시간|용량|거리)|면제시간|제공량|허용량/.test(
+      s
+    )
+  const over = /초과|넘[었은는긴겨]|추가(?:사용|이용|데이터|시간|거리|용량)|더쓴/.test(s)
+  if (!fixed && !included && !over) return null
+  if (
+    !/요금|주차비|비용|기본료|단가|이용료|사용료|대여료|과금|얼마|추가금|정액|고정비|대관료|출장비|출동비/.test(
+      s
+    )
+  )
     return null
+  if (
+    /할인|세금|부가세|상한|누진|부터무료|이상무료|전액무료|기본요금도무료|매출|이익|월급|근무|시급|몇분(?!넘|초과)/.test(
+      s
+    )
+  )
+    return null
+  // Explicit rate units outrank the generic word 이용시간.
+  const clues = /분당|분마다|분단위|초당|초마다/.test(s)
+    ? s.replace(/이용시간|사용시간|대여시간|초과시간/g, '')
+    : s
   const units = [
-    [/분당|분마다|분에|분단위/, '분', '이용시간', 90, 30],
-    [/시간당|시간마다|시간단위/, '시간', '이용시간', 3, 1],
-    [/킬로미터당|킬로당|키로당|km당/i, 'km', '거리', 10, 2],
-    [/기가당|기가바이트당|gb당/i, 'GB', '사용량', 5, 2],
-    [/건당|건마다/, '건', '이용', 10, 2],
-    [/회당|한번당/, '회', '이용', 10, 2],
-    [/개당|개마다/, '개', '수량', 10, 2],
-  ].filter(([pattern]) => pattern.test(s))
+    [/분당|분마다|분에|분단위|몇분넘|초과분수/, '분', '이용시간', 90, 30],
+    [
+      /시간당|시간마다|시간단위|이용시간|사용시간|대여시간|초과시간|시간요금/,
+      '시간',
+      '이용시간',
+      3,
+      1,
+    ],
+    [/초당|초마다|초단위/, '초', '이용시간', 90, 20],
+    [/킬로미터당|킬로당|키로당|km당|이동거리|초과거리|주행거리/i, 'km', '거리', 10, 2],
+    [/기가바이트|기가당|몇기가|기가넘|기가마다|지비당|gb/i, 'GB', '사용량', 5, 2],
+    [/메가바이트|메가당|몇메가|mb/i, 'MB', '사용량', 50, 20],
+    [/리터당|리터마다|L당/i, 'L', '사용량', 10, 3],
+    [/킬로그램당|키로그램당|kg당/i, 'kg', '무게', 5, 1],
+    [/건당|건마다|건수/, '건', '이용', 10, 2],
+    [/회당|한번당|회마다|횟수/, '회', '이용', 10, 2],
+    [/개당|개마다|개수/, '개', '수량', 10, 2],
+    [/장당|장마다|장수/, '장', '수량', 10, 2],
+    [/일당요금|하루당|일마다|이용일수/, '일', '이용', 7, 2],
+    [/명당|인당|명마다|초과인원/, '명', '인원', 5, 2],
+  ].filter(([pattern]) => pattern.test(clues))
   if (units.length > 1) return null
-  if (!units.length && !/사용량|이용량|단위당/.test(s)) return null
-  const [, unit, label, used, included] = units[0] ?? [null, '단위', '사용량', 10, 2]
-  const field = /건|회|개/.test(unit) ? b.count : b.input
-  let usage = field(label + '_' + unit, used)
-  if (free) usage = 'max(0,' + usage + '-' + field('무료_' + unit, included) + ')'
-  let amount = usage + '*' + b.won(unit + '당_요금', unit === '분' ? 100 : 1000)
-  if (fixed) amount += '+' + b.won('기본요금', 1000)
+  if (!units.length && !/사용량|이용량|단위당|초과량|단위마다|단위요금/.test(s)) return null
+  const [, unit, label, used, allowance] = units[0] ?? [null, '단위', '사용량', 10, 2]
+  const discrete = /건|회|개|장|명|일/.test(unit)
+  const field = discrete ? b.count : b.input
+  const direct =
+    over &&
+    (!included ||
+      (/넘었|넘긴|초과(?:사용량|량|한|된)|더쓴/.test(s) &&
+        !/총사용량|전체|이용시간|총이용/.test(s)))
+  const base = fixed ? b.won('기본요금', 1000) : null
+  let usage = field((direct ? '초과량' : label) + '_' + unit, used)
+  if (included && !direct) usage = 'max(0,' + usage + '-' + field('무료_' + unit, allowance) + ')'
+  const blocks = /과금단위|청구단위|단위마다|단위당|올림|단위별|단위로끊/.test(s)
+  if (blocks) usage = 'ceil(' + usage + '/' + field('과금단위_' + unit, 10, '>0') + ')'
+  const price = b.won((blocks ? '단위' : unit) + '당_요금', unit === '분' ? 100 : 1000)
+  const amount = (base ? base + '+' : '') + usage + '*' + price
   const note =
-    (free ? '무료 한도를 넘은 양만 과금' : '이용량에 비례해 과금') +
+    (over || included ? '초과량만 과금' : '이용량에 비례해 과금') +
+    (blocks ? ' · 과금 단위로 올림' : '') +
     (fixed ? ' · 기본요금은 한 번만 합산' : '')
   if (split.test(s)) return payable(s, b, 'usage', amount, note)
   return b.result('usage', /주차/.test(s) ? '주차 요금' : '총 이용 요금', amount, note)
@@ -680,6 +740,26 @@ function checkout(s, b) {
 }
 
 export function inferMoney(text) {
+  const s = text.replace(/[\s,.?!。]/g, '')
+  if (/용돈|가스비|수도요금|출근일|통근일|왕복|등록비.*대여료/.test(s)) {
+    const charges = combinedCharges(text, s)
+    if (charges) return charges
+  }
+  return structuredMoney(text) ?? combinedCharges(text, s)
+}
+
+function combinedCharges(text, s) {
+  if (
+    /[\d%₩$€£]|[십백천만억]원|취소|지워|삭제|말고|기록|거스름|대신|할인율|예측|실시간|조회|검색|평균|손익|회수|이익|가격차|지출내역|얼마나걸|달러|유로|엔화|단가|개당|장당|한개에|권당|인당|명당/.test(
+      s
+    ) ||
+    quantities(text).length
+  )
+    return null
+  return components(s, budget())
+}
+
+function structuredMoney(text) {
   // Repair clipped currency syllables only in a conversion context.
   // Normalize before grounding so an amount in spoken dollars still
   // prevents placeholder values from taking its place.
@@ -734,9 +814,12 @@ export function inferMoney(text) {
   const change = changeDue(s, b)
   if (change) return change
   // Strong rate + quantity evidence often precedes the question ending.
-  if (/시급|시간당/.test(s) && /근무|일한|일하|일했|알바|노동|일당|일급|임금|급여/.test(s))
+  if (
+    /시급|시간당/.test(s) &&
+    /근무|일한|일하|일했|알바|노동|일당|일급|임금|급여|휴게|휴식/.test(s)
+  )
     return wages(s, b)
-  const bill = pooled(s, b) ?? measuredPrice(s, b) ?? usageBill(s, b) ?? fares(s, b)
+  const bill = pooled(s, b) ?? usageBill(s, b) ?? measuredPrice(s, b) ?? fares(s, b)
   if (bill) return bill
   if (
     /환율|환전|환산|원화|한국돈|우리돈/.test(s) &&

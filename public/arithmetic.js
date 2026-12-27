@@ -30,6 +30,7 @@ function calculation(kind) {
 }
 
 function adjustments(s) {
+  if (/팁/.test(s) && /식사|식당|음식|밥값|달러|유로|엔화/.test(s)) return null
   // Each percentage modifies the balance left by the previous step.
   // Inversion is only valid when no fixed fees have been left out.
   const factors = []
@@ -138,6 +139,13 @@ function allocation(s) {
     )
   if (!count || /가로|세로|지름|둘레|넓이|면적|최소판매|본전|승률|남았/.test(s)) return null
   if (!material && !budget && !packageUnit) return null
+  if (
+    packageUnit &&
+    !budget &&
+    ((/리터|mL|ml/.test(s) && /나누|나눠|똑같이|균등/.test(s)) ||
+      (/남아|남을|남는|남지|남나/.test(s) && /필요|사야|구매|주문|구입/.test(s)))
+  )
+    return null
   if (material && /(?:과|와|하고|랑|및|,).{1,10}(?:으로|가지고|있어)/.test(s)) return null
   const fullPacks = packageUnit && /꽉|가득|온전|빈틈없이|완전히|남김없이채|채울수|채우면몇/.test(s)
   const whole = fullPacks || /최대|만들|제작|모자|자를|자르|살수|구입|살까|가능|뽑|만드/.test(s)
@@ -422,6 +430,7 @@ function summary(s) {
 }
 
 function comparison(s) {
+  if (/팁|봉사료/.test(s)) return null
   if (/기록|어느|매일|가장|누가|가격차|세금|퍼센트포인트|남은양|완료한목록/.test(s)) return null
   const difference =
     /증가율|증감률|변화율|성장률|감소율|몇퍼센트(?:늘|줄|오르|올라|오른|올랐|떨어|내렸|증가|감소)|(?:작년|지난달|이전).*(?:올해|이번달|현재).*퍼센트/.test(
