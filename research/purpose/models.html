@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>AI가 만든 앱 비교 · Daero</title>
+    <style>
+      /* WIDGETS */
+    </style>
+    <style>
+      /* LAYOUT */
+    </style>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap line">
+        <div class="brand">
+          <img src="data:image/svg+xml;base64,LOGO" width="25" height="25" alt="" /> Daero
+          <span>모델 실험실</span>
+        </div>
+        <button id="method" class="text-button">측정 방법</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>AI가 만든 앱 비교</h1>
+          <p>한 요청을 두 방식으로 풀었습니다. 저장된 앱을 직접 조작해 보세요.</p>
+        </div>
+        <div class="settings">
+          <label
+            >질문 묶음<select id="group">
+              <option value="extra">추가 목표 8건</option>
+              <option value="classic">기존 요청 20건</option>
+              <option value="situations">상황만 준 16건</option>
+            </select></label
+          >
+          <label>모델과 실험<select id="model"></select></label>
+        </div>
+      </div>
+      <section class="compare" aria-label="시간별 성공 건수">
+        <div class="clock">
+          <label for="budget">시간 안에 통과한 앱</label>
+          <div class="range">
+            <input id="budget" type="range" min="0.25" step="0.25" max="30" value="2" /><output
+              id="budget-value"
+              for="budget"
+            ></output>
+          </div>
+          <div id="presets" class="picks"></div>
+        </div>
+        <div class="summaries" id="summary" aria-live="polite" aria-atomic="true"></div>
+      </section>
+      <p id="scope"></p>
+      <div class="workspace">
+        <aside>
+          <div class="tools">
+            <strong>요청 <span id="total"></span></strong>
+            <select id="subset" aria-label="동작 결과별로 거르기">
+              <option value="all">모든 요청</option>
+              <option value="changed">통과 여부가 다름</option>
+              <option value="fast">시간 안에 통과</option>
+              <option value="late">시간 초과로 놓침</option>
+              <option value="miss">양쪽 모두 실패</option>
+            </select>
+          </div>
+          <div id="cases"></div>
+          <select id="small-list" aria-label="요청 선택"></select>
+          <div class="key">
+            <span class="dot within"></span>시간 안에 통과 <span class="dot late"></span>늦게 통과
+            <span class="dot miss"></span>실패
+          </div>
+        </aside>
+        <section class="content" aria-label="요청과 결과">
+          <div id="empty" hidden>해당하는 요청이 없습니다. 시간이나 필터를 바꿔 보세요.</div>
+          <div id="detail">
+            <div class="question">
+              <div class="over"><span id="item-id"></span> <span>입력 원문</span></div>
+              <h2 id="quote"></h2>
+            </div>
+            <div id="arms" role="group" aria-label="생성 방법 선택"></div>
+            <div class="inspector">
+              <div id="views" class="picks" role="group" aria-label="결과 보기"></div>
+              <p id="note"></p>
+              <div id="direct" class="genlet"></div>
+              <div id="steps" hidden>
+                <div id="scrub">
+                  <button id="back" aria-label="이전 동작">←</button>
+                  <input id="step" type="range" aria-label="검사 단계" min="0" value="0" />
+                  <button id="next" aria-label="다음 동작">→</button>
+                </div>
+                <div id="action" aria-live="polite"></div>
+                <div id="sample" class="genlet"></div>
+              </div>
+              <div id="source" hidden>
+                <dl id="stamps"></dl>
+                <div id="streams"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <p id="meta"></p>
+        <p>
+          이 파일에서 새 모델을 실행하지 않습니다. 다른 요청이나 실험으로 바꾸면 입력한 값이
+          초기화됩니다.
+        </p>
+      </footer>
+    </main>
+    <dialog aria-labelledby="how">
+      <h2 id="how">측정 방법</h2>
+      <p>
+        같은 CPU 모델을 미리 준비하고, 두 생성 방식을 요청마다 번갈아 먼저 실행했습니다. 실험마다
+        컴퓨터의 부하가 달라질 수 있습니다. 한 실험 안에서 비교하세요.
+      </p>
+      <p>
+        시간은 요청을 보낸 뒤 최종 프로그램이나 오류가 돌아오기까지입니다. 다시 생성한 시간도
+        포함합니다. 모델 준비, 음성 인식, 화면 표시, 조작 검사는 제외했습니다.
+      </p>
+      <p>
+        입력값을 바꾸고 버튼을 눌러 기대한 결과가 나와야 통과입니다. 시간이 짧아도 엉뚱한 동작이나
+        오류는 실패로 남습니다. 중앙값에는 실패가 포함됩니다.
+      </p>
+      <p>
+        한 줄 방식은 모델이 식이나 입력 항목과 연산을 쓰면 실행기로 변환합니다. 표현할 수 없는 경우
+        전체 프로그램으로 재시도할 수 있습니다. 요청별 선택은 짧은 형식을 먼저 시도할지를 정합니다.
+        문법 제한은 요청을 읽고 식이나 날짜 비교와 같이 답에 필요한 표현만 남깁니다.
+      </p>
+      <p>
+        기존 요청과 추가 목표는 개발자가 알고 있던 사례입니다. 상황만 준 실험은 질문 16개 중 15개를
+        관찰값만으로 풀 수 없었습니다. 일반적인 사용자 성공률은 알 수 없습니다.
+      </p>
+      <details>
+        <summary>라이선스</summary>
+        <pre id="license"></pre>
+      </details>
+      <form method="dialog"><button autofocus>닫기</button></form>
+    </dialog>
+    <script type="application/json" id="runs">
+      DATA
+    </script>
+    <script>
+      /* APP */
+    </script>
+  </body>
+</html>

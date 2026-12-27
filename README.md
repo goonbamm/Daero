@@ -61,6 +61,8 @@ After reading all four sets, we [replayed the same recordings on one revised bui
 
 ### When the model designs the app
 
+Open **Daero-models.html** from the [offline model viewer](demo/Daero-models.zip?raw=true). The first goal asks for peak foam height by yeast variety. Choose **검사 재현** to replay the checks. Moving back one step changes B’s maximum from 17 to 9. Switch to **직접 사용** for independent edits or **모델 출력** to inspect the generated text. Set a time budget to count correct programs returned within it. The file contains measured outputs and needs no model or network.
+
 An optional selector tries a one-line design for likely formulas and observations. It sends other requests directly to the full generator. We [measured both approaches](research/purpose/WORKER.md) on a warm local CPU. Each entry shows **behavioral passes and median response time** over all requests, including retries and errors.
 
 | Model and workload | Full generation | Adaptive | Adaptive passes by 2 s |

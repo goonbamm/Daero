@@ -9,9 +9,9 @@ const safe = (data) =>
     .replaceAll('<', '\\u003c')
     .replaceAll('>', '\\u003e')
     .replaceAll('&', '\\u0026')
-export async function html(studies) {
+export async function html(studies, layout = 'viewer') {
   const app = await build({
-    entryPoints: ['research/purpose/viewer-app.js'],
+    entryPoints: ['research/purpose/' + layout + '-app.js'],
     bundle: true,
     write: false,
     platform: 'browser',
@@ -20,9 +20,9 @@ export async function html(studies) {
     target: 'es2022',
   })
   const css = (await read('../../public/widgets.css')).replace("url('./valley.webp')", 'none')
-  const style = await read('viewer.css')
+  const style = await read(layout + '.css')
   const logo = Buffer.from(await read('../../public/logo.svg')).toString('base64')
-  return (await read('viewer.html'))
+  return (await read(layout + '.html'))
     .replace('/* WIDGETS */', () => css)
     .replace('/* LAYOUT */', () => style)
     .replace('LOGO', () => logo)

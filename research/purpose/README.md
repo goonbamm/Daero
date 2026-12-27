@@ -45,12 +45,17 @@ node research/purpose/paraphrases.js
 
 ## Inspect the browser
 
+The [model viewer](../../demo/Daero-models.zip?raw=true) covers paired local generation runs. Switch the time budget, experiment and question. The summary counts successful terminal programs returned by that deadline. A quick error can reduce the overall median. **직접 사용** runs the saved program with its original defaults. **검사 재현** replays the commands of a successful probe. It starts on the final step and has its own state. **모델 출력** includes the original emissions, first output, first usable control and terminal time. All generated strings are treated as data.
+
+The [builder](models.js) verifies emission hashes, runs the behavioral probes again and records their inputs. The [browser test](../../tests/models-browser.js) compares the displayed fields, result values and table cells for every step against a separate interpreter run, tests failed and missing programs, checks keyboard-accessible dialogs and edits, and runs axe checks on representative states. No local model is needed to reproduce this part.
+
 Install Chromium with `npx playwright install chromium` or set `CHROMIUM_PATH` to a local binary. Run `npm run demo`, then open `dist/Daero-purpose.html` or decompress [the saved viewer](../../demo/Daero-purpose.zip?raw=true). The viewer contains no audio and makes no network requests. It can render a fresh instance of the final program and replay the timing of recorded transcript changes. It also shows the actual edits and final readings for passing cases. App inputs you enter in the viewer cannot influence the score.
 
 Try the **글만 성공** filter. Pick a request, switch between **음성** (speech) and **글** (text) and compare the two actual programs. Open **인식과 채점** for the recording timeline, interaction trace and any review notes. **실행 명세** shows the source. Switching versions or input methods starts each displayed app with its original defaults. The score cards and times in the request list always refer to speech.
 
 ```sh
 node tests/purpose-browser.js
+node tests/models-browser.js
 node tests/cross-browser.js
 node tests/outline-browser.js
 node tests/open-browser.js

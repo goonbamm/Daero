@@ -208,10 +208,10 @@ function evaluate(id, m) {
   }
 }
 
-export function extraCheck(id, source) {
+export function extraCheck(id, source, build = createMachine) {
   if (!source) return 'no terminal program'
   try {
-    evaluate(id, createMachine(source))
+    evaluate(id, build(source))
     return null
   } catch (error) {
     return error.message.split('\n')[0].slice(0, 100)
