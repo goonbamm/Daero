@@ -286,7 +286,7 @@ export function loadRuns(args = []) {
           [corpus(read('third.jsonl'), third), ['third-before', 'third-run4']],
           [corpus(read('fourth.jsonl'), fourth), ['fourth-before', 'fourth-run5']],
         ]),
-    [blind, ['blind-before', 'blind-after']],
+    [blind, ['blind-before',...(directory?[]:['fifth-mixed']), 'blind-after']],
   ]) {
     const audio = new Map()
     for (const name of names) {
@@ -314,7 +314,7 @@ function main(args) {
   console.log(`Chromium ${version}. Holdout SHA-256 \`${digest}\`.\n`)
   report(runs)
   const attempts = runs.filter(
-    (r) => r.name === 'blind-after' || (!r.kept && !r.name.endsWith('-before'))
+    (r) => r.name === 'blind-after' || (!r.kept && !r.name.endsWith('-before') && !r.name.endsWith('-mixed'))
   )
   const firstAttempts = attempts.flatMap((r) => r.rows)
   const describe = (rows) => {

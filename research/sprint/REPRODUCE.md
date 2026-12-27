@@ -33,3 +33,30 @@ node research/sprint/report.js --directory=/tmp/daero-sprint.XXXXXXXX
 ```
 
 실패한 실행도 그대로 남습니다. 두 최종 세트 중 한쪽이라도 기준을 통과하지 못하면 보고서 출력 후 종료 코드가 1입니다. `--record`는 기존 JSON 덮어쓰기를 거부합니다. 수치가 맞아도 레이블, 설명, 단위나 가정이 목적에 맞지 않으면 직접 검토하여 제외해야 합니다.
+
+## 중간 버전과 추가 연산량
+
+[버전별 원본](../results/sprint)은 실행별로 갈라 두었습니다. [버전 목록](README.md)을 보고 당시의 코드를 확인하려면 해당 커밋을 다른 디렉터리에 풀어 쓰세요. 최초 버전의 화면 진행 로그는 종료 콜백만 기준으로 삼았으므로 JSON에 기록된 음성 길이와 콜백을 함께 써야 합니다. 보고서가 모든 행에 같은 기준을 적용합니다.
+
+```sh
+# 예시로 두 번째 개발판을 재현합니다.
+out=$(mktemp -d)
+git archive d67bb70 | tar -x -C "$out"
+ln -s "$PWD/node_modules" "$out/node_modules"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3 HF_HUB_OFFLINE=1
+corpus=$PWD/research/goals/everyday.jsonl
+python research/generation/speech.py --models "$MODELS" --field --everyday \
+  --study "$corpus" --audio "$out/wav"
+(cd "$out" && node research/goals/browser.js ko "$MODELS/zip-stream" \
+  "$out/wav" "$MODELS/faster-whisper-small" --zipformer --review="$MODELS/zip-batch" \
+  --field --early --tail --words --study="$corpus" --record="$out/result.json")
+```
+
+이전 독립 문장은 `corpus` 경로를 해당 JSONL 파일로 바꾸고, 그 문장을 평가한 버전을 사용하세요. 한국어 음성 합성에서는 매 행의 목소리와 시드를 사용합니다.
+
+```sh
+node research/sprint/profile.js
+node research/sprint/development.js
+```
+
+첫 명령은 같은 중간 전사를 두 모드로 검사합니다. 실행 순서를 번갈아 바꾸고 각 모드의 준비 실행 2회 뒤 6회를 마이크로초로 기록합니다. 두 번째는 개발용으로 전환한 문장을 글로 넣고 기존의 세 숫자 조합을 확인하는 진단입니다. 이 단순 진단은 입력 후보가 여러 개일 때 앞에서 매치되는 순서만 시도합니다. 이 두 명령의 결과로 독립 음성 평가의 점수를 고치지 않습니다.

@@ -27,3 +27,5 @@ An additional author fixed SHA-256 `cd315b5f88e176e943f75dbdb6bb830dae7495ac5be9
 ## Technical interruption in trial five
 
 The motion unit change was saved at 14:21:49 UTC, 3.9 s after the benchmark process started at 14:21:45 UTC. Browser modules are loaded per page. The code on the first page is therefore uncertain. Before inspecting any content or outcome, classify that pass as mixed, keep its raw data, and repeat the entire set once from a fixed snapshot with the same audio. Use the second pass regardless of which scored higher. Do not tune on either pass before the repeat. The earlier four sets remain development data.
+
+For the fifth set use `15cbbe9` and retain the technical pass as `fifth-mixed` separately. If the corrected pass does not reach the two thresholds and development continues after inspection, another independent author has fixed a sixth set covering the same four domains per group (SHA-256 `ec72f5ca2f1d4c8ea07c2097f638dc5ef990c0857239b5ac703fdef3d03962f3`). No replacement of individual failed questions.
