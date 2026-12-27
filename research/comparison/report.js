@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { encode } from 'gpt-tokenizer/encoding/o200k_base'
 import { pathToFileURL } from 'node:url'
-import { arms, tasks, admit, reversed, verdict, supplementary } from './score.js'
+import { arms, tasks, mountable, reversed, verdict, supplementary } from './score.js'
 import { records, json, file, digest } from './deps.js'
 import { renderStats, modelStats } from './stats.js'
 import { tables } from './tables.js'
@@ -48,9 +48,12 @@ async function checkFixed(name, waitFrames) {
 }
 
 async function checkModel() {
-  const pilot = await json('pilot.json')
-  const [model, ...raw] = await records('pilot')
-  assert.equal(model.cases, digest(await readFile(file('pilot.json'))))
+  return validateRun('pilot.json', arms, await records('pilot'), await records('replay'))
+}
+export async function validateRun(input, arms, answers, results) {
+  const pilot = await json(input)
+  const [model, ...raw] = answers
+  assert.equal(model.cases, digest(await readFile(file(input))))
   assert.equal(model.sha256, '3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597')
   assert.equal(model.threads, 2)
   assert.ok(positive(model.load))
@@ -60,7 +63,7 @@ async function checkModel() {
     arms
   )
   for (const row of setup) assert.ok(positive(row.tokens) && positive(row.setup))
-  const [{ environment }, ...checks] = await records('replay')
+  const [{ environment }, ...checks] = results
   assert.equal(raw.length, arms.length * pilot.goals.length)
   assert.equal(checks.length, raw.length)
   const runs = raw.map((r, i) => {
@@ -77,7 +80,7 @@ async function checkModel() {
     assert.ok(['stop', 'length', 'timeout'].includes(r.finish))
     if (!check.error) {
       assert.equal(r.finish, 'stop')
-      admit(r.arm, r.raw)
+      mountable(r.arm, r.raw)
       assert.equal(check.labels.length, 3)
       assert.equal(check.readings.length, pilot.vectors.length)
     }

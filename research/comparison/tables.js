@@ -7,12 +7,11 @@ function table(head, rows) {
 }
 const ratio = (n, d) => n + '/' + d
 
-export function tables({ runs, main, stress }, ko = false) {
+export function modelTable(runs, ko = false, namesByArm = names) {
   const sec = (t) => (t / 1000).toFixed(2) + (ko ? '초' : ' s')
-  const ms = (t) => (t == null ? '—' : t.toFixed(1) + ' ms')
   const select = (group, arm) => group.filter((row) => row.arm === arm)
-  const arms = Object.keys(names)
-  const model = table(
+  const arms = Object.keys(namesByArm)
+  return table(
     ko
       ? [
           '출력 형식',
@@ -35,7 +34,7 @@ export function tables({ runs, main, stress }, ko = false) {
     arms.map((arm) => {
       const r = modelStats(select(runs, arm))
       return [
-        names[arm],
+        namesByArm[arm],
         ratio(r.passed, r.n),
         ratio(r.byLabel, r.n),
         ratio(r.independent, r.n),
@@ -45,6 +44,13 @@ export function tables({ runs, main, stress }, ko = false) {
       ]
     })
   )
+}
+
+export function tables({ runs, main, stress }, ko = false) {
+  const arms = Object.keys(names)
+  const select = (group, arm) => group.filter((row) => row.arm === arm)
+  const model = modelTable(runs, ko)
+  const ms = (t) => (t == null ? '—' : t.toFixed(1) + ' ms')
   const render = table(
     ko
       ? [
