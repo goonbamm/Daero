@@ -5,61 +5,75 @@ import { createMachine } from '../../public/program.js'
 const groups = '단지 객실 보관함 활동 계단 구역 예술품 방송국 노선 구단'.split(' ')
 const labels = '이름 제목 관리자 확인자 종류 분류 별명 주소 보호자 작성자'.split(' ')
 const columns = [
-  ['수량','#'],['온도','#'],['방문 날짜','@'],['참여 여부','!'],['지름','#'],
-  ['축소율','#'],['감사 일자','@'],['손실량','#'],['조사 시각','~'],['체결 여부','!'],
+  ['수량', '#'],
+  ['온도', '#'],
+  ['방문 날짜', '@'],
+  ['참여 여부', '!'],
+  ['지름', '#'],
+  ['축소율', '#'],
+  ['감사 일자', '@'],
+  ['손실량', '#'],
+  ['조사 시각', '~'],
+  ['체결 여부', '!'],
 ]
-const samples = {'#':[6.25,-3],'!':[true,false],'@':[20240229,20260515],'~':[956,2059]}
-const finalConsonant = (s) => (s.charCodeAt(s.length-1)-44032)%28 !== 0
-function *cases() {
-  for (const group of groups) for (const label of labels) for (const [column,kind] of columns) {
-    const obj = finalConsonant(column) ? '을' : '를'
-    const subj = finalConsonant(column) ? '이' : '가'
-    for (const [join,ending] of [
-      [finalConsonant(label)?'이랑':'랑',obj+' 기록하고 싶어'],
-      ['하고',subj+' 헷갈려'],
-      [',',obj+' 적어 두고 싶어'],
-    ]) {
-      const goal = group+'마다 '+label+join+' '+column+ending
-      yield {goal,names:[group,label,column.replace(/\s/g,'')],kind}
-    }
-  }
+const samples = { '#': [6.25, -3], '!': [true, false], '@': [20240229, 20260515], '~': [956, 2059] }
+const finalConsonant = (s) => (s.charCodeAt(s.length - 1) - 44032) % 28 !== 0
+function* cases() {
+  for (const group of groups)
+    for (const label of labels)
+      for (const [column, kind] of columns) {
+        const obj = finalConsonant(column) ? '을' : '를'
+        const subj = finalConsonant(column) ? '이' : '가'
+        for (const [join, ending] of [
+          [finalConsonant(label) ? '이랑' : '랑', obj + ' 기록하고 싶어'],
+          ['하고', subj + ' 헷갈려'],
+          [',', obj + ' 적어 두고 싶어'],
+        ]) {
+          const goal = group + '마다 ' + label + join + ' ' + column + ending
+          yield { goal, names: [group, label, column.replace(/\s/g, '')], kind }
+        }
+      }
 }
-function expect(a,b,q) {
-  if (JSON.stringify(a)!==JSON.stringify(b))
-    throw new Error(JSON.stringify({goal:q,actual:a,expected:b}))
+function expect(a, b, q) {
+  if (JSON.stringify(a) !== JSON.stringify(b))
+    throw new Error(JSON.stringify({ goal: q, actual: a, expected: b }))
 }
 
 export function verify(offset = 0, count = 3000) {
-  let passed = 0, index = 0
+  let passed = 0,
+    index = 0
   const programs = new Set()
   const signatures = new Set()
   const goals = new Set()
-  for (const {goal,names,kind} of cases()) {
+  for (const { goal, names, kind } of cases()) {
     if (index++ < offset) continue
     if (passed >= count) break
     const result = generate(goal)
-    expect(result?.outline,names.join(' ')+kind,goal)
+    expect(result?.outline, names.join(' ') + kind, goal)
     const m = createMachine(result.program.source)
     programs.add(result.program.source)
-    signatures.add(result.fields.map(x=>x.type).join(','))
+    signatures.add(result.fields.map((x) => x.type).join(','))
     goals.add(goal)
-    const [x,y] = samples[kind]
-    const rows = [['A','L',x],['B','K',y]]
-    const records = () => m.view.find(v=>v.kind==='list').value
+    const [x, y] = samples[kind]
+    const rows = [
+      ['A', 'L', x],
+      ['B', 'K', y],
+    ]
+    const records = () => m.view.find((v) => v.kind === 'list').value
     for (const row of rows) {
-      names.forEach((field,i)=>expect(m.set(field,row[i]),true,goal))
-      expect(m.press('추가'),true,goal)
+      names.forEach((field, i) => expect(m.set(field, row[i]), true, goal))
+      expect(m.press('추가'), true, goal)
     }
-    expect(records(),rows,goal)
-    expect(m.undo(),true,goal)
-    expect(records(),[rows[0]],goal)
+    expect(records(), rows, goal)
+    expect(m.undo(), true, goal)
+    expect(records(), [rows[0]], goal)
     passed++
   }
-  expect(passed,count,'sample size')
-  expect(goals.size,count,'unique prompts')
-  if (!offset && count===3000) {
-    expect(programs.size,1000,'unique sources')
-    expect(signatures.size,4,'type sequences')
+  expect(passed, count, 'sample size')
+  expect(goals.size, count, 'unique prompts')
+  if (!offset && count === 3000) {
+    expect(programs.size, 1000, 'unique sources')
+    expect(signatures.size, 4, 'type sequences')
   }
-  return {offset,passed,sources:programs.size,signatures:signatures.size}
+  return { offset, passed, sources: programs.size, signatures: signatures.size }
 }

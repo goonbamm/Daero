@@ -4,9 +4,10 @@ import { generate } from './designer.js'
 // Include all writable controls, including their guards, and the raw
 // field types. In particular, dates and ordinary numbers are different.
 function signature(result) {
-  const declarations = result.program.source.split('\n').filter((line) =>
-    /^(?:text|num|check|slider|choice|state|button|list|grid|draw) /.test(line))
-  return JSON.stringify([result.fields,declarations])
+  const declarations = result.program.source
+    .split('\n')
+    .filter((line) => /^(?:text|num|check|slider|choice|state|button|list|grid|draw) /.test(line))
+  return JSON.stringify([result.fields, declarations])
 }
 
 export function createJournal() {
@@ -14,7 +15,7 @@ export function createJournal() {
   let live = null
   let awaiting = null
 
-  const snapshot = (phase) => ({phase,current:live,next:awaiting})
+  const snapshot = (phase) => ({ phase, current: live, next: awaiting })
   function commit(value) {
     saved = live = value
     awaiting = null
@@ -26,7 +27,7 @@ export function createJournal() {
     else live = saved
     return snapshot('cancelled')
   }
-  function submit(goal,final = true) {
+  function submit(goal, final = true) {
     awaiting = null
     const result = generate(goal)
     if (!result) {
@@ -34,14 +35,14 @@ export function createJournal() {
       return snapshot(final ? 'unsupported' : 'listening')
     }
     const shape = signature(result)
-    const base = [live,saved].find((candidate) => candidate?.shape === shape)
+    const base = [live, saved].find((candidate) => candidate?.shape === shape)
     if (live?.dirty && base !== live && !final) return snapshot('listening')
     const source = result.program.source
     let machine
     if (base?.result.program.source === source) machine = base.machine
     else if (base) {
       try {
-        machine = base.machine.fork(source,{sameTurn:true})
+        machine = base.machine.fork(source, { sameTurn: true })
       } catch {
         // The preview could not represent all existing records. Never reset
         // the old machine silently to make a new view render.
@@ -49,7 +50,7 @@ export function createJournal() {
         return snapshot(final ? 'unsupported' : 'listening')
       }
     } else machine = createMachine(source)
-    const candidate = {machine,shape,dirty:base?.dirty ?? false,goal,result}
+    const candidate = { machine, shape, dirty: base?.dirty ?? false, goal, result }
     if (live?.dirty && base !== live) {
       awaiting = candidate
       return snapshot('confirm')
@@ -58,7 +59,7 @@ export function createJournal() {
     live = candidate
     return snapshot('draft')
   }
-  function change(method,...args) {
+  function change(method, ...args) {
     if (!live) return false
     try {
       if (!live.machine[method](...args)) return false
@@ -71,13 +72,17 @@ export function createJournal() {
     return true
   }
   return Object.freeze({
-    get current() { return live },
-    get next() { return awaiting },
+    get current() {
+      return live
+    },
+    get next() {
+      return awaiting
+    },
     submit,
     cancel,
-    confirm:() => awaiting ? commit(awaiting) : cancel(),
-    set:(name,value) => change('set',name,value),
-    press:(id,index) => change('press',id,index),
-    undo:() => change('undo'),
+    confirm: () => (awaiting ? commit(awaiting) : cancel()),
+    set: (name, value) => change('set', name, value),
+    press: (id, index) => change('press', id, index),
+    undo: () => change('undo'),
   })
 }

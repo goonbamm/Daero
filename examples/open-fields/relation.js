@@ -4,15 +4,28 @@ import { isName } from '../../public/expr.js'
 import { isProgram } from '../../public/program.js'
 
 const types = new Map([
-  ['', 'text'], ['#', 'num'], ['!', 'check'], ['@', 'num'], ['~', 'num'],
+  ['', 'text'],
+  ['#', 'num'],
+  ['!', 'check'],
+  ['@', 'num'],
+  ['~', 'num'],
 ])
 const initial = { num: '0', text: '""', check: 'false' }
 const metrics = new Map([
-  ['max', '최대'], ['min', '최소'], ['sum', '합계'], ['mean', '평균'],
-  ['count', '횟수'], ['latest', '최근'], ['earliest', '처음'],
+  ['max', '최대'],
+  ['min', '최소'],
+  ['sum', '합계'],
+  ['mean', '평균'],
+  ['count', '횟수'],
+  ['latest', '최근'],
+  ['earliest', '처음'],
 ])
 const symbols = new Map([
-  ['ratio','/'], ['product','*'], ['sum','+'], ['subtract','-'], ['gap','-'],
+  ['ratio', '/'],
+  ['product', '*'],
+  ['sum', '+'],
+  ['subtract', '-'],
+  ['gap', '-'],
 ])
 const array = (items) => '[' + items.join(',') + ']'
 const showName = (value) => value.replaceAll('_', ' ')
@@ -40,16 +53,16 @@ export class Relation {
   }
   outline() {
     const fields = [...this.fields].map(([key, kind]) => key + kind)
-    const clauses = [...this.steps].map(([op,args]) => [op, ...args].join(' '))
+    const clauses = [...this.steps].map(([op, args]) => [op, ...args].join(' '))
     if (this.calculation) {
-      const {left,right} = this.calculation
-      clauses.unshift('let 계산값=' + compute(this.calculation,left,right))
+      const { left, right } = this.calculation
+      clauses.unshift('let 계산값=' + compute(this.calculation, left, right))
     }
     return [fields.join(' '), ...clauses].join(' | ')
   }
 }
 
-function compute({operation}, a, b) {
+function compute({ operation }, a, b) {
   check(symbols.has(operation))
   const result = a + symbols.get(operation) + b
   return operation === 'gap' ? 'abs(' + result + ')' : result
@@ -65,20 +78,42 @@ function protections(emit, fields) {
     if (kind === '') guards.push('len(trim(' + name + '))>0')
     if (kind === '#') guards.push('abs(' + name + ')<=1000000000')
     if (kind === '~') {
-      guards.push(name + '==floor(' + name + ')&&' + name + '>=0&&' + name + '<2400&&' + name + '%100<60')
+      guards.push(
+        name + '==floor(' + name + ')&&' + name + '>=0&&' + name + '<2400&&' + name + '%100<60'
+      )
     }
     if (kind === '@') {
-      const y = '_' + name + 'Y', m = '_' + name + 'M', d = '_' + name + 'D'
+      const y = '_' + name + 'Y',
+        m = '_' + name + 'M',
+        d = '_' + name + 'D'
       emit('let ' + y + ' = floor(' + name + '/10000)')
       emit('let ' + m + ' = floor(' + name + '/100)%100')
       emit('let ' + d + ' = ' + name + '%100')
       const leap = '(' + y + '%400==0||(' + y + '%4==0&&' + y + '%100!=0))'
       const last = '(' + m + '==2?(' + leap + '?29:28):includes([4,6,9,11],' + m + ')?30:31)'
-      guards.push(name + '==floor(' + name + ')&&' + y + '>=1000&&' + y + '<=9999&&' +
-        m + '>=1&&' + m + '<=12&&' + d + '>=1&&' + d + '<=' + last)
+      guards.push(
+        name +
+          '==floor(' +
+          name +
+          ')&&' +
+          y +
+          '>=1000&&' +
+          y +
+          '<=9999&&' +
+          m +
+          '>=1&&' +
+          m +
+          '<=12&&' +
+          d +
+          '>=1&&' +
+          d +
+          '<=' +
+          last
+      )
     }
   }
-  if (Array.from(fields.values()).includes('@')) emit('section 날짜는 연월일 여덟 자리로 저장합니다')
+  if (Array.from(fields.values()).includes('@'))
+    emit('section 날짜는 연월일 여덟 자리로 저장합니다')
   if (Array.from(fields.values()).includes('~')) emit('section 시각은 24시간제 시분으로 저장합니다')
   emit('let _ready = ' + (guards.join('&&') || 'true'))
   return values
@@ -94,7 +129,7 @@ function project(emit, keys, op, operand, slot, desc, formula) {
   const position = keys.length
   const cell = (key) => 'it[' + slot(key) + ']'
   const cols = keys.map(cell)
-  if (formula) cols.push(compute(formula,cell(formula.left),cell(formula.right)))
+  if (formula) cols.push(compute(formula, cell(formula.left), cell(formula.right)))
   else if (op !== 'count') cols.push(cell(operand))
   emit('let _groups = groupBy(map(_rows,' + array(cols) + '),' + position + ')')
   const result = keys.map((_, i) => 'it[0][' + i + ']')
@@ -116,7 +151,9 @@ function balance(emit) {
   emit('let _paid = map(_all,includes(_payers,it)?_summary[index(_payers,it)][1]:0)')
   emit('let _due = map(_all,floor(_total/_n)+(i<_total%_n?1:0))')
   emit('show 전체_금액 = _total')
-  emit('table 정산 · 받을 돈은 양수 = ["참여자","지불","각자 몫","차액"],map(_all,[it,_paid[i],_due[i],_paid[i]-_due[i]])')
+  emit(
+    'table 정산 · 받을 돈은 양수 = ["참여자","지불","각자 몫","차액"],map(_all,[it,_paid[i],_due[i],_paid[i]-_due[i]])'
+  )
   emit('list 참여자 · 눌러서 명단 해제 = _roster => _roster = remove(_roster,i)')
   emit('section 결제가 있으면 명단에서 빼도 정산에 남습니다')
   emit('section 남는 원은 명단 순서대로 나눕니다')
@@ -143,18 +180,18 @@ export function programFor(r) {
   const found = [...r.steps.keys()].filter((k) => metrics.has(k))
   const op = found[0]
   const field = op && r.steps.get(op)[0]
-  check(found.length <= 1 && (by.length > 0) === !!op)
+  check(found.length <= 1 && by.length > 0 === !!op)
   check(by.length <= 2 && (!done || !op) && (!center || !done))
-  for (const [action,args] of r.steps) {
-    check(metrics.has(action) || ['by','unique','done','asc','desc','center'].includes(action))
-    if (['by','unique'].includes(action)) {
+  for (const [action, args] of r.steps) {
+    check(metrics.has(action) || ['by', 'unique', 'done', 'asc', 'desc', 'center'].includes(action))
+    if (['by', 'unique'].includes(action)) {
       check(args.length && new Set(args).size === args.length)
       for (const name of args) slot(name)
-    } else check(args.length === (['done','count','center'].includes(action) ? 0 : 1))
+    } else check(args.length === (['done', 'count', 'center'].includes(action) ? 0 : 1))
   }
   if (r.calculation) {
-    const {left,right} = r.calculation
-    check(!center && ['sum','mean','min','max'].includes(op) && field === '계산값')
+    const { left, right } = r.calculation
+    check(!center && ['sum', 'mean', 'min', 'max'].includes(op) && field === '계산값')
     check(r.fields.get(left) === '#' && r.fields.get(right) === '#' && left !== right)
     check(!r.fields.has('계산값'))
   } else if (op && op !== 'count') {
@@ -163,58 +200,90 @@ export function programFor(r) {
   }
   if (desc !== null) {
     if (op) check(col === (op === 'count' ? 'count' : field))
-    else check(['#','@','~'].includes(r.fields.get(col)))
+    else check(['#', '@', '~'].includes(r.fields.get(col)))
   }
-  if (center) check(
-    names.length === 2 && op === 'sum' && by.length === 1 &&
-    r.fields.get(by[0]) === '' && names[0] === by[0] && desc === null && !unique.length)
-  const values = protections(emit,r.fields)
-  const identity = JSON.stringify([[...r.fields],unique,done,center])
-  state(emit,'_rows',identity)
-  if (done) state(emit,'_closed',identity)
-  if (center) state(emit,'_roster',identity)
-  const guards = ['_ready','len(_rows)<64']
+  if (center)
+    check(
+      names.length === 2 &&
+        op === 'sum' &&
+        by.length === 1 &&
+        r.fields.get(by[0]) === '' &&
+        names[0] === by[0] &&
+        desc === null &&
+        !unique.length
+    )
+  const values = protections(emit, r.fields)
+  const identity = JSON.stringify([[...r.fields], unique, done, center])
+  state(emit, '_rows', identity)
+  if (done) state(emit, '_closed', identity)
+  if (center) state(emit, '_roster', identity)
+  const guards = ['_ready', 'len(_rows)<64']
   if (r.calculation) {
-    const {left,right,operation} = r.calculation
-    guards.push('abs('+left+')<=100000','abs('+right+')<=100000')
+    const { left, right, operation } = r.calculation
+    guards.push('abs(' + left + ')<=100000', 'abs(' + right + ')<=100000')
     if (operation === 'ratio') {
-      guards.push('abs('+right+')>=0.00001')
-      emit('alert abs('+right+')<0.00001 => "나누는 값의 크기는 0.00001 이상이어야 해요."')
+      guards.push('abs(' + right + ')>=0.00001')
+      emit('alert abs(' + right + ')<0.00001 => "나누는 값의 크기는 0.00001 이상이어야 해요."')
     }
-    emit('alert abs('+left+')>100000||abs('+right+')>100000 => "입력값의 크기는 100000 이하여야 해요."')
-    emit('section 각 기록에서 '+compute(r.calculation,left,right)+' 값을 먼저 계산합니다')
+    emit(
+      'alert abs(' +
+        left +
+        ')>100000||abs(' +
+        right +
+        ')>100000 => "입력값의 크기는 100000 이하여야 해요."'
+    )
+    emit('section 각 기록에서 ' + compute(r.calculation, left, right) + ' 값을 먼저 계산합니다')
   }
   if (unique.length) {
-    const test = unique.map((name) => 'it['+slot(name)+']=='+values[slot(name)]).join('&&')
-    emit('let _duplicate = _ready&&len(filter(_rows,'+test+'))>0')
+    const test = unique.map((name) => 'it[' + slot(name) + ']==' + values[slot(name)]).join('&&')
+    emit('let _duplicate = _ready&&len(filter(_rows,' + test + '))>0')
     guards.push('!_duplicate')
     emit('alert _duplicate => "같은 항목을 이미 기록했어요."')
   }
   if (center) {
     const who = values[0]
-    emit('button 참여자 추가 if len('+who+')>0&&!includes(_roster,'+who+')&&len(unique(concat(_roster,map(_rows,it[0]))))<24 => _roster = append(_roster,'+who+')')
-    guards.push(field+'>0',field+'==floor('+field+')',
-      '(includes(concat(_roster,map(_rows,it[0])),'+who+')||len(unique(concat(_roster,map(_rows,it[0]))))<24)')
+    emit(
+      'button 참여자 추가 if len(' +
+        who +
+        ')>0&&!includes(_roster,' +
+        who +
+        ')&&len(unique(concat(_roster,map(_rows,it[0]))))<24 => _roster = append(_roster,' +
+        who +
+        ')'
+    )
+    guards.push(
+      field + '>0',
+      field + '==floor(' + field + ')',
+      '(includes(concat(_roster,map(_rows,it[0])),' +
+        who +
+        ')||len(unique(concat(_roster,map(_rows,it[0]))))<24)'
+    )
   }
-  const write = '_rows = append(_rows,'+array(values)+')' + (done?'; _closed = append(_closed,false)':'')
-  emit('button '+(center?'결제 기록':'추가')+' if '+guards.join('&&')+' => '+write)
+  const write =
+    '_rows = append(_rows,' +
+    array(values) +
+    ')' +
+    (done ? '; _closed = append(_closed,false)' : '')
+  emit('button ' + (center ? '결제 기록' : '추가') + ' if ' + guards.join('&&') + ' => ' + write)
   emit('alert len(_rows)>=64 => "기록은 64건까지 가능해요."')
   if (center) balance(emit)
-  else if (op) project(emit,by,op,field,slot,desc,r.calculation)
+  else if (op) project(emit, by, op, field, slot, desc, r.calculation)
   if (done) {
     emit('let _open = filter(range(len(_rows)),!_closed[it])')
     let ordered = '_open'
     if (desc !== null) {
-      emit('let _order = orderBy(map(_open,[_rows[it]['+slot(col)+'],it]),0,'+desc+')')
-      ordered='map(_order,it[1])'
+      emit('let _order = orderBy(map(_open,[_rows[it][' + slot(col) + '],it]),0,' + desc + ')')
+      ordered = 'map(_order,it[1])'
     }
-    emit('let _queue = '+ordered)
+    emit('let _queue = ' + ordered)
     emit('let _done = filter(range(len(_rows)),_closed[it])')
     emit('list 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)')
     emit('list 완료 · 누르면 복원 = map(_done,_rows[it]) => _closed = set(_closed,_done[i],false)')
   } else {
     if (desc !== null && !op)
-      emit('table 순서 = '+JSON.stringify(names)+',orderBy(_rows,'+slot(col)+','+desc+')')
+      emit(
+        'table 순서 = ' + JSON.stringify(names) + ',orderBy(_rows,' + slot(col) + ',' + desc + ')'
+      )
     emit('list 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)')
   }
   const source = lines.join('\n')

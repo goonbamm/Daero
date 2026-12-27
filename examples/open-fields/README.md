@@ -51,3 +51,13 @@ node --input-type=module -e "import {verify} from './examples/open-fields/sweep.
 | A2UI · Lit | 2/4 | 3/4 | 3.54초 | 89.72초 |
 
 두 번째 점수에는 입력 위치가 바뀐 경우 이름으로 대응하는 사후 검사가 포함됩니다. 브라우저 직접 추론은 껐습니다. 이 표에서 기기 AI의 성능이나 음성 요청 속도를 추정할 수 없습니다. [원본 비교 설명](../../docs/comparison.md)을 함께 읽어 주세요.
+
+### 실제 브라우저 확인
+
+저장소 루트에서 `npm ci`, `npx playwright install chromium`을 실행합니다. 시스템 Chromium을 쓰려면 대신 `CHROMIUM_PATH`에 실행 파일 경로를 지정하세요. 위의 빌드 명령을 실행한 뒤 다음 명령으로 오프라인 동작을 확인합니다.
+
+```sh
+node examples/open-fields/verify-hybrid.mjs
+```
+
+브라우저의 네트워크를 끄고 HTML 내용을 그대로 로드합니다. Chromium 156.0.8078.79에서 320, 390, 768, 1024, 1440px 너비로 화면 넘침을 확인했습니다. 실제 입력과 클릭으로 기록 보존과 정렬, 조건 변경, 되돌리기를 검사하고 axe로 지정한 화면에서 WCAG 2.0·2.1 A 및 AA 규칙을 검사합니다. 음성 인식과 번역, 언어 모델은 모의 응답을 사용합니다. 다운로드나 API 키는 필요하지 않습니다.
