@@ -2,7 +2,7 @@
 
 Daero was previously called Genlet. Existing projects keep the `realtime-genapp` package name and imports, `GENLET_*` settings, `genlet` recipe blocks and `.genlet` styles.
 
-ES modules, no runtime dependencies. The root entry point is headless. The optional browser entry needs a DOM. TypeScript declarations ship with both. With a checkout use relative paths to `public/index.js`, `public/browser.js` and `public/widgets.css`. In a bundler install `github:goonbamm/realtime-genapp`.
+ES modules, no runtime dependencies. The root entry point is headless. The optional browser entry needs a DOM. TypeScript declarations ship with both. With a checkout use relative paths to `public/index.js`, `public/browser.js` and `public/widgets.css`. Install the v0.7 development SDK with `npm install "github:goonbamm/realtime-genapp#feat/daero-0.7"`. To pin a build, replace the branch after `#` with its full Git commit ID.
 
 ## Design from a goal
 

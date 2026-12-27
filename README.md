@@ -177,7 +177,7 @@ After inspecting the misses, we separated Korean superlatives from field names a
 [Download Daero.zip](demo/Daero.zip?raw=true), extract it and open `Daero.html`. The compiler, interpreter, exporter and speech replay lab work offline. To use the microphone, your browser may require a local web server. For source checkout use Node.js 22 or newer. The default demo needs no npm install or API key.
 
 ```sh
-git clone https://github.com/goonbamm/realtime-genapp.git
+git clone --branch feat/daero-0.7 https://github.com/goonbamm/realtime-genapp.git
 cd realtime-genapp
 npm start
 ```
@@ -271,10 +271,10 @@ Personal recipes last until you close or refresh the tab. **가이드 → 내 �
 
 ## Embed it
 
-Install from GitHub in a project that supports ES modules and CSS imports.
+Install the v0.7 development branch from GitHub in a project that supports ES modules and CSS imports. Omitting the branch selects the current default release.
 
 ```sh
-npm install github:goonbamm/realtime-genapp
+npm install "github:goonbamm/realtime-genapp#feat/daero-0.7"
 ```
 
 ```js

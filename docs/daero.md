@@ -12,7 +12,7 @@
 
 | 항목 | 사용 방법 |
 | --- | --- |
-| 저장소와 설치 | [goonbamm/realtime-genapp](https://github.com/goonbamm/realtime-genapp)에서 `npm install github:goonbamm/realtime-genapp`으로 설치합니다. |
+| 저장소와 설치 | [v0.7 개발 브랜치](https://github.com/goonbamm/realtime-genapp/tree/feat/daero-0.7)는 `npm install "github:goonbamm/realtime-genapp#feat/daero-0.7"`로 설치합니다. `#` 뒤에 전체 커밋 ID를 쓰면 해당 판본을 고정합니다. |
 | SDK | 기존 `realtime-genapp`, `realtime-genapp/browser`, `realtime-genapp/widgets.css` 경로를 유지합니다. |
 | 설정과 레시피 | `GENLET_*` 환경 변수와 마크다운의 `genlet` 코드 블록을 그대로 사용합니다. |
 | 저장해 둔 앱 | 기존 단일 HTML은 그 파일에 들어 있는 실행기로 열립니다. 새로 내보내는 파일의 기본 이름은 `daero-app.html`입니다. |
