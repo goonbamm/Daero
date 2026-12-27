@@ -79,3 +79,9 @@ The first 40 utterances were completed by the local model without access to deve
 ### Open requests sealed
 
 The 12 unconstrained requests in `open.jsonl` have SHA-256 `8c1d3c91da6c2a6e6594929677d87f8f0cfde196c9bb7327b8cdd1c01f181796`. The generator took the first completion in each setting with one CPU thread. No quality screen. Inspect only after the candidate's text plans are recorded.
+
+The [open capture](open-plans.js) was run on production code identical to v0.6 before development. The complete output has SHA-256 `855de48664a219252ce706afab72e8ab0db66096f2466117e57fea534dbf24eb` and remains sealed alongside the exploratory prompts.
+
+## Controlled recombination check
+
+The public developer probe [combinations.js](combinations.js) crosses four observed quantities with sum or mean and the lowest or highest rank. All 16 requests also require that the same key on the same day cannot count twice. Repeated visits on different dates and other keys on the same day must still be accepted. The test uses 10 and 8 for one participant or place and 14 for another so changing the aggregate reverses the correct rank. v0.6 passed 0/16 in the headless interpreter. These are intentionally constructed tests available during development. They do not change the primary outcome or establish generalization to arbitrary prompts.
