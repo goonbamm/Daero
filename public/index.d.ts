@@ -41,6 +41,8 @@ export type Part = Readonly<{
     | 'draw'
     | 'section'
   label?: string
+  /** Optional stricter text input with local calendar or 24-hour clock semantics. */
+  format?: 'date' | 'time'
   interactive?: boolean
   enabled?: boolean
   value?: Value

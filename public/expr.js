@@ -99,11 +99,36 @@ function combine(a, separator) {
     result = string(result + (i ? string(separator) : '') + display(v))
   return result
 }
+// Gregorian ordinal, 0001-01-01 = 1. No wall clock, UTC conversion or
+// daylight-saving boundary can change a user's calendar day.
+const beforeMonth = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365]
+export function dayNumber(value) {
+  requireValue(/^\d{4}-\d\d-\d\d$/.test(string(value)))
+  const [y, m, d] = value.split('-').map(Number)
+  const leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)
+  const offset = (months) => beforeMonth[months] + (months >= 2 && leap ? 1 : 0)
+  requireValue(y > 0 && m >= 1 && m <= 12 && d > 0 && d <= offset(m) - offset(m - 1))
+  const years = y - 1
+  return (
+    years * 365 +
+    Math.floor(years / 4) -
+    Math.floor(years / 100) +
+    Math.floor(years / 400) +
+    offset(m - 1) +
+    d
+  )
+}
+export function minuteNumber(value) {
+  requireValue(/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(string(value)))
+  return Number(value.slice(0, 2)) * 60 + Number(value.slice(3))
+}
 const functions = new Map()
 // Fixed arity except where the range is explicit.
 function add(name, fn, min = fn.length, max = min) {
   functions.set(name, { fn, min, max })
 }
+add('dayNumber', dayNumber)
+add('minuteNumber', minuteNumber)
 for (const name of ['floor', 'ceil', 'abs', 'sqrt', 'sin', 'cos', 'tan', 'log', 'exp'])
   add(name, (x) => Math[name](numeric(x)))
 add('pow', (x, y) => numeric(x) ** numeric(y))

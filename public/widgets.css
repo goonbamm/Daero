@@ -523,6 +523,32 @@
   font-size: 17px;
   font-variant-numeric: tabular-nums;
 }
+.genlet .pg-inputs:has(.pg-day) {
+  grid-template-columns: repeat(auto-fit, minmax(min(182px, 100%), 1fr));
+}
+.genlet .pg-day {
+  min-width: 0;
+  position: relative;
+}
+.genlet .pg-day .pg-input span {
+  padding-inline-end: 56px;
+}
+.genlet .pg-day .pg-input input[type='date'] {
+  padding-inline: 8px;
+  font-size: 16px;
+}
+.genlet .pg-today {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  min-height: 26px;
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--blue);
+  padding: 3px 5px;
+}
 .genlet .pg-input input[type='checkbox'] {
   margin: 5px 0;
   width: 27px;

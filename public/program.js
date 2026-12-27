@@ -1,9 +1,18 @@
-import { binary, checked, expression, isName, limit, numeric } from './expr.js'
+import {
+  binary,
+  checked,
+  dayNumber,
+  minuteNumber,
+  expression,
+  isName,
+  limit,
+  numeric,
+} from './expr.js'
 
 // Programs are ordered declarations and event handlers. No browser APIs.
 // All views are derived from one immutable state. Rejected edits never publish
 // partial writes. Only the renderer decides how to draw a view.
-const fields = new Set(['num', 'text', 'state', 'slider', 'choice', 'check'])
+const fields = new Set(['num', 'text', 'date', 'time', 'state', 'slider', 'choice', 'check'])
 const outputs = new Set(['show', 'meter', 'list', 'grid', 'table', 'chart', 'draw', 'let'])
 const identifier = /^([\p{L}_][\p{L}\p{N}_]*)\s*(\+=|-=|\*=|\/=|=(?!=))\s*(.+)$/u
 const outputName = /^([^=]{1,48}?)\s*=\s*(.+)$/
@@ -70,7 +79,10 @@ function context(data, model, left = limit.work) {
 
 function declare(kind, name, source, model) {
   assert(isName(name) && !model.names.has(name))
-  const field = { kind, label: name }
+  const field =
+    kind === 'date' || kind === 'time'
+      ? { kind: 'text', format: kind, label: name }
+      : { kind, label: name }
   const vm = context(model.start, model)
   const initial = (s) => checked(expression(s, model.names)(vm), vm)
   const parts = split(source, ',')
@@ -83,7 +95,7 @@ function declare(kind, name, source, model) {
   } else {
     assert(parts.length === 1)
     if (kind === 'num') numeric(value)
-    if (kind === 'text') assert(typeof value === 'string')
+    if (field.kind === 'text') assert(typeof value === 'string')
     if (kind === 'check') assert(typeof value === 'boolean')
     if (kind === 'choice') {
       assert(
@@ -196,6 +208,7 @@ function evaluate(data, model) {
     assert(typeof value === typeof start)
     if (f.kind === 'slider') assert(f.lo <= value && value <= f.hi)
     if (f.kind === 'choice') assert(f.options.includes(value))
+    if (f.format && value !== '') (f.format === 'date' ? dayNumber : minuteNumber)(value)
   }
   const views = model.views.map((v, id) => {
     const { run, condition, action, key, ...props } = v
@@ -405,7 +418,7 @@ function build(source, prior) {
           .split('\n')
           .filter(
             (line) =>
-              /^(?:state|text|slider|choice|check|button|list|grid|draw) /.test(line) &&
+              /^(?:state|text|date|time|slider|choice|check|button|list|grid|draw) /.test(line) &&
               !/ => entries = \[\]$/.test(line)
           )
           .join('\n')

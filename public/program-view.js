@@ -150,7 +150,8 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
     if (v.kind === 'choice') {
       for (const value of v.options) box.append(el('option', '', value))
     } else {
-      box.type = { num: 'number', text: 'text', slider: 'range', check: 'checkbox' }[v.kind]
+      box.type =
+        v.format ?? { num: 'number', text: 'text', slider: 'range', check: 'checkbox' }[v.kind]
       if (v.kind === 'text') box.maxLength = 512
       if (v.kind === 'num') box.step = 'any'
       if (v.kind === 'slider') Object.assign(box, { min: v.lo, max: v.hi, step: v.step })
@@ -178,7 +179,20 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
     }
     if (badge) title.append(badge)
     label.append(title, box)
-    container.append(label)
+    if (v.format === 'date') {
+      // Only a user gesture reads today's local date. Exports stay deterministic.
+      const wrap = el('div', 'pg-day')
+      const today = el('button', 'pg-today', ko ? '오늘' : 'Today')
+      today.setAttribute('aria-label', caption + (ko ? ' 오늘로 설정' : ' set to today'))
+      today.onclick = () => {
+        const now = new Date()
+        const pad = (n) => String(n).padStart(2, '0')
+        const iso = [now.getFullYear(), pad(now.getMonth() + 1), pad(now.getDate())].join('-')
+        change(() => machine.set(v.label, iso))
+      }
+      wrap.append(label, today)
+      container.append(wrap)
+    } else container.append(label)
     return update
   }
 
