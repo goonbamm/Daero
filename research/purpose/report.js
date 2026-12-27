@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import assert from 'node:assert/strict'
 import { corpus, distinct, paired, score, sha } from './audit.js'
 import { structures } from './structure.js'
+import { check } from './diagnose.js'
 import { details } from './viewer.js'
 import { score as scoreLegacy, corpus as readLegacy } from '../sprint/report.js'
 import { auditEveryday } from '../sprint/audit.js'
@@ -78,6 +79,18 @@ export function trials(dir = stored) {
       assert.equal(text.version, old.version)
       const measured = score(set, voice, { exclude: review[tag] })
       const typed = score(set, text, { speech: false, exclude: review[tag + 'Typed'] })
+      // Also execute the terminal source independently. A preserved picture
+      // of a passing result must not conceal a broken exported program.
+      for (const [i, g] of set.goals.entries()) {
+        for (const [stats, run] of [
+          [measured, voice],
+          [typed, text],
+        ]) {
+          if (stats.rows[i].lag == null) continue
+          const proof = check(g, run.logs[i].source)
+          assert.ok(proof.passed, key + ' ' + tag + ' ' + g.id + ' export: ' + proof.reason)
+        }
+      }
       const onlyVoice = measured.rows.filter(
         (row, i) => row.lag != null && typed.rows[i].lag == null
       ).length

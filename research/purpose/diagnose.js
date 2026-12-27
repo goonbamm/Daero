@@ -31,7 +31,9 @@ export function virtual(machine) {
   const read = () => ({
     fields: inputs().map((v) => [
       readable(v.label),
-      { num: 'number', slider: 'range', check: 'checkbox', choice: 'select-one' }[v.kind] ?? v.kind,
+      v.format ??
+        { num: 'number', slider: 'range', check: 'checkbox', choice: 'select-one' }[v.kind] ??
+        v.kind,
       v.kind === 'check' ? v.value : String(v.value),
     ]),
     actions: actions().map((v) => [v.label, v.enabled !== false]),
