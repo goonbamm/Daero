@@ -191,7 +191,7 @@ function schedule(c) {
       (has('guest') || !has('pack')))
   ) {
     const r = new Relation(
-      expiry ? '기한이 가까운 순' : booking ? '예약 일정' : timetable ? '시간표' : '일정 관리'
+      expiry ? '기한 관리' : booking ? '예약 일정' : timetable ? '시간표' : '일정 관리'
     )
     r.field(
       expiry && has('food')

@@ -224,8 +224,12 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
     }
     last = layout
     if (layout === 'inputs') refresh.push(field(v, group))
-    else if (kind === 'section') group.append(el('h3', 'pg-section', label))
-    else if (kind === 'button') {
+    else if (kind === 'section') {
+      const isNote = proposal?.outline
+        ?.split(' | ')
+        .some((s) => s === 'note ' + label || s.startsWith('roster '))
+      group.append(isNote ? el('p', 'pg-note', label) : el('h3', 'pg-section', label))
+    } else if (kind === 'button') {
       const b = el('button', 'primary', label)
       group.append(b)
       b.onclick = () => change(() => machine.press(id))

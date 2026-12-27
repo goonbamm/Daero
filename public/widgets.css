@@ -644,6 +644,24 @@
   background: #fff0f1;
   color: #962845;
 }
+.genlet .program p.pg-note {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3d5374;
+  word-break: keep-all;
+  background: #f3f6fb;
+  border-radius: 10px;
+}
+.genlet .pg-block:has(> .pg-note) + .pg-block:has(> .pg-note) {
+  margin-top: -14px;
+}
+.genlet .program p.pg-empty {
+  margin: 0;
+  font-size: 14px;
+  color: #566888;
+}
 .genlet .pg-section {
   margin: 5px 0 0;
   border-top: 1px solid var(--line);
