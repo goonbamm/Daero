@@ -5,6 +5,7 @@ import { chromium } from 'playwright'
 import { readFile } from 'node:fs/promises'
 import { lines, sha } from '../research/purpose/audit.js'
 import { plan } from '../public/index.js'
+import { study } from '../research/purpose/notebook.js'
 import axe from 'axe-core'
 
 const source = await readFile('research/purpose/corpus/paper.jsonl', 'utf8')
@@ -23,6 +24,9 @@ const unanswerable = new Set([
   'n23',
   'n24',
 ])
+const [archived] = study(['retest'])
+assert.equal(archived.sha, 'e99f63fb4ba32c38fb56a1a69fa2d128b7eb8a79296fa58f747227de27816dd4')
+assert.deepEqual(new Set(archived.rows.filter((r) => !r.result).map((r) => r.id)), unanswerable)
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
 const errors = []
 const successes = []

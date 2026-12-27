@@ -1,0 +1,167 @@
+{
+  "revision": "c020c8f08f1fc031e85f01622f80cebd05788334",
+  "hash": "cd97e956172d3c60e66522746055cfbc60b69ae379477f175a78d8aaa6d56c56",
+  "rows": [
+    {
+      "id": "n01",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 오늘 밤에 빵을 먹고 싶다\nsection 밤에 할 일을 직접 적어 두세요. 알림이 울리지는 않아요.\ntext 할_일 = \"\"\ndate 날짜 = \"\"\ntime 시각 = \"\"\nlet _ready = trim(할_일)!=\"\"&&날짜!=\"\"&&시각!=\"\"\nstate _rows = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(할_일),날짜,시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][2]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _keys1 = map(_sorted0,[dayNumber(_rows[it][1]),i])\nlet _sorted1 = map(orderBy(_keys1,0,false),_sorted0[it[1]])\nlet _queue = _sorted1\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 다음 날짜부터 토요일마다 그림을 그려서 동아리 봉사 활동에 같이 참여하고 싶어\nsection 시작일이 토요일이면 그날부터 셉니다. 실제 예약이나 알림은 없어요.\ndate 시작일 = \"\"\nlet _ready = 시작일!=\"\"\nshow 첫_토요일 = _ready?(dayNumber(시작일)+(7+6-(dayNumber(시작일)%7))%7+0<=3652059?dateText(dayNumber(시작일)+(7+6-(dayNumber(시작일)%7))%7+0):\"—\"):\"—\"\nshow 두번째_토요일 = _ready?(dayNumber(시작일)+(7+6-(dayNumber(시작일)%7))%7+7<=3652059?dateText(dayNumber(시작일)+(7+6-(dayNumber(시작일)%7))%7+7):\"—\"):\"—\"\nshow 세번째_토요일 = _ready?(dayNumber(시작일)+(7+6-(dayNumber(시작일)%7))%7+14<=3652059?dateText(dayNumber(시작일)+(7+6-(dayNumber(시작일)%7))%7+14):\"—\"):\"—\"\nshow 네번째_토요일 = _ready?(dayNumber(시작일)+(7+6-(dayNumber(시작일)%7))%7+21<=3652059?dateText(dayNumber(시작일)+(7+6-(dayNumber(시작일)%7))%7+21):\"—\"):\"—\""
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 도서관에 가서 실내 온도가 20도가 넘는 걸 보고 그게 나한테 너무 덥다고…\nsection 직접 확인한 값을 넣으세요. 센서나 주변 환경을 읽지 않아요.\nnum 온도_도 = 0\nnum 기준_도 = 20\nlet _ready = true\nshow 기준_초과 = _ready?(온도_도>기준_도?\"해당\":\"해당 없음\"):\"—\"\nshow 기준과_차이 = _ready?(온도_도-기준_도):\"—\""
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "result": null
+    },
+    {
+      "id": "n05",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 다음에 가는 여행 데려다줄 사람 있으면 빠르게 알려줘\nsection 당사자에게 직접 확인한 이름을 눌러 표시하세요. 연락하거나 사람을 찾지는 않아요.\ntext 이름 = \"\"\nlet _ready = trim(이름)!=\"\"\nstate _rows = repeat(\"[[[\\\"이름\\\",\\\"text\\\",0]],[],[],[],[],null,null,\\\"운전가능\\\"]\",0)\nstate _closed = repeat(\"[[[\\\"이름\\\",\\\"text\\\",0]],[],[],[],[],null,null,\\\"운전가능\\\"]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(이름)]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _queue = _active\nlet _past = filter(range(len(_rows)),_closed[it])\nlist 누르면 운전가능 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 운전가능 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "result": null
+    },
+    {
+      "id": "n07",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 하루에 한 번 꼭 풀을 봐야 돼\ntext 확인할_일 = \"\"\ndate 날짜 = \"\"\nlet _ready = trim(확인할_일)!=\"\"&&날짜!=\"\"\nstate _rows = repeat(\"[[[\\\"확인할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0]],[],[],[\\\"확인할_일\\\",\\\"날짜\\\"],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"확인할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0]],[],[],[\\\"확인할_일\\\",\\\"날짜\\\"],[],null,null,true]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(확인할_일)&&it[1]==날짜)>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(확인할_일),날짜]); _closed = append(_closed,false)\nalert _exists => \"이미 기록된 확인할 일 · 날짜 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[dayNumber(_rows[it][1]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _queue = _sorted0\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 다음 수업 전에 꼭 끝내고 싶은 논문 초안 하나를 오늘 밤까지 써내려가고 싶어\nsection 한 번에 512자까지 쓸 수 있어요. 이 탭을 닫기 전에 글을 복사해 두세요.\ndate 목표일 = \"\"\ntime 목표시각 = \"\"\nparagraph 본문 = \"\"\nlet _ready = trim(본문)!=\"\"\nlet 글자수 = +(len(trim(본문)))\nstate _rows = repeat(\"[[[\\\"목표일\\\",\\\"date\\\",1],[\\\"목표시각\\\",\\\"time\\\",1],[\\\"본문\\\",\\\"paragraph\\\",0]],[[\\\"글자수\\\",\\\"len(trim(본문))\\\"]],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[목표일,목표시각,trim(본문),글자수]); 본문 = \"\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nshow 합계 글자수 = sum(map(_rows,it[3]))\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 창고에 있는 물건을 하나씩 봐서 내가 필요로 하는 거만 정리하고 나머지는…\ntext 항목 = \"\"\nlet _ready = trim(항목)!=\"\"\nstate _rows = repeat(\"[[[\\\"항목\\\",\\\"text\\\",0]],[],[],[],[],null,null,\\\"선택\\\"]\",0)\nstate _closed = repeat(\"[[[\\\"항목\\\",\\\"text\\\",0]],[],[],[],[],null,null,\\\"선택\\\"]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(항목)]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _queue = _active\nlet _past = filter(range(len(_rows)),_closed[it])\nlist 누르면 선택 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 선택 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "result": null
+    },
+    {
+      "id": "n11",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 다음에 가는 카페에서 내가 좋아하는 차 한 잔 마시고 그 자리에서 뭔가…\nsection 떠올린 내용을 적으세요. 기록은 현재 탭에만 남아요.\ndate 기록일 = \"\"\nparagraph 기록 = \"\"\nlet _ready = trim(기록)!=\"\"\nstate _rows = repeat(\"[[[\\\"기록일\\\",\\\"date\\\",1],[\\\"기록\\\",\\\"paragraph\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[기록일,trim(기록)]); 기록 = \"\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "result": null
+    },
+    {
+      "id": "n13",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 아이가 외로워서 그냥 집 안에만 있으면 안 되고 아침마다 외부에 나가서…\nsection 아침에 할 일을 직접 적어 두세요. 알림이 울리지는 않아요.\ntext 할_일 = \"\"\ndate 날짜 = \"\"\ntime 시각 = \"\"\nlet _ready = trim(할_일)!=\"\"&&날짜!=\"\"\nstate _rows = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",1]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",1]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(할_일),날짜,시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[dayNumber(_rows[it][1]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _queue = _sorted0\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "result": null
+    },
+    {
+      "id": "n15",
+      "result": null
+    },
+    {
+      "id": "n16",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 빨래를 했는데 같이 빨래를 하던 친구가 안 했어\ntext 이름 = \"\"\nlet _ready = trim(이름)!=\"\"\nstate _rows = repeat(\"[[[\\\"이름\\\",\\\"text\\\",0]],[],[],[],[],null,null,\\\"완료\\\"]\",0)\nstate _closed = repeat(\"[[[\\\"이름\\\",\\\"text\\\",0]],[],[],[],[],null,null,\\\"완료\\\"]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(이름)]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _queue = _active\nlet _past = filter(range(len(_rows)),_closed[it])\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "result": null
+    },
+    {
+      "id": "n18",
+      "result": null
+    },
+    {
+      "id": "n19",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 다음에 연습할 때 편하게 앉을 수 있는 자리가 있으면 그 자리로 갈게요\nsection 직접 확인한 곳만 보여요. 상황이 바뀌면 기존 기록을 지우고 다시 넣으세요.\ntext 장소 = \"\"\ncheck 비어있음 = false\ncheck 편안함 = false\nlet _ready = trim(장소)!=\"\"\nstate _rows = repeat(\"[[[\\\"장소\\\",\\\"text\\\",0],[\\\"비어있음\\\",\\\"check\\\",0],[\\\"편안함\\\",\\\"check\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(장소),비어있음,편안함])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _included = filter(_rows,it[1]&&it[2])\ntable 조건에 맞는 항목 = [\"장소\",\"비어있음\",\"편안함\"],_included\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 금주 끝나기 전에 쓰는 생활비 다 끝나고 싶어\nsection 기준일을 고르면 월요일부터 일요일까지 집계합니다.\ndate 기준일 = \"\"\ndate 날짜 = \"\"\ntext 내용 = \"\"\nnum 지출액_원 = 0\nlet _ready = 날짜!=\"\"\nstate _rows = repeat(\"[[[\\\"날짜\\\",\\\"date\\\",0],[\\\"내용\\\",\\\"text\\\",1],[\\\"지출액_원\\\",\\\"num\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[날짜,trim(내용),지출액_원])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nalert 기준일==\"\" => \"비교할 기간의 기준일을 고르세요.\"\nlet _included = filter(_rows,기준일!=\"\"&&floor((dayNumber(it[0])-1)/7)==floor((dayNumber(기준일)-1)/7))\nshow 합계 지출액 원 = 기준일==\"\"?\"—\":sum(map(_included,it[2]))\ntable 조건에 맞는 항목 = [\"날짜\",\"내용\",\"지출액 원\"],_included\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 옷이 뭐가 뭔지 다시 기억나게 하려고 해\ntext 이름 = \"\"\nparagraph 특징 = \"\"\nlet _ready = trim(이름)!=\"\"&&trim(특징)!=\"\"\nstate _rows = repeat(\"[[[\\\"이름\\\",\\\"text\\\",0],[\\\"특징\\\",\\\"paragraph\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(이름),trim(특징)]); 특징 = \"\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "result": null
+    },
+    {
+      "id": "n23",
+      "result": null
+    },
+    {
+      "id": "n24",
+      "result": null
+    }
+  ]
+}
