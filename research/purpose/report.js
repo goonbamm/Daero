@@ -1,0 +1,239 @@
+// Offline results audit. For publication, reject edits to the frozen corpus
+// and replay the actual test commands over their recorded screen receipts.
+import { readFileSync } from 'node:fs'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { join } from 'node:path'
+import assert from 'node:assert/strict'
+import { corpus, distinct, paired, score, sha } from './audit.js'
+import { structures } from './structure.js'
+import { details } from './viewer.js'
+import { score as scoreLegacy, corpus as readLegacy } from '../sprint/report.js'
+import { auditEveryday } from '../sprint/audit.js'
+
+const base = 'ba6218395df146db8ab94174786c2035478080f0'
+const home = fileURLToPath(new URL('.', import.meta.url))
+const stored = join(home, '../results/purpose')
+const read = (f) => readFileSync(f, 'utf8')
+const data = (f) => JSON.parse(read(f))
+const groups = {
+  arithmetic: '계산',
+  journal: '기록',
+  schedule: '일정',
+  management: '관리',
+  comparison: '비교',
+  decision: '의사결정',
+}
+const signed = (n) => (n == null ? '—' : (n > 0 ? '+' : '') + n.toFixed(1))
+const q = (arr, p) => [...arr].sort((a, b) => a - b)[Math.ceil(p * arr.length) - 1]
+const table = (head, body) =>
+  [head, head.map(() => '---'), ...body].map((row) => '| ' + row.join(' | ') + ' |').join('\n')
+
+export function sets() {
+  const path = join(home, 'corpus')
+  const lock = data(join(home, 'commitments.json'))
+  for (const [name, digest] of Object.entries(lock))
+    assert.equal(sha(read(join(path, name))), digest, 'Changed ' + name)
+  const first = corpus(read(join(path, 'first.jsonl')), lock['first.jsonl'], 'f')
+  const second = corpus(read(join(path, 'second.jsonl')), lock['second.jsonl'], 's')
+  distinct(first, second)
+  return { first, second }
+}
+
+export function trials(dir = stored) {
+  const frozen = sets()
+  const entries =
+    dir === stored
+      ? data(join(stored, 'studies.json'))
+      : ['first', 'second'].map((key) => ({
+          corpus: key,
+          label: key,
+          candidate: key + '-after',
+          legacy: 'everyday-after',
+          review: {},
+        }))
+  const record = (name) => data(join(dir, name + '.json'))
+  const revision = (name) => read(join(dir, name + '.rev')).trim()
+  const original = readLegacy(read(join(home, '../goals/everyday.jsonl')))
+  const old = record('everyday-before')
+  assert.equal(revision('everyday-before'), base)
+  const pairedAudio = new Map()
+  const before = scoreLegacy(original, old, pairedAudio)
+  old.logs.forEach(auditEveryday)
+  return entries.map(({ label, note, corpus: key, candidate, legacy, review = {}, reference }) => {
+    const set = frozen[key]
+    const files = { before: key + '-before', after: candidate }
+    const version = revision(files.after)
+    assert.match(version, /^[0-9a-f]{40}$/)
+    assert.equal(revision(files.before), base)
+    const previous = record(legacy)
+    assert.equal(version, revision(legacy))
+    const after = scoreLegacy(original, previous, pairedAudio, old.version)
+    previous.logs.forEach(auditEveryday)
+    const observations = {}
+    for (const tag of ['before', 'after']) {
+      assert.equal(revision(files[tag]), revision(files[tag] + '-typed'))
+      const voice = record(files[tag])
+      const text = record(files[tag] + '-typed')
+      assert.equal(voice.version, old.version)
+      assert.equal(text.version, old.version)
+      const measured = score(set, voice, { exclude: review[tag] })
+      const typed = score(set, text, { speech: false, exclude: review[tag + 'Typed'] })
+      const onlyVoice = measured.rows.filter(
+        (row, i) => row.lag != null && typed.rows[i].lag == null
+      ).length
+      const onlyTyped = typed.rows.filter(
+        (row, i) => row.lag != null && measured.rows[i].lag == null
+      ).length
+      observations[tag] = { voice, measured, typed, onlyVoice, onlyTyped }
+    }
+    const { before: a, after: b } = observations
+    paired(a.voice, b.voice)
+    const rows = set.goals.map((g, i) => {
+      const point = (s) => details(s.voice.logs[i], s.measured.rows[i], s.typed.rows[i].lag != null)
+      return {
+        id: g.id,
+        request: g.request,
+        group: g.group,
+        meaning: g.meaning,
+        speaker: g.speaker,
+        before: point(a),
+        after: point(b),
+      }
+    })
+    const comparison = reference ? structures(record(reference), b.voice, b.measured) : null
+    const met = b.measured.met && after.all.timely >= 15
+    const summary = { before: before.all.timely, after: after.all.timely }
+    const viewer = { label, note, rows, revision: version, chrome: old.version, legacy: summary }
+    return { key, candidate, viewer, met, legacy: after, comparison, ...observations }
+  })
+}
+
+export function viewerStudies() {
+  return trials().map((t) => t.viewer)
+}
+
+export function markdown(runs) {
+  const output = [
+    '# 말끝에서 앱까지',
+    '한국어 합성 음성으로 실시간 브라우저 조작을 검사했다. 본평가와 별도 검증은 각 40건이고 기존 16건은 별도 지표다. 말끝 기준 두 번째 구간에 앞 구간의 성공도 모두 포함했다. 최종 성공은 시간 제한이 없다. 음수는 말을 마치기 전이다.',
+  ]
+  for (const { viewer, before, after, met, comparison } of runs) {
+    output.push('## ' + viewer.label + ' · `' + viewer.revision.slice(0, 7) + '`')
+    if (viewer.note) output.push(viewer.note)
+    const overall = ([tag, r]) => {
+      const m = r.measured.all
+      const lag = r.measured.rows.flatMap((x) => (x.lag == null ? [] : [x.lag]))
+      const costs = r.voice.logs.flatMap((x) => x.dispatch ?? [])
+      return [
+        tag,
+        m.fast + '/40',
+        m.usable + '/40',
+        m.eventual + '/40',
+        r.typed.all.eventual + '/40',
+        m.rejected,
+        signed(q(lag, 0.5)),
+        signed(q(lag, 0.95)),
+        q(costs, 0.95)?.toFixed(1) ?? '—',
+      ]
+    }
+    output.push(
+      table(
+        [
+          '판본',
+          '250ms 이내',
+          '2초 이내',
+          '최종 성공',
+          '글로 입력',
+          '검토 제외',
+          '성공 중앙값',
+          '성공 p95',
+          '갱신 p95',
+        ],
+        [
+          ['기준판', before],
+          ['개선판', after],
+        ].map(overall)
+      )
+    )
+    output.push(
+      '시간 단위는 ms다. 성공 시간은 통과한 요청만, 갱신 비용은 인식 이벤트마다 동기적으로 실행한 처리만 포함한다. 검토 제외 건수는 자동으로 통과한 음성 사례 중 의미 검토에서 탈락한 수다.'
+    )
+    output.push(
+      '기존 16건은 기준판 ' +
+        viewer.legacy.before +
+        '건, 개선판 ' +
+        viewer.legacy.after +
+        '건이 말끝 250ms 안에 통과했다. 세 가지 음성 목표를 ' +
+        (met ? '모두 달성했다.' : '모두 충족하지는 못했다.')
+    )
+    output.push(
+      table(
+        ['분야', '건수', '기준판 250ms', '개선판 250ms', '개선판 2초', '최종 성공', '글로 입력'],
+        Object.entries(groups).map(([g, name]) => {
+          const r = after.measured.groups[g]
+          return [
+            name,
+            r.total,
+            before.measured.groups[g].fast,
+            r.fast,
+            r.usable,
+            r.eventual,
+            after.typed.groups[g].eventual,
+          ]
+        })
+      )
+    )
+    output.push(
+      '개선판에서 글로만 성공한 요청은 ' +
+        after.onlyTyped +
+        '건, 음성으로만 성공한 요청은 ' +
+        after.onlyVoice +
+        '건이다.'
+    )
+    if (comparison)
+      output.push(
+        '개발 문장에서 생성한 프로그램 구조는 ' +
+          comparison.known +
+          '가지였다. 성공한 음성 요청에 나타난 ' +
+          comparison.distinct +
+          '가지 구조 중 ' +
+          comparison.novel +
+          '가지가 개발 문장에 없었다. 해당 요청은 ' +
+          comparison.unseen.length +
+          '건이다. 이름과 숫자 대부분을 지우고 연산과 순서를 비교한 구문상 차이다.'
+      )
+    output.push(
+      table(
+        ['요청', '분야', '기준판 ms', '개선판 ms', '최종 전사 ms', '합성 음성 원문'],
+        viewer.rows.map((r) => [
+          r.id,
+          groups[r.group],
+          signed(r.before.lag),
+          signed(r.after.lag),
+          signed(r.after.finalLag),
+          r.request,
+        ])
+      )
+    )
+    const rejects = viewer.rows.flatMap((r) =>
+      ['before', 'after'].flatMap((k) =>
+        r[k].review
+          ? ['- ' + r.id + ' ' + (k === 'before' ? '기준판' : '개선판') + ' · ' + r[k].review]
+          : []
+      )
+    )
+    if (rejects.length) output.push('### 음성 결과의 의미 검토', rejects.join('\n'))
+  }
+  return output.join('\n\n') + '\n'
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const folder = process.argv.find((a) => a.startsWith('--directory='))?.slice(12)
+  const runs = trials(folder)
+  const body = markdown(runs)
+  process.stdout.write(body)
+  if (!folder && process.argv.includes('--check'))
+    assert.equal(body, read(join(home, 'RESULTS.md')))
+  // A missed scientific target is an observation. CI checks the evidence.
+  if (process.argv.includes('--require-goal') && !runs.every((r) => r.met)) process.exitCode = 1
+}

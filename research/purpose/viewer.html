@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>말끝에서 앱까지 · Daero</title>
+    <style>
+      /* WIDGETS */
+    </style>
+    <style>
+      /* LAYOUT */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="frame bar">
+        <div class="brand">
+          <img src="data:image/svg+xml;base64,LOGO" width="28" height="28" alt="" />Daero
+          <span>음성 실험실</span>
+        </div>
+        <nav id="runs" class="seg" aria-label="실험 선택"></nav>
+      </div>
+    </header>
+    <main class="frame">
+      <div class="intro">
+        <div>
+          <h1>말끝에서 앱까지</h1>
+          <p id="scope"></p>
+        </div>
+        <button class="ghost" id="about" type="button" aria-haspopup="dialog">
+          측정 방법<span aria-hidden="true"> ↗</span>
+        </button>
+      </div>
+      <section id="score" aria-label="실험 전체 결과"></section>
+      <div class="toolbar">
+        <h2>요청별 결과 <small id="count" aria-live="polite"></small></h2>
+        <div class="filters">
+          <select id="domain" aria-label="분야 선택">
+            <option value="">모든 분야</option>
+          </select>
+          <select id="filter" aria-label="개선판 결과 선택">
+            <option value="">전체 결과</option>
+            <option value="fast">250ms 이내</option>
+            <option value="near">250ms 초과 ~ 2초</option>
+            <option value="late">2초 초과</option>
+            <option value="miss">실패</option>
+          </select>
+        </div>
+        <span class="unit">말끝 기준 · 음수는 말이 끝나기 전</span>
+      </div>
+      <div class="desk">
+        <section id="directory" class="panel" aria-label="요청 목록">
+          <div id="labels" class="line">
+            <span>발화 원문</span><span>v0.6</span><span>개선판</span>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <section class="panel" id="focus" aria-label="선택한 요청">
+          <div id="empty">이 조건을 만족하는 요청이 없습니다.</div>
+          <div id="inspector" hidden>
+            <div class="meta">
+              <small id="id"></small>
+              <div id="which" class="seg" role="group" aria-label="앱 판본"></div>
+            </div>
+            <h2 id="quote"></h2>
+            <div id="context"></div>
+            <div id="tabs" role="group" aria-label="상세 보기"></div>
+            <div class="view" id="use">
+              <p id="notice"></p>
+              <div id="widget" class="genlet"></div>
+            </div>
+            <div class="view" id="timeline" hidden></div>
+            <div class="view" id="code" hidden><pre></pre></div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <b>Daero</b> · 한국어 합성 음성 실험 · 오프라인 파일<br />
+        <span id="foot"></span>
+      </footer>
+    </main>
+    <dialog aria-labelledby="guide">
+      <form method="dialog"><button class="ghost" type="submit">닫기</button></form>
+      <h2 id="guide">측정 방법</h2>
+      <p>
+        개발자가 정한 여섯 분야, 마흔 개 과제군에서 본평가와 별도 검증에 쓸 상황을 하나씩
+        뽑았습니다. 별도의 로컬 언어 모델이 실제 발화를 쓰고 네 목소리가 번갈아 읽었습니다. 각
+        세트에서 화자마다 열 문장을 읽었습니다.
+      </p>
+      <p>
+        같은 음성 파일을 두 판본의 Chromium 마이크 경로로 실시간 재생했습니다. 인식 결과가 바뀌면 두
+        프레임을 기다린 뒤 화면에 보이는 입력창과 버튼을 자동으로 조작했습니다.
+      </p>
+      <p>
+        말끝은 끝부분의 정적을 자른 음성 길이와 재생 종료 신호 중 이른 시점입니다. 올바른 동작과
+        결과가 최종 인식 후에도 남은 첫 시점을 표시합니다. 예를 들어 −320ms면 말을 마치기 0.32초
+        전에 모든 조작이 끝났습니다.
+      </p>
+      <p>
+        목표는 말끝 250ms 이내 20건, 2초 이내 32건입니다. 두 번째 수치에는 첫 번째 수치가
+        포함됩니다. 기존 회귀 검사 16건은 별도로 250ms 안에 15건이 통과해야 합니다. 실패와 오류도
+        전체 건수에 포함합니다.
+      </p>
+      <p>
+        아래에서 여는 앱은 당시 저장한 최종 실행 명세를 초기 상태로 시작합니다. 조작 기록과 인식
+        타임라인은 당시 실측값입니다. 화면에서 새로 바꾼 값은 그 점수에 영향을 주지 않습니다.
+      </p>
+      <p>
+        실제 사람의 발음, 생활 소음, 다른 기기에서의 동작과 사용자의 조작 속도는 측정하지
+        않았습니다.
+      </p>
+    </dialog>
+    <script type="application/json" id="reports">
+      DATA
+    </script>
+    <script>
+      /* APP */
+    </script>
+  </body>
+</html>
