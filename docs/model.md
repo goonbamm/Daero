@@ -28,6 +28,14 @@ npm start
 - `GENLET_FORMULAS=0`은 전체 프로그램 경로만 사용합니다. `GENLET_DESIGNER=0`은 v0.3의 [짧은 지시문](../examples/model/compact.txt)을 사용합니다. `GENLET_BRIEF=1`은 선언을 줄여 입력과 목록을 추론하는 별도 실험입니다. `GENLET_GUIDED=0`과 기본 brief 설정은 문법 제한 없이 4,096토큰 문맥을 사용합니다.
 - GPU를 지원하는 llama-cpp-python 빌드에서는 `GENLET_GPU_LAYERS=-1`로 모든 층의 GPU 배치를 요청할 수 있습니다. GPU 속도는 측정하지 않았습니다. 장치 메모리와 빌드를 확인하세요.
 
+### 첫 후보 문법 검사
+
+CPU에서 문법을 제한하고 `llama-cpp-python==0.3.38`을 쓰는 경우, 시작 전에 `export GENLET_GREEDY_CHECK=1`을 추가할 수 있습니다. 기본값은 꺼짐입니다. GPU 레이어나 `GENLET_GUIDED=0`과 함께 켤 수 없습니다. 이 실험은 고정된 버전의 내부 샘플러 인터페이스에 의존합니다.
+
+매 토큰에서 반복 페널티를 먼저 적용하고 점수가 가장 높은 후보의 문법을 확인합니다. 허용되는 후보라면 다른 토큰의 문법 검사를 건너뜁니다. 허용되지 않으면 전체 후보에 원래의 문법 제약을 적용합니다. 선택된 토큰 한 개만 생성 기록과 문법 상태에 반영합니다. 브라우저와 서버의 프로그램 검증은 그대로 실행합니다.
+
+선택 시간이 줄어도 모델의 다음 토큰 계산이 오래 걸릴 수 있습니다. [순서를 바꾼 실험과 원본](../research/goals/README.md#checking-the-greedy-winner-first)을 참고하세요. 모델이 만든 계산식과 필드 이름은 직접 확인하세요.
+
 ### 공통 지시문 저장
 
 기본값은 프로세스 메모리 안에서만 지시문을 재사용합니다. POSIX의 CPU Qwen3 환경에서는 아래처럼 **신뢰하는 전용 폴더**를 지정할 수 있습니다. 선택 기능입니다.
@@ -62,6 +70,9 @@ export GENLET_EARLY=1
 # 한국어 비교 질문에서 끝소리 미리 읽기를 실험할 때만 추가
 python -m pip install -r examples/voice/requirements-tail.txt
 export GENLET_TAIL_PREVIEW=1
+# 두 한국어 인식기가 내놓은 문장의 자연스러움을 비교할 때만 추가
+python -m pip install -r examples/voice/requirements-korean.txt
+export GENLET_KOREAN_WORDS=1
 export GENLET_LANGUAGE=ko
 # 마지막 음성 재검사에서는 아래 두 줄도 사용했습니다.
 python -m pip install -r examples/voice/requirements-refine.txt
@@ -73,10 +84,13 @@ npm start
 
 `GENLET_TAIL_PREVIEW=1`은 [지정한 한국어 Zipformer](../examples/voice/README.md#한국어-끝소리-미리-읽기)의 마지막 음절을 임시로 확인합니다. 표의 항목이 정해지면 발화가 끝나기 전에도 순위를 제안할 수 있습니다. 별도 CPU와 메모리가 필요하며 기본값은 꺼짐입니다.
 
-아래는 별도 환경에서 실행하는 Vosk와 Whisper 설정입니다. 앞에서 설정한 세 변수를 해제하세요.
+`GENLET_KOREAN_WORDS=1`은 두 Zipformer 인식 문장을 서버에 설치한 Kiwi로 비교합니다. [측정값 이름 검토](../examples/voice/README.md#한국어-비교-질문의-문장-검토)는 사용자가 편집한 미리보기에는 적용하지 않습니다. 음성 인식과 별도로 문장을 외부에 전송하지 않습니다. 기본값은 꺼짐입니다.
+
+아래는 별도 환경에서 실행하는 Vosk와 Whisper 설정입니다. 앞에서 설정한 한국어 전용 변수를 해제하세요.
 
 ```sh
 unset GENLET_ZIPFORMER_PATH GENLET_REVIEW_PATH GENLET_EARLY
+unset GENLET_TAIL_PREVIEW GENLET_KOREAN_WORDS
 python -m pip install -r examples/voice/requirements-refine.txt
 export GENLET_PYTHON="$(command -v python)"
 export GENLET_VOSK_PATH=/absolute/path/vosk-model-small-ko-0.22

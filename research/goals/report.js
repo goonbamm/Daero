@@ -9,6 +9,7 @@ import { plan, createMachine } from '../../public/index.js'
 import { jsonl, hash } from '../generation/score.js'
 import { passes } from '../generation/probe.js'
 import { checkOpen } from './open.js'
+import { interpretation } from './contract.js'
 import { checkTransfer } from './transfer.js'
 import { verifies, virtual } from './probe.js'
 import { interactive, spoken, stage, distribution } from './statistics.js'
@@ -26,6 +27,7 @@ const transfer = await set('transfer')
 const open = await set('open')
 const fresh = await set('fresh')
 const field = await set('field')
+const everyday = await set('everyday')
 const formulas = await set('formulas')
 const models = '../../examples/model/'
 const grammar = await read(models + 'program.gbnf')
@@ -71,7 +73,10 @@ function wish(row, source) {
 async function auditInteractive(name, cases) {
   const [meta, ...rows] = await log(name)
   const pilot = name === 'combined'
-  const novel = ['open', 'fresh', 'open-retest', 'fresh-retest', 'fresh-full'].includes(name)
+  const novel = ['open', 'fresh', 'open-retest', 'fresh-retest', 'fresh-full', 'everyday'].includes(
+    name
+  )
+  assert.equal(!!meta.everyday, name === 'everyday')
   assert.equal(!!meta.direct, name === 'fresh-full')
   if (meta.measures) {
     assert.equal(meta.measures, measures)
@@ -130,10 +135,15 @@ async function auditInteractive(name, cases) {
   }
   if (!meta.offline) print(name + ' setup ms', meta.loadMs)
   print(name, interactive(rows))
-  if (name.startsWith('fresh')) {
+  if (name.startsWith('fresh') || name === 'everyday') {
     print('  familiar', interactive(rows.slice(0, 8)))
     print('  new combinations', interactive(rows.slice(8, 12)))
     print('  open challenges', interactive(rows.slice(12)))
+    if (name === 'everyday')
+      print(
+        '  known display mismatches',
+        rows.filter((r, i) => r.ui.passed && interpretation(cases[i], r.source)).map((r) => r.id)
+      )
   } else if (novel) {
     print('  related', interactive(rows.slice(0, 12)))
     print('  new calculations', interactive(rows.slice(12)))
@@ -220,8 +230,9 @@ async function auditVoice(name) {
   const { logs, synthetic, suite } = observed
   const novel = name.includes('field-')
   const speakers = name.startsWith('speakers-')
+  const paired = name.startsWith('everyday-')
   const retest = name.startsWith('retest-') || speakers
-  if (retest) assert.equal(observed.measures, measures)
+  if (retest || paired) assert.equal(observed.measures, measures)
   const frames =
     novel || retest || name === 'zipformer-ko-review-early' || name === 'vosk-en'
       ? JSON.parse(await read(data(name + '-frames.json')))
@@ -241,13 +252,15 @@ async function auditVoice(name) {
   const lang = name.includes('-ko') ? 'ko' : 'en'
   assert.equal(suite, name)
   assert.equal(synthetic, name !== 'text')
-  const cases = novel
-    ? field.map((r, i) => ({ ...r, speaker: (speakers ? ['F4', 'M4'] : ['F1', 'M1'])[i % 2] }))
-    : synthetic
-      ? wishes
-          .filter((w) => w.id.startsWith(lang + '-'))
-          .flatMap((w) => ['F2', 'M2'].map((speaker) => ({ ...w, speaker })))
-      : wishes
+  const cases = paired
+    ? everyday
+    : novel
+      ? field.map((r, i) => ({ ...r, speaker: (speakers ? ['F4', 'M4'] : ['F1', 'M1'])[i % 2] }))
+      : synthetic
+        ? wishes
+            .filter((w) => w.id.startsWith(lang + '-'))
+            .flatMap((w) => ['F2', 'M2'].map((speaker) => ({ ...w, speaker })))
+        : wishes
   same(logs, cases)
   for (const [i, r] of logs.entries()) {
     assert.equal(r.speaker, cases[i].speaker ?? null)
@@ -256,7 +269,7 @@ async function auditVoice(name) {
     if (synthetic) assert.ok(r.duration > 0 && r.ended > 0)
     else assert.equal(r.events[0][1], cases[i].request)
     if (r.passed) assert.ok(r.ready > 0 && r.finished > 0)
-    if (speakers && r.passed) {
+    if ((speakers || paired) && r.passed) {
       assert.ok(r.displayed.length === 3 && r.displayed.every(Number.isFinite))
       assert.ok(r.displayed[0] <= r.displayed[1])
     }
@@ -294,7 +307,32 @@ async function auditVoice(name) {
   )
   if (novel) {
     const model = logs.filter((r) => r.capture)
-    if (speakers) {
+    if (paired) {
+      print(
+        '  known display mismatches',
+        logs
+          .filter(
+            (r, i) =>
+              r.passed &&
+              interpretation(cases[i], replayFrames(r, i, frames).at(-1).specs[0]?.source)
+          )
+          .map((r) => r.id)
+      )
+      print('  familiar', spoken(logs.slice(0, 8)))
+      print('  new combinations', spoken(logs.slice(8, 12)))
+      print('  open challenges', spoken(logs.slice(12)))
+      const [, ...text] = await log('everyday')
+      same(text, cases)
+      const indices = (a, b) =>
+        logs.filter((r, i) => r.passed === a && text[i].ui.passed === b).map((r) => r.id)
+      print('  paired', {
+        both: indices(true, true),
+        speechOnly: indices(true, false),
+        textOnly: indices(false, true),
+        neither: indices(false, false),
+      })
+    }
+    if (speakers || paired) {
       const displays = logs.filter((r) => r.displayed && r.passed)
       print('  device, passing', {
         first: distribution(displays.map((r) => r.displayed[0])),
@@ -313,6 +351,77 @@ async function auditVoice(name) {
       logs.filter((r) => !r.passed).map((r) => r.id)
     )
   }
+}
+
+// These pairs use the same decoder and prompts. All times in these files
+// are seconds except the per-token mean in milliseconds. A matching refusal
+// is evidence for output parity only.
+async function auditSampling() {
+  let original
+  for (const [n, name] of ['sampling', 'sampling-reverse'].entries()) {
+    const trials = await log(name)
+    assert.equal(trials.length, 10)
+    let wins = 0
+    const texts = []
+    for (let i = 0; i < 5; i++) {
+      const first = trials[i * 2]
+      const second = trials[i * 2 + 1]
+      assert.equal(first.fast, !!((i + n) % 2))
+      assert.equal(second.fast, !first.fast)
+      for (const r of [first, second]) {
+        assert.equal(r.i, i)
+        assert.equal(r.formula, i === 0)
+        assert.ok(Number.isInteger(r.steps) && r.steps > 0)
+        assert.ok(r.total >= r.check && r.total >= r.ttft && r.check > 0 && r.ttft > 0)
+        assert.ok(Math.abs(r.mean * r.steps - r.check * 1000) < 0.001)
+        if (r.fast)
+          assert.ok(Number.isInteger(r.filtered) && r.filtered >= 0 && r.filtered <= r.steps)
+        else assert.equal(r.filtered, null)
+      }
+      assert.equal(first.steps, second.steps)
+      assert.equal(first.raw, second.raw)
+      texts.push(first.raw)
+      if ((first.fast ? first.total - second.total : second.total - first.total) < 0) wins++
+    }
+    if (original) assert.deepEqual(texts, original)
+    original = texts
+    for (const fast of [false, true]) {
+      const rows = trials.filter((r) => r.fast === fast)
+      const sum = (key) => +rows.reduce((s, r) => s + (r[key] ?? 0), 0).toFixed(3)
+      print(name, {
+        fast,
+        steps: sum('steps'),
+        ...(fast ? { fallback: sum('filtered'), wins } : {}),
+        sampleSeconds: sum('check'),
+        decodeSeconds: sum('total'),
+      })
+    }
+  }
+}
+
+async function auditDraft() {
+  const rows = await log('draft-rejected')
+  assert.equal(rows.length, 8)
+  const changed = [],
+    faster = []
+  for (let i = 0; i < 4; i++) {
+    const pair = rows.slice(2 * i, 2 * i + 2)
+    assert.equal(pair[0].draft, i % 2 === 0)
+    assert.equal(pair[1].draft, i % 2 === 1)
+    for (const r of pair) {
+      assert.equal(r.i, i)
+      assert.ok(r.total >= r.first && r.first > 0)
+      assert.ok(r.evals > 0 && r.steps > 0 && r.filtered >= 0 && r.filtered <= r.steps)
+      assert.ok(r.draft ? r.proposed > 0 : r.proposed === 0)
+      assert.ok(r.raw.startsWith('app '))
+    }
+    const draft = pair.find((r) => r.draft),
+      single = pair.find((r) => !r.draft)
+    if (draft.raw !== single.raw) changed.push(i)
+    if (draft.total < single.total) faster.push(i)
+  }
+  assert.deepEqual(changed, [1, 3])
+  print('draft-rejected', { changed, faster })
 }
 
 async function auditStartup() {
@@ -341,12 +450,15 @@ async function auditStartup() {
   }
 }
 
+await auditSampling()
+await auditDraft()
 await auditStartup()
 await auditRuns()
 await auditModel('baseline', wishes, wish, 'compact')
 await auditModel('designer-transfer', transfer, checkTransfer, 'designer')
 await auditModel('designer-mixed', originals, (r, s) => passes(r.id, s), 'designer')
 for (const name of [
+  'everyday-words-tail-field-zipformer-ko-review-early-refine',
   'speakers-field-zipformer-ko-review-early-refine',
   'retest-field-zipformer-ko-review-early-refine',
   'retest-field-zipformer-ko-review-early',
@@ -369,6 +481,7 @@ await auditInteractive('fresh', fresh)
 await auditInteractive('fresh-retest', fresh)
 await auditInteractive('fresh-full', fresh)
 await auditInteractive('final', originals)
+await auditInteractive('everyday', everyday)
 const rates = await log('unrelated')
 assert.deepEqual(
   rates.map((r) => r.key),

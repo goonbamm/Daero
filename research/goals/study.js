@@ -32,6 +32,10 @@ function button(text, selected, action) {
   return b
 }
 function status(label, cls = '') {
+  if (trial?.mismatch && label === '동작 검사 통과') {
+    label = '수치만 통과'
+    cls = 'bad'
+  }
   $('badge').textContent = label
   $('badge').className = cls
 }
@@ -114,10 +118,12 @@ function select(index) {
   $('request').textContent = request
   $('judge').hidden = !trial.contract
   $('criterion').textContent = trial.contract
+  $('interpretation').hidden = !trial.mismatch
+  $('interpretation').textContent = trial.mismatch || ''
   const alternatives = sets.filter(
     (g) =>
       g !== group &&
-      !!g.speech === !!group.speech &&
+      (!!g.speech === !!group.speech || (g.everyday && group.everyday)) &&
       g.cases[index]?.id === trial.id &&
       g.cases[index].request === request
   )
@@ -138,11 +144,13 @@ function select(index) {
         ? group.questions === 'ending' || group.suite.includes('tail-')
           ? '순위 ' + delta(v.lead)
           : '기록 ' + delta(v.entered)
-        : match.speech
-          ? delta(v.lead)
-          : v.passed
-            ? duration(v.finished)
-            : '미통과') +
+        : v.mismatch
+          ? '수치만 통과'
+          : match.speech
+            ? delta(v.lead)
+            : v.passed
+              ? duration(v.finished)
+              : '미통과') +
       ' ↗'
     compare.onclick = () => {
       choose(sets.indexOf(match), index)
@@ -192,11 +200,15 @@ function select(index) {
       (trial.entered != null
         ? '말끝 ' + delta(trial.entered) + '에 기록한 세 건이 끝까지 유지됐습니다. '
         : '') +
-      (passed
-        ? '말끝 ' + delta(lead) + '에 동작 확인을 마쳤습니다.'
-        : '최종 결과가 동작 검사를 통과하지 못했습니다. 요청과 인식 문장을 비교해 보세요.') +
+      (trial.mismatch
+        ? '말끝 ' + delta(lead) + '에 수치 검사를 마쳤습니다.'
+        : passed
+          ? '말끝 ' + delta(lead) + '에 동작 확인을 마쳤습니다.'
+          : '최종 결과가 동작 검사를 통과하지 못했습니다. 요청과 인식 문장을 비교해 보세요.') +
       (trial.original
-        ? ' 문장 점수로 다른 후보를 채택했습니다. 처음 들은 문장은 “' + trial.original + '”입니다.'
+        ? ' 당시 문장 점수로 다른 후보를 채택했습니다. 처음 들은 문장은 “' +
+          trial.original +
+          '”입니다. 이후에는 측정값 이름의 마지막 글자가 바뀌는 교체를 막았습니다.'
         : trial.review
           ? ' 두 번째 인식 결과를 채택했습니다.'
           : '') +
@@ -209,13 +221,15 @@ function select(index) {
     status(passed ? '동작 검사 통과' : '미통과', passed ? '' : 'bad')
     $('outcome').textContent = trial.blocked
       ? '요청 금액이 생성된 식에서 확인되지 않아 적용을 보류했습니다.'
-      : passed
-        ? '기록된 동작을 통과했습니다. 입력값이나 버튼을 바꿔 직접 확인하세요.'
-        : trial.stage === 'other'
-          ? '기본 도구가 선택됐거나 처리가 보류되어 생성된 프로그램이 없습니다.'
-          : source
-            ? '화면은 생성됐지만 검사에서 기대한 결과와 달랐습니다.'
-            : '생성이 중단됐거나 실행할 수 없는 규칙을 받았습니다.'
+      : trial.mismatch
+        ? '생성한 규칙과 요청을 비교해 보세요.'
+        : passed
+          ? '기록된 동작을 통과했습니다. 입력값이나 버튼을 바꿔 직접 확인하세요.'
+          : trial.stage === 'other'
+            ? '기본 도구가 선택됐거나 처리가 보류되어 생성된 프로그램이 없습니다.'
+            : source
+              ? '화면은 생성됐지만 검사에서 기대한 결과와 달랐습니다.'
+              : '생성이 중단됐거나 실행할 수 없는 규칙을 받았습니다.'
     show(source ? [{ type: 'program', source }] : [], true)
   }
 }
@@ -239,7 +253,7 @@ function choose(index, selected = 0) {
         ['기록 시점 중앙값', delta(s.entries.when.p50)],
       ]
     : [
-        ['동작 검사 통과', s.passed + ' / ' + s.n],
+        [group.everyday ? '자동 검사 통과' : '동작 검사 통과', s.passed + ' / ' + s.n],
         ...(speech
           ? [
               ['말끝까지 통과', s.byEnd + ' / ' + s.n],
@@ -267,10 +281,12 @@ function choose(index, selected = 0) {
     })
   )
   $('soon').textContent = speech ? '말끝까지 통과' : '0.25초 내 통과'
+  $('miss').textContent = group.cases.some((r) => r.mismatch) ? '미통과·의미 오류' : '미통과'
   $('cases').replaceChildren(
     ...group.cases.map((r, i) => {
       const b = button(String(i + 1).padStart(2, '0'), false, () => select(i))
-      b.className = !r.passed ? 'miss' : (speech ? r.lead <= 0 : r.finished <= 250) ? 'soon' : ''
+      b.className =
+        r.mismatch || !r.passed ? 'miss' : (speech ? r.lead <= 0 : r.finished <= 250) ? 'soon' : ''
       b.title = (r.speaker ? r.speaker + ' · ' : '') + r.request
       b.setAttribute(
         'aria-label',
@@ -278,7 +294,13 @@ function choose(index, selected = 0) {
           ' ' +
           b.title +
           ' · ' +
-          (speech ? delta(r.lead) : r.passed ? duration(r.finished) : '미통과')
+          (r.mismatch
+            ? '수치만 통과'
+            : speech
+              ? delta(r.lead)
+              : r.passed
+                ? duration(r.finished)
+                : '미통과')
       )
       return b
     })
@@ -313,6 +335,25 @@ function choose(index, selected = 0) {
           '건, 입력값이나 화면 구성이 바뀐 경우는 ' +
           s.lost +
           '건입니다.'
+        : '')
+    select(selected)
+    return
+  }
+  if (group.everyday) {
+    $('method').textContent =
+      '판정 기준을 먼저 고정하고 새 목표 16개를 각각 한 번씩 시험했습니다. 익숙한 목적 8개, 계산 응용 4개, 새 계산 4개입니다. ' +
+      (speech
+        ? '합성 화자 네 명이 번갈아 읽었습니다. 시간은 마지막 소리를 기준으로 동작 확인을 마치고 결과가 유지된 경우만 집계합니다. 인식 중 검사 실패는 ' +
+          s.wrong +
+          '건, 조작 상태 변경은 ' +
+          s.lost +
+          '건입니다. '
+        : '문장을 한 번에 입력했습니다. 생성 종료 시간에는 실패한 시도도 포함합니다. 서버로 넘어간 요청은 ' +
+          group.slow.n +
+          '건입니다. ') +
+      '같은 번호의 글과 음성을 오가며 결과를 확인하세요. 두 방식의 시간 기준이 다릅니다. ' +
+      (group.cases.some((r) => r.mismatch)
+        ? '12번은 수식이 맞아도 표시한 값의 의미가 틀렸습니다.'
         : '')
     select(selected)
     return

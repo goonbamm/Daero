@@ -4,6 +4,8 @@
 
 **Say what you want to do. Genlet proposes an app you can use while you're still speaking.** It infers editable inputs, actions, constraints and live results from a Korean or English goal. When a recognizer revises a word, compatible controls keep their state. You can inspect the logic and take the app away as a single HTML file.
 
+**[Watch the 14-second demo](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/docs/media/voice.mp4)** · “I want to talk to a different partner each time our book club meets.” A first name is entered while the synthetic Korean voice is still speaking. The browser pairs four readers over three rounds, covering all six pairs exactly once. [Recording details and automated actions](research/goals/README.md#record-the-reading-group-demo)
+
 > I want to finish a 360 page novel in 12 days.
 
 Enter 30 pages and press **Record**. The remaining work falls to 330. Set the days left to 11 and the daily target returns to 30. The request supplied two numbers. Genlet inferred that you might want a log, an undoable action and a running target.
@@ -17,6 +19,8 @@ Genlet infers a text field for the cafe, a numeric field for each wait, an actio
 ![Ranking two cafes in the Korean version after three visits](docs/media/questions.jpg)
 
 ## How close to instant?
+
+We tested [16 everyday goals in speech and text](research/goals/README.md#everyday-goals-in-speech-and-text). Six spoken requests worked by speech end. The same nine passed the automated tests in each mode, including one with a wrong interpretation. After excluding that case, seven written and six spoken requests worked within 250 ms. Inferring the original price from a discount and sale price took 52.45 s after speech.
 
 **It depends on the goal.** Three small models in the browser infer relations, numerical roles and measurements. A fourth model locates the fields in comparison questions. A solver uses the quantities in the utterance, fills in missing inputs and constructs a program for a [bounded interpreter](docs/program.md). The number of resources, their names and paths between units can come from the user. An optional server can generate one equation or write a whole program if local inference declines.
 
@@ -45,6 +49,8 @@ In the [comparison study](research/questions/README.md) the 11 passing cases on 
 **Can you start before the last adjective?** Some Korean questions identify the fields before saying “highest” or “lowest.” Genlet accepts entries and shows both extremes while waiting for the direction. In a [separate 12-clip test](research/questions/README.md#can-a-person-do-useful-work-before-the-last-word), three recorded values survived from speech end through the final revision in 8/12 cases, up from 1/12. Final rankings passed in 7/12, down from 8/12. The revised run verified those seven rankings a median 443 ms after speech ended.
 
 An [optional Korean speech experiment](research/questions/README.md#can-we-hear-the-order-sooner) checked the most recent syllables while the primary recognizer waited for more sound. It verified six rankings by speech end and eight within 250 ms on those clips. With **12 new questions and four other synthetic voices**, both settings verified only one by speech end and two in total. Recognizing the wrong noun can defeat a fast planner.
+
+After inspecting the misses, we separated Korean superlatives from field names and tried [scoring two complete transcripts](research/questions/README.md#choosing-between-complete-transcripts). On the same recordings the later set went from two passes to five, two by speech end and four within 250 ms. The earlier set went from eight passes to seven. Recognition varied even on the same audio.
 
 ## Run it
 

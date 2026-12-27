@@ -33,15 +33,21 @@ def prompt_tokens(llm, system):
 
 
 def engine(path, threads, system, guided=False, brief=False, fast=False, *,
-           cache=None, dual=False, gpu_layers=0):
+           cache=None, dual=False, gpu_layers=0, selective=False):
     if gpu_layers < -1 or gpu_layers > 1024:
         raise ValueError("Invalid GPU layer count")
     if gpu_layers:
         from llama_cpp import llama_supports_gpu_offload
         if not llama_supports_gpu_offload():
             raise ValueError("Install a GPU-enabled build of llama-cpp-python")
-    llm = Llama(model_path=path, n_threads=threads, n_threads_batch=threads,
-                n_ctx=2048 if guided else 4096, n_gpu_layers=gpu_layers, verbose=False, seed=23)
+    runtime = Llama
+    if selective:
+        if not guided or gpu_layers:
+            raise ValueError("Selective grammar checks require guided CPU generation")
+        from greedy import SelectiveLlama
+        runtime = SelectiveLlama
+    llm = runtime(model_path=path, n_threads=threads, n_threads_batch=threads,
+                  n_ctx=2048 if guided else 4096, n_gpu_layers=gpu_layers, verbose=False, seed=23)
     tokens = prompt_tokens(llm, system)
     rewind = fast and llm.metadata.get("general.architecture") == "qwen3"
     if cache:
@@ -218,12 +224,13 @@ def main():
         from llama_cpp import __version__
         cache = Cache(cache_dir, sys.argv[1], int(sys.argv[2]), __version__)
     layers = int(os.environ.get("GENLET_GPU_LAYERS", "0"))
+    selective = os.environ.get("GENLET_GREEDY_CHECK") == "1"
     model = engine(sys.argv[1], int(sys.argv[2]), system, guided, brief, fast=True,
-                   cache=cache, dual=formulas, gpu_layers=layers)
+                   cache=cache, dual=formulas, gpu_layers=layers, selective=selective)
     prompts = Prompts(model, formulas, cache)
     send(ready=True, cached=len(model[1]), formulaCached=len(prompts.runners[True][1]) if formulas else 0,
          restored=cache.hits if cache else 0, reusedModelId=bool(cache and cache.reused_id),
-         gpuLayers=layers,
+         gpuLayers=layers, greedyCheck=selective,
          setupMs=round((time.monotonic() - start) * 1000))
     jobs = SimpleQueue()
     Thread(target=commands, args=(jobs,)).start()

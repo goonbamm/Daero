@@ -92,6 +92,23 @@ The [new questions](ending.jsonl) and voices F3, M3, F5 and M5 came **after** th
 
 In the viewer select **끝소리 미리 읽기** and case **01**. Enter a value at **기록 시점** and jump to **말끝 보기** to see the preserved row and ranking. Compare **새 질문 · 기본** with **새 질문 · 미리 읽기**, including the missed cases.
 
+## Choosing between complete transcripts
+
+We then looked at the failures, corrected a Korean span boundary around superlatives such as “가장 긴지” and covered forms of 크다. The [planner](../../public/questions.js) identifies the end of the measurement before applying this exclusion. Entered as written, the second set of 12 went from nine passing rankings to twelve. The earlier set passes eleven with the current planner.
+
+We also tried [Kiwi](https://github.com/bab2min/kiwipiepy) 0.26.0 as an optional tie breaker for two complete Korean hypotheses. Both kiwipiepy and its separately installed model carry their own licenses. We used the Apache-2.0 distributions. The [scorer](../../examples/voice/korean.py) normalizes the top analysis score by the length after trimming edge punctuation and removing spaces. A difference of at least 0.4 favors the second phrase. This development threshold has no calibrated probabilistic meaning. Both candidates must be short Hangul comparisons with restricted punctuation, no digits and no listed negation cues. A second hypothesis may still be selected by the pre-existing review logic independently of this score.
+
+The [browser](../../public/question-review.js) requires a usable second result. For this score to change the selection it must retain grouping keys, operators and direction, with one changed measurement name and no selectable aggregation. An exception allows a clipped superlative if the other hypothesis ends in exactly that suffix. The signal is disabled for continuous dictation, follow-ups and edited previews, including hidden drafts. The chosen text is one complete recognition result.
+
+| Same synthetic audio after tuning | Kept records by end | Rank by end | Within 250 ms | Final rank | Lost work | Verified rank, passing median |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Earlier 12](../results/questions/words-tail-questions-order-zipformer-ko-review-early-refine.json) | 7 | 4 | 7 | 7 | 2 | −12 ms |
+| [Later 12](../results/questions/words-tail-questions-ending-zipformer-ko-review-early-refine.json) | 4 | 2 | 4 | 5 | 0 | +27 ms |
+
+The two changes were measured together, once per clip with tail preview enabled, on the [recorded revision](https://github.com/goonbamm/realtime-genapp/commit/5886cb4ffa14424ca1f7a09a666a1b5744004d95). These results are retests. In the first set the score changed zero selections. 수확량 was recognized as 수박량 again and the total fell from eight to seven. In the second set we gained the player and bakery rankings as well as the shelter result. The latter switched 재료 기간 to 체류 기간 after full recognition, passing **1,914 ms after speech**. The other score-driven switch, 채값 to 색깔, still failed. Neither candidate said 책값. A higher language score alone is weak evidence for the intended measurement.
+
+**Post-run change.** We now require the last syllable of the two metric names to match. The [report](report.js) re-evaluates those two switches on their fixed transcripts. Only the shelter switch remains eligible and the terminal rank judgments are unchanged. This replay does not establish new timings. The reader preserves both historical decisions under **기록 시작 시점 → 새 질문 · 개선 후**, trials **02** and **11**.
+
 ## Reproduce
 
 Use Node 22+ and follow the [machine and dependency notes](../goals/README.md#reproduction). The archived traces and browser viewer need no model downloads.
@@ -105,7 +122,7 @@ npx playwright install chromium
 node tests/goal-study.js
 ```
 
-`npm run train` regenerates the four browser models. The [report](report.js) checks fingerprints of the question model and planner, matches each log to its corpus, checks frame and timeline consistency, runs the saved terminal programs in the VM and compares their outcomes with the recorded browser judgments. It verifies records without remeasuring latency. The reader contains 106 comparison runs, 60 entry and ranking runs and 216 earlier trials. Choose **그룹별 비교 질문** or **기록 시작 시점** to inspect them. Replay uses captured timestamps and planner states reconstructed at collection time. No audio or third-party weights are in the reader.
+`npm run train` regenerates the four browser models. The [report](report.js) checks fingerprints of the question model and planner, matches each log to its corpus, checks frame and timeline consistency, runs the saved terminal programs in the VM and compares their outcomes with the recorded browser judgments. It verifies records without remeasuring latency. The reader contains 106 comparison runs, 84 entry and ranking runs, 216 earlier trials and [32 paired everyday trials](../goals/README.md#everyday-goals-in-speech-and-text). Choose **그룹별 비교 질문** or **기록 시작 시점** for the comparison runs. Replay uses captured timestamps and planner states reconstructed at collection time. No audio or third-party weights are in the reader.
 
 To collect live runs, set `CHROMIUM_PATH` for a system Chromium if needed. Use the [CPU model](../generation/README.md#collect-fresh-cpu-runs), [synthesis](../README.md#regenerate-the-synthetic-traces) and [speech setup](../goals/README.md#measure-synthetic-speech) from the earlier studies. Set `PYTHON` and `GENLET_PYTHON` to the recognition and model interpreters. Synthesis can run in a separate environment. Adjust the model paths. The local text runs need only Chromium and npm dependencies.
 
@@ -168,3 +185,14 @@ run_speech_test --questions=ending
 ```
 
 For a new set of records follow the same `--write` and freeze procedure. The `--tail` flag switches on the extra recognition path and prepends `tail-` to the suite name. The archived figures measure the exact recorded revisions.
+
+### Score two hypotheses
+
+Use the same `run_speech_test` function, audio and paths from the preceding sections. `--words` requires both Korean transducers. It adds `words-` before `tail-` in the suite name.
+
+```sh
+"$PYTHON" -m pip install -r examples/voice/requirements-korean.txt
+"$PYTHON" examples/voice/test_korean.py
+run_speech_test --questions=ending --tail --words
+run_speech_test --questions=order --tail --words
+```

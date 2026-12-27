@@ -32,7 +32,11 @@ const calculations = {
   shadow: '높이와 각도 또는 높이와 광원의 위치로 구한 그림자 길이',
   intervals: '길이를 간격으로 나눈 뒤 올림하고 양 끝을 위해 1을 더한 개수',
   floorRatio: '전체 양을 한 개에 필요한 양으로 나눠 내림한 값',
-  drainRound: '원통의 부피를 단위 시간당 배출량으로 나눈 값',
+  drainRound: '원통의 부피를 단위 시간당 유량으로 나눈 값',
+  approach: '두 사람 사이의 거리를 두 속도의 합으로 나눈 시간',
+  cutout: '직사각형 벽의 넓이에서 창문 넓이를 뺀 값',
+  original: '세일 가격을 (1 − 할인율 ÷ 100)으로 나눈 원래 가격',
+  returnSpeed: '거리가 같은 두 구간의 속도를 조화평균한 값',
   perimeterCost: '직사각형 둘레와 단위 길이당 가격의 곱',
   coneMass: '원뿔의 부피와 밀도의 곱',
   batchEnergy: '요청한 수량을 만들 때 필요한 총에너지',
@@ -42,6 +46,15 @@ const calculations = {
   load: '직접 수정 가능한 한도에서 사람 두 명과 짐 무게를 각각 뺀 수치',
   lunches: '예산에서 고정 교통비를 한 번 뺀 뒤 식대로 나누어 내림한 개수',
   weighted: '총액과 두 사람의 고정된 가중치 입력란에서 계산한 두 사람 각각의 몫',
+}
+
+// Post-run reading aid. The frozen payback test accepts a mathematically
+// identical sales equation, even with entirely wrong inputs and units.
+// Leave scores and latencies intact, flag that case on either surface.
+export function interpretation(sample, source) {
+  if (sample.test === 'payback' && source?.includes('show 최소판매수량'))
+    return '목적 불일치 · 수식의 형태가 같아 자동 검사를 통과했습니다. 하지만 구매 비용을 회수할 기간을 물었는데 판매가와 최소 판매 수량이 나왔습니다.'
+  return null
 }
 
 export function contract(sample) {

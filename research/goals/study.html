@@ -202,7 +202,7 @@
       .switches[data-count='7'] button {
         grid-column: span 3;
       }
-      .switches[data-count='7'] button:nth-last-child(-n + 3) {
+      .switches[data-count='7'] button:nth-last-child(-n + 3 of :not([hidden])) {
         grid-column: span 4;
       }
     }
@@ -476,6 +476,15 @@
       color: var(--accent);
       background: #edf2ff;
     }
+    #interpretation {
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 0 0 15px;
+      color: var(--rust);
+      background: #ffefe4;
+      word-break: keep-all;
+    }
     #outcome {
       font-size: 14px;
       color: var(--sub);
@@ -540,9 +549,7 @@
       .switches button {
         padding: 9px 4px;
       }
-      .switches[data-count='5'] button:nth-child(5),
-      .switches[data-count='5'] button:last-child,
-      .switches[data-count='7'] button:last-child {
+      .switches[data-count='7'] button:nth-last-child(1 of :not([hidden])) {
         grid-column: 1/-1;
       }
       .panel {
@@ -651,7 +658,9 @@
             <b id="counter"></b>
           </div>
           <div class="picks" id="cases" role="group" aria-label="요청 문장"></div>
-          <div class="legend"><span id="soon"></span><span>이후 통과</span><span>미통과</span></div>
+          <div class="legend">
+            <span id="soon"></span><span>이후 통과</span><span id="miss">미통과</span>
+          </div>
           <hr />
           <div class="row"><b id="kind"></b><span id="duration"></span></div>
           <p class="quote" id="request"></p>
@@ -679,6 +688,7 @@
             <h2>직접 조작하기</h2>
             <span id="badge" role="status"></span>
           </div>
+          <p id="interpretation" role="note" hidden></p>
           <p id="outcome"></p>
           <div id="blank"></div>
           <div id="view"></div>

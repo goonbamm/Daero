@@ -1,6 +1,6 @@
 # From a goal to a working app
 
-This study describes the v0.4 goal planner and its 216 viewer trials. The [follow-up on comparison questions](../questions/README.md) adds a sequence model, 106 comparison trials and 60 speech runs measuring early entry and ranking. The browser tests cover all 382 entries. Historical measurements refer to the versions used when captured.
+This study describes the v0.4 goal planner and its 216 viewer trials. The [follow-up on comparison questions](../questions/README.md) adds a sequence model, 106 comparison trials and 84 speech runs measuring early entry and ranking. Another [16 everyday goals](#everyday-goals-in-speech-and-text) were measured twice, once spoken and once typed. Browser tests cover all 438 entries. Historical measurements refer to the versions used when captured.
 
 [한국어 요약](../../docs/goals.md) · [Offline reader](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip) · [Traces](../results/goals) · [Scoring code](report.js)
 
@@ -129,6 +129,49 @@ For a more comparable control we ran the **same last 20 requests** through the c
 - `kayak` illustrates a false negative risk in the full-model comparison. The model compared two people and their luggage against a hard-coded limit and showed a binary message. The probe requires an editable limit and a numerical remaining margin. Never infer real-world safety from this generated example.
 - `coffee` originally opened an equal bill splitter. Now the user can enter any roster of up to 64 names and positive weights. The app shows shares and allows deletions. The frozen probe expects a pool and **two fixed** numeric weights and readouts, so the revised version still fails this test. [Independent unit tests](../../tests/facts.test.js) check the roster behavior and the conservation of the rounded total.
 
+### Checking the greedy winner first
+
+A second optimization applies when the request really reaches the model. Guided decoding normally applies the grammar to the vocabulary at every step. With temperature zero the best token after the repetition penalty wins if it is legal. [Selective grammar checking](../../examples/model/greedy.py) first checks that one candidate. If the grammar masks it, the worker checks the full penalized vocabulary. It advances both grammar and repetition history exactly once. The fallback still has the original ranking and all candidates available. This relies on a greedy chain and the pinned native interface. It does not change the VM or the server validator.
+
+The [test](../../examples/model/test_greedy.py) compares the full and selective chains on identical supplied logits, including rejected tokens, Korean identifiers, repeated tokens, ties and an end marker. For a live check we [alternated the order](sampling.py) of the two samplers on a warm CPU 4B worker. There are five pairs, one short formula and four program requests. One of the five returns `UNSUPPORTED` in both conditions. We include it in the time totals. We ran the pairs a second time, reversing the order within each pair. The first trace used the prototype and the second used the optional worker implementation with explicit candidate array resets. Decoding began after loading the fixed instructions and selecting the active prefix. It includes the request prefill and all tokens through the end marker. Sampling time includes penalties, grammar checks, token selection and sampler history updates. These times exclude all browser and speech work. The output files store seconds except for the mean sampling time per token, which is in ms.
+
+| Five requests, summed | Original sampling | Selective sampling | Original decode | Selective decode | Faster decodes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [First run](../results/goals/sampling.jsonl) | 9.65 s | 0.70 s | 82.59 s | 76.23 s | 2/5 |
+| [Reversed](../results/goals/sampling-reverse.jsonl) | 12.01 s | 0.89 s | 97.67 s | 73.14 s | 4/5 |
+
+The generated strings matched across the runs. On each selective pass 3 of 123 decisions required the full grammar mask. Checking the first candidate reduces sampling time, while model evaluation dominates total time. For example the production-energy calculation took slightly longer with the new sampler in both runs. The conspicuous variability in the rest of the computation, on a shared virtual CPU, prevents attributing total time differences to grammar checks alone. The decoder benchmark makes no new claim about app correctness. The option is off by default.
+
+Reproduce with the same Qwen3 model and environment used for live text requests. Supply an absolute GGUF path as `model`. Run in a scratch directory for outputs, from the checkout root.
+
+```sh
+out="$(mktemp -d)"
+GENLET_TEST_GGUF="$model" "$GENLET_PYTHON" examples/model/test_greedy.py
+"$GENLET_PYTHON" research/goals/sampling.py "$model" > "$out/sampling.jsonl"
+"$GENLET_PYTHON" research/goals/sampling.py "$model" --reverse > "$out/sampling-reverse.jsonl"
+```
+
+We also tried a [four-pair pilot with draft tokens](../results/goals/draft-rejected.jsonl) using the same selective sampler on both sides. In each pair the experimental arm proposed short token sequences from repeated patterns and declaration syntax in the partial program. It evaluated the proposed sequence in a batch. Rows 0–2 use prompts 1–3 from `PAIRS` in [sampling.py](sampling.py), with zero-based indices. Row 3 asks “I can't keep track of the items I have sent to different repair shops.” Times to first chunk and to completion are in seconds. Two requests finished sooner with drafting. Two strings changed. Default energy per lamp went from 1 to 10 and the repair log lost its remove action. We discarded this prototype. The pilot does not isolate why the outputs changed.
+
+## Everyday goals in speech and text
+
+We fixed [16 new Korean requests](everyday.jsonl), the expected behavior, the running code and the voices in [4d14e34](https://github.com/goonbamm/realtime-genapp/tree/4d14e34244d537f17e02486dccefdbe10c2aafba) before collecting these results. The first eight cover familiar purposes, the next four reuse quantitative relationships and the last four have new mathematical checks. All ask for an outcome. No button sequence or formula appears in the requests. We ran the spoken set first, then the written set, with one fresh document per request. F3, M3, F5 and M5 alternate in that order. These are authored examples, with no blind test group or inference about the user population.
+
+| First attempt on the same goals | Passed automated checks | Within 250 ms | Within 500 ms | Median time through checks, passing | p95 through checks, passing |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Written](../results/goals/everyday.jsonl), from input | 9/16 | 8 | 8 | 55.6 ms | 51.95 s |
+| [Spoken](../results/goals/everyday-words-tail-field-zipformer-ko-review-early-refine.json), from speech end | 9/16 | 6 | 7 | −555 ms | +52.45 s |
+
+**A pass can have the wrong meaning.** The same nine IDs passed on both surfaces. Case 12 asks when purchasing equipment pays off compared with renting it. The planner offered the number of products to sell to break even. Both can be written as a fixed cost divided by a difference, rounded up. Our frozen test permits that calculation and ignores the labels. We now [flag this mismatch](contract.js) in both records. Excluding it leaves **8/16** on each surface and **7 written, 6 spoken** by 250 ms. The other passes have no guarantee of semantic correctness. Conversely, case 06's one-off subtraction in speech could be useful, but fails the test for repeated additions and removals. We have kept the original pass conditions.
+
+Six of the eight familiar purposes passed in both modes, all by speech end. For case 07, a vote still worked when the recognizer misheard 소풍 as 소품. The four related calculations had two numerical passes, including case 12. The other, case 10, combined the volume of a cylinder with a flow rate and passed **253 ms after speech**. The end callback alone would give 248 ms. The earlier end bound keeps that case outside the 250 ms count. In case 14 the system ignored a window when computing paintable wall area. The only pass on the four new calculations was case 15. The full generator inferred `sale_price / (1 − percent / 100)` from a request for the original price.
+
+The [speech sequence](../results/goals/everyday-words-tail-field-zipformer-ko-review-early-refine-frames.json) shows seven cases with at least one failed interim exercise. No previously passing interaction was lost in this run. The final transcript arrived a median 1.95 s after speech. Six clips used conditional Whisper. Case 12 reached its mathematically plausible but wrong surface after 7.45 s, mostly spent on speech recognition. The server program generator did not run on that clip. Case 15 used both recognition and the server program generator. It passed after 52.45 s.
+
+Including failures, text generation stopped at a median **32.2 ms**, p95 **56.94 s**. Twelve written requests stayed local. The other four reached the model and only one passed. Their median stop was **44.47 s**. On speech, the four server generation attempts took a median **45.47 s** from generation start to stop. The distinct clock origins preclude a speedup ratio. A system with a fast median can still leave the person who most needs the model waiting.
+
+In the reader, choose **목적만 말하기 → 생활 목표 · 음성**. Select a case and follow **생활 목표 · 글 보기** to its written counterpart. Case 12 contains the visible post-run warning **수치만 통과**. Cases 10 and 15 contrast two correct pathways. [Reproduction instructions](#measure-the-paired-everyday-runs) cover the two runs.
+
 ## Reproduction
 
 Run in a fresh checkout. Trials used Linux on a virtualized Intel Xeon Platinum 8573C CPU with four available logical processors, CPU-only inference with two model threads, Node 24, Chromium 156 and Python 3.12. Background activity and scheduling vary. No inference weights or private recordings are in the experiment files. The offline readers embed the measured traces and expected labels. The playground does not import the readers or test prompts.
@@ -205,3 +248,33 @@ node research/goals/browser.js ko "$models/zip-stream" "$out/speakers" \
 ```
 
 Without `--write` these runs only log to the terminal. To record a new trial, use a disposable checkout and add `--write`, which replaces the corresponding result in `research/results/goals`. Run `node research/goals/freeze.js speakers-field-zipformer-ko-review-early-refine` immediately after collecting the final example if you want that trial's offline frames. Do not overwrite first attempts in a contribution. Keep the previous evidence and assign a separate run name.
+
+### Measure the paired everyday runs
+
+Use the models and environment from the preceding section. The [pre-measurement commit](https://github.com/goonbamm/realtime-genapp/tree/4d14e34244d537f17e02486dccefdbe10c2aafba) contains the generator, 16 requests, the four new calculation checks and both drivers. The recognition environment also needs the optional [tail preview](../../examples/voice/requirements-tail.txt) and [Korean scoring](../../examples/voice/requirements-korean.txt) dependencies.
+
+```sh
+python research/generation/speech.py --models "$models" --field --everyday --audio "$out/everyday"
+export GENLET_PYTHON="$PYTHON" GENLET_THREADS=2 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3
+node research/goals/browser.js ko "$models/zip-stream" "$out/everyday" \
+  "$models/faster-whisper-small" --zipformer --review="$models/zip-batch" \
+  --field --everyday --early --tail --words --worker="$model"
+node research/goals/interactive.js "$model" --everyday > "$out/everyday.jsonl"
+```
+
+To record new speech frames in a disposable checkout, append `--write` to the browser command and run `node research/goals/freeze.js everyday-words-tail-field-zipformer-ko-review-early-refine` before changing production code. The JSONL output of the text command is separate. The published records were collected with the fixed-prefix cache warmed and no request reuse.
+
+### Record the reading group demo
+
+The [14-second recording](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/docs/media/voice.mp4) uses the `buddy` WAV from the preceding section. The speech is synthesized with [Supertonic 2](https://huggingface.co/Supertone/supertonic-2), voice F3. The four names are illustrative. The browser starts with an unrelated expense tracker. A synthetic microphone supplies PCM to the regular speech path. The recording script knows which controls to exercise. It never passes the sentence or the answers to the recognizer or planner.
+
+This is a separate demonstration. We took three recordings. In the first, browser automation waited for the button locator and added the first name 1.75 s after speech end. In the next two, the script immediately dispatched input and clicked Add in the browser once the form existed. In both of those takes the first name was saved about 0.58 s before speech end. We show the third recording, with a taller viewport and the examples menu closed so the first entry is visible. View the [event times](../../docs/media/voice.json) in milliseconds relative to the start of the WAV. In this take the WAV lasted 4.616 s, the playback callback arrived at 4.741 s and the transcript became final at 5.396 s. This interaction checks the DOM synchronously. The scored trials above wait two rendering frames and exercise a separate contract.
+
+Start the [Node speech demo](../../docs/model.md#같은-서버에서-음성-인식도-사용하기) at `http://127.0.0.1:3000` with the two Zipformers, early review, tail and Korean scoring. We also enabled conditional Whisper and the CPU 4B worker. The browser solves this request locally after transcription. Install Playwright Chromium, FFmpeg with drawtext and the Noto Sans CJK fonts. The [encoder](encode.js) uses Debian font paths. Use a new output directory and video path.
+
+```sh
+node research/goals/record.js "$out/everyday/buddy-F3.wav" "$out/capture"
+node research/goals/encode.js "$out/everyday/buddy-F3.wav" "$out/capture" "$out/Genlet-voice.mp4"
+```
+
+[Capture](record.js) asserts the first entry survives final recognition, all four entries remain, the six distinct pairs appear and the next-round button becomes disabled. The encoder preserves the browser screencast timestamps, samples at 25 fps, aligns the original audio with playback start, raises its level by 6 dB and adds Korean subtitles. Timing and recognized revisions can differ on a new take. If the name could only be entered at or after final recognition, the encoder refuses to use the early-entry captions.

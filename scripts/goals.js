@@ -4,7 +4,7 @@ import { build } from 'esbuild'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { jsonl } from '../research/generation/score.js'
 import { replayFrames } from '../research/goals/timeline.js'
-import { contract } from '../research/goals/contract.js'
+import { contract, interpretation } from '../research/goals/contract.js'
 import {
   spoken,
   entries,
@@ -30,19 +30,29 @@ for (const [file, name] of [
   ['field-zipformer-ko-review-early', '새 음성 · 처음'],
   ['retest-field-zipformer-ko-review-early-refine', '새 음성 · 개선 후'],
   ['speakers-field-zipformer-ko-review-early-refine', '새 음성 · 다른 화자'],
-]) {
+])
+  await addSpeech(file, name)
+
+async function addSpeech(file, name) {
+  const everyday = file.startsWith('everyday-')
   const field = file.includes('field-')
   const retest = file.startsWith('retest-')
   const speakers = file.startsWith('speakers-')
-  const requests = field ? await one('goals/field') : corpus
+  const requests = everyday
+    ? await one('goals/everyday')
+    : field
+      ? await one('goals/field')
+      : corpus
   const { logs } = JSON.parse(await read(data + file + '.json'))
   const saved = JSON.parse(await read(data + file + '-frames.json'))
   const cases = logs.map((row, i) => {
     const { id, speaker, final, passed, finished, lost, wrong, review, capture } = row
     const frames = replayFrames(row, i, saved)
+    const sample = requests.find((c) => c.id === id)
     return {
-      request: requests.find((c) => c.id === id).request,
-      contract: contract(requests.find((c) => c.id === id)),
+      request: sample.request,
+      contract: contract(sample),
+      mismatch: passed && interpretation(sample, frames.at(-1).specs[0]?.source),
       id,
       speaker,
       frames,
@@ -62,7 +72,7 @@ for (const [file, name] of [
       review: review?.[3] ?? false,
     }
   })
-  sets.push({ speech: true, field, retest, speakers, name, cases, summary: spoken(logs) })
+  sets.push({ speech: true, field, retest, speakers, everyday, name, cases, summary: spoken(logs) })
 }
 
 for (const [suite, name] of [
@@ -72,22 +82,35 @@ for (const [suite, name] of [
   ['fresh', '마지막 20개 · 처음'],
   ['fresh-retest', '마지막 20개 · 개선 후'],
   ['fresh-full', '마지막 20개 · 4B 단독'],
-]) {
+])
+  await addText(suite, name)
+
+async function addText(suite, name) {
+  const everyday = suite === 'everyday'
   const [, ...rows] = await jsonl(data + suite + '.jsonl')
   const cases =
     suite === 'final'
       ? originals
-      : await one(suite.startsWith('fresh') ? 'goals/fresh' : 'goals/open')
+      : await one(
+          everyday ? 'goals/everyday' : suite.startsWith('fresh') ? 'goals/fresh' : 'goals/open'
+        )
   const previous = suite === 'final' ? distribution(old.map((r) => r.doneMs)).p50 : null
   sets.push({
     name,
     suite,
     previous,
+    everyday,
     summary: interactive(rows),
     slow: interactive(rows.filter((r) => r.route === 'model')),
     cases: rows.map((row) => ({
       request: cases.find((c) => c.id === row.id).request,
       contract: contract(cases.find((c) => c.id === row.id)),
+      mismatch:
+        row.ui.passed &&
+        interpretation(
+          cases.find((c) => c.id === row.id),
+          row.source
+        ),
       id: row.id,
       stage: row.route === 'local' && !row.source ? 'other' : stage(row),
       source: row.ui.blocked ? null : row.source,
@@ -164,6 +187,10 @@ for (const [suite, name] of questionSets) {
     retest: suite.startsWith('retest-'),
   })
 }
+
+// Keep the historical positions stable and link the new paired trials in both directions.
+await addSpeech('everyday-words-tail-field-zipformer-ko-review-early-refine', '생활 목표 · 음성')
+await addText('everyday', '생활 목표 · 글')
 
 const result = await build({
   entryPoints: [fixtures + 'study.js'],

@@ -98,6 +98,21 @@ python examples/voice/server.py --model ../models/zip-stream --zipformer \
 
 이미 양쪽 결과가 나온 표에서 항목 이름, 연산, 기록 조건이 모두 그대로일 때만 임시 순위를 붙입니다. 틀릴 수 있고 최종 문장에 따라 정정될 수 있습니다. 원본 인식기가 내용을 바꾸면 조작한 기록을 잃을 수도 있습니다. [두 가지 음성 실험](../../research/questions/README.md#can-we-hear-the-order-sooner)을 참고하세요.
 
+### 한국어 비교 질문의 문장 검토
+
+두 Zipformer 모델을 쓰는 경우에만 선택할 수 있습니다. [Kiwi](https://github.com/bab2min/kiwipiepy)가 같은 발화에서 나온 두 문장의 자연스러움을 서버 안에서 평가합니다. 별도 라이브러리와 한국어 모델을 설치하고 미리 불러오므로 메모리와 시작 시간이 더 필요합니다. 설치 패키지는 자체 라이선스를 따릅니다.
+
+```sh
+python -m pip install -r examples/voice/requirements-korean.txt
+python examples/voice/test_korean.py
+python examples/voice/server.py --model ../models/zip-stream --zipformer \
+  --review ../models/zip-batch --early --words --port 3001
+```
+
+`--words`는 `--tail`과 독립적으로 켤 수 있습니다. Node 서버에서는 `GENLET_KOREAN_WORDS=1`을 사용합니다. 한 문장 모드에서 이번 미리보기를 조작하지 않았을 때만 이 점수로 다른 문장을 고릅니다. 비교 기준과 계산 방식, 순위 방향이 일치하고 측정값 하나의 이름만 바뀌어야 합니다. 그 이름의 마지막 음절도 같아야 합니다. 예외로, 첫 인식기에 “가장 낮을까?”처럼 끝부분만 남고 두 번째 문장이 정확히 그 말로 끝나면 전체 문장을 채택할 수 있습니다.
+
+점수가 높아도 사용자가 한 말과 다를 수 있습니다. [실험 기록](../../research/questions/README.md#choosing-between-complete-transcripts)에서 변경된 문장과 실패한 사례를 볼 수 있습니다.
+
 ## 실제 말끝 추정
 
 서버 인식이나 기기 내 음성으로 입력한 뒤 **실행 화면 옆 ms 표시**를 누르면 최근 측정 결과를 볼 수 있습니다. 소리가 감지되고 입력란이나 버튼이 있는 단일 프로그램을 완성했을 때 표시합니다. 처음 화면을 조작할 수 있던 시점, 최종 규칙이 유지되기 시작한 시점, 음성 인식을 확정한 시점을 비교합니다. 마지막으로 큰 소리가 감지된 시점이 기준입니다. 소음과 기기 지연에 영향을 받으며, 동작이 맞는지는 직접 확인하세요. [자세한 측정 방법](../../docs/goals.md#내-목소리로-확인하기)

@@ -35,6 +35,8 @@ A renderer or machine can receive `{sameTurn:true}` in the optional last argumen
 
 Pass `{sameTurn:true, turn:snapshot}` to a custom renderer on revisions, including the final revision. A fresh turn needs a unique `id`. Always send cancellation and commit events. This lets the renderer recover up to four edited drafts if an identical program body briefly disappears during one utterance. For generated comparisons, changing the sort direction keeps the same draft. `mount` already sends these events.
 
+`createRenderer` exposes `hasEditedDraft()`. It reports whether a provisional program has undoable changes or the renderer retains an edited draft from this turn, even while hidden. Check it before applying an optional correction that could replace a measurement name. This signal does not guarantee that a later recognition event preserves the changes.
+
 ### Infer the fields from a question
 
 ```js

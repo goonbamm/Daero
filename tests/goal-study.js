@@ -21,7 +21,7 @@ try {
     sets.map((s) => s.cases.length),
     [
       24, 16, 16, 16, 16, 20, 24, 24, 20, 20, 20, 12, 20, 20, 10, 10, 10, 16, 8, 12, 12, 12, 12, 12,
-      12, 12,
+      12, 12, 16, 16,
     ]
   )
   async function chooseSet(i) {
@@ -64,7 +64,8 @@ try {
       choose('#sets', i)
       for (const [j, r] of group.cases.entries()) {
         choose('#cases', j)
-        const completed = get('#badge').textContent === '동작 검사 통과'
+        const completed =
+          get('#badge').textContent === (r.mismatch ? '수치만 통과' : '동작 검사 통과')
         const same =
           get('#request').textContent === r.request &&
           get('#criterion').textContent === r.contract &&
@@ -144,6 +145,19 @@ try {
   assert.match(await page.textContent('#stats'), /끝소리 후보/)
   await page.click('#compare')
   assert.equal(await page.locator('#sets button').nth(23).getAttribute('aria-pressed'), 'true')
+  await chooseSet(26)
+  await page.locator('#cases button').nth(11).click()
+  assert.equal(await page.isVisible('#interpretation'), true)
+  assert.equal(await page.textContent('#badge'), '수치만 통과')
+  assert.match(await page.textContent('#interpretation'), /목적 불일치/)
+  await page.locator('#cases button').nth(15).click()
+  assert.equal(await page.isVisible('#interpretation'), false)
+  for (const i of [27, 26]) {
+    await page.click('#compare')
+    assert.equal(await page.locator('#sets button').nth(i).getAttribute('aria-pressed'), 'true')
+    assert.equal(await page.textContent('#request'), sets[26].cases[15].request)
+    assert.equal(await page.isVisible('#player'), i === 26)
+  }
   for (const width of [320, 390, 768, 890, 1366]) {
     await page.setViewportSize({ width, height: 870 })
     for (const i of sets.keys()) {
