@@ -219,6 +219,12 @@ class ModelFilesTest(TestCase):
         self.assertFalse(gate.confirm(False, True))
         for _ in range(9):
             self.assertFalse(gate.confirm(False, False))
+        self.assertFalse(gate.confirm(True, False))
+        # A delayed endpoint can arrive just as the next clause begins.
+        self.assertFalse(gate.confirm(True, True))
+        self.assertFalse(gate.confirm(False, True))
+        for _ in range(10):
+            self.assertFalse(gate.confirm(False, False))
         self.assertTrue(gate.confirm(True, False))
         # The gate resets, and cannot keep the microphone on indefinitely.
         for _ in range(15):

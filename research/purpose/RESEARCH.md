@@ -57,3 +57,7 @@ On the 405 placements this changed ten boundaries. Median and nearest-rank p95 b
 [MiniAppBench](https://arxiv.org/abs/2603.09652)는 6개 영역의 500개 과제를 다루며 의도, 정적 화면, 동작을 나누어 평가한다. [Asuka-Bench](https://arxiv.org/abs/2606.05920)는 요구가 덜 구체적인 상태에서 시작해 여러 번 수정하는 50개 과제에서 브라우저로 동작을 확인한다. 두 관점 모두 여기서 필요하다. 요청으로부터 어떤 동작을 만들었는지와 그 동작을 실제로 쓸 수 있는지, 요청을 고친 뒤 이전 입력이 살아 있는지는 별도 검사다.
 
 [공개 데이터 예시](https://huggingface.co/datasets/MiniAppBench/Dataset)에는 화면과 동작을 자세히 지시하는 영문 요청도 있다. 두 연구의 과제, 언어, 시점, 채점 기준이 이 실험의 한국어 발화 직후 조작과 다르므로 보고된 숫자를 같은 지표처럼 비교하지 않는다. 해당 데이터는 학습, 평가, 배포 파일에 넣지 않았다. 이 저장소에 있는 문장은 모두 개발용으로 작성했거나 명시된 지침으로 모델이 합성한 것이다.
+
+## Follow-up timing check
+
+[What changed with another 80 ms of quiet](PAUSES.md) measures the live endpoint gate including the changing-energy grace on the first three released studies. The following candidate uses 11 quiet blocks. The older 10-block diagnostic above and its recordings are unchanged.

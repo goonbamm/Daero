@@ -89,7 +89,7 @@ class Stream:
         self.stream = model.create_stream()
         # A short pause can align with a stale boundary. An ordinary end
         # already contains enough silence to pass on the first flag.
-        self.endpoint = Endpoint(min_silence=10, cap=16, active_cap=96)
+        self.endpoint = Endpoint(min_silence=11, cap=16, active_cap=96)
 
     def decode(self, block):
         import numpy as np
