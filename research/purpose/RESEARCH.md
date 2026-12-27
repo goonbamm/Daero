@@ -1,0 +1,36 @@
+# 유사한 요청에서 앱을 가져오면 충분할까?
+
+사용자가 쓴 문장과 가장 비슷한 다른 문장을 골라 그 도구를 재사용할 수도 있다. 여기에는 ‘비슷한 상황이라면 필요한 동작도 비슷할 것’이라는 가정이 있다. 같은 카페를 이야기해도 사람에 따라 기다린 시간, 총지출, 단가, 방문 횟수 중 하나를 원할 수 있다.
+
+## 개발용 81문장으로 확인
+
+[개발 문장](development.jsonl) 하나마다 본인 문장을 뺀 나머지 80문장의 원문을 검색 대상으로 삼았다. 각각 직접 쓴 문장, 스트리밍 인식기의 최종 전사, 일괄 인식기의 최종 전사로 전체 검색 대상 중 코사인 유사도 1위 하나를 골랐다. 글자 방식은 공백을 없앤 2~4글자 조각의 TF-IDF다. 두 신경망은 공개된 다국어 양자화 모델의 마지막 은닉 상태를 마스크 평균한 뒤 길이를 정규화했다. E5에는 양쪽에 `query: `를 붙였다.
+
+같은 6개 분야를 찾았는지와 같은 40개 세부 과제군에 속하는지를 구분했다. 한 과제군에 다른 문장은 한두 개뿐이다. 예컨대 날짜와 메모를 보관하는 두 상황은 같은 과제군이다. 반대로 같은 과제군으로 묶었어도 지출과 수입처럼 항목이나 안내 문구가 다를 수 있다.
+
+| 가장 비슷한 다른 문장 | 원문에서 분야 일치 | 원문에서 과제군 일치 | 스트리밍 전사에서 과제군 일치 | 일괄 전사에서 과제군 일치 |
+| --- | ---: | ---: | ---: | ---: |
+| 글자 조각 | 42/81 | 8/81 | 6/81 | 8/81 |
+| 다국어 MiniLM | 42/81 | 9/81 | 6/81 | 6/81 |
+| 다국어 E5 small | 38/81 | 14/81 | 14/81 | 14/81 |
+
+[원시 결과](../results/purpose/retrieval.json) · [재현 스크립트](retrieval.py)
+
+이 수치는 **검색한 이웃의 분류가 일치한 횟수**다. 프로그램을 실제로 실행한 성공률과는 분리해서 읽어야 한다. 모델을 파인튜닝하지 않았고 예시 수도 적다. 따라서 모든 검색 방식의 성능을 대표하지 않는다. 이 설정에서는 문장 하나에서 앱 전체를 골라내는 경로보다 연산을 따로 추론하고 피연산자를 연결하는 방법을 먼저 시험할 근거가 됐다. 세 방식 모두 본평가 문장을 검색 자료로 사용하지 않았다.
+
+실행 환경은 Python 3.12, NumPy 2.5.5, ONNX Runtime 1.32.0, tokenizers 0.23.3이다. 다음 두 디렉터리에 해당 판본의 `tokenizer.json`과 ONNX 파일 하나를 둔다. 모델 파일은 배포하지 않는다.
+
+- [MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42)의 `onnx/model_qint8_avx512_vnni.onnx`
+- [E5](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78)의 `onnx/model_quantized.onnx`
+
+```sh
+python research/purpose/retrieval.py --mini /models/mini --e5 /models/e5
+```
+
+## 설계에 참고한 연구
+
+- Dong과 Lapata, [Coarse-to-Fine Decoding for Neural Semantic Parsing](https://arxiv.org/abs/1805.04793). 출력 구조를 먼저 만들고 이름과 인자를 채우는 두 단계 접근을 참고했다. Daero에서 컴파일러가 타입과 참조를 검증한다.
+- Oren 외, [Improving Compositional Generalization in Semantic Parsing](https://arxiv.org/abs/2010.05647). 이름을 익명화한 프로그램에 따라 평가를 나누는 논의가 있다. 여기서는 [구조 비교](structure.js)로 알려진 개발 문장과 겹치는 구조를 별도 집계한다. 훈련과 평가 사이에 모든 프로그램 구조가 겹치지 않도록 분할한 실험은 아니다.
+- Jung 외, [Hiding Tool Latency in On-Device Cascaded Voice Agent through Speculative Execution](https://arxiv.org/abs/2610.07641). 부분 음성 인식에서 미리 시작한 작업과 확인 단계의 역할을 다룬다. Daero가 미리 실행하는 범위는 사용자가 브라우저 안에서 되돌릴 수 있는 앱이다. 별도 도구 호출이나 외부 쓰기를 포함하지 않는다.
+
+세 논문의 다른 장비, 모델, 평가 과제에서 나온 수치를 이 저장소의 지연 시간에 대입하지 않았다.
