@@ -68,7 +68,17 @@ function paint(ms) {
   const specs = frame?.specs ?? []
   if (verified || final) {
     status(trial.passed ? '동작 검사 통과' : '미통과', trial.passed ? '' : 'bad')
-  } else status(ms >= trial.asrEnd ? '모델 생성 중' : specs.length ? '미리보기' : '듣는 중', 'wait')
+  } else
+    status(
+      ms >= trial.done
+        ? '검사 중'
+        : ms >= trial.asrEnd
+          ? '모델 생성 중'
+          : specs.length
+            ? '미리보기'
+            : '듣는 중',
+      'wait'
+    )
   if (frame === shown) return
   shown = frame
   $('heard').textContent = frame?.text || '첫 인식 결과를 기다리는 중'
@@ -97,9 +107,13 @@ function select(index) {
   const { request, lead, passed, source, speaker } = trial
   $('counter').textContent = index + 1 + ' / ' + group.cases.length
   $('request').textContent = request
-  const match = sets.find(
+  $('judge').hidden = !trial.contract
+  $('criterion').textContent = trial.contract
+  const alternatives = sets.filter(
     (g) => g !== group && g.cases[index]?.id === trial.id && g.cases[index].request === request
   )
+  const match =
+    group.speakers || group.suite === 'fresh-full' ? alternatives.at(-1) : alternatives[0]
   const compare = $('compare')
   compare.hidden = !match
   if (match) {
@@ -131,6 +145,8 @@ function select(index) {
         ['동작 확인', passed ? duration(trial.finished) : '미통과'],
       ]
   $('stats').replaceChildren(...stats.flatMap(([k, v]) => [node('dt', k), node('dd', v)]))
+  if (trial.displayed)
+    $('stats').append(node('dt', '기기 추정 · 최종 규칙'), node('dd', delta(trial.displayed[1])))
   if (group.speech) {
     $('kind').textContent = '합성 화자 ' + speaker
     $('duration').textContent = '발화 ' + seconds(trial.end)
@@ -149,19 +165,22 @@ function select(index) {
         ? '말끝 ' + delta(lead) + '에 동작 확인을 마쳤습니다.'
         : '최종 결과가 동작 검사를 통과하지 못했습니다. 요청과 인식 문장을 비교해 보세요.') +
       (trial.review ? ' 두 번째 인식 결과를 채택했습니다.' : '') +
+      (trial.refined ? ' Whisper로 한 번 더 인식했습니다.' : '') +
       (trial.model ? ' 음성 확정 후 모델 대기 구간은 8배속으로 재생하고 최종 앱만 표시합니다.' : '')
     go(trial.final)
   } else {
     $('kind').textContent = routes[trial.stage]
     $('duration').textContent = '텍스트 입력'
     status(passed ? '동작 검사 통과' : '미통과', passed ? '' : 'bad')
-    $('outcome').textContent = passed
-      ? '기록된 동작을 통과했습니다. 입력값이나 버튼을 바꿔 직접 확인하세요.'
-      : trial.stage === 'other'
-        ? '기본 도구가 선택됐거나 처리가 보류되어 생성된 프로그램이 없습니다.'
-        : source
-          ? '화면은 생성됐지만 검사에서 기대한 결과와 달랐습니다.'
-          : '생성이 중단됐거나 실행할 수 없는 규칙을 받았습니다.'
+    $('outcome').textContent = trial.blocked
+      ? '요청 금액이 생성된 식에서 확인되지 않아 적용을 보류했습니다.'
+      : passed
+        ? '기록된 동작을 통과했습니다. 입력값이나 버튼을 바꿔 직접 확인하세요.'
+        : trial.stage === 'other'
+          ? '기본 도구가 선택됐거나 처리가 보류되어 생성된 프로그램이 없습니다.'
+          : source
+            ? '화면은 생성됐지만 검사에서 기대한 결과와 달랐습니다.'
+            : '생성이 중단됐거나 실행할 수 없는 규칙을 받았습니다.'
     show(source ? [{ type: 'program', source }] : [], true)
   }
 }
@@ -212,9 +231,11 @@ function choose(index, selected = 0) {
   $('method').textContent = speech
     ? '말끝 기준 통과 시점의 중앙값은 최종 동작이 맞은 경우만 포함합니다. ' +
       (group.field
-        ? (group.retest
-            ? '첫 실험의 실패를 분석하고 개선한 뒤 동일한 녹음으로 재검사했습니다. '
-            : '설계를 고정한 뒤 새 문장을 다른 합성 화자 두 명이 번갈아 읽었습니다. ') +
+        ? (group.speakers
+            ? '같은 문장을 다른 합성 화자 두 명이 번갈아 읽었습니다. 기기 추정 시간은 마지막으로 큰 소리가 난 시점부터 최종 규칙과 같은 화면을 조작할 수 있을 때까지입니다. 동작 검사와 기준이 다릅니다. '
+            : group.retest
+              ? '첫 실험의 실패를 분석하고 개선한 뒤 같은 녹음으로 재검사했습니다. 앞선 두 인식에서 앱을 만들 수 없을 때만 Whisper로 다시 들었습니다. '
+              : '설계를 고정한 뒤 새 문장을 다른 합성 화자 두 명이 번갈아 읽었습니다. ') +
           '브라우저가 해석하지 못한 요청은 서버 모델까지 실행했습니다.'
         : '같은 개발 문장을 합성 화자 두 명이 한 번씩 읽었습니다. ' +
           (index === 0
@@ -229,11 +250,13 @@ function choose(index, selected = 0) {
         ? '같은 20개의 이전 직접 생성 실험에서는 모델 응답 종료 중앙값이 ' +
           duration(group.previous) +
           '였습니다. 이번에는 문장들을 보고 개선한 뒤 서버 모델을 끄고 브라우저에서 측정했습니다. '
-        : group.suite === 'fresh'
-          ? '생성기를 고정한 뒤 마지막으로 만든 20문장입니다. 앞 8개는 익숙한 목적, 4개는 새로운 계산 조합, 마지막 8개는 더 어려운 요청입니다. '
-          : group.suite === 'open-retest'
-            ? '첫 결과와 실패 원인을 확인하고 개선한 뒤 같은 문장으로 다시 측정했습니다. '
-            : '모델과 생성 규칙을 고정한 뒤 시도한 문장입니다. 앞 12개는 익숙한 목적의 변형이고 나머지 12개는 새 계산 문제입니다. ') +
+        : group.suite === 'fresh-full'
+          ? '마지막 20문장에 매번 AI로 생성을 눌렀습니다. 브라우저에서 해결할 수 있어도 4B 모델에 전체 프로그램을 요청했습니다. '
+          : group.suite === 'fresh'
+            ? '생성기를 고정한 뒤 마지막으로 만든 20문장입니다. 앞 8개는 익숙한 목적, 4개는 새로운 계산 조합, 마지막 8개는 더 어려운 요청입니다. '
+            : group.suite.endsWith('-retest')
+              ? '첫 결과와 실패 원인을 확인하고 개선한 뒤 같은 문장으로 다시 측정했습니다. '
+              : '모델과 생성 규칙을 고정한 뒤 시도한 문장입니다. 앞 12개는 익숙한 목적의 변형이고 나머지 12개는 새 계산 문제입니다. ') +
       '생성 종료에는 실패한 시도도 포함합니다.' +
       (group.slow.n
         ? ' 서버 모델로 넘어간 ' +
@@ -244,7 +267,14 @@ function choose(index, selected = 0) {
         : '')
   select(selected)
 }
-$('sets').replaceChildren(...sets.map((s, i) => button(s.name, false, () => choose(i))))
+$('sets').replaceChildren(
+  ...sets.map((s, i) =>
+    button(s.name, false, () => {
+      const j = group?.cases.indexOf(trial) ?? -1
+      choose(i, j >= 0 && s.cases[j]?.request === trial.request ? j : 0)
+    })
+  )
+)
 $('play').onclick = () => {
   if (playing) return stop()
   if (clock >= trial.final) paint(0)

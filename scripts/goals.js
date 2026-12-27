@@ -4,6 +4,7 @@ import { build } from 'esbuild'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { jsonl } from '../research/generation/score.js'
 import { replayFrames } from '../research/goals/timeline.js'
+import { contract } from '../research/goals/contract.js'
 import {
   spoken,
   interactive,
@@ -25,10 +26,12 @@ for (const [file, name] of [
   ['retest-zipformer-ko-review-early', '한국어 연습'],
   ['vosk-en', '영어 연습'],
   ['field-zipformer-ko-review-early', '새 음성 · 처음'],
-  ['retest-field-zipformer-ko-review-early', '새 음성 · 개선 후'],
+  ['retest-field-zipformer-ko-review-early-refine', '새 음성 · 개선 후'],
+  ['speakers-field-zipformer-ko-review-early-refine', '새 음성 · 다른 화자'],
 ]) {
   const field = file.includes('field-')
   const retest = file.startsWith('retest-')
+  const speakers = file.startsWith('speakers-')
   const requests = field ? await one('goals/field') : corpus
   const { logs } = JSON.parse(await read(data + file + '.json'))
   const saved = JSON.parse(await read(data + file + '-frames.json'))
@@ -37,12 +40,16 @@ for (const [file, name] of [
     const frames = replayFrames(row, i, saved)
     return {
       request: requests.find((c) => c.id === id).request,
+      contract: contract(requests.find((c) => c.id === id)),
       id,
       speaker,
       frames,
       end: end(row),
       asrEnd: final,
-      final: row.done ?? final,
+      final: Math.max(row.checked ?? 0, row.done ?? 0, end(row), final),
+      done: row.done ?? final,
+      refined: row.refined,
+      displayed: row.displayed,
       model: !!capture,
       raw: capture ? [capture.formula, capture.raw].filter(Boolean).join('\n') : '',
       passed,
@@ -53,19 +60,23 @@ for (const [file, name] of [
       review: review?.[3] ?? false,
     }
   })
-  sets.push({ speech: true, field, retest, name, cases, summary: spoken(logs) })
+  sets.push({ speech: true, field, retest, speakers, name, cases, summary: spoken(logs) })
 }
 
 for (const [suite, name] of [
-  ['release', '기존 20개'],
+  ['final', '기존 20개'],
   ['open', '새 요청 · 처음'],
   ['open-retest', '새 요청 · 개선 후'],
-  ['fresh', '최종 20개'],
+  ['fresh', '마지막 20개 · 처음'],
+  ['fresh-retest', '마지막 20개 · 개선 후'],
+  ['fresh-full', '마지막 20개 · 4B 단독'],
 ]) {
   const [, ...rows] = await jsonl(data + suite + '.jsonl')
   const cases =
-    suite === 'release' ? originals : await one(suite === 'fresh' ? 'goals/fresh' : 'goals/open')
-  const previous = suite === 'release' ? distribution(old.map((r) => r.doneMs)).p50 : null
+    suite === 'final'
+      ? originals
+      : await one(suite.startsWith('fresh') ? 'goals/fresh' : 'goals/open')
+  const previous = suite === 'final' ? distribution(old.map((r) => r.doneMs)).p50 : null
   sets.push({
     name,
     suite,
@@ -74,9 +85,10 @@ for (const [suite, name] of [
     slow: interactive(rows.filter((r) => r.route === 'model')),
     cases: rows.map((row) => ({
       request: cases.find((c) => c.id === row.id).request,
+      contract: contract(cases.find((c) => c.id === row.id)),
       id: row.id,
       stage: row.route === 'local' && !row.source ? 'other' : stage(row),
-      source: row.source,
+      source: row.ui.blocked ? null : row.source,
       ...row.ui,
       raw: [row.formula, row.text].filter(Boolean).join('\n'),
     })),

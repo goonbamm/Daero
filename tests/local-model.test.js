@@ -167,3 +167,23 @@ test('a cancelled sketch cannot retry and an edit never takes the formula shortc
   assert.equal((await edited).at(-1).source, 'app Already\nnum x = 5')
   assert.equal(log.filter((r) => r.text).length, 2)
 })
+
+test('prepare and generation see the same won value without changing an edit', async (t) => {
+  const { worker, log, events, send } = setup()
+  t.after(worker.close)
+  const text = '장비 구입비 54만 3천 원을 모으고 싶어'
+  const scaled = '장비 구입비 543000원을 모으고 싶어'
+  assert.ok(await worker.prepare(text))
+  assert.equal(log.at(-1).prepare, scaled)
+  for (const editing of [false, true]) {
+    const previous = editing ? [{ type: 'program', source: 'app First\nnum cost = 3' }] : []
+    const first = once(events, 'job')
+    const read = Array.fromAsync(worker.generate({ text, previous, reuse: !editing }))
+    const [job] = await first
+    if (editing) assert.ok(job.text.includes(text))
+    else assert.equal(job.text, scaled)
+    send({ token: 'app Equipment\nnum cost = 543000' })
+    send({ done: true })
+    assert.match((await read).at(-1).source, /543000/)
+  }
+})

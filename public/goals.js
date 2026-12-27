@@ -1,9 +1,9 @@
-import { predict } from './intent.js'
+import { predict, stems } from './intent.js'
 import { quantities, titleOf } from './ground.js'
 import { capacities, equationsFor, connect } from './equations.js'
-import { series, collection, cells, binaryLog } from './records.js'
+import { series, collection, cells, binaryLog, weighted } from './records.js'
 import { effects } from './effects.js'
-import { roles, measure } from './measures.js'
+import { measure } from './measures.js'
 import { unitFacts } from './units.js'
 import { isProgram } from './program.js'
 
@@ -14,7 +14,20 @@ const exclude =
 
 // Keep confident local features from different clauses. Scores are margins,
 // never presented as calibrated probabilities.
-function infer(text) {
+function infer(text, evidence = text) {
+  if (weighted(text)) {
+    const flags = new Set(['write', 'name', 'weighted'])
+    if (/시간|일한|근무|\b(?:time|hours?|how long)\b/i.test(text)) flags.add('duration')
+    const options = {
+      text,
+      ko: /[가-힣]/.test(text),
+      numbers: quantities(text),
+      flags,
+      bindings: new Set(),
+      equations: new Map(),
+    }
+    return { options, confidence: 1, lines: collection(options) }
+  }
   if (/당\s*|\b(?:per|for each|to the)\b/i.test(text)) {
     const ko = /[가-힣]/.test(text)
     const bindings = new Set()
@@ -26,7 +39,7 @@ function infer(text) {
         options: { bindings, flags: new Set(facts.cues), equations: new Map() },
       }
   }
-  const ranking = predict(text)
+  const { ranking, measures } = predict(evidence)
   const scores = new Map(ranking)
   const weight = (k) => scores.get(k) ?? 0
   const expressions = ranking.filter(([s]) => s.includes('='))
@@ -44,7 +57,6 @@ function infer(text) {
   const numbers = quantities(text)
   const ko = /[가-힣]/.test(text)
   const options = { text, ko, numbers, flags, equations, bindings: new Set() }
-  const measures = roles(text)
   // A specific target with physical evidence outranks generic "area" or
   // "record the time". Strong named equations (e.g. break-even) keep priority.
   if (
@@ -144,7 +156,8 @@ function infer(text) {
       weight
     )
   )
-  if (flags.has('name') && named >= 0.675) {
+  const shared = flags.has('name') && flags.has('detail') && flags.has('open')
+  if (flags.has('name') && (named >= 0.675 || shared)) {
     if (flags.has('front') || flags.has('rotate')) flags.delete('shuffle')
     if (flags.has('rotate')) flags.delete('front')
     if (flags.has('votes')) {
@@ -153,7 +166,13 @@ function infer(text) {
     }
     if (flags.has('pair'))
       for (const k of ['rotate', 'shuffle', 'front', 'draw', 'groups']) flags.delete(k)
-    return { options, confidence: Math.min(named, weight('name')), lines: collection(options) }
+    return {
+      options,
+      confidence: shared
+        ? (named + weight('name') + weight('write')) / 3
+        : Math.min(named, weight('name')),
+      lines: collection(options),
+    }
   }
   const numeric = Math.max(weight('amount'), weight('unit'))
   const explicitBound =
@@ -192,6 +211,10 @@ export function designGoal(request) {
       text
     )
     let result = literal ? null : infer(text)
+    if (!literal && !result?.lines?.length && /[가-힣]/.test(text)) {
+      const normalized = stems(text)
+      if (normalized !== text) result = infer(text, normalized)
+    }
     if (camera && !result?.options.flags.has('open') && !result?.options.flags.has('balance'))
       return null
     // Generic "save" and "collect" evidence also appears in rewards.

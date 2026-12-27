@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { instructions, programMessages, programStream } from './program-model.js'
+import { normalizeWon } from './public/ground.js'
 import { equationProgram, wantsEquation } from './equation-model.js'
 
 const script = fileURLToPath(new URL('./examples/model/worker.py', import.meta.url))
@@ -88,7 +89,8 @@ export function localModel(
         if (handle !== worker) return false
         handle.preparedUntil = 0
         handle.child.stdin.write(
-          JSON.stringify({ prepare: text, formula: math && wantsEquation(text) }) + '\n'
+          JSON.stringify({ prepare: normalizeWon(text), formula: math && wantsEquation(text) }) +
+            '\n'
         )
         const packet = await handle.next()
         if (!packet.prepared) return false
@@ -174,7 +176,8 @@ export function localModel(
     warm: () => start().ready,
     async *generate({ text, previous = [], signal, reuse = false, full = false }) {
       const timeout = AbortSignal.timeout(180_000)
-      const user = programMessages(text, previous, true)[1].content
+      const user = programMessages(previous.length ? text : normalizeWon(text), previous, true)[1]
+        .content
       const stop = signal ? AbortSignal.any([signal, timeout]) : timeout
       if (math && !full && !previous.length && wantsEquation(user)) {
         let raw = ''
@@ -185,7 +188,7 @@ export function localModel(
           raw = ''
         }
         stop.throwIfAborted()
-        const app = equationProgram(user, raw)
+        const app = equationProgram(user, raw, { editable: true })
         if (app) {
           yield app
           return

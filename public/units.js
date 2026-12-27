@@ -4,7 +4,7 @@
 import { number, englishQuantity, numeral } from './numbers.js'
 import { isName } from './expr.js'
 
-function path(edges, to, from) {
+export function path(edges, to, from) {
   const neighbors = new Map()
   for (const { a, b } of edges) {
     if (!a || !b || a === b) return null
@@ -84,10 +84,12 @@ export function rates({ edges, to, from, quantity, ko, rounding, bindings, base 
   lines.push(
     'alert !_possible => "' +
       (base
-        ? tr(
-            '치수와 단위당 값은 양수로, 각도는 360도 이내로 입력하세요',
-            'Use positive dimensions and rates. Angles must be ≤360°'
-          )
+        ? base.checks.length
+          ? tr(
+              '치수와 단위당 값은 양수로, 각도는 360도 이내로 입력하세요',
+              'Use positive dimensions and rates. Angles must be ≤360°'
+            )
+          : tr('치수와 단위당 값은 양수로 입력하세요', 'Use positive dimensions and rates')
         : tr(
             '수량은 0 이상, 단위당 값은 0보다 크게 입력하세요',
             'Use nonnegative amounts and positive rates'

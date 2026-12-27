@@ -1,5 +1,7 @@
 # When should a generated app appear?
 
+The [goal inference study](goals/README.md) measures how often a high-level goal becomes a working program by the end of speech. [Recompute the scores](goals/README.md#reproduction) or [read the Korean summary](../docs/goals.md).
+
 The [open-ended program study](generation/README.md) covers behavior synthesis, inference from examples, speech and the paired v0.2 browser baseline. The experiments below use the original catalog.
 
 [한국어 요약](../docs/design.md) · [Run the playground](../README.md) · [Browser benchmark](../benchmark.js)

@@ -82,3 +82,7 @@ python examples/voice/test_server.py
 ```
 
 The low-latency Korean configuration uses two separate transducers from k2-fsa. Only the streaming one is required. `--review` adds full-utterance verification. `--early` allows bounded, speculative prefixes for single utterances. Audio stays in memory on the selected server for the turn. See [measurements and limitations](../../research/goals/README.md).
+
+## 실제 말끝 추정
+
+서버 인식이나 기기 내 음성으로 입력한 뒤 **실행 화면 옆 ms 표시**를 누르면 최근 측정 결과를 볼 수 있습니다. 소리가 감지되고 입력란이나 버튼이 있는 단일 프로그램을 완성했을 때 표시합니다. 처음 화면을 조작할 수 있던 시점, 최종 규칙이 유지되기 시작한 시점, 음성 인식을 확정한 시점을 비교합니다. 마지막으로 큰 소리가 감지된 시점이 기준입니다. 소음과 기기 지연에 영향을 받으며, 동작이 맞는지는 직접 확인하세요. [자세한 측정 방법](../../docs/goals.md#내-목소리로-확인하기)

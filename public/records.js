@@ -203,13 +203,35 @@ function seeds(text) {
     ),
   ].slice(0, 16)
 }
+// "Based on time/contribution" changes the meaning of a division. In this
+// case the population is an editable relation, not a fixed denominator.
+export function weighted(text) {
+  return (
+    /배분|분배|정산|나누|나눠|나눌|나눴|나눠야|\b(?:split|share|apportion|divide|divvy|distribute|allocate|distributing|splitting|dividing)\b/i.test(
+      text
+    ) &&
+    /비례|가중치|기여도|일한\s*만큼|(?:일한|근무|활동|참여)\s*시간.{0,8}(?:대로|따라|기준|만큼|맞춰)|\b(?:proportional(?:ly)?|weights?|in proportion|hours worked|(?:based on|according to|by)\b.{0,28}\b(?:hours?|time|how long|contributions?|points?|shifts?|effort))\b/i.test(
+      text
+    )
+  )
+}
 export function collection({ flags, numbers, ko, text, bindings }) {
   const has = (k) => flags.has(k),
     tr = local(ko)
   const out = [],
     line = (s) => out.push(s)
   const name = has('votes') ? tr('후보', 'Candidate') : tr('이름', 'Name')
-  const second = has('detail') ? tr('물건', 'Item') : has('share') ? tr('지불액', 'Paid') : ''
+  const allocate = has('weighted')
+  const pool = tr('총액', 'Pool')
+  const second = allocate
+    ? has('duration')
+      ? tr('시간', 'Hours')
+      : tr('가중치', 'Weight')
+    : has('detail')
+      ? tr('물건', 'Item')
+      : has('share')
+        ? tr('지불액', 'Paid')
+        : ''
   const count = tr('그룹수', 'Groups')
   const prefilled = second ? [] : seeds(text)
   const ballot = has('votes'),
@@ -218,7 +240,17 @@ export function collection({ flags, numbers, ko, text, bindings }) {
   const groups = has('groups'),
     ordered = has('front') || has('rotate'),
     pairs = has('pair')
+  if (allocate) {
+    if (
+      numbers.length > 1 ||
+      numbers.some((n) => n.value <= 0 || (n.kind !== 'money' && (n.kind !== 'quantity' || n.unit)))
+    )
+      return null
+    if (numbers.length) bindings.add(pool)
+    line('num ' + pool + ' = ' + (numbers[0]?.value ?? 100))
+  }
   if (
+    !allocate &&
     numbers.some(
       (n) =>
         n.kind !== 'groups' &&
@@ -232,22 +264,27 @@ export function collection({ flags, numbers, ko, text, bindings }) {
   if (groups && used('groups', numbers)) bindings.add(count)
   if (groups) line('num ' + count + ' = ' + (used('groups', numbers)?.value ?? 2))
   line('text ' + name + ' = ""')
-  if (second) line(share ? 'num ' + second + ' = 0' : 'text ' + second + ' = ""')
+  if (second)
+    line(
+      share || allocate ? 'num ' + second + ' = ' + (allocate ? 1 : 0) : 'text ' + second + ' = ""'
+    )
   const records = ballot ? prefilled.map((label) => [label, 0]) : prefilled
   line('state entries = ' + quote(records))
   if (pairs) line('state turns = -1')
   line('let names = ' + (paired ? 'map(entries,it[0])' : 'entries'))
-  if (ballot || share) line('let scores = map(entries,it[1])')
+  if (ballot || share || allocate) line('let scores = map(entries,it[1])')
   const value = 'trim(' + name + ')'
   const checks = ['len(entries)<256', value + '!=""']
-  if (ballot || share || groups || pairs || has('draw') || has('rotate'))
+  if (ballot || share || allocate || groups || pairs || has('draw') || has('rotate'))
     checks.push('!includes(names,' + value + ')')
   if (pairs) checks.push('len(entries)<32', value + '!="' + tr('휴식', 'Bye') + '"')
-  if (second) checks.push(share ? second + '>=0' : 'trim(' + second + ')!=""')
+  if (allocate) checks.push(second + '>0', 'len(entries)<64')
+  else if (second) checks.push(share ? second + '>=0' : 'trim(' + second + ')!=""')
   const cell = paired
-    ? '[' + value + ',' + (ballot ? '0' : share ? second : 'trim(' + second + ')') + ']'
+    ? '[' + value + ',' + (ballot ? '0' : share || allocate ? second : 'trim(' + second + ')') + ']'
     : value
-  const reset = name + ' = ""' + (second ? '; ' + second + ' = ' + (share ? '0' : '""') : '')
+  const reset =
+    name + ' = ""' + (second ? '; ' + second + ' = ' + (allocate ? '1' : share ? '0' : '""') : '')
   const restart = pairs ? '; turns = -1' : ''
   line(
     'button ' +
@@ -298,6 +335,34 @@ export function collection({ flags, numbers, ko, text, bindings }) {
         (has('rotate') ? tr('이번 차례', 'Current') : tr('다음', 'Next')) +
         ' = len(names)>0 ? names[0] : "—"'
     )
+  if (allocate) {
+    // Difference of rounded cumulative amounts conserves the rounded pool
+    // exactly at the chosen precision. The row order breaks rounding ties.
+    const digits = numbers[0]?.unit === '원' || numbers[0]?.currency === '₩' ? 0 : 2
+    line('let units = sum(scores)')
+    line(
+      'let running = map(scores,round((sum(slice(scores,0,i+1))/units)*max(0,' +
+        pool +
+        '),' +
+        digits +
+        '))'
+    )
+    line('let amounts = map(running,round(it-(i==0?0:running[i-1]),' + digits + '))')
+    line(
+      'alert ' + pool + '<0 => "' + tr('총액은 0 이상이어야 해요', 'Enter a nonnegative pool') + '"'
+    )
+    line('show ' + tr('가중치 합계', 'Total weight') + ' = units')
+    line('show ' + tr('배분 합계', 'Allocated') + ' = round(sum(amounts),' + digits + ')')
+    line(
+      'list ' +
+        tr(
+          '이름 · ' + second + ' · 배분액 · 눌러서 삭제',
+          'Name · ' + second + ' · Share · tap to remove'
+        ) +
+        ' = map(entries,[it[0],it[1],amounts[i]]) => entries = remove(entries,i)'
+    )
+    return out
+  }
   if (ballot) {
     const voteAt = (i) => 'entries = set(entries,' + i + ',[names[' + i + '],scores[' + i + ']+1])'
     for (const [i, label] of prefilled.entries()) {

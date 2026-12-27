@@ -153,6 +153,21 @@
       background: white;
       box-shadow: 0 2px 6px #34427719;
     }
+    @media (min-width: 801px) {
+      .switches {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(30, minmax(0, 1fr));
+      }
+      .switches button {
+        grid-column: span 5;
+        padding: 10px 3px;
+        text-wrap: balance;
+      }
+      .switches button:nth-child(-n + 5) {
+        grid-column: span 6;
+      }
+    }
     button:hover {
       color: var(--accent);
     }
@@ -483,6 +498,9 @@
       .switches button {
         padding: 9px 4px;
       }
+      .switches button:nth-child(5) {
+        grid-column: 1/-1;
+      }
       .panel {
         padding: 17px;
         border-radius: 16px;
@@ -608,6 +626,10 @@
           <p id="outcome"></p>
           <div id="blank"></div>
           <div id="view"></div>
+          <details id="judge">
+            <summary>이 요청의 동작 검사 기준</summary>
+            <p id="criterion"></p>
+          </details>
           <details>
             <summary>실행 규칙 보기</summary>
             <pre id="code"></pre>

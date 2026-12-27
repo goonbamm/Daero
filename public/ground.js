@@ -87,3 +87,84 @@ export function titleOf(text) {
       .trim() + '…'
   )
 }
+
+// A decoder may accidentally copy only the leading digits of e.g. 12만 원.
+// Give the local model a plain number when a scaled won literal is unambiguous.
+// Keep the original if re-parsing changes any value, unit or its order.
+export function normalizeWon(text) {
+  if (!/\d/.test(text) || !/[만천백십]\s*(?:\d+\s*)?원/.test(text) || text.length > 320) return text
+  try {
+    const facts = (t) => quantities(t).map((n) => [n.value, n.unit, n.currency])
+    const before = facts(text)
+    const result = text.replace(
+      /(?<![\d.,만천백십])(\d[\d,]*(?:\.\d+)?\s*[만천백십](?:\s*\d+\s*[천백십]?){0,4})\s*원/gu,
+      (match, raw) => {
+        const value = number(raw.replace(/[\s,]/g, ''))
+        return before.some(([n, u]) => u === '원' && value === n) ? value + '원' : match
+      }
+    )
+    return JSON.stringify(before) === JSON.stringify(facts(result)) ? result : text
+  } catch {
+    return text
+  }
+}
+
+// A conservative presence check, not a correctness oracle. The title, field
+// labels and strings cannot satisfy a numeric constraint. Equivalent formulas
+// using scaled units can require manual review. Values can still be misused.
+export function amountsIn(text) {
+  if (text.length > 2000) return []
+  try {
+    return [
+      ...new Set(
+        quantities(text)
+          .filter((n) => n.kind === 'money' && n.value > 0)
+          .map((n) => n.value)
+      ),
+    ]
+  } catch {
+    return []
+  }
+}
+
+// Two recognizers can spell one early noun differently while the stream
+// still trails by a syllable. Keep the preview for a short grace period
+// only when both ends agree, including all recognized quantities.
+export function trailingHypothesis(draft, incoming) {
+  const key = (s) => s.toLowerCase().replace(/[\s.,!?。]/g, '')
+  const a = key(draft),
+    b = key(incoming)
+  if (
+    b.length < 7 ||
+    a.length <= b.length ||
+    a.length > b.length + 3 ||
+    !a.startsWith(b.slice(0, 2)) ||
+    !a.slice(0, b.length).endsWith(b.slice(-3)) ||
+    /말고|아니|지마|취소|없애|삭제|하지|않|안\s|(?:no|not|never|cancel|instead|don't|remove)\b/i.test(
+      incoming
+    )
+  )
+    return false
+  const facts = (value) => quantities(value).map((n) => [n.value, n.unit, n.currency])
+  try {
+    return JSON.stringify(facts(draft)) === JSON.stringify(facts(incoming))
+  } catch {
+    return false
+  }
+}
+export function missingAmounts(expected, source) {
+  if (!expected.length) return []
+  const expression = source
+    .split('\n')
+    .filter((s) => !/^(?:app|section) /.test(s) && s.includes('='))
+    .map((s) => s.slice(s.indexOf('=') + 1))
+    .join('\n')
+    .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, ' ')
+  const numbers = new Set(
+    Array.from(
+      expression.matchAll(/(?<![\p{L}\p{N}_.])(?:\d+\.?\d*|\.\d+)(?![\p{L}\p{N}_.])/gu),
+      (m) => Number(m[0])
+    )
+  )
+  return expected.filter((n) => !numbers.has(n))
+}

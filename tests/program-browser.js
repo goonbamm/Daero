@@ -371,6 +371,14 @@ try {
   await page.keyboard.insertText('green')
   assert.equal(await field('crop').inputValue(), 'green tree')
   assert.equal(await result(), '10')
+  // A well-formed app still cannot replace the previous surface when the
+  // generated math drops an explicit monetary constraint.
+  gate = null
+  await page.fill('#text', '39만 원 안에 할 수 있는 목공 작업량이 궁금해')
+  await page.click('#ai')
+  await page.waitForFunction(() => document.querySelector('#message').textContent.includes('보류'))
+  assert.match(await page.textContent('#message'), /390,000/)
+  assert.equal(await field('crop').inputValue(), 'green tree')
   for (const width of [320, 390, 768, 1366]) {
     await page.setViewportSize({ width, height: 820 })
     for (const b of await page.locator('[data-idea]').all()) {

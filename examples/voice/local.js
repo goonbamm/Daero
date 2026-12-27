@@ -42,6 +42,7 @@ window.GenletLocalSpeech = class {
               if (this.closed || this.finishing) return
               if (socket.readyState !== WebSocket.OPEN || socket.bufferedAmount > 65536)
                 return this.fail()
+              this.onblock?.(data)
               socket.send(data)
             }
             source.connect(processor)
@@ -96,7 +97,7 @@ window.GenletLocalSpeech = class {
               !final &&
               performance.now() < until &&
               key(text) &&
-              key(draft).startsWith(key(text))
+              (key(draft).startsWith(key(text)) || this.hold?.(draft, text))
             )
               return
             this.early = null

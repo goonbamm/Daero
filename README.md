@@ -1,8 +1,59 @@
 # Genlet · realtime-genapp
 
-[한국어](README.ko.md) · [Download the demo](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip) · [Language](docs/program.md) · [SDK](docs/sdk.md) · [Experiments](research/generation/README.md) · [MIT](LICENSE)
+[한국어](README.ko.md) · [Download the demo](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip) · [Replay the experiments](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip) · [Research](research/goals/README.md) · [SDK](docs/sdk.md) · [MIT](LICENSE)
 
-**Describe how something changes. Start using it while you keep talking.** Genlet turns speech transcripts, text and input-output examples into interactive programs. It creates variables, formulas, guards, actions and drawings in a browser. Take the resulting app with you as one HTML file.
+**Say what you want to do. Genlet proposes an app you can use while you're still speaking.** It infers editable inputs, actions, constraints and live results from a Korean or English goal. When a recognizer revises a word, compatible controls keep their state. You can inspect the logic and take the app away as a single HTML file.
+
+> I want to finish a 360 page novel in 12 days.
+
+Enter 30 pages and press **Record**. The remaining work falls to 330. Set the days left to 11 and the daily target returns to 30. The request supplied two numbers. Genlet inferred that you might want a log, an undoable action and a running target.
+
+![Genlet running offline in Korean, after saving 45,000 towards a 450,000 goal over 90 days](docs/media/goals.jpg)
+
+## How close to instant?
+
+**It depends on the goal.** Three small learned models run in the browser. They infer relations, numerical roles and measurements without generating text token by token. A solver uses the quantities in the utterance, fills in missing inputs and constructs a program for a [bounded interpreter](docs/program.md). The number of resources, their names and paths between units can come from the user. An optional server can generate one equation or write a whole program if local inference declines.
+
+The speed comes from moving useful inference into the browser and starting on partial speech. The vocabulary of the local models and solvers is finite. Free-form generation can still take tens of seconds and produce a plausible but wrong answer.
+
+| Experiment | Passed | Passed by the time shown |
+| --- | ---: | ---: |
+| 20 requests that previously took a 4B CPU model 41.34 s to finish at the median, **after development** | 20/20 | 20 within 100 ms |
+| 24 new goals, first attempt | 18/24 | 10 within 250 ms |
+| Same 24, after revisions | 21/24 | 19 within 250 ms |
+| Last 20 goals, force full 4B generation in the same interface | 5/20 | 0 within 250 ms |
+| Last 20 new goals, first attempt | 9/20 | 8 within 250 ms |
+| Same 20, after revisions | 14/20 | 13 within 250 ms |
+| 16 synthetic Korean utterances, first attempt | 8/16 | 5 before speech ended |
+| Same clips, after revisions and conditional recognition retry | 16/16 | 15 before speech ended |
+| Same 16 requests, two other synthesized voices | 15/16 | 14 before speech ended |
+
+The old 4B run passed 9/20 behavioral probes. On those **seen** requests, the new warm browser-only run took a median **46.3 ms** through an actual interaction, p95 **82.7 ms**. These are different procedures. The new text sets and speech clips give a better picture of transfer. For the same last 20 prompts, time to stop including failures was 42.45 s at the median with full generation, 8.32 s on the first mixed attempt and 36.2 ms after revisions. Even then the p95 was 43.89 s. One of the revised speech trials took an extra 8.51 s. With different voices, one clip took an extra 9.05 s and a missed sales cue led to a wrong app. These small author-written tests exclude setup and use synthesized speech. We have no estimate for arbitrary users or human voices.
+
+[Inspect the data, methods, failure cases and prior work](research/goals/README.md) or [download the offline trial reader](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip). Scrub to the end of speech, switch between versions of a trial and change values in the resulting program.
+
+## Run it
+
+[Download Genlet.zip](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip), extract it and open `Genlet.html`. The compiler, interpreter, exporter and speech replay lab work offline. To use the microphone, your browser may require a local web server. For source checkout use Node.js 22 or newer. The default demo needs no npm install or API key.
+
+```sh
+git clone https://github.com/goonbamm/realtime-genapp.git
+cd realtime-genapp
+npm start
+```
+
+Open [the playground](http://127.0.0.1:3000). The interface is in Korean. Switch the speech selector to **English** if needed. Type to preview, Enter to commit, Shift+Enter for a newline or Escape to cancel.
+
+| Goal | What to try |
+| --- | --- |
+| `We want to raise $850 for a community mural.` | Change the amount and press Deposit twice. |
+| `I want to see if my lap times are improving.` | Record several measurements, then remove one from the history. |
+| `How many costumes can I sew before I run out of either fabric or zippers?` | Change one constraint at a time and try making a costume. |
+| `Distribute $375 by points.` | Add names and weights. Change the total and check the shares. |
+
+The offline file carries the trained browser models. [Server generation](docs/model.md) and [local speech recognition](examples/voice/README.md) require separate weights. Click the timing badge after speaking through the optional server or local Python adapter to compare the final controls with the last detected sound. Noise can distort this estimate. The display cannot verify correctness.
+
+## Shape the behavior with examples or rules
 
 > Press Pulse to change spark from 1 to 3, 3 to 7, 7 to 15
 
@@ -16,18 +67,6 @@ The new button starts from the current state. Press it three times and the warni
 
 *Real browser actions paced for reading. See the [timing data](research/results/program-browser.json) for latency.*
 
-## Run it
-
-[Download Genlet.zip](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip), extract it and open `Genlet.html`. The compiler, interpreter, exporter and speech replay lab work offline. To use the microphone, your browser may require a local web server. For source checkout use Node.js 22 or newer. The default demo needs no npm install or API key.
-
-```sh
-git clone https://github.com/goonbamm/realtime-genapp.git
-cd realtime-genapp
-npm start
-```
-
-Open [the playground](http://127.0.0.1:3000). The interface is in Korean. Switch the speech selector to **English** if needed. Type to preview, Enter to commit, Shift+Enter for a newline or Escape to cancel. For a fresh app, start with a title and a colon.
-
 | Try this | Check the behavior |
 | --- | --- |
 | `Glass: Start with 26 sand and zero beads. Press Melt to spend 4 sand and add 2 to beads. Show Revenue = beads * 7` | Press twice. You have 18 sand and revenue of 28. |
@@ -39,16 +78,16 @@ Open [the playground](http://127.0.0.1:3000). The interface is in Korean. Switch
 
 Use **규칙** to inspect the generated rules, change them and try the revision in an isolated preview. Choose **앱에 적용** to apply it. **명세 → HTML 저장** downloads the app with its initial values. The export omits data entered into the running app.
 
-Genlet has a small Korean and English compiler, an arithmetic search over examples, a transition-table compiler and an optional [streaming model adapter](docs/model.md). If you describe something outside the local language, a model can attempt a new program. The offline download contains no model. See the [language and limits](docs/program.md).
+Genlet has a small Korean and English compiler, an arithmetic search over examples, a transition-table compiler and an optional [streaming model adapter](docs/model.md). If you describe something outside the local language, a model can attempt a new program. See the [language and limits](docs/program.md).
 
-## Can it stay fast for a new app?
+## Earlier experiments with explicit behavior (v0.3)
 
 We checked the old release and new compiler in the same warm Chromium process. The clock starts at a text input event. The program tests change names, numbers and expressions within supported sentence patterns. Each test changes a value or presses a control, then checks a result.
 
 | Condition | Trials | Median to enabled control | p95 | Median to second animation frame |
 | --- | ---: | ---: | ---: | ---: |
 | v0.2 catalog | 140 | 5.4 ms | 8.8 ms | 33.1 ms |
-| Current catalog | 140 | 5.3 ms | 9.4 ms | 33.2 ms |
+| v0.3 catalog | 140 | 5.3 ms | 9.4 ms | 33.2 ms |
 | Newly compiled programs | 140 | 7.0 ms | 14.6 ms | 32.5 ms |
 
 **140/140 generated programs** passed the interaction check. This is a small synthetic timing study. It excludes page load, speech recognition and inference. The first request in a cold tab can take longer.
@@ -63,7 +102,7 @@ For **20 free-form requests** outside the local grammar, a grammar-guided 4B CPU
 
 ## More ways to use Genlet
 
-The original seven tools remain available under **기본 도구**. Try `10 minute timer and a notepad`, start the timer, write a note and request `add a checklist`. [The replay lab](http://127.0.0.1:3000/#lab) compares intermediate recognition events with waiting for the final transcript.
+The original seven tools remain available under **더 보기**. Try `10 minute timer and a notepad`, start the timer, write a note and request `add a checklist`. [The replay lab](http://127.0.0.1:3000/#lab) compares intermediate recognition events with waiting for the final transcript.
 
 <details>
 <summary>Built-in tools and custom Markdown recipes</summary>
@@ -148,12 +187,14 @@ npm ci
 npx playwright install chromium
 npm run check                # tests, types, fixtures, replay, token counts, build, browser checks
 npm run report               # inspect recorded browser and local model results
+npm run report:goals         # goal inference, mixed generation and speech outcomes
+npm run train                # rebuild local weights from authored phrases
 npm run bench                # DOM and animation-frame timing, no speech or inference
 npm run bench:program        # generated programs with action checks
 npm run bench:dynamics       # new simultaneous updates from observations
 npm run build                # portable playground at dist/index.html
-npm run study                # standalone reader for recorded generation trials
-npm run check:demo           # verify the GitHub ZIP with Python 3
+npm run study                # standalone readers for recorded generation trials
+npm run check:demo           # verify the GitHub ZIP files with Python 3
 ```
 
 You can set `CHROMIUM_PATH` to an installed Chromium binary. Run `npm run recipes` after changing [recipes.md](recipes.md). No hosted model is used by the test suite.
@@ -161,7 +202,7 @@ You can set `CHROMIUM_PATH` to an installed Chromium binary. Run `npm run recipe
 ## Boundaries
 
 - Programs run in a bounded interpreter with no JavaScript evaluation. A surface may contain a program and one of each of the seven built-in tools. The compiler can miss or misread a request.
-- Microphone input depends on browser support and permissions. A browser may send audio to its recognition provider. Text and the replay lab work without speech services. For on-device speech, see the [local Vosk adapter](examples/voice/README.md).
+- Microphone input depends on browser support and permissions. A browser may send audio to its recognition provider. Text and the replay lab work without speech services. For on-device speech, see the [local Vosk or Zipformer adapter](examples/voice/README.md).
 - [Optional models](docs/model.md) run on the configured server or via a Chat Completions endpoint. The server-side GGUF worker receives unrecognized submitted prompts automatically. Early speech prefill is opt-in. The API provider receives a prompt only on an explicit AI request. Editing can include the previous program definition and its initial values.
 - The demo keeps data in the tab. Refreshing clears live inputs. Bookmarks and exported files carry the initial specification and can expose its values. Use synthetic examples when reporting issues.
 - The viewer has no external action primitives. See [security notes](SECURITY.md) and [how to contribute](CONTRIBUTING.md).

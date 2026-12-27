@@ -14,6 +14,8 @@ import { jsonl, hash } from '../generation/score.js'
 import { verifies, live } from './probe.js'
 const args = process.argv.slice(2)
 const field = args.includes('--field')
+const speakers = args.includes('--speakers')
+if (speakers && !field) throw Error('--speakers needs --field')
 const cases = await jsonl(new URL(field ? 'field.jsonl' : 'wishes.jsonl', import.meta.url))
 const workerPath = args.find((x) => x.startsWith('--worker='))?.slice(9)
 const fieldScript = field
@@ -33,6 +35,7 @@ const zipformer = args.includes('--zipformer')
 const early = args.includes('--early')
 const review = args.find((x) => x.startsWith('--review='))?.slice(9)
 const suite =
+  (speakers ? 'speakers-' : '') +
   (args.includes('--retest') ? 'retest-' : '') +
   (field ? 'field-' : '') +
   (speech
@@ -210,7 +213,7 @@ function setup(goal) {
           return changed
         }
         this.accept = (t) => {
-          log.candidate = [now(), t]
+          if (this.finishing) log.candidate = [now(), t]
           return accept(t)
         }
         return super.start()
@@ -252,6 +255,18 @@ async function trial(goal, speaker, origin) {
     const data = await page.evaluate(() => window.study)
     assert.ok(await page.evaluate(() => window.stopped()))
     assert.equal(await page.getAttribute('#mic', 'aria-pressed'), 'false')
+    if (speakers && data.passed) {
+      // This device-side proxy is independent of the synthetic behavioral
+      // witness. Collect only the displayed offsets, never the microphone.
+      await page.click('#metric')
+      const metrics = await page.locator('.voice-reading').allTextContents()
+      assert.equal(metrics.length, 3, goal.id)
+      data.displayed = metrics.map((line) => {
+        const m = line.replaceAll(',', '').match(/(?:· (동시)|· (\d+)ms (전|후))$/)
+        assert.ok(m, line)
+        return m[1] ? 0 : Number(m[2]) * (m[3] === '전' ? -1 : 1)
+      })
+    }
     assert.deepEqual(errors, [])
     return data
   } finally {
@@ -285,6 +300,7 @@ try {
     }
     const fingerprint = async (p) => hash(await readFile(new URL(p, import.meta.url)))
     meta = {
+      editable: true,
       model: workerPath.split('/').at(-1),
       threads,
       ...(await engine.warm()),
@@ -311,7 +327,8 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
   for (const [i, goal] of cases.entries()) {
     if (speech && !field && !goal.id.startsWith(lang + '-')) continue
-    for (const speaker of speech ? (field ? [['F1', 'M1'][i % 2]] : ['F2', 'M2']) : [null]) {
+    const pair = speakers ? ['F4', 'M4'] : ['F1', 'M1']
+    for (const speaker of speech ? (field ? [pair[i % 2]] : ['F2', 'M2']) : [null]) {
       capture = undefined
       const row = await trial(goal, speaker, origin)
       if (worker) {

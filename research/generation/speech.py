@@ -16,7 +16,10 @@ def main():
     parser.add_argument("--audio", type=Path)
     parser.add_argument("--wishes", action="store_true", help="speak the goal-only corpus")
     parser.add_argument("--field", action="store_true", help="new Korean goals, alternate F1/M1")
+    parser.add_argument("--speakers", action="store_true", help="same field goals, alternate F4/M4")
     args = parser.parse_args()
+    if args.speakers and not args.field:
+        parser.error("--speakers needs --field")
     if args.audio:
         args.audio.mkdir(parents=True, exist_ok=True)
     ort.disable_telemetry_events()
@@ -29,7 +32,7 @@ def main():
             parser.error("--field needs --audio and is separate from --wishes")
         rows = (HERE.parent / "goals" / "field.jsonl").read_text().splitlines()
         for i, row in enumerate(map(json.loads, rows)):
-            voice = ("F1", "M1")[i % 2]
+            voice = (("F4", "M4") if args.speakers else ("F1", "M1"))[i % 2]
             pcm = synthesize(tts, dict(text=row["request"], lang="ko"),
                              tts.get_voice_style(voice), 10891 + i)
             uid = row["id"] + "-" + voice

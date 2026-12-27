@@ -56,7 +56,7 @@ function surface() {
 }
 
 window.testField = (goal) => checkOpen(goal, null, surface)
-window.exercise = async (goal) => {
+window.exercise = async (goal, direct = false) => {
   const { request, id } = goal
   const $ = (s) => document.querySelector(s)
   const frame = () => new Promise((r) => requestAnimationFrame(r))
@@ -65,7 +65,8 @@ window.exercise = async (goal) => {
   const input = $('#text')
   input.value = request
   input.dispatchEvent(new InputEvent('input', { bubbles: true }))
-  $('#prompt').requestSubmit()
+  if (direct) $('#ai').click()
+  else $('#prompt').requestSubmit()
   let first = null
   let done = null
   const generated = !$('#generation-elapsed').hidden
@@ -88,5 +89,14 @@ window.exercise = async (goal) => {
     !!done &&
     !!enabled() &&
     (goal.test ? checkOpen(goal, null, surface) : passes(id, null, surface))
-  return { first, done, painted, finished: time(), passed, generated }
+  const blocked = $('#message').textContent.includes('적용을 보류')
+  return {
+    first,
+    done,
+    painted,
+    finished: time(),
+    passed,
+    generated,
+    ...(blocked ? { blocked } : {}),
+  }
 }

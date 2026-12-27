@@ -23,7 +23,8 @@ npm start
 ### 길이가 다른 두 생성 경로
 
 - 단일 계산으로 보이면 [수식 지시문](../examples/model/expression.txt)과 [수식 문법](../examples/model/expression.gbnf)으로 최대 48토큰을 요청합니다. 변수 이름에서 입력칸을 만들고, 단위와 계산을 확인할 수 있도록 식을 노출합니다. 숫자가 사라지거나 형식 검사를 통과하지 못하면 전체 프로그램을 다시 생성합니다. 이 경우 대기 시간이 길어집니다.
-- 다른 요청과 **AI로 생성**은 [설계 지시문](../examples/model/designer.txt)과 [GBNF 문법](../examples/model/program.gbnf)을 사용합니다. 입력한 값이 없는 변수나 관찰할 수 없는 버튼 등을 일부 보완한 뒤 VM에서 검사합니다. 2,048토큰 문맥에 지시문과 요청, 이전 정의, 출력용 320토큰이 모두 들어가야 합니다. 생성 경로에서 검사를 통과해도 수식이나 의도는 틀릴 수 있습니다.
+- 다른 요청과 **AI로 생성**은 [설계 지시문](../examples/model/designer.txt)과 [GBNF 문법](../examples/model/program.gbnf)을 사용합니다. 일부 순환 할당에서 이전 값을 보존하고, 버튼으로 바뀌는 값이 숨겨져 있을 때 출력란을 덧붙인 뒤 VM에서 검사합니다. 2,048토큰 문맥에 지시문과 요청, 이전 정의, 출력용 320토큰이 모두 들어가야 합니다. 생성 경로에서 검사를 통과해도 수식이나 의도는 틀릴 수 있습니다.
+- 새로 생성할 때 `54만 3천 원` 같은 단위를 서로 같은 값으로 읽을 수 있으면 서버의 로컬 모델에 `543000원`으로 보냅니다. 브라우저는 읽어 낸 양의 금액이 생성된 식의 숫자에 포함되는지도 확인합니다. 누락되면 기존 화면을 유지하고 검토용 초안을 제공합니다. 단위 환산으로 같은 금액을 표현해도 보류할 수 있고, 금액을 엉뚱한 곳에 사용한 오류는 통과할 수 있습니다. 기존 앱을 수정할 때는 이 검사를 생략합니다.
 - `GENLET_FORMULAS=0`은 전체 프로그램 경로만 사용합니다. `GENLET_DESIGNER=0`은 v0.3의 [짧은 지시문](../examples/model/compact.txt)을 사용합니다. `GENLET_BRIEF=1`은 선언을 줄여 입력과 목록을 추론하는 별도 실험입니다. `GENLET_GUIDED=0`과 기본 brief 설정은 문법 제한 없이 4,096토큰 문맥을 사용합니다.
 - GPU를 지원하는 llama-cpp-python 빌드에서는 `GENLET_GPU_LAYERS=-1`로 모든 층의 GPU 배치를 요청할 수 있습니다. GPU 속도는 측정하지 않았습니다. 장치 메모리와 빌드를 확인하세요.
 
@@ -59,6 +60,9 @@ export GENLET_ZIPFORMER_PATH="$(cd ../models/zip-stream && pwd)"
 export GENLET_REVIEW_PATH="$(cd ../models/zip-batch && pwd)"
 export GENLET_EARLY=1
 export GENLET_LANGUAGE=ko
+# 마지막 음성 재검사에서는 아래 두 줄도 사용했습니다.
+python -m pip install -r examples/voice/requirements-refine.txt
+export GENLET_REFINE_PATH=/absolute/path/faster-whisper-small
 npm start
 ```
 

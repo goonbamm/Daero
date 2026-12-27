@@ -3,6 +3,7 @@ import { createSession } from './session.js'
 import { encodeLine } from './lines.js'
 import { createLab } from './lab.js'
 import { plan } from './plan.js'
+import { amountsIn, missingAmounts, trailingHypothesis } from './ground.js'
 import { designGoal } from './goals.js'
 import { readable } from './program-view.js'
 import { createBook } from './book.js'
@@ -12,6 +13,7 @@ import { createMachine, programLimit } from './program.js'
 import { synthesize } from './synthesis.js'
 import { answerExample } from './induce.js'
 import { createPrefill } from './prefill.js'
+import { speechClock } from './speech-clock.js'
 import { icon } from './icons.js'
 
 const $ = (s) => document.querySelector(s)
@@ -212,6 +214,29 @@ $('#code').onclick = () => {
     buttons
   )
 }
+let lastSpeech,
+  micTurn = 0
+function soundDetails() {
+  if (!lastSpeech) return []
+  const relative = (value) =>
+    value === 0
+      ? '동시'
+      : Math.abs(value).toLocaleString('ko-KR') + 'ms ' + (value < 0 ? '전' : '후')
+  const times = [
+    ['첫 조작 가능', lastSpeech.first],
+    ['최종 규칙으로 조작 가능', lastSpeech.stable],
+    ['음성 확정', lastSpeech.confirmed],
+  ]
+  return [
+    el('h3', null, '최근 음성 요청 · 마지막 소리 기준'),
+    ...times.map(([name, value]) => el('p', 'voice-reading', name + ' · ' + relative(value))),
+    el(
+      'p',
+      null,
+      '브라우저가 마지막으로 받은 큰 소리를 말끝으로 추정합니다. 배경 소음과 기기 지연에 따라 달라져요. 두 번째 화면 갱신에서 입력란이나 버튼이 활성화됐는지 확인하며, 제목을 뺀 규칙이 바뀌면 최종 시점을 다시 잽니다. 계산이 맞는지는 직접 확인하세요.'
+    ),
+  ]
+}
 $('#metric').onclick = () =>
   modal(
     '화면 반영 시간',
@@ -223,8 +248,9 @@ $('#metric').onclick = () =>
     el(
       'p',
       null,
-      '음성 인식, 초기 페이지 로딩, 이미지 디코딩 완료는 측정하지 않습니다. AI로 생성할 때는 첫 구성 요소가 도착하기까지의 대기 시간도 포함합니다.'
-    )
+      '위 시간은 음성 인식과 초기 페이지 로딩 시간을 제외합니다. AI로 생성할 때는 첫 구성 요소가 도착하기까지의 대기 시간도 포함합니다.'
+    ),
+    ...soundDetails()
   )
 $('#expand').onclick = () => {
   const big = document.body.classList.toggle('big')
@@ -381,7 +407,7 @@ function askAgain(start) {
   $('#message').append(button(null, '질문 취소', restore, 'cancel-question'))
   input.select()
 }
-function update(commit = false, prefetched = false) {
+function update(commit = false, prefetched = false, meter) {
   const start = performance.now()
   const extended = reply(input.value)
   const prompt = followUp?.message
@@ -400,6 +426,7 @@ function update(commit = false, prefetched = false) {
   const pending = result.phase === 'waiting' || result.phase === 'unrecognized'
   if (followUp && !extended && pending) showQuestion(start)
   else paint(result.visible, start, result.phase === 'committed' || result.phase === 'preview')
+  meter?.show(pending ? null : result.visible, commit)
   if (prompt && !commit && !speech && !extended) message(prompt)
   if (pending && !$('#ai').hidden && !$('#context').checked) early.offer(text)
   else if (!pending && result.visible.some((s) => s.type === 'program'))
@@ -432,7 +459,7 @@ function update(commit = false, prefetched = false) {
       return
     }
     if (worker && text) {
-      startModel(prefetched)
+      startModel(prefetched, false, meter)
       return
     }
     const missing = rejected?.unparsed?.[0]
@@ -560,6 +587,15 @@ $('#mic').onclick = () => {
   early.clear()
   paint(saved.specs, performance.now(), false)
   const rec = new API()
+  lastSpeech = null
+  const turnId = ++micTurn
+  const meter =
+    localVoice || hosted
+      ? speechClock($('#surface'), (result) => {
+          if (turnId === micTurn) lastSpeech = result
+        })
+      : null
+  if (meter) rec.onblock = meter.block
   if (hosted) rec.hosted = true
   else rec.lang = language.value
   $('#speech-language').disabled = true
@@ -604,11 +640,12 @@ $('#mic').onclick = () => {
       .trim()
     resize()
     if (!rec.continuous && results.length && results.every((r) => r.isFinal)) {
+      meter?.confirm()
       stop()
-      update(true, rec.prefetched)
+      update(true, rec.prefetched, meter)
       if (rec.quantityChanged) warnAboutNumbers()
     } else {
-      update()
+      update(false, false, meter)
       maybePrepare(rec, input.value)
     }
   }
@@ -625,8 +662,9 @@ $('#mic').onclick = () => {
     if (speech !== rec) return
     if (rec.continuous && heard && finalText) {
       input.value = finalText
+      meter?.confirm()
       stop()
-      update(true, rec.prefetched)
+      update(true, rec.prefetched, meter)
       if (rec.quantityChanged) warnAboutNumbers()
     } else restore()
   }
@@ -635,6 +673,7 @@ $('#mic').onclick = () => {
   if (localVoice || hosted) {
     message(hosted ? '서버 음성 인식을 준비 중이에요.' : '기기 내 음성 인식을 준비 중이에요.')
     rec.accept = (text) => Boolean(reply(text) || planner(text, saved.specs))
+    rec.hold = (draft, primary) => trailingHypothesis(draft, primary) && !rec.accept(primary)
     rec.suggest = (partial, primary) => {
       if (followUp || rec.continuous || !partial || rec.accept(primary)) return false
       const candidate = interimPlanner(partial, saved.specs)
@@ -705,7 +744,7 @@ if (location.protocol !== 'file:' && !document.querySelector('[data-static]'))
     })
     .catch(() => {})
 $('#ai').onclick = () => startModel(false, true)
-async function startModel(prefetched = false, full = false) {
+async function startModel(prefetched = false, full = false, meter) {
   followUp = null
   if (request) return restore()
   const text = input.value.trim()
@@ -730,6 +769,8 @@ async function startModel(prefetched = false, full = false) {
   }, 1000)
   let first = true
   let checkedPrefix
+  const money = editing ? [] : amountsIn(text)
+  let missing = []
   try {
     const res = await fetch('./generate', {
       method: 'POST',
@@ -764,7 +805,13 @@ async function startModel(prefetched = false, full = false) {
         }
         specs.push(packet.spec)
         if (!valid(specs)) throw new Error()
+        if (packet.spec.type === 'program' && money.length) {
+          checkedPrefix = packet.spec.source
+          missing = missingAmounts(money, checkedPrefix)
+          if (missing.length) continue
+        }
         paint(turn.stage(specs).visible, start, first)
+        meter?.show(specs)
         if (packet.spec.type === 'program') {
           checkedPrefix = packet.spec.source
           early.transfer($('#surface'))
@@ -777,9 +824,10 @@ async function startModel(prefetched = false, full = false) {
       }
     }
     if (request !== controller) return
-    if (!done || !specs.length || pending) throw new Error()
+    if (!done || !specs.length || pending || missing.length) throw new Error()
     remember(text, turn.finish(specs).visible)
     render(saved.specs, saved.specs)
+    meter?.show(saved.specs, true)
     stop()
     if (specs[0]?.type === 'program') {
       early.transfer($('#surface'), true)
@@ -806,7 +854,11 @@ async function startModel(prefetched = false, full = false) {
     draft = true
     paint(saved.specs)
     message(
-      '완전한 프로그램을 받지 못해 이전 화면으로 돌아왔어요. 같은 목적을 다른 말로 시도해 보세요.'
+      missing.length
+        ? '요청한 금액 ' +
+            missing.map((n) => n.toLocaleString('ko-KR')).join(', ') +
+            '을 생성된 식에서 확인할 수 없어 적용을 보류했어요. 값과 단위를 확인하세요.'
+        : '완전한 프로그램을 받지 못해 이전 화면으로 돌아왔어요. 같은 목적을 다른 말로 시도해 보세요.'
     )
     if (checkedPrefix) {
       const open = button('code', '미완성 초안 검토', () => editRule(checkedPrefix), 'secondary')

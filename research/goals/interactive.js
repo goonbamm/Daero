@@ -20,6 +20,8 @@ const [path, ...args] = process.argv.slice(2)
 const offline = path === '--offline'
 const replay = args.includes('--replay')
 const fresh = args.includes('--fresh')
+const direct = args.includes('--full')
+if (direct && (replay || offline)) throw new Error('--full needs a live model')
 const open = args.includes('--open') || fresh
 const samples = open
   ? await jsonl(here(fresh ? 'fresh.jsonl' : 'open.jsonl'))
@@ -69,6 +71,7 @@ const worker = {
   async *generate(args) {
     assert.equal(args.previous.length, 0)
     assert.equal(args.text, samples.find((s) => s.id === row.id).request)
+    assert.equal(!!args.full, direct)
     row.route = 'model'
     row.text = ''
     row.prefixes = []
@@ -90,6 +93,8 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
   const fingerprint = async (p) => hash(await readFile(here(p)))
   const metadata = {
+    direct,
+    editable: true,
     replay,
     open,
     fresh,
@@ -115,7 +120,11 @@ try {
     await page.click('#other')
     await page.click('#examples .tracker')
     row = { id: sample.id, route: 'local' }
-    row.ui = await page.evaluate((goal) => window.exercise(goal), sample)
+    row.ui = await page.evaluate(
+      ([goal, direct]) => window.exercise(goal, direct),
+      [sample, direct]
+    )
+    if (direct) assert.equal(row.route, 'model')
     assert.deepEqual(errors, [])
     assert.ok(row.ui.done != null)
     assert.equal(row.ui.generated, row.route === 'model')

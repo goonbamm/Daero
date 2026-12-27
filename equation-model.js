@@ -39,13 +39,50 @@ function consistent(numbers, literals, text) {
   return literals.every((n) => [...allowed].some((k) => near(n, k)))
 }
 
+// Lift unambiguous, verbatim user quantities into editable fields. Skip
+// coefficients, unit conversions, exponents and repeated / transformed
+// literals. A numeral appearing in the question is not necessarily an input.
+function liftFacts(expr, values, numbers, variables, ko) {
+  const declarations = []
+  const unique = (value, list) => list.filter((n) => n === value).length === 1
+  const bound = numbers.map((n) => n.value)
+  const output = expr.replace(/\d+(?:\.\d+)?/g, (word, index) => {
+    const value = Number(word)
+    if (
+      !unique(value, bound) ||
+      !unique(value, values) ||
+      value <= 4 ||
+      /\*\*\s*$/.test(expr.slice(0, index))
+    )
+      return word
+    const n = numbers.find((n) => n.value === value)
+    if (
+      !n ||
+      n.kind === 'percent' ||
+      (/\s*(?:일|days?|분|minutes?|초|seconds?)\s*$/i.test(n.unit) &&
+        [7, 24, 60, 365].includes(value))
+    )
+      return word
+    const suffix = /^[a-zA-Z가-힣]{1,14}$/.test(n.unit) ? '_' + n.unit : ''
+    const label = ko ? '요청값' : 'Given'
+    const key = label + suffix
+    let assigned = key,
+      i = 1
+    while (variables.has(assigned)) assigned = key + '_' + ++i
+    variables.add(assigned)
+    declarations.push('num ' + assigned + ' = ' + word)
+    return assigned
+  })
+  return { output, declarations }
+}
+
 // Treat model text as hostile. This is strictly an expression over numbers,
 // editable scalar variables and a few pure functions. The VM parses, checks
 // and executes the resulting program. Free identifiers define the controls.
-export function equationProgram(text, raw) {
+export function equationProgram(text, raw, { editable = false } = {}) {
   if (typeof raw !== 'string' || !raw.trim() || raw.length > 200 || /[\n\r]/.test(raw.trim()))
     return null
-  const expr = raw.trim()
+  let expr = raw.trim()
   if (!/^[ a-zA-Z0-9_(),.+*/-]+$/.test(expr) || !/[+*/-]|(?:sqrt|abs|ceil|floor)\(/.test(expr))
     return null
   const variables = new Set()
@@ -65,10 +102,11 @@ export function equationProgram(text, raw) {
       return null
     variables.add(key)
   }
-  if (!variables.size || variables.size > 6) return null
+  if ((!editable && !variables.size) || variables.size > 6) return null
   try {
     const literals = (expr.match(/\d+(?:\.\d+)?|\.\d+/g) ?? []).map(Number)
-    if (!consistent(quantities(text), literals, text)) return null
+    const numbers = quantities(text)
+    if (!consistent(numbers, literals, text)) return null
     const ko = /[가-힣]/.test(text)
     const body = [
       'app ' + titleOf(text),
@@ -79,7 +117,13 @@ export function equationProgram(text, raw) {
     ]
     // A user can inspect the exact generated expression in the rule editor.
     for (const name of variables) body.push('num ' + name + ' = 1')
-    const denominators = [...expr.matchAll(/\/\s*([A-Za-z_]+)/g)]
+    if (editable) {
+      const { output, declarations } = liftFacts(expr, literals, numbers, variables, ko)
+      if (!variables.size || variables.size > 10) return null
+      body.push(...declarations)
+      expr = output
+    }
+    const denominators = [...expr.matchAll(/\/\s*([A-Za-z가-힣_][A-Za-z가-힣0-9_]*)/gu)]
       .map((m) => m[1])
       .filter((k) => variables.has(k))
     const safe = [...new Set(denominators)].map((k) => k + '!=0').join(' && ')

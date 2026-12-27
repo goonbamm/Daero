@@ -1,9 +1,7 @@
 // Infer a target dimension independently of shape and conversion evidence.
 // These are physical / accounting relations, not apps. No text is executed.
 // All free variables become editable inputs. Unknown quantities stay marked.
-import { predict } from './intent.js'
-import * as model from './measure-weights.js'
-import { rates } from './units.js'
+import { path, rates } from './units.js'
 import { quantities } from './ground.js'
 
 // a -> b by multiplication, b -> a by division. Each relation is available
@@ -96,8 +94,115 @@ function solid(shape, taper, dimension, ko) {
         : 'Use consistent units of length'
   return { inputs, checks, formula, note }
 }
-export function roles(text) {
-  return new Map(predict(text, model))
+
+// Score a target by whether a chain accounts for all mentioned quantities.
+// One missing physical conversion (e.g. volume to mass) may be implicit.
+// Never discard an explicit price or measurement, and reject ties between
+// different paths. Every new factor remains visible and editable.
+function complete(edges, targets, shape, taper, ko, scores) {
+  const paths = []
+  for (const add of [null, 'density', 'power']) {
+    if (add && edges.includes(add)) continue
+    if (add && !edges.length && !shape) continue
+    const keys = add ? [...edges, add] : edges
+    const links = keys.map((k) => ({ a: relations[k][0], b: relations[k][1] }))
+    const nodes = new Set(links.flatMap(({ a, b }) => [a, b]))
+    for (const target of targets) {
+      const route = keys.length ? path(links, target) : { start: target }
+      if (!route || targets.some((k) => k !== target && !nodes.has(k))) continue
+      const { start } = route
+      const base = shape && solid(shape, taper, start, ko)
+      if (shape && !base) continue
+      // Without a geometric input, avoid inventing another unknown at
+      // the entrance of a chain the existing evidence already explains.
+      if (add && !shape && !relations[add].slice(0, 2).includes(target)) continue
+      const rank = scores.get('ask:' + target) - (add ? 0.2 : 0)
+      paths.push({ start, base, keys, target, add, rank })
+    }
+  }
+  paths.sort((a, b) => b.rank - a.rank)
+  if (!paths[0] || (paths[1] && paths[0].rank - paths[1].rank < 0.04)) return null
+  return paths[0]
+}
+
+// Bind a known fact only when one role fits. Keep geometry in consistent
+// user units. No guessed centimetre-to-metre or currency conversion.
+const dimensionTerms = {
+  radius: '반지름|radius',
+  height: '높이|height|tall|high',
+  width: '가로|너비|폭|width|wide',
+  length: '세로|length|long',
+  angle: '각도|중심각|angle|degrees?',
+  side: '한변|한 변|side',
+  base: '밑변|base',
+  depth: '깊이|deep|depth',
+  altitude: '밑면 높이|altitude',
+  top: '윗변',
+  surface: '바닥 넓이|floor area',
+  majorRadius: '긴반지름|major radius',
+  minorRadius: '짧은반지름|minor radius',
+}
+function geometryValues(base, numbers, ko) {
+  const used = new Set(),
+    units = new Set()
+  for (const n of numbers) {
+    if (n.kind !== 'quantity' || n.value <= 0) return false
+    const edge = n.before
+      .trim()
+      .replace(/(?:이|가|는|은|로|이랑|의| is| of|=|:)\s*$/i, '')
+      .trim()
+    const unit =
+      n.after.match(
+        /^\s*(millimeters?|centimeters?|meters?|metres?|cm|mm|m|ft|feet|inches|미터|센티미터|밀리미터)(?![a-z])/i
+      )?.[1] ?? ''
+    const tail = n.after.trim().slice(unit.length).trim()
+    const matches = base.inputs.filter(({ label }) => {
+      const key = ko ? Object.keys(parameters).find((k) => parameters[k][0] === label) : label
+      const role = dimensionTerms[key]
+      if (!role) return false
+      return (
+        new RegExp('(?:^|[^a-z])(?:' + role + ')$', 'i').test(edge) ||
+        new RegExp('^(?:' + role + ')(?![a-z])', 'i').test(tail)
+      )
+    })
+    if (matches.length !== 1 || used.has(matches[0])) return false
+    if (unit) units.add(unit.toLowerCase())
+    matches[0].value = n.value
+    used.add(matches[0])
+  }
+  return units.size <= 1
+}
+
+function bind(given, start, base, links, rules, ko) {
+  let quantity
+  const sizes = []
+  for (const n of given) {
+    const rate = rules
+      .map(([, b], i) => ({ b, i }))
+      .filter(
+        ({ b }) =>
+          (b === 'money' && n.kind === 'money' && start !== 'money') ||
+          (b === 'energy' && /^\s*(?:watts?\b|W\b|와트)/i.test(n.after))
+      )
+    if (rate.length === 1) {
+      const edge = links[rate[0].i]
+      if (edge.value != null || n.value <= 0) return null
+      edge.value = n.value
+    } else if (base) sizes.push(n)
+    else if (quantity != null) return null
+    else if (start === 'hours' && /^(?:시간|hours?)$/i.test(n.unit)) quantity = n.value
+    else if (
+      start === 'quantity' &&
+      n.kind === 'quantity' &&
+      (n.unit === '' || /^(?:장|개|대|마리|회)$/.test(n.unit))
+    )
+      quantity = n.value
+    else if (start === 'volume' && /^(?:리터|liters?|litres?|l)$/i.test(n.unit)) quantity = n.value
+    else if (start === 'money' && n.kind === 'money') quantity = n.value
+    else return null
+  }
+  if (sizes.length && !geometryValues(base, sizes, ko)) return null
+  return { quantity }
 }
 
 export function measure({ text, ko, bindings }, scores) {
@@ -115,52 +220,36 @@ export function measure({ text, ko, bindings }, scores) {
     edges = edges.filter((k) => k !== 'sales')
     targets = targets.filter((k) => k !== relations[priced[0]][0])
   }
-  if (targets.length !== 1 || (!edges.length && !forms.length)) return null
-  const target = targets[0]
+  if (!targets.length || (!edges.length && !forms.length)) return null
   const taper = forms.includes('taper')
   const shapes = forms.filter((k) => k !== 'taper' && !(k === 'round' && forms.includes('sector')))
   if (shapes.length > 1 || (taper && !shapes.length)) return null
   // A fill can describe a steady volume or a duration. With a shape
   // and a mass target, the missing relation is density, not a flow.
-  if (shapes.length && target === 'mass') {
+  if (
+    shapes.length &&
+    !targets.includes('hours') &&
+    !targets.includes('energy') &&
+    (targets.includes('mass') || targets.includes('volume'))
+  )
     edges = edges.filter((k) => k !== 'flow')
-    if (!edges.length) edges.push('density')
-  }
-  if (shapes.length && target === 'volume' && edges.length === 1 && edges[0] === 'flow') edges = []
+  const route = complete(edges, targets, shapes[0], taper, ko, scores)
+  if (!route) return null
+  const { target, start, base, keys, add } = route
   const dimension = (k) => dims[k][ko ? 0 : 1]
-  const rules = edges.map((k) => relations[k])
+  const rules = keys.map((k) => relations[k])
   const links = rules.map(([a, b, kr, en, suggested]) => ({
     a: dimension(a),
     b: dimension(b),
     label: ko ? kr : en,
     suggested,
   }))
-  const nodes = rules.flatMap(([a, b]) => [a, b])
-  const origins = [...new Set(nodes)].filter(
-    (k) => k !== target && nodes.filter((x) => x === k).length === 1
-  )
-  if (edges.length && origins.length !== 1) return null
-  const start = origins[0] ?? target
-  const base = shapes.length ? solid(shapes[0], taper, start, ko) : null
-  if (shapes.length && !base) return null
   // Bare model names like "3D" are not a print quantity. Otherwise decline
   // when the physical role of a supplied value is ambiguous.
   const given = quantities(text.replace(/\b[23]d\b/gi, '').replace(/[23]차원/g, ''))
-  let quantity
-  if (given.length) {
-    if (base || given.length > 1) return null
-    const [n] = given
-    if (start === 'hours' && /^(?:시간|hours?)$/i.test(n.unit)) quantity = n.value
-    else if (
-      start === 'quantity' &&
-      n.kind === 'quantity' &&
-      (n.unit === '' || /^(?:장|개|대|마리|회|명)$/.test(n.unit))
-    )
-      quantity = n.value
-    else if (start === 'volume' && /^(?:리터|liters?|litres?|l)$/i.test(n.unit)) quantity = n.value
-    else if (start === 'money' && n.kind === 'money') quantity = n.value
-    else return null
-  }
+  const values = bind(given, start, base, links, rules, ko)
+  if (!values) return null
+  const { quantity } = values
   const rounding = select('round')[0]
   const lines = rates({
     edges: links,
@@ -182,19 +271,11 @@ export function measure({ text, ko, bindings }, scores) {
         '*60,5) : "—"'
     )
   }
-  const cues = [
-    'ask:' + target,
-    ...edges.map((k) => 'rate:' + k),
-    ...forms.map((k) => 'shape:' + k),
-  ]
+  const cues = ['ask:' + target, ...keys.map((k) => 'rate:' + k), ...forms.map((k) => 'shape:' + k)]
   if (rounding) cues.push('round:' + rounding)
   return {
     lines,
-    confidence: Math.min(
-      ...cues.map((k) =>
-        k === 'rate:density' && target === 'mass' && shapes.length ? 0.8 : scores.get(k)
-      )
-    ),
+    confidence: Math.min(...cues.map((k) => (add && k === 'rate:' + add ? 0.8 : scores.get(k)))),
     cues,
   }
 }

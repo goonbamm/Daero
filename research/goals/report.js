@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { programStream } from '../../program-model.js'
 import { equationProgram } from '../../equation-model.js'
+import { normalizeWon, missingAmounts, amountsIn } from '../../public/ground.js'
 import { plan, createMachine } from '../../public/index.js'
 import { jsonl, hash } from '../generation/score.js'
 import { passes } from '../generation/probe.js'
@@ -70,11 +71,12 @@ function wish(row, source) {
 async function auditInteractive(name, cases) {
   const [meta, ...rows] = await log(name)
   const pilot = name === 'combined'
-  const novel = ['open', 'fresh', 'open-retest'].includes(name)
+  const novel = ['open', 'fresh', 'open-retest', 'fresh-retest', 'fresh-full'].includes(name)
+  assert.equal(!!meta.direct, name === 'fresh-full')
   if (meta.measures) {
     assert.equal(meta.measures, measures)
     assert.equal(meta.effects, effects)
-    assert.equal(meta.fresh, name === 'fresh')
+    assert.equal(meta.fresh, name.startsWith('fresh'))
   }
   assert.equal(meta.replay, false)
   if (meta.offline) assert.equal(meta.effects, effects)
@@ -95,10 +97,20 @@ async function auditInteractive(name, cases) {
     ordered([ui.first, ui.done, ui.painted, ui.finished])
     assert.equal(ui.generated, route === 'model')
     assert.equal(typeof ui.passed, 'boolean')
+    if (meta.direct) {
+      assert.equal(route, 'model')
+      assert.equal(row.formula, undefined)
+      if (source)
+        assert.equal(!!ui.blocked, !!missingAmounts(amountsIn(sample.request), source).length, id)
+      if (ui.blocked) assert.equal(ui.passed, false)
+    }
     if (route === 'model') {
       ordered([row.firstToken, ...row.prefixes.map((pair) => pair[0]), row.workerDone, ui.done])
       const short = row.formula && !row.text && row.workerDone
-      const expr = short ? equationProgram(sample.request, row.formula)?.source : null
+      const input = meta.editable ? normalizeWon(sample.request) : sample.request
+      const expr = short
+        ? equationProgram(input, row.formula, { editable: !!meta.editable })?.source
+        : null
       const result = short ? { source: expr, parts: [expr] } : await replay(row.text, !pilot)
       prefixes(row.prefixes, result.parts, row.workerDone)
       assert.equal(source, row.workerDone ? result.source : null, id)
@@ -118,7 +130,7 @@ async function auditInteractive(name, cases) {
   }
   if (!meta.offline) print(name + ' setup ms', meta.loadMs)
   print(name, interactive(rows))
-  if (name === 'fresh') {
+  if (name.startsWith('fresh')) {
     print('  familiar', interactive(rows.slice(0, 8)))
     print('  new combinations', interactive(rows.slice(8, 12)))
     print('  open challenges', interactive(rows.slice(12)))
@@ -207,7 +219,8 @@ async function auditVoice(name) {
   const observed = JSON.parse(raw)
   const { logs, synthetic, suite } = observed
   const novel = name.includes('field-')
-  const retest = name.startsWith('retest-')
+  const speakers = name.startsWith('speakers-')
+  const retest = name.startsWith('retest-') || speakers
   if (retest) assert.equal(observed.measures, measures)
   const frames =
     novel || retest || name === 'zipformer-ko-review-early' || name === 'vosk-en'
@@ -229,7 +242,7 @@ async function auditVoice(name) {
   assert.equal(suite, name)
   assert.equal(synthetic, name !== 'text')
   const cases = novel
-    ? field.map((r, i) => ({ ...r, speaker: ['F1', 'M1'][i % 2] }))
+    ? field.map((r, i) => ({ ...r, speaker: (speakers ? ['F4', 'M4'] : ['F1', 'M1'])[i % 2] }))
     : synthetic
       ? wishes
           .filter((w) => w.id.startsWith(lang + '-'))
@@ -243,6 +256,10 @@ async function auditVoice(name) {
     if (synthetic) assert.ok(r.duration > 0 && r.ended > 0)
     else assert.equal(r.events[0][1], cases[i].request)
     if (r.passed) assert.ok(r.ready > 0 && r.finished > 0)
+    if (speakers && r.passed) {
+      assert.ok(r.displayed.length === 3 && r.displayed.every(Number.isFinite))
+      assert.ok(r.displayed[0] <= r.displayed[1])
+    }
     ordered([r.ready, r.finished, r.checked])
     const text = r.events.at(-1)[1].trim()
     const source = frames
@@ -255,7 +272,9 @@ async function auditVoice(name) {
         const { raw, formula } = r.capture
         const program = raw
           ? (await replay(raw, true)).source
-          : equationProgram(text, formula)?.source
+          : equationProgram(observed.editable ? normalizeWon(text) : text, formula, {
+              editable: !!observed.editable,
+            })?.source
         assert.equal(program, r.capture.source, r.id)
       }
       assert.equal(source ?? null, r.capture.source)
@@ -275,6 +294,15 @@ async function auditVoice(name) {
   )
   if (novel) {
     const model = logs.filter((r) => r.capture)
+    if (speakers) {
+      const displays = logs.filter((r) => r.displayed && r.passed)
+      print('  device, passing', {
+        first: distribution(displays.map((r) => r.displayed[0])),
+        stable: distribution(displays.map((r) => r.displayed[1])),
+        asr: distribution(displays.map((r) => r.displayed[2])),
+        refined: count(logs, (r) => r.refined),
+      })
+    }
     print('  server', {
       n: model.length,
       passed: count(model, (r) => r.passed),
@@ -319,6 +347,8 @@ await auditModel('baseline', wishes, wish, 'compact')
 await auditModel('designer-transfer', transfer, checkTransfer, 'designer')
 await auditModel('designer-mixed', originals, (r, s) => passes(r.id, s), 'designer')
 for (const name of [
+  'speakers-field-zipformer-ko-review-early-refine',
+  'retest-field-zipformer-ko-review-early-refine',
   'retest-field-zipformer-ko-review-early',
   'retest-zipformer-ko-review-early',
   'text',
@@ -336,6 +366,9 @@ await auditInteractive('open', open)
 await auditInteractive('release', originals)
 await auditInteractive('open-retest', open)
 await auditInteractive('fresh', fresh)
+await auditInteractive('fresh-retest', fresh)
+await auditInteractive('fresh-full', fresh)
+await auditInteractive('final', originals)
 const rates = await log('unrelated')
 assert.deepEqual(
   rates.map((r) => r.key),

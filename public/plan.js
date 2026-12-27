@@ -1,5 +1,6 @@
 import { synthesize } from './synthesis.js'
 import { designGoal } from './goals.js'
+import { weighted } from './records.js'
 import { valid, markProposal, proposalFor } from './schema.js'
 import { normalizeAlias, indexPatterns, bindPattern, compileRecipes } from './lines.js'
 import { spokenNumbers, numeral, number } from './numbers.js'
@@ -48,7 +49,7 @@ const duration = valueBefore(
 )
 const price = valueBefore(/원|won\b|krw\b/)
 const party = valueBefore(/명|인(?!분)|people\b|persons?\b|friends\b|ways\b/)
-const count = valueBefore(/잔|컵|회|개|번|세트|times\b|reps\b|glasses\b|cups\b/)
+const count = valueBefore(/잔|컵|회|개(?!\s*월)|번|세트|times\b|reps\b|glasses\b|cups\b/)
 const goal = /(?:목표[는를]?|goal|count to|카운터|counter)\s*[:=]?\s*(\d+)/i
 
 function durations(text) {
@@ -263,10 +264,17 @@ export function plan(input, previous = [], recipes = presets, interim = false) {
     known[0].type === 'split' &&
     !recipes.has(normalizeAlias(input)) &&
     /팁|세금|부가세|세율|할인|\b(?:tip|discount|tax|vat)\b/i.test(input)
-  if (known && !implicitCount && !combinedBill) return known
+  const weightedSplit =
+    known?.length === 1 &&
+    known[0].type === 'split' &&
+    !recipes.has(normalizeAlias(input)) &&
+    weighted(input)
+  if (known && !implicitCount && !combinedBill && !weightedSplit) return known
   const inferred = designGoal(input)
+  if (weightedSplit && !inferred?.features.includes('weighted')) return null
   if (
     combinedBill &&
+    !weightedSplit &&
     (!inferred?.features.includes('portion=total/people') ||
       !inferred.features.some((k) => k.startsWith('total=')))
   )
