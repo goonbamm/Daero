@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { checkObjectives } from './check-objectives.js'
 import { checkDevice } from './check-device.js'
 import { checkOrder } from './check-order.js'
 import { checkRace } from './check-race.js'
@@ -10,6 +11,7 @@ function pack(get){
     ['../../public/program-view.js','programView'],
     ['../../program-model.js','programStream'],
     ['relation.js','Relation,programFor'],
+    ['objectives.js','compareOptions'],
     ['designer.js','generate'],
     ['device.js','modelTurn,deviceStatus,openDevice'],
     ['race.js','liveDesk'],
@@ -75,6 +77,7 @@ const output=new URL('../../dist/Daero-Hybrid.html',root)
 const download=new URL('../../demo/Daero-Hybrid.zip',root)
 await checkDevice()
 await checkRace()
+if(checkObjectives().reports!==672)throw new Error('Incomplete preference sweep')
 if(checkOrder()!==400)throw new Error('Incomplete ranking sweep')
 const html=pack(name=>readFileSync(new URL(name,root),'utf8'))
 const zip=archive(html)

@@ -1,5 +1,6 @@
 // Infer roles from short phrases. Domain nouns are extracted from the
 // sentence and never used as keys into a catalog of applications.
+import { compareOptions } from './objectives.js'
 import { isName } from '../../public/expr.js'
 import { programFor, Relation } from './relation.js'
 
@@ -254,6 +255,8 @@ export function generate(input) {
   if (text.length < 4 || !/[가-힣]/.test(text) || restricted(text.replace(/\s/g,''))) return null
   try {
     const c = tag(text)
+    const comparison = !c.has('medical') && compareOptions(text)
+    if (comparison) return comparison
     const r = assign(c)
     if (!r) return null
     const source = programFor(r)
