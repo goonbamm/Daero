@@ -18,6 +18,16 @@ export async function everyday() {
   const { logs } = await json(
     '../results/goals/everyday-words-tail-field-zipformer-ko-review-early-refine.json'
   )
+  // Cohorts from docs/goals.md, assigned by goal rather than by routing or success.
+  const cohorts = {
+    familiar: ['newgear', 'studio', 'archive', 'marathon', 'buddy', 'bags', 'outing', 'booth'],
+    applied: ['ribbon', 'pool', 'apron', 'tools'],
+    novel: ['walk', 'cutout', 'discount', 'hill'],
+  }
+  assert.deepEqual(
+    goals.map((g) => g.id),
+    Object.values(cohorts).flat()
+  )
   const results = goals.map((g, i) => {
     const speech = logs[i]
     assert.equal(speech.id, g.id)
@@ -25,6 +35,7 @@ export async function everyday() {
     const mismatch = !!interpretation(g, text[i].source)
     return {
       id: g.id,
+      cohort: Object.keys(cohorts).find((key) => cohorts[key].includes(g.id)),
       request: g.request,
       mismatch,
       typed: !mismatch && text[i].ui.passed ? text[i].ui.finished : null,

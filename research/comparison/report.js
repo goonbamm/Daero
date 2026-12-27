@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { arms, tasks, admit, reversed, verdict, supplementary } from './score.js'
 import { records, json, file, digest } from './deps.js'
 import { renderStats, modelStats } from './stats.js'
+import { tables } from './tables.js'
 const positive = (n) => Number.isFinite(n) && n > 0
 const hash = (s) => /^[a-f0-9]{64}$/.test(s)
 const all = (a, b) => a.flatMap((k) => b.map((j) => k + '/' + j))
@@ -102,7 +103,20 @@ export async function checkedData() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { main, stress, runs } = await checkedData()
+  const data = await checkedData()
+  const { main, stress, runs } = data
+  for (const [ko, document, readme] of [
+    [true, '../../docs/comparison.md', '../../README.ko.md'],
+    [false, 'README.md', '../../README.md'],
+  ]) {
+    const { model, render } = tables(data, ko)
+    const doc = await readFile(file(document), 'utf8')
+    assert.ok(doc.includes(model) && doc.includes(render), 'Refresh both tables in ' + document)
+    assert.ok(
+      (await readFile(file(readme), 'utf8')).includes(model),
+      'Refresh the table in ' + readme
+    )
+  }
   for (const arm of arms) {
     console.log('model', arm, JSON.stringify(modelStats(runs.filter((r) => r.arm === arm))))
     for (const group of [main, stress]) {

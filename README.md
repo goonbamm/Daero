@@ -18,9 +18,24 @@ Genlet infers a text field for the cafe, a numeric field for each wait, an actio
 
 ![Ranking two cafes in the Korean version after three visits](docs/media/questions.jpg)
 
+## How do other open-source tools compare?
+
+We asked the same CPU Qwen3 4B model for four Korean calculators per format. The instructions specified two inputs and one result. The model inferred the labels and arithmetic. **These times measure model output.** Separate offline browser runs tested each original response with four input combinations using the actual runtimes.
+
+| Format | Ordered | By label | Also initial + single edits | Median first chunk | Median completion | Median tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Genlet | 3/4 | 4/4 | 4/4 | 2.41 s | 22.79 s | 42 |
+| OpenUI Lang | 3/4 | 4/4 | 4/4 | 2.52 s | 25.79 s | 46.5 |
+| json-render | 2/4 | 3/4 | 3/4 | 2.85 s | 77.72 s | 123 |
+| A2UI · Lit | 2/4 | 3/4 | 3/4 | 3.54 s | 89.72 s | 166.5 |
+
+“Ordered” uses the requested field order. The secondary “By label” check allows reversed fields if their labels and behavior match. The next column also checks both initial values and single-field updates. Genlet's local planner was disabled. Four tasks cannot establish overall or voice performance.
+
+[Scope, renderer timings and reproduction](research/comparison/README.md) · [Inspect the outputs offline](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-compare.zip) · [한국어 비교표](docs/comparison.md)
+
 ## How close to instant?
 
-We tested [16 everyday goals in speech and text](research/goals/README.md#everyday-goals-in-speech-and-text). Six spoken requests worked by speech end. The same nine passed the automated tests in each mode, including one with a wrong interpretation. After excluding that case, seven written and six spoken requests worked within 250 ms. Inferring the original price from a discount and sale price took 52.45 s after speech.
+We tested [16 everyday goals in speech and text](research/goals/README.md#everyday-goals-in-speech-and-text). Six spoken requests worked by speech end. The same nine passed the automated tests in each mode, including one with a wrong interpretation. Counting that case as a failure, 7/16 written and 6/16 spoken requests worked within 250 ms. All six spoken successes were familiar goals (6/8). Applied calculations (0/4) and new formulas (0/4) missed this deadline. Inferring the original price from a discount and sale price took 52.45 s after speech.
 
 **It depends on the goal.** Three small models in the browser infer relations, numerical roles and measurements. A fourth model locates the fields in comparison questions. A solver uses the quantities in the utterance, fills in missing inputs and constructs a program for a [bounded interpreter](docs/program.md). The number of resources, their names and paths between units can come from the user. An optional server can generate one equation or write a whole program if local inference declines.
 

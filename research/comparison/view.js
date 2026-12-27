@@ -3,7 +3,7 @@ import { distribution } from '../goals/statistics.js'
 
 const $ = (id) => document.getElementById(id)
 const data = JSON.parse($('data').textContent)
-const { runs, pilot, environment, speech } = data
+const { runs, pilot, environment, speech: allSpeech } = data
 const arms = Object.keys(names)
 let mode = 'model'
 const text = (id, value) => {
@@ -63,11 +63,11 @@ function model() {
   text('title', '같은 4B 모델로 형식 바꾸기')
   text(
     'explain',
-    '한국어 계산 목표 4개를 형식마다 한 번씩 생성했습니다. 중앙값은 실패를 포함합니다. 프로그램 실행은 저장된 출력을 별도로 재생해 검사했습니다.'
+    '입력 두 칸과 결과 한 칸을 지정하고 한국어 계산 목표 4개를 형식마다 한 번씩 생성했습니다. 지시문을 미리 처리한 뒤 시간을 쟀습니다. 중앙값에 실패도 포함했습니다.'
   )
   table(
     'summary',
-    ['형식', '검사 통과', '첫 출력', '완료 중앙값', '출력 토큰 중앙값'],
+    ['형식', '검사 통과', '첫 출력 중앙값', '완료 중앙값', '출력 토큰 중앙값'],
     byArm.map((v, i) => [
       names[arms[i]],
       ratio(v[key], v.n),
@@ -113,7 +113,9 @@ function model() {
     const o = attempt(r)
     source(
       names[r.arm] + ' · ' + r.retokenized + '토큰',
-      o.error ||
+      (o.error === 'Outside the calculator subset'
+        ? '이 실험에서 허용한 계산기 구조를 벗어나 실행 전에 제외했습니다. 실패로 집계했습니다.'
+        : o.error) ||
         '결과 항목 ‘' + o.labels[2] + '’. 입력 하나씩 바꾼 값은 ' + readings(o.singles) + '입니다.',
       r.raw
     )
@@ -180,7 +182,9 @@ function render() {
 }
 function voice() {
   const limit = Number($('deadline').value)
-  text('title', 'Genlet의 기존 생활 목표 16건')
+  const cohort = $('cohort').value
+  const speech = allSpeech.filter((row) => cohort === 'all' || cohort === row.cohort)
+  text('title', 'Genlet 생활 목표 ' + speech.length + '건')
   text(
     'explain',
     '이전 실험에서 같은 목표를 글과 합성 음성으로 한 번씩 입력한 기록입니다. 나머지 세 도구의 음성 성능은 측정하지 않았습니다.'
@@ -207,7 +211,7 @@ function voice() {
   )
   text(
     'note',
-    '기한을 바꾸면 성공 건수가 다시 집계됩니다. 음수는 말이 끝나기 전입니다. 수치만 맞은 공구 구매 사례는 실패로 계산하고 전체 16건에 남겼습니다.'
+    '기한이나 요청 유형을 바꾸면 성공 건수가 다시 집계됩니다. 음수는 말이 끝나기 전입니다. 계산 응용에 속한 공구 구매 사례는 숫자만 맞아 실패로 집계했습니다.'
   )
   text('detail', '목적별 확인 시점')
   text('question', '조작한 결과가 마지막까지 유지된 경우에만 시간을 표시합니다.')
@@ -232,7 +236,7 @@ function voice() {
   )
   text(
     'legend',
-    '실제 사람의 억양, 잡음과 원격 서버 지연은 시험하지 않았습니다. 통과한 8건의 p95는 해당 표본의 최댓값입니다.'
+    '실제 사람의 억양, 잡음과 원격 서버 지연은 시험하지 않았습니다. 표본이 작아 성공 건의 p95는 각 조건의 최댓값입니다. 성공이 없으면 시간을 표시하지 않습니다.'
   )
 }
 function update() {
@@ -243,6 +247,7 @@ function update() {
     task: 'runtime',
     tool: 'runtime',
     budget: 'speech',
+    cohortFilter: 'speech',
   }))
     $(id).hidden = mode !== scope
   for (const b of document.querySelectorAll('nav button'))
@@ -258,7 +263,7 @@ function update() {
       : environment.cpu +
           ' · Chromium ' +
           environment.browser +
-          ' · Qwen3 4B Instruct 2507 · CPU 실험'
+          (mode === 'model' ? ' · Qwen3 4B Instruct 2507 · CPU 실험' : ' · 브라우저 단독 실험')
   )
 }
 for (const [i, g] of pilot.goals.entries())

@@ -31,3 +31,4 @@ if __name__ == "__main__":
     package("index.html", "Genlet", args.check)
     package("Genlet-study.html", "Genlet-study", args.check)
     package("Genlet-goals.html", "Genlet-goals", args.check)
+    package("Genlet-compare.html", "Genlet-compare", args.check)
