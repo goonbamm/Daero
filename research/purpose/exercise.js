@@ -38,6 +38,11 @@ export function retained(before, after) {
 }
 
 export function exercise({ group, task }, initial, send) {
+  insist(Object.hasOwn(tests, group), 'Unknown study')
+  return drive((d) => tests[group](task, d), initial, send)
+}
+
+export function drive(inspect, initial, send) {
   let screen = initial
   const act = (...command) => {
     screen = send(command)
@@ -121,8 +126,7 @@ export function exercise({ group, task }, initial, send) {
     )
   }
 
-  insist(Object.hasOwn(tests, group), 'Unknown study')
-  tests[group](task, {
+  inspect({
     view: () => screen,
     field,
     fields,
