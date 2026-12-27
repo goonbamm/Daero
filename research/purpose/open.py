@@ -12,11 +12,12 @@ SYSTEM = """Write just ONE user's natural informal Korean voice request. Invent 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
+    parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--dir", type=Path, required=True)
     args = parser.parse_args()
     folder = args.dir
     seed = int((folder / "seed").read_text()) ^ 178134
-    model = Llama(model_path=args.model, n_threads=3, n_threads_batch=3,
+    model = Llama(model_path=args.model, n_threads=args.threads, n_threads_batch=args.threads,
                   n_ctx=1536, verbose=False, seed=113)
     rng = random.Random(seed)
     file = folder / "open.jsonl"
