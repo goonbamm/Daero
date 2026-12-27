@@ -42,6 +42,46 @@ export function changedSpokenFact(first, second) {
     numbers(first) !== numbers(second)
   )
 }
+// The streaming decoder can miss a commercial verb while a complete
+// alternative agrees with a reversible price preview. Take the whole
+// alternative only when it preserves the measurement, every field and
+// every operator the user saw. Do not extend a simple length question.
+export function confirmsPrice(first, second, partial, revision, shown) {
+  if (
+    !partial?.features?.some((s) => s.startsWith('geometry:')) ||
+    !revision?.features?.includes('ask:총비용_원') ||
+    !shown?.source ||
+    !first ||
+    !second ||
+    first.length > 200 ||
+    second.length > 200 ||
+    revision.score < 0.88 ||
+    changedSpokenFact(first, second)
+  )
+    return false
+  const left = clean(first),
+    right = clean(second)
+  if (
+    !/미터단위로[가-힣]{1,12}(?:을|를)$/.test(left) ||
+    !/미터(?:단위로|씩|당|에)(?:파는|팔|판매|사|구매)/.test(right) ||
+    !/비용|가격|요금|금액|얼마/.test(right) ||
+    /추가|다른|변경|수정|제외|단가말고|길이만|시간당|환산/.test(left + right)
+  )
+    return false
+  const body = (d) => d.source.slice(d.source.indexOf('\n'))
+  if (body(revision) !== body(shown)) return false
+  if (
+    partial.features.length + 1 !== revision.features.length ||
+    !partial.features.every((f, i) => revision.features[i] === f) ||
+    !partial.features.some((f) => f.startsWith('shape:'))
+  )
+    return false
+  return (
+    revision.examples.length === partial.examples.length + 1 &&
+    /당_단가_원$/.test(revision.examples.at(-1)) &&
+    partial.examples.every((label, i) => label === revision.examples[i])
+  )
+}
 // A streaming recognizer can restart mid-clause. Keep a recent reversible
 // calculator if the replacement repeats its final words and starts a bare
 // question. Never join transcripts, hold a final result, or hide an edit.
@@ -73,6 +113,22 @@ export function clippedQuestion(anchor, fragment, design) {
     return false
   }
   if (to.length >= 2 && from.endsWith(to)) return true
+  // A replacement hypothesis can stop just before the unfinished last
+  // syllable. Only apply this to a short, repeated tail, never to edits.
+  if (to.length >= 2 && to.length <= 5 && from.slice(0, -1).endsWith(to)) return true
+  const stem = from.slice(0, -1)
+  const last = from.at(-1)
+  // A recognizer can add a final consonant (어 -> 얼) as the next word
+  // arrives. Compare the onset and vowel of that one syllable, with a
+  // three-syllable exact overlap and an explicit interrogative.
+  if (/^[가-힣]$/.test(last) && (last.charCodeAt(0) - 0xac00) % 28 === 0) {
+    for (let n = Math.min(stem.length - 3, to.length - 1); n >= 3; n--) {
+      if (!stem.endsWith(to.slice(0, n))) continue
+      const delta = to.charCodeAt(n) - last.charCodeAt(0)
+      if (delta > 0 && delta < 28 && /^(?:얼마|몇|언제|어느정도)[가-힣]{0,12}$/.test(to.slice(n)))
+        return true
+    }
+  }
   for (let n = Math.min(from.length - 3, to.length); n >= 3; n--) {
     if (!from.endsWith(to.slice(0, n))) continue
     // A partial word (얼, 시, ...) may already be in the shared span.

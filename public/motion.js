@@ -370,6 +370,14 @@ function arity(text) {
   return count >= 2 && count <= labels.length ? count : null
 }
 
+// The starting points can be known even when the meeting place is not.
+// Explicit requests for a location still require a different model.
+export function asksMeetingPlace(compact) {
+  return /어디|지점|어느곳|장소|어느위치/.test(
+    compact.replace(/(?:두|양|각|서로다른)지점에서/g, '')
+  )
+}
+
 export function inferMotion(text) {
   if (typeof text !== 'string' || text.length > 320) return null
   const s = text.toLowerCase().replace(/[\s,.?!。]/g, '')
@@ -483,7 +491,7 @@ export function inferMotion(text) {
   const chase = /뒤쫓|따라잡|추월|같은방향|따라붙/.test(s)
   const approach = /마주|서로(?:를)?향|양쪽에서|양끝에서|서로에게/.test(s)
   if (approach || chase) {
-    if (!/만나|만날|만남|마주치|따라잡|추월|따라붙/.test(s) || /어디|지점/.test(s)) return null
+    if (!/만나|만날|만남|마주치|따라잡|추월|따라붙/.test(s) || asksMeetingPlace(s)) return null
     if (!durationAsked && !/만나는시간|따라잡는시간/.test(s)) return null
     return count === 2 ? parallel(s, false, true, chase, count) : null
   }

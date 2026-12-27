@@ -14,7 +14,7 @@ import { inferMoney } from './money.js'
 import { inferGeometry } from './geometry.js'
 import { inferPartition } from './partition.js'
 import { inferActivity } from './activity.js'
-import { inferMotion } from './motion.js'
+import { inferMotion, asksMeetingPlace } from './motion.js'
 import { inferIntensity } from './intensity.js'
 import { inferArithmetic } from './arithmetic.js'
 import { purpose } from './purpose.js'
@@ -336,6 +336,15 @@ function anticipate(text) {
     !/시간|무게|용량|몇개|몇장|페인트|킬로/.test(s)
   )
     candidates.push([text + ' 비용', 'geometry:'])
+  // When an unfinished metric construction mentions material by the unit,
+  // show a tentative unit price alongside the original measurement. A
+  // completed request for length alone must still return only length.
+  if (
+    /(?:테두리|둘레|장식|울타리|가장자리|면적|바닥|벽면|외곽|시공|공사)/.test(s) &&
+    /(?<!센티|센치|밀리|킬로)미터단위로[가-힣]{1,12}(?:을|를)$/.test(s) &&
+    !/시간|속도|넓이만|길이만|무게|개수|간격|환산|변환|몇개|거리|재는|측정/.test(s)
+  )
+    candidates.push([text + ' 비용', 'geometry:'])
   // Two observations of a quantity in successive periods provide the
   // same input pair for an increase or decrease. Use signed change until
   // the last verb determines the sign convention.
@@ -361,7 +370,7 @@ function anticipate(text) {
     !/거리차|몇시간|걸리|걸릴|소요/.test(s)
   )
     candidates.push([text + ' 평균 속도', 'motion:legs'])
-  if (/마주|서로를?향|양끝에서/.test(s) && /걸어|달려|출발|걷|이동/.test(s) && !/어디|지점/.test(s))
+  if (/마주|서로를?향|양끝에서/.test(s) && /걸어|달려|출발|걷|이동/.test(s) && !asksMeetingPlace(s))
     candidates.push([text + ' 언제 만날까', 'motion:'])
   if (/할인[율률]/.test(s) && /세일가|할인가|할인후가격/.test(s) && !/정가|원래/.test(s))
     candidates.push([text + ' 원래 가격', 'arithmetic:percent'])

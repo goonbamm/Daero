@@ -7,7 +7,12 @@ import { plan } from './plan.js'
 import { amountsIn, missingAmounts, trailingHypothesis } from './ground.js'
 import { designGoal } from './goals.js'
 import { describeQuery } from './query.js'
-import { changedSpokenFact, clippedQuestion, preferOutline } from './outline-review.js'
+import {
+  changedSpokenFact,
+  clippedQuestion,
+  confirmsPrice,
+  preferOutline,
+} from './outline-review.js'
 import { readable } from './program-view.js'
 import { createBook } from './book.js'
 import { valid, proposalFor } from './schema.js'
@@ -789,6 +794,7 @@ $('#mic').onclick = () => {
       const b = proposalFor(revised)
       if (!rec.continuous && !followUp) {
         if (primary && (a?.outline || b?.outline) && changedSpokenFact(first, second)) return false
+        if (confirmsPrice(first, second, a, b, session.state.design)) return true
         if (preferOutline(first, second, a, b, evidence(b, false))) {
           rec.outlineChanged = true
           return true

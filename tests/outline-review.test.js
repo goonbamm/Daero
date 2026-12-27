@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { preferOutline, clippedQuestion } from '../public/outline-review.js'
-import { designGoal } from '../public/index.js'
+import { preferOutline, clippedQuestion, confirmsPrice } from '../public/outline-review.js'
+import { proposalFor } from '../public/schema.js'
+import { designGoal, plan } from '../public/index.js'
 
 test('accept a complete alternative with a compatible prefix and additional evidence', () => {
   const s = '오늘부터 며칠'
@@ -55,4 +56,52 @@ test('an acoustic restart must repeat the end of an ungrounded calculation', () 
     clippedQuestion(start, '넓이가 얼마야?', designGoal('책을 빌려준 걸 잊어버려')),
     false
   )
+})
+
+test('allow a revised final consonant at the boundary but reject a changed word or number', () => {
+  const request = '두 지점에서 서로를 향해 걸어가면 어'
+  const idea = proposalFor(plan(request, [], undefined, true))
+  assert.ok(idea.features.includes('motion:parallel'))
+  assert.ok(clippedQuestion(request, '걸어가면 얼마 만에 만날까?', idea))
+  assert.ok(clippedQuestion('두 지점에서 서로를 향해 걸어가', '걸어', idea))
+  for (const suffix of [
+    '달려가면 얼마',
+    '걸어가면 말고',
+    '걸어가면 몇 시',
+    '걸어가면 얼마 뒤에 8km',
+    '걸어가면 얼마? 취소',
+    '걸어가면 어제였지',
+  ])
+    assert.equal(clippedQuestion(request, suffix, idea), false, suffix)
+})
+
+test('require agreement on all measurement fields before choosing a fuller price hypothesis', () => {
+  const primary = '정사각형 울타리에 미터 단위로 철망을'
+  const full = '정사각형 울타리에 미터 단위로 파는 철망을 두르면 비용은?'
+  const partial = designGoal(primary)
+  const preview = proposalFor(plan(primary, [], undefined, true))
+  const revision = designGoal(full)
+  assert.equal(partial.features.includes('ask:총비용_원'), false)
+  assert.ok(preview.features.includes('ask:총비용_원'))
+  assert.ok(confirmsPrice(primary, full, partial, revision, preview))
+  for (const other of [
+    full.replace('정사각형', '직사각형'),
+    full + ' 아니야',
+    full + ' 20원',
+    full.replace('파는 ', ''),
+  ])
+    assert.equal(confirmsPrice(primary, other, partial, designGoal(other), preview), false, other)
+  assert.equal(confirmsPrice(primary, full, partial, revision, partial), false)
+  assert.equal(confirmsPrice(primary, full, partial, revision, null), false)
+  assert.equal(
+    designGoal(primary + ' 두르면 길이만 얼마일까?')?.features.includes('ask:총비용_원'),
+    false
+  )
+})
+
+test('a known starting point does not answer a request for a meeting location', () => {
+  const idea = designGoal('두 지점에서 서로를 향해 걸어가면 언제 만날까?')
+  assert.ok(idea?.features.includes('motion:parallel'))
+  const place = designGoal('두 지점에서 서로를 향해 걸어가면 어느 지점에서 만날까?')
+  assert.ok(!place?.features?.includes('motion:parallel'))
 })
