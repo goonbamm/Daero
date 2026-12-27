@@ -60,6 +60,8 @@
     "recipes": "node scripts/recipes.js",
     "fixtures": "node scripts/fixtures.js",
     "build": "node scripts/build.js",
+    "demo": "npm run build && python3 scripts/standalone.py",
+    "check:demo": "npm run build && python3 scripts/standalone.py --check",
     "bench": "node benchmark.js",
     "replay": "node research/replay.js && node research/replay.js --validation",
     "tokens": "node research/encoding.js",

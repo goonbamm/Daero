@@ -11,4 +11,6 @@ Contributions can start with one small case where the wrong screen appeared. Use
 - Add regression tests for final results and interim corrections. Compare with `npm run replay`. If the expected reports change, describe the trade-off before updating the checked-in snapshots with the documented research commands. Preserve past failures as fixtures.
 - Keep contributions under the MIT license. Include sources and licenses for any assets. Do not commit third-party model weights.
 
+The download in the README is a checked-in snapshot. Maintainers can rebuild it with `npm run demo` (Node and Python 3). `npm run check:demo` compares the only file in the archive with a fresh build. Review source changes before regenerating it.
+
 Please explain what changed, how to reproduce it and which tests you ran. Include a screenshot for UI changes and separate local rendering measurements from model and speech latency.

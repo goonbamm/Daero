@@ -12,7 +12,9 @@ The core is plain JavaScript with TypeScript declarations, no runtime dependenci
 
 ## Try it
 
-Run these commands with Node.js 22 or newer.
+**[Download the standalone demo](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip)**. Extract the ZIP and open `Genlet.html` in a modern browser. Text, the lab and the HTML exporter work offline. Microphone access depends on your browser and may require localhost.
+
+To run the source, use Node.js 22 or newer.
 
 ```sh
 git clone https://github.com/goonbamm/realtime-genapp.git
@@ -85,6 +87,7 @@ npx playwright install chromium
 npm run check                # tests, types, fixtures, replay, token counts, build, browser checks
 npm run bench                # warm DOM and animation-frame timing
 npm run build                # portable playground at dist/index.html
+npm run check:demo           # verify the GitHub ZIP with Python 3
 ```
 
 You can set `CHROMIUM_PATH` to an installed Chromium binary. Run `npm run recipes` after changing [recipes.md](recipes.md). No hosted model is used by the test suite.

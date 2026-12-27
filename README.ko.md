@@ -10,6 +10,8 @@
 
 ## 시작하기
 
+**[무설치 데모 내려받기](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip)**에서 받은 ZIP을 풀고 `Genlet.html`을 브라우저로 여세요. 텍스트 입력, 실험실과 HTML 저장 기능을 인터넷 없이 쓸 수 있습니다. 마이크는 브라우저에 따라 로컬 서버가 필요합니다.
+
 개발용 서버에는 Node.js 22 이상이 필요합니다. 기본 실행에는 의존성 설치나 API 키가 필요 없습니다.
 
 ```sh
