@@ -1,6 +1,6 @@
 # Spoken goals · Daero
 
-[실험 계획](PROTOCOL.md) · [본평가와 별도 검증](RESULTS.md) · [자유 요청의 한계](OPEN.md) · [검색 및 음성 실험](RESEARCH.md) · [실행 명세](../../docs/outline.md)
+[실험 계획](PROTOCOL.md) · [본평가와 별도 검증](RESULTS.md) · [자유 요청의 한계](OPEN.md) · [공책 실험](NOTEBOOK.md) · [검색 및 음성 실험](RESEARCH.md) · [실행 명세](../../docs/outline.md)
 
 ## What was timed
 
@@ -15,6 +15,7 @@ From the root of a source checkout, use Node.js 22 or newer, Python 3.11 or newe
 ```sh
 npm ci
 python3 research/purpose/verify_seal.py --check
+python3 research/purpose/paper.py --check
 node research/purpose/report.js --check
 node research/purpose/size.js --check
 node research/purpose/boundaries.js

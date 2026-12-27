@@ -31,6 +31,7 @@ A data outline has a field list followed by zero or more single-pipe clauses. Ba
 | `show name=expr` | Calculate immediately, without appending records. Can use guards, calculations and notes. |
 | `unique a b`, `by a b` | Prevent duplicate keys on insertion, or group rows by a tuple for reductions. |
 | `sum x`, `mean x`, `min x`, `max x`, `delta x`, `count` | Reduce all rows or each group. Delta uses the last two entries in insertion order. |
+| `by x \| cover y` | Count the distinct required text values of y in each group x. Indicates whether all recorded participants share the value. With fewer than two participants, it shows a pending comparison. No other metric is allowed alongside this one. |
 | `asc a b`, `desc x` | Order rows by number, date or time, or order groups by an unambiguous metric. |
 | `le x Cap=500`, `gt x Floor=1` | Filter the result by an editable numeric threshold. Also supports `lt` and `ge`. |
 | `remain Budget=70` | Show an editable budget less a single ungrouped sum. |
@@ -62,6 +63,7 @@ Maximums include 2,048 UTF-16 units on one line, 24 pipe-separated parts, ten in
 | `unique 장소 시행일` | 두 값이 모두 같은 기록의 중복 방지 |
 | `by 지점 상품` | 지정한 값들의 조합이 같은 행을 묶기 |
 | `sum 양`, `mean 길이`, `min 시간`, `max 점수`, `count` | 전체 또는 그룹 단위 집계 |
+| `by 날짜 \| cover 이름` | 날짜별로 서로 다른 사람 수를 세고 등록 인원 전체가 가능한 날 표시 |
 | `delta 시도값` | 직전 값과의 차이 |
 | `asc 기한`, `desc 점수` | 오름차순과 내림차순 |
 | `le 비용 예산=50000`, `lt 재고 기준=3` | 바꿀 수 있는 상한 이하, 기준 미만의 행을 선별 |
@@ -71,7 +73,18 @@ Maximums include 2,048 UTF-16 units on one line, 24 pipe-separated parts, ten in
 | `signed 양` | 같은 수량을 입고와 사용에 연결 |
 | `roster 사람`, `center` | 별도 참여자를 포함하고 균등 분담액과 낸 금액의 차이를 계산 |
 
-입력 날짜는 사용자가 고른 달력 날짜다. `dayNumber`는 연속된 달력 일수, `minuteNumber`는 자정부터의 분 수를 계산한다. 빈 날짜나 시각을 계산하는 식은 미리 조건을 확인해야 한다. 타임존, 백그라운드 시계, 휴대전화 알람에는 접근하지 않는다.
+입력 날짜는 사용자가 고른 달력 날짜다. `dayNumber`는 연속된 달력 일수, `minuteNumber`는 자정부터의 분 수를 계산한다. 예를 들어 `clockText(minuteNumber(시작)+소요_분)`은 자정을 지나도 올바른 시각을 돌려준다. `floor((minuteNumber(시작)+소요_분)/1440)`으로 날짜가 며칠 바뀌는지 구한다. 빈 날짜나 시각을 계산하는 식은 미리 조건을 확인해야 한다. 타임존, 백그라운드 시계, 휴대전화 알람에는 접근하지 않는다.
+
+### 같은 연산으로 다른 문제 풀기
+
+아래 두 앱은 하나의 연산을 서로 다른 열에 적용한다. 장소와 품목을 비교할 수도 있고 참여자와 시각을 비교할 수도 있다.
+
+```text
+공방 도구 | unique 공방 도구 | by 도구 | cover 공방 | desc 공방
+이름 날짜@ 시각~ | unique 이름 날짜 시각 | by 날짜 시각 | cover 이름 | desc 이름
+```
+
+공통 여부를 따질 때는 **한 번이라도 기록에 등장한 사람이나 장소만** 센다. 새 참여자를 더하거나 한 사람의 마지막 기록을 지우면 비교 대상 자체가 바뀐다. 대상이 하나뿐이면 비교를 보류한다. 날짜와 시각은 정확히 같을 때 묶인다. 시작 시각이 다른 두 구간의 겹치는 길이는 구하지 않는다.
 
 ## 안전성과 범위
 

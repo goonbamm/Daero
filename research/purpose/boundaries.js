@@ -10,7 +10,8 @@ import { experiments } from './names.js'
 
 const read = (path) => readFileSync(path, 'utf8')
 const lock = JSON.parse(read('research/purpose/commitments.json'))
-const prompts = ['first', 'second', 'open'].flatMap((name) => {
+lock['paper.jsonl'] = 'cd97e956172d3c60e66522746055cfbc60b69ae379477f175a78d8aaa6d56c56'
+const prompts = ['first', 'second', 'open', 'paper'].flatMap((name) => {
   const file = name + '.jsonl'
   const text = read('research/purpose/corpus/' + file)
   assert.equal(sha(text), lock[file])

@@ -33,3 +33,4 @@ if __name__ == "__main__":
     package("Daero-goals.html", "Daero-goals", args.check)
     package("Daero-compare.html", "Daero-compare", args.check)
     package("Daero-sprint.html", "Daero-sprint", args.check)
+    package("Daero-purpose.html", "Daero-purpose", args.check)
