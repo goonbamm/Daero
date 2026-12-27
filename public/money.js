@@ -429,6 +429,70 @@ function adjusted(s, b, amount, net = false) {
   return amount
 }
 
+// Cash tendered and the amount due are two different quantities. With
+// both present the recognizer may still be waiting for the word "change".
+function changeDue(s, b) {
+  const paid = /낸돈|낸금액|지불한|건넨|내민|준돈|받은돈|받은현금|낸현금|지폐|현금으로내/.test(s)
+  const price =
+    /(?:물건|상품|물품|장본|음식|밥)(?:값|갑|껄|걸|가격|금액)|구매금액|대금|가격|총액|청구액|요금/.test(
+      s
+    )
+  const change = /거스름|거슬러|거슬릴|거스럼|거슬음|잔돈/.test(s)
+  if (!(paid && price) && !(change && (paid || price || /현금|장봤|장보|계산대|계산해/.test(s))))
+    return null
+  if (/환전|환율|돌려준|환불|보증금|계약금|현금영수증|동전|몇장|나눠|나누|받은거스름/.test(s))
+    return null
+  const tendered = b.won('낸_돈', 20000)
+  const goods =
+    /단가|개당|장당/.test(s) && /수량|개수|갯수|장수/.test(s)
+      ? b.won('개당_가격', 2000) + '*' + b.count('수량')
+      : b.won('물건값')
+  const due = adjusted(s, b, goods)
+  b.guards.add(tendered + '>=(' + due + ')')
+  return b.result(
+    'change',
+    '거스름돈',
+    tendered + '-(' + due + ')',
+    '낸 돈이 결제 금액 이상일 때 차액 계산'
+  )
+}
+
+const bonus =
+  /덤|증정|사은품|공짜|무상|보너스|서비스로|추가로받|더받|끼워주|무료(?!배송|배달|체험|시간|주차)/
+
+// The retailer charges only for the paid units. Spread that expense
+// across all units received, retaining fractional won in the unit price.
+function effectivePrice(s, b) {
+  if (
+    /몇개더|할인[율률]을구|이익|매출|운임|사용량|포인트|마일리지|무료시간|기본료|분당|시간당/.test(
+      s
+    )
+  )
+    return null
+  const perItem = s.match(
+    /(묶음|봉지|상자|박스|팩|병|캔|잔|장|권|개|통|봉|입|세트)(?:당|마다)/
+  )?.[1]
+  const unit = perItem ?? '개'
+  const purchase =
+    /정가|단가|가격|원가|구매|구입|돈을?(?:내|주)|유료|유상|지불|결제|샀|산셈|산수량/.test(s)
+  const basis = perItem || /하나당|한개에|단가|얼마꼴|산셈|평균가격/.test(s)
+  if (!purchase || !basis) return null
+  const total =
+    /결제(?:한)?(?:총액|금액)|지불(?:한)?(?:총액|금액)|총구매액|총구입비|총비용|총낸돈/.test(s)
+  const price = total ? b.won('결제_금액') : b.won(unit + '당_정가', 2000)
+  const paid = b.count('구매_수량_' + unit, 4)
+  const extra = b.count('증정_수량_' + unit, 1)
+  const all = '(' + paid + '+' + extra + ')'
+  b.guards.add(all + '>0')
+  const amount = total ? price : adjusted(s, b, price + '*' + paid)
+  return b.result(
+    'unitPrice',
+    unit + '당 실질 가격',
+    '(' + amount + ')/' + all,
+    '결제 금액을 증정품까지 포함한 전체 수량으로 나눈 값'
+  )
+}
+
 // A relative child fare shares the adult price. Independent fares
 // receive independent price fields. Counts remain editable in both cases.
 function fares(s, b) {
@@ -539,7 +603,7 @@ export function inferMoney(text) {
     .replace(/몇(?=(?:분|시간|건|개|회)(?:까지|동안)?[은는이가]?(?:무료|공짜|면제))/g, '')
   if (
     !/[가-힣]/.test(s) ||
-    /[\d%₩$€£]|기록|내역|장부|비교|로그|순위|제일|가장|조회|찾아줘|알아봐|검색|취소|말고|삭제|지워|하지마|실시간|예측|어느|추천|평균|별로|각각|손익분기|본전|회수|증감|성장률|증가율|감소율|몇개|몇장|몇잔|몇명|몇시간|팔아야|최대|최소|예산|누적|목표금액/.test(
+    /[\d%₩$€£]|기록|내역|장부|비교|로그|순위|제일|가장|조회|찾아줘|알아봐|검색|취소|말고|삭제|지워|하지마|실시간|예측|어느|추천|별로|각각|손익분기|본전|회수|증감|성장률|증가율|감소율|몇개|몇장|몇잔|몇명|몇시간|팔아야|최대|최소|예산|누적|목표금액/.test(
       s
     )
   )
@@ -557,6 +621,20 @@ export function inferMoney(text) {
     .replace(/일\s+한\s*시간/g, '일한시간')
   if (quantities(facts).length) return null
   const b = budget()
+  if (bonus.test(s)) {
+    // Extra packaging counters absent from the general quantity parser.
+    if (
+      /(?:^|\s)(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|[일이삼사오육칠팔구십]+)\s*(?:팩|병|캔|통|봉지|상자|세트)(?!당|에얼마)/.test(
+        facts
+      )
+    )
+      return null
+    const effective = effectivePrice(s, b)
+    if (effective) return effective
+  }
+  if (/평균/.test(s)) return null
+  const change = changeDue(s, b)
+  if (change) return change
   // Strong rate + quantity evidence often precedes the question ending.
   if (/시급|시간당/.test(s) && /근무|일한|일하|일했|알바|노동|일당|일급|임금|급여/.test(s))
     return wages(s, b)

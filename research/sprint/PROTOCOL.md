@@ -33,3 +33,7 @@ For the fifth set use `15cbbe9` and retain the technical pass as `fifth-mixed` s
 ## Seventh reserve
 
 Trial six uses a detached archive of `3a5e8af`. If it must be retired, the next independent transfer set is frozen at SHA-256 `b3b9ce83d64a63d7dba8eb720a590e221135c7696efcc4a6d80a8b5bf0500637`. This author was asked to use familiar mathematical concepts in new domains and untested combinations. No source or result access. The same four everyday categories and thresholds as trial six apply.
+
+## Eighth reserve
+
+Trial six missed all eight. Before trial seven, an independent author sealed another near-transfer set, SHA-256 `9b8dc31f914b3f73b7dd6c040680d6ebb174d9d1d7fd4bde9384473687ab5a24`. Use it only after a further development cycle, with all eight prompts, all three interventions, the same timing rules, and 2/4 in both groups. The scope is short everyday requests in familiar areas with previously untested applications and combinations, not an estimate for arbitrary spoken tasks.

@@ -237,6 +237,116 @@ function groupedAmount(field, outer, inner, whole) {
   return amount
 }
 
+// A speaker may name counts rather than give numbers. Bind the repeated
+// noun in "A 수 ... A당 B 수" even if ASR joined it to a particle. Only
+// short Hangul nouns, never arbitrary spans, may become field names.
+const countSuffix = /^(?:개수|수량|수)(?:랑|와|과|로|를|가|는|에|하고|및|만|도|이|알|기준|입력|$)/
+const countWord = new RegExp('^(?:몇)?' + units + '(?=씩|인지|인가|이나|들|담|$)')
+const packageUnit = new RegExp('^(?:' + containers + ')$')
+function countAfter(rest) {
+  const measure = rest.match(countWord)?.[1]
+  if (measure) return measure
+  if (/^(?:개수|수량)/.test(rest)) return '개'
+  const noun = rest.match(/^[가-힣]{1,8}/)?.[0] ?? ''
+  for (let n = 1; n <= noun.length; n++) {
+    if (countSuffix.test(rest.slice(n)) || /^수[가-힣]{1,5}(?:당|마다)/.test(rest.slice(n)))
+      return noun.slice(0, n)
+  }
+  return null
+}
+
+function namedCounts(text, s) {
+  if (
+    !/당|마다|한[가-힣]{1,4}에/.test(s) ||
+    !/총|모두|전부|합계|전체|다합|다해서|필요|최소|사야|주문|구매/.test(s)
+  )
+    return null
+  if (
+    /나누|나눠|똑같|균등|남는|모자|부족|교대|하루|매일|매번|시간|페이지|일수|퍼센트|중량|무게|용량|리터|미터|그램|인당|사람당|명당|마리당/.test(
+      s
+    )
+  )
+    return null
+  const questions = Array.from(s.matchAll(new RegExp(ask.source, 'g')))
+  const last = questions.at(-1)
+  if (!last || s.slice(last.index + last[0].length).startsWith('씩')) return null
+  const target = last[1]
+  const cover =
+    packageUnit.test(target) &&
+    /필요|최소|사야|주문|구매/.test(s) &&
+    (s.includes(target + '당') || s.includes(target + '마다'))
+  const sum = /총|합계|전체|다합|다해서|전부|모두/.test(s)
+  if (!cover && !sum) return null
+
+  // Keep separators on the right so that "A당 B 수, C당..." is
+  // distinguishable from a compound containing the syllable 수.
+  const terms = text
+    .replace(/갯수/g, '개수')
+    .replace(/[ .,，?!。]+/g, (m) => (m.trim() ? '|' : ''))
+    .replace(new RegExp('한(' + containers + ')에(?:는)?', 'g'), '$1당')
+  const rates = []
+  for (const m of terms.matchAll(/([가-힣]{1,18}?)(?:당|마다)/g)) {
+    const left = m[1]
+    const rest = terms.slice(m.index + m[0].length).split('|')[0]
+    let unit
+    for (let n = Math.min(8, left.length); n > 0; n--) {
+      const name = left.slice(-n)
+      const repeated = terms
+        .split(name)
+        .slice(1)
+        .some((after) => countSuffix.test(after.split('|')[0]))
+      if (repeated || packageUnit.test(name) || (name.length > 1 && s.includes('몇' + name))) {
+        unit = name
+        break
+      }
+    }
+    if (!unit || /시간|하루|주|달|연도|금액|무게|기간|거리|날짜/.test(unit)) continue
+    const inner = countAfter(rest)
+    if (!inner && /[을를](?:붙|달|놓|끼|넣|깔|배치|설치|씌|걸|장착)/.test(rest)) continue
+    if (unit === inner || rates.some((r) => r.unit === unit)) return null
+    rates.push({ unit, inner })
+  }
+  const pack = cover ? rates.find((r) => r.unit === target) : null
+  // "B마다 C를 붙인다" is a one-for-one link. It contributes no
+  // editable third rate unless a C count per B was actually requested.
+  const source = rates.filter(
+    (r) =>
+      r.unit !== target &&
+      (r.inner || !cover || !rates.some((other) => other !== pack && other.inner === r.unit))
+  )
+  if (!source.length || source.length > 2 || (cover && !pack)) return null
+  if (!cover && rates.length !== source.length) return null
+  if (source.length === 2) {
+    if (source[1].inner === source[0].unit) source.reverse()
+    if (source[0].inner !== source[1].unit || source[1].inner === source[0].unit) return null
+  }
+  const outer = source.map((r) => r.unit)
+  const inner = source.at(-1).inner ?? (cover ? pack.inner : target)
+  if (!inner || outer.includes(inner)) return null
+  const product = pack?.inner ?? inner
+  const oneEach = product !== inner
+  if (oneEach && !s.includes(inner + '마다') && !s.includes(inner + '당')) return null
+  if (!cover && /여유분|여분|재고|보유량|추가분/.test(s)) return null
+  const { field, show, finish } = calculator(cover ? 'coverage' : 'total')
+  let total = groupedAmount(field, outer, inner, true)
+  if (!cover) {
+    show('합계 · ' + target, total)
+    return finish('같은 개수씩 들어 있다고 가정 · 단위별 수량을 곱함')
+  }
+  if (/여유분|여분|추가분/.test(s)) total += '+' + field('여유분_' + product, 2)
+  show('총 필요량 · ' + product, total)
+  if (/재고|보유량|이미있는/.test(s))
+    total = 'max(0,' + total + '-' + field('보유량_' + product, 3) + ')'
+  const size = field(target + '당_' + product, 8, true)
+  const count = batches(total, size, true, false)
+  show('필요 수량 · ' + target, count)
+  show('포장 여유분 · ' + product, count + '*' + size + '-(' + total + ')')
+  return finish(
+    (oneEach ? inner + '마다 ' + product + ' 한 개 · ' : '') +
+      '전체 필요량을 합산한 뒤 포장 수량 올림'
+  )
+}
+
 function plan(s) {
   const target = s.match(ask)?.[1]
   const scopes = [...new Set(Array.from(s.matchAll(per), (m) => m[1] ?? m[2]))]
@@ -485,7 +595,7 @@ export function inferBatches(text) {
     .replace(/한\s*끼(?:니)?\s*(?=에|당|마다|기준)/g, ' ')
   if (amount.test(unbound) || quantities(unbound).length) return null
   if (
-    /기록|변화|분담금|나눠내|더치|회비|시급|수입|월급|용돈|저축|총액|거스름|지불|내야|결제|배달비|배송비|시간당|분당|초당|칼로리|열량|매주|매달|이자|주식|구간|최저|비교|반반|반씩|반으로|할인|작년|날짜|어제|추첨/.test(
+    /기록|변화|분담금|나눠내|더치|회비|시급|수입|월급|용돈|저축|총액|거스름|지불|내야|결제|배달비|배송비|시간당|(?<![가-힣])분당|초당|칼로리|열량|매주|매달|이자|주식|구간|최저|비교|반반|반씩|반으로|할인|작년|날짜|어제|추첨/.test(
       s
     )
   )
@@ -499,5 +609,5 @@ export function inferBatches(text) {
     return null
   const use = consumption(s)
   if (use || /매번/.test(s)) return use
-  return weight(s) ?? balance(s) ?? plan(s)
+  return weight(s) ?? balance(s) ?? namedCounts(text, s) ?? plan(s)
 }

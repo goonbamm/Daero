@@ -107,6 +107,44 @@ const rest = /쉬는|쉬고|쉬어|쉬면|쉬면서|쉼|휴식|휴게|점심|식
 const setup = /준비시간|준비까지|준비도|준비포함|준비와|세팅|설정시간|예열|초기준비|시작준비/
 const daily = /매일|날마다|하루|일일|일마다/
 
+// A complete week has two different daily rates. Keep these scopes
+// independent of the activity and of the requested display unit.
+const weekdays = /평일|병일|주중|월화수목금|월(?:요일)?(?:부터|~)금(?:요일)?/
+const weekend = /주말|토(?:요일)?(?:과|이랑|하고|와|~)?일요일|토일/
+function weekly(s, target) {
+  if (
+    /공휴일|휴일제외|한달|매달|주차|몇주|월간|각각합계|시간차|차이|시간당|몇번|몇회|몇개|몇쪽|주말에는얼마|목표|빼고|제외/.test(
+      s
+    )
+  )
+    return null
+  const both = weekdays.test(s) && weekend.test(s)
+  if (!both && !/일주일|한주|주간|주당/.test(s)) return null
+  if (!/시간|몇분|몇초|분씩|초씩/.test(s)) return null
+  const average = /하루평균|일평균|평균적으로하루|평균하루|하루에평균/.test(s)
+  const { time, notes, result, checks } = calculation('week')
+  const unit = /시간씩|시간단위로입력/.test(s) ? '시간' : /초씩/.test(s) ? '초' : '분'
+  const terms = []
+  for (const [group, name, days] of [
+    [weekdays, '평일', 5],
+    [weekend, '주말', 2],
+  ]) {
+    if (!group.test(s)) continue
+    const elapsed = time(name + '_하루', unit, unit === '시간' ? 1 : 30, '>=0')
+    checks.push(elapsed + '<=86400')
+    terms.push(elapsed + '*' + days)
+    notes.push(name + ' ' + days + '일')
+  }
+  notes.push('하루 기준으로 입력')
+  const denominator = both ? 7 : weekdays.test(s) ? 5 : 2
+  const total = '(' + terms.join('+') + ')'
+  return result(
+    average ? '하루 평균 시간' : '일주일 총 시간',
+    average ? total + '/' + denominator : total,
+    target ?? unit
+  )
+}
+
 // Time-of-day nouns distinguish independent observations, even when
 // the activity and its unit are only mentioned once at the end.
 const dayParts = ['새벽', '아침', '오전', '점심', '낮', '오후', '저녁', '밤']
@@ -357,6 +395,7 @@ export function inferDurations(text) {
   const preview =
     (play && media.test(s)) ||
     (series && /길이|재생|시청|정주행/.test(s)) ||
+    (weekdays.test(s) && weekend.test(s) && /시간|분씩|초씩/.test(s)) ||
     ((parts.length >= 2 || repeated.test(s)) && /시간|초씩|분씩/.test(s))
   if (
     !preview &&
@@ -364,7 +403,7 @@ export function inferDurations(text) {
   )
     return null
   if (
-    /\d|[%₩$]|금액|비용|요금|급여|시급|수당|가격|돈|전력|전기|기름|연료|거리|시속|속력|칼로리|배터리|충전|기록|버튼|누를|알림|타이머|체크|순위|비교|가장|말고|취소|삭제|몇시(?!간)|언제|주말|평일|두배|세배|반시간/.test(
+    /\d|[%₩$]|금액|비용|요금|급여|시급|수당|가격|돈|전력|전기|기름|연료|거리|시속|속력|칼로리|배터리|충전|기록|버튼|누를|알림|타이머|체크|순위|비교|가장|말고|취소|삭제|몇시(?!간)|언제|두배|세배|반시간/.test(
       s
     )
   )
@@ -389,6 +428,7 @@ export function inferDurations(text) {
     return null
   const target = s.match(/몇(시간|분|초)(?!씩)|(?:단위는)?(시간|분|초)(?:단위로|으로계산|으로환산)/)
   const unit = target?.[1] ?? target?.[2] ?? s.match(/몇(시간|분|초)씩/)?.[1]
+  if (weekdays.test(s) || weekend.test(s)) return play || parts.length > 1 ? null : weekly(s, unit)
   if (play || (series && (preview || durationCue.test(s)))) return playback(s, unit)
   if (parts.length >= 2) return sessions(s, parts, unit)
   return work(s, unit) ?? recurring(s, unit) ?? tasks(s, unit)

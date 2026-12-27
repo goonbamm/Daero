@@ -142,3 +142,20 @@ test('choose the operational rounding direction and handle repeated adjustments'
   vm.set('카드_할인율', 5)
   assert.equal(vm.view.find((x) => x.kind === 'show').value, 13300)
 })
+
+test('unit scales work in both directions and with a second component', () => {
+  const mass = solve('짐이 몇 키로 몇 그램인지 재서 전부 그램으로 바꾸면?', 'units')
+  mass({ 무게_kg: 2.5, 무게_g: 77 }, /총 무게 · g/, 2577)
+  mass({ 무게_g: -1 }, /무게/, '—')
+  solve('밀리리터를 리터 단위로 바꾸면?', 'units')({ 용량_mL: 1300 }, /용량 · L/, 1.3)
+  solve('몇 미터 몇 센티미터를 합쳐서 몇 센티야?', 'units')(
+    { 길이_m: 3, 길이_cm: 42 },
+    /길이 · cm/,
+    342
+  )
+  solve('몇 시간 몇 분인지 합치면 총 몇 분이야?', 'units')(
+    { 시간_시간: 2, 시간_분: 5 },
+    /시간 · 분/,
+    125
+  )
+})

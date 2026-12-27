@@ -1,8 +1,82 @@
+// Tokenize longer units first. Resolve colloquial 킬로 from the other unit.
+// The scale factors are relative to g, m, mL, or seconds respectively.
+const measures = [
+  ['무게', { kg: 1000, g: 1, mg: 0.001 }],
+  ['길이', { km: 1000, m: 1, cm: 0.01, mm: 0.001 }],
+  ['용량', { L: 1000, mL: 1 }],
+  ['시간', { 시간: 3600, 분: 60, 초: 1 }],
+]
+const symbols = {
+  킬로그램: 'kg',
+  킬로미터: 'km',
+  밀리그램: 'mg',
+  그램: 'g',
+  센티미터: 'cm',
+  밀리미터: 'mm',
+  미터: 'm',
+  밀리리터: 'mL',
+  리터: 'L',
+  시간: '시간',
+  분: '분',
+  초: '초',
+}
+const units = new RegExp(Object.keys(symbols).join('|') + '|킬로|m[lL]|[kcm]?[mg]|[Ll]', 'g')
+
+function rescale(text, calculation) {
+  if (
+    !/몇|얼마|환산|단위|바꾸|변환|치면|합쳐|총|전부/.test(text) ||
+    /당|속도|속력|분속|시속|요금|가격|곱|나눠|들이|씩|마다|비율|몇개|면적|가로|세로|걸리|걸려|이동|사용량|빼|소요|출발|도착|무게차/.test(
+      text
+    )
+  )
+    return null
+  const s = text
+    .replace(/키로/g, '킬로')
+    .replace(/그람/g, '그램')
+    .replace(/센[티치](?!미터)/g, '센티미터')
+    .replace(/센치미터/g, '센티미터')
+  const found = Array.from(s.matchAll(units))
+  if (found.length < 2 || found.length > 3) return null
+  const ids = found.map(
+    ([unit]) =>
+      symbols[unit] ??
+      (unit === '킬로' ? (/그램|무게|중량|[k]?g/.test(s) ? 'kg' : 'km') : unit.replace(/l$/, 'L'))
+  )
+  const unique = new Set(ids)
+  if (unique.size !== 2) return null
+  const pair = measures.find(([, table]) => ids.every((id) => Object.hasOwn(table, id)))
+  if (!pair) return null
+  const [kind, table] = pair
+  const target = ids.at(-1)
+  const source = Array.from(new Set(ids.slice(0, -1)))
+  if (source.length === 1 && source[0] === target) return null
+  const mixed = source.length === 2
+  if (mixed && !/총|전부|합|모두|다해서|통틀어|더해|환산|치면/.test(s)) return null
+  if (kind === '시간' && !/바꾸|변환|환산|치면|단위|총몇|합치/.test(s)) return null
+  const { input, show } = calculation('units')
+  const terms = source.map((id, i) => {
+    const label = input(kind + '_' + id, i ? 15 : 2)
+    const ratio = table[id] / table[target]
+    return ratio === 1
+      ? label
+      : ratio > 1
+        ? label + '*' + ratio
+        : label + '/' + table[target] / table[id]
+  })
+  return show(
+    (mixed ? '총 ' : '환산 ') + kind + ' · ' + target,
+    terms.join('+'),
+    source.join(' + ') + ' → ' + target + ' 단위로 환산'
+  )
+}
+
 // Invert a single physical relation by its requested unit. Quantities
 // supplied in the utterance are handled separately by the grounded path.
 export function conversion(s, calculation) {
   if (/절약|저렴|누진|월별|효율|손실|예약|이자|매출|목표금액|주문|평균|순위|비교|가장|기록/.test(s))
     return null
+  const scaled = rescale(s, calculation)
+  if (scaled) return scaled
   if (/체질[량랑양][지짓]수|비엠아이|bmi/i.test(s)) {
     if (/몇키로|몇킬로|몇센티|목표|정상|적정|예상/.test(s)) return null
     const { input, fraction, show } = calculation('index')

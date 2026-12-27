@@ -288,3 +288,49 @@ test('apply one voucher after a rate and before shipping and splitting', () => {
     19300
   )
 })
+
+test('cash change uses the tendered amount and the final price, including equality', () => {
+  for (const text of [
+    '계산대에 낸 돈과 물건값을 보면',
+    '현금으로 장보고 낸 돈이랑 물건껄',
+    '상품 가격과 손님이 건넨 지폐로 거슬러 줄 돈이 얼마야?',
+    '현금 내면 거스름돈은 얼마지?',
+  ])
+    check(text, /거스름돈/, { 낸_돈_원: 30000, 물건값_원: 12450 }, 17550)
+  const request = '건넨 현금과 물건값으로 잔돈 계산'
+  check(request, /거스름돈/, { 낸_돈_원: 5000, 물건값_원: 5000 }, 0)
+  check(request, /거스름돈/, { 낸_돈_원: 4000, 물건값_원: 5000 }, '—')
+  check(
+    '쿠폰 적용한 물건값과 낸 돈으로 거스름돈 계산',
+    /거스름돈/,
+    { 낸_돈_원: 10000, 물건값_원: 9500, 할인액_원: 500 },
+    1000
+  )
+  assert.equal(inferMoney('현금 만 원 낸 다음 받을 거스름돈'), null)
+})
+
+test('effective price spreads the purchase cost over paid and bonus units', () => {
+  const request = '팩당 정가와 돈을 주고 산 팩 수, 덤으로 받은 팩 수'
+  check(request, /팩당/, { 팩당_정가_원: 1800, 구매_수량_팩: 5, 증정_수량_팩: 3 }, 1125)
+  check(
+    request + '로 팩당 얼마에 산 셈이지?',
+    /팩당/,
+    { 팩당_정가_원: 1935, 구매_수량_팩: 7, 증정_수량_팩: 1 },
+    1693.125
+  )
+  check(
+    '개당 가격과 구매 수량이랑 무료 증정품을 고려한 평균 가격',
+    /개당/,
+    { 개당_정가_원: 2200, 구매_수량_개: 4, 증정_수량_개: 0 },
+    2200
+  )
+  check(
+    '결제 금액에 서비스로 받은 병까지 포함하면 병당 얼마야?',
+    /병당/,
+    { 결제_금액_원: 5500, 구매_수량_병: 4, 증정_수량_병: 1 },
+    1100
+  )
+  check(request, /팩당/, { 구매_수량_팩: 0, 증정_수량_팩: 0 }, '—')
+  check(request, /팩당/, { 구매_수량_팩: 7.5 }, '—')
+  assert.equal(inferMoney('주스 세 팩을 사고 한 팩 덤이면 팩당 가격은?'), null)
+})

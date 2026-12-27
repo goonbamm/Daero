@@ -106,3 +106,30 @@ test('uniform travel time can appear early and changes scale with the requested 
   ])
     assert.equal(inferMotion(goal), null)
 })
+
+test('the unit of a spoken velocity is separate from the route and result scales', () => {
+  const start = '집에서 역까지 몇 미터인지랑 분당 몇 미터씩 걷는지'
+  for (const goal of [start, start + ' 알면 걸어서 몇 분 걸려?']) {
+    const walk = scenario(goal)
+    walk([550, 50], 11, /분$/)
+    walk([550, 0], null, /분$/)
+    walk([840, 80], 10.5, /분$/)
+  }
+  scenario('달릴 거리는 km이고 한 분에 몇 미터 가는지 알면 몇 분 걸릴까')([2.4, 120], 20, /분$/)
+  scenario('1초에 몇 m 움직이는지로 코스 거리 몇 미터를 달릴 때 몇 분 걸리나')([720, 4], 3, /분$/)
+  scenario('분속 몇 미터로 걷는지 알면 몇 km를 몇 분에 걸을 수 있지')([1.2, 80], 15, /분$/)
+  scenario('거리와 걷는 속도 m/min으로 걸리는 시간')([900, 60], 15, /분$/)
+  scenario('편도 거리가 몇 미터인지와 시간당 몇 km 가는지로 왕복 몇 분 걸릴까')(
+    [1500, 6],
+    30,
+    /분$/
+  )
+  scenario('걸은 거리와 걸린 시간으로 분당 몇 미터 걸었을까')([900, 12], 75, /m\/min$/)
+  scenario('분당 몇 미터씩 걸을 때 몇 분 동안 걸어서 몇 km 갔는지')([80, 20], 1.6, /km$/)
+  for (const text of [
+    '분당 60미터로 걸으면 거리가 몇 미터일 때 몇 분 걸릴까',
+    '분당 몇 미터를 출력하는 기계의 소요시간',
+    '가게까지 미터로 거리를 알고 두 분에 몇 미터씩 걸어서 몇 분 걸릴까',
+  ])
+    assert.equal(inferMotion(text), null, text)
+})

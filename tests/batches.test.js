@@ -162,3 +162,32 @@ test('order whole packages for the shortfall after adding reserves and deducting
   assert.equal(calculatorForOrder({ 여유분_개: -1 }, /필요 수량/), '—')
   assert.equal(calculatorForOrder({ 여유분_개: 0, 박스당_용량_개: 0 }, /필요 수량/), '—')
 })
+
+test('an intermediate question about the rate leaves the last total as the target', () => {
+  const drink = calculator(
+    '음료가 한 묶음당 몇 병씩 들었는지랑 몇 묶음 주문했는지 알면 총 몇 병이야?',
+    'total'
+  )
+  assert.equal(drink({ 묶음_수: 4, 묶음당_병: 6 }, /합계 · 병/), 24)
+  assert.equal(drink({ 묶음_수: 0 }, /합계/), 0)
+  assert.equal(drink({ 묶음_수: 1.5 }, /합계/), '—')
+  const books = calculator('선반 수와 선반당 상자 수, 상자당 책 수로 총 몇 권이야?', 'total')
+  assert.equal(books({ 선반_수: 4, 선반당_상자: 2, 상자당_책: 3 }, /합계 · 권/), 24)
+  const petals = calculator('화분 수와 화분당 꽃 수를 알면 총 몇 송이야?', 'total')
+  assert.equal(petals({ 화분_수: 8, 화분당_꽃: 3 }, /합계/), 24)
+})
+
+test('count individual parts before purchasing whole packages', () => {
+  const request =
+    '서랍마다 손잡이를 달 거야. 서랍장 수랑 서랍장당 서랍 수, 팩당 손잡이 수로 최소 몇 팩 사야 할지 알고 싶어'
+  for (const wording of [request, request.replace(/[ .,]/g, '')]) {
+    const order = calculator(wording, 'coverage')
+    const values = { 서랍장_수: 5, 서랍장당_서랍: 4, 팩당_손잡이: 6 }
+    assert.equal(order(values, /총 필요량/), 20)
+    assert.equal(order({}, /필요 수량 · 팩/), 4)
+    assert.equal(order({}, /여유분/), 4)
+    assert.equal(order({ 서랍장_수: 3 }, /필요 수량/), 2)
+    assert.equal(order({ 팩당_손잡이: 0 }, /필요 수량/), '—')
+    assert.equal(order({ 팩당_손잡이: 5, 서랍장당_서랍: -1 }, /총 필요량/), '—')
+  }
+})

@@ -151,3 +151,23 @@ test('remaining repetitions include only gaps between unfinished units', () => {
   ])
     assert.equal(inferDurations(text), null, text)
 })
+
+test('weekday and weekend schedules have independent daily inputs', () => {
+  const early = '평일이랑 주말에 하루에 게임하는 시간이 달라'
+  const full = early + '. 일주일에 다 합쳐 몇 분 하는 셈이야?'
+  for (const goal of [early, full, full.replace('평일', '병일')]) {
+    const weekly = scenario(goal)
+    weekly([30, 90], 330, /분$/)
+    weekly([0, 40], 80, /분$/)
+    weekly([1441, 1], '—', /분$/)
+  }
+  scenario('주중과 주말에 독서한 시간이 다르면 하루 평균 몇 분 읽었을까')([30, 100], 50, /분$/)
+  scenario('평일과 주말의 운동 시간을 모두 합하면 한 주에 몇 시간이지')([15, 30], 2.25, /시간$/)
+  scenario('주말에 매일 공부하면 일주일에 총 몇 분일까')([20], 40, /분$/)
+  for (const text of [
+    '주중과 주말 운동 시간 차이는 얼마야',
+    '주말에 운동한 시간을 기록해',
+    '평일마다 매일 두 시간 공부하면 한 주에 몇 시간일까',
+  ])
+    assert.equal(inferDurations(text), null, text)
+})

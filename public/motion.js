@@ -49,6 +49,80 @@ const moving =
   /걷|걸었|걸어|걸은|산책|조깅|러닝|달리|달린|마라톤|뛰|뛴|자전거|수영|이동|운전|주행|트랙|코스|레인|왕복|바퀴|출퇴근/
 const timeAsked =
   /얼마나걸|시간이얼마|몇시간|몇분|몇초|걸릴|걸리|걸려|소요시간|필요한시간|이동시간이/
+
+// Extract the rate first, so its distance unit cannot accidentally become
+// the route unit. Both can be named in either order in spoken Korean.
+const linearRate =
+  /(?:(?:한|일|1)?(시간|분|초)당|(?:한|일|1)(시간|분|초)(?:에|마다)|([시분초])속)(?:평균|대략|약|보통)?(?:몇|얼마나)?(킬로미터|키로미터|킬로|키로|미터|km|m)씩?|(km|m)\/(min|분|초|시간|s|h)/
+const ratePeriods = {
+  시간: ['시속', 'h', 1],
+  분: ['분속', 'min', 60],
+  초: ['초속', 's', 3600],
+}
+function measuredRate(s, match) {
+  const unit = match[4] ?? match[5]
+  const denominator = match[1] ?? match[2] ?? match[3] ?? match[6]
+  const period = /시|h/.test(denominator) ? '시간' : /분|min/.test(denominator) ? '분' : '초'
+  const [name, suffix, scale] = ratePeriods[period]
+  const length = metres.test(unit) ? 'm' : 'km'
+  const rest = s.replace(match[0], '').replace(/몇(?=(?:시간|분|초)동안)/g, '')
+  if (
+    /평균속도차|다른|두구간|같은시간|구간|페이스|마주|추월|따라잡|시간차|각각|정차|쉬는|휴식|요금|키로그램|킬로그램|속도차|원단|생산|출력|인쇄|수도|유량|파도|파일|제작|바퀴/.test(
+      s
+    ) ||
+    linearRate.test(rest)
+  )
+    return null
+  const route = distanceWord.test(rest) || /에서.{1,20}까지/.test(rest)
+  const movingTime = /걸린시간|걸린분|이동시간|주행시간|달린시간|초동안|분동안|시간동안/.test(rest)
+  if (!route && !(movingTime && moving.test(rest))) return null
+  const routeUnit = metres.test(rest) ? 'm' : kilometres.test(rest) ? 'km' : length
+  const distanceScale = routeUnit === length ? '' : routeUnit === 'm' ? '/1000' : '*1000'
+  const round = /왕복/.test(rest) && !/총거리|왕복거리|전체거리/.test(rest)
+  const { field, result } = calculation(
+    'uniform',
+    '일정한 속도 · ' + length + '/' + suffix + (round ? ' · 같은 길로 왕복' : '')
+  )
+  const rate = () => field(name + '_' + length, length === 'km' ? 5 : period === '분' ? 80 : 4)
+  const elapsed = () => {
+    const timeUnit = /분동안|걸린분|분단위/.test(rest)
+      ? '분'
+      : /초동안|초단위/.test(rest)
+        ? '초'
+        : period
+    return (
+      field('이동_시간_' + timeUnit, timeUnit === '시간' ? 1 : 15) +
+      '*' +
+      scale +
+      '/' +
+      ratePeriods[timeUnit][2]
+    )
+  }
+  if (
+    movingTime &&
+    /얼마나멀리|몇(?:미터|킬로|키로|km|m)|(?:이동|주행|달린)거리를(?:구|알|계산)/.test(rest) &&
+    !timeAsked.test(rest)
+  ) {
+    const total = rate() + '*' + elapsed()
+    const converted = routeUnit === length ? total : total + (routeUnit === 'm' ? '*1000' : '/1000')
+    return result('이동 거리 · ' + routeUnit, converted)
+  }
+  if (!route) return null
+  const distance =
+    field((round ? '편도_거리_' : '거리_') + routeUnit, routeUnit === 'm' ? 800 : 5) +
+    distanceScale +
+    (round ? '*2' : '')
+  if (movingTime && !timeAsked.test(rest)) {
+    return result('평균 속도 · ' + length + '/' + suffix, distance + '/(' + elapsed() + ')')
+  }
+  const outputUnit = rest.match(/몇(시간|분|초)|(시간|분|초)단위/)
+  const wanted = outputUnit?.[1] ?? outputUnit?.[2] ?? period
+  return result(
+    '소요 시간 · ' + wanted,
+    distance + '/' + rate() + '*' + ratePeriods[wanted][2] + '/' + scale
+  )
+}
+
 function lengthResult(result, s, km) {
   const output = s.split(/총|전체|합쳐|모두|결과|환산/).at(-1)
   const scales = output.match(/킬로미터|키로미터|킬로|키로|km|미터|m/g) ?? []
@@ -208,12 +282,22 @@ export function inferMotion(text) {
   )
     return null
   const normalized = text
+    .replace(
+      /(?:한|일|1)\s*(시간|분|초)\s*(에|마다|당)(?=\s*(?:몇|약|평균|미터|킬로|키로|km|m))/gi,
+      '$1당'
+    )
     .replace(/(?:1|한|일)\s*(?:km|킬로미터|키로미터|킬로|키로)\s*당/gi, 'km당')
     .replace(/한\s*(?:바퀴|걸음|번|회)(?=\s*(?:당|의|에|길이|거리|가|를))/g, '')
   const explicit =
     /\d|(?:두|세|네|다섯|여섯|일곱|여덟|아홉|열|십|백|천)\s*(?:번|회|바퀴|걸음|미터|킬로|키로|분|초|시간|km)|시속\s*[영일이삼사오육칠팔구십백천만]+(?:\s*(?:킬로|키로|으로|로)|$)/i.test(
       normalized
     )
+  const rateMatch = s.match(linearRate)
+  if (rateMatch) {
+    if (explicit || quantities(normalized).length || /\d/.test(s.replace(rateMatch[0], '')))
+      return null
+    return measuredRate(s, rateMatch)
+  }
   if (
     !explicit &&
     /보폭|걸음|왕복|바퀴|레인|몇번|횟수|회수|페이스|당|출퇴근/.test(s) &&
