@@ -43,7 +43,11 @@ export function sets() {
   const first = corpus(read(join(path, 'first.jsonl')), lock['first.jsonl'], 'f')
   const second = corpus(read(join(path, 'second.jsonl')), lock['second.jsonl'], 's')
   distinct(first, second)
-  return { first, second }
+  const third = corpus(read(join(path, 'third.jsonl')), lock['third.jsonl'], 't')
+  const wording = (g) => g.request.normalize().replace(/[^\p{L}\p{N}]/gu, '')
+  // The draw kept every utterance. The prereveal check reported zero repeats.
+  assert.equal(new Set([...first.goals, ...second.goals, ...third.goals].map(wording)).size, 120)
+  return { first, second, third }
 }
 
 export function trials(dir = stored) {
@@ -51,7 +55,7 @@ export function trials(dir = stored) {
   const entries =
     dir === stored
       ? data(join(stored, 'studies.json'))
-      : ['first', 'second'].map((key) => ({
+      : Object.keys(frozen).map((key) => ({
           corpus: key,
           label: key,
           note: '새 실행의 자동 판정이다. 원래 판본의 의미 검토를 가져오지 않았다. 날짜와 시각을 무관한 칸에 적었는지 자동으로 확인한다.',
@@ -153,7 +157,7 @@ export function viewerStudies() {
 export function markdown(runs) {
   const output = [
     '# 말끝에서 앱까지',
-    '한국어 합성 음성으로 실시간 브라우저 조작을 검사했다. 본평가와 별도 검증은 각 40건이고 기존 16건은 별도 지표다. 앞 구간의 성공도 뒤 구간의 성공에 포함했다. 최종 성공은 시간 제한이 없다. 음수는 말을 마치기 전이다.',
+    '한국어 합성 음성으로 실시간 브라우저 조작을 검사했다. 평가마다 40건이고 기존 16건은 별도 지표다. 앞 구간의 성공도 뒤 구간의 성공에 포함했다. 최종 성공은 시간 제한이 없다. 음수는 말을 마치기 전이다.',
   ]
   for (const { viewer, before, after, met, comparison } of runs) {
     output.push('## ' + viewer.label + ' · `' + viewer.revision.slice(0, 7) + '`')

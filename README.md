@@ -35,10 +35,12 @@ Chromium plays synthetic Korean speech in real time. Scripted edits must change 
 | Retest after inspecting that set | 30 | 33 | 33 | 36 | 16 |
 | v0.6 · replication | 3 | 3 | 3 | 3 | 14 |
 | First attempt · replication | 19 | 20 | 23 | 22 | 16 |
+| v0.6 · third wording set | 5 | 5 | 5 | 8 | 14 |
+| First attempt · new wording of mostly familiar goals | 27 | 27 | 27 | 29 | 14 |
 
-Both prospective tests reached **20 by +250 ms** and missed **32 by +2 s**. The 33 is a retest on exposed prompts. The developer chose 40 task families. Assignments and wording within them were withheld. An independent local model wrote the requests. Speech trials used the browser planner and local ASR. There were no outside participants.
+All three prospective tests reached **20 by +250 ms** and missed **32 by +2 s**. The 33 is a retest on exposed prompts. The developer chose 40 task families. Assignments and wording within them were withheld. An independent local model wrote the requests. Speech trials used the browser planner and local ASR. There were no outside participants.
 
-All 21 structures in the replication's 23 successful programs were also present in the development examples. With just a setting and no assigned task, the first attempts solved 1 of 12 unrestricted requests and 0 of 24 notebook requests. Two supplementary studies separate wording transfer from combining operations.
+All 21 structures in the replication's 23 successful programs were also present in the development examples. With just a setting and no assigned task, the first attempts solved 1 of 12 unrestricted requests and 0 of 24 notebook requests. On the new wordings, two of 27 successful structures were absent from the 81 development examples. The legacy set fell below the 15-case floor. A separate constructed test with explicit operations passed **39/40 typed requests**. All 39 structures were absent from the 161 reference prompts. Chromium checks compared 273 tables after edits.
 
 [40 new wordings](research/purpose/TRANSFER.md) · [40 operator combinations](research/purpose/CROSSED.md)
 

@@ -2,6 +2,8 @@
 
 [실험 계획](PROTOCOL.md) · [본평가와 별도 검증](RESULTS.md) · [자유 요청의 한계](OPEN.md) · [공책 실험](NOTEBOOK.md) · [검색 및 음성 실험](RESEARCH.md) · [실행 명세](../../docs/outline.md) · [모델의 직접 생성](DECODER.md) · [5개 형식 비교](../comparison/FIVE.md)
 
+[Third wording set](TRANSFER.md) · [Composed operations](CROSSED.md) · [Compact decoder](IMPLICIT.md)
+
 ## What was timed
 
 Each WAV was played in real time on a new page, through the same microphone adapter as the local demo. A scripted operator watched the generated surface, used its displayed identifiers and input types to enter values and pressed enabled buttons. A result had to survive final recognition. The first preserved action sequence sets the time. A negative time means the browser had already completed those actions while the recording was still playing. It does not mean a person could perform the actions this quickly.
@@ -19,6 +21,8 @@ python3 research/purpose/paper.py --check
 node research/purpose/report.js --check
 node research/purpose/size.js --check
 node research/purpose/boundaries.js
+node research/purpose/cross-report.js
+node research/purpose/attributes.js
 node research/purpose/combinations.js
 node research/purpose/names.js
 node research/purpose/diagnose.js
@@ -38,6 +42,7 @@ Install Chromium with `npx playwright install chromium` or set `CHROMIUM_PATH` t
 
 ```sh
 node tests/purpose-browser.js
+node tests/cross-browser.js
 node tests/outline-browser.js
 node tests/open-browser.js
 node tests/listen-browser.js
@@ -54,7 +59,7 @@ export MODELS=/absolute/path/to/models
 export PYTHON=/absolute/path/to/speech-environment/bin/python
 export TTS_PYTHON=/absolute/path/to/synthesis-environment/bin/python
 export TTS_PYTHONPATH=
-CANDIDATE=82fbfe665a81c224e39d917413c192bb62657606 bash research/purpose/reproduce.sh
+CANDIDATE=ebe850ab20bc580d776b66071c077f01b7dd99c8 bash research/purpose/reproduce.sh
 ```
 
 This requires the baseline and candidate Git objects. It synthesizes once per corpus and runs one paired comparison in a fresh temporary directory. The two builds are extracted from Git archives with a shared driver. [trial.sh](trial.sh) refuses to overwrite results. Reruns are new measurements. The new report is mechanical and does not import post-run manual exclusions. The [additional negative check](inspection.js) flags attempts to use a generic memo as a day or time input. The raw automatic outcomes in the logs and the original scorer are unchanged. Different devices, software builds or initial audio alignment can change both timing and text. Inspect all output, including early failures. To reproduce the preregistration history, see the specific revisions in [PROTOCOL.md](PROTOCOL.md) and the adjacent `.rev` files in [results](../results/purpose).

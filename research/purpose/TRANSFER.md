@@ -27,3 +27,18 @@ An independent new draw uses a random seed. The published seed and completion hi
 ## Frozen third candidate
 
 Use `ebe850ab20bc580d776b66071c077f01b7dd99c8` for both the third draw and the separate [operator challenge](CROSSED.md). All 81 developer sources in file order, including failures, have SHA-256 `6226d83b72daa55612305ea68edc7c9a048af65e6fe23f1c75f6e51c8794fb78`. The same package compatibility probe passed on all 7,518 observations. The earlier two sets are now development material. Changes since the previous freeze include volume-aware endpoint handling, clause-level roles, composition of measurements and aggregation, period filters, observed dates, and type inference from suffixes. Neither the third wording nor the assignment of operators has been inspected. Do not inspect the baseline output until all four conditions and the separate regression have finished.
+
+## Results at `ebe850a`
+
+All 40 accepted sentences were new after normalization. The baseline was `ba62183`. The first two studies had already covered 80 of the 81 possible briefs. These figures measure a new way to phrase a largely familiar goal.
+
+| Condition | By speech end | By +250 ms | By +2 s | Separate text |
+| --- | ---: | ---: | ---: | ---: |
+| v0.6 | 5 | 5 | 5 | 8 |
+| Candidate | 27 | 27 | 27 | 29 |
+
+The automatic checks passed 29 spoken requests. Review removed two. One passenger **per trip** had been assigned to total passengers, and a request about previous duplicate chores produced only a prevention rule. Text passed 33 automatic checks. It also lost an activity labeled as a place and an ambiguous daily reading quantity set to 20 pages. We excluded that same daily quantity from the baseline. See [the recorded exclusions](../results/purpose/studies.json) and [case-level timings](RESULTS.md#새-표현--ebe850a).
+
+Among the 27 spoken successes there were 27 distinct syntactic structures. Two were absent from the 50 structures generated on the 81 development requests. This does not show that the system learned two new algorithms. All 27 working edits were retained before speech end. The median final transcript arrived 1,780.5 ms after speech end. If we counted only final transcripts and ignored planning costs, one could have arrived in time for at most 31 of the 40 two-second deadlines.
+
+The first legacy run was interrupted when the host disconnected. It had no completed report. The entire 16-recording run was restarted at the same commit without changing the code or inspecting the new results. Its 14 timely successes miss the 15-case regression floor. A ribbon request ended mid-phrase and a walking question lost its context. The 20-case gate passed, the 32-case gate failed. The full report retains all three sets, including the older retest.

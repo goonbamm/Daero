@@ -9,6 +9,7 @@ from pathlib import Path
 from random import Random
 
 from draw import draw
+from transfer import briefs
 from write_cases import read_lines, validate
 
 HERE = Path(__file__).resolve().parent
@@ -22,7 +23,8 @@ def main():
     base=args.dir
     seed=int((base / "seed").read_text())
     index = draw(seed)
-    files=["seed","open.jsonl"]
+    index['third'] = briefs(int((base / "third.seed").read_text()))
+    files=["seed","open.jsonl","third.seed"]
     counts=[]
     for key,cases in index.items():
         assert read_lines(base / (key + ".briefs")) == cases
