@@ -218,6 +218,25 @@ function consumption(s) {
   )
 }
 
+// Build a quantity from the outside in. This same product can be
+// displayed as a total, divided among recipients or used as stock.
+function groupedAmount(field, outer, inner, whole) {
+  const countLabel = (unit) => (unit === '명' ? '인원' : unit === '일' ? '일수' : unit + '_수')
+  let amount = field(countLabel(outer[0]), 4)
+  for (const [i, unit] of outer.entries()) {
+    const next = outer[i + 1]
+    amount +=
+      '*' +
+      field(
+        (unit === '명' ? '인' : unit === '일' ? '하루' : unit) + '당_' + (next ?? inner),
+        3,
+        true,
+        !!next || whole
+      )
+  }
+  return amount
+}
+
 function plan(s) {
   const target = s.match(ask)?.[1]
   const scopes = [...new Set(Array.from(s.matchAll(per), (m) => m[1] ?? m[2]))]
@@ -226,7 +245,10 @@ function plan(s) {
       s
     )
   const people =
-    ratePerson || /인원|사람|인수|학생|아이들|친구|손님|참가|참석|직원|명씩|단체/.test(s)
+    ratePerson ||
+    /인원|사람|인수|학생|아이들|친구|손님|참가|참석|직원|명씩|단체|회원|동료|어린이|한명이|일행|각자|모두에게/.test(
+      s
+    )
   const group = s
     .match(
       /모둠|학급|그룹|팀|조(?!각|금|립|합|건|절|리|명)|교대|테이블|객실|가구|가정|한반|반당|반수|몇반|몇방/
@@ -239,15 +261,18 @@ function plan(s) {
   const distribute = /배분|분배|나눠|나누|나눌|나눴|분할|배정|똑같|균등|공평/.test(s)
   const pack = /포장|담으|담을|담아|담기|담는|싣|실으|실을|채우|묶어|묶으|묶을|들어가/.test(s)
   const produce = /만들|만드|생산|제작|자르|자를|재단|뽑을|구울|조립|인쇄/.test(s)
-  const need = /필요|준비|사야|구입|주문|구매|예약|빌려|대여|최소|충분|모두담|전부담/.test(s)
+  const need =
+    /필요|준비|사야|사면|살까|구입|주문|구매|예약|빌려|대여|최소|충분|모두담|전부담/.test(s)
   const complete = /최대|완성|온전|가득|꽉|채울|가능|할수|만들수|나오|나올|쓸수|먹을수|줄수/.test(s)
   const remainder = /나머지|남는|남을|남나|남아|남지|남고|남니|남게|잔량|여분|모자|부족/.test(s)
   const total = /총|전체|모두합|전부합|합계|다합|다해서|합치/.test(s)
   const byUnit = /몇[가-힣]{1,3}씩|얼마씩|얼마나씩|각자얼마|한명몫|한사람몫/.test(s)
   const askGroup =
+    !byUnit &&
     target &&
     (target === group ||
-      (target === box && (!total || need || rate.includes(target))) ||
+      (packageName.test(target) && need) ||
+      (target === box && (!total || scopes.includes(target))) ||
       (transport && target === '대'))
   const each = ratePerson || /씩|개수만큼/.test(s)
   const periodic = /며칠|몇일|하루|매일|날마다/.test(s)
@@ -255,6 +280,7 @@ function plan(s) {
   const rate = scopes.filter((u) => !['명', '사람'].includes(u))
   if (
     !target &&
+    !(distribute && remainder) &&
     !/얼마|며칠|나머지|남는|부족|계산|합계|총량|총수량|총개수|필요한수|필요량|최대수량|총인원/.test(
       s
     )
@@ -262,19 +288,23 @@ function plan(s) {
     return null
   if (rate.length > 2 || (rate.length > 1 && ratePerson)) return null
   const countedPeople = seats || (group && !each && people) || target === '명'
-  const pieces = s
-    .match(/조각|인분|마리|켤레|송이|페이지|장씩|권씩|병씩|개씩|알씩|잔씩|벌씩|대씩|매씩|명씩/)?.[0]
-    .replace('씩', '')
+  const pieces = s.match(
+    /조각|인분|마리|켤레|송이|페이지|(?:장|권|병|개|알|잔|벌|대|매|명|자루|캔|팩)(?=씩|수량|개수)/
+  )?.[0]
   const item = pieces ?? (countedPeople ? '명' : /피자/.test(s) ? '조각' : '개')
   const reserved = /따로|빼고|제외|남겨|남기고|예비로|덜어/.test(s)
-  const stock = /이미|사둔|사놓|사둬|샀|보유|가지고있|남아있|남은재고|기존|현재재고|있는것/.test(s)
-  const extra = /여유분|여분|예비분|추가분|여유있게/.test(s)
+  const stock =
+    /이미|사둔|사놓|사둬|샀|보유|가지고있|남아있|남은수량|기존|재고|있는것|갖고있|남은거|남은것|미리산|있는분량/.test(
+      s
+    )
+  const extra = /여유분|여분|예비분|추가분|여유있게|넉넉하게|비상용|여유수량|예비로/.test(s)
 
   // A supply is exhausted only after whole days / runs / servings.
   const days = /며칠|몇일/.test(s) && /먹|소비|소모|쓸|쓰|사용|버틸|가능|지속/.test(s)
   const capacity =
     days ||
     (!need &&
+      !(distribute && (byUnit || remainder)) &&
       (produce || complete) &&
       (mass || pack || box || group || /재료|부품|수량|보유|재고/.test(s)))
   const coverage =
@@ -292,7 +322,8 @@ function plan(s) {
           ? '대'
           : group
         : (target ?? (transport ? '대' : (group ?? box ?? '개')))
-    const consumer = !seats && !group && people && (each || need || days) && target !== '명'
+    const consumer =
+      !seats && !group && people && (each || need || days || distribute) && target !== '명'
     // Leave plain single-step packaging and material requests to the
     // original arithmetic planner. Multiple ingredients use capacities().
     if (produce && /(?:과|와|하고|랑|및).{1,10}(?:으로|가지고|있어)/.test(s)) return null
@@ -309,12 +340,24 @@ function plan(s) {
       /상자|박스|묶음|봉지|포대|원단|옷감|밀가루|반죽|목재|리본/.test(s)
     )
       return null
+    const discrete = /개수|낱개|병수|캔수|장수|자루수/.test(s)
+    const counted = /병수/.test(s)
+      ? '병'
+      : /캔수/.test(s)
+        ? '캔'
+        : /장수/.test(s)
+          ? '장'
+          : /자루수/.test(s)
+            ? '자루'
+            : '개'
     const inner =
       seats || (group && people)
         ? '명'
         : pieces && pieces !== outer
           ? pieces
-          : (mass ?? (item === outer ? '개' : item))
+          : discrete
+            ? counted
+            : (mass ?? (item === outer ? '개' : item))
     const whole = inner !== mass
     const { field, show, finish, checks } = calculator(capacity ? 'capacity' : 'coverage')
     const quantity = (name, value, positive = false) =>
@@ -323,22 +366,30 @@ function plan(s) {
     let amount = demand
       ? field('인원', 12) + '*' + quantity('인당_필요량', 2, true)
       : quantity(capacity ? '보유량' : '전체', 25)
-    if (extra && !reserved && !capacity) amount += '+' + quantity('여유분', 2)
-    if (reserved && !(stock && !capacity)) {
+    // Extra demand is a single addition. Existing stock is subtracted
+    // before rounding, even if it already covers the entire request.
+    if (extra && !capacity) amount += '+' + quantity('여유분', 2)
+    if (reserved && (capacity || (!extra && !stock))) {
       const reserve = quantity('제외할_분량', 2)
       checks.push(amount + '>=' + reserve)
       amount += '-' + reserve
     }
-    if (stock && !capacity) amount = 'max(0,' + amount + '-' + quantity('이미_있는_수량', 3) + ')'
+    const gross = amount
+    let existing
+    if (stock && !capacity) {
+      existing = quantity('이미_있는_수량', 3)
+      amount = 'max(0,' + gross + '-' + existing + ')'
+    }
     let size = quantity((days ? '하루' : outer) + '당_' + (capacity ? '사용량' : '용량'), 6, true)
     if (consumer && capacity) size += '*' + field('인원', 3, true)
     const count = batches(amount, size, whole, capacity)
-    if (demand) show('필요량 · ' + inner, amount)
+    if (demand || existing) show('총 필요량 · ' + inner, gross)
+    if (existing) show('추가 필요량 · ' + inner, amount)
     show((capacity ? '최대 수량' : '필요 수량') + ' · ' + outer, count)
     const used = count + '*' + size
     show(
-      (capacity ? '남는 양' : seats ? '빈자리' : '여유 용량') + ' · ' + inner,
-      capacity ? amount + '-' + used : used + '-(' + amount + ')'
+      (capacity || existing ? '남는 양' : seats ? '빈자리' : '여유 용량') + ' · ' + inner,
+      capacity ? amount + '-' + used : used + (existing ? '+' + existing : '') + '-(' + gross + ')'
     )
     return finish(
       capacity ? '온전히 채울 수 있는 단위만 계산' : '전체를 담도록 올림 · 마지막 단위의 여유 포함'
@@ -354,11 +405,20 @@ function plan(s) {
     (byUnit || remainder || !need) &&
     (people || group || box || byUnit)
   ) {
-    const recipient = group ?? (people ? '명' : (rate[0] ?? box ?? '명'))
+    const contents = rate.filter((unit) => packageName.test(unit) && unit !== target)
+    const recipient =
+      group ??
+      (people || (contents.length && /전부|모두|모아|합쳐|나눠주/.test(s))
+        ? '명'
+        : (rate[0] ?? box ?? '명'))
     const inner = target ?? pieces ?? (countedPeople ? '명' : (mass ?? item))
     const whole = inner !== mass
     const { field, show, finish, checks } = calculator('share')
-    let amount = field('전체_' + inner, 23, false, whole)
+    const source = contents.filter((unit) => unit !== recipient && unit !== inner)
+    let amount = source.length
+      ? groupedAmount(field, source, inner, whole)
+      : field('전체_' + inner, 23, false, whole)
+    if (source.length) show('전체 수량 · ' + inner, amount)
     if (reserved) {
       const reserve = field('제외할_분량_' + inner, 3, false, whole)
       checks.push(amount + '>=' + reserve)
@@ -372,7 +432,10 @@ function plan(s) {
       whole ? 'floor(' + share + ')' : share
     )
     if (whole) show('남는 수량 · ' + inner, amount + '%' + n)
-    return finish(whole ? '같은 개수씩 나누고 나머지는 따로 표시' : '같은 단위로 균등하게 분배')
+    const note = source.length ? '포장별 수량을 합산 · ' : ''
+    return finish(
+      note + (whole ? '같은 개수씩 나누고 나머지는 따로 표시' : '같은 단위로 균등하게 분배')
+    )
   }
 
   // Compose repeated scopes such as class × students × handouts.
@@ -391,19 +454,7 @@ function plan(s) {
   if (!outer.length || outer.length > 2 || outer.includes(inner)) return null
   const whole = inner !== mass
   const { field, show, finish } = calculator('total')
-  const countLabel = (unit) => (unit === '명' ? '인원' : unit === '일' ? '일수' : unit + '_수')
-  let amount = field(countLabel(outer[0]), 4)
-  for (const [i, unit] of outer.entries()) {
-    const next = outer[i + 1]
-    amount +=
-      '*' +
-      field(
-        (unit === '명' ? '인' : unit === '일' ? '하루' : unit) + '당_' + (next ?? inner),
-        3,
-        true,
-        !!next || whole
-      )
-  }
+  let amount = groupedAmount(field, outer, inner, whole)
   if (extra) amount += '+' + field('여유분_' + inner, 2, false, whole)
   show((need ? '총 필요량' : '합계') + ' · ' + inner, amount)
   if (stock || (remainder && !extra)) {
@@ -421,7 +472,7 @@ export function inferBatches(text) {
     .replace(/[\s,.!?。]/g, '')
     .replace(/갯수/g, '개수')
   if (
-    /[\d%₩$=<>{}[\]\x00-\x1f]|기록|순위|평균|비교|확률|가격|금액|이익|요금|정산|매출|예산|비용|단가|할인|원씩|원짜리|몇원|수수료|퍼센트|비율|농도|연비|전력|부피|넓이|가로|세로|면적|거리|속도|몇시간|몇분|몇초|기한|목표|달성|입력|목록|명단|당번|돌아가|랜덤|무작위|투표|순서|시간표|말고|하지마|취소|삭제|지우|알림|서로다른|각각다른/.test(
+    /[\d%₩$=<>{}[\]\x00-\x1f]|기록|순위|평균|비교|확률|가격|금액|이익|요금|정산|매출|예산|비용|단가|할인|원씩|원짜리|몇원|수수료|퍼센트|비율|농도|연비|전력|부피|넓이|가로|세로|면적|거리|속도|몇시간|몇분|몇초|기한|목표|달성|입력|목록|명단|당번|돌아가며|돌아가면서|랜덤|무작위|투표|순서|시간표|말고|하지마|취소|삭제|지우|알림|서로다른|각각다른/.test(
       s
     )
   )
@@ -430,6 +481,7 @@ export function inferBatches(text) {
   const unbound = text
     .toLowerCase()
     .replace(singular, ' ')
+    .replace(/한\s*(?:명|사람)(?:이|은|는|에게)\s*(?=몇|얼마)/g, ' ')
     .replace(/한\s*끼(?:니)?\s*(?=에|당|마다|기준)/g, ' ')
   if (amount.test(unbound) || quantities(unbound).length) return null
   if (

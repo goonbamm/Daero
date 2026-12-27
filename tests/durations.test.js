@@ -106,3 +106,48 @@ test('daily time goals can include completed hours and a partial final day', () 
   left([8, 9, 45], 0, /일$/)
   scenario('시작부터 끝까지 걸린 시간이 몇 분인지 궁금해')([23.5, 1], 90, /분$/)
 })
+
+test('separate parts of a day are independently editable before the target arrives', () => {
+  const early = '아침이랑 저녁에 산책한 시간이'
+  const full = early + ' 다 합쳐서 몇 분이지?'
+  const fields = (s) => inferDurations(s).lines.filter((line) => line.startsWith('num '))
+  assert.deepEqual(fields(early), fields(full))
+  const walk = scenario(full)
+  walk([25, 40], 65, /분$/)
+  walk([0, 10], 10, /분$/)
+  walk([-5, 15], '—', /분$/)
+  scenario('오전 점심 저녁 독서 시간을 합치면 총 몇 시간일까')([15, 25, 50], 1.5, /시간$/)
+  scenario('매일 아침과 저녁에 운동하면 일주일 합쳐 몇 분인지 알고 싶어')([10, 20], 210, /분$/)
+})
+
+test('changeover applies between jobs and fixed preparation is charged once', () => {
+  const early = '여러 판을 차례로 구울 때 판마다 굽는 시간'
+  const withGaps = early + '이랑 판을 바꾸는 시간까지 다 합쳐 몇 분 걸릴까'
+  scenario(early)([3, 12], 36, /분$/)
+  for (const goal of [withGaps, withGaps.replace('판을 바꾸는', '반을 바꾸는')]) {
+    const bake = scenario(goal)
+    bake([4, 12, 3], 57, /분$/)
+    bake([1, 12, 5], 12, /분$/)
+    bake([4, 12, -1], '—', /분$/)
+  }
+  scenario('예열 뒤 여러 배치를 처리하고 배치 사이에 냉각할 때 총 몇 분 걸려')(
+    [5, 7, 10, 2],
+    53,
+    /분$/
+  )
+  scenario('한정된 시간에 트레이 교체까지 몇 판 구울 수 있나')([44, 10, 2], 3, /판$/)
+})
+
+test('remaining repetitions include only gaps between unfinished units', () => {
+  const remaining = scenario('이미 마친 세트가 있는데 쉬는 시간까지 남은 운동 시간은 총 몇 분일까')
+  remaining([5, 10, 2, 3], 36, /남은/)
+  remaining([5, 10, 5, 2], 0, /남은/)
+  remaining([5, 10, 6, 2], '—', /남은/)
+  for (const text of [
+    '아침부터 저녁까지 몇 시간이야',
+    '오전과 오후 운동 시간의 차이',
+    '오전과 밤에 운동한 시간을 기록할래',
+    '세 판을 구우면 총 시간이 몇 분이지',
+  ])
+    assert.equal(inferDurations(text), null, text)
+})

@@ -52,7 +52,14 @@ function commission(s, b, amount, sign) {
 function markedDown(s, b, amount) {
   // A fixed voucher is one reduction, even when called a 할인 쿠폰.
   // Only stack it with a rate when there is separate percentage evidence.
-  const rateVoucher = /정률쿠폰|퍼센트쿠폰|할인[율률]쿠폰/.test(s)
+  const rateVoucher = /정률쿠폰|퍼센트쿠폰|할인[율률]쿠폰|쿠폰(?:으로|은|이)?(?:몇)?퍼센트/.test(s)
+  const repeated =
+    /(?:퍼센트|할인[율률]).*(?:퍼센트|할인[율률])|할인.*(?:또|추가로|한번더).*할인/.test(s)
+  if (repeated && (rateVoucher || !coupon.test(s))) {
+    const first = b.rate(rateVoucher ? '쿠폰_할인율' : '첫_할인율', 20)
+    const second = b.rate(/카드/.test(s) ? '카드_할인율' : '추가_할인율', 10)
+    return amount + '*(1-' + first + ')*(1-' + second + ')'
+  }
   const hasRate = /할인[율률]|퍼센트할인|할인후|할인하고|세일/.test(s)
   if (rateVoucher || (discount.test(s) && (!coupon.test(s) || hasRate))) {
     amount += '*(1-' + b.rate('할인율', 20) + ')'
@@ -451,7 +458,10 @@ function checkout(s, b) {
   const prices = /단가|개당|장당|권당|수량|개수|갯수|한개가격|하나에|하나당|한개에/.test(s)
   const deposit = /계약금|선금|예약금|선납금|선불금|보증금/.test(s)
   const share = split.test(s)
-  const steps = /연속|중복|추가할인|또할인|한번더|이중/.test(s)
+  const steps =
+    /연속|중복|추가할인|또할인|한번더|이중|(?:퍼센트|할인[율률]).*(?:퍼센트|할인[율률])|할인.*(?:또|추가로|한번더).*할인/.test(
+      s
+    )
   const extra = fee.test(s) || tax.test(s) || /팁/.test(s)
   if (
     vat &&
@@ -569,7 +579,7 @@ export function inferMoney(text) {
     if (cost) return cost
   }
   if (
-    !/얼마|계산|구하|구해|알고|궁금|보여|알려|받을|받나|내야|남을|실수령|총액|총비용|총매출|합쳐|합산|다합|모두합|총합|이익|순익|마진[률율]|수익[률율]|잔금/.test(
+    !/얼마|최종가격|결제금액|계산|구하|구해|알고|궁금|보여|알려|받을|받나|내야|남을|실수령|총액|총비용|총매출|합쳐|합산|다합|모두합|총합|이익|순익|마진[률율]|수익[률율]|잔금/.test(
       s
     )
   )

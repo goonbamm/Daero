@@ -41,7 +41,7 @@ function test(goal) {
   return shown.length ? 'pass' : 'calculation'
 }
 
-for (const file of ['retired', 'second', 'third', 'fourth']) {
+for (const file of ['retired', 'second', 'third', 'fourth', 'fifth']) {
   const goals = readFileSync(new URL(file + '.jsonl', import.meta.url), 'utf8')
     .trim()
     .split('\n')

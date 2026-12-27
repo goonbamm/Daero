@@ -139,7 +139,8 @@ function allocation(s) {
   if (!count || /가로|세로|지름|둘레|넓이|면적|최소판매|본전|승률|남았/.test(s)) return null
   if (!material && !budget && !packageUnit) return null
   if (material && /(?:과|와|하고|랑|및|,).{1,10}(?:으로|가지고|있어)/.test(s)) return null
-  const whole = /최대|만들|제작|모자|자를|자르|살수|구입|살까|가능|뽑|만드/.test(s)
+  const fullPacks = packageUnit && /꽉|가득|온전|빈틈없이|완전히|남김없이채|채울수|채우면몇/.test(s)
+  const whole = fullPacks || /최대|만들|제작|모자|자를|자르|살수|구입|살까|가능|뽑|만드/.test(s)
   const cover = !whole && packageUnit && /필요|담|나누|포장|주문|구매/.test(s)
   if (!whole && !cover && !budget) return null
   const { input, fraction, show, guards } = calculation(cover ? 'coverage' : 'capacity')
@@ -154,8 +155,12 @@ function allocation(s) {
           : '개'
   const item = s.match(/몇(벌|명|장|회|인분|세트|잔|권|대|조각)/)?.[1] ?? '개'
   const box = s.match(/몇(상자|봉지|박스|병|묶음|포대|통)/)?.[1] ?? '상자'
-  const part = cover ? box : item
-  const label = budget ? '예산' : cover ? '전체_수량' : '보유_' + (unit === 'm' ? '길이' : '재료량')
+  const part = cover || fullPacks ? box : item
+  const label = budget
+    ? '예산'
+    : cover || fullPacks
+      ? '전체_수량'
+      : '보유_' + (unit === 'm' ? '길이' : '재료량')
   let available = input(label + '_' + unit, budget ? 30000 : 20)
   const extra = s.match(/배송비|교통비|기본료|입장료|고정비|택배비/)?.[0]
   if (budget && extra) {
@@ -164,7 +169,7 @@ function allocation(s) {
     available += '-' + fee
   }
   const per = input(
-    part + '당_' + (budget ? '가격' : cover ? '용량' : '소모량') + '_' + unit,
+    part + '당_' + (budget ? '가격' : cover || fullPacks ? '용량' : '소모량') + '_' + unit,
     budget ? 2000 : 3
   )
   return show(
@@ -197,6 +202,19 @@ const unitCharges = [
 // Invert a total once the question selects a unit instead of a total.
 // Separate fixed costs first, then distribute only the billable amount.
 function unitPrice(s) {
+  // An advertised number of uses is a divisor, not a request for a counter.
+  if (
+    /횟수|몇번|몇회/.test(s) &&
+    /회당|한번당|할때마다|쓸때마다|사용가능|한번에|한번쓸|매번|사용할때/.test(s) &&
+    /금액|비용|가격|요금|얼마꼴|구입비|회비|값이/.test(s) &&
+    !/기간|개월|추가비|손익|시간당|비교|어느|총얼마|남은|얼마나쓸/.test(s)
+  ) {
+    const { input, fraction, show, guards } = calculation('unitPrice')
+    const price = input('전체_가격_원', 20000)
+    const times = input('사용_횟수', 50, '>0')
+    guards.add('floor(' + times + ')==' + times)
+    return show('회당 비용 · 원', fraction(price, times), '매번 같은 양을 사용하는 경우')
+  }
   if (/수익|이익|마진|무료|어느|제일|기름|연비|분배|환율|할인|전력|시간당|시급|세금|고정비/.test(s))
     return null
   const unit = s.match(

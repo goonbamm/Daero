@@ -106,3 +106,12 @@ test('dimensions survive scale changes and distinguish right diagonals from area
   assert.equal(area.read('면적_m²'), 44)
   assert.equal(inferGeometry('직사각형의 가로는 센티미터, 세로는 미터로 재면 대각선은?'), null)
 })
+
+test('center two arbitrary widths, measuring the allowance on each side', () => {
+  const vm = createMachine(
+    source('액자랑 사진 폭을 센티미터로 재고 가운데 맞추면 양쪽 여백이 얼마야?')
+  )
+  assert.ok(vm.set('액자_폭_cm', 60))
+  assert.ok(vm.set('사진_폭_cm', 48))
+  assert.equal(vm.read('한쪽_길이_cm'), 6)
+})

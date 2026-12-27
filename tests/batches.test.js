@@ -120,3 +120,45 @@ test('recurring consumption rounds only after combining the full daily rate', ()
   ])
     assert.equal(inferBatches(request), null, request)
 })
+
+test('pool the contents of equal groups before dividing among people or teams', () => {
+  const fruit = calculator(
+    '상자마다 같은 개수의 귤을 담았어. 모아서 친구들한테 나누면 몇 개가 남아?',
+    'share'
+  )
+  assert.equal(fruit({ 상자_수: 5, 상자당_개: 7, 인원: 6 }, /남는/), 5)
+  assert.equal(fruit({}, /한 명당/), 5)
+  assert.equal(fruit({ 상자당_개: 8 }, /전체 수량/), 40)
+  assert.equal(fruit({ 상자_수: 0 }, /남는/), 0)
+  assert.equal(fruit({ 상자_수: 2.5 }, /한 명당/), '—')
+  const teams = calculator('한 묶음에 들어 있는 종이를 전부 팀별로 나누면 몇 장씩 돌아가?', 'share')
+  assert.equal(teams({ 묶음_수: 4, 묶음당_장: 25, 팀_수: 3 }, /팀당/), 33)
+  const candy = calculator(
+    '상자당 봉지 수와 봉지당 개수를 알아. 사탕을 다 모아서 학생들에게 나눠 주면 몇 개씩 돌아가?',
+    'share'
+  )
+  assert.equal(candy({ 상자_수: 3, 상자당_봉지: 5, 봉지당_개: 7, 인원: 8 }, /한 명당/), 13)
+  assert.equal(candy({}, /남는/), 1)
+})
+
+test('order whole packages for the shortfall after adding reserves and deducting stock', () => {
+  const calculatorForOrder = calculator(
+    '학생 한 명당 필요량에 여유분까지 더하고 재고를 빼면 문구를 몇 박스 더 사야 해?',
+    'coverage'
+  )
+  const entries = {
+    인원: 8,
+    인당_필요량_개: 3,
+    여유분_개: 5,
+    이미_있는_수량_개: 7,
+    박스당_용량_개: 10,
+  }
+  assert.equal(calculatorForOrder(entries, /총 필요량/), 29)
+  assert.equal(calculatorForOrder({}, /추가 필요량/), 22)
+  assert.equal(calculatorForOrder({}, /필요 수량/), 3)
+  assert.equal(calculatorForOrder({}, /남는/), 8)
+  assert.equal(calculatorForOrder({ 이미_있는_수량_개: 30 }, /필요 수량/), 0)
+  assert.equal(calculatorForOrder({}, /남는/), 1)
+  assert.equal(calculatorForOrder({ 여유분_개: -1 }, /필요 수량/), '—')
+  assert.equal(calculatorForOrder({ 여유분_개: 0, 박스당_용량_개: 0 }, /필요 수량/), '—')
+})

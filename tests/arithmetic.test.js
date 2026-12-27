@@ -127,3 +127,18 @@ test('infer a range, an updating mean and a two-outcome percentage', () => {
   const share = solve('승패로 승률을 구할래', 'share')
   share({ 이긴_경기수: 6, 진_경기수: 2 }, /승률/, 75)
 })
+
+test('choose the operational rounding direction and handle repeated adjustments', () => {
+  const full = solve('사탕을 몇 봉지나 꽉 채울 수 있나?', 'capacity')
+  full({ 전체_수량_개: 13, 봉지당_용량_개: 6 }, /봉지/, 2)
+  const cost = solve('이용권 가격이랑 사용 가능 횟수로 회당 비용을 알고 싶어', 'unitPrice')
+  cost({ 전체_가격_원: 13000, 사용_횟수: 4 }, /회당/, 3250)
+  const double = designGoal(
+    '쿠폰으로 몇 퍼센트 할인받고 카드로 또 몇 퍼센트 할인받으면 최종 가격은?'
+  )
+  const vm = createMachine(double.source)
+  vm.set('정가_원', 20000)
+  vm.set('쿠폰_할인율', 30)
+  vm.set('카드_할인율', 5)
+  assert.equal(vm.view.find((x) => x.kind === 'show').value, 13300)
+})

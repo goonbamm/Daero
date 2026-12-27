@@ -70,6 +70,35 @@ export function inferGeometry(text) {
     )
   )
     return null
+  // Centered material leaves the same allowance on the two sides.
+  // Derive the dimension from the noun and the direction from the verb.
+  if (
+    /가운데|중앙|중심|양옆|양쪽/.test(s) &&
+    /양옆|양쪽|좌우|위아래|한쪽|양끝/.test(s) &&
+    /남|여유|나와|나오|튀어나|남을|남는|여백|덮|모자라|간격/.test(s) &&
+    /폭|너비|가로|길이|높이|세로/.test(s) &&
+    !/면적|가격|요금|배수|원형|간격마다|여러개/.test(s) &&
+    !quantities(text).length
+  ) {
+    const span = /높이|세로|위아래/.test(s) ? '높이' : /길이/.test(s) ? '길이' : '폭'
+    const names = s.match(
+      /([가-힣]{2,7}?)(?:이랑|랑|과|와|하고)([가-힣]{2,7}?)(?:의|을|를|은|는|가로|폭|너비|길이|높이|세로)/
+    )
+    const pair = names && names[1] !== names[2] ? names.slice(1) : ['기준', '비교']
+    const inputs = pair.map((name, i) => ({
+      label: name + '_' + span + '_' + metric,
+      suggested: i ? 120 : 100,
+    }))
+    const from = '한쪽_길이_' + metric
+    const base = {
+      inputs,
+      formula: 'abs(' + inputs[0].label + '-' + inputs[1].label + ')/2',
+      checks: [],
+      note: '중심을 맞춰 양옆에 같은 길이 · 두 치수 차이의 절반',
+    }
+    const lines = rates({ edges: [], from, to: from, base, ko: true, bindings: new Set() })
+    return { lines, cues: ['geometry:center', 'ask:' + from], confidence: 0.89 }
+  }
   const words = s.match(forms) ?? []
   if (!words.length && /(?:^|\s)원의\s*(?:넓이|면적|둘레)/.test(text)) words.push('원형')
   const hasSides = /가로/.test(s) && /세로/.test(s)

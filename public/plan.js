@@ -273,7 +273,7 @@ export function plan(input, previous = [], recipes = presets, interim = false) {
     known[0].type === 'counter' &&
     !recipes.has(normalizeAlias(input)) &&
     !/카운터|카운팅|계수기/.test(input) &&
-    /평균|왕복|거리|소요|단가|이동|입장료|총량/.test(input)
+    /평균|왕복|거리|소요|단가|이동|입장료|총량|가격|비용|요금|값이|얼마꼴/.test(input)
   ) {
     const calculation = proposeGoal(input, interim)
     if (
