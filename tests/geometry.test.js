@@ -148,3 +148,58 @@ test('distance along a slope derives from its horizontal and vertical projection
     assert.equal(ladder.read('빗변_m'), 13)
   }
 })
+
+test('use area and one base length to recover a height, or report area and perimeter together', () => {
+  const sheet = createMachine(source('직사각형의 넓이가 몇 제곱센티인지 알고 가로를 알아'))
+  sheet.set('면적_cm²', 105)
+  sheet.set('가로_cm', 14)
+  assert.equal(sheet.read('세로_cm'), 7.5)
+  const triangle = createMachine(source('삼각형의 면적과 높이를 알면 밑변은?'))
+  triangle.set('면적_m²', 42)
+  triangle.set('높이_m', 7)
+  assert.equal(triangle.read('밑변_m'), 12)
+  const both = createMachine(source('직사각형 둘레와 넓이를 센티로'))
+  both.set('가로_cm', 11)
+  both.set('세로_cm', 6)
+  assert.equal(both.read('둘레_cm'), 34)
+  assert.equal(both.read('면적_cm²'), 66)
+})
+
+test('grade uses horizontal distance even if the hypotenuse is also available', () => {
+  const partial = createMachine(source('오르막의 수평 거리와 높이 차를 센티로 알아'))
+  partial.set('수평거리_cm', 24)
+  partial.set('높이_cm', 7)
+  const slope = partial.fork(
+    source('오르막의 수평 거리와 높이 차를 센티로 알아. 기울기가 몇 퍼센트야?'),
+    { sameTurn: true }
+  )
+  assert.equal(slope.read('빗변_cm'), 25)
+  assert.equal(slope.read('경사율_퍼센트'), 700 / 24)
+  assert.equal(inferGeometry('경사로의 높이와 수평 거리를 알아. 각도가 몇 도야?'), null)
+})
+
+test('diagonals, bases and heights have distinct roles on quadrilaterals', () => {
+  const kite = createMachine(source('마름모의 두 대각선을 센티로 쟀어'))
+  kite.set('긴_대각선_cm', 17)
+  kite.set('짧은_대각선_cm', 11)
+  assert.equal(kite.read('면적_cm²'), 93.5)
+  const p = createMachine(source('평행사변형의 밑변과 높이로 면적 구하기'))
+  p.set('밑변', 17)
+  p.set('높이', 11)
+  assert.equal(p.read('면적_m²'), 187)
+})
+
+test('compose lateral area and both bases or use a single spherical radius', () => {
+  const box = createMachine(source('직육면체의 겉넓이를 제곱센티로'))
+  box.set('가로_cm', 7)
+  box.set('세로_cm', 5)
+  box.set('높이_cm', 2)
+  assert.equal(box.read('면적_cm²'), 118)
+  const can = createMachine(source('원기둥의 지름과 높이를 알면 표면적은?'))
+  can.set('지름', 6)
+  can.set('높이', 8)
+  assert.ok(Math.abs(can.read('면적_m²') - 66 * Math.PI) < 1e-7)
+  const sphere = createMachine(source('구의 부피를 세제곱센티로'))
+  sphere.set('반지름_cm', 6)
+  assert.ok(Math.abs(sphere.read('부피_cm³') - 288 * Math.PI) < 1e-7)
+})

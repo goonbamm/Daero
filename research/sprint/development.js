@@ -51,6 +51,7 @@ for (const file of [
   'seventh',
   'eighth',
   'ninth',
+  'tenth',
 ]) {
   const goals = readFileSync(new URL(file + '.jsonl', import.meta.url), 'utf8')
     .trim()

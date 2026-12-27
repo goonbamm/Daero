@@ -11,6 +11,7 @@ import { inferBatches } from './batches.js'
 import { inferDurations } from './durations.js'
 import { inferMoney } from './money.js'
 import { inferGeometry } from './geometry.js'
+import { inferPartition } from './partition.js'
 import { inferActivity } from './activity.js'
 import { inferMotion } from './motion.js'
 import { inferIntensity } from './intensity.js'
@@ -20,6 +21,46 @@ import { inferArithmetic } from './arithmetic.js'
 // statistical path. The VM itself never has device or network capabilities.
 const exclude =
   /[=<>{}\x00-\x1f]|https?:|(?:앱|버튼|메뉴|기록|항목)을?\s*(?:지워|삭제)|슬라이더|필요\s*없|하지\s*마|알림|알람|메시지|문자\s*보내|전송|전화|송금|계좌|연동|날씨|실시간|자동으로\s*(?:가져|찾아|받아|보내)|\b(?:gps|alarm|remind|notify|send (?:a |an )?(?:text|message|email|payment|money)|transfer (?:money|cash)|checking account|savings account|credit score|weather|email|online|fetch|connect|live data|integrate|upload|download|text me|do not create|don't make|javascript|html|slider)\b/i
+
+// Korean homophones such as 재고 are actual inventory evidence in other
+// contexts. Repair only within explicit dimensional language and never
+// replace a numerical literal or modify the text of the stored request.
+function dimensionalReading(text) {
+  const words = text.replace(/\s/g, '')
+  if (
+    !/사각|삼각|가경|육면|원형|원통|기둥|름모|른모|원뿔|밑변|사다리|경사|칸막이|지름|가로|넓이|면적|두께|평행사변|정삼각|반원|세로/.test(
+      words
+    ) ||
+    !/미터|미타|센[티치트]|밀리|세로|새로|지름|[제재]곱|넓|면적|둘레|부피|경사|대각|높이|테두리|길이|단가|가격|비용|유량|시간당/.test(
+      words
+    )
+  )
+    return text
+  return text
+    .replace(
+      /(?:[재제째]\s*(?:고(?:프|베)?|곱|겁|곱프|업)|제고비)\s*(?=센[티치]|미[터타]|밀리)/g,
+      '제곱'
+    )
+    .replace(/센트(?=\s*(?:로|라는|짜리|나|씩))/g, '센티')
+    .replace(/미타/g, '미터')
+    .replace(/(?:겉|건)\s*(?:널비|너비|넓비|돌비|넓이)/g, '겉넓이')
+    .replace(/넓비|널비|널이|넒이|너비(?=\s*가\s*몇\s*제곱)/g, '넓이')
+    .replace(/가루(?=\s*(?:가|랑|와|는|를|길이|세로|새로))/g, '가로')
+    .replace(/새로(?=\s*(?:랑|가|를|길이|는|와))/g, '세로')
+    .replace(/마른\s*모|마름\s*모/g, '마름모')
+    .replace(/지름이?\s*(?:랑|와)\s*노피/g, '지름이랑 높이')
+    .replace(/세\s*재고(?=\s*미터)/g, '세제곱')
+    .replace(/노피|놉이/g, '높이')
+    .replace(/둘래|둘레길이/g, '둘레')
+    .replace(/당시\s*공비/g, '당 시공비')
+    .replace(/(?:세\s*)?[재제]\s*(?:고비|곱미|곱)\s*미터/g, (s) =>
+      s.startsWith('세') ? '세제곱미터' : '제곱미터'
+    )
+    .replace(/입방\s*미터/g, '세제곱미터')
+    .replace(/평방\s*미터/g, '제곱미터')
+    .replace(/제곱\s*미터\s*땅(?=\s*(?:가격|요금|단가|얼마|필요))/g, '제곱미터당')
+    .replace(/지름이?\s*(?:하고|이랑)\s*높이/g, '지름이랑 높이')
+}
 
 // Keep confident local features from different clauses. Scores are margins,
 // never presented as calibrated probabilities.
@@ -33,10 +74,14 @@ function infer(text, evidence = text, interim = false) {
         text
       )
     ) {
-      const activity = inferActivity(text)
-      if (activity) return activity
+      const measurement = dimensionalReading(text)
+      const spatial = inferPartition(measurement) ?? inferGeometry(measurement)
+      if (!spatial) {
+        const activity = inferActivity(text)
+        if (activity) return activity
+      }
       const solution =
-        inferGeometry(text) ??
+        spatial ??
         inferMotion(text) ??
         inferIntensity(text) ??
         inferMoney(text) ??
@@ -249,9 +294,9 @@ function anticipate(text) {
   // A pair of measurements is available before the predicate. Propose
   // the simplest editable quantity until there is evidence of a rate.
   if (
-    /직사각|정사각|삼각형|원형|원기둥|직육면체|사다리꼴|원통|원뿔/.test(s) &&
+    /직사각|정사각|삼각형|원형|원기둥|직육면체|사다리꼴|원통|원뿔|마름모|평행사변형/.test(s) &&
     /가로|높이|세로|지름|직경|한변|밑변|센티|미터|밀리/.test(s) &&
-    !/면적|넓이|[제재]곱|비용|가격|단가|요금|시간|당|몇|부피|리터|겉|대각|둘레|길이차|비교|제외|빼|넓혀|개수|공사|울타리|테두|채우|채울|펌프|유량|기록|도배|칠|원주|남아|얼마|필요|어떤/.test(
+    !/면적|넓이|[제재]곱|비용|가격|단가|요금|시간|당|몇(?:장|개|통|롤)|부피|리터|겉|대각|둘레|길이차|비교|제외|빼|넓혀|개수|공사|울타리|테두|채우|채울|펌프|유량|기록|도배|칠|원주|남아|얼마|필요|어떤/.test(
       s
     )
   ) {
@@ -261,6 +306,12 @@ function anticipate(text) {
       solid ? 'geometry:volume' : 'geometry:area',
     ])
   }
+  if (
+    /제곱미터당$|미터당(?:단|가|시공)?$/.test(s) &&
+    /시공|공사|가격|단가|주문|구매|사려|견적|깔려|붙이|둘러|두르|울타리/.test(s) &&
+    !/시간|무게|용량|몇개|몇장|페인트|킬로/.test(s)
+  )
+    candidates.push([text + ' 비용', 'geometry:'])
   // Two observations of a quantity in successive periods provide the
   // same input pair for an increase or decrease. Use signed change until
   // the last verb determines the sign convention.

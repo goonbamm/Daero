@@ -11,12 +11,12 @@ export function spatial({ s, dimension, inputs, formula, metric, remove, combine
   const exponent = ['', '', '²', '³'][order]
   const rateUnit = ['', '미터', '제곱미터', '세제곱미터'][order]
   const geometric =
-    /면적|넓이|제곱|평방|둘레|테두리|길이|깊이|바닥|벽|칠|부피|용적|높이|지름|가로|세로|변|울타리|타일|도배|원주/.test(
+    /면적|넓이|제곱|평방|둘레|테두리|길이|깊이|바닥|벽|칠|부피|용적|높이|지름|가로|세로|변|울타리|타일|도배|원주|원통|원뿔|기둥|육면체|사각|삼각|구형|원형/.test(
       s
     )
   if (!geometric) return null
   const good =
-    /비용|단가|가격|금액|요금|돈이|얼마(?:가|나)?(?:들|드|나와|내야)|값은|값이|값으로|값을|공사비|재료비|시공비/.test(
+    /비용|단가|가격|금액|요금|돈이|단가는|가격은|미터당얼마|재료값|얼마(?:가|나)?(?:들|드|나와|내야)|값은|값이|값으로|값을|공사비|재료비|시공비/.test(
       s
     )
   const time = /시간당|분당|몇시간|몇분|소요|얼마나걸|걸리|걸릴|걸려/.test(s)
@@ -33,13 +33,19 @@ export function spatial({ s, dimension, inputs, formula, metric, remove, combine
   if (!(per || good || count || time || mass) || !(good || time || mass || liquid || count))
     return null
   if ((good && (time || count)) || (time && count)) return null
-  if (order === 3 && (/리터/.test(s) || count)) return null
+  // For tanks the observation can be cubic metres while the flow, price
+  // or package size is specified in litres. Keep that conversion on the
+  // volume side of the relation and invert only the rate.
+  const litres = order === 3 && /리터|유량.*L|L당/.test(s)
+  if (order === 3 && count && !litres) return null
+  if (litres && !good && !count && !time && !mass) return null
   // Keep the established input contracts for simple prices and work rates.
   if (
     metric === 'm' &&
     !count &&
     !mass &&
     !liquid &&
+    !litres &&
     ((good && !/시공비|재료비|공사비|값/.test(s)) ||
       (time && !/분당|초당|에몇|당몇분|당몇시간/.test(s)))
   )
@@ -53,10 +59,13 @@ export function spatial({ s, dimension, inputs, formula, metric, remove, combine
         ? 'cm'
         : 'm'
   const scale = { m: 1, cm: 100, mm: 1000 }
-  const coefficient = (scale[target] / scale[metric]) ** order
-  const unit = target + exponent
-  const dimensionName =
-    target === 'm' ? rateUnit : rateUnit.replace('미터', target === 'mm' ? '밀리미터' : '센티미터')
+  const coefficient = litres ? 1000 / scale[metric] ** 3 : (scale[target] / scale[metric]) ** order
+  const unit = litres ? 'L' : target + exponent
+  const dimensionName = litres
+    ? '리터'
+    : target === 'm'
+      ? rateUnit
+      : rateUnit.replace('미터', target === 'mm' ? '밀리미터' : '센티미터')
   const from =
     (remove ? '남은_' : combine ? '합계_' : '') + (order === 1 ? '둘레' : quantity) + '_' + unit
   const named = inputs.map(({ label, ...rest }) => {
@@ -79,8 +88,11 @@ export function spatial({ s, dimension, inputs, formula, metric, remove, combine
   const type = good ? '원' : time ? duration : item || (mass ? (kg ? 'kg' : 'g') : ml ? 'mL' : 'L')
   const reverse =
     !!item ||
-    (time && !/미터당(?:걸리는|소요|몇|작업시간|시간)/.test(s)) ||
-    (!time && !good && /리터(?:당|로|에)|킬로그램(?:당|으로)|한통으로|킬로당|그램으로/.test(s))
+    (time && !/(?:리터|미터)당(?:걸리는|소요|몇|작업시간|시간)/.test(s)) ||
+    (!time &&
+      !good &&
+      !litres &&
+      /리터(?:당|로|에)|킬로그램(?:당|으로)|한통으로|킬로당|그램으로/.test(s))
   const name = good
     ? '총비용_원'
     : time

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { inferGeometry } from '../public/geometry.js'
-import { createMachine } from '../public/index.js'
+import { plan, createMachine } from '../public/index.js'
 
 function source(phrase) {
   const plan = inferGeometry(phrase)
@@ -74,4 +74,17 @@ test('material coverage, work and unit density link in the stated direction', ()
   job.set('한변', 8)
   job.set('분당_면적_m²', 4)
   assert.equal(job.read('소요_시간_분'), 16)
+})
+
+test('shape and dimensional context resolve homophones without changing unrelated inventory', () => {
+  const noisy = plan('직육면체 나무토막의 가로랑 새로랑 높이가 있으면 겉넓이 몇 재고 센티야?')[0]
+    .source
+  const stock = plan('가게에 상품 재고가 몇 개 남았는지 알고 싶어')[0].source
+  assert.match(stock, /현재|남은/)
+  assert.match(noisy, /면적|겉넓이/)
+  const tank = createMachine(source('원통 모양 통을 분당 몇 리터씩 물로 채우면 몇 분 걸려?'))
+  tank.set('반지름', 1)
+  tank.set('높이', 2)
+  tank.set('분당_부피_L', 50)
+  assert.ok(Math.abs(tank.read('소요_시간_분') - 40 * Math.PI) < 1e-7)
 })

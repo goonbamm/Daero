@@ -5,7 +5,7 @@ import { rates } from './units.js'
 import { spatial } from './spatial-rates.js'
 
 const forms =
-  /정육면체|직육면체|직사각(?:형|경)?|정사각(?:형|경)?|삼각형|사다리꼴|원기둥|원뿔|원통|원형|원모양|동그란|둥근|원판|원반|원둘레/g
+  /정육면체|직육면체|직사각(?:형|경)?|정사각(?:형|경)?|평행사변형|마름모|삼각형|사다리꼴|원기둥|원뿔|원통|구형|구체의|원형|원모양|동그란|둥근|원판|원반|원둘레/g
 const dimensions = {
   length: ['둘레_m', '미터당_단가_원', '시간당_길이_m', '한개당_길이_m'],
   area: ['면적_m²', '제곱미터당_단가_원', '시간당_면적_m²', '한개당_면적_m²'],
@@ -13,6 +13,9 @@ const dimensions = {
 }
 
 function shape(word) {
+  if (/^구/.test(word)) return 'sphere'
+  if (/^마름/.test(word)) return 'rhombus'
+  if (/^평행/.test(word)) return 'parallelogram'
   if (/^직/.test(word)) return 'rectangle'
   if (/^정/.test(word)) return 'square'
   if (/^삼/.test(word)) return 'triangle'
@@ -29,7 +32,20 @@ function size(kind, dimension, prefix, inputs, diameter, cone) {
   }
   const perimeter = dimension === 'length'
   let expr
-  if (kind === 'circle') {
+  if (kind === 'sphere') {
+    if (perimeter) return null
+    const r = diameter ? '(' + field('지름', 4) + '/2)' : field('반지름', 2)
+    return '4*pi*' + r + '*' + r + (dimension === 'volume' ? '*' + r + '/3' : '')
+  } else if (kind === 'rhombus') {
+    if (dimension === 'volume') return null
+    const a = field('긴_대각선', 6)
+    const b = field('짧은_대각선', 4)
+    return perimeter ? '2*sqrt(' + a + '*' + a + '+' + b + '*' + b + ')' : a + '*' + b + '/2'
+  } else if (kind === 'parallelogram') {
+    if (dimension === 'volume') return null
+    const a = field('밑변', 6)
+    return perimeter ? '2*(' + a + '+' + field('옆변', 4) + ')' : a + '*' + field('높이', 3)
+  } else if (kind === 'circle') {
     const radius = diameter ? '(' + field('지름', 4) + '/2)' : field('반지름', 2)
     expr = perimeter ? '2*pi*' + radius : 'pi*' + radius + '*' + radius
   } else if (kind === 'square') {
@@ -57,7 +73,7 @@ function size(kind, dimension, prefix, inputs, diameter, cone) {
 function inverse(s, metric, kind) {
   if (/제외|뺀|가격|단가|비용|용량|부피|제곱근|반원|둘레와면적의합/.test(s)) return null
   const edge = s.search(/둘레|원주|한바퀴/)
-  const area = s.search(/넓이|면적|제곱/)
+  const area = s.search(/넓이|면적|제곱|평방|[cm]²/i)
   if (edge < 0 && area < 0) return null
   const edgeKnown = edge >= 0 && (area < 0 || edge < area)
   const perimeter = '둘레_' + metric
@@ -69,8 +85,9 @@ function inverse(s, metric, kind) {
   let condition = given + '>0'
   const outputs = []
   const length = (label) => label + '_' + metric
-  if (kind === 'rectangle') {
-    const sides = Array.from(s.matchAll(/가로|너비|폭|한변|세로|높이/g))
+  if (['rectangle', 'triangle', 'parallelogram'].includes(kind)) {
+    if (kind !== 'rectangle' && edgeKnown) return null
+    const sides = Array.from(s.matchAll(/가로|너비|폭|한변|세로|높이|밑변/g))
     if (!sides.length || sides.length > 2) return null
     const side = sides[0]
     // Don't reverse a forward request naming both sides before the target.
@@ -79,19 +96,33 @@ function inverse(s, metric, kind) {
       (sides[1].index < knownAt || /(?:넓이|면적|둘레)(?:를|을|는|은)(?:가로|세로|너비|폭)/.test(s))
     )
       return null
-    if (side.index < knownAt && !/알면|알때|주어|재면|쟀|재고/.test(s.slice(knownAt))) return null
+    if (
+      side.index < knownAt &&
+      !/알면|알때|알아|알고|주어|재면|쟀|재고|안다/.test(s.slice(knownAt))
+    )
+      return null
     const vertical = /세로|높이/.test(side[0])
-    const a = length(vertical ? '세로' : '가로'),
-      b = length(vertical ? '가로' : '세로')
+    const [x, y] = kind === 'rectangle' ? ['가로', '세로'] : ['밑변', '높이']
+    const a = length(vertical ? y : x),
+      b = length(vertical ? x : y)
     lines.push(field(a, 6))
     condition += ' && ' + a + '>0'
     if (edgeKnown) condition += ' && ' + perimeter + '>2*' + a
-    outputs.push([b, edgeKnown ? perimeter + '/2-' + a : surface + '/' + a])
-    outputs.push(edgeKnown ? [surface, a + '*' + b] : [perimeter, '2*(' + a + '+' + b + ')'])
+    outputs.push([
+      b,
+      edgeKnown ? perimeter + '/2-' + a : (kind === 'triangle' ? '2*' : '') + surface + '/' + a,
+    ])
+    if (kind === 'rectangle')
+      outputs.push(edgeKnown ? [surface, a + '*' + b] : [perimeter, '2*(' + a + '+' + b + ')'])
   } else if (kind === 'circle' || kind === 'square') {
     if (kind === 'circle' && /원통|원기둥|원뿔/.test(s)) return null
     const sideAt = s.search(/반지름|지름|직경|한변/)
     if (sideAt >= 0 && sideAt < knownAt) return null
+    if (
+      sideAt < 0 &&
+      /(?:면적|넓이|둘레|원주)(?:와|과|랑|이랑|하고)(?:면적|넓이|둘레|원주)/.test(s)
+    )
+      return null
     if (
       (area < 0 || edge < 0) &&
       sideAt < 0 &&
@@ -123,6 +154,16 @@ export function inferGeometry(text) {
   // between 각 and 형. Require a geometric operation or rate as well.
   const s = text
     .replace(/[\s,.?!]/g, '')
+    .replace(/평행(?:사|4)(?:변|번|병)(?:형|경|영)/g, '평행사변형')
+    .replace(/마[름른늠]모|마르모/g, '마름모')
+    .replace(/대각썬|대각성/g, '대각선')
+    .replace(/(?:직|지|즉)(?:육|륙|6)(?:면|명)(?:체|채|재)/g, '직육면체')
+    .replace(/(?:겉|것|건|건너|겉에|겉의)(?:넓이|널비|너비|넓기|넓|넙이)/g, '겉넓이')
+    .replace(/널비|널비이|넙이|너비(?=가?몇(?:제곱|평방))/g, '넓이')
+    .replace(/경사루|경사료|경사노/g, '경사로')
+    .replace(/세(?:제곱|재곱)|입방/g, '세제곱')
+    .replace(/평방|[재제]곱|[재제]고(?=센[치티]|밀리)/g, '제곱')
+    .replace(/(?:cm|㎝)2/gi, 'cm²')
     .replace(/사(?:가경|각경|각형|각영|각혀)/g, '사각형')
     .replace(/(?:삼|3)(?:가경|각경|각영|각형)/g, '삼각형')
     .replace(/(?:직|직사)가경/g, '직사각형')
@@ -147,7 +188,7 @@ export function inferGeometry(text) {
   if (mass && !areaRate && !/세제곱미터당|부피당|미터당/.test(s)) return null
   if (metric !== 'm' && /(?<!센티|센치|밀리)미터(?!당|마다|에몇)/.test(s)) return null
   if (
-    /\d|[₩$%]|그려|그림|농도|도형을만들|말고|취소|하지마|부채꼴|타원|구형|밀리리터|킬로(?!그램)|평당|인치|피트|야드/.test(
+    /\d|[₩$]|그려|그림|농도|도형을만들|말고|취소|하지마|부채꼴|타원|밀리리터|킬로(?!그램)|평당|인치|피트|야드/.test(
       s
     )
   )
@@ -182,6 +223,15 @@ export function inferGeometry(text) {
     return { lines, cues: ['geometry:center', 'ask:' + from], confidence: 0.89 }
   }
   const words = s.match(forms) ?? []
+  if (!words.length && /(?:^|\s)구의\s*(?:겉넓이|표면적|부피|반지름|지름)/.test(text))
+    words.push('구형')
+  if (
+    !words.length &&
+    /반지름|직경|지름/.test(s) &&
+    /공모양|공의|공처럼/.test(s) &&
+    /겉넓이|표면적|부피/.test(s)
+  )
+    words.push('구형')
   if (
     !words.length &&
     /(?:각|모든|모두|모서리).*?(?:모서리|세변|길이).*?(?:같|동일)/.test(s) &&
@@ -205,15 +255,23 @@ export function inferGeometry(text) {
   if (!words.length && /원주(?:와|로|를|가|가로|의|에서)/.test(s) && /넓이|면적|직경|지름/.test(s))
     words.push('원형')
   if (!words.length && /(?:^|\s)원의\s*(?:넓이|면적|둘레)/.test(text)) words.push('원형')
+  const grade = /경사|비탈|구배|기울기|오르막|내리막/.test(s)
   const incline =
-    /사다리(?!꼴)|경사로|빗면/.test(s) && /거리|수평|밑변|간격|바닥/.test(s) && /높이|수직/.test(s)
+    (grade || /사다리(?!꼴)|빗면/.test(s)) &&
+    /거리|수평|밑변|간격|바닥|가로|평면/.test(s) &&
+    /높이|수직|단차|고도|고저|높낮이|낙차/.test(s)
+  if (/%|퍼센트|프로센트/.test(s) && !incline) return null
   if (incline && /(?:사다리|경사로|빗면)의?길이(?:를?알|가주어|랑|와|로|를재)/.test(s)) return null
   if (!words.length && incline) words.push('삼각형')
   const hasSides = /가로/.test(s) && /세로/.test(s)
   if (!words.length && /밑변/.test(s) && /높이/.test(s) && !/아랫변|윗변|위쪽변|평행사변/.test(s))
     words.push('삼각형')
   if (!words.length && /윗변|위쪽변/.test(s) && /아랫변|밑변/.test(s)) words.push('사다리꼴')
-  if (!words.length && (hasSides || (/둘레/.test(s) && /가로|세로/.test(s)))) words.push('직사각형')
+  if (!words.length && /긴대각선/.test(s) && /짧은대각선/.test(s) && /마름|마른/.test(s))
+    words.push('마름모')
+  if (!words.length && hasSides && /높이/.test(s) && /겉넓이|표면적/.test(s)) words.push('직육면체')
+  if (!words.length && (hasSides || (/둘레|제곱|넓이|면적/.test(s) && /가로|세로/.test(s))))
+    words.push('직사각형')
   if (!words.length && /지름|직경/.test(s) && /둘레|원주|넓이|면적/.test(s)) words.push('원형')
   // The numeric binder in measures.js handles explicit dimensions. Don't
   // substitute samples for given values or assume an unspoken conversion.
@@ -236,7 +294,13 @@ export function inferGeometry(text) {
   )
     return null
   const cube = words.length === 1 && words[0] === '정육면체'
-  if (!cube && /겉넓이|표면적/.test(s)) return null
+  const prism = words.length === 1 && /직육면체|원기둥|원통/.test(words[0])
+  const sphere = words.length === 1 && shape(words[0]) === 'sphere'
+  const solidShape = cube || prism || sphere || /원뿔/.test(s)
+  const diagonals = words.length === 1 && shape(words[0]) === 'rhombus' && /대각선/.test(s)
+  const surface = /겉넓이|겉면|표면적|옆면|전체넓이/.test(s)
+  if (surface && !(cube || prism || sphere)) return null
+  if (prism && /밑면|뚜껑|열린|개방/.test(s)) return null
   // A constant border changes both ends of each span but only one
   // radius. Resolve inside/outside before applying any measurement rate.
   const rim =
@@ -255,13 +319,17 @@ export function inferGeometry(text) {
     /합|모두|전체|총|전부|모은/.test(s) &&
     !/몇개|몇장/.test(s)
   if (!repeat && /여러개|여러장/.test(s)) return null
-  if (words.length === 1 && !rim && !cube && !repeat && !areaRate) {
+  if (words.length === 1 && !rim && !solidShape && !repeat && !areaRate) {
     const reversed = inverse(s, metric, shape(words[0]))
     if (reversed) return reversed
   }
   // For a right angle the diagonal has the same length unit as the
   // measurements. Keep one input for a square and add depth only in 3D.
-  if ((incline || /대각선|빗변/.test(s)) && !/넓이|면적|부피|리터|가격|둘레|비용/.test(s)) {
+  if (
+    !diagonals &&
+    (incline || /대각선|빗변/.test(s)) &&
+    !/넓이|면적|부피|리터|가격|둘레|비용/.test(s)
+  ) {
     const kind = shape(words[0])
     if (
       words.length !== 1 ||
@@ -285,6 +353,8 @@ export function inferGeometry(text) {
     const powers = inputs.map(({ label }) => label + '*' + label)
     if (square) powers.push(powers[0])
     if (cube) powers.push(powers[0])
+    const slope = grade && incline && !/각도|몇도/.test(s)
+    if (incline && /각도|몇도/.test(s)) return null
     const from = (kind === 'triangle' ? '빗변' : '대각선') + '_' + metric
     const base = {
       inputs,
@@ -293,6 +363,12 @@ export function inferGeometry(text) {
       note: '직각을 이루는 길이 · 단위 ' + metric,
     }
     const lines = rates({ edges: [], base, from, to: from, ko: true, bindings: new Set() })
+    if (slope) {
+      lines.push(
+        'let 경사율_퍼센트 = _possible ? ' + inputs[1].label + '*100/' + inputs[0].label + ' : 0',
+        'show 경사율_퍼센트 = _possible ? round(경사율_퍼센트,8) : "—"'
+      )
+    }
     return { lines, cues: ['geometry:length', 'shape:' + kind, 'ask:' + from], confidence: 0.91 }
   }
   const remove = !rim && /제외|빼|뺀|덜어|도려|오려|잘라내/.test(s)
@@ -302,11 +378,19 @@ export function inferGeometry(text) {
     !rim && /[테태]두|둘레|원주|가장자리|울타리|둘러|두르|두를|한바퀴|빙돌|둘러쌀|둘러싸/.test(s)
   const area =
     rim ||
+    surface ||
+    (prism &&
+      /높이/.test(s) &&
+      (hasSides || /지름|직경/.test(s)) &&
+      !litres &&
+      !/부피|세제곱|용량|물|채우|들어가|가득|담|펌프|배수/.test(s)) ||
+    (diagonals && !perimeter) ||
     areaRate ||
     /표면적|넓이|면적|제곱|너비가얼마나넓|얼마나넓|도배|덮|칠할|페인트|타일|바닥재|깔려|깔면|깔고|(?:바닥|벽)시공/.test(
-      s.replaceAll('세제곱미터', '')
+      s.replaceAll('세제곱', '').replace(/[cm]²/gi, '면적')
     )
-  const solid = !(cube && area) && (litres || /기둥|원통|원뿔|육면체|부피|세제곱미터|용량/.test(s))
+  const solid =
+    !(solidShape && area) && (litres || /기둥|원통|원뿔|육면체|부피|세제곱|용량/.test(s))
   const pump = /펌프|모터|유량/.test(s)
   const fill = /채우|채울|채워|채운|비우|비울|가득|배수/.test(s)
   const timed = /몇시간|얼마나걸|걸리|소요|시간당|유량/.test(s) || (pump && fill)
@@ -318,14 +402,22 @@ export function inferGeometry(text) {
   if (Number(timed) + Number(priced) + Number(count) > 1) return null
   if (!solid && !perimeter && !area && !combine && !fill && !priced && !count) return null
   if (solid && (perimeter || area || combine)) return null
-  if (perimeter && area) return null
+  const dual =
+    perimeter &&
+    area &&
+    !combine &&
+    !repeat &&
+    !solidShape &&
+    !areaRate &&
+    !priced &&
+    !timed &&
+    !count &&
+    /둘레|원주/.test(s) &&
+    ['rectangle', 'square', 'circle', 'rhombus'].includes(shape(words[0]))
+  if (perimeter && area && !dual) return null
   const dimension = solid || (pump && fill) ? 'volume' : perimeter ? 'length' : 'area'
   if (/초당|하루|일당|시간동안|반원|넓혀|간격|양끝/.test(s) || (!rim && /두께/.test(s))) return null
-  if (
-    dimension === 'volume' &&
-    !litres &&
-    !/부피|용량|들어가|담|채|비우|가득|배수|세제곱미터/.test(s)
-  )
+  if (dimension === 'volume' && !litres && !/부피|용량|들어가|담|채|비우|가득|배수|세제곱/.test(s))
     return null
   if (dimension === 'area' && !area && !combine && !count) return null
   if (dimension === 'area' && /미터당/.test(s) && !/제곱미터당/.test(s)) return null
@@ -340,6 +432,23 @@ export function inferGeometry(text) {
   if (pieces.includes(null)) return null
   let formula = pieces.join(remove ? '-' : '+')
   let adjusted
+  if (dual) {
+    const extra = size(shape(words[0]), 'area', '', [], /직경|(?<!반)지름/.test(s), false)
+    adjusted = {
+      extra,
+      extraUnit: '면적_' + metric + '²',
+      extraPrefix: '',
+      checks: [],
+      note: '둘레와 넓이',
+    }
+  }
+  if (prism && dimension === 'area') {
+    if (combine || rim || /부피|용량|리터/.test(s)) return null
+    const perimeter = size(shape(words[0]), 'length', '', [], /직경|(?<!반)지름/.test(s), false)
+    inputs.push({ label: '높이', suggested: 3 })
+    const lateral = perimeter + '*높이'
+    formula = /옆면/.test(s) ? lateral : '2*(' + formula + ')+' + lateral
+  }
   if (cube) {
     if (dimension === 'length' || /밑면|한면만/.test(s)) return null
     inputs.length = 1
@@ -472,11 +581,11 @@ function finishGeometry({
     rounding: count ? 'ceil' : null,
   })
   if (!lines) return null
-  if (adjusted)
+  if (adjusted && !adjusted.extraUnit)
     lines[lines.length - 1] =
       'alert !_possible => "양수인 치수와 안쪽에 남는 길이, 개수를 확인하세요"'
   if (adjusted?.extra) {
-    const other = adjusted.extraPrefix + unit
+    const other = adjusted.extraPrefix + (adjusted.extraUnit ?? unit)
     lines.push(
       'let ' + other + ' = _possible ? ' + adjusted.extra + ' : 0',
       'show ' + other + ' = _possible ? round(' + other + ',8) : "—"'
