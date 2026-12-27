@@ -1,0 +1,151 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { createMachine, designGoal, isProgram, plan } from '../public/index.js'
+import { question } from '../public/questions.js'
+import { jsonl } from '../research/generation/score.js'
+import { verify, fromVM } from '../research/questions/probe.js'
+
+const table = (m) => m.view.find((v) => v.kind === 'table')
+const open = (s) => createMachine(plan(s)[0].source)
+
+test('table column invariants include later actions and roll back atomically', () => {
+  const pg = 'app Columns\nstate xs = [["A",1]]\ntable Ratings = ["Lab","Count"], xs'
+  const m = createMachine(pg + '\nbutton Misalign => xs = append(xs,["B"])')
+  assert.deepEqual(table(m).headers, ['Lab', 'Count'])
+  assert.ok(Object.isFrozen(table(m).headers))
+  assert.throws(() => m.press('Misalign'))
+  assert.deepEqual(table(m).value, [['A', 1]])
+  assert.equal(m.canUndo, false)
+  for (const suffix of [
+    '[],[]',
+    '["Name"],[1]',
+    '["A","B"],[[1]]',
+    '["A"],[[[1]]]',
+    '[""],[]',
+    '[1],[]',
+    '["A"],1',
+    '["A"],[] => xs=[]',
+    '["A"],[["b","c"]]',
+    '["A"],[[]]',
+    '["' + 'x'.repeat(49) + '"],[]',
+  ])
+    assert.equal(isProgram('app A\ntable Output = ' + suffix), false, suffix)
+})
+test('tuple groups are stable with mixed types and embedded delimiters', () => {
+  const groups = [
+    ['a/b', 'c', 4],
+    ['a', 'b/c', -1],
+    ['a/b', 'c', 9],
+    [1, true, 1],
+    ['1', true, 2],
+  ]
+  const m = createMachine(
+    'app X\nstate a = ' +
+      JSON.stringify(groups) +
+      '\nshow Buckets = groupBy(a,2)\nshow Sorted = orderBy(a,2,true)'
+  )
+  assert.deepEqual(m.view[0].value, [[groups[0], groups[2]], [groups[1]], [groups[3]], [groups[4]]])
+  assert.deepEqual(
+    m.view[1].value.map((r) => r[2]),
+    [9, 4, 2, 1, -1]
+  )
+  assert.deepEqual(m.read('a'), groups)
+  for (const expr of [
+    'groupBy([[1]],2)',
+    'groupBy([],0)',
+    'groupBy([],9)',
+    'groupBy([[[1]]],1)',
+    'orderBy([["a"]],0,true)',
+    'orderBy([1,2],0,false)',
+    'orderBy([[1]],1,true)',
+    'orderBy([[1]],0,1)',
+    'orderBy([[1]],0.5,false)',
+    'orderBy([[1]],-1,false)',
+  ])
+    assert.equal(isProgram('app A\nshow X = ' + expr), false, expr)
+})
+
+test('a question is enough for a ranking with ties, removal, and correction', () => {
+  const m = open('어느 엘리베이터가 평균 대기 시간이 가장 짧을까?')
+  const top = () => m.view.filter((v) => v.kind === 'show').map((v) => v.value)
+  function add(who, value) {
+    m.set('엘리베이터', who)
+    m.set('대기_시간', value)
+    return m.press('기록')
+  }
+  assert.equal(add('     ', 99), false)
+  assert.equal(add('상'.repeat(41), 0), false)
+  assert.equal(add('A', 0), true)
+  assert.equal(add('B', 13), true)
+  assert.deepEqual(top(), [['A'], 0])
+  assert.ok(add('  A  ', 38))
+  assert.deepEqual(top(), [['B'], 13])
+  assert.ok(add('B', 25))
+  assert.deepEqual(top(), [['A', 'B'], 19])
+  assert.deepEqual(table(m).value, [
+    ['A', 2, 19],
+    ['B', 2, 19],
+  ])
+  assert.ok(m.press(m.view.find((v) => v.kind === 'list').id, 0))
+  assert.deepEqual(top(), [['B'], 19])
+  assert.ok(m.undo())
+  assert.deepEqual(top(), [['A', 'B'], 19])
+})
+test('multiple simultaneous measurements on two user-defined grouping axes', () => {
+  const request = 'Compare average density, total cost and minimum volume by bin and cycle'
+  const q = designGoal(request)
+  assert.ok(q?.features.includes('groupBy'))
+  const m = createMachine(q.source)
+  assert.deepEqual(q.examples, ['Density', 'Cost', 'Volume'])
+  assert.ok(
+    verify(
+      {
+        request,
+        keys: ['bin', 'cycle'],
+        measures: [
+          ['mean', 'density'],
+          ['sum', 'cost'],
+          ['min', 'volume'],
+        ],
+      },
+      fromVM(m)
+    )
+  )
+})
+test('a shared measurement is entered once and silent numerical assumptions are not data', () => {
+  const q = designGoal('계곡별 최저 수온과 최고 수온이 궁금해.')
+  assert.deepEqual(q.examples, ['수온'])
+  const m = createMachine(q.source)
+  assert.deepEqual(table(m).value, [])
+  for (const n of [4, -5, 9, 0]) {
+    m.set('계곡', 'A')
+    m.set('수온', n)
+    assert.ok(m.press('기록'))
+  }
+  assert.deepEqual(table(m).value, [['A', 4, -5, 9]])
+})
+test('grade development questions by outcomes without using a language model', async () => {
+  for (const row of await jsonl(new URL('../research/questions/pilot.jsonl', import.meta.url))) {
+    assert.ok(verify(row, fromVM(open(row.request))), row.request)
+  }
+})
+test('no grouping guess for external data, excluded conditions or unrelated requests', () => {
+  for (const q of [
+    '주문별로 실시간 배송 상태를 조회해 줘',
+    '월별 평균 금액 2000원 이상만 보여 줘',
+    'How much does the average suitcase weigh?',
+    'Which laptop should I buy?',
+    'What is the forecast by city?',
+    'Give me the median by day',
+    'I want total profit by store except branch B',
+    'Did I transfer money?',
+    '무작위로 하나씩 골라 줘',
+    'Which car costs less than $52 per day?',
+    '환율이 가장 높은 나라를 알아봐 줘',
+    'Which shop is closest to me?',
+    'Compute the probability of winning a prize by buying tickets',
+    '목표 금액 100만 원을 팀별로 나눠 줘',
+  ]) {
+    assert.equal(question(q), null, q)
+  }
+})

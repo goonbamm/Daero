@@ -1,0 +1,12 @@
+{"id":"lift","request":"어느 엘리베이터가 평균 대기 시간이 가장 짧을까?","keys":["엘리베이터"],"measures":[["mean","대기 시간"]],"rank":"low"}
+{"id":"copy","request":"Which translator finished the most chapters?","keys":["translator"],"measures":[["sum","chapters"]],"rank":"high"}
+{"id":"terrace","request":"테라스마다 바질 수확량이 얼마나 다른지 궁금해.","keys":["테라스"],"measures":[["sum","바질 수확량"]]}
+{"id":"painter","request":"What is the average drying time by pigment and season?","keys":["pigment","season"],"measures":[["mean","drying time"]]}
+{"id":"court","request":"코트별로 첫 서브 성공률을 비교하고 싶어.","keys":["코트"],"measures":[["rate","첫 서브 성공"]]}
+{"id":"collect","request":"Which pickup point has the highest return rate?","keys":["pickup point"],"measures":[["rate","return"]],"rank":"high"}
+{"id":"tents","request":"텐트 종류별 최저 온도와 최고 습도가 궁금해.","keys":["텐트 종류"],"measures":[["min","온도"],["max","습도"]]}
+{"id":"parts","request":"Can we compare total scrap and average downtime by machine?","keys":["machine"],"measures":[["sum","scrap"],["mean","downtime"]]}
+{"id":"books","request":"장르랑 요일별로 대출 횟수가 어떻게 달라질까?","keys":["장르","요일"],"measures":[["count","대출"]]}
+{"id":"pottery","request":"I wonder which clay has the lowest average shrinkage.","keys":["clay"],"measures":[["mean","shrinkage"]],"rank":"low"}
+{"id":"chess","request":"어떤 동아리가 기부금을 제일 많이 모았을까?","keys":["동아리"],"measures":[["sum","기부금"]],"rank":"high"}
+{"id":"reef","request":"I'd like to see the maximum depth and the mean visibility for each reef.","keys":["reef"],"measures":[["max","depth"],["mean","visibility"]]}

@@ -13,15 +13,23 @@ import { startSpeech } from '../../voice-bridge.js'
 import { jsonl, hash } from '../generation/score.js'
 import { verifies, live } from './probe.js'
 const args = process.argv.slice(2)
-const field = args.includes('--field')
+const questions = args.find((x) => x.startsWith('--questions='))?.slice(12)
+if (questions != null && !['pilot', 'challenge'].includes(questions))
+  throw Error('Expected --questions=pilot or --questions=challenge')
+const field = args.includes('--field') || !!questions
 const speakers = args.includes('--speakers')
 if (speakers && !field) throw Error('--speakers needs --field')
-const cases = await jsonl(new URL(field ? 'field.jsonl' : 'wishes.jsonl', import.meta.url))
+const cases = await jsonl(
+  new URL(
+    questions ? '../questions/' + questions + '.jsonl' : field ? 'field.jsonl' : 'wishes.jsonl',
+    import.meta.url
+  )
+)
 const workerPath = args.find((x) => x.startsWith('--worker='))?.slice(9)
 const fieldScript = field
   ? (
       await build({
-        entryPoints: ['research/goals/drive.js'],
+        entryPoints: [questions ? 'research/questions/drive.js' : 'research/goals/drive.js'],
         bundle: true,
         write: false,
         platform: 'browser',
@@ -37,7 +45,7 @@ const review = args.find((x) => x.startsWith('--review='))?.slice(9)
 const suite =
   (speakers ? 'speakers-' : '') +
   (args.includes('--retest') ? 'retest-' : '') +
-  (field ? 'field-' : '') +
+  (questions ? 'questions-' + questions + '-' : field ? 'field-' : '') +
   (speech
     ? (zipformer ? 'zipformer' : 'vosk') +
       '-' +
@@ -46,6 +54,8 @@ const suite =
       (early ? '-early' : '') +
       (refine ? '-refine' : '')
     : 'text')
+if (speech && questions && (questions !== 'challenge' || lang !== 'ko'))
+  throw Error('Question audio uses the Korean challenge')
 if (speech && (!model || !audio || !['ko', 'en'].includes(lang)))
   throw Error('Expected language, model and synthetic WAV directory')
 const logs = []
@@ -105,9 +115,10 @@ function setup(goal) {
     const signature = () =>
       [
         ...app.querySelectorAll(
-          '.pg-input input,.pg-value output,.pg-list .pg-cell,.pg-actions button'
+          '.pg-input input,.pg-value output,.pg-list .pg-cell,.pg-actions button' +
+            (goal.measures ? ',table tr' : '')
         ),
-      ].map((e) => JSON.stringify([e.ariaLabel, e.value, e.textContent, e.disabled]))
+      ].map((e) => JSON.stringify([e.ariaLabel, e.value, e.textContent, e.disabled, e.checked]))
     // Additional views/buttons may appear as the intent becomes clearer.
     // Every previously observed control, value and row must still be there.
     function retained() {
@@ -129,7 +140,8 @@ function setup(goal) {
       const reset = () => app.querySelector('.pg-back:last-child')?.click()
       // Start from the initial state even when testing a revised app.
       if (log.lost || log.wrong) reset()
-      const passed = goal.test ? window.testField(goal) : window.judge(id, window.driver(app))
+      const passed =
+        goal.test || goal.measures ? window.testField(goal) : window.judge(id, window.driver(app))
       if (passed) {
         log.ready = at
         log.finished = now()
@@ -311,6 +323,11 @@ try {
     }
   }
   meta.measures = hash(await readFile(new URL('../../public/measure-weights.js', import.meta.url)))
+  if (questions) {
+    meta.questions = questions
+    meta.slots = hash(await readFile(new URL('../../public/slot-weights.js', import.meta.url)))
+    meta.planner = hash(await readFile(new URL('../../public/questions.js', import.meta.url)))
+  }
   if (speech)
     voice = await startSpeech({
       model,
@@ -326,7 +343,7 @@ try {
   const origin = 'http://127.0.0.1:' + server.address().port
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
   for (const [i, goal] of cases.entries()) {
-    if (speech && !field && !goal.id.startsWith(lang + '-')) continue
+    if (speech && (!field || questions) && !goal.id.startsWith(lang + '-')) continue
     const pair = speakers ? ['F4', 'M4'] : ['F1', 'M1']
     for (const speaker of speech ? (field ? [pair[i % 2]] : ['F2', 'M2']) : [null]) {
       capture = undefined
@@ -345,15 +362,27 @@ try {
       logs.push({ id: goal.id, speaker, ...row, capture })
     }
   }
-  if (save)
+  if (save) {
+    if (questions) {
+      const { snapshots } = await import('./timeline.js')
+      const snapshot = snapshots(logs)
+      for (const [i, row] of logs.entries()) {
+        // Capture terminal output from the identical planner on this run.
+        row.source = snapshot.states[snapshot.rows[i].at(-1)]?.specs[0]?.source ?? null
+      }
+    }
     await writeFile(
-      new URL('../results/goals/' + suite + '.json', import.meta.url),
+      new URL(
+        (questions ? '../results/questions/' : '../results/goals/') + suite + '.json',
+        import.meta.url
+      ),
       JSON.stringify(
         { suite, version: browser.version(), synthetic: speech, ...meta, logs },
         null,
         2
       ) + '\n'
     )
+  }
   if (!speech && !field)
     assert.ok(
       logs.every((r) => r.passed),

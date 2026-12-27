@@ -36,6 +36,7 @@ export type Part = Readonly<{
     | 'alert'
     | 'grid'
     | 'list'
+    | 'table'
     | 'chart'
     | 'draw'
     | 'section'
@@ -44,6 +45,7 @@ export type Part = Readonly<{
   enabled?: boolean
   value?: Value
   cols?: number
+  headers?: readonly string[]
   options?: readonly string[]
   lo?: number
   hi?: number

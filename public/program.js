@@ -4,7 +4,7 @@ import { binary, checked, expression, isName, limit, numeric } from './expr.js'
 // All views are derived from one immutable state. Rejected edits never publish
 // partial writes. Only the renderer decides how to draw a view.
 const fields = new Set(['num', 'text', 'state', 'slider', 'choice', 'check'])
-const outputs = new Set(['show', 'meter', 'list', 'grid', 'chart', 'draw', 'let'])
+const outputs = new Set(['show', 'meter', 'list', 'grid', 'table', 'chart', 'draw', 'let'])
 const identifier = /^([\p{L}_][\p{L}\p{N}_]*)\s*(\+=|-=|\*=|\/=|=(?!=))\s*(.+)$/u
 const outputName = /^([^=]{1,48}?)\s*=\s*(.+)$/
 const locals = ['i', 'it', 'row', 'col']
@@ -138,7 +138,19 @@ function statement(line, model) {
     return
   }
   const view = { kind, label: name }
-  if (['list', 'grid', 'draw'].includes(kind)) {
+  if (kind === 'table') {
+    const args = split(source, ',')
+    assert(args.length === 2)
+    const headers = JSON.parse(args[0])
+    assert(
+      Array.isArray(headers) &&
+        headers.length > 0 &&
+        headers.length <= 12 &&
+        headers.every((s) => typeof s === 'string' && s.trim() && s.length <= 48)
+    )
+    view.headers = headers
+    view.run = expr(args[1])
+  } else if (['list', 'grid', 'draw'].includes(kind)) {
     const pair = split(source, '=>')
     assert(pair.length <= 2)
     const args = split(pair[0], ',')
@@ -194,6 +206,14 @@ function evaluate(data, model) {
     if (run) part.value = checked(run(vm), vm)
     else if (fields.has(v.kind)) part.value = data.get(v.label)
     if (v.kind === 'grid' || v.kind === 'list') assert(Array.isArray(part.value))
+    if (v.kind === 'table')
+      assert(
+        Array.isArray(part.value) &&
+          part.value.every(
+            (r) =>
+              Array.isArray(r) && r.length === v.headers.length && r.every((x) => !Array.isArray(x))
+          )
+      )
     if (v.kind === 'chart') {
       assert(Array.isArray(part.value))
       for (const n of part.value) numeric(n)

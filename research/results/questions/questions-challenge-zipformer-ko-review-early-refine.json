@@ -1,0 +1,703 @@
+{
+  "suite": "questions-challenge-zipformer-ko-review-early-refine",
+  "version": "156.0.8078.79",
+  "synthetic": true,
+  "measures": "e4ac2d5f2400a1f3712be4bccd6e78a4add49b4a2c95f1148997c062303e96ca",
+  "questions": "challenge",
+  "slots": "53a8d6b13adc2c79c504b93aaf24f26115de5d48f6e8cab278345483323aa7d1",
+  "planner": "3f41188b494fc508211a4c9526be8a94c78d5f781c9774181fd016bd63448748",
+  "logs": [
+    {
+      "id": "ko-bus",
+      "speaker": "F1",
+      "events": [
+        [
+          1216.4,
+          "출근"
+        ],
+        [
+          1516.8,
+          "출근할"
+        ],
+        [
+          1960.9,
+          "출근할 때"
+        ],
+        [
+          2196.8,
+          "출근할 때 어느"
+        ],
+        [
+          2525.7,
+          "출근할 때 어느 노선"
+        ],
+        [
+          2798,
+          "출근할 때 어느 노선에 평"
+        ],
+        [
+          3123.8,
+          "출근할 때 어느 노선에 평균"
+        ],
+        [
+          3446.8,
+          "출근할 때 어느 노선에 평균 지원"
+        ],
+        [
+          3754.2,
+          "출근할 때 어느 노선에 평균 지원이"
+        ],
+        [
+          4113.9,
+          "출근할 때 어느 노선에 평균 지원이 제일"
+        ],
+        [
+          4397.8,
+          "출근할 때 어느 노선에 평균 지원이 제일 짧을"
+        ],
+        [
+          4747.1,
+          "출근할 때 어느 노선에 평균 지원이 제일 짧을까?"
+        ],
+        [
+          6107.5,
+          "출근할 때 어느 노선에 평균 지원이 제일 짧을까?"
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 7,
+      "refined": false,
+      "duration": 4189,
+      "ended": 4182.8,
+      "review": [
+        6080.1,
+        "출근할 때 어느 노선에 평균 지원이 제일 짧을까?",
+        "출근할 때 어느 우선의 평균 지연시간이 제일 짧을까?",
+        false,
+        false
+      ],
+      "candidate": [
+        6088.2,
+        "출근할 때 어느 노선에 평균 지원이 제일 짧을까?"
+      ],
+      "final": 6107.5,
+      "passed": false,
+      "checked": 6121.8,
+      "source": "app 출근할 때 어느 노선에 평균 지원이 제일 짧을까\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+    },
+    {
+      "id": "ko-can",
+      "speaker": "M1",
+      "events": [
+        [
+          1337.1,
+          "색깔별"
+        ],
+        [
+          1589.1,
+          "색깔별로"
+        ],
+        [
+          1835.5,
+          "색깔별로 빈"
+        ],
+        [
+          2177.8,
+          "색깔별로 빈 깡통"
+        ],
+        [
+          2586.1,
+          "색깔별로 빈 깡통을"
+        ],
+        [
+          3146.7,
+          "색깔별로 빈 깡통을 얼마나"
+        ],
+        [
+          3455.9,
+          "색깔별로 빈 깡통을 얼마나 모았는"
+        ],
+        [
+          3785.7,
+          "색깔별로 빈 깡통을 얼마나 모았는지"
+        ],
+        [
+          4126,
+          "색깔별로 빈 깡통을 얼마나 모았는지 궁금해."
+        ],
+        [
+          18620,
+          "색깔별로 빈 깡통을 얼마나 모았는지 궁금해."
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": true,
+      "duration": 3630,
+      "ended": 3624.4,
+      "candidate": [
+        5591.9,
+        "색깔별로 빈 깡통을 얼마나 모았는지 궁금해."
+      ],
+      "final": 18620,
+      "passed": false,
+      "checked": 18636,
+      "source": null
+    },
+    {
+      "id": "ko-character",
+      "speaker": "F1",
+      "events": [
+        [
+          933,
+          "캐릭터"
+        ],
+        [
+          1737,
+          "캐릭터마다"
+        ],
+        [
+          1854.1,
+          "캐릭터마다 승률이"
+        ],
+        [
+          2562,
+          "캐릭터마다 승률이 얼마나"
+        ],
+        [
+          2867.6,
+          "캐릭터마다 승률이 얼마나 차이"
+        ],
+        [
+          3110.8,
+          "캐릭터마다 승률이 얼마나 차이 나는"
+        ],
+        [
+          3426,
+          "캐릭터마다 승률이 얼마나 차이 나는지"
+        ],
+        [
+          3739.8,
+          "캐릭터마다 승률이 얼마나 차이 나는지 알고"
+        ],
+        [
+          4195.6,
+          "캐릭터마다 승률이 얼마나 차이 나는지 알고 싶어."
+        ],
+        [
+          5372.5,
+          "캐릭터마다 승률이 얼마나 차이 나는지 알고 싶어."
+        ]
+      ],
+      "ready": 1935.9,
+      "finished": 1956.9,
+      "earliest": 1956.9,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 3551,
+      "ended": 3562.3,
+      "candidate": [
+        5362.6,
+        "캐릭터마다 승률이 얼마나 차이 나는지 알고 싶어."
+      ],
+      "final": 5372.5,
+      "passed": true,
+      "checked": 5392.9,
+      "source": "app 캐릭터마다 승률이 얼마나 차이 나는지 알고 싶어\ntext 캐릭터 = \"\"\ncheck 승 = false\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(캐릭터))>0 && len(trim(캐릭터))<=40 => _records = append(_records,[trim(캐릭터),(승?1:0)])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),100*mean(map(it,it[1]))])\ntable 그룹별 결과 = [\"캐릭터\",\"기록 수\",\"승 비율 %\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(캐릭터))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-box",
+      "speaker": "M1",
+      "events": [
+        [
+          976.8,
+          "판"
+        ],
+        [
+          1212.1,
+          "판매처"
+        ],
+        [
+          1585.4,
+          "판매처별"
+        ],
+        [
+          2346.9,
+          "판매처별 배송"
+        ],
+        [
+          2519.5,
+          "판매처별 배송비합"
+        ],
+        [
+          2848.2,
+          "판매처별 배송비합계"
+        ],
+        [
+          3154.9,
+          "판매처별 배송비합계와"
+        ],
+        [
+          3494.1,
+          "판매처별 배송비합계와 포장"
+        ],
+        [
+          3883,
+          "판매처별 배송비합계와 포장비 합계"
+        ],
+        [
+          4270.5,
+          "판매처별 배송비합계와 포장비 합계를 보고"
+        ],
+        [
+          4501.5,
+          "판매처별 배송비합계와 포장비 합계를 보고 싶어."
+        ],
+        [
+          6095.3,
+          "판매처별 배송비합계와 포장비 합계를 보고 싶어."
+        ]
+      ],
+      "ready": 3946.8,
+      "finished": 3972.6,
+      "earliest": 3972.6,
+      "lost": 0,
+      "wrong": 3,
+      "refined": false,
+      "duration": 4026,
+      "ended": 4072.1,
+      "review": [
+        6063,
+        "판매처별 배송비합계와 포장비 합계를 보고 싶어.",
+        "판매처별와 포장비합기를 보고 싶어.",
+        false,
+        null
+      ],
+      "candidate": [
+        6067.6,
+        "판매처별 배송비합계와 포장비 합계를 보고 싶어."
+      ],
+      "final": 6095.3,
+      "passed": true,
+      "checked": 6114.9,
+      "source": "app 판매처별 배송비합계와 포장비 합계를 보고 싶어\ntext 판매처 = \"\"\nnum 배송비 = 1\nnum 포장비 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(판매처))>0 && len(trim(판매처))<=40 && abs(배송비)<=1000000000 && abs(포장비)<=1000000000 => _records = append(_records,[trim(판매처),배송비,포장비])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),sum(map(it,it[1])),sum(map(it,it[2]))])\ntable 그룹별 결과 = [\"판매처\",\"기록 수\",\"배송비 합계\",\"포장비 합계\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(판매처))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-valley",
+      "speaker": "F1",
+      "events": [
+        [
+          871.1,
+          "계"
+        ],
+        [
+          1237.7,
+          "계곡별"
+        ],
+        [
+          1595.7,
+          "계곡 별 최저 수원"
+        ],
+        [
+          2592.8,
+          "계곡별 최저 수원과"
+        ],
+        [
+          2949.6,
+          "계곡별 최저 수원과 최고"
+        ],
+        [
+          3152.3,
+          "계곡별 최저 수원과 최고 수"
+        ],
+        [
+          3448.1,
+          "계곡별 최저 수원과 최고 수원이"
+        ],
+        [
+          3792.6,
+          "계곡별 최저 수원과 최고 수원이 궁금해."
+        ],
+        [
+          5082.2,
+          "계곡별 최저 수원과 최고 수원이 궁금해."
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 6,
+      "refined": false,
+      "duration": 3329,
+      "suggestions": 1,
+      "ended": 3334.5,
+      "review": [
+        5050.2,
+        "계곡별 최저 수원과 최고 수원이 궁금해.",
+        "계곡 별 최저 수원과 최고 수혼이 궁금해.",
+        false,
+        false
+      ],
+      "candidate": [
+        5058.1,
+        "계곡별 최저 수원과 최고 수원이 궁금해."
+      ],
+      "final": 5082.2,
+      "passed": false,
+      "checked": 5117,
+      "source": "app 계곡별 최저 수원과 최고 수원이 궁금해\ntext 계곡 = \"\"\nnum 수원 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(계곡))>0 && len(trim(계곡))<=40 && abs(수원)<=1000000000 => _records = append(_records,[trim(계곡),수원])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),min(map(it,it[1])),max(map(it,it[1]))])\ntable 그룹별 결과 = [\"계곡\",\"기록 수\",\"수원 최소\",\"수원 최대\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(계곡))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-trainer",
+      "speaker": "M1",
+      "events": [
+        [
+          1332.1,
+          "강사"
+        ],
+        [
+          1591.7,
+          "강사와 요"
+        ],
+        [
+          1881,
+          "강사와 요일 별."
+        ],
+        [
+          2644,
+          "강사와 요일별 평균 수급"
+        ],
+        [
+          3288.3,
+          "강사와 요일 별. 평균 수강 인"
+        ],
+        [
+          3554.8,
+          "강사와 요일 별. 평균 수강 인원을"
+        ],
+        [
+          3880.2,
+          "강사와 요일 별. 평균 수강 인원을 비교해"
+        ],
+        [
+          4166.1,
+          "강사와 요일 별. 평균 수강 인원을 비교해줘"
+        ],
+        [
+          5421.9,
+          "강사와 요일 별. 평균 수강 인원을 비교해줘"
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 6,
+      "refined": false,
+      "duration": 3524,
+      "suggestions": 1,
+      "ended": 3609.1,
+      "review": [
+        5407.9,
+        "강사와 요일 별. 평균 수강 인원을 비교해줘",
+        "강사와 요일별 평균 수강 인원을 비교해져.",
+        false,
+        false
+      ],
+      "candidate": [
+        5409,
+        "강사와 요일 별. 평균 수강 인원을 비교해줘"
+      ],
+      "final": 5421.9,
+      "passed": false,
+      "checked": 5451.7,
+      "source": "app 강사와 요일 별 평균 수강 인원을 비교해줘\ntext 강사 = \"\"\nnum 수강_인원 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(강사))>0 && len(trim(강사))<=40 && abs(수강_인원)<=1000000000 => _records = append(_records,[trim(강사),수강_인원])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\ntable 그룹별 결과 = [\"강사\",\"기록 수\",\"수강 인원 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(강사))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-stream",
+      "speaker": "F1",
+      "events": [
+        [
+          1240,
+          "어떤 채"
+        ],
+        [
+          1536.7,
+          "어떤 채널에서"
+        ],
+        [
+          2186.4,
+          "어떤 채널에서 후원"
+        ],
+        [
+          2493.8,
+          "어떤 채널에서 후원금을"
+        ],
+        [
+          2616.9,
+          "어떤 채널에서 후원금을 가장"
+        ],
+        [
+          3184.5,
+          "어떤 채널에서 후원금을 가장 많이"
+        ],
+        [
+          3797.5,
+          "어떤 채널에서 후원금을 가장 많이 받았을"
+        ],
+        [
+          4163.9,
+          "어떤 채널에서 후원금을 가장 많이 받았을까?"
+        ],
+        [
+          5369.9,
+          "어떤 채널에서 후원금을 가장 많이 받았을까?"
+        ]
+      ],
+      "ready": 3253.5,
+      "finished": 3281.9,
+      "earliest": 3281.9,
+      "lost": 0,
+      "wrong": 1,
+      "refined": false,
+      "duration": 3392,
+      "suggestions": 1,
+      "ended": 3400.7,
+      "candidate": [
+        5360.6,
+        "어떤 채널에서 후원금을 가장 많이 받았을까?"
+      ],
+      "final": 5369.9,
+      "passed": true,
+      "checked": 5386.2,
+      "source": "app 어떤 채널에서 후원금을 가장 많이 받았을까\ntext 채널 = \"\"\nnum 후원금 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(채널))>0 && len(trim(채널))<=40 && abs(후원금)<=1000000000 => _records = append(_records,[trim(채널),후원금])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),sum(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,true)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"채널\",\"기록 수\",\"후원금 합계\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(채널))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-bell",
+      "speaker": "M1",
+      "events": [
+        [
+          931,
+          "증"
+        ],
+        [
+          1214.4,
+          "증마다"
+        ],
+        [
+          1552,
+          "증마다 고"
+        ],
+        [
+          1882,
+          "증마다 고장신"
+        ],
+        [
+          2030,
+          "층마다 고장 신고 횟수."
+        ],
+        [
+          2248.1,
+          "증마다 고장신고 횟"
+        ],
+        [
+          2451.4,
+          "층마다 고장 신고 횟수가"
+        ],
+        [
+          2642.3,
+          "증마다 고장신고 횟수가"
+        ],
+        [
+          3460.2,
+          "증마다 고장신고 횟수가 어떻게"
+        ],
+        [
+          3807.3,
+          "증마다 고장신고 횟수가 어떻게 다른지"
+        ],
+        [
+          4167.9,
+          "증마다 고장신고 횟수가 어떻게 다른지 보고"
+        ],
+        [
+          4480.1,
+          "증마다 고장신고 횟수가 어떻게 다른지 보고 싶어."
+        ],
+        [
+          5697.3,
+          "증마다 고장신고 횟수가 어떻게 다른지 보고 싶어."
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": 2091.2,
+      "lost": 2,
+      "wrong": 6,
+      "refined": false,
+      "duration": 3916,
+      "suggestions": 2,
+      "ended": 3946.8,
+      "review": [
+        5680.4,
+        "증마다 고장신고 횟수가 어떻게 다른지 보고 싶어.",
+        "층마다 고장 신고 횟수가 어떻게 다른지 보고 싶어.",
+        false,
+        false
+      ],
+      "candidate": [
+        5684.4,
+        "증마다 고장신고 횟수가 어떻게 다른지 보고 싶어."
+      ],
+      "final": 5697.3,
+      "passed": false,
+      "checked": 5725.4,
+      "source": "app 증마다 고장신고 횟수가 어떻게 다른지 보고 싶어\ntext 증 = \"\"\nstate _records = []\nbutton 고장신고 한 번 기록 if len(_records)<100 && len(trim(증))>0 && len(trim(증))<=40 => _records = append(_records,[trim(증)])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it)])\ntable 그룹별 결과 = [\"증\",\"고장신고 횟수\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(증))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-egg",
+      "speaker": "F1",
+      "events": [
+        [
+          1246.8,
+          "닭장"
+        ],
+        [
+          1577.6,
+          "닭장에 따라"
+        ],
+        [
+          1978.9,
+          "닭장에 따라 평"
+        ],
+        [
+          2021.6,
+          "닭장에 따라 평균 달"
+        ],
+        [
+          2654.6,
+          "닭장에 따라 평균 달"
+        ],
+        [
+          2870.4,
+          "닭장에 따라 평균 달걀"
+        ],
+        [
+          3065.9,
+          "닭장에 따라 평균 달걀 무게가"
+        ],
+        [
+          3605.5,
+          "닭장에 따라 평균 달걀 무게가 달라지는"
+        ],
+        [
+          4264.3,
+          "닭장에 따라 평균 달걀 무게가 달라지는지"
+        ],
+        [
+          4541.2,
+          "닭장에 따라 평균 달걀 무게가 달라지는지 궁금해"
+        ],
+        [
+          5586.6,
+          "닭장에 따라 평균 달걀 무게가 달라지는지 궁금해"
+        ]
+      ],
+      "ready": 3148,
+      "finished": 3200.8,
+      "earliest": 3200.8,
+      "lost": 0,
+      "wrong": 3,
+      "refined": false,
+      "duration": 3940,
+      "suggestions": 1,
+      "ended": 4041.3,
+      "review": [
+        5570.8,
+        "닭장에 따라 평균 달걀 무게가 달라지는지 궁금해",
+        "닭장에 따라 평균 달걀 무게가 달라지는지 궁금해.",
+        false,
+        false
+      ],
+      "candidate": [
+        5573.7,
+        "닭장에 따라 평균 달걀 무게가 달라지는지 궁금해"
+      ],
+      "final": 5586.6,
+      "passed": true,
+      "checked": 5615.7,
+      "source": "app 닭장에 따라 평균 달걀 무게가 달라지는지 궁금해\ntext 닭장 = \"\"\nnum 달걀_무게 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(닭장))>0 && len(trim(닭장))<=40 && abs(달걀_무게)<=1000000000 => _records = append(_records,[trim(닭장),달걀_무게])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\ntable 그룹별 결과 = [\"닭장\",\"기록 수\",\"달걀 무게 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(닭장))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-rehearsal",
+      "speaker": "M1",
+      "events": [
+        [
+          1224.9,
+          "합주"
+        ],
+        [
+          1573.3,
+          "합주할 때"
+        ],
+        [
+          2240.9,
+          "합주할 때 누가 지"
+        ],
+        [
+          2523.6,
+          "합주할 때 누가 지각을"
+        ],
+        [
+          2679.2,
+          "합주할 때 누가 지각을 가장"
+        ],
+        [
+          3152.8,
+          "합주할 때 누가 지각을 가장 많이"
+        ],
+        [
+          3494.7,
+          "합주할 때 누가 지각을 가장 많이 했는"
+        ],
+        [
+          3805.3,
+          "합주할 때 누가 지각을 가장 많이 했는지"
+        ],
+        [
+          4115.2,
+          "합주할 때 누가 지각을 가장 많이 했는지 모르겠어."
+        ],
+        [
+          5448.2,
+          "합주할 때 누가 지각을 가장 많이 했는지 모르겠어."
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 6,
+      "refined": false,
+      "duration": 3719,
+      "suggestions": 1,
+      "ended": 3720,
+      "candidate": [
+        5435.4,
+        "합주할 때 누가 지각을 가장 많이 했는지 모르겠어."
+      ],
+      "final": 5448.2,
+      "passed": false,
+      "checked": 5464.6,
+      "source": "app 합주할 때 누가 지각을 가장 많이 했는지 모르겠어\nnum 측정값 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 => entries = append(entries,측정값)\nshow 최근 = len(samples)>0 ? samples[-1] : \"—\"\nshow 처음과 차이 = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow 최소 = len(samples)>0 ? min(samples) : \"—\"\nshow 최대 = len(samples)>0 ? max(samples) : \"—\"\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+    }
+  ]
+}

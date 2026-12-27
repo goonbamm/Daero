@@ -6,7 +6,10 @@ import { snapshots } from './timeline.js'
 
 for (const name of process.argv.slice(2)) {
   if (!/^[\w-]+$/.test(name)) throw new TypeError('Expected a speech experiment name')
-  const root = new URL('../results/goals/', import.meta.url)
+  const root = new URL(
+    name.includes('questions-') ? '../results/questions/' : '../results/goals/',
+    import.meta.url
+  )
   const text = await readFile(new URL(name + '.json', root), 'utf8')
   const { logs, synthetic } = JSON.parse(text)
   if (!synthetic) throw new TypeError('Expected synthetic speech')

@@ -1,0 +1,20 @@
+{"id":"ko-bus","request":"출근할 때 어느 노선의 평균 지연 시간이 제일 짧을까?","keys":["노선"],"measures":[["mean","지연 시간"]],"rank":"low"}
+{"id":"ko-can","request":"색깔별로 빈 깡통을 얼마나 모았는지 궁금해.","keys":["색깔"],"measures":[["sum","빈 깡통"]]}
+{"id":"ko-character","request":"캐릭터마다 승률이 얼마나 차이 나는지 알고 싶어.","keys":["캐릭터"],"measures":[["rate","승"]]}
+{"id":"ko-box","request":"판매처별 배송비 합계와 포장비 합계를 보고 싶어.","keys":["판매처"],"measures":[["sum","배송비"],["sum","포장비"]]}
+{"id":"ko-valley","request":"계곡별 최저 수온과 최고 수온이 궁금해.","keys":["계곡"],"measures":[["min","수온"],["max","수온"]]}
+{"id":"ko-trainer","request":"강사와 요일별 평균 수강 인원을 비교해 줘.","keys":["강사","요일"],"measures":[["mean","수강 인원"]]}
+{"id":"ko-stream","request":"어떤 채널에서 후원금을 가장 많이 받았을까?","keys":["채널"],"measures":[["sum","후원금"]],"rank":"high"}
+{"id":"ko-bell","request":"층마다 고장 신고 횟수가 어떻게 다른지 보고 싶어.","keys":["층"],"measures":[["count","고장 신고"]]}
+{"id":"ko-egg","request":"닭장에 따라 평균 달걀 무게가 달라지는지 궁금해.","keys":["닭장"],"measures":[["mean","달걀 무게"]]}
+{"id":"ko-rehearsal","request":"합주할 때 누가 지각을 가장 많이 했는지 모르겠어.","keys":["이름"],"measures":[["count","지각"]],"rank":"high"}
+{"id":"en-hive","request":"Which hive gave us the most honey?","keys":["hive"],"measures":[["sum","honey"]],"rank":"high"}
+{"id":"en-feed","request":"How does mean feed consumption vary across barns?","keys":["barns"],"measures":[["mean","feed consumption"]]}
+{"id":"en-farm","request":"I need the total fertilizer cost by farm and crop.","keys":["farm","crop"],"measures":[["sum","fertilizer cost"]]}
+{"id":"en-river","request":"Which river station has the highest average turbidity?","keys":["river station"],"measures":[["mean","turbidity"]],"rank":"high"}
+{"id":"en-glaze","request":"Do different glazes have different rejection rates?","keys":["glazes"],"measures":[["rate","rejection"]]}
+{"id":"en-print","request":"Show me the minimum clearance and maximum wobble per prototype.","keys":["prototype"],"measures":[["min","clearance"],["max","wobble"]]}
+{"id":"en-pier","request":"I wonder how often each pier gets a delivery.","keys":["pier"],"measures":[["count","delivery"]]}
+{"id":"en-ferry","request":"For every ferry, what are the average load and total fuel use?","keys":["ferry"],"measures":[["mean","load"],["sum","fuel use"]]}
+{"id":"en-studio","request":"Which studio recorded the fewest retakes?","keys":["studio"],"measures":[["sum","retakes"]],"rank":"low"}
+{"id":"en-pantry","request":"Where is most of our monthly catering budget going?","keys":["category"],"measures":[["sum","spend"]],"rank":"high"}

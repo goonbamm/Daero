@@ -739,3 +739,68 @@
   margin-inline-start: 6px;
   vertical-align: middle;
 }
+
+.genlet .pg-scroll {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  scrollbar-width: thin;
+}
+.genlet .pg-scroll:focus-visible {
+  outline: 3px solid #6585f6;
+  outline-offset: 2px;
+}
+.genlet .pg-table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: 14px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.genlet .pg-table caption {
+  padding: 11px 14px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+  background: #f0f4ff;
+  color: #233f8d;
+}
+.genlet .pg-table th,
+.genlet .pg-table td {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  min-width: 68px;
+  max-width: 240px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.genlet .pg-table th {
+  background: #f7f9fe;
+  color: #46546c;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.genlet .pg-table tr:nth-child(even) {
+  background: #fafbff;
+}
+.genlet .pg-table tbody tr:hover {
+  background: #f1f6ff;
+}
+.genlet .pg-table .pg-blank {
+  color: var(--gray);
+  font-size: 13px;
+  padding-block: 16px;
+}
+.genlet .pg-table .pg-numeric {
+  color: #203972;
+  font-weight: 650;
+}
+@container genlet (max-width:480px) {
+  .genlet .pg-table td,
+  .genlet .pg-table th {
+    padding: 9px 10px;
+    min-width: 45px;
+  }
+}

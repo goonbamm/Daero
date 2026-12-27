@@ -239,6 +239,52 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
         notice.hidden = block.hidden = !part().enabled
         notice.textContent = notice.hidden ? '' : display(part().value)
       })
+    } else if (kind === 'table') {
+      const box = el('div', 'pg-scroll')
+      box.tabIndex = 0
+      box.setAttribute('role', 'region')
+      box.setAttribute('aria-label', label)
+      const table = el('table', 'pg-table')
+      const header = table.createTHead().insertRow()
+      table.createCaption().textContent = label
+      for (const name of v.headers) {
+        const th = el('th', '', name)
+        th.scope = 'col'
+        header.append(th)
+      }
+      const body = table.createTBody()
+      box.append(table)
+      group.append(box)
+      let previousRows
+      refresh.push(() => {
+        const rows = part().value
+        if (rows === previousRows) return
+        previousRows = rows
+        if (!rows.length) {
+          const row = el('tr')
+          const empty = el(
+            'td',
+            'pg-blank',
+            ko
+              ? '첫 기록을 추가하면 여기에 결과가 표시돼요.'
+              : 'Add an observation to see the results.'
+          )
+          empty.colSpan = v.headers.length
+          row.append(empty)
+          body.replaceChildren(row)
+          return
+        }
+        body.replaceChildren(
+          ...rows.map((values) => {
+            const row = el('tr')
+            for (const val of values) {
+              const cell = el('td', typeof val === 'number' ? 'pg-numeric' : '', display(val))
+              row.append(cell)
+            }
+            return row
+          })
+        )
+      })
     } else {
       group.append(el('div', 'pg-caption', label))
       if (kind === 'draw') {

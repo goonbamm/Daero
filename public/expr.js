@@ -141,6 +141,27 @@ add('sumBy', (values, keys) => {
   }
   return [...totals]
 })
+// Group tuples by a prefix of scalar columns. Structural keys keep
+// ["a/b","c"] and ["a","b/c"] distinct. Only numbers, booleans and
+// strings reach JSON.stringify. Rows never act as property paths.
+add('groupBy', (rows, width) => {
+  requireValue(integer(width) > 0 && width <= 8)
+  const groups = new Map()
+  for (const row of array(rows)) {
+    requireValue(array(row).length >= width)
+    const tuple = row.slice(0, width)
+    requireValue(tuple.every((value) => !Array.isArray(value)))
+    const key = JSON.stringify(tuple)
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key).push(row)
+  }
+  return [...groups.values()]
+})
+add('orderBy', (rows, column, descending) => {
+  requireValue(integer(column) >= 0 && column < limit.count && typeof descending === 'boolean')
+  for (const row of array(rows)) numeric(array(row)[column])
+  return [...rows].sort((a, b) => (descending ? b[column] - a[column] : a[column] - b[column]))
+})
 add('mean', (a) => (array(a).length ? numbers(a).reduce((x, y) => x + y, 0) / a.length : 0))
 add('len', (x) => sequence(x).length)
 add('str', display)

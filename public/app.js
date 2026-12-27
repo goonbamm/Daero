@@ -1058,7 +1058,7 @@ function explainGoal(design) {
   }
   list('입력과 초기값', ['num', 'text', 'choice', 'check'], true)
   list('할 수 있는 일', ['button', 'list', 'grid'])
-  list('자동으로 계산하는 값', ['show', 'meter', 'chart'])
+  list('자동으로 계산하는 값', ['show', 'meter', 'chart', 'table'])
   modal(
     'AI가 제안한 설계',
     el(

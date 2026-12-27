@@ -251,6 +251,16 @@ export function plan(input, previous = [], recipes = presets, interim = false) {
   if (known === false) return null
   // A bare quantity can make "cut down to two cups" look like a request
   // for a counter. Keep explicit tools, personal recipes and edits first.
+  if (
+    known?.length === 1 &&
+    ['counter', 'tracker'].includes(known[0].type) &&
+    !recipes.has(normalizeAlias(input)) &&
+    /별|마다|어느|어떤|\b(?:by|per|which|each)\b/i.test(input)
+  ) {
+    const comparison = designGoal(input)
+    if (comparison?.features.includes('groupBy'))
+      return markProposal([{ type: 'program', source: comparison.source }], comparison)
+  }
   const implicitCount =
     known?.length === 1 &&
     known[0].type === 'counter' &&

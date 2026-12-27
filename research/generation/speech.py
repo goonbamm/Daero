@@ -15,11 +15,14 @@ def main():
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--audio", type=Path)
     parser.add_argument("--wishes", action="store_true", help="speak the goal-only corpus")
+    parser.add_argument("--questions", action="store_true", help="new grouped questions in Korean")
     parser.add_argument("--field", action="store_true", help="new Korean goals, alternate F1/M1")
     parser.add_argument("--speakers", action="store_true", help="same field goals, alternate F4/M4")
     args = parser.parse_args()
-    if args.speakers and not args.field:
-        parser.error("--speakers needs --field")
+    if args.speakers and not (args.field or args.questions):
+        parser.error("--speakers needs --field or --questions")
+    if args.questions and args.field:
+        parser.error("Choose one experiment")
     if args.audio:
         args.audio.mkdir(parents=True, exist_ok=True)
     ort.disable_telemetry_events()
@@ -27,11 +30,14 @@ def main():
     tts = TTS(model="supertonic-2", model_dir=args.models / "supertonic-2",
               auto_download=False, intra_op_num_threads=1)
     prompts = [json.loads(s) for s in (HERE / "speech.jsonl").read_text().splitlines()]
-    if args.field:
+    if args.field or args.questions:
         if not args.audio or args.wishes:
-            parser.error("--field needs --audio and is separate from --wishes")
-        rows = (HERE.parent / "goals" / "field.jsonl").read_text().splitlines()
+            parser.error("This run needs --audio and is separate from --wishes")
+        corpus = ("questions", "challenge.jsonl") if args.questions else ("goals", "field.jsonl")
+        rows = HERE.parent.joinpath(*corpus).read_text().splitlines()
         for i, row in enumerate(map(json.loads, rows)):
+            if args.questions and not row["id"].startswith("ko-"):
+                continue
             voice = (("F4", "M4") if args.speakers else ("F1", "M1"))[i % 2]
             pcm = synthesize(tts, dict(text=row["request"], lang="ko"),
                              tts.get_voice_style(voice), 10891 + i)

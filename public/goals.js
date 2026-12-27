@@ -5,6 +5,7 @@ import { series, collection, cells, binaryLog, weighted } from './records.js'
 import { effects } from './effects.js'
 import { measure } from './measures.js'
 import { unitFacts } from './units.js'
+import { question } from './questions.js'
 import { isProgram } from './program.js'
 
 // Leave code, explicit unsupported instructions and effects out of the
@@ -15,6 +16,10 @@ const exclude =
 // Keep confident local features from different clauses. Scores are margins,
 // never presented as calibrated probabilities.
 function infer(text, evidence = text) {
+  if (text === evidence) {
+    const analysis = question(text)
+    if (analysis) return analysis
+  }
   if (weighted(text)) {
     const flags = new Set(['write', 'name', 'weighted'])
     if (/시간|일한|근무|\b(?:time|hours?|how long)\b/i.test(text)) flags.add('duration')
