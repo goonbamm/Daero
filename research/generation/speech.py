@@ -22,7 +22,10 @@ def main():
     parser.add_argument("--field", action="store_true", help="new Korean goals, alternate F1/M1")
     parser.add_argument("--everyday", action="store_true", help="use independent goals with --field")
     parser.add_argument("--speakers", action="store_true", help="same field goals, alternate F4/M4")
+    parser.add_argument("--study", type=Path, help="independently authored Korean goals, using --field --everyday")
     args = parser.parse_args()
+    if args.study and not args.everyday:
+        parser.error("--study requires --field --everyday")
     if args.everyday and (not args.field or args.speakers):
         parser.error("--everyday needs --field and already specifies the speakers")
     if args.ending and not args.order:
@@ -52,7 +55,7 @@ def main():
             corpus = ("questions", "more.jsonl" if args.more else "challenge.jsonl")
         else:
             corpus = ("goals", "everyday.jsonl" if args.everyday else "field.jsonl")
-        rows = HERE.parent.joinpath(*corpus).read_text().splitlines()
+        rows = (args.study or HERE.parent.joinpath(*corpus)).read_text().splitlines()
         for i, row in enumerate(map(json.loads, rows)):
             if args.questions and not row["id"].startswith("ko-"):
                 continue

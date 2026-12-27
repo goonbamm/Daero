@@ -3,7 +3,7 @@
 import { checkOpen } from './open.js'
 import { passes } from '../generation/probe.js'
 
-function surface() {
+export function surface() {
   const root = document.querySelector('#surface .program')
   const all = (selector) => Array.from(root.querySelectorAll(selector))
   const controls = () =>

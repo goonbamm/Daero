@@ -13,6 +13,10 @@ import { startSpeech } from '../../voice-bridge.js'
 import { jsonl, hash } from '../generation/score.js'
 import { verifies, live } from './probe.js'
 const args = process.argv.slice(2)
+const studyFile = args.find((x) => x.startsWith('--study='))?.slice(8)
+const recordFile = args.find((x) => x.startsWith('--record='))?.slice(9)
+if (studyFile && (!recordFile || !args.includes('--field') || args.includes('--write')))
+  throw Error('Study requires --field and --record=... without --write')
 const questions = args.find((x) => x.startsWith('--questions='))?.slice(12)
 if (questions != null && !['pilot', 'challenge', 'more', 'order', 'ending'].includes(questions))
   throw Error('Expected a question set (pilot, challenge, more, order, ending)')
@@ -24,22 +28,29 @@ if (everyday && (!field || questions || speakers))
   throw Error('--everyday needs --field and already specifies the speakers')
 if (speakers && !field) throw Error('--speakers needs --field')
 const cases = await jsonl(
-  new URL(
-    questions
-      ? '../questions/' + questions + '.jsonl'
-      : everyday
-        ? 'everyday.jsonl'
-        : field
-          ? 'field.jsonl'
-          : 'wishes.jsonl',
-    import.meta.url
-  )
+  studyFile ??
+    new URL(
+      questions
+        ? '../questions/' + questions + '.jsonl'
+        : everyday
+          ? 'everyday.jsonl'
+          : field
+            ? 'field.jsonl'
+            : 'wishes.jsonl',
+      import.meta.url
+    )
 )
 const workerPath = args.find((x) => x.startsWith('--worker='))?.slice(9)
 const fieldScript = field
   ? (
       await build({
-        entryPoints: [questions ? 'research/questions/drive.js' : 'research/goals/drive.js'],
+        entryPoints: [
+          studyFile
+            ? 'research/sprint/judge.js'
+            : questions
+              ? 'research/questions/drive.js'
+              : 'research/goals/drive.js',
+        ],
         bundle: true,
         write: false,
         platform: 'browser',
@@ -183,7 +194,9 @@ function setup(goal) {
       // Start from the initial state even when testing a revised app.
       if (log.lost || log.wrong) reset()
       const passed =
-        goal.test || goal.measures ? window.testField(goal) : window.judge(id, window.driver(app))
+        goal.test || goal.measures || goal.vectors
+          ? window.testField(goal)
+          : window.judge(id, window.driver(app))
       if (passed) {
         log.ready = at
         log.finished = now()
@@ -254,7 +267,12 @@ function setup(goal) {
           src.start()
         }
         this.onresult = (e) => {
+          const begin = performance.now()
           onresult(e)
+          if (goal.benchmark) {
+            log.dispatch ??= []
+            log.dispatch.push(Math.round((performance.now() - begin) * 10) / 10)
+          }
           void update(e.results[0][0].transcript, e.results[0].isFinal)
         }
         this.onerror = (e) => {
@@ -298,7 +316,10 @@ async function trial(goal, speaker, origin) {
     await page.click('#other')
     await page.click('#examples .tracker')
     if (worker) await page.waitForSelector('#worker-note')
-    await page.evaluate(setup, goal)
+    if (studyFile) {
+      const { request, meaning, ...probe } = goal
+      await page.evaluate(setup, { ...probe, benchmark: true })
+    } else await page.evaluate(setup, goal)
     if (!speaker) {
       const data = await page.evaluate((value) => window.paste(value), goal.request)
       assert.deepEqual(errors, [])
@@ -315,6 +336,17 @@ async function trial(goal, speaker, origin) {
       { timeout: worker ? 250000 : 60000 }
     )
     const data = await page.evaluate(() => window.study)
+    if (studyFile) {
+      data.audioHash = hash(wav)
+      data.terminal = await page.evaluate(() =>
+        Array.from(
+          document.querySelectorAll(
+            '#surface .program :is(.pg-input input,.pg-value output,.pg-actions button,.pg-list .pg-cell)'
+          ),
+          (el) => [el.ariaLabel, el.value ?? el.textContent]
+        )
+      )
+    }
     assert.ok(await page.evaluate(() => window.stopped()))
     assert.equal(await page.getAttribute('#mic', 'aria-pressed'), 'false')
     if ((speakers || everyday) && data.passed) {
@@ -403,7 +435,10 @@ try {
         : ['F2', 'M2']
       : [null]) {
       capture = undefined
-      const row = await trial(goal, speaker, origin)
+      const row = await trial(goal, speaker, origin).catch((error) => {
+        if (!studyFile) throw error
+        return { passed: false, events: [], error: error.name }
+      })
       if (worker) {
         assert.equal(!!row.started, !!capture)
         if (capture) assert.equal(capture.text, row.events.at(-1)[1].trim())
@@ -424,6 +459,22 @@ try {
       )
       logs.push({ id: goal.id, speaker, ...row, capture })
     }
+  }
+  if (studyFile) {
+    const measurements = {
+      version: browser.version(),
+      synthetic: speech,
+      zipformer,
+      early,
+      review: !!review,
+      refine: !!refine,
+      tail: args.includes('--tail'),
+      words: args.includes('--words'),
+      worker: !!worker,
+      corpusHash: hash(await readFile(studyFile)),
+      logs,
+    }
+    await writeFile(recordFile, JSON.stringify(measurements, null, 2) + '\n', { flag: 'wx' })
   }
   if (save) {
     if (questions) {
