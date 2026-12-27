@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daero · 음성 요청 전후 비교</title>
+    <style>
+      * { box-sizing: border-box }
+      body {
+        margin: 0; background: #f5f7fb; color: #17223b;
+        font: 15px/1.6 system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+        font-variant-numeric: tabular-nums;
+        word-break: keep-all; overflow-wrap: anywhere;
+        --blue: #204ccf; --dim: #57647c; --line: #dee4ef;
+      }
+      main { margin: auto; max-width: 980px; padding: 32px 24px 84px }
+      header, .row, .key { display: flex; align-items: center; gap: 12px }
+      header, .row { justify-content: space-between; flex-wrap: wrap }
+      header { padding-bottom: 24px }
+      .brand { color: var(--blue); font-size: 23px; letter-spacing: -.04em }
+      small, p, .key, dt, .legend { font-size: 14px; color: var(--dim) }
+      h1, h2, h3, p, dl, dd { margin: 0 }
+      h1 { font-size: clamp(24px, 4vw, 32px); letter-spacing: -.045em }
+      h2 { font-size: 19px; margin-top: 32px }
+      h3 { font-size: 16px }
+      button {
+        background: transparent; font: inherit; font-weight: 650; color: var(--dim);
+        padding: 7px 18px; border: none; border-radius: 8px; cursor: pointer;
+      }
+      button[aria-pressed=true] { background: var(--blue); color: white }
+      button:hover, summary:hover { background: #e9efff; color: var(--blue) }
+      :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+      .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+      #score { margin: 18px 0 10px }
+      article, #list { background: white; border: 1px solid var(--line); border-radius: 14px }
+      article, .detail { padding: 18px 22px }
+      .good { --mark: #087b79; --wash: #e4f6f2 }
+      .late { --mark: #925600; --wash: #fff2d5 }
+      .miss { --mark: #ab3747; --wash: #ffebee }
+      .bar { display: flex; gap: 3px; height: 8px; margin: 9px 0 15px }
+      .bar i { flex: 1; background: var(--mark); border-radius: 2px }
+      .result { display: flex; align-items: end; gap: 22px; margin-top: 12px }
+      .result dd { font-size: 18px; font-weight: 650 }
+      .result div:first-child dd { font-size: 28px; line-height: 1.25; color: #087b79 }
+      .counts { font-size: 14px; color: var(--dim); display: flex; gap: 5px 14px; flex-wrap: wrap }
+      .counts b { color: #17223b }
+      .badge {
+        text-align: center; border-radius: 6px; background: var(--wash); color: var(--mark);
+        font-size: 14px; font-weight: 650; padding: 3px 7px;
+      }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+      .key { margin: 12px 0 8px; flex-wrap: wrap; gap: 5px 18px }
+      .key span::before {
+        content: ''; display: inline-block; width: 9px; height: 9px;
+        border-radius: 2px; margin-right: 5px; background: var(--mark);
+      }
+      .entry { display: grid; grid-template-columns: minmax(0, 1fr) 112px 112px 18px; gap: 10px; align-items: center; padding: 14px 20px }
+      .legend { padding-block: 10px; text-align: center }
+      .legend span:first-child { text-align: left }
+      summary { cursor: pointer; list-style: none; font-weight: 550 }
+      summary::-webkit-details-marker { display: none }
+      summary::after { content: '+'; color: var(--blue); font-size: 18px; text-align: center }
+      details[open] summary::after { content: '−' }
+      details { border-top: 1px solid var(--line) }
+      details[open] { background: #f9fbff }
+      details:last-child, details:last-child summary { border-radius: 0 0 14px 14px }
+      .request small { margin-right: 10px; font-size: 13px; font-weight: 500 }
+      .detail { padding-top: 0 }
+      .detail .pair { margin-top: 10px; gap: 24px }
+      .detail p, .transcript { margin: 5px 0 10px }
+      .transcript { font-weight: 550 }
+      .time, .fields > div { display: grid; gap: 8px; align-items: center; padding: 3px 0; font-size: 14px }
+      .time { grid-template-columns: 58px 1fr 89px }
+      .track { background: #dce4f2; height: 4px; position: relative }
+      .track::before, .track i { position: absolute; transform: translate(-50%, -50%); top: 50% }
+      .track::before { content: ''; width: 1px; height: 16px; left: var(--zero); background: #74839e }
+      .track i { left: var(--point); background: var(--mark, var(--blue)); width: 10px; height: 10px; border-radius: 50% }
+      dd { text-align: right }
+      .fields > div { grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line) }
+      @media (max-width: 680px) {
+        main { padding: 18px 12px 48px }
+        header { padding-bottom: 14px }
+        .pair { grid-template-columns: minmax(0, 1fr); gap: 8px }
+        article, .detail { padding: 13px }
+        .result { gap: 14px }
+        .entry { grid-template-columns: 1fr 1fr 18px; gap: 7px; padding: 12px }
+        .entry > :first-child { grid-column: 1 / -1 }
+        .legend { padding-block: 6px }
+        .legend span:first-child { display: none }
+        .detail { padding-top: 0 }
+        .detail section + section { border-top: 1px solid var(--line); padding-top: 12px }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div><strong class="brand">Daero</strong> <small>v0.6</small></div>
+        <div role="group" aria-label="평가 자료">
+          <button data-set="dev" aria-pressed="true">개발</button>
+          <button data-set="blind" aria-pressed="false">블라인드</button>
+        </div>
+      </header>
+      <h1>음성 요청 전후 비교</h1>
+      <p>같은 합성 음성을 듣고 만든 도구가 기능 검사를 통과하고 최종 인식 뒤에도 유지됐는지 비교합니다.</p>
+      <div class="pair" id="score" aria-live="polite"></div>
+      <p id="target"></p>
+      <h2>요청별 기록</h2>
+      <div class="key">
+        <span class="good">+250 ms 이내 성공</span>
+        <span class="late">늦게 성공</span>
+        <span class="miss">실패 또는 오류</span>
+      </div>
+      <p>표의 시간은 성공이 유지되기 시작한 시점입니다. 음성 끝(0 ms)보다 빠르면 음수입니다.</p>
+      <p>음성 길이와 종료 신호 중 이른 쪽을 기준으로 삼았습니다. 요청을 누르면 세부 기록이 열립니다.</p>
+      <div id="list">
+        <div class="entry legend"><span>합성 음성 원문</span><span>변경 전 (ms)</span><span>변경 후 (ms)</span></div>
+        <div id="rows"></div>
+      </div>
+    </main>
+    <script id="data" type="application/json"><!--DATA--></script>
+    <script>
+      const runs = JSON.parse(document.getElementById('data').textContent)
+      const labels = ['변경 전', '변경 후']
+      const groups = { basic: '기본', applied: '응용', novel: '신규', kept: '기존 6개' }
+      const outcome = r => r.timely ? 'good' : r.passed ? 'late' : 'miss'
+      const lag = v => Number.isFinite(v) ? (v > 0 ? '+' : '') + v.toFixed(1) : '—'
+
+      function el(tag, style, ...children) {
+        const node = document.createElement(tag)
+        node.className = style
+        node.append(...children)
+        return node
+      }
+
+      function score(run, i) {
+        const { timely, eventual, total } = run.all
+        const metrics = [
+          ['+250 ms 이내', timely + ' / ' + total],
+          ['최종 성공', eventual + ' / ' + total],
+          ['실패', total - eventual],
+        ]
+        const counts = Object.keys(groups).filter(k => run[k]).map(k =>
+          el('span', '', groups[k] + ' ', el('b', '', run[k].timely + '/' + run[k].total)))
+        return el('article', '',
+          el('div', 'row', el('h3', '', labels[i]),
+            el('span', 'badge ' + (run.met ? 'good' : 'miss'), run.met ? '목표 달성' : '목표 미달')),
+          el('dl', 'result', ...metrics.map(([k, v]) =>
+            el('div', '', el('dt', '', k), el('dd', '', v)))),
+          el('div', 'bar', ...run.rows.map(r => el('i', outcome(r)))),
+          el('div', 'counts', el('span', '', '+250 ms 이내'), ...counts))
+      }
+
+      function detail(r, i, low, high) {
+        const position = v => 100 * (v - low) / (high - low) + '%'
+        const times = [
+          ['최초 성공', r.firstLag],
+          ['유지 성공', r.lag, outcome(r)],
+          ['최종 인식', r.finalLag],
+        ]
+        const chart = el('dl', '', ...times.map(([label, value, style]) => {
+          const track = el('div', 'track')
+          track.style.setProperty('--zero', position(0))
+          if (Number.isFinite(value)) {
+            track.style.setProperty('--point', position(value))
+            track.append(el('i', style || ''))
+          }
+          return el('div', 'time', el('dt', '', label), track, el('dd', '', lag(value)))
+        }))
+        const fields = (r.terminal || []).map(([label, value]) =>
+          el('div', '', el('dt', '', label || '이름 없음'), el('dd', '', value || '비어 있음')))
+        return el('section', '',
+          el('h3', '', labels[i] + ' · 최종 인식문'),
+          el('div', 'transcript', r.transcript || '기록 없음'),
+          el('small', '', '음성 끝 ' + (Number.isFinite(r.end) ? r.end.toFixed(1) : '—') + ' ms 기준'),
+          chart,
+          el('p', '', '오답 ' + (r.wrong ?? '—') + '회 · 성공 후 소실 ' + (r.lost ?? '—') + '회'),
+          ...(r.error ? [el('p', 'badge miss', r.error)] : []),
+          el('h3', '', '검사 후 필드'),
+          fields.length ? el('dl', 'fields', ...fields) : el('p', '', '기록 없음'))
+      }
+
+      function entry(before, after) {
+        const pair = [before, after]
+        const ticks = pair.flatMap(r => [r.firstLag, r.lag, r.finalLag]).filter(Number.isFinite)
+        const low = Math.min(-250, ...ticks)
+        const high = Math.max(250, ...ticks)
+        return el('details', '',
+          el('summary', 'entry',
+            el('span', 'request', el('small', '', groups[before.group]), before.request),
+            ...pair.map((r, i) => el('span', 'badge ' + outcome(r),
+              el('span', 'sr', labels[i] + ' '),
+              r.error ? '오류' : r.passed ? lag(r.lag) : '실패',
+              el('span', 'sr', r.passed ? ' ms ' + (r.timely ? '성공' : '늦게 성공') : '')))),
+          el('div', 'detail',
+            el('p', '', before.id + ' · 화자 ' + before.speaker,
+              before.meaning ? ' · ' + before.meaning : ''),
+            el('p', '', '세로선은 음성 끝(0 ms)입니다. 최초 성공에는 나중에 사라진 결과도 포함합니다.'),
+            el('div', 'pair', ...pair.map((r, i) => detail(r, i, low, high)))))
+      }
+
+      function render(set) {
+        const blind = set === 'blind'
+        const [before, after] = blind ? runs.slice(2) : runs.slice(0, 2)
+        for (const button of document.querySelectorAll('button')) {
+          button.setAttribute('aria-pressed', String(button.dataset.set === set))
+        }
+        document.getElementById('target').textContent =
+          '+250 ms 이내 목표는 ' + (blind ? '' : '전체 10개 이상, 기존 6개 전부, ') +
+          '응용과 신규 각각 2개 이상입니다. 최종 성공에는 늦게 성공한 요청도 포함합니다.'
+        document.getElementById('score').replaceChildren(score(before, 0), score(after, 1))
+        document.getElementById('rows').replaceChildren(...before.rows.map((r, i) => entry(r, after.rows[i])))
+      }
+
+      for (const button of document.querySelectorAll('button')) {
+        button.onclick = () => render(button.dataset.set)
+      }
+      render('dev')
+    </script>
+  </body>
+</html>

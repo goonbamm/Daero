@@ -105,3 +105,75 @@ test('decline given numbers, lookups, tracking and existing arithmetic intents',
   ])
     assert.equal(inferMoney(text), null, text)
 })
+
+test('actual hours give one shift unless multiple workdays are requested', () => {
+  for (const text of [
+    '시급이랑 오늘 일 한 시간',
+    '하루 일한 시간과 시급으로 일당은 얼마야?',
+    '시간당 임금이랑 근무 시간',
+  ]) {
+    check(text, /급여/, { 시급_원: 12000, 근무_시간: 7.5 }, 90000)
+  }
+  check(
+    '시급과 하루 근무시간, 근무일수로 급여 계산',
+    /급여/,
+    { 시급_원: 12000, 하루_근무시간: 7.5, 근무_일수: 4 },
+    360000
+  )
+})
+
+test('usage beyond the free allowance is charged once, independently of a base fee', () => {
+  const prefix = '무료 시간과 분당 주차비'
+  check(prefix, /주차/, { 이용시간_분: 15, 무료_분: 20, 분당_요금_원: 300 }, 0)
+  check(
+    prefix + '로 기본요금까지 더하면 얼마야',
+    /주차/,
+    { 이용시간_분: 29, 무료_분: 20, 분당_요금_원: 300, 기본요금_원: 1000 },
+    3700
+  )
+  check(
+    '시간당 대여료에 기본료 더해줘',
+    /요금/,
+    { 이용시간_시간: 2.5, 시간당_요금_원: 4000, 기본요금_원: 500 },
+    10500
+  )
+  check('기본 제공량 빼고 건당 요금 계산', /요금/, { 이용_건: 9, 무료_건: 5, 건당_요금_원: 20 }, 80)
+})
+
+test('pool contributions before paying common expenses', () => {
+  const prefix = '한 명당 회비랑 참석 인원'
+  check(prefix, /모인 금액/, { 인당_회비_원: 9000, 인원: 3 }, 27000)
+  check(
+    prefix + '에서 장소 대여비와 식비 빼면 얼마가 남을까?',
+    /남은 금액/,
+    { 인당_회비_원: 9000, 인원: 3, 대관료_원: 13000, 식비_원: 15000 },
+    -1000
+  )
+  check('인당 참가비에서 대관료를 빼면', /남은 금액/, { 인원: 1.5 }, '—')
+  assert.equal(inferMoney('한 명당 회비 오천 원으로 식비 빼면'), null)
+})
+
+test('unknown allowances are inputs and the intended use of the balance is an output', () => {
+  check(
+    '처음 몇 분은 무료고 그 뒤엔 분당 요금이 붙는데 주차비가 얼마일까?',
+    /주차/,
+    { 이용시간_분: 53, 무료_분: 20, 분당_요금_원: 100 },
+    3300
+  )
+  check(
+    '처음 몇 시간까지는 무료고 이후 시간당 요금',
+    /요금/,
+    { 이용시간_시간: 4, 무료_시간: 1, 시간당_요금_원: 1000 },
+    3000
+  )
+  const text = '다들 회비를 똑같이 내고 대관료를 치르면 간식비가 총 얼마 남을까?'
+  check(text, /남은 간식비/, { 인당_회비_원: 7000, 인원: 5, 대관료_원: 20000 }, 15000)
+  assert.equal(inferMoney(text).lines.filter((line) => line.startsWith('num ')).length, 3)
+  check(
+    '각자 회비를 걷고 간식비와 대관료를 내면 식비로 얼마 남아?',
+    /남은 식비/,
+    { 인당_회비_원: 7000, 인원: 5, 대관료_원: 20000, 간식비_원: 6000 },
+    9000
+  )
+  assert.equal(inferMoney('무료 시간 이후 분당 요금으로 몇 분 쓸 수 있어?'), null)
+})

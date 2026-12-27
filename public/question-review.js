@@ -76,3 +76,48 @@ export function preferReview(a, b, observed) {
   if (changed.length !== 1 || !changed[0].includes(':')) return false
   return items.every((s, i) => s.split(':')[0] === before[i].split(':')[0])
 }
+
+// A complete decoder hypothesis can restore an omitted first clause.
+// Require a contiguous suffix and a high-confidence calculation with no
+// grounded quantities or persistent actions. Never splice two transcripts.
+export function preferCalculation(primary, alternative, before, after) {
+  if (!after || after.score < 0.88) return false
+  const letters = (text) => text.replace(/[\s,.?!。]/g, '')
+  const first = letters(primary)
+  const full = letters(alternative)
+  if (
+    !/^[가-힣]{4,}$/.test(first) ||
+    !/^[가-힣]+$/.test(full) ||
+    full.length < first.length + 4 ||
+    !full.endsWith(first)
+  )
+    return false
+  if (
+    before &&
+    (!before.features.length ||
+      before.features.some((f) => !['amount', 'write', 'note', 'duration'].includes(f)))
+  )
+    return false
+  if (
+    !after.features.some((f) =>
+      /^(geometry|motion|intensity|arithmetic|batches|durations|money):/.test(f)
+    )
+  )
+    return false
+  return (
+    !/^(?:state|button|text|check|choice|slider) /m.test(after.source) &&
+    after.examples.length === (after.source.match(/^num /gm) ?? []).length
+  )
+}
+
+// Streaming speech sometimes restarts at the interrogative immediately
+// after an earlier decode produced the entire quantity relation. Retain
+// a reversible preview only while the fragment is a bare question ending.
+export function questionFragment(fragment, previous) {
+  const s = fragment.replace(/[\s,.!?。]/g, '')
+  if (!/^(?:얼마|몇|언제|어느정도)[가-힣]{0,10}$/.test(s)) return false
+  if (/아니|대신|지워|말고|바꿔|취소|삭제|수정|다른|추가|하지마/.test(s)) return false
+  return !!previous?.features.some((f) =>
+    /^(geometry|motion|intensity|arithmetic|batches|durations|money):/.test(f)
+  )
+}

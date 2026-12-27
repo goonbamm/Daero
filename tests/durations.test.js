@@ -78,3 +78,31 @@ test('adding breaks and setup preserves playback inputs and leaves fixed time un
   scenario(withRest)([90, 1.5, 5, 10], 75, /총 소요 시간.*분$/)
   scenario(withRest)([90, 2, 0, 10], 55, /총 소요 시간.*분$/)
 })
+
+test('plural media preview keeps the original length and count as playback details arrive', () => {
+  const prefix = '길이가 비슷한 팟캐스트 에피소드들을'
+  const early = inferDurations(prefix)
+  const spedUp = inferDurations(prefix + ' 재생 속도를 바꿔')
+  const fields = (plan) => plan.lines.filter((line) => line.startsWith('num '))
+  assert.deepEqual(fields(spedUp).slice(0, 2), fields(early))
+  scenario(prefix)([15, 6], 90, /분$/)
+  scenario(prefix + ' 재생 속도를 바꿔')([15, 6, 1.5], 60, /분$/)
+  scenario('강의들을 모두 배속으로 돌리면 총 재생시간이 어떻게 돼')([10, 9, 1.5], 60, /분$/)
+  scenario('녹음들을 배속으로 들으면 총 몇 시간일까')([45, 8, 2], 3, /시간$/)
+  scenario('영상들을 배속으로 보면서 편 사이에 쉬면 몇 분 걸려')([30, 4, 2, 5], 75, /분$/)
+  scenario('여러 강좌를 배속으로 듣고 하루씩 나눠 보면 며칠 걸려')([30, 4, 2, 25], 3, /일$/)
+})
+
+test('a combined length and an ordinary listening verb do not add a count', () => {
+  scenario('강의를 들을 때 배속에 따라 몇 분 걸릴까')([50, 2], 25, /분$/)
+  scenario('여러 영상의 총 길이로 배속 재생 시간을 구해줘')([90, 2], 45, /분$/)
+  assert.equal(inferDurations('길이가 다른 영상들을 배속으로 보면 시간은 얼마나 걸려'), null)
+  assert.equal(inferDurations('강의를 배속으로 몇 편 볼 수 있나'), null)
+})
+
+test('daily time goals can include completed hours and a partial final day', () => {
+  const left = scenario('지금까지 공부한 시간을 빼면 목표까지 매일 연습해서 며칠 걸릴까')
+  left([8, 3, 45], 7, /일$/)
+  left([8, 9, 45], 0, /일$/)
+  scenario('시작부터 끝까지 걸린 시간이 몇 분인지 궁금해')([23.5, 1], 90, /분$/)
+})

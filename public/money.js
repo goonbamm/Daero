@@ -210,12 +210,16 @@ function interest(s, b) {
 }
 
 function wages(s, b) {
-  if (/초과|야간|주휴|최저|연장|누진|보험|퇴직|역산/.test(s)) return null
+  if (/초과|야간|주휴|최저|연장|누진|보험|퇴직|역산|휴게|쉬는시간/.test(s)) return null
   const hours = /시급|시간당/.test(s)
-  const daily = /일당|일급/.test(s)
-  const days = /일수|며칠간|근무일|일한날|하루|매일|날수/.test(s)
+  const daily = !hours && /일당|일급/.test(s)
+  // A shift's actual hours already cover the whole day. Only multiply
+  // a daily schedule when a number of shifts or longer period is given.
+  const days =
+    /일수|며칠간|근무일|일한날|날수|여러날/.test(s) ||
+    (/하루|매일|일일/.test(s) && /월급|주급|한달|일주일|주간|월간/.test(s))
   const taxed = tax.test(s) || /실수령|공제/.test(s)
-  if (!taxed && !fee.test(s) && !(hours && days) && !daily) return null
+  if (!taxed && !fee.test(s) && !hours && !daily) return null
   const yearly = /연봉/.test(s)
   let amount = b.won(
     hours ? '시급' : daily ? '일당' : yearly ? '연봉' : '세전_급여',
@@ -228,9 +232,93 @@ function wages(s, b) {
   if (taxed) amount += '*(1-' + b.rate('공제율') + ')'
   return b.result(
     'pay',
-    taxed ? '실수령액' : '급여',
+    taxed ? '실수령액' : hours && !days && /하루|오늘|일당|일급/.test(s) ? '하루 급여' : '급여',
     amount,
     taxed ? '수수료 차감 후 단일 공제율(%) 적용 · 추정액' : '기본 급여 기준 · 별도 수당 제외'
+  )
+}
+
+// Allowances apply to usage before multiplying by the unit price.
+// A fixed fee remains due even if all usage fits in the allowance.
+function usageBill(s, b) {
+  const fixed = /기본(?:요금|료|비용|금액|비)|고정(?:요금|비|료)|시작요금|입장료/.test(s)
+  const free = /무료|공짜|기본(?:제공|시간|사용량|거리)|포함된시간|면제시간/.test(s)
+  if (!fixed && !free) return null
+  if (!/요금|주차비|비용|기본료|단가|이용료|사용료|대여료|과금|얼마/.test(s)) return null
+  if (/할인|세금|부가세|상한|올림|구간|누진|부터무료|이상무료|전액무료|기본요금도무료|몇분/.test(s))
+    return null
+  const units = [
+    [/분당|분마다|분에|분단위/, '분', '이용시간', 90, 30],
+    [/시간당|시간마다|시간단위/, '시간', '이용시간', 3, 1],
+    [/킬로미터당|킬로당|키로당|km당/i, 'km', '거리', 10, 2],
+    [/기가당|기가바이트당|gb당/i, 'GB', '사용량', 5, 2],
+    [/건당|건마다/, '건', '이용', 10, 2],
+    [/회당|한번당/, '회', '이용', 10, 2],
+    [/개당|개마다/, '개', '수량', 10, 2],
+  ].filter(([pattern]) => pattern.test(s))
+  if (units.length > 1) return null
+  if (!units.length && !/사용량|이용량|단위당/.test(s)) return null
+  const [, unit, label, used, included] = units[0] ?? [null, '단위', '사용량', 10, 2]
+  const field = /건|회|개/.test(unit) ? b.count : b.input
+  let usage = field(label + '_' + unit, used)
+  if (free) usage = 'max(0,' + usage + '-' + field('무료_' + unit, included) + ')'
+  let amount = usage + '*' + b.won(unit + '당_요금', unit === '분' ? 100 : 1000)
+  if (fixed) amount += '+' + b.won('기본요금', 1000)
+  const note =
+    (free ? '무료 한도를 넘은 양만 과금' : '이용량에 비례해 과금') +
+    (fixed ? ' · 기본요금은 한 번만 합산' : '')
+  if (split.test(s)) return payable(s, b, 'usage', amount, note)
+  return b.result('usage', /주차/.test(s) ? '주차 요금' : '총 이용 요금', amount, note)
+}
+
+// A contribution is per member, while a room rental or meal is a
+// common expense. Preserve a negative balance to show a shortfall.
+function pooled(s, b) {
+  if (!/회비|참가비|참여비|분담금|모금액|모은돈|걷은돈|걷을돈|모임비/.test(s)) return null
+  if (/매달|매월|월회비|연회비|나누|나눠|돌려|환불|더치|내야|걷어야|얼마씩/.test(s)) return null
+  const perPerson =
+    /인당|명당|사람당|각자|한명씩|한사람씩|회원당|인원|참석자수|참가자수|회원수|사람수|다들|다같이|똑같이|동일하게|같은금액|같은액수|씩내/.test(
+      s
+    )
+  // The purpose of the remaining balance can itself be a cost noun.
+  // A subject or destination immediately before the question is a target.
+  const clause = s.replace(/(?:장소|공간)대여[비료]/g, '대관료')
+  let purpose
+  const expenses = [
+    [/대관(?:비|료)|장소(?:비|대여|임대)|대실료|공간대여|방값/, '대관료'],
+    [/(?<!간)식비|식사비|밥값|음식값|음식비|저녁값/, '식비'],
+    [/(?:간식|다과)(?:비|값)?/, '간식비'],
+    [/음료(?:비|값)?|커피값/, '음료비'],
+    [/(?:숙박|숙소)(?:비|값)?/, '숙박비'],
+    [/교통비|버스비|차량비/, '교통비'],
+    [/주차비|주차료/, '주차비'],
+    [/재료비|준비물|준비비/, '재료비'],
+    [/대여료|대여비|렌탈비/, '대여료'],
+    [/운영비|진행비/, '운영비'],
+    [/고정비/, '고정비'],
+  ].filter(([pattern, label]) => {
+    const match = clause.match(pattern)
+    if (!match) return false
+    const tail = clause.slice(match.index + match[0].length)
+    if (
+      !/^(?:가|이|은|는|로|으로|에)(?:총|다합쳐서|모두|대략)?(?:얼마|남|쓸수|쓸돈|쓸금액)/.test(
+        tail
+      )
+    )
+      return true
+    purpose = label
+    return false
+  })
+  if (!expenses.length && !purpose && /빼|뺀|남|쓰고|쓴돈|쓰면|지출|비용|잔액/.test(s))
+    expenses.push([null, '지출'])
+  if (!perPerson && !expenses.length) return null
+  let total = perPerson ? b.won('인당_회비') + '*' + b.count('인원') : b.won('모은_금액', 50000)
+  for (const [, label] of expenses) total += '-' + b.won(label, 5000)
+  return b.result(
+    'fund',
+    purpose ? '남은 ' + purpose : expenses.length ? '남은 금액' : '모인 금액',
+    total,
+    expenses.length ? '공동 비용은 한 번만 차감 · 부족하면 음수' : '모두 같은 금액을 낼 때'
   )
 }
 
@@ -325,16 +413,14 @@ function checkout(s, b) {
 }
 
 export function inferMoney(text) {
-  const s = text.replace(/[\s,.?!。]/g, '')
+  // "몇 분은 무료" describes an unknown allowance. Elsewhere "몇 분"
+  // can ask for duration, which the forward charge cannot answer.
+  const s = text
+    .replace(/[\s,.?!。]/g, '')
+    .replace(/몇(?=(?:분|시간|건|개|회)(?:까지|동안)?[은는이가]?(?:무료|공짜|면제))/g, '')
   if (
     !/[가-힣]/.test(s) ||
     /[\d%₩$€£]|기록|내역|장부|비교|로그|순위|제일|가장|조회|찾아줘|알아봐|검색|취소|말고|삭제|지워|하지마|실시간|예측|어느|추천|평균|별로|각각|손익분기|본전|회수|증감|성장률|증가율|감소율|몇개|몇장|몇잔|몇명|몇시간|팔아야|최대|최소|예산|누적|목표금액/.test(
-      s
-    )
-  )
-    return null
-  if (
-    !/얼마|계산|구하|구해|알고|궁금|보여|알려|받을|받나|내야|남을|실수령|총액|총비용|총매출|마진[률율]|수익[률율]|잔금/.test(
       s
     )
   )
@@ -345,9 +431,23 @@ export function inferMoney(text) {
     )
   )
     return null
-  if (quantities(text.replace(/세\s*일(?=\s*(?:가|금액|중|하|후|전|상품))/g, '할인')).length)
-    return null
+  const facts = text
+    .replace(/세\s*일(?=\s*(?:가|금액|중|하|후|전|상품))/g, '할인')
+    .replace(/한\s*(명|번|시간)\s*당/g, '$1당')
+    .replace(/일\s+한\s*시간/g, '일한시간')
+  if (quantities(facts).length) return null
   const b = budget()
+  // Strong rate + quantity evidence often precedes the question ending.
+  if (/시급|시간당/.test(s) && /근무|일한|일하|일했|알바|노동|일당|일급|임금|급여/.test(s))
+    return wages(s, b)
+  const bill = pooled(s, b) ?? usageBill(s, b)
+  if (bill) return bill
+  if (
+    !/얼마|계산|구하|구해|알고|궁금|보여|알려|받을|받나|내야|남을|실수령|총액|총비용|총매출|마진[률율]|수익[률율]|잔금/.test(
+      s
+    )
+  )
+    return null
   if (/환율|환전|원화|달러|엔화|유로|위안|파운드/.test(s)) return exchange(s, b)
   if (/이자|금리|단리|복리|원리금/.test(s)) return interest(s, b)
   if (/급여|월급|연봉|시급|일당|일급|임금|알바비/.test(s)) return wages(s, b)

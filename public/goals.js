@@ -241,6 +241,15 @@ function anticipate(text) {
   if (!/[가-힣]/.test(text) || /아니|말고|취소|비교|모두|삭제|바꿔/.test(text)) return null
   const s = text.replace(/[\s,.!?。]/g, '')
   const candidates = []
+  // Two observations of a quantity in successive periods provide the
+  // same input pair for an increase or decrease. Use signed change until
+  // the last verb determines the sign convention.
+  if (
+    /(?:작년|지난해|지난달|지난주).*(?:올해|이번달|이번주)/.test(s) &&
+    /가격|월세|임대료|매출|수량|재고|인구|회원수/.test(s) &&
+    !/\d|합계|평균|차액/.test(s)
+  )
+    candidates.push([text.replace(/%/g, '') + ' 증감률', 'arithmetic:ratio'])
   const purchase = /(?:사|살|구입하|구매하)려고.+원[을이은]?(?:모|저|저축|마련)?$/.test(s)
   if (purchase && quantities(text).length === 1)
     candidates.push([text.replace(/(?:모|저축?|마련)\s*$/, '') + ' 모으다', 'target'])

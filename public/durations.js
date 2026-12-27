@@ -34,31 +34,72 @@ function calculation(kind) {
   return { input, count, time, result, checks, notes }
 }
 
+// Number marking can be on a media noun, on its classifier or in a
+// modifier of its length. A combined running time already covers all parts.
+const media =
+  /영상|비디오|강의|인강|강좌|강연|수업|에피소드|드라마|영화|클립|팟캐스트|오디오북|녹음|콘텐츠/
+const pluralMedia = new RegExp('(?:' + media.source + ')들(?!으)')
+const speedCue = /배속|재생속도/
+const durationCue = /몇시간|몇분|몇초|걸리|걸릴|걸려|총시간|소요|재생시간|시청시간|듣는시간/
+function multiple(s) {
+  if (/총길이|전체길이|합친길이|총재생시간(?:이주어|을알|과|으로)|길이의합/.test(s)) return false
+  return (
+    /편당|한편에|한강당|강의당|영상당|편수|여러(?:편|강|개|회)|회차|(?:영상|강의|에피소드)(?:개수|수(?!강|업))/.test(
+      s
+    ) ||
+    pluralMedia.test(s) ||
+    (media.test(s) &&
+      /여러|묶음|시리즈|길이(?:가|는)?(?:같|동일|비슷)|(?:같은|동일한|비슷한)길이/.test(s))
+  )
+}
+
 function playback(s, target) {
-  if (!/배속|재생속도/.test(s) || /구간|광고|반복|일부/.test(s)) return null
-  const inverse = /몇배속|필요한배속|배속을얼마|재생속도를얼마/.test(s)
+  if (
+    /구간|광고|반복|일부|각기|제각각|다른길이|길이(?:가|도)?다[르른]|서로다른|다른배속|여러배속|각각다른|시간차/.test(
+      s
+    )
+  )
+    return null
+  const accelerated = speedCue.test(s)
+  const episodes = multiple(s)
+  const inverse =
+    /몇배속|필요한배속|배속을얼마|재생속도를얼마/.test(s) &&
+    !/몇배속.*(?:걸리|걸릴|걸려|몇분|몇시간|소요시간)/.test(s)
   const save = /절약|아끼|아낄|단축|줄어/.test(s)
   const pause = rest.test(s)
   const fixed = setup.test(s)
-  if (save && inverse) return null
-  if ((pause || fixed) && (save || inverse || /마다|제외|빼고|사이/.test(s))) return null
+  const between = pause && /사이|편마다|편보고|강의마다|영상마다|한편씩|편끝/.test(s)
+  const days = daily.test(s) && /며칠|몇일/.test(s)
+  if (/몇(?:편|개|강|회)(?:을|를|이나|까지|나)?(?:볼|들|시청|재생|가능)/.test(s)) return null
+  if ((save && (!accelerated || inverse || days)) || (between && !episodes)) return null
+  if ((pause || fixed) && (save || inverse || /제외|빼고/.test(s))) return null
   const { time, input, count, result, notes } = calculation('playback')
   const unit = /초짜리|길이초/.test(s) ? '초' : /시간짜리/.test(s) ? '시간' : '분'
-  const episodes = /편당|강의당|편수|여러편|여러강|강의수|회차/.test(s)
   let full = time(episodes ? '편당_길이' : '원본_길이', unit, unit === '시간' ? 2 : 45)
-  if (episodes) full += '*' + count('편수', 3)
-  notes.push('처음부터 끝까지 같은 속도로 재생')
+  const n = episodes ? count('편수', 3) : null
+  if (episodes) {
+    full += '*' + n
+    notes.push('편당 길이 동일')
+  }
+  if (accelerated) notes.push('배속은 재생에만 적용')
   if (inverse) {
     const hours = /시간안에|시간이내/.test(s)
     const budget = time('목표_재생시간', hours ? '시간' : '분', hours ? 1 : 30)
     return result('필요한 재생 속도 · 배속', full + '/(' + budget + ')')
   }
-  const speed = input('재생_배속', 1.5, save ? '>=1' : '>0')
+  const speed = accelerated ? input('재생_배속', 1.5, save ? '>=1' : '>0') : null
   if (save) return result('절약한 시간', full + '*(1-1/' + speed + ')', target ?? unit)
-  let elapsed = full + '/' + speed
+  let elapsed = accelerated ? full + '/' + speed : full
   if (fixed) elapsed += '+' + time('준비', '분', 5, '>=0')
-  if (pause) elapsed += '+' + time('총_휴식', '분', 5, '>=0')
-  if (fixed || pause) notes.push('영상 길이에만 배속 적용')
+  if (between) {
+    elapsed += '+(' + n + '-1)*' + time('편_사이_휴식', '분', 5, '>=0')
+    notes.push('편 사이만 휴식')
+  } else if (pause) elapsed += '+' + time('총_휴식', '분', 5, '>=0')
+  if (days) {
+    const per = time('하루_시청', '분', 30)
+    notes.push('마지막 날 포함')
+    return result('필요한 기간 · 일', 'ceil((' + elapsed + ')/(' + per + '))')
+  }
   return result(fixed || pause ? '총 소요 시간' : '재생 시간', elapsed, target ?? unit)
 }
 
@@ -67,7 +108,9 @@ const setup = /준비시간|준비까지|준비도|준비포함|준비와|세팅
 const daily = /매일|날마다|하루|일일|일마다/
 
 function work(s, target) {
-  const clocks = /출근|시작시각|시작시간/.test(s) && /퇴근|종료|끝난|끝나는/.test(s)
+  const clocks =
+    /출근|시작시각|시작시간|시작한시각|시작한시간|시작과|시작부터/.test(s) &&
+    /퇴근|종료|끝난|끝나는|끝까지|끝시각/.test(s)
   const pause = rest.test(s)
   const net = /실제|순수|순공|순근무|제외|빼고|뺀|빼면/.test(s)
   if (!clocks && !(pause && net)) return null
@@ -107,15 +150,20 @@ function recurring(s, target) {
   const week = /일주일|한주|주간/.test(s)
   const month = /한달|월간/.test(s)
   const freq = /횟수|번씩|여러번|회씩|회당|한번에|한번당/.test(s)
-  const perDay = /(?:하루|매일)(?:에|에평균|마다)?몇(?:분|시간|초)/.test(s)
+  const perDay =
+    /(?:하루|매일)(?:에|에평균|마다)?몇(?:분|시간|초)/.test(s) &&
+    !/(?:총|모두|합해서|합쳐서)몇/.test(s)
   const duration = /며칠|몇일|일수|동안|기간|여러날/.test(s)
   const daysAsked = /며칠|몇일/.test(s) && !/며칠동안|며칠간/.test(s)
   if (!(week || month || freq || duration) || (month && week) || (perDay && daysAsked)) return null
   const { time, count, result, notes } = calculation('recurring')
   notes.push('매일 같은 시간 기준')
   if (daysAsked) {
-    const goal = time('목표', '시간', 20)
-    const per = time('하루', /시간씩/.test(s) ? '시간' : '분', 30)
+    let goal = time('목표', '시간', 20)
+    if (/이미|지금까지|현재까지/.test(s) && !/남은/.test(s)) {
+      goal = 'max(0,' + goal + '-' + time('완료', '시간', 5, '>=0') + ')'
+    }
+    const per = /시간씩/.test(s) ? time('하루', '시간', 2) : time('하루', '분', 30)
     notes.push('마지막 날 포함')
     return result('필요한 기간 · 일', 'ceil(' + goal + '/(' + per + '))')
   }
@@ -165,7 +213,7 @@ function tasks(s, target) {
     )
   const howMany = countQuestion && !(period && askDuration)
   const perItem =
-    /(?:한|매)(?:쪽|개|문제|건|세트|장|편|명|번|회)|하나|(?:쪽|개|문제|문항|건|세트|장|편|인|명|회|번|페이지)당|각각/.test(
+    /(?:한|매)(?:쪽|개|문제|문항|페이지|건|세트|장|편|명|번|회)|하나|(?:쪽|개|문제|문항|건|세트|장|편|인|명|회|번|페이지)당|각각/.test(
       s
     )
   const split =
@@ -212,7 +260,11 @@ function tasks(s, target) {
     if (period) {
       each = seconds[period] + '/' + input(period + '당_수량_' + item, 10)
     } else {
-      const u = /초씩|초걸|초단위/.test(s) ? '초' : /시간씩/.test(s) ? '시간' : '분'
+      const u = /초씩|초걸|초단위|한쪽에몇초|당몇초|초가걸/.test(s)
+        ? '초'
+        : /시간씩/.test(s)
+          ? '시간'
+          : '분'
       each = time(item + '당_시간', u, 5)
     }
   }
@@ -243,15 +295,24 @@ function tasks(s, target) {
 
 export function inferDurations(text) {
   if (typeof text !== 'string' || text.length > 320) return null
-  const s = text.replace(/[\s,.?!。]/g, '')
-  if (!/시간|몇분|몇초|분당|초당|걸리|걸릴|걸려|배속|며칠|몇일|분씩|초씩/.test(s)) return null
+  const s = text.replace(/[\s,.?!。]/g, '').replace(/모두/g, '전부')
+  const play = speedCue.test(s)
+  const series =
+    media.test(s) && multiple(s) && !daily.test(s) && !/당몇|몇편|몇개|분당|시간당/.test(s)
+  const preview = (play && media.test(s)) || (series && /길이|재생|시청|정주행/.test(s))
+  if (
+    !preview &&
+    !/시간|몇분|몇초|분당|초당|걸리|걸릴|걸려|배속|재생속도|며칠|몇일|분씩|초씩/.test(s)
+  )
+    return null
   if (
     /\d|[%₩$]|금액|비용|요금|급여|시급|수당|가격|돈|전력|전기|기름|연료|거리|시속|속력|칼로리|배터리|충전|기록|버튼|누를|알림|타이머|체크|순위|비교|가장|말고|취소|삭제|몇시(?!간)|언제|주말|평일|두배|세배|반시간/.test(
       s
     )
   )
     return null
-  if (!/얼마|몇|며칠|걸리|걸릴|걸려|총|소요|구하|계산|궁금|알고|절약|아낄|필요/.test(s)) return null
+  if (!preview && !/얼마|몇|며칠|걸리|걸릴|걸려|총|소요|구하|계산|궁금|알고|절약|아낄|필요/.test(s))
+    return null
   // A unit denominator ("한 시간에", "한 문제당") is a role, not a
   // measurement. Leave explicit amounts to the grounding planner.
   const ungrounded = text.replace(
@@ -268,6 +329,6 @@ export function inferDurations(text) {
     return null
   const target = s.match(/몇(시간|분|초)(?!씩)|(?:단위는)?(시간|분|초)(?:단위로|으로계산|으로환산)/)
   const unit = target?.[1] ?? target?.[2] ?? s.match(/몇(시간|분|초)씩/)?.[1]
-  if (/배속|재생속도/.test(s)) return playback(s, unit)
+  if (play || (series && (preview || durationCue.test(s)))) return playback(s, unit)
   return work(s, unit) ?? recurring(s, unit) ?? tasks(s, unit)
 }

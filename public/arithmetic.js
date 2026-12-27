@@ -180,7 +180,7 @@ const fixedCharges = [
   [/기본료|기본요금|기본비/, '기본요금'],
   [/대여료|대관료|장소비|대관비/, '대관료'],
   [/고정비/, '고정비'],
-  [/교통비|차비/, '교통비'],
+  [/교통비|(?<!주)차비/, '교통비'],
   [/설치비|가입비/, '초기비용'],
 ]
 const unitCharges = [
@@ -193,6 +193,46 @@ const unitCharges = [
   [/박당|하룻밤/, '일박_요금', '숙박_일수'],
   [/개당|장당|권당|대당|한개에|한장에|한개가격|한장가격|단가|수량/, '개당_가격', '수량'],
 ]
+// Invert a total once the question selects a unit instead of a total.
+// Separate fixed costs first, then distribute only the billable amount.
+function unitPrice(s) {
+  if (/수익|이익|마진|무료|어느|제일|기름|연비|분배|환율|할인|전력|시간당|시급|세금|고정비/.test(s))
+    return null
+  const unit = s.match(
+    /(?:한|일)?(개|장|병|봉지|상자|명|인|사람|권|리터|킬로그램|그램|박)(?:당|에|씩|의)?(?:가격|단가|금액|요금|얼마|몇원|비용|꼴)/
+  )?.[1]
+  if (!unit || !/하나|한|당|평균|단가|일인|씩/.test(s)) return null
+  const people = /명|인|사람/.test(unit)
+  if (!/총|전체|결제|합계|묶음|세트|한명당|한사람당|인당|더치페이|나눠|나누|갯수|개수|수량/.test(s))
+    return null
+  if (/단가와|단가를|시간당|인당요금|인당가격|총얼마|모두얼마|몇개나|몇명이/.test(s)) return null
+  const { input, guards, show, fraction } = calculation('unitPrice')
+  let total = input(people ? '전체_비용_원' : '총_가격_원', 30000)
+  if (/배송비|배달비|택배비/.test(s)) {
+    if (/빼|제외|포함된/.test(s)) return null
+    total += '+' + input('배송비_원', 3000)
+  }
+  const n = input(
+    people
+      ? '인원'
+      : unit === '그램'
+        ? '무게_g'
+        : unit === '킬로그램'
+          ? '무게_kg'
+          : unit === '리터'
+            ? '용량_L'
+            : '총_수량_' + unit,
+    4,
+    '>0'
+  )
+  if (!/그램|리터/.test(unit)) guards.add('floor(' + n + ')==' + n)
+  return show(
+    (people ? '한 명당 금액' : unit + '당 가격') + ' · 원',
+    fraction(total, n),
+    '같은 단위로 균등 분배'
+  )
+}
+
 function bill(s) {
   if (!/금액|비용|요금|가격|단가|얼마|지불|계산|총액|내야|정산|나누|나눠/.test(s)) return null
   if (
@@ -295,25 +335,30 @@ function pace(s) {
 
 function comparison(s) {
   if (/기록|어느|매일|가장|누가|가격차|세금|퍼센트포인트/.test(s)) return null
-  const difference = /증가율|증감률|변화율|성장률|감소율|몇퍼센트(?:늘|줄|오르|증가|감소)/.test(s)
+  const difference =
+    /증가율|증감률|변화율|성장률|감소율|몇퍼센트(?:늘|줄|오르|올라|오른|올랐|떨어|내렸|증가|감소)|(?:작년|지난달|이전).*(?:올해|이번달|현재).*퍼센트/.test(
+      s
+    )
   const share =
     /비율|차지|몇퍼센트|퍼센트인지|참석률|출석률|정답률|불량률|합격률|성공률|점유율/.test(s)
   if (!difference && !share) return null
   const { input, fraction, show, guards } = calculation('ratio')
   if (difference) {
-    const label = /매출/.test(s)
-      ? '매출액'
-      : /가격/.test(s)
-        ? '가격'
-        : /무게|중량|질량|체중/.test(s)
-          ? '무게_' + (/킬로|키로|체중/.test(s) ? 'kg' : 'g')
-          : /수량|개수|재고/.test(s)
-            ? '수량'
-            : /시간/.test(s)
-              ? '시간_분'
-              : /인구|인원|회원수/.test(s)
-                ? '인원_명'
-                : '값'
+    const label = /월세|임대료/.test(s)
+      ? '월세_원'
+      : /매출/.test(s)
+        ? '매출액'
+        : /가격/.test(s)
+          ? '가격'
+          : /무게|중량|질량|체중/.test(s)
+            ? '무게_' + (/킬로|키로|체중/.test(s) ? 'kg' : 'g')
+            : /수량|개수|재고/.test(s)
+              ? '수량'
+              : /시간/.test(s)
+                ? '시간_분'
+                : /인구|인원|회원수/.test(s)
+                  ? '인원_명'
+                  : '값'
     const initial = /처음|시작|무게|질량|중량/.test(s)
     const before = input((initial ? '처음_' : '이전_') + label, 100, '>0')
     const now = input((initial ? '최종_' : '현재_') + label, 120)
@@ -448,13 +493,20 @@ export function inferArithmetic(text) {
   )
     return null
   // 세일 denotes a sale here, not the numeral 세 followed by a day unit.
-  if (quantities(text.replace(/세\s*일(?=\s*(?:가|금액|중|하|후|전|상품))/g, '할인')).length)
+  if (
+    quantities(
+      text
+        .replace(/세\s*일(?=\s*(?:가|금액|중|하|후|전|상품))/g, '할인')
+        .replace(/한\s*(개|장|병|봉지|상자|명|사람|권|리터|킬로그램|그램|박|시간)\s*당/g, '$1당')
+    ).length
+  )
     return null
   return (
     recovery(s) ??
     proportion(s) ??
     flow(s) ??
     allocation(s) ??
+    unitPrice(s) ??
     bill(s) ??
     adjustments(s) ??
     comparison(s) ??

@@ -57,6 +57,7 @@ export function inferGeometry(text) {
   const s = text
     .replace(/[\s,.?!]/g, '')
     .replace(/사(?:가경|각경)/g, '사각형')
+    .replace(/대각서(?:는|니|늘)/g, '대각선')
     .replace(/(?:사|4)다리(?:꼴|골|꼬리)/g, '사다리꼴')
   const metric = /센티|센치|cm/i.test(s) ? 'cm' : /밀리미터|mm/i.test(s) ? 'mm' : 'm'
   const litres = /리터|몇L/.test(s)

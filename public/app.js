@@ -14,7 +14,14 @@ import { synthesize } from './synthesis.js'
 import { answerExample } from './induce.js'
 import { createPrefill } from './prefill.js'
 import { speechClock } from './speech-clock.js'
-import { directionOnly, fieldNames, preferReview, preferWords } from './question-review.js'
+import {
+  directionOnly,
+  fieldNames,
+  preferReview,
+  preferWords,
+  preferCalculation,
+  questionFragment,
+} from './question-review.js'
 import { icon } from './icons.js'
 
 const $ = (s) => document.querySelector(s)
@@ -652,7 +659,20 @@ $('#mic').onclick = () => {
       update(true, rec.prefetched, meter)
       warnAboutReview(rec)
     } else {
+      // An acoustic restart can leave only a short question fragment.
+      // Wait for the next replacement, preserving the complete preview.
+      // Apply every correction and final transcript without this shortcut.
+      if (
+        localVoice &&
+        !rec.continuous &&
+        !followUp &&
+        session.state.phase === 'preview' &&
+        questionFragment(input.value, session.state.design) &&
+        performance.now() - (rec.lastCalculation ?? -Infinity) < 2200
+      )
+        return
       update(false, false, meter)
+      rec.lastCalculation = performance.now()
       maybePrepare(rec, input.value)
     }
   }
@@ -713,6 +733,16 @@ $('#mic').onclick = () => {
       // Check whole alternate transcripts for missing directions, a prior
       // agreement on a field, changed quantities or a failed stream.
       if (!rec.accept(second)) return false
+      if (!rec.continuous && !followUp) {
+        const a = proposalFor(planner(first, saved.specs))
+        const b = proposalFor(planner(second, saved.specs))
+        if (
+          preferCalculation(first, second, a, b) &&
+          (!hasEditedDraft() ||
+            (session.state.design && fieldNames(session.state.design) === fieldNames(b)))
+        )
+          return true
+      }
       if (wordChoice && !rec.continuous && !followUp && !hasEditedDraft()) {
         const a = proposalFor(planner(first, saved.specs))
         const b = proposalFor(planner(second, saved.specs))

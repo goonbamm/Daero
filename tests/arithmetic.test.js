@@ -94,3 +94,9 @@ test('scale comparable bases and convert fixed rate units only once', () => {
   const change = solve('중량이 몇 퍼센트 줄었는지 계산해 줘', 'ratio')
   change({ 처음_무게_g: 240, 최종_무게_g: 180 }, /감소율/, 25)
 })
+
+test('calculate a per-unit value from a total with explicit units', () => {
+  const rate = solve('전체 가격이랑 수량으로 한 개당 얼마인지 궁금해', 'unitPrice')
+  rate({ 총_가격_원: 27000, 총_수량_개: 12 }, /개당/, 2250)
+  rate({ 총_수량_개: 0 }, /개당/, '—')
+})

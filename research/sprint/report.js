@@ -8,6 +8,7 @@ import { join } from 'node:path'
 
 const original = '991ddb78862658adc5da5d58a377e471b15854c8c0ede434b49f0e209f4f69d6'
 const reserve = 'e3f5f7a2874e450ba0a9d79f6cb823129d0bca83767721321b48f52867e6faa8'
+const third = '13116ef6adf171d026e50c199e4769accc452686430d6c12aa51d47bfa43612b'
 const prior = ['newgear', 'archive', 'marathon', 'buddy', 'outing', 'booth']
 const everyday = {
   basic: ['newgear', 'studio', 'archive', 'marathon', 'buddy', 'bags', 'outing', 'booth'],
@@ -262,7 +263,7 @@ function report(runs) {
   }
 }
 
-function main(args) {
+export function loadRuns(args = []) {
   const sha = args.find((arg) => arg.startsWith('--sha256='))
   const directory = args.find((arg) => arg.startsWith('--directory='))
   const extra = args
@@ -270,14 +271,17 @@ function main(args) {
     .map((arg) => arg.replace(/\.json$/, ''))
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
   const dev = corpus(read('../goals/everyday.jsonl'))
-  const blind = corpus(read('holdout.jsonl'), sha?.slice(9) ?? reserve)
+  const blind = corpus(read('holdout.jsonl'), sha?.slice(9) ?? third)
   const runs = []
   let version
   for (const [set, names] of [
-    [dev, ['before', ...(directory ? [] : ['pilot', 'run2']), ...extra, 'after']],
+    [dev, ['before', ...(directory ? [] : ['pilot', 'run2', 'run3']), ...extra, 'after']],
     ...(directory
       ? []
-      : [[corpus(read('retired.jsonl'), original), ['retired-before', 'retired-run2']]]),
+      : [
+          [corpus(read('retired.jsonl'), original), ['retired-before', 'retired-run2']],
+          [corpus(read('second.jsonl'), reserve), ['second-before', 'second-run3']],
+        ]),
     [blind, ['blind-before', 'blind-after']],
   ]) {
     const audio = new Map()
@@ -290,10 +294,20 @@ function main(args) {
           : read('../results/sprint/' + name + '.json')
       )
       version ??= run.version
-      runs.push({ name, ...score(set, run, audio, version) })
+      const measured = score(set, run, audio, version)
+      for (const [i, row] of measured.rows.entries()) {
+        const { request, meaning } = set.goals[i]
+        Object.assign(row, { request, meaning })
+      }
+      runs.push({ name, ...measured })
     }
   }
-  console.log(`Chromium ${version}. Holdout SHA-256 \`${blind.digest}\`.\n`)
+  return { runs, version, digest: blind.digest }
+}
+
+function main(args) {
+  const { runs, version, digest } = loadRuns(args)
+  console.log(`Chromium ${version}. Holdout SHA-256 \`${digest}\`.\n`)
   report(runs)
   for (const run of runs.filter((r) => ['after', 'blind-after'].includes(r.name))) {
     console.log(`**${run.name}** ${run.met ? 'met' : 'missed'} the +250 ms targets.\n`)

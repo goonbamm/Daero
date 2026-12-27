@@ -2,7 +2,14 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createMachine, createSession, designGoal, isProgram, plan } from '../public/index.js'
 import { question, questionReady } from '../public/questions.js'
-import { directionOnly, fieldNames, preferReview, preferWords } from '../public/question-review.js'
+import {
+  preferCalculation,
+  questionFragment,
+  directionOnly,
+  fieldNames,
+  preferReview,
+  preferWords,
+} from '../public/question-review.js'
 import { jsonl } from '../research/generation/score.js'
 import { verify, fromVM } from '../research/questions/probe.js'
 
@@ -317,4 +324,20 @@ test('unregistered field names compose with the same arithmetic', () => {
       )
     )
   }
+})
+
+test('a calculation can reclaim an omitted prefix but never alter an observed number or override a correction', () => {
+  const short = '얼마 만에 만날까?'
+  const whole = '두 사람이 마주 보고 달리면 ' + short
+  const b = designGoal(whole)
+  const a = designGoal(short)
+  assert.ok(b)
+  assert.equal(preferCalculation(short, whole, a, b), true)
+  assert.equal(preferCalculation('몇 분 뒤에 만날까?', whole, a, b), false)
+  assert.equal(preferCalculation(short, '2km를 ' + whole, a, b), false)
+  assert.equal(preferCalculation(short, whole, b, b), false)
+  assert.equal(questionFragment('얼마 만에', b), true)
+  assert.equal(questionFragment('얼마 말고', b), false)
+  assert.equal(questionFragment('몇 명이야, 취소', b), false)
+  assert.equal(questionFragment('10분', b), false)
 })

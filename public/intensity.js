@@ -78,9 +78,10 @@ function fuel(s) {
   const price = /유류비|기름(?:값|갑|비)|주유(?:비|금액)|연료비|비용|얼마(?:가)?들|총액/.test(s)
   const range =
     /얼마나(?:멀리|더|갈|가|이동|주행)|갈수있는거리|몇(?:킬로|키로|km)|주행가능거리/.test(s)
-  const efficiency = /(?:실제)?연비(?:가얼마|를(?:계산|구하|알고)|는얼마|가궁금|를확인|가몇)/.test(
-    s
-  )
+  const efficiency =
+    /리터당몇(?:킬로|키로|km)|(?:실제)?연비(?:가얼마|를(?:계산|구하|알고)|는얼마|가궁금|를확인|가몇)/.test(
+      s
+    )
   const volume = /몇리터|소모량|사용량|필요한(?:기름|연료)|얼마나(?:쓰|쓸|필요|먹|소모)/.test(s)
   if (!price && !range && !efficiency && !volume) return null
   const { field, checks, show, finish } = calculation('fuel')
@@ -125,7 +126,7 @@ function fuel(s) {
 
 function mixture(s) {
   if (
-    !/섞|혼합|합치|합친|혼합물|희석/.test(s) ||
+    !/섞|혼합|합치|합친|혼합물|희석|물을?(?:더|추가로)?(?:타|탄|붓|부어|넣|추가)/.test(s) ||
     /얼마나(?:넣|부|더)|만들려|맞추|목표|증발|냉각|얼음|끓|화학|반응|질량과부피/.test(s)
   )
     return null
@@ -136,7 +137,9 @@ function mixture(s) {
   const { field, checks, show, finish } = calculation('mixture')
   const dilute =
     concentration &&
-    /희석|맹물|깨끗한물|순수한물|증류수|소금물에물을|설탕물에물을|용액에물을/.test(s)
+    /희석|물을?(?:더|추가로)?(?:타|탄|붓|부어|넣|추가)|맹물|깨끗한물|순수한물|증류수|소금물에물을|설탕물에물을|용액에물을/.test(
+      s
+    )
   const count = /세종류|세가지|세통|셋을/.test(s) ? 3 : 2
   if ((dilute && count > 2) || /네종류|네가지|네통/.test(s)) return null
   const weights = [],
@@ -172,8 +175,8 @@ export function inferIntensity(text) {
   if (typeof text !== 'string' || text.length > 320 || !/[가-힣]/.test(text)) return null
   const s = text.toLowerCase().replace(/[\s,.!?。]/g, '')
   const electric = /전력|전기(?:를|가|료|값|세|비|요금|사용|소비)|킬로와트|와트|kwh/.test(s)
-  const vehicle = /연비|휘발유|기름값|남은기름|경유차|유류비|주유|연료/.test(s)
-  const mix = /섞|혼합|희석|합치|합친/.test(s)
+  const vehicle = /연비|휘발유|기름값|기름양|쓴기름|남은기름|경유차|유류비|주유|연료/.test(s)
+  const mix = /섞|혼합|희석|합치|합친|물을?(?:더|추가로)?(?:타|탄|붓|부어|넣|추가)/.test(s)
   if (Number(electric) + Number(vehicle) + Number(mix) !== 1) return null
   // Do not silently replace an actual amount with an example field. A
   // calendar month and per-person are scopes rather than supplied counts.
