@@ -272,6 +272,9 @@ export function plan(input, previous = [], recipes = presets, interim = false) {
     known?.length === 1 &&
     ['tracker', 'split', 'checklist', 'counter', 'notes'].includes(known[0].type) &&
     input.length >= 10 &&
+    !/^(?:새로운?|새)?(?:을|를|으로|로)?(?:하나|좀)?(?:만들어|열어|보여|해|켜|띄워)?(?:줘|주세요|줄래|줘요)?[.?!]*$/.test(
+      input.replace(intents[known[0].type], '').replace(/\s/g, '')
+    ) &&
     !table(input) &&
     !recipes.has(normalizeAlias(input)) &&
     !/[:：]|체크\s*리스트|타이머|메모장|계산기|카운터|카운팅|계수기|더치\s*페이|제거|삭제|없애|취소/.test(

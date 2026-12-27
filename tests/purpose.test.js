@@ -82,3 +82,9 @@ test('do not invent external effects, monetary transfers or permissions', () => 
     assert.equal(plan(text), null, text)
   }
 })
+
+test('simple tool commands still select the original widget with polite request endings', () => {
+  for (const text of ['지출 기록 만들어 줘', '지출 내역을 좀 보여 주세요', '새 소비 관리 열어 줄래?'])
+    assert.equal(plan(text)?.[0]?.type, 'tracker', text)
+  assert.equal(plan('매일의 지출 기록을 남기고 합계를 알고 싶어')?.[0]?.type, 'program')
+})

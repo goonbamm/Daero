@@ -36,6 +36,7 @@ function analyze(text, interim, prior) {
   const signal = (key) => values.get(key)?.value ?? 0
   const keys = [...values.keys()].filter((k) => signal(k) >= 0.675)
   const tags = new Set(keys)
+  const confidence = keys.length ? keys.reduce((sum, k) => sum + signal(k), 0) / keys.length : 0
   // Korean compounds may have the same syllable sequence across a word boundary.
   // Discount stems with a more specific reading in the same span.
   const uninterrupted = compact(text)
@@ -52,6 +53,18 @@ function analyze(text, interim, prior) {
     !/일자|날짜|매일|매주|당일|같은날|하루에(?:한|1)번/.test(uninterrupted)
   )
     tags.delete('date')
+  if (/얼마나(?:오래|걸|기다)|걸린분|몇분씩/.test(uninterrupted)) tags.add('duration')
+  if (/총\s*(?!무|기|회|리|명|소리|합리|점검)(?=[가-힣])/.test(text)) tags.add('sum')
+  if (/산책/.test(uninterrupted) && !/쪽|페이지|독서|읽/.test(uninterrupted)) tags.delete('page')
+  if (
+    /(?:후보|선택지|항목).*(?:많이|최다)(?:뽑힌|받|선택)/.test(uninterrupted) &&
+    !tags.has('score')
+  )
+    tags.add('votes')
+  if (tags.has('cost') && tags.has('rotation') && (tags.has('equal') || tags.has('peer')))
+    tags.add('shared')
+  if (tags.has('back') && (tags.has('date') || tags.has('order'))) tags.add('deadline')
+  if (tags.has('rotation') && tags.has('clock') && tags.has('order')) tags.delete('rotation')
   const has = (...labels) => labels.some((k) => tags.has(k))
   const raw = compact(text)
   const facts = quantities(text)
@@ -67,7 +80,7 @@ function analyze(text, interim, prior) {
   const paired = has('person', 'peer', 'owner', 'guest')
   const ranked =
     has('rank', 'extreme', 'order') ||
-    (has('high', 'low') && has('place', 'person', 'label', 'group'))
+    (has('high', 'low') && has('place', 'person', 'owner', 'label', 'group'))
   const unique = has('once') || (has('care') && has('memory', 'peer', 'dependent', 'owner'))
   const dated = has('date', 'deadline', 'expiry', 'due', 'when')
   const logged = has('log', 'repeat', 'memo')
@@ -79,8 +92,8 @@ function analyze(text, interim, prior) {
     prior,
     values,
     has,
-    signal,
-    keys,
+    confidence,
+    keys: [...tags],
     facts,
     legacy,
     param,
@@ -109,7 +122,11 @@ function keyLabel(c) {
 
 function schedule(c) {
   const { raw, has, paired, dated, logged, unique } = c
-  const expiry = has('expiry')
+  const expiry =
+    has('expiry') ||
+    (has('gap') &&
+      /사용|쓰기|쓰고|먹을|먹기/.test(raw) &&
+      /쿠폰|상품권|이용권|카드|교환권|티켓/.test(raw))
   const booking = has('book') && (has('once', 'duration', 'clock', 'date') || /받|잡/.test(raw))
   const owner = has('owner', 'guest') || (has('person') && has('event', 'work', 'loan'))
   const timetable = has('clock') || (has('event', 'work') && has('duration') && has('order'))
@@ -145,11 +162,12 @@ function schedule(c) {
     const med = has('medicine')
     if (med && /처방해|권장|얼마나먹|먹여도|먹어도|몇알|몇정|진단|치료/.test(raw)) return null
     const r = new Relation(med ? '투약 기록' : '돌봄 기록')
-    const subject = r.field(med ? '대상과_약' : '대상')
+    const subject = r.field('대상')
+    const medicine = med ? r.field('약품명') : null
     const day = r.field('날짜', '@')
     r.field('담당자')
     const slot = r.field('회차', '?')
-    r.step('unique', subject, day, slot).step(
+    r.step('unique', ...[subject, medicine, day, slot].filter(Boolean)).step(
       'note',
       '현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.'
     )
@@ -164,9 +182,13 @@ function schedule(c) {
     (has('back') && !paired && /기[안한]|뭐부터|먼저/.test(raw)) ||
     (has('event') &&
       dated &&
-      !has('pack', 'memo', 'sum', 'mean', 'quantity') &&
+      !has('pack', 'memo', 'sum', 'mean', 'cost', 'score') &&
       (has('order', 'memory', 'log') || owner || /행사|일정|약속/.test(raw))) ||
-    (owner && dated && has('complete', 'work', 'guest') && !has('pack', 'score', 'sum', 'mean'))
+    (owner &&
+      dated &&
+      has('complete', 'work', 'guest') &&
+      !has('score', 'sum', 'mean') &&
+      (has('guest') || !has('pack')))
   ) {
     const r = new Relation(
       expiry ? '기한이 가까운 순' : booking ? '예약 일정' : timetable ? '시간표' : '일정 관리'
@@ -183,7 +205,7 @@ function schedule(c) {
               : '일정'
     )
     const day =
-      !timetable || booking || dated
+      !timetable || booking || (dated && !/오늘|하루에/.test(raw))
         ? r.field(
             expiry
               ? has('food')
@@ -226,7 +248,18 @@ function schedule(c) {
   if (
     has('site') &&
     has('item', 'memory') &&
-    !has('rank', 'extreme', 'freq', 'mean', 'sum', 'duration', 'movement', 'loan')
+    !has(
+      'extreme',
+      'freq',
+      'mean',
+      'sum',
+      'duration',
+      'movement',
+      'loan',
+      'cost',
+      'score',
+      'quantity'
+    )
   ) {
     const r = new Relation('물건 위치')
     r.field('물건')
@@ -236,7 +269,22 @@ function schedule(c) {
   if (
     ((has('work') && owner && has('complete', 'log', 'memory', 'person')) ||
       (has('pack') && has('item', 'work', 'memory', 'complete'))) &&
-    !has('priority', 'score', 'mean', 'rotation', 'freq', 'sum', 'pair', 'draw', 'votes', 'cost')
+    !has(
+      'priority',
+      'score',
+      'mean',
+      'rotation',
+      'freq',
+      'sum',
+      'pair',
+      'draw',
+      'votes',
+      'cost',
+      'length',
+      'duration',
+      'journey',
+      'capacity'
+    )
   ) {
     const r = new Relation(owner ? '업무 분담' : '준비 목록')
     r.field(owner ? '할_일' : '준비물')
@@ -272,7 +320,10 @@ function balances(c) {
     const money = r.field('결제_원', '#')
     return r.step('roster', who).step('by', who).step('sum', money).step('center')
   }
-  const items = has('stock') || (has('item', 'category') && has('movement'))
+  const items =
+    has('stock') ||
+    (has('item', 'category') && has('movement', 'cutLow', 'threshold')) ||
+    (has('quantity') && has('cutLow', 'threshold'))
   if (
     items &&
     !has('loan', 'back', 'pack', 'work', 'memo') &&
@@ -329,6 +380,13 @@ function metric(c) {
   if (has('quantity') || (has('mean') && has('high', 'low'))) return '수량'
   return null
 }
+function dailyUnranked(c) {
+  return (
+    c.dated &&
+    !c.has('extreme', 'order', 'mean', 'sum', 'high', 'low', 'group', 'freq', 'priority') &&
+    !/순서|비교|순위|추천/.test(c.raw)
+  )
+}
 function observations(c) {
   const { has, raw, ranked, unique, logged, lower, dated, param } = c
   const key = keyLabel(c)
@@ -347,9 +405,19 @@ function observations(c) {
       !target &&
       /참여|참석|찾은|방문|다녀|출석|이용한|먹은/.test(raw))
   const traffic = frequency && !has('duration', 'cost', 'length', 'score', 'mean', 'sum')
+  const self =
+    (((has('delta', 'relative') && !has('mean', 'sum')) ||
+      (has('best') && /내기록|내최고|개인기록/.test(raw))) &&
+      !has('person', 'owner', 'place', 'group')) ||
+    (has('log') &&
+      !has('group', 'person', 'owner', 'place', 'category') &&
+      /매번|때마다|내기록|지금까지|여러번/.test(raw))
   const compare =
     ranked &&
-    (has('person', 'place', 'rank', 'label', 'group', 'category') ||
+    !self &&
+    !dailyUnranked(c) &&
+    (has('person', 'owner', 'place', 'rank', 'label', 'group', 'category') ||
+      (has('extreme') && !logged && /뭐|어딘|무슨|무엇|어떤|골라/.test(raw)) ||
       /어느|어디|누가|중에|중가장|중제일|여러|한곳|는곳|은곳|을곳|은데가|나열|후보|것부터|곳을|곳이|[가-힣]별/.test(
         raw
       ))
@@ -366,7 +434,9 @@ function observations(c) {
     if (
       !compare &&
       !(
+        (dated && has('cost', 'income', 'quantity', 'length', 'score', 'duration')) ||
         (logged && (global || dated || has('length', 'cost', 'duration', 'score', 'quantity'))) ||
+        (global && has('memory', 'gap', 'rank', 'best', 'score')) ||
         has('relative', 'best') ||
         (has('delta') && has('duration', 'score', 'length'))
       )
@@ -444,7 +514,7 @@ function observations(c) {
   if (traffic) r.step('count')
   else if (!multi || grouped) {
     let n = 0
-    if (has('delta', 'relative') && !multi) {
+    if (has('delta', 'relative') && !multi && !has('mean', 'sum')) {
       r.step('delta', target)
       n++
     }
@@ -510,7 +580,7 @@ function arithmetic(c) {
   if (
     has('box') &&
     has('capacity', 'quantity') &&
-    !has('cost', 'mean', 'fee', 'moneyUnit', 'cutHigh', 'purchase', 'weight', 'log')
+    !has('cost', 'mean', 'fee', 'moneyUnit', 'purchase', 'weight', 'log')
   )
     return roundUp(
       '포장 수량',
@@ -570,7 +640,7 @@ function arithmetic(c) {
     has('equal', 'share') &&
     has('cost') &&
     !has('shared', 'cut', 'increase', 'fee', 'quantity', 'duration', 'log') &&
-    /나누|나눠|분담|한명당|한사람|몫|인당/.test(raw)
+    /나누|나눠|분담|한명당|한사람|몫|인당|부담|각자/.test(raw)
   )
     return ask(
       '균등 분담',
@@ -604,7 +674,10 @@ function arithmetic(c) {
   const plus = has('increase'),
     minus = has('cut')
   const pieces = has('quantity', 'moneyUnit') || /주문수|여러개|수량|개당/.test(raw)
-  if (has('fee') || ((plus || minus) && /정가|가격|기존|인상|월세|원래|결제|낸돈/.test(raw))) {
+  if (
+    has('fee') ||
+    ((plus || minus) && /정가|가격|기존|인상|월세|원래|결제|낸돈|임대료|금액/.test(raw))
+  ) {
     if (
       (plus && minus) ||
       /정가가얼마|원래가격은|원래가격이|할인액|할인금액|최대할인|추가할인|할인전|쿠폰|환불|가격차|인상전/.test(
@@ -647,6 +720,7 @@ function discrete(c) {
   const { has, raw } = c
   if (/득표율|투표율|가중|익명|당첨확률|투표차|조별|단체전|비례/.test(raw)) return null
   if (has('votes')) return 'votes'
+  if (has('attendance', 'journey', 'clock')) return null
   if (has('pair') && /짝|파트너|상대|매칭|한조|팀|같이|바꿔|교대|이인/.test(raw)) return 'pair'
   if (
     has('draw') &&
@@ -673,6 +747,13 @@ function compatible(c) {
     // Unit-price comparisons and journals take several observations rather
     // than the single-transaction or equal-batch interpretation.
     if (has('moneyUnit', 'weight') && has('low') && has('cost')) return false
+    if (
+      has('box') &&
+      has('capacity') &&
+      /몇(?:박스|상자)|상자는몇|박스는몇/.test(raw) &&
+      !c.facts.some((n) => n.value > 1)
+    )
+      return false
     if (c.logged && c.dated && has('income', 'cost', 'quantity', 'score') && !has('speed'))
       return false
     if (has('shared') && c.paired && !c.facts.length) return false
@@ -680,8 +761,8 @@ function compatible(c) {
   }
   if (
     legacy.includes('weighted') ||
-    legacy.includes('pair') ||
-    (legacy.includes('rotate') && !has('shared')) ||
+    (legacy.includes('pair') && !has('attendance')) ||
+    (legacy.includes('rotate') && !has('shared', 'clock', 'attendance', 'journey')) ||
     (legacy.includes('votes') && !has('score') && has('votes'))
   )
     return true
@@ -734,7 +815,7 @@ export function purpose(text, interim, prior) {
   if (!open && compatible(c)) return null
   if (
     /포인트|마일리지|보상|스탬프/.test(c.raw) ||
-    (c.legacy.includes('capacity') && !c.has('purchase')) ||
+    (c.legacy.includes('capacity') && !c.has('purchase', 'box', 'journey')) ||
     c.facts.filter((n) => n.value > 2).length > 1 ||
     /\d+도/.test(c.raw)
   )
@@ -770,6 +851,6 @@ export function purpose(text, interim, prior) {
     ...labels,
   ])
   options.bindings = r.given
-  const confidence = c.keys.reduce((sum, k) => sum + c.signal(k), 0) / c.keys.length
+  const { confidence } = c
   return { outline, title: r.title, lines: source.split('\n').slice(1), confidence, options }
 }

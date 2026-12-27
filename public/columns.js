@@ -56,6 +56,7 @@ export function projection(c, Relation) {
   const { has, raw, text } = c
   const f = formula(text)
   const group = axes(text)
+  if (!group.length && has('owner', 'person', 'place', 'budget', 'goal')) return null
   if (group.length > 2 || (!group.length && !has('log', 'repeat', 'date'))) return null
   if (
     !f &&
@@ -66,7 +67,6 @@ export function projection(c, Relation) {
         'length',
         'quantity',
         'duration',
-        'memo',
         'deadline',
         'stock',
         'movement',
