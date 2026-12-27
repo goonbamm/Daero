@@ -586,6 +586,8 @@
   border-radius: 7px;
 }
 .genlet .pg-actions .primary {
+  /* Keep foreground and background in sync when the action becomes available. */
+  transition-property: box-shadow, transform;
   padding: 11px 20px;
   min-height: 44px;
   height: auto;
