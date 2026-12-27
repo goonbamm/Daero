@@ -6,7 +6,7 @@ import { plan } from './plan.js'
 import { amountsIn, missingAmounts, trailingHypothesis } from './ground.js'
 import { designGoal } from './goals.js'
 import { describeQuery } from './query.js'
-import { changedSpokenFact, preferOutline } from './outline-review.js'
+import { changedSpokenFact, clippedQuestion, preferOutline } from './outline-review.js'
 import { readable } from './program-view.js'
 import { createBook } from './book.js'
 import { valid, proposalFor } from './schema.js'
@@ -672,12 +672,14 @@ $('#mic').onclick = () => {
         !rec.continuous &&
         !followUp &&
         session.state.phase === 'preview' &&
-        questionFragment(input.value, session.state.design) &&
+        (questionFragment(input.value, session.state.design) ||
+          clippedQuestion(rec.lastHypothesis, input.value, session.state.design)) &&
         performance.now() - (rec.lastCalculation ?? -Infinity) < 2200
       )
         return
       update(false, false, meter)
       rec.lastCalculation = performance.now()
+      rec.lastHypothesis = input.value
       maybePrepare(rec, input.value)
     }
   }

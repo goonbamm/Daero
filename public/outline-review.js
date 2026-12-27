@@ -42,6 +42,47 @@ export function changedSpokenFact(first, second) {
     numbers(first) !== numbers(second)
   )
 }
+// A streaming recognizer can restart mid-clause. Keep a recent reversible
+// calculator if the replacement repeats its final words and starts a bare
+// question. Never join transcripts, hold a final result, or hide an edit.
+export function clippedQuestion(anchor, fragment, design) {
+  if (
+    !anchor ||
+    !fragment ||
+    anchor.length > 200 ||
+    fragment.length > 100 ||
+    !design?.features.some((k) =>
+      /^(geometry|motion|intensity|arithmetic|batches|durations|money):/.test(k)
+    ) ||
+    /^(?:state|button|text|date|time|check|choice|slider) /m.test(design.source)
+  )
+    return false
+  const from = clean(anchor),
+    to = clean(fragment)
+  if (
+    from.length < 7 ||
+    !/^[가-힣]+$/.test(to) ||
+    from.startsWith(to) ||
+    to.startsWith(from) ||
+    /다른|대신|추가|변경|수정|말아/.test(to)
+  )
+    return false
+  try {
+    if (changedSpokenFact(anchor, fragment) || quantities(fragment).length) return false
+  } catch {
+    return false
+  }
+  if (to.length >= 2 && from.endsWith(to)) return true
+  for (let n = Math.min(from.length - 3, to.length); n >= 3; n--) {
+    if (!from.endsWith(to.slice(0, n))) continue
+    // A partial word (얼, 시, ...) may already be in the shared span.
+    return (
+      /^(?:얼마|몇|언제|어느정도)[가-힣]{0,12}$/.test(to.slice(n)) ||
+      /^(?:얼마|몇|언제|어느정도)[가-힣]{0,12}$/.test(to.slice(n - 1))
+    )
+  }
+  return false
+}
 export function preferOutline(
   first,
   second,
@@ -67,8 +108,9 @@ export function preferOutline(
   if (protects(a)) return false
   const extendsText = long.startsWith(short)
   const fillsGap = long.length > short.length && short.length >= 6 && subsequence(short, long)
+  const recovered = short.length >= 8 && long.length >= short.length + 3 && long.endsWith(short)
   if (!extendsText && !fillsGap) return false
-  if (interim && !extendsText) return false
+  if (interim && !extendsText && !(recovered && confirmed && !edited)) return false
   if (!a?.outline) return !a || confirmed || (extendsText && ops(b).size > 0)
   const before = core(a),
     after = core(b)

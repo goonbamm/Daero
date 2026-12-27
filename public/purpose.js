@@ -61,8 +61,45 @@ function analyze(text, interim, prior) {
     !tags.has('score')
   )
     tags.add('votes')
-  if (tags.has('cost') && tags.has('rotation') && (tags.has('equal') || tags.has('peer')))
+  // Distinguish a clock point from a duration. Also, 먼저 asks for
+  // precedence and does not itself say which end of a scale to prefer.
+  if (
+    tags.has('clock') &&
+    /몇시간/.test(uninterrupted) &&
+    !/시각|시작|몇시(?!간)|몇분에|시간순|오전|오후/.test(uninterrupted)
+  )
+    tags.delete('clock')
+  if (values.get('low')?.phrase === '먼저' && (tags.has('high') || tags.has('priority')))
+    tags.delete('low')
+  if (
+    tags.has('cost') &&
+    tags.has('rotation') &&
+    (tags.has('equal') || tags.has('peer')) &&
+    /돌아가|차례|교대|번갈|교대로/.test(uninterrupted)
+  )
     tags.add('shared')
+  if (
+    tags.has('owner') &&
+    tags.has('memory') &&
+    tags.has('person') &&
+    /맡|담당|분담|분배|할당/.test(uninterrupted)
+  )
+    tags.add('work')
+  if (
+    tags.has('event') &&
+    tags.has('when') &&
+    tags.has('date') &&
+    !tags.has('order') &&
+    !tags.has('book')
+  )
+    tags.add('memo')
+  if (
+    tags.has('item') &&
+    tags.has('gap') &&
+    (tags.has('site') || tags.has('group')) &&
+    !/예산|기한|며칠|얼마동안/.test(uninterrupted)
+  )
+    tags.add('stock')
   if (tags.has('back') && (tags.has('date') || tags.has('order'))) tags.add('deadline')
   if (tags.has('rotation') && tags.has('clock') && tags.has('order')) tags.delete('rotation')
   const has = (...labels) => labels.some((k) => tags.has(k))
@@ -95,6 +132,12 @@ function analyze(text, interim, prior) {
     confidence,
     keys: [...tags],
     facts,
+    trip:
+      has('duration') &&
+      /에서.+까지/.test(raw) &&
+      /가는데|오는데|이동|걸어가|달려|걸릴|도착/.test(raw) &&
+      !has('date', 'clock', 'mean', 'sum', 'score', 'cost', 'order') &&
+      !/근무|출근부터|영업|인원|마감일|기차표|실제/.test(raw),
     legacy,
     param,
     paired,
@@ -370,10 +413,15 @@ function balances(c) {
 function metric(c) {
   const { has, raw } = c
   if (has('priority')) return '중요도_점수'
+  if (has('speed') && has('delta', 'relative') && !has('duration')) return '속도'
   if (has('score')) return '점수'
   if (has('length') && !has('duration')) return '거리_km'
   if (has('duration') || (has('low') && /빨리|빠르|빠른|빠를|걸리|짧/.test(raw)))
-    return has('seconds') ? '시간_초' : '시간_분'
+    return has('seconds')
+      ? '시간_초'
+      : /몇시간|시간단위|시간으로/.test(raw)
+        ? '소요_시간'
+        : '시간_분'
   if (has('income')) return '수입_원'
   if (has('cost', 'moneyUnit')) return has('log', 'repeat', 'sum') ? '금액_원' : '가격_원'
   if (has('length')) return '거리_km'
@@ -462,6 +510,7 @@ function observations(c) {
     )
       return null
     if (
+      target !== '속도' &&
       /속력|속도|이자|복리|확률|거리당|시간당|비율|운임|원금|왕복|도형|단면|테두리|가로|직사각|삼각|환율|세금|할부|손익|절약|원래|총무게/.test(
         raw
       )
@@ -509,6 +558,8 @@ function observations(c) {
   }
   if (!traffic) r.field(target, '#')
   if (!multi) r.field('내용', '?')
+  if (target === '소요_시간')
+    r.step('note', '시간 단위로 적으세요. 예를 들어 1시간 30분은 1.5입니다.')
   let result = traffic ? 'count' : target
   if (grouped) r.step('by', label)
   if (traffic) r.step('count')
@@ -542,6 +593,101 @@ function observations(c) {
   return r
 }
 
+// Separate the extent of a job from the amount completed in each
+// interval. A spoken one is evidence too. Never swap two unlabeled numbers
+// based on which is larger. The unit and a neighboring cue must agree.
+function capacity(c) {
+  const { has, raw, facts } = c
+  if (
+    !/얼마|몇|계산|필요|알고싶|궁금|최대|걸리|며칠|언제/.test(raw) ||
+    has('mean', 'cut', 'stock', 'moneyUnit', 'fee', 'wage', 'increase') ||
+    /배속|속도차|비례|제외|무게당|남은자리|빈자리|이미읽|몇쪽씩|몇장씩|몇페이지씩/.test(raw)
+  )
+    return null
+  let formula
+  if (
+    (has('passenger') || facts.some((n) => n.kind === 'people')) &&
+    has('journey') &&
+    has('capacity', 'box', 'quantity')
+  )
+    formula = ['필요한 운행 횟수', '전체_인원', 25, '정원', 8, '운행_횟수', /^(?:명|인|자리|석)$/]
+  else if (has('page') && has('perDay') && (has('days', 'gap') || /완독|다읽|걸리/.test(raw))) {
+    const unit = facts.find((n) => /^(장|페이지|쪽)$/.test(n.unit))?.unit
+    const label = unit === '장' ? '장수' : unit === '페이지' ? '페이지' : '쪽수'
+    formula = [
+      '읽기 속도',
+      '전체_' + label,
+      260,
+      '하루_' + label,
+      16,
+      '필요한_일수',
+      /^(?:장|쪽|페이지)$/,
+    ]
+  } else if (has('box') && has('capacity', 'quantity') && !has('cost', 'purchase', 'weight', 'log'))
+    formula = [
+      '포장 수량',
+      '총_수량',
+      28,
+      '상자당_수량',
+      6,
+      '필요한_상자',
+      /^(?:개|권|장|대|세트|마리|잔|컵)$/,
+    ]
+  if (!formula) return null
+  const [title, extent, size, portion, amount, output, unit] = formula
+  const matched = facts.filter((n) => unit.test(n.unit))
+  if (
+    matched.length > 2 ||
+    new Set(matched.map((n) => n.unit)).size > 1 ||
+    facts.some(
+      (n) => !unit.test(n.unit) && !(n.value === 1 && /^(?:번|회|대|일|개|권)$/.test(n.unit))
+    )
+  )
+    return null
+  const known = new Map()
+  const unassigned = []
+  for (const n of matched) {
+    if (!Number.isInteger(n.value) || n.value <= 0) return null
+    const before = compact(n.before)
+    const after = compact(n.after).slice(n.unit.length)
+    const full = /(?:총|모두|합계|전체|총원|전부|합쳐서|인원)(?:이|은|가|는|약)?$/.test(before)
+    const each =
+      /^(씩|까지만|씩은|씩만)/.test(after) ||
+      /(?:한번에|한회에|한상자에|한대에|회당|하루|매일|하루에|하루당|당|매회|정원|용량|최대)(?:이|은|는|가)?$/.test(
+        before
+      )
+    if (each && full) return null
+    if (!full && !each) {
+      unassigned.push(n)
+      continue
+    }
+    const key = each ? portion : extent
+    if (known.has(key)) return null
+    known.set(key, n.value)
+  }
+  if (unassigned.length) {
+    if (unassigned.length !== 1 || known.size !== 1) return null
+    known.set(known.has(portion) ? extent : portion, unassigned[0].value)
+  }
+  if (
+    facts.length &&
+    !matched.length &&
+    !(has('passenger') && facts.every((n) => n.value === 1 && /^(대|번|회)$/.test(n.unit)))
+  )
+    return null
+  const r = new Relation(title)
+  for (const [name, initial] of [
+    [extent, size],
+    [portion, amount],
+  ]) {
+    r.field(name, '#' + (known.get(name) ?? initial))
+    if (known.has(name)) r.given.add(name)
+  }
+  return r
+    .step('require', extent + '>=0&&' + portion + '>0')
+    .step('show', output + '=ceil(' + extent + '/' + portion + ')')
+}
+
 // Compose quantity, unit price, percentage and fee edges. The same edges can
 // end at a per-person share or an overall cost. A capacity edge reverses
 // direction and rounding depending on which side is bounded.
@@ -568,37 +714,6 @@ function arithmetic(c) {
   }
   const roundUp = (...args) => ask(...args, 'ceil')
   const roundDown = (...args) => ask(...args, 'floor')
-  if (has('passenger') && has('journey') && has('capacity', 'box', 'quantity'))
-    return roundUp(
-      '필요한 운행 횟수',
-      [
-        ['전체_인원', 25],
-        ['정원', 8],
-      ],
-      '운행_횟수'
-    )
-  if (
-    has('box') &&
-    has('capacity', 'quantity') &&
-    !has('cost', 'mean', 'fee', 'moneyUnit', 'purchase', 'weight', 'log')
-  )
-    return roundUp(
-      '포장 수량',
-      [
-        ['총_수량', 28],
-        ['상자당_수량', 6],
-      ],
-      '필요한_상자'
-    )
-  if (has('page') && has('perDay') && has('days', 'gap'))
-    return roundUp(
-      '읽기 속도',
-      [
-        ['전체_쪽수', 260],
-        ['하루_쪽수', 16],
-      ],
-      '필요한_일수'
-    )
   if (has('months') && has('perMonth') && has('goal'))
     return roundUp(
       '목표까지의 기간',
@@ -651,12 +766,12 @@ function arithmetic(c) {
       '한명당_금액'
     )
   if (
-    has('speed') &&
+    (has('speed') || c.trip) &&
     has('length', 'duration') &&
     !/왕복|평균|만나|속도차|가속|분속|시차|걸음|반대/.test(raw)
   ) {
-    if (/몇시간|시간이얼마|얼마나걸|걸릴|걸리는시간/.test(raw))
-      return ask(
+    if (/몇시간|시간이얼마|얼마나걸|걸릴|걸리는시간/.test(raw)) {
+      const estimate = ask(
         '이동 시간',
         [
           ['거리_km', 150],
@@ -664,6 +779,13 @@ function arithmetic(c) {
         ],
         '이동_시간'
       )
+      if (c.trip)
+        estimate.step(
+          'note',
+          '직접 적은 거리와 평균 속도로 계산합니다. 경로와 교통 상황은 조회하지 않아요.'
+        )
+      return estimate
+    }
     if (/거리|얼마나가|얼마나갈|얼마나이동|몇킬로/.test(raw)) {
       const r = new Relation('이동 거리')
       const a = r.field('시속_km', '#60'),
@@ -730,6 +852,7 @@ function discrete(c) {
     return 'draw'
   if (
     has('rotation') &&
+    !(has('cost') && has('equal', 'share')) &&
     !has('order', 'rank', 'clock', 'loan') &&
     !/일정|예약|마감일|상환|일시불/.test(raw) &&
     /당번|돌아가|담당|사람|교대로|번갈|순환|공평|역할|한명/.test(raw)
@@ -744,6 +867,8 @@ function compatible(c) {
   if (
     legacy.some((k) => /^(geometry|motion|intensity|money|batches|durations|arithmetic):/.test(k))
   ) {
+    if (has('mean') && has('person', 'place', 'group', 'label') && c.ranked) return false
+    if (has('pack') && has('item', 'complete', 'work') && !c.facts.length) return false
     // Unit-price comparisons and journals take several observations rather
     // than the single-transaction or equal-batch interpretation.
     if (has('moneyUnit', 'weight') && has('low') && has('cost')) return false
@@ -812,11 +937,12 @@ export function purpose(text, interim, prior) {
   const c = analyze(text, interim, prior)
   if (!c.keys.length) return null
   const open = projection(c, Relation)
-  if (!open && compatible(c)) return null
+  const batch = open ? null : capacity(c)
+  if (!open && !batch?.given.size && compatible(c)) return null
   if (
     /포인트|마일리지|보상|스탬프/.test(c.raw) ||
     (c.legacy.includes('capacity') && !c.has('purchase', 'box', 'journey')) ||
-    c.facts.filter((n) => n.value > 2).length > 1 ||
+    (!batch && c.facts.filter((n) => n.value > 2).length > 1) ||
     /\d+도/.test(c.raw)
   )
     return null
@@ -832,7 +958,7 @@ export function purpose(text, interim, prior) {
   }
   // Decisions involving people reuse bounded state transitions already
   // present in the VM. Selection remains independent of the entity noun.
-  const balance = open ?? balances(c)
+  const balance = open ?? batch ?? balances(c)
   const rule = !balance && discrete(c)
   if (rule) {
     if (c.facts.some((n) => n.value > 2 || n.kind === 'money')) return null

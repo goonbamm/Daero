@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { preferOutline } from '../public/outline-review.js'
+import { preferOutline, clippedQuestion } from '../public/outline-review.js'
 import { designGoal } from '../public/index.js'
 
 test('accept a complete alternative with a compatible prefix and additional evidence', () => {
@@ -35,4 +35,24 @@ test('no speculative numeric or semantic correction, no loss of fields on an edi
   const other = designGoal('매일 성적을 적고 내 평균 점수를 확인하고 싶어')
   assert.equal(preferOutline(primary, secondary, other, b), false)
   assert.equal(preferOutline(primary, secondary, b, b), false)
+})
+
+test('an acoustic restart must repeat the end of an ungrounded calculation', () => {
+  const start = '가로 세로로 직사각형의 넓이가 얼'
+  const idea = designGoal(start)
+  assert.equal(clippedQuestion(start, '넓이가 얼마야?', idea), true)
+  assert.equal(clippedQuestion(start, '넓이가 얼', idea), true)
+  for (const t of [
+    '도착 시간이 얼마야?',
+    '넓이가 얼마냐고 말고',
+    '넓이가 얼마 20미터',
+    '넓이가 달라졌어',
+    '넓이가 얼마야 아니지',
+  ]) {
+    assert.equal(clippedQuestion(start, t, idea), false, t)
+  }
+  assert.equal(
+    clippedQuestion(start, '넓이가 얼마야?', designGoal('책을 빌려준 걸 잊어버려')),
+    false
+  )
 })

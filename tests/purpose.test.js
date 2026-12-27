@@ -84,7 +84,44 @@ test('do not invent external effects, monetary transfers or permissions', () => 
 })
 
 test('simple tool commands still select the original widget with polite request endings', () => {
-  for (const text of ['지출 기록 만들어 줘', '지출 내역을 좀 보여 주세요', '새 소비 관리 열어 줄래?'])
+  for (const text of [
+    '지출 기록 만들어 줘',
+    '지출 내역을 좀 보여 주세요',
+    '새 소비 관리 열어 줄래?',
+  ])
     assert.equal(plan(text)?.[0]?.type, 'tracker', text)
   assert.equal(plan('매일의 지출 기록을 남기고 합계를 알고 싶어')?.[0]?.type, 'program')
+})
+
+test('ground extents and units by their spoken role, independently of order and magnitude', () => {
+  for (const [goal, expected] of [
+    ['전시품 40개를 한 상자에 9개씩 담으면 몇 상자야?', 5],
+    ['한 번에 9명씩 탈 수 있는데 총 33명을 옮기려면 몇 번 가야 할까?', 4],
+    ['총 3명이 한 번에 8명씩 탈 수 있다면 몇 번 운행하면 될까?', 1],
+  ]) {
+    const { design, runtime } = generated(goal)
+    assert.equal(design.examples.length, 0)
+    assert.equal(runtime.view.find((v) => v.kind === 'show').value, expected)
+  }
+  const { design, runtime } = generated('장편을 매일 두 장씩 읽으면 다 읽는 데 며칠 걸릴까?')
+  assert.deepEqual(design.examples, ['전체_장수'])
+  runtime.set('전체_장수', 13)
+  assert.equal(runtime.view.find((v) => v.kind === 'show').value, 7)
+  assert.equal(runtime.read('하루_장수'), 2)
+  runtime.set('하루_장수', 0)
+  assert.equal(runtime.view.find((v) => v.kind === 'show').value, '—')
+})
+
+test('precedence does not change the direction of comparisons or invent a clock time', () => {
+  const { design } = generated('대기 시간이 제일 긴 곳을 먼저 보여 주면 좋겠어')
+  assert.match(design.outline, /desc /)
+  const { runtime } = generated('석 달간 걷는 속도가 직전보다 얼마나 달라졌는지 궁금해')
+  for (const value of [6, 4]) {
+    runtime.set('속도', value)
+    runtime.press('추가')
+  }
+  assert.equal(runtime.view.find((v) => v.kind === 'show').value, -2)
+  const avg = generated('매일 청소 시간을 남기고 평균 몇 시간 쓰나 알고 싶어')
+  assert.match(avg.design.outline, /날짜@.*mean 소요_시간/)
+  assert.doesNotMatch(avg.design.outline, /시각/)
 })
