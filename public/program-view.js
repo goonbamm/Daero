@@ -149,9 +149,16 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
       ? el('small', 'pg-example', ko ? '예시' : 'Example')
       : null
     const box = el(v.kind === 'choice' ? 'select' : 'input')
-    if (proposal?.outline && v.kind === 'text' && !v.format) {
+    if (proposal?.outline && v.kind === 'text') {
       const fields = proposal.outline.split(' | ', 1)[0].split(' ')
-      if (fields.includes(v.label + '?')) box.placeholder = ko ? '선택 사항' : 'Optional'
+      const mark = v.format === 'date' ? '@' : v.format === 'time' ? '~' : ''
+      if (fields.includes(v.label + mark + '?')) {
+        const hint = ko ? '선택 사항' : 'Optional'
+        if (v.format) {
+          title.append(el('small', 'pg-example', hint))
+          box.setAttribute('aria-description', hint)
+        } else box.placeholder = hint
+      }
     }
     box.setAttribute('aria-label', caption)
     box.dataset.variable = v.label

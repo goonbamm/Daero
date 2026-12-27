@@ -144,3 +144,44 @@ test('an unavailable source should not be replaced by a misleading local tool', 
   ])
     assert.equal(missingCapability(t), null, t)
 })
+
+test('timestamps on observations can be omitted, without guessing a calendar day', () => {
+  const code = compileOutline('dateOf@? timeOf~? value# | mean value')
+  const app = surface(code)
+  assert.ok(app.insert({ value: 2 }))
+  assert.ok(app.insert({ dateOf: '2030-06-07', timeOf: '23:59', value: 6 }))
+  assert.deepEqual(app.values(), [4])
+  assert.deepEqual(app.of('list').value, [
+    ['', '', 2],
+    ['2030-06-07', '23:59', 6],
+  ])
+  app.machine.undo()
+  assert.deepEqual(app.values(), [2])
+  for (const s of [
+    'k d@? | asc d',
+    'k t~? | desc t',
+    'd@? | unique d',
+    'k d@? | by d | count',
+    's#?',
+    'd@1',
+    'd@@?',
+  ])
+    assert.equal(compileOutline(s), null, s)
+  const explicit = infer('매일 회의에 쓰는 시간을 기록해 평균을 알고 싶어')
+  assert.equal(explicit.of('button').enabled, false)
+  const journal = infer('달리기 시간을 기록해 평균이 궁금해')
+  const slot = journal.machine.view.find((p) => p.format === 'date')
+  assert.ok(slot)
+  assert.equal(slot.value, '')
+  assert.ok(journal.insert({}))
+})
+
+test('a neutral participle is not a request for a group intersection', () => {
+  for (const goal of [
+    '다음 달에 있는 일정을 날짜 순서대로 보고 싶어',
+    '새해 행사가 있는 날까지 며칠이 남았지?',
+    '나중에 있을 학회까지 며칠 남았지?',
+    '다음 주에 있는 수업의 시작 시각이 궁금해',
+  ])
+    assert.ok(!designGoal(goal)?.outline?.includes('cover '), goal)
+})

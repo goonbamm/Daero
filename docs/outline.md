@@ -23,7 +23,7 @@ console.log(garden.view.find((p) => p.kind === 'table').value)
 
 Each row has a bed, date, harvest and area. The example disallows two observations for one bed on one date. A different bed can have an observation on the same date. The reported quantity is the mean of the per-observation densities. Pooling all harvests before dividing by total area would answer a different question.
 
-A data outline has a field list followed by zero or more single-pipe clauses. Bare names are required text. Append `?` for optional text, `#` for a number (optionally followed by a decimal initial value), `@` for a calendar date and `~` for a time. The compiler adds controls, guards, row storage, edits, aggregation and ordering as needed. It supplies Korean action labels even when identifiers are English. To localize the result, keep the identifiers and customize the display labels in the compiled program.
+A data outline has a field list followed by zero or more single-pipe clauses. Bare names are required text. Append `?` for optional text, `#` for a number (optionally followed by a decimal initial value), `@` for a calendar date and `~` for a time. A timestamp marked `@?` or `~?` may be empty. It cannot be a sort, group or uniqueness key. The compiler adds controls, guards, row storage, edits, aggregation and ordering as needed. It supplies Korean action labels even when identifiers are English. To localize the result, keep the identifiers and customize the display labels in the compiled program.
 
 | Operation | Meaning |
 | --- | --- |
@@ -57,6 +57,7 @@ Maximums include 2,048 UTF-16 units on one line, 24 pipe-separated parts, ten in
 | `이름`, `메모?` | 필수 문자열과 선택 문자열 |
 | `무게#`, `높이#12` | 숫자와 예시 초깃값 |
 | `시행일@`, `시작~` | 달력 날짜와 시각. 저장 형식은 `YYYY-MM-DD`, `HH:mm` |
+| `기록일@?`, `관찰시각~?` | 비워 둘 수 있는 날짜와 시각. 정렬, 그룹, 중복 키로는 쓸 수 없다. |
 | `require 너비>0` | 저장이나 계산 전에 확인할 조건 |
 | `let 면적=너비*높이` | 한 행에서 계산하는 파생값 |
 | `show 면적=너비*높이` | 행을 쌓지 않는 실시간 계산 |

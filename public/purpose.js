@@ -620,6 +620,10 @@ function observations(c) {
           : '누적 기록'
   )
   const label = multi ? r.field(priority ? '할_일' : constrained ? '후보_항목' : key) : null
+  // A journal is still useful without a timestamp. Offer one for a
+  // series even when the speaker doesn't explicitly specify a day.
+  // A real daily constraint still requires a date, with no inferred clock.
+  if (!multi && !daily && (logged || has('delta', 'best', 'mean'))) r.field('날짜', '@?')
   if (conflict || (!multi && daily)) {
     const date = r.field('날짜', '@')
     if (conflict) r.step('unique', ...[label, date].filter(Boolean))

@@ -88,14 +88,15 @@ function parse(text) {
   const number = (key) => column.get(key)?.kind === 'num'
   for (const field of fields.split(/\s+/)) {
     const [, name, suffix, value] = field.match(/^([\p{L}\p{N}_]+)([@~#?]?)(.*)$/u) ?? []
-    ensure(name && (!value || (suffix === '#' && decimal.test(value))))
+    const optionalTime = (suffix === '@' || suffix === '~') && value === '?'
+    ensure(name && (!value || optionalTime || (suffix === '#' && decimal.test(value))))
     const kind = types[suffix]
     add(name, kind)
     inputs.push({
       kind,
       name,
       initial: kind === 'num' ? value || '0' : '""',
-      optional: suffix === '?',
+      optional: suffix === '?' || optionalTime,
     })
   }
   ensure(inputs.length <= 10)
@@ -162,6 +163,11 @@ function parse(text) {
     order,
     remain,
   } = Object.fromEntries(flags)
+  // An optional observation timestamp may be blank. It cannot introduce
+  // an ambiguous empty key, or be compared as a calendar value.
+  const missing = inputs.filter((f) => f.optional && (f.kind === 'date' || f.kind === 'time'))
+  for (const { name } of missing)
+    ensure(!by.includes(name) && !unique.includes(name) && !order?.keys.includes(name))
   const grouped = by.length > 0
   ensure(!shows.length || (!flags.size && !metrics.length && !filters.length))
   ensure(!grouped || metrics.length > 0)
