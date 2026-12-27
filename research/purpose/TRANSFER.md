@@ -23,3 +23,7 @@ python3 research/purpose/transfer.py --check --dir "$WORK"
 The 50 writer responses, including rejections, have SHA-256 `3bdf4708971ee89f455623f7ccbadb8a9dca9c527759d994a5caf363025557bf`. The ordered 40 accepted prompts have SHA-256 `1f556545536b4873648d5b3b51019763c6c0b771ea0bc9d86f4dd4b4c9501ff1`. The automatic duplicate check reported no collisions within this set or with the earlier two. Only these counts and hashes were inspected before the evaluation.
 
 An independent new draw uses a random seed. The published seed and completion history allow offline verification without running the model.
+
+## Frozen third candidate
+
+Use `ebe850ab20bc580d776b66071c077f01b7dd99c8` for both the third draw and the separate [operator challenge](CROSSED.md). All 81 developer sources in file order, including failures, have SHA-256 `6226d83b72daa55612305ea68edc7c9a048af65e6fe23f1c75f6e51c8794fb78`. The same package compatibility probe passed on all 7,518 observations. The earlier two sets are now development material. Changes since the previous freeze include volume-aware endpoint handling, clause-level roles, composition of measurements and aggregation, period filters, observed dates, and type inference from suffixes. Neither the third wording nor the assignment of operators has been inspected. Do not inspect the baseline output until all four conditions and the separate regression have finished.
