@@ -89,3 +89,7 @@ The public developer probe [combinations.js](combinations.js) crosses four obser
 ### Replication corpus sealed
 
 The second 40 utterances have SHA-256 `1f952a464782ad85734978bfbe28fb83e7fc892bd58ac291107a193a44b36f7c`. The raw `second.attempts` file has SHA-256 `ba9213a249bbe90a9f3d5a1dea2e25e403497682d4c2643a2a149573e9318f56`. Before changing the planner, training or virtual machine, [verification](verify_seal.py) confirmed 57 and 54 completions respectively and both frozen draws. The automatic [auditor](audit.js) confirmed 80 distinct normalized wordings and 80 different brief variants. The sentences remain unopened. The [complete commitments](commitments.json) also include the independent open requests.
+
+## First frozen candidate
+
+The primary test uses `ded3d135c310dbb109242c7f48074ca8da41d88f`. Before exposing any test text, save the terminal development sources in development file order as an array in `design-v1.json` (SHA-256 `47b241b9e0555f6ea4eb077cb036e7ae5a464081442fa6faf0bb093c63ef615a`). The output over 12 unconstrained requests in `open-after.json` has SHA-256 `c5e9307c9d07ef9cf41c966d4699030b42c9c7fe27f2788b2390b5dc01017bd2`. The app and the local speech adapter in this commit are the first scored implementation. The compatibility probe passed all three entry points and 7,518 observations.
