@@ -166,3 +166,20 @@ test('blind passes require distinct matched controls and one retained output for
     assert.throws(() => score(blind, run), assert.AssertionError)
   }
 })
+
+import { auditEveryday } from '../research/sprint/audit.js'
+test('a numerical match on permuted roles cannot substantiate the recorded result', () => {
+  const row = {
+    id: 'apron',
+    passed: true,
+    terminal: [
+      ['보유 길이 m', '22'],
+      ['벌당 소모량 m', '5'],
+      ['최대 수량 · 벌', '4'],
+    ],
+  }
+  auditEveryday(row)
+  row.terminal[0][1] = '5'
+  row.terminal[1][1] = '22'
+  assert.throws(() => auditEveryday(row), /field meanings/)
+})

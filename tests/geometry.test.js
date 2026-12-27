@@ -115,3 +115,36 @@ test('center two arbitrary widths, measuring the allowance on each side', () => 
   assert.ok(vm.set('사진_폭_cm', 48))
   assert.equal(vm.read('한쪽_길이_cm'), 6)
 })
+
+test('the first measured invariant determines the missing side and the other invariant', () => {
+  const partial = createMachine(source('직사각형 종이의 둘래랑 세로를 쟀어'))
+  assert.ok(partial.set('둘레_m', 42))
+  assert.ok(partial.set('세로_m', 8))
+  const revised = partial.fork(source('직사각형 종이의 둘레랑 세로를 쟀어. 넓기는 얼마야?'), {
+    sameTurn: true,
+  })
+  assert.equal(revised.read('가로_m'), 13)
+  assert.equal(revised.read('면적_m²'), 104)
+  revised.set('둘레_m', 16)
+  assert.ok(revised.view.filter((v) => v.kind === 'show').every((v) => v.value === '—'))
+  const field = createMachine(source('직사각형의 면적과 가로를 알면 둘레가 얼마야?'))
+  field.set('면적_m²', 84)
+  field.set('가로_m', 12)
+  assert.equal(field.read('세로_m'), 7)
+  assert.equal(field.read('둘레_m'), 38)
+  const circle = createMachine(source('원의 둘레를 알면 넓이를 구하고 싶어'))
+  circle.set('둘레_m', 6 * Math.PI)
+  assert.ok(Math.abs(circle.read('면적_m²') - 9 * Math.PI) < 1e-7)
+})
+
+test('distance along a slope derives from its horizontal and vertical projections', () => {
+  for (const text of [
+    '경사로 수평 거리와 수직 높이를 알면 빗면의 길이는?',
+    '사다리를 벽에 세웠어. 벽과의 거리랑 높이를 알아',
+  ]) {
+    const ladder = createMachine(source(text))
+    ladder.set('수평거리_m', 5)
+    ladder.set('높이_m', 12)
+    assert.equal(ladder.read('빗변_m'), 13)
+  }
+})

@@ -107,6 +107,81 @@ const rest = /쉬는|쉬고|쉬어|쉬면|쉬면서|쉼|휴식|휴게|점심|식
 const setup = /준비시간|준비까지|준비도|준비포함|준비와|세팅|설정시간|예열|초기준비|시작준비/
 const daily = /매일|날마다|하루|일일|일마다/
 
+// A window and a cadence define the gaps between consecutive events.
+// At a known first event the count starts at one, even for a zero span.
+const cadence = /간격|배차|주기|분마다|초마다|시간마다|분에한번|초에한번/
+const bounds = /첫차|막차|첫출발|첫운행|시작부터|처음부터|시작과끝|첫번째|첫회|첫촬영/
+function intervals(s) {
+  const departures = /배차|첫차|막차|운행|출발|버스|전철|열차/.test(s)
+  const countAsked = /몇번|몇회|몇대|몇장|몇편|횟수|대수|편수|개수/.test(s)
+  if (!countAsked && !(bounds.test(s) && /시간|시각|몇분|몇초|막차/.test(s))) return null
+  if (/배차간격(?:이|은|을)?(?:몇분|얼마|구해)|불규칙|평균|서로다른|간격을바꿔/.test(s)) return null
+  const first =
+    (bounds.test(s) || /시작하자마자|처음에도|시작할때도|첫.*포함|양끝/.test(s)) &&
+    !/처음(?:은|을)?제외|시작(?:은|을)?제외|첫차(?:는|를)?빼/.test(s)
+  const skipEnd = /(?:마지막|끝|막차|종료시각)(?:은|을|는|를)?(?:빼|제외)|끝나기전까지만/.test(s)
+  const { time, notes, result } = calculation('intervals')
+  const every = /초마다|초간격|몇초|초단위/.test(s)
+    ? '초'
+    : /시간마다|시간간격/.test(s)
+      ? '시간'
+      : '분'
+  const span = /시간동안|몇시간|운행시간을시간/.test(s)
+    ? '시간'
+    : /몇분|분동안|몇분간|분차이/.test(s)
+      ? '분'
+      : every
+  const duration = time(departures ? '운행시간' : '전체시간', span, span === '시간' ? 2 : 60, '>=0')
+  const step = time(departures ? '배차간격' : '간격', every, every === '시간' ? 1 : 10)
+  notes.push(
+    '간격 일정',
+    first ? '시작 포함' : '첫 간격 후 시작',
+    skipEnd ? '끝 제외' : '끝에 맞으면 포함'
+  )
+  const ratio = duration + '/(' + step + ')'
+  const slots = skipEnd ? 'ceil(' + ratio + ')-1' : 'floor(' + ratio + ')'
+  const count = 'max(0,' + slots + (first ? '+1' : '') + ')'
+  return result(departures ? '총 출발 횟수 · 회' : '총 횟수 · 회', count)
+}
+
+// A fixed allowance and the activities already occupying it. A negative
+// balance means no time is available for the next activity.
+const allowance =
+  /점심시간|쉬는시간|휴게시간|휴식시간|공강|자유시간|주어진시간|제한시간|전체시간|총시간|남은시간|시간동안|시간안에/
+const used = [
+  [/밥먹|밥을먹|먹는|먹는데|먹고|식사/, '식사'],
+  [/이동|걸어서|오가는|왕복/, '이동'],
+  [/준비|세팅/, '준비'],
+  [/줄서|기다리|대기/, '대기'],
+  [/청소|정리/, '정리'],
+  [/씻는|샤워/, '샤워'],
+]
+function remainder(s, target) {
+  if (/몇개|몇번|몇회|반복|배속|세트|시간당|매일|초과|부족|기록/.test(s)) return null
+  const roles = used.filter(([p]) => p.test(s)).map(([, name]) => name)
+  const remaining =
+    /쉴수|쉴시간|쉬어|휴식할|여유|남는|남아|남을|남지|남나|남았|남은시간|잔여|나머지|쓸수/.test(s)
+  if (!remaining && !(roles.length && /몇분|몇초|걸리|소요|쓰는|사용한/.test(s))) return null
+  if (!roles.length && !/쓴시간|걸린시간|사용한시간|지나간시간|소요시간/.test(s)) return null
+  if (!roles.length) roles.push('사용')
+  const { time, notes, result } = calculation('balance')
+  const minutes = /몇분|분단위/.test(s)
+  const unit = /몇시간동안|몇시간인지|시간단위/.test(s)
+    ? '시간'
+    : !minutes && target === '초'
+      ? '초'
+      : '분'
+  const total = time(
+    /점심/.test(s) ? '점심시간' : '전체시간',
+    unit,
+    unit === '시간' ? 1 : 60,
+    '>=0'
+  )
+  const spent = roles.map((name) => time(name + '_소요시간', minutes ? '분' : unit, 10, '>=0'))
+  notes.push('사용한 시간을 차감', '남은 시간은 최소 0')
+  return result('남은 여유 시간', 'max(0,' + total + '-' + spent.join('-') + ')', target ?? unit)
+}
+
 // A complete week has two different daily rates. Keep these scopes
 // independent of the activity and of the requested display unit.
 const weekdays = /평일|병일|주중|월화수목금|월(?:요일)?(?:부터|~)금(?:요일)?/
@@ -393,6 +468,8 @@ export function inferDurations(text) {
     .filter((name) => s.includes(name))
     .sort((a, b) => s.indexOf(a) - s.indexOf(b))
   const preview =
+    (cadence.test(s) && bounds.test(s)) ||
+    (allowance.test(s) && used.some(([p]) => p.test(s))) ||
     (play && media.test(s)) ||
     (series && /길이|재생|시청|정주행/.test(s)) ||
     (weekdays.test(s) && weekend.test(s) && /시간|분씩|초씩/.test(s)) ||
@@ -426,8 +503,15 @@ export function inferDurations(text) {
     )
   )
     return null
-  const target = s.match(/몇(시간|분|초)(?!씩)|(?:단위는)?(시간|분|초)(?:단위로|으로계산|으로환산)/)
+  const target = [
+    ...s.matchAll(/몇(시간|분|초)(?!씩)|(?:단위는)?(시간|분|초)(?:단위로|으로계산|으로환산)/g),
+  ].at(-1)
   const unit = target?.[1] ?? target?.[2] ?? s.match(/몇(시간|분|초)씩/)?.[1]
+  if (cadence.test(s)) return intervals(s)
+  if (allowance.test(s)) {
+    const plan = remainder(s, unit)
+    if (plan) return plan
+  }
   if (weekdays.test(s) || weekend.test(s)) return play || parts.length > 1 ? null : weekly(s, unit)
   if (play || (series && (preview || durationCue.test(s)))) return playback(s, unit)
   if (parts.length >= 2) return sessions(s, parts, unit)

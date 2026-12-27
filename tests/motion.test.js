@@ -133,3 +133,14 @@ test('the unit of a spoken velocity is separate from the route and result scales
   ])
     assert.equal(inferMotion(text), null, text)
 })
+
+test('alternative journeys use differences of travel times with the same length', () => {
+  const early = '집에서 회사까지 몇 킬로인지 알고 자전거랑 버스의 평균 시속도 알아'
+  const bike = scenario(early + '. 버스로 가면 자전거보다 몇 분 빨라?')
+  scenario(early)([12, 15, 40], 30, /차이.*분/)
+  bike([12, 15, 40], 30, /차이.*분/)
+  bike([12, 40, 15], -30, /차이.*분/)
+  bike([12, 0, 15], null, /차이.*분/)
+  scenario('같은 코스에서 두 가지 속력으로 이동할 때 몇 초 차이 날까')([1, 10, 15], 120, /차이.*초/)
+  scenario('같은 거리에서 걷는 속도랑 자전거 속도로 걸리는 시간 비교')([3, 5, 15], 24, /차이.*분/)
+})

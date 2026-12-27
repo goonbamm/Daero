@@ -159,3 +159,17 @@ test('unit scales work in both directions and with a second component', () => {
     125
   )
 })
+
+test('a known rate may determine the part, the whole, or the remaining amount', () => {
+  const take = solve('전체 좌석과 예약률로 예약된 자리가 몇 석인지 알고 싶어', 'ratio')
+  take({ 전체_좌석수: 440, 예약률_퍼센트: 62.5 }, /예약/, 275)
+  take({ 예약률_퍼센트: 101 }, /예약/, '—')
+  solve('공연 전체 좌석수랑 예매율로 빈자리가 몇 석이야?', 'ratio')(
+    { 전체_좌석수: 250, 예매율_퍼센트: 20 },
+    /남은/,
+    200
+  )
+  const all = solve('출석 인원과 출석률을 알면 전체 인원은 몇 명이야?', 'ratio')
+  all({ 참석_인원: 35, 참석률_퍼센트: 70 }, /전체/, 50)
+  all({ 참석률_퍼센트: 0 }, /전체/, '—')
+})

@@ -51,6 +51,72 @@ function size(kind, dimension, prefix, inputs, diameter, cone) {
   return expr
 }
 
+// Invert one observed invariant into the missing length. Keep all derived
+// dimensions visible when a later speech fragment specifies which to use.
+function inverse(s, metric, kind) {
+  if (/제외|뺀|가격|단가|비용|용량|부피|제곱근|반원|둘레와면적의합/.test(s)) return null
+  const edge = s.search(/둘레|원주|한바퀴/)
+  const area = s.search(/넓이|면적|제곱/)
+  if (edge < 0 && area < 0) return null
+  const edgeKnown = edge >= 0 && (area < 0 || edge < area)
+  const perimeter = '둘레_' + metric
+  const surface = '면적_' + metric + '²'
+  const given = edgeKnown ? perimeter : surface
+  const field = (key, value) => 'num ' + key + ' = ' + value
+  const lines = [field(given, edgeKnown ? 20 : 24)]
+  const knownAt = edgeKnown ? edge : area
+  let condition = given + '>0'
+  const outputs = []
+  const length = (label) => label + '_' + metric
+  if (kind === 'rectangle') {
+    const sides = Array.from(s.matchAll(/가로|너비|폭|한변|세로|높이/g))
+    if (!sides.length || sides.length > 2) return null
+    const side = sides[0]
+    // Don't reverse a forward request naming both sides before the target.
+    if (
+      sides.length === 2 &&
+      (sides[1].index < knownAt || /(?:넓이|면적|둘레)(?:를|을|는|은)(?:가로|세로|너비|폭)/.test(s))
+    )
+      return null
+    if (side.index < knownAt && !/알면|알때|주어|재면|쟀|재고/.test(s.slice(knownAt))) return null
+    const vertical = /세로|높이/.test(side[0])
+    const a = length(vertical ? '세로' : '가로'),
+      b = length(vertical ? '가로' : '세로')
+    lines.push(field(a, 6))
+    condition += ' && ' + a + '>0'
+    if (edgeKnown) condition += ' && ' + perimeter + '>2*' + a
+    outputs.push([b, edgeKnown ? perimeter + '/2-' + a : surface + '/' + a])
+    outputs.push(edgeKnown ? [surface, a + '*' + b] : [perimeter, '2*(' + a + '+' + b + ')'])
+  } else if (kind === 'circle' || kind === 'square') {
+    if (kind === 'circle' && /원통|원기둥|원뿔/.test(s)) return null
+    const sideAt = s.search(/반지름|지름|직경|한변/)
+    if (sideAt >= 0 && sideAt < knownAt) return null
+    if (
+      (area < 0 || edge < 0) &&
+      sideAt < 0 &&
+      !/알면|알때|주어|재면|쟀|재고/.test(s.slice(knownAt))
+    )
+      return null
+    const circle = kind === 'circle'
+    const a = length(circle ? '반지름' : '한변')
+    const factor = circle ? '2*pi' : '4',
+      scale = circle ? 'pi' : '1'
+    outputs.push([
+      a,
+      edgeKnown ? perimeter + '/(' + factor + ')' : 'sqrt(' + surface + '/' + scale + ')',
+    ])
+    if (circle) outputs.push([length('지름'), '2*' + a])
+    outputs.push(edgeKnown ? [surface, scale + '*' + a + '*' + a] : [perimeter, factor + '*' + a])
+  } else return null
+  lines.push('let _possible = ' + condition)
+  for (const [label, expr] of outputs) {
+    lines.push('let ' + label + ' = _possible ? ' + expr + ' : 0')
+    lines.push('show ' + label + ' = _possible ? round(' + label + ',8) : "—"')
+  }
+  lines.push('alert !_possible => "치수로 양수인 변을 구할 수 없습니다"')
+  return { lines, cues: ['geometry:inverse', 'shape:' + kind], confidence: 0.91 }
+}
+
 export function inferGeometry(text) {
   // Speech can split a shape across arbitrary spaces, including a liaison
   // between 각 and 형. Require a geometric operation or rate as well.
@@ -59,6 +125,8 @@ export function inferGeometry(text) {
     .replace(/사(?:가경|각경)/g, '사각형')
     .replace(/[제째재]곱(?:미터|미터스|미타)/g, '제곱미터')
     .replace(/(원|직사각형|정사각형|삼각형)의?너비가몇제곱/g, '$1의면적이몇제곱')
+    .replace(/돌래|둘래|돌레/g, '둘레')
+    .replace(/넓기(?:는|가|를)/g, '넓이')
     .replace(/대각서(?:는|니|늘)/g, '대각선')
     .replace(/(?:사|4)다리(?:꼴|골|꼬리)/g, '사다리꼴')
   const metric = /센티|센치|cm/i.test(s) ? 'cm' : /밀리미터|mm/i.test(s) ? 'mm' : 'm'
@@ -100,10 +168,16 @@ export function inferGeometry(text) {
     return { lines, cues: ['geometry:center', 'ask:' + from], confidence: 0.89 }
   }
   const words = s.match(forms) ?? []
+  if (!words.length && /원주(?:와|로|를|가|가로|의|에서)/.test(s) && /넓이|면적|직경|지름/.test(s))
+    words.push('원형')
   if (!words.length && /(?:^|\s)원의\s*(?:넓이|면적|둘레)/.test(text)) words.push('원형')
+  const incline =
+    /사다리(?!꼴)|경사로|빗면/.test(s) && /거리|수평|밑변|간격|바닥/.test(s) && /높이|수직/.test(s)
+  if (incline && /(?:사다리|경사로|빗면)의?길이(?:를?알|가주어|랑|와|로|를재)/.test(s)) return null
+  if (!words.length && incline) words.push('삼각형')
   const hasSides = /가로/.test(s) && /세로/.test(s)
   if (!words.length && /윗변|위쪽변/.test(s) && /아랫변|밑변/.test(s)) words.push('사다리꼴')
-  if (!words.length && hasSides) words.push('직사각형')
+  if (!words.length && (hasSides || (/둘레/.test(s) && /가로|세로/.test(s)))) words.push('직사각형')
   if (!words.length && /지름|직경/.test(s) && /둘레|원주|넓이|면적/.test(s)) words.push('원형')
   // The numeric binder in measures.js handles explicit dimensions. Don't
   // substitute samples for given values or assume an unspoken conversion.
@@ -125,17 +199,31 @@ export function inferGeometry(text) {
     )
   )
     return null
+  if (words.length === 1) {
+    const reversed = inverse(s, metric, shape(words[0]))
+    if (reversed) return reversed
+  }
   // For a right angle the diagonal has the same length unit as the
   // measurements. Keep one input for a square and add depth only in 3D.
-  if (/대각선|빗변/.test(s) && !/넓이|면적|부피|리터|가격|둘레|비용/.test(s)) {
+  if ((incline || /대각선|빗변/.test(s)) && !/넓이|면적|부피|리터|가격|둘레|비용/.test(s)) {
     const kind = shape(words[0])
     if (
       words.length !== 1 ||
-      !(kind === 'rectangle' || kind === 'square' || (kind === 'triangle' && /직각/.test(s)))
+      !(
+        kind === 'rectangle' ||
+        kind === 'square' ||
+        (kind === 'triangle' && (incline || /직각/.test(s)))
+      )
     )
       return null
     const square = kind === 'square'
-    const sides = square ? ['한변'] : kind === 'triangle' ? ['밑변', '높이'] : ['가로', '세로']
+    const sides = incline
+      ? ['수평거리', '높이']
+      : square
+        ? ['한변']
+        : kind === 'triangle'
+          ? ['밑변', '높이']
+          : ['가로', '세로']
     if (/직육면체|공간대각선/.test(s)) sides.push('높이')
     const inputs = sides.map((side, i) => ({ label: side + '_' + metric, suggested: 3 + i }))
     const powers = inputs.map(({ label }) => label + '*' + label)

@@ -428,7 +428,7 @@ function comparison(s) {
       s
     )
   const share =
-    /비율|차지|몇퍼센트|퍼센트인지|참석률|결석률|출석률|실패율|오답률|할당률|승률|불참률|도달률|완료율|달성률|진행률|정답률|불량률|합격률|성공률|점유율/.test(
+    /비율|차지|몇퍼센트|퍼센트인지|참석률|결석률|출석률|실패율|오답률|할당률|승률|불참률|도달률|완료율|달성률|진행률|정답률|불량률|합격률|성공률|점유율|(?:예매|예약|판매|이용|가동|투표|응답|참여|소진|할당|출석|탈락|취소|반품|불량)[율률]/.test(
       s
     )
   if (!difference && !share) return null
@@ -459,7 +459,15 @@ function comparison(s) {
       '이전 값 기준'
     )
   }
+  const seats = /좌석|자리|객석|몇석|공연장|극장/.test(s)
+  const people = /인원|명|사람|회원|학생|수강|정원/.test(s)
+  const whole = seats ? '전체_좌석수' : people ? '전체_인원' : '전체_수량'
+  const size = seats ? '_좌석수' : people ? '_인원' : '_수량'
   const entities = [
+    [
+      /예매|예약|판매[율률]|이용[률율]|점유율|가동[률율]|소진[율률]|할당[율률]|반품[율률]|취소[율률]|응답[률율]|투표[율률]|탈락[률율]/,
+      whole,
+    ],
     [/결석|빠진학생|안온학생/, '전체_학생수', '결석_인원', '결석률'],
     [/불참|안온사람/, '전체_인원', '불참_인원', '불참률'],
     [/실패/, '시도_횟수', '실패_횟수', '실패율'],
@@ -475,7 +483,55 @@ function comparison(s) {
   ]
   const entity = entities.find(([p]) => p.test(s))
   if (!entity) return null
-  const [, total, part, label] = entity
+  let [, total, part, label] = entity
+  if (!part) {
+    const verb = s.match(entity[0])[0].replace(/[율률]$/, '')
+    // 율 follows an open syllable or a final ㄴ, 률 other consonants.
+    const coda = (verb.charCodeAt(verb.length - 1) - 0xac00) % 28
+    label = verb + (coda === 0 || coda === 4 ? '율' : '률')
+    part = verb + size
+  }
+  // P = T × R. Infer which of the three quantities is requested.
+  // A final noun for the remainder complements the supplied fraction.
+  const knownRate =
+    /(?:[가-힣][률율]|퍼센트)(?:이랑|과|랑|을|를|이|가|도|만|로|하고|알|주어|기준|보면)/.test(s)
+  const amount = /몇(?:석|명|개|건|회|문제|자리)|얼마나남|할당량|필요인원/.test(s)
+  const totalAsked =
+    /(?:전체|총)(?:좌석|인원|수량|자리|학생|문제|경기|[가-힣]{1,3}수)?(?:이|가|는|은|으로)?몇/.test(
+      s
+    )
+  const remainder = /남[은아을는]|빈자리|빈좌석|잔여|안팔린|나머지|아직|미완료|불합격/.test(s)
+  if (
+    knownRate &&
+    !/몇퍼센트|[률율](?:이|은|가|을)?(?:얼마|몇|궁금|인지|을구|계산)/.test(s) &&
+    (amount || /전체|정원|총수|시도횟수|응시자수/.test(s))
+  ) {
+    const unit = seats
+      ? '석'
+      : people || /인원|학생|응시자/.test(total)
+        ? '명'
+        : /문제/.test(total)
+          ? '문제'
+          : /시도|경기/.test(total)
+            ? '회'
+            : '개'
+    const rate = input(label + '_퍼센트', 80)
+    guards.add(rate + '<=100')
+    const note = '비율은 % · 정수로 반올림하지 않은 계산값'
+    if (totalAsked)
+      return show(
+        total.replaceAll('_', ' ') + ' · ' + unit,
+        fraction(input(part, 80) + '*100', rate),
+        note
+      )
+    const n = input(total, 100)
+    const pct = remainder ? '(100-' + rate + ')' : rate
+    return show(
+      (remainder ? '남은 수량' : part.replaceAll('_', ' ')) + ' · ' + unit,
+      n + '*' + pct + '/100',
+      note
+    )
+  }
   const divisor = input(total, 100, '>0')
   const numerator = input(part, 80)
   guards.add(numerator + '<=' + divisor)

@@ -171,3 +171,24 @@ test('weekday and weekend schedules have independent daily inputs', () => {
   ])
     assert.equal(inferDurations(text), null, text)
 })
+
+test('a fixed allowance can be used up by one or more activities', () => {
+  const lunch = scenario(
+    '점심시간이 몇 분인지랑 밥 먹는 데 몇 분 걸리는지 알면 먹고 나서 몇 분 쉴 수 있어?'
+  )
+  lunch([45, 17.5], 27.5, /남은.*분/)
+  lunch([30, 30], 0, /남은.*분/)
+  lunch([30, 40], 0, /남은.*분/)
+  scenario('공강 시간에 식사와 이동을 하고 나면 몇 분 남을까')([90, 15, 25], 50, /여유/)
+})
+
+test('periodic events count gaps and include the first event only when stated', () => {
+  const early = '일정한 간격으로 다니는 첫차랑 막차 출발 시각이 몇 분 차이인지랑 배차 간격'
+  const bus = scenario(early + '을 알면 하루에 총 몇 번 출발해?')
+  scenario(early)([300, 10], 31, /출발/)
+  bus([840, 7.5], 113, /출발/)
+  bus([0, 10], 1, /출발/)
+  bus([100, 0], '—', /출발/)
+  scenario('시작하자마자 찍고 몇 초 간격으로 몇 분 동안 사진 몇 장 찍을까')([1, 15], 5, /횟수/)
+  scenario('몇 분 동안 몇 초 간격으로 측정하면 총 몇 번이야')([1, 15], 4, /횟수/)
+})

@@ -37,3 +37,7 @@ Trial six uses a detached archive of `3a5e8af`. If it must be retired, the next 
 ## Eighth reserve
 
 Trial six missed all eight. Before trial seven, an independent author sealed another near-transfer set, SHA-256 `9b8dc31f914b3f73b7dd6c040680d6ebb174d9d1d7fd4bde9384473687ab5a24`. Use it only after a further development cycle, with all eight prompts, all three interventions, the same timing rules, and 2/4 in both groups. The scope is short everyday requests in familiar areas with previously untested applications and combinations, not an estimate for arbitrary spoken tasks.
+
+## Focused transfer, if needed after trial eight
+
+A separate author has fixed SHA-256 `e96021964c2467255ee10a8b12b841fd11a137295bfacaee0d32bb3a78852cc1` for a narrower, predeclared study. After eight mixed sets, if both thresholds still have not been reached, focus on monetary situations (ordinary purchases, bills, fares, income and quantities) for the next development cycle. Require four applications and four previously untested combinations of multiple operations. This is **within-domain** transfer and cannot establish broad transfer to the other categories. The author had earlier goal texts for duplicate avoidance, no source or scores. Same independent authoring and scoring protocol. Report all first attempts across domains separately from the focused sample.

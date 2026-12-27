@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { join } from 'node:path'
+import { auditEveryday } from './audit.js'
 
 const original = '991ddb78862658adc5da5d58a377e471b15854c8c0ede434b49f0e209f4f69d6'
 const reserve = 'e3f5f7a2874e450ba0a9d79f6cb823129d0bca83767721321b48f52867e6faa8'
@@ -13,6 +14,7 @@ const fourth = '7899fdfec2c88aeafeef3b8487d9208000b822e08de1ada3beaba94ae198579a
 const fifth = 'cd315b5f88e176e943f75dbdb6bb830dae7495ac5be9e906b25bf86bbf1792c8'
 const sixth = 'ec72f5ca2f1d4c8ea07c2097f638dc5ef990c0857239b5ac703fdef3d03962f3'
 const seventh = 'b3b9ce83d64a63d7dba8eb720a590e221135c7696efcc4a6d80a8b5bf0500637'
+const eighth = '9b8dc31f914b3f73b7dd6c040680d6ebb174d9d1d7fd4bde9384473687ab5a24'
 const prior = ['newgear', 'archive', 'marathon', 'buddy', 'outing', 'booth']
 const everyday = {
   basic: ['newgear', 'studio', 'archive', 'marathon', 'buddy', 'bags', 'outing', 'booth'],
@@ -275,7 +277,7 @@ export function loadRuns(args = []) {
     .map((arg) => arg.replace(/\.json$/, ''))
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
   const dev = corpus(read('../goals/everyday.jsonl'))
-  const blind = corpus(read('holdout.jsonl'), sha?.slice(9) ?? seventh)
+  const blind = corpus(read('holdout.jsonl'), sha?.slice(9) ?? eighth)
   const runs = []
   let version
   for (const [set, names] of [
@@ -289,6 +291,7 @@ export function loadRuns(args = []) {
           [corpus(read('fourth.jsonl'), fourth), ['fourth-before', 'fourth-run5']],
           [corpus(read('fifth.jsonl'), fifth), ['fifth-before', 'fifth-mixed', 'fifth-run6b']],
           [corpus(read('sixth.jsonl'), sixth), ['sixth-before', 'sixth-run7']],
+          [corpus(read('seventh.jsonl'), seventh), ['seventh-before', 'seventh-run8']],
         ]),
     [blind, ['blind-before', 'blind-after']],
   ]) {
@@ -303,6 +306,7 @@ export function loadRuns(args = []) {
       )
       version ??= run.version
       const measured = score(set, run, audio, version)
+      if (!set.blind) measured.rows.forEach(auditEveryday)
       for (const [i, row] of measured.rows.entries()) {
         const { request, meaning } = set.goals[i]
         Object.assign(row, { request, meaning })

@@ -313,6 +313,41 @@ function usageBill(s, b) {
   return b.result('usage', /주차/.test(s) ? '주차 요금' : '총 이용 요금', amount, note)
 }
 
+// An existing balance offsets a purchase once. A per-person cost
+// scales with the number of members, but a common invoice does not.
+function contribution(s, b) {
+  const fund =
+    /회비|공금|기금|공동예산|남은예산|지원금|보조금|모임돈|모인돈|모은돈|모아둔돈|걷은돈|잔액|잔고/.test(
+      s
+    )
+  const members =
+    /회원수|참가자수|참여자수|인원|사람수|멤버|구성원|참석자|인당|명당|사람당|회원당|각자|한명씩|똑같이|나눠|나누/.test(
+      s
+    )
+  const shortage =
+    /부족|모자[라란랄]|더내|더낼|더걷|보태|보탤|더부담|추가(?:로|부담|분담|납부)|얼마씩내/.test(s)
+  if (!fund || !members || !shortage || /환불|돌려|모을|매월|매달|월회비|연회비/.test(s))
+    return null
+  const each =
+    /인당|명당|사람당|회원당|한사람에|한명에|씩사|씩맞추|개당|장당|벌당|단가|한(?:개|장|벌)값/.test(
+      s
+    )
+  const common = /총액|총비용|총금액|합계|전체비용|대관료|대관비|청구액|대여료|대여비/.test(s)
+  if (!each && !common && !/단체|단체복|유니폼|입장료|티켓|옷값|티셔츠|티샤츠/.test(s)) return null
+  if (each && common) return null
+  const pool = b.won(/회비/.test(s) ? '남은_회비' : '공동_자금', 50000)
+  const people = b.count('인원', 5, '>0')
+  const cost = common ? b.won('총비용', 90000) : b.won('인당_가격', 18000) + '*' + people
+  const total = adjusted(s, b, cost)
+  const difference = 'max(0,' + total + '-' + pool + ')'
+  return b.result(
+    'shortfall',
+    '한 명당 추가 부담금',
+    difference + '/' + people,
+    '공동 자금을 먼저 쓰고 부족한 금액만 똑같이 분담'
+  )
+}
+
 // A contribution is per member, while a room rental or meal is a
 // common expense. Preserve a negative balance to show a shortfall.
 function pooled(s, b) {
@@ -427,6 +462,65 @@ function adjusted(s, b, amount, net = false) {
   if (/팁/.test(s)) amount += '*(1+' + b.rate('팁_비율') + ')'
   if (freight.test(s)) amount += (net ? '-' : '+') + b.won('배송비', 3000)
   return amount
+}
+
+// Prices by weight, volume or length accept fractional quantities.
+// Identify the quoted unit separately from the unit on the scale.
+function measuredPrice(s, b) {
+  if (
+    !/가격|단가|금액|요금|비용|얼마|값|정가|계산|결제|무게|중량|(?:킬로|키로|킬러|키러|그램|리터)당$/.test(
+      s
+    )
+  )
+    return null
+  if (
+    /기본료|기본요금|무료|연비|주유|주행|속도|거리|운행|택시|버스|이동|킬로미터|키로미터|[kK][mM]당|평방|제곱|세제곱|면적|넓이|부피당|농도|환율|환전|원가|이익|매출/.test(
+      s
+    )
+  )
+    return null
+  if (/살수|몇그램까지|단가(?:는|를|가)얼마|단가를구|총액에서|얼마나살/.test(s)) return null
+  const units = [
+    [/킬로그램|키로그램|킬로그람|키로그람|킬로|키로|킬러|키러|kg|㎏/gi, 'kg', '무게', 1000],
+    [/그램|그람|g/gi, 'g', '무게', 1],
+    [/밀리리터|미리리터|ml|㎖/gi, 'mL', '용량', 1],
+    [/리터|l|ℓ/gi, 'L', '용량', 1000],
+    [/센티미터|센티|cm/gi, 'cm', '길이', 1],
+    [/미터|m/gi, 'm', '길이', 100],
+  ]
+  // Remove longer units first so 킬로그램 isn't also read as 그램.
+  const rates = []
+  const measures = []
+  let rest = s
+  for (const [pattern, unit, quantity, scale] of units) {
+    rest = rest.replace(pattern, (word, index) => {
+      const tail = rest.slice(index + word.length)
+      const target = /^(?:당|마다|에얼마|가격|단가|에파는)/.test(tail) ? rates : measures
+      target.push({ unit, quantity, scale })
+      return '_'
+    })
+  }
+  if (!rates.length) return null
+  const rate = rates[0]
+  const amount = measures[0] ?? rate
+  if (
+    rates.some((v) => v.unit !== rate.unit) ||
+    measures.some((v) => v.unit !== amount.unit || v.quantity !== rate.quantity)
+  )
+    return null
+  if (/몇(?:킬로|키로|그램|리터|미터)(?:야|인가요|살|사면|까지|지|일까|필요)/.test(s)) return null
+  const price = b.won(rate.unit + '당_가격', rate.scale === 1 ? 5 : 3000)
+  const size = b.input(amount.quantity + '_' + amount.unit, amount.scale === 1 ? 500 : 2.5)
+  const ratio = amount.scale / rate.scale
+  const base = price + '*' + size + (ratio === 1 ? '' : '*' + ratio)
+  const total = adjusted(s, b, base)
+  return payable(
+    s,
+    b,
+    'measure',
+    total,
+    rate.unit + '당 가격에 실제 ' + rate.quantity + ' 적용 · 소수 입력 가능'
+  )
 }
 
 // Cash tendered and the amount due are two different quantities. With
@@ -603,7 +697,7 @@ export function inferMoney(text) {
     .replace(/몇(?=(?:분|시간|건|개|회)(?:까지|동안)?[은는이가]?(?:무료|공짜|면제))/g, '')
   if (
     !/[가-힣]/.test(s) ||
-    /[\d%₩$€£]|기록|내역|장부|비교|로그|순위|제일|가장|조회|찾아줘|알아봐|검색|취소|말고|삭제|지워|하지마|실시간|예측|어느|추천|별로|각각|손익분기|본전|회수|증감|성장률|증가율|감소율|몇개|몇장|몇잔|몇명|몇시간|팔아야|최대|최소|예산|누적|목표금액/.test(
+    /[\d%₩$€£]|기록|내역|장부|비교|로그(?![램람])|순위|제일|가장|조회|찾아줘|알아봐|검색|취소|말고|삭제|지워|하지마|실시간|예측|어느|추천|별로|각각|손익분기|본전|회수|증감|성장률|증가율|감소율|몇개|몇장|몇잔|몇명|몇시간|팔아야|최대|최소|누적|목표금액/.test(
       s
     )
   )
@@ -616,11 +710,15 @@ export function inferMoney(text) {
     return null
   const facts = text
     .replace(/세\s*일(?=\s*(?:가|금액|중|하|후|전|상품))/g, '할인')
-    .replace(/한\s*(명|번|시간|개)\s*당/g, '$1당')
+    .replace(/한\s*(명|번|시간|개|장|벌|킬로그램|키로그램|킬로|키로|리터|미터)\s*당/g, '$1당')
+    .replace(/한\s*(장|벌)\s*값/g, '$1당가격')
     .replace(/한\s*개\s*(?:에|가격)/g, '개당')
     .replace(/일\s+한\s*시간/g, '일한시간')
   if (quantities(facts).length) return null
   const b = budget()
+  const share = contribution(s, b)
+  if (share) return share
+  if (/예산/.test(s)) return null
   if (bonus.test(s)) {
     // Extra packaging counters absent from the general quantity parser.
     if (
@@ -638,7 +736,7 @@ export function inferMoney(text) {
   // Strong rate + quantity evidence often precedes the question ending.
   if (/시급|시간당/.test(s) && /근무|일한|일하|일했|알바|노동|일당|일급|임금|급여/.test(s))
     return wages(s, b)
-  const bill = pooled(s, b) ?? usageBill(s, b) ?? fares(s, b)
+  const bill = pooled(s, b) ?? measuredPrice(s, b) ?? usageBill(s, b) ?? fares(s, b)
   if (bill) return bill
   if (
     /환율|환전|환산|원화|한국돈|우리돈/.test(s) &&

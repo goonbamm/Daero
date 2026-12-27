@@ -334,3 +334,59 @@ test('effective price spreads the purchase cost over paid and bonus units', () =
   check(request, /팩당/, { 구매_수량_팩: 7.5 }, '—')
   assert.equal(inferMoney('주스 세 팩을 사고 한 팩 덤이면 팩당 가격은?'), null)
 })
+
+test('unit price follows a continuous scale, including clipped speech and mixed units', () => {
+  for (const text of [
+    '과일이 킬러당 얼마인지랑 무게가',
+    '킬로당 가격이랑 과일 무게가 몇 킬로인지 알면 총금액이 얼마야?',
+    '한 킬로그램당 단가와 중량으로 구한 값',
+    '정육점에서 kg당 가격과 무게로 결제액 계산',
+  ])
+    check(text, /결제/, { kg당_가격_원: 3200, 무게_kg: 2.75 }, 8800)
+  check(
+    '키로당 단가를 알고 무게를 그램으로 재면 총 가격은?',
+    /결제/,
+    { kg당_가격_원: 2400, 무게_g: 650 },
+    1560
+  )
+  check(
+    '리터당 가격에 실제 담은 양을 곱하면 얼마야?',
+    /결제/,
+    { L당_가격_원: 3000, 용량_L: 1.25 },
+    3750
+  )
+  check(
+    '밀리리터당 가격으로 몇 리터인지에 따라 금액을 계산해',
+    /결제/,
+    { mL당_가격_원: 2, 용량_L: 1.5 },
+    3000
+  )
+  check(
+    '원단 미터당 가격으로 길이만큼 사면 얼마야?',
+    /결제/,
+    { m당_가격_원: 4500, 길이_m: 3.2 },
+    14400
+  )
+  check('그램당 가격으로 총액을 구해', /결제/, { 무게_g: -1 }, '—')
+  assert.equal(inferMoney('킬로당 가격으로 몇 킬로 살 수 있어?'), null)
+  assert.equal(inferMoney('밀가루 두 킬로그램 사면 킬로당 가격으로 얼마야?'), null)
+})
+
+test('per-person shortfall deducts an existing pool exactly once', () => {
+  const prefix = '돈이 모자라서 남은 회비와 회원 수, 인당 가격'
+  for (const text of [prefix, prefix + '으로 각자 얼마를 더 내야 해?'])
+    check(text, /추가 부담금/, { 남은_회비_원: 100000, 인원: 8, 인당_가격_원: 18500 }, 6000)
+  check(
+    '공금이 부족해서 각자 얼마씩 더 내야 할지 대관료랑 인원으로 계산해',
+    /추가 부담금/,
+    { 공동_자금_원: 80000, 인원: 4, 총비용_원: 150000 },
+    17500
+  )
+  check(
+    '남은 예산과 인원, 단가를 보고 부족한 돈을 나눠 내자',
+    /추가 부담금/,
+    { 공동_자금_원: 120000, 인원: 5, 인당_가격_원: 22000 },
+    0
+  )
+  for (const 인원 of [0, 2.5]) check(prefix, /추가 부담금/, { 인원 }, '—')
+})

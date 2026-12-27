@@ -59,6 +59,76 @@ const ratePeriods = {
   분: ['분속', 'min', 60],
   초: ['초속', 's', 3600],
 }
+
+// Alternative journeys over the same distance have two elapsed times.
+// Keep mode names in first-mention order even when the final clause
+// changes their order or specifies which journey is the baseline.
+const modes = [
+  [/자전거|사이클|바이크/, '자전거'],
+  [/버스/, '버스'],
+  [/전철|지하철/, '지하철'],
+  [/기차|열차/, '기차'],
+  [/자동차|자가용|승용차|차로가/, '자동차'],
+  [/택시/, '택시'],
+  [/오토바이/, '오토바이'],
+  [/킥보드/, '킥보드'],
+  [/걷|걸어|걸을|도보/, '도보'],
+  [/달리|뛰|달릴|조깅|러닝/, '달리기'],
+]
+function compareTimes(s) {
+  if (!/속력|속도|시속|분속|초속|평균빠르기|페이스/.test(s)) return null
+  if (!distanceWord.test(s) && !/같은(?:길|코스)|에서.{1,18}까지/.test(s)) return null
+  if (
+    /마주|합쳐|합계|전체시간|왕복|구간별|따라잡|추월|쉬는|정차|대기|기다리|환승|다른길|서로다른거리|평균속력차/.test(
+      s
+    )
+  )
+    return null
+  const options = modes.filter(([p]) => p.test(s)).sort(([a], [b]) => s.search(a) - s.search(b))
+  const delta = /차이|시간차|빠르|빠른|빨리|빨라|절약|아끼|아낄|줄어|단축|덜걸|더걸|더늦|비교/.test(
+    s
+  )
+  const pair = /두(?:가지)?(?:속도|속력|시속|페이스)|속도.{0,8}속도|시속.{0,8}시속/.test(s)
+  if (
+    options.length > 2 ||
+    (options.length < 2 && !pair && !(delta && /같은거리|같은길|같은코스/.test(s)))
+  )
+    return null
+  if (!delta && !pair && !/평균|각각|시속|속력/.test(s)) return null
+  const named = options.length === 2
+  const roles = named ? options.map(([, name]) => name) : ['첫째', '둘째']
+  const pace = /페이스/.test(s)
+  const minute = /분속/.test(s)
+  const second = /초속/.test(s)
+  const scale = minute ? 60 : second ? 3600 : 1
+  const unit = pace ? '분/km' : minute ? 'm/min' : second ? 'm/s' : 'km/h'
+  const output = s.match(/몇(분|시간|초)/)?.[1] ?? '분'
+  const { field, result } = calculation(
+    'comparison',
+    '같은 거리 · ' + (pace ? '페이스는 ' : '평균 속도는 ') + unit
+  )
+  const m = metres.test(s)
+  const d =
+    field(m ? '공통_거리_m' : '공통_거리_km', m ? 1000 : 10) +
+    (m && scale === 1 ? '/1000' : !m && scale > 1 ? '*1000' : '')
+  const values = roles.map((name, i) => {
+    const rate = field(
+      name + (pace ? '_페이스_분_per_km' : minute ? '_분속_m' : second ? '_초속_m' : '_시속_km'),
+      i ? 20 : 10
+    )
+    return pace ? d + '*' + rate + '/60' : d + '/' + rate + '/' + scale
+  })
+  const before = s.split(/보다|대신/)[0]
+  const baseline =
+    named && before !== s
+      ? options.findIndex(([p]) => new RegExp('(?:' + p.source + ')(?:을|를)?$').test(before))
+      : -1
+  const directed = baseline >= 0 && /빨라|빨리|빠르|덜걸|더걸|더늦|절약|아끼|아낄|단축/.test(s)
+  const reverse = directed && (baseline === 1) !== /더걸|더늦/.test(s)
+  const difference = reverse ? values[1] + '-' + values[0] : values.join('-')
+  const expr = directed ? '(' + difference + ')' : 'abs(' + difference + ')'
+  return result('이동 시간 차이 · ' + output, expr + '*' + ratePeriods[output][2])
+}
 function measuredRate(s, match) {
   const unit = match[4] ?? match[5]
   const denominator = match[1] ?? match[2] ?? match[3] ?? match[6]
@@ -275,7 +345,7 @@ export function inferMotion(text) {
   if (typeof text !== 'string' || text.length > 320) return null
   const s = text.toLowerCase().replace(/[\s,.?!。]/g, '')
   if (
-    /비용|요금|연비|기름|칼로리|열량|전력|금액|가격|배속|생산|인쇄|정렬|순위|비교|기록해|기록하|말고|버튼|취소|몇시(?!간)|가속|감속|분당요금/.test(
+    /비용|요금|연비|기름|칼로리|열량|전력|금액|가격|배속|생산|인쇄|정렬|순위|기록해|기록하|말고|버튼|취소|몇시(?!간)|가속|감속|분당요금/.test(
       s
     ) &&
     !/동시(?!간)|같이|함께/.test(s)
@@ -292,6 +362,11 @@ export function inferMotion(text) {
     /\d|(?:두|세|네|다섯|여섯|일곱|여덟|아홉|열|십|백|천)\s*(?:번|회|바퀴|걸음|미터|킬로|키로|분|초|시간|km)|시속\s*[영일이삼사오육칠팔구십백천만]+(?:\s*(?:킬로|키로|으로|로)|$)/i.test(
       normalized
     )
+  if (!explicit && /시속|속도|속력|분속|초속|페이스/.test(s) && arity(normalized) === 2) {
+    const comparison = compareTimes(s)
+    if (comparison) return comparison
+  }
+  if (/비교/.test(s)) return null
   const rateMatch = s.match(linearRate)
   if (rateMatch) {
     if (explicit || quantities(normalized).length || /\d/.test(s.replace(rateMatch[0], '')))
