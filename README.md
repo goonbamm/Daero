@@ -1,20 +1,24 @@
 # Genlet · realtime-genapp
 
-[한국어](README.ko.md) · [SDK](docs/sdk.md) · [Experiments](research/README.md) · [Recipes](recipes.md) · [MIT](LICENSE)
+[한국어](README.ko.md) · [Download the demo](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip) · [Language](docs/program.md) · [SDK](docs/sdk.md) · [Experiments](research/generation/README.md) · [MIT](LICENSE)
 
-**Start using a small app while you are still describing it.** Genlet turns revisable text or speech transcripts into working browser controls. Start a timer, keep talking, and add a checklist without restarting the clock.
+**Describe how something changes. Start using it while you keep talking.** Genlet turns speech transcripts, text and input-output examples into interactive programs. It creates variables, formulas, guards, actions and drawings in a browser. Take the resulting app with you as one HTML file.
 
-The core is plain JavaScript with TypeScript declarations, no runtime dependencies and no API key requirement. The playground speaks Korean and the planner recognizes a bounded set of Korean and English requests. It can compose seven kinds of controls, including tables and arithmetic calculators with user-defined fields.
+> Press Pulse to change spark from 1 to 3, 3 to 7, 7 to 15
 
-![Replay of synthetic Korean speech. The first timer is usable at 1.84 s, before the final transcript at 4.96 s.](docs/media/replay.gif)
+From these transitions Genlet proposes `spark * 2 + 1`. Press **Pulse** four times. You should see 31, a value you never supplied. Continue with a second request.
 
-*One synthetic speech trace in the replay lab. The left side uses partial transcripts. The right side waits for final recognition.*
+> Press Cool to subtract 4 from spark. When spark is at least 20 show Hot
 
-## Try it
+The new button starts from the current state. Press it three times and the warning disappears at 19. Treat the inferred formula as a hypothesis. Check it on an example you held back.
 
-**[Download the standalone demo](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip)**. Extract the ZIP and open `Genlet.html` in a modern browser. Text, the lab and the HTML exporter work offline. Microphone access depends on your browser and may require localhost.
+![A browser builds this behavior from examples in Korean and keeps the value 31 when a cooling rule is added](docs/media/generation.gif)
 
-To run the source, use Node.js 22 or newer.
+*Real browser actions paced for reading. See the [timing data](research/results/program-browser.json) for latency.*
+
+## Run it
+
+[Download Genlet.zip](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip), extract it and open `Genlet.html`. The compiler, interpreter, exporter and speech replay lab work offline. To use the microphone, your browser may require a local web server. For source checkout use Node.js 22 or newer. The default demo needs no npm install or API key.
 
 ```sh
 git clone https://github.com/goonbamm/realtime-genapp.git
@@ -22,14 +26,47 @@ cd realtime-genapp
 npm start
 ```
 
-Open [the playground](http://127.0.0.1:3000) or go straight to the [speech replay lab](http://127.0.0.1:3000/#lab). No npm install is needed to run the source demo.
+Open [the playground](http://127.0.0.1:3000). The interface is in Korean. Switch the speech selector to **English** if needed. Type to preview, Enter to commit, Shift+Enter for a newline or Escape to cancel. For a fresh app, start with a title and a colon.
 
-1. Enter `10 minute timer and a notepad`. Watch the UI appear as you type. Press Enter and start the clock.
-2. Type a note. Ask for `add a checklist`. Press Enter. The running timer and note stay in place.
-3. Try `remove timer` and press Escape before committing. Your last committed composition returns.
-4. Open **명세 → HTML 저장** to take the current app with you. The file includes the initial specification, styles and controls. It excludes data entered into the controls. Its viewer works offline.
+| Try this | Check the behavior |
+| --- | --- |
+| `Glass: Start with 26 sand and zero beads. Press Melt to spend 4 sand and add 2 to beads. Show Revenue = beads * 7` | Press twice. You have 18 sand and revenue of 28. |
+| `Mirror: Click the canvas to set east and north. Draw a blue circle at east north with radius 6. Draw a red circle at 100-east north with radius 3` | Tap to move two reflected points. Try changing the expression. |
+| `Swatches: Enter red and blue. Show gap as the difference of red and blue` | Both inputs change the result. |
+| `Signal: Press Next to change stateName from idle to armed, armed to active, active to idle` | Three presses take you back to idle. |
+| `Press Hop to change east and north from 2 and 3 to 3 and 5 to 5 and 8 to 8 and 13 to 13 and 21` | Set east to 7 and north to 19. Hop now gives 19 and 26, then 26 and 45. |
+| `Cables: 5 by 5 grid. Toggle diagonals on click` | Press the center. Nine cells change together. |
 
-The lab replays timestamped recognition events from **machine-generated speech** without playing audio or requiring a microphone. Move the slider, compare policies and click the controls during playback. The fifth example shows a recognition failure. **음성 시각** and **브라우저 실측** switch between two recordings of the same 52 cases. You can inspect recognition mistakes, edits and negated requests.
+Use **규칙** to inspect the generated rules, change them and try the revision in an isolated preview. Choose **앱에 적용** to apply it. **명세 → HTML 저장** downloads the app with its initial values. The export omits data entered into the running app.
+
+Genlet has a small Korean and English compiler, an arithmetic search over examples, a transition-table compiler and an optional [streaming model adapter](docs/model.md). If you describe something outside the local language, a model can attempt a new program. The offline download contains no model. See the [language and limits](docs/program.md).
+
+## Can it stay fast for a new app?
+
+We checked the old release and new compiler in the same warm Chromium process. The clock starts at a text input event. The program tests change names, numbers and expressions within supported sentence patterns. Each test changes a value or presses a control, then checks a result.
+
+| Condition | Trials | Median to enabled control | p95 | Median to second animation frame |
+| --- | ---: | ---: | ---: | ---: |
+| v0.2 catalog | 140 | 5.4 ms | 8.8 ms | 33.1 ms |
+| Current catalog | 140 | 5.3 ms | 9.4 ms | 33.2 ms |
+| Newly compiled programs | 140 | 7.0 ms | 14.6 ms | 32.5 ms |
+
+**140/140 generated programs** passed the interaction check. This is a small synthetic timing study. It excludes page load, speech recognition and inference. The first request in a cold tab can take longer.
+
+We also sampled **120 unknown systems of two or three simultaneous updates** with random coefficients. We showed only a short sequence of values. Genlet inferred 107, each correct on two new starting states, at a median 7.6 ms to an enabled button. It deferred 13. In a separate simulation, asking for one or two more transitions recovered those 13. All were generated from affine functions. [Details](research/generation/README.md#coupled-updates)
+
+For **20 free-form requests** outside the local grammar, a grammar-guided 4B CPU model produced 16 runnable programs and **9 passed behavioral probes**. Median first control was 13.0 s among the 19 streams that had one. Median completion was 41.3 s. In a separate test of explicit instructions using 16 synthetic speech clips, 13 browser interactions were correct, one was wrong and two were declined. These experiments do not establish accuracy for arbitrary apps or human speech.
+
+[Methods, attempts and failure cases](research/generation/README.md) · [Korean research notes](docs/generation.md)
+
+**[Try the experiments offline](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-study.zip).** Extract the ZIP and open `Genlet-study.html` or build it with `npm ci` and `npm run study`. The reader shows each recorded draft, the model's raw output and the last valid program. You can interact with the result, including programs that failed a test. These recordings belong only to the reader.
+
+## More ways to use Genlet
+
+The original seven tools remain available under **기본 도구**. Try `10 minute timer and a notepad`, start the timer, write a note and request `add a checklist`. [The replay lab](http://127.0.0.1:3000/#lab) compares intermediate recognition events with waiting for the final transcript.
+
+<details>
+<summary>Built-in tools and custom Markdown recipes</summary>
 
 ### Compose an app
 
@@ -49,7 +86,9 @@ The lab replays timestamped recognition events from **machine-generated speech**
 2. Replace the selected recipe name with `retro for {minutes} minutes`. Keep the two hash marks at the start. Press **이 탭에 적용**.
 3. Enter `retro for 35 minutes`. Change 35 to 15. The timer duration comes from the phrase. The notes stay editable.
 
-Personal recipes last until you close or refresh the tab. **가이드 → 내 레시피 편집** lets you copy the Markdown, paste other recipes or clear them. Adding a name does not upload your recipes. The regular model button, if enabled and pressed, still sends your current request and prior app definition.
+Personal recipes last until you close or refresh the tab. **가이드 → 내 레시피 편집** lets you copy the Markdown, paste other recipes or clear them. Adding a name does not upload your recipes. See [model privacy](SECURITY.md) before enabling inference.
+
+</details>
 
 ## Embed it
 
@@ -73,7 +112,10 @@ turn.commit('ten minute timer and notes')   // preserve the timer, add a notepad
 
 Use `createSession` from `realtime-genapp` for a [headless integration](examples/headless.js). Supply full replacement hypotheses, including corrections. Callbacks from superseded turns return `null`. The [SDK guide](docs/sdk.md) covers streaming, custom planners, the record grammar and the state boundary.
 
-## What did we learn?
+<details>
+<summary>Earlier experiments with the seven tools</summary>
+
+![Synthetic speech replay from the original lab](docs/media/replay.gif)
 
 **Measuring actual audio processing changes the answer.** We fed 52 synthetic utterances through a Chromium MediaStream, a local Vosk recognizer and the UI. Of 40 app requests the final result was exact for 29, wrong for two timer settings and declined for nine. All 12 distractors were declined. The first requested change was ready before final recognition on all 29 successes, with a **median lead of 837 ms**. Only eight were ready before speech ended.
 
@@ -96,6 +138,8 @@ We decoded the same 52 utterances offline and replayed each transcript under fou
 
 Across 24 reference apps the compact representation reduced o200k_base output tokens from 482 to 302. In [104 local model trials](research/model/README.md), Qwen3 0.6B on CPU matched only 5/26 targets as objects and 4/26 as tuples. Reusing the fixed system prefix reduced median time to first text for objects from 11.79 s to 1.64 s in this environment. The exact-match counts stayed the same. That is why Genlet's default path uses local rules, with optional model streaming for experimentation.
 
+</details>
+
 ## Develop and verify
 
 ```sh
@@ -105,7 +149,10 @@ npx playwright install chromium
 npm run check                # tests, types, fixtures, replay, token counts, build, browser checks
 npm run report               # inspect recorded browser and local model results
 npm run bench                # DOM and animation-frame timing, no speech or inference
+npm run bench:program        # generated programs with action checks
+npm run bench:dynamics       # new simultaneous updates from observations
 npm run build                # portable playground at dist/index.html
+npm run study                # standalone reader for recorded generation trials
 npm run check:demo           # verify the GitHub ZIP with Python 3
 ```
 
@@ -113,8 +160,8 @@ You can set `CHROMIUM_PATH` to an installed Chromium binary. Run `npm run recipe
 
 ## Boundaries
 
-- Local planning uses rules and precompiled recipes. It does not generate arbitrary code or support all natural language. Each tool type can occur once in a composition.
+- Programs run in a bounded interpreter with no JavaScript evaluation. A surface may contain a program and one of each of the seven built-in tools. The compiler can miss or misread a request.
 - Microphone input depends on browser support and permissions. A browser may send audio to its recognition provider. Text and the replay lab work without speech services. For on-device speech, see the [local Vosk adapter](examples/voice/README.md).
-- [Optional model mode](docs/model.md) streams validated records from a Chat Completions endpoint after explicit submission. It sends the prompt and previous specification, including initial list labels. No API key reaches the browser.
+- [Optional models](docs/model.md) run on the configured server or via a Chat Completions endpoint. The server-side GGUF worker receives unrecognized submitted prompts automatically. Early speech prefill is opt-in. The API provider receives a prompt only on an explicit AI request. Editing can include the previous program definition and its initial values.
 - The demo keeps data in the tab. Refreshing clears live inputs. Bookmarks and exported files carry the initial specification and can expose its values. Use synthetic examples when reporting issues.
 - The viewer has no external action primitives. See [security notes](SECURITY.md) and [how to contribute](CONTRIBUTING.md).

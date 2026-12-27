@@ -71,3 +71,104 @@ test('failed generation never commits a partial result', async (t) => {
   })
   assert.equal(await (await post(body)).text(), '{"spec":{"type":"notes"}}\n{"error":true}\n')
 })
+
+test('a resident worker gets complete validated requests and publishes growing programs only', async (t) => {
+  const first = { type: 'program', source: 'app K\nnum w = 3' }
+  const second = { type: 'program', source: first.source + '\nbutton Run => w+=8' }
+  const calls = []
+  const { origin, post } = await start(t, {
+    ai: false,
+    worker: {
+      async *generate(args) {
+        calls.push(args)
+        yield first
+        yield args.text === 'broken' ? { type: 'program', source: 'app Z\nnum k = 2' } : second
+      },
+    },
+  })
+  assert.deepEqual(await (await fetch(origin + '/config')).json(), { ai: true, worker: true })
+  assert.equal((await post({ ...body, mode: 'code' })).status, 400)
+  assert.equal(
+    (await post({ ...body, previous: [{ type: 'program', source: 'throw 8' }] })).status,
+    400
+  )
+  assert.equal((await post(body, 'https://another.invalid')).status, 403)
+  assert.equal(calls.length, 0)
+  const stream = (await (await post({ ...body, mode: 'program' })).text())
+    .trim()
+    .split('\n')
+    .map(JSON.parse)
+  assert.deepEqual(stream, [{ spec: first }, { spec: second }, { done: true }])
+  assert.equal(calls[0].mode, 'program')
+  const rejected = (await (await post({ ...body, text: 'broken' })).text())
+    .trim()
+    .split('\n')
+    .map(JSON.parse)
+  assert.deepEqual(rejected, [{ spec: first }, { error: true }])
+})
+test('an approved HTTPS origin for a worker must match the host and request origin', async (t) => {
+  const { post } = await start(t, {
+    worker: {
+      async *generate() {
+        yield { type: 'notes' }
+      },
+    },
+    origin: 'https://preview.example',
+  })
+  assert.equal((await post(body, 'https://preview.example')).status, 403)
+})
+
+test('preparing a spoken prefix requires a local model and an exact origin', async (t) => {
+  const submissions = []
+  const { origin, post } = await start(t, {
+    worker: {
+      async prepare(text) {
+        submissions.push(text)
+        return true
+      },
+      async *generate(args) {
+        submissions.push(args.reuse)
+        yield { type: 'program', source: 'app A\nnum n = 1' }
+      },
+    },
+  })
+  const prime = (url, body, source = url) =>
+    fetch(url + '/prepare', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: source },
+      body: JSON.stringify(body),
+    })
+  const input = { text: 'a phrase from an utterance' }
+  assert.equal((await prime(origin, input, 'https://elsewhere.invalid')).status, 403)
+  assert.equal((await prime(origin, { ...input, previous: [] })).status, 400)
+  assert.equal((await prime(origin, { text: 'a'.repeat(257) })).status, 400)
+  assert.equal((await post({ ...body, reuse: 'yes' })).status, 400)
+  const provider = await start(t, { ai: true })
+  assert.equal((await prime(provider.origin, input)).status, 403)
+  assert.equal((await provider.post({ ...body, reuse: true })).status, 400)
+  assert.deepEqual(submissions, [])
+  assert.deepEqual(await (await fetch(origin + '/config')).json(), {
+    ai: true,
+    worker: true,
+    prefill: true,
+  })
+  assert.equal((await prime(origin, input)).status, 204)
+  assert.equal((await post({ ...body, reuse: true })).status, 200)
+  assert.deepEqual(submissions, [input.text, true])
+})
+
+test('voice assets and the same-origin speech option are gated on a live worker', async (t) => {
+  const local = await start(t, { ai: false })
+  assert.equal((await fetch(local.origin + '/local.js')).status, 404)
+  assert.equal((await fetch(local.origin + '/pcm.js')).status, 404)
+  const voice = { port: 1, language: 'ko', refine: true, close() {} }
+  const { origin } = await start(t, { ai: false, voice })
+  const config = await fetch(origin + '/config')
+  assert.deepEqual(await config.json(), { ai: false, speech: { language: 'ko', refine: true } })
+  assert.ok(config.headers.get('content-security-policy').includes(origin.replace('http:', 'ws:')))
+  assert.equal((await fetch(origin + '/local.js')).status, 200)
+  assert.equal((await fetch(origin + '/pcm.js')).status, 200)
+  assert.equal((await fetch(origin + '/server.py')).status, 404)
+  voice.port = 0
+  assert.deepEqual(await (await fetch(origin + '/config')).json(), { ai: false })
+})

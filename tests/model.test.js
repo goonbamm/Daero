@@ -141,3 +141,32 @@ test('the compact dialect decodes to the exact same checked specs', async () => 
   await assert.rejects(parse(token('["notes"]\n["notes"]') + done))
   await assert.rejects(parse(token('["calc","1+2"]') + done))
 })
+
+test('program mode streams whole validated cumulative declarations on split tokens', async () => {
+  const p = 'app 과수원\nnum 바구니 = 6\nbutton 수확 => 바구니 += 4'
+  const previous = [{ type: 'program', source: 'app 과수원\nnum 바구니 = 6' }, { type: 'notes' }]
+  const calls = []
+  const res = generate({ text: 'new action', previous, mode: 'program' }, async (url, request) => {
+    calls.push(JSON.parse(request.body))
+    return new Response(Array.from(p, (x) => token(x)).join('') + token('', 'stop') + done)
+  })
+  const specs = await Array.fromAsync(res)
+  assert.deepEqual(specs, [previous[0], { type: 'program', source: p }])
+  const [system, user] = calls[0].messages
+  assert.ok(!system.content.includes('과수원') && !system.content.includes('fake-test-key'))
+  assert.ok(user.content.includes(previous[0].source) && user.content.includes('new action'))
+  assert.ok(!user.content.includes('notes'))
+})
+test('program provider requires stop and DONE and rejects malformed, empty or unsupported code', async () => {
+  const valid = 'app Draft\nnum k = 4\n'
+  for (const wire of [
+    token(valid, 'stop'),
+    token(valid) + done,
+    token(valid, 'length') + done,
+    token(valid, 'stop') + token('more') + done,
+    token(valid + 'button Bad =>', 'stop') + done,
+    token('app Oops\nshow Read = fetch("sky")', 'stop') + done,
+    token('UNSUPPORTED', 'stop') + done,
+  ])
+    await assert.rejects(parse(wire, { mode: 'program' }))
+})

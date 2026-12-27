@@ -1,3 +1,4 @@
+import { programView } from './program-view.js'
 import { icon } from './icons.js'
 import { valid } from './schema.js'
 import { parseFormula } from './formula.js'
@@ -426,6 +427,7 @@ const english = {
 
 function identity(spec) {
   const { type } = spec
+  if (type === 'program') return 'program:' + spec.source
   if (type === 'split' && typeof spec.amount === 'object')
     return JSON.stringify([type, spec.amount.sum])
   if (type === 'timer') return [type, spec.seconds, spec.rest].join(':')
@@ -442,6 +444,7 @@ export function createRenderer(surface, { language } = {}) {
   const ko = (language || surface.closest('[lang]')?.lang || 'en').startsWith('ko')
   const names = ko ? korean : english
   let active = [],
+    lastCommittedProgram,
     interval,
     destroyed = false
   const root = el('div', 'genlet')
@@ -457,24 +460,65 @@ export function createRenderer(surface, { language } = {}) {
   function render(specs, committed = specs) {
     if (destroyed) throw new Error('Renderer disposed')
     if (!valid(specs) || !valid(committed)) throw new TypeError('Invalid app definition')
+    // Streaming a new view must not steal the caret from an existing field.
+    // Only restore focus for an extension of this exact prefix. Never move
+    // focus from the request bar, a dialog, or a different application.
+    const focus = surface.ownerDocument.activeElement
+    const reading =
+      focus &&
+      active.find(
+        (w) =>
+          w.machine && w.node.contains(focus) && focus.matches('.pg-input input,.pg-input select')
+      )
+    const caret =
+      reading && focus.selectionStart != null
+        ? [focus.selectionStart, focus.selectionEnd, focus.selectionDirection]
+        : null
     active = specs.map((spec) => {
       const t = spec.type
       const key = identity(spec)
       let w = pool.get(key)
+      // A new edit may revisit a prefix seen before. Carry forward the
+      // latest values, but never mutate a snapshot needed for cancellation.
+      let previous = t === 'program' ? active.find((p) => p.machine) : null
+      // A clarification or a revised transcript can temporarily display
+      // another title. Resume the last committed machine when its edit
+      // arrives. Only the program's own fork can migrate compatible fields.
+      if (t === 'program' && lastCommittedProgram) {
+        const base = pool.get(lastCommittedProgram)
+        if (
+          base &&
+          previous?.machine.title !== base.machine.title &&
+          spec.source.split('\n', 1)[0] === base.spec.source.split('\n', 1)[0]
+        )
+          previous = base
+      }
+      if (
+        w &&
+        previous &&
+        previous !== w &&
+        key !== lastCommittedProgram &&
+        previous.machine.title === w.machine.title
+      )
+        w = null
       if (!w) {
         const node = el('article', 'widget ' + t)
-        if (t !== 'timer') {
+        if (t !== 'timer' && t !== 'program') {
           const title = el('h2')
           title.append(icon(t === 'split' ? 'coins' : t), spec.title || names[t])
           node.append(title)
         }
-        w = { node, ...kinds[t](node, spec, ko, refreshBindings) }
+        if (t === 'program') {
+          w = { node, ...programView(node, spec, ko, previous?.machine) }
+        } else w = { node, ...kinds[t](node, spec, ko, refreshBindings) }
       } else if (JSON.stringify(spec) !== JSON.stringify(w.spec)) w.update?.(spec, w.spec)
       w.spec = spec
       pool.delete(key)
       pool.set(key, w)
       return w
     })
+    const base = committed.find((s) => s.type === 'program')
+    lastCommittedProgram = base && identity(base)
     if (pool.size > 40) {
       const keep = new Set([...specs, ...committed].map(identity))
       for (const key of pool.keys()) {
@@ -488,6 +532,20 @@ export function createRenderer(surface, { language } = {}) {
       if (root.children[i] !== node) root.insertBefore(node, root.children[i] || null)
       tick?.()
     })
+    if (reading && !focus.isConnected) {
+      const next = active.find(
+        (w) => w.machine && w.spec.source.startsWith(reading.spec.source + '\n')
+      )
+      if (next) {
+        const box = [...next.node.querySelectorAll('.pg-input input,.pg-input select')].find(
+          (v) =>
+            v.type === focus.type &&
+            v.getAttribute('aria-label') === focus.getAttribute('aria-label')
+        )
+        box?.focus({ preventScroll: true })
+        if (caret && box?.value === focus.value) box.setSelectionRange(...caret)
+      }
+    }
     refreshBindings()
     const timed = active.some((w) => w.tick)
     if (timed && !interval) interval = setInterval(() => active.forEach((w) => w.tick?.()), 200)

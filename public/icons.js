@@ -1,4 +1,5 @@
 const icons = {
+  program: 'M3 5h18v14H3zM3 9h18M9 9v10M12 14h6M15 11v6',
   wave: 'M3 10v4M7 6v12M12 3v18M17 6v12M21 10v4',
   back: 'M20 12H4M11 5l-7 7 7 7',
   calculator:

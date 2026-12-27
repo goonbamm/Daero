@@ -68,11 +68,65 @@ class VoiceServerTest(AioHTTPTestCase):
             self.assertEqual(await socket.receive_json(), {"final": True, "text": "stopped"})
 
     @patch("vosk.KaldiRecognizer", Fake)
+    async def test_multiple_sentences_keep_the_first_endpoint(self):
+        origin = str(self.server.make_url("/")).rstrip("/")
+        async with self.client.ws_connect("/speech?continuous=1", origin=origin) as socket:
+            self.assertEqual(await socket.receive_json(), {"ready": True})
+            for _ in range(4):
+                await socket.send_bytes(bytes(BLOCK * 2))
+            self.assertEqual(await socket.receive_json(), {"final": False, "text": "timer"})
+            self.assertEqual(await socket.receive_json(),
+                             {"final": False, "text": "timer for five minutes"})
+            self.assertEqual(await socket.receive_json(),
+                             {"final": False, "text": "timer for five minutes. timer"})
+            await socket.send_str("finish")
+            self.assertEqual(await socket.receive_json(),
+                             {"final": True, "text": "timer for five minutes. stopped"})
+
+    @patch("vosk.KaldiRecognizer", Fake)
     async def test_wrong_frame_size(self):
         async with self.stream() as socket:
             await socket.receive_json()
             await socket.send_bytes(bytes(50))
             self.assertEqual((await socket.receive()).data, 1008)
+
+
+class SecondPassTest(AioHTTPTestCase):
+    async def get_application(self):
+        self.calls = []
+
+        def retry(data):
+            self.calls.append(len(data))
+            return "corrected text"
+        return create_app(object(), retry)
+
+    @patch("vosk.KaldiRecognizer", Fake)
+    async def test_accepted_text_never_runs_another_decoder(self):
+        origin = str(self.server.make_url("/")).rstrip("/")
+        async with self.client.ws_connect("/speech", origin=origin) as socket:
+            await socket.receive_json()
+            for _ in range(3):
+                await socket.send_bytes(bytes(BLOCK * 2))
+            self.assertFalse((await socket.receive_json())["final"])
+            self.assertEqual(await socket.receive_json(), {"candidate": "timer for five minutes"})
+            await socket.send_str("accept")
+            self.assertEqual(await socket.receive_json(),
+                             {"final": True, "text": "timer for five minutes"})
+        self.assertEqual(self.calls, [])
+
+    @patch("vosk.KaldiRecognizer", Fake)
+    async def test_second_pass_is_bounded_to_the_current_turn(self):
+        origin = str(self.server.make_url("/")).rstrip("/")
+        async with self.client.ws_connect("/speech?continuous=1", origin=origin) as socket:
+            await socket.receive_json()
+            await socket.send_bytes(bytes(BLOCK * 2))
+            await socket.send_str("finish")
+            self.assertFalse((await socket.receive_json())["final"])
+            self.assertEqual(await socket.receive_json(), {"candidate": "stopped"})
+            await socket.send_str("refine")
+            self.assertEqual(await socket.receive_json(),
+                             {"final": True, "text": "corrected text"})
+        self.assertEqual(self.calls, [BLOCK * 2])
 
 
 if __name__ == "__main__":

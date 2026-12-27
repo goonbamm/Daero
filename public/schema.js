@@ -1,3 +1,4 @@
+import { isProgram } from './program.js'
 import { parseFormula } from './formula.js'
 // The renderer and the server share the same allowlist. No code, URLs or styles.
 const int = (n, max, min = 1) => Number.isInteger(n) && n >= min && n <= max
@@ -22,6 +23,8 @@ function field(f) {
 export function validSpec(s) {
   if (!s || typeof s !== 'object') return false
   switch (s.type) {
+    case 'program':
+      return only(s, ['type', 'source']) && isProgram(s.source)
     case 'timer':
       return only(s, ['type', 'seconds', 'rest']) && int(s.seconds, 5999) && int(s.rest, 5999)
     case 'split':
@@ -62,7 +65,7 @@ export function validSpec(s) {
 }
 
 export function valid(specs) {
-  if (!Array.isArray(specs) || specs.length > 7 || !Array.from(specs).every(validSpec)) return false
+  if (!Array.isArray(specs) || specs.length > 8 || !Array.from(specs).every(validSpec)) return false
   const seen = new Map()
   for (const item of specs) {
     if (seen.has(item.type)) return false

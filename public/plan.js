@@ -1,6 +1,7 @@
+import { synthesize } from './synthesis.js'
 import { valid } from './schema.js'
 import { normalizeAlias, indexPatterns, bindPattern, compileRecipes } from './lines.js'
-import { spokenNumbers } from './numbers.js'
+import { spokenNumbers, numeral, number } from './numbers.js'
 import catalog from './recipes.js'
 
 const presets = new Map(catalog)
@@ -18,6 +19,7 @@ export function createPlanner(markdown = '') {
   return Object.freeze({
     aliases: Object.freeze([...added.keys()]),
     planner: (text, base) => plan(text, base, recipes),
+    interimPlanner: (text, base) => plan(text, base, recipes, true),
     guard: (text, next, base) => ready(text, next, base, recipes),
   })
 }
@@ -38,39 +40,7 @@ const append = /추가|붙여|도\s*(?:만들|보여|넣어|띄워)|옆에|\b(?:
 const remove = /빼|제거|삭제|없애|지워|\b(?:remove|delete|close)\b/i
 const edit = /바꿔|바꾸|바꿨|변경|수정|조정|\b(?:change|update|set)\b/i
 
-const nativeNumbers = ['영', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉']
-const nativeTens = ['열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔']
-const units = { 십: 10, 백: 100, 천: 1000, 만: 10000 }
-const numeral =
-  /[\d영일이삼사오육칠팔구십백천만]+(?:\.\d+[만천백십]?)?|(?:열|스물|서른|마흔|쉰|예순|일흔|여든|아흔)(?:\s*(?:[한두세네]|다섯|여섯|일곱|여덟|아홉))?|스무|[한두세네]|다섯|여섯|일곱|여덟|아홉/
 const valueBefore = (suffix) => new RegExp(`(${numeral.source})[-\\s]*(?:${suffix.source})`, 'i')
-
-function number(value) {
-  if (!value) return undefined
-  if (nativeNumbers.includes(value)) return nativeNumbers.indexOf(value)
-  if (value === '스무') return 20
-  const tens = nativeTens.findIndex((word) => value.startsWith(word))
-  if (tens >= 0) {
-    const ones = value.slice(nativeTens[tens].length).trim()
-    return 10 * (tens + 1) + (ones ? nativeNumbers.indexOf(ones) : 0)
-  }
-  let result = 0,
-    group = 0,
-    digit
-  for (const token of value.match(/\d+(?:\.\d+)?|./gu)) {
-    if (token === '만') {
-      result += (group + (digit ?? 0) || 1) * 10000
-      group = 0
-    } else if (units[token]) {
-      group += (digit ?? 1) * units[token]
-    } else {
-      digit = /\d/.test(token) ? Number(token) : '영일이삼사오육칠팔구'.indexOf(token)
-      continue
-    }
-    digit = undefined
-  }
-  return result + group + (digit ?? 0)
-}
 
 const duration = valueBefore(
   /(시간|분|초|hours?\b|hrs?\b|h\b|minutes?\b|mins?\b|m\b|seconds?\b|secs?\b|s\b)/
@@ -205,6 +175,7 @@ export function ready(input, next, previous = [], recipes = presets) {
     .replace(/[.!?。]+$/, '')
     .trim()
   if (recipes.has(normalizeAlias(text))) return true
+  if (next.some((v) => v.type === 'program') && !remove.test(text)) return true
   if (remove.test(text) || !next.length) return false
   // An interim mention of a tool already on screen is often the prefix of
   // an edit/removal. Never let that mention hide its siblings.
@@ -241,7 +212,7 @@ export function ready(input, next, previous = [], recipes = presets) {
 }
 
 // Returns a complete ordered surface, or null when a request is unsupported.
-export function plan(input, previous = [], recipes = presets) {
+export function plan(input, previous = [], recipes = presets, interim = false) {
   if (typeof input !== 'string' || input.length > 2000) return null
   if (!valid(previous)) return null
   const normalized = input
@@ -256,6 +227,14 @@ export function plan(input, previous = [], recipes = presets) {
     .replace(/(?<=[\d일이삼사오육칠팔구][만천백십])\s+(?=[\d일이삼사오육칠팔구])/g, '')
   // Reject implausible numeral runs before looking for a unit at every offset.
   if (!text || /[\d영일이삼사오육칠팔구십백천만]{20}/.test(text)) return null
+  const prevSource = previous.find((s) => s.type === 'program')?.source
+  const generated = synthesize(text, prevSource)
+  if (generated) {
+    if (!generated.source || (!generated.complete && !interim)) return null
+    const program = { type: 'program', source: generated.source }
+    const edit = prevSource && prevSource.split('\n')[0] === generated.source.split('\n')[0]
+    return edit ? previous.map((s) => (s.type === 'program' ? program : s)) : [program]
+  }
   const expression = text.match(/^(.{0,28}?(?:계산기|calculator))\s*[:：]\s*(.+)$/i)
   if (expression) {
     const app = [{ type: 'calculator', title: expression[1], formula: expression[2] }]
@@ -331,6 +310,16 @@ export function plan(input, previous = [], recipes = presets) {
     ) {
       matches.push({ type: 'split' })
     }
+    // A quantity alone cannot describe a multi-step request. In particular,
+    // avoid accepting a simple counter while dropping additional actions.
+    if (
+      target != null &&
+      !old('counter') &&
+      /(?:할|갈|올|는|질|을|를|날|릴)\s*때|조건|못\s*하게|[가-힣]면(?:\s|$)|계산|얼마|몇\s*(?:개|번|회)|\b(?:when|unless|until|if|compute|calculate|how many)\b/i.test(
+        text
+      )
+    )
+      return null
     if (target != null || /물\s*마시기/.test(text)) matches.push({ type: 'counter' })
     if (!matches.length && old('checklist') && (adding || removing))
       matches.push({ type: 'checklist' })

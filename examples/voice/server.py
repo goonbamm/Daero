@@ -30,7 +30,7 @@ def decode(recognizer, data):
     return False, json.loads(recognizer.PartialResult())["partial"]
 
 
-def create_app(model):
+def create_app(model, refine=None):
     active = asyncio.Lock()
 
     def local_host(request):
@@ -50,10 +50,43 @@ def create_app(model):
             socket = web.WebSocketResponse(max_msg_size=4096, compress=False)
             await socket.prepare(request)
             try:
-                async with asyncio.timeout(30):
+                async with asyncio.timeout(60 if refine else 30):
                     recognizer = await asyncio.to_thread(vosk.KaldiRecognizer, model, RATE)
                     await socket.send_json({"ready": True})
                     previous = ""
+                    confirmed = []
+                    continuous = request.query.get("continuous") == "1"
+                    audio = bytearray()
+
+                    async def finish(text):
+                        if refine and audio:
+                            # Let the same in-browser planner accept Vosk now
+                            # or ask for another pass. No reference is sent.
+                            await socket.send_json({"candidate": text})
+                            for _ in range(MAX_BLOCKS + 2):
+                                answer = await socket.receive(timeout=5)
+                                if answer.type == WSMsgType.BINARY:
+                                    continue  # last in-flight microphone blocks
+                                if answer.type != WSMsgType.TEXT:
+                                    return
+                                if answer.data == "finish":
+                                    continue
+                                if answer.data == "refine":
+                                    try:
+                                        better = await asyncio.to_thread(refine, bytes(audio))
+                                        if better and len(better) <= 2000:
+                                            text = better
+                                    except (ValueError, RuntimeError):
+                                        pass
+                                elif answer.data != "accept":
+                                    await socket.close(code=1008)
+                                    return
+                                break
+                        await socket.send_json({"text": text, "final": True})
+
+                    def combine(tail):
+                        return ". ".join(s for s in confirmed + [tail.strip()] if s)
+
                     for _ in range(MAX_BLOCKS):
                         message = await socket.receive(timeout=6)
                         if message.type == WSMsgType.TEXT and message.data == "finish":
@@ -61,14 +94,24 @@ def create_app(model):
                         if message.type != WSMsgType.BINARY or len(message.data) != BLOCK * 2:
                             await socket.close(code=1008)
                             return socket
+                        if refine:
+                            audio.extend(message.data)
                         final, text = await asyncio.to_thread(decode, recognizer, message.data)
-                        if final or text != previous:
+                        if continuous:
+                            if final:
+                                if text.strip():
+                                    confirmed.append(text.strip())
+                                text = ""
+                                final = False
+                            text = combine(text)
+                        if final:
+                            await finish(text)
+                            return socket
+                        if text != previous:
                             await socket.send_json({"text": text, "final": final})
                             previous = text
-                        if final:
-                            return socket
                     _, text = await asyncio.to_thread(decode, recognizer, None)
-                    await socket.send_json({"text": text, "final": True})
+                    await finish(combine(text))
             except (TimeoutError, ConnectionError):
                 await socket.close(code=1011)
             finally:
@@ -107,10 +150,14 @@ def create_app(model):
     return app
 
 
-async def run(model_path, port):
+async def run(model_path, port, second_pass=None, language="ko"):
     vosk.SetLogLevel(-1)
     model = vosk.Model(str(model_path))
-    runner = web.AppRunner(create_app(model), access_log=None, shutdown_timeout=2)
+    refine = None
+    if second_pass:
+        from refine import refiner
+        refine = refiner(second_pass, language)
+    runner = web.AppRunner(create_app(model, refine), access_log=None, shutdown_timeout=2)
     await runner.setup()
     try:
         await web.TCPSite(runner, "127.0.0.1", port).start()
@@ -124,10 +171,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--port", type=int, default=3000)
+    parser.add_argument("--refine", type=Path, help="Optional local faster-whisper model directory")
+    parser.add_argument("--language", choices=("ko", "en"), default="ko")
     args = parser.parse_args()
     if not args.model.is_dir():
         parser.error("Pass an extracted Vosk model directory")
     try:
-        asyncio.run(run(args.model, args.port))
+        asyncio.run(run(args.model, args.port, args.refine, args.language))
     except KeyboardInterrupt:
         pass

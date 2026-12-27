@@ -44,7 +44,10 @@ async function trial(browser, origin, { id, target, initial, prompt }) {
     assert.equal(response.status(), 200, origin)
     assert.ok(await page.evaluate(() => Boolean(window.GenletLocalSpeech)), JSON.stringify(errors))
     if (validation) await page.click('#expand')
-    else await page.click('#examples .tracker') // never count the demo's default timer
+    else {
+      await page.click('#other')
+      await page.click('#examples .tracker')
+    }
     const spec = validation ? null : target[0]
     const wav = (await readFile(join(audio, id + '.wav'))).toString('base64')
     const selector = validation ? null : '#surface ' + actions[spec.type]

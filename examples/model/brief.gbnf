@@ -1,0 +1,4 @@
+# Uses the shared expression/action rules below.
+root ::= "UNSUPPORTED" | field ("\n" (field | button | grid | alert | list | extra))* "\n"?
+field ::= name assign expr
+extra ::= ("chart " | "meter ") label assign expr

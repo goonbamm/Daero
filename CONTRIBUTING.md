@@ -4,6 +4,8 @@ Contributions can start with one small case where the wrong screen appeared. Use
 
 ## Local setup
 
+For new program behavior, prefer an example in the existing [language](docs/program.md). If you extend the interpreter, test the cost bound, invalid inputs, undo, migration, the browser renderer and offline exports. For an open-ended request, supply an independent action sequence with expected outputs. Keep task-specific solutions outside the generator. See the [program study](research/generation/README.md).
+
 - Use Node 22 or 24 and npm. Run `npm ci`, `npx playwright install chromium` and `npm run check`. To use your own Chromium set `CHROMIUM_PATH`. The default offline test loads the file bytes in a blank page. Set `TEST_FILE_URLS=1` to additionally exercise native file navigation instead.
 - Run `npm start` to try changes. No API key is needed. Use `npm run format` for source formatting.
 - For a new shortcut, edit [recipes.md](recipes.md), run `npm run recipes` and include the generated file. Run `npm run fixtures` to refresh the five lab examples and the 52 paired timelines if you intentionally replace the research traces.
@@ -13,6 +15,6 @@ Contributions can start with one small case where the wrong screen appeared. Use
 
 Use `npm run report` to inspect the recorded experiments. Follow the [research guide](research/README.md) to repeat them. The optional [local speech service](examples/voice/README.md) has a separate Python test suite. Regenerate screenshots and the animated lab demo with `npm run capture` using Chromium, Korean fonts and FFmpeg.
 
-The download in the README is a checked-in snapshot. Maintainers can rebuild it with `npm run demo` (Node and Python 3). `npm run check:demo` compares the only file in the archive with a fresh build. Review source changes before regenerating it.
+Both downloads in the README are checked-in snapshots. Maintainers can rebuild them with `npm run demo` (Node and Python 3). `npm run check:demo` compares the single HTML file in each archive with a fresh build. Review source changes before regenerating them.
 
 Please explain what changed, how to reproduce it and which tests you ran. Include a screenshot for UI changes and separate local rendering measurements from model and speech latency.

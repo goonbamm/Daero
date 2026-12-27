@@ -437,3 +437,271 @@
     animation: none !important;
   }
 }
+
+/* Program views. All layout and color choices stay in the renderer. */
+.genlet .widget.program {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(16px, 4cqi, 34px);
+  overflow-wrap: anywhere;
+}
+.genlet:has(> .program:only-child) {
+  display: block;
+}
+.genlet .program [hidden] {
+  display: none !important;
+}
+.genlet .pg-heading,
+.genlet .pg-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.genlet .pg-heading h2 {
+  margin: 0 auto 0 0;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 740;
+}
+.genlet .pg-heading h2::before {
+  content: '';
+  width: 9px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--blue);
+  flex: none;
+}
+.genlet .pg-back {
+  font-size: 13px;
+  padding: 7px 10px;
+  color: #40516a;
+  background: #f3f6fb;
+}
+.genlet .program button:disabled {
+  cursor: default;
+  color: #63728d;
+  background: #eef1f6;
+  box-shadow: none;
+}
+.genlet .pg-inputs,
+.genlet .pg-outputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(136px, 100%), 1fr));
+  gap: 12px;
+}
+.genlet .pg-input {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  justify-content: center;
+}
+.genlet .pg-input span,
+.genlet .pg-caption {
+  font-size: 14px;
+  font-weight: 600;
+  color: #455570;
+}
+.genlet .pg-input :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  accent-color: var(--blue);
+}
+.genlet .pg-input :is(select, input:not([type='checkbox'], [type='range'])) {
+  background: #fbfcff;
+  border: 1px solid #cfdaef;
+  border-radius: 10px;
+  padding: 10px 12px;
+  height: 44px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.genlet .pg-input input[type='checkbox'] {
+  margin: 5px 0;
+  width: 27px;
+  height: 29px;
+}
+.genlet .pg-input input[type='range'] {
+  padding: 0;
+  height: 32px;
+  margin: 6px 0;
+}
+.genlet .pg-value {
+  border: 1px solid #dce6ff;
+  background: #f4f7ff;
+  padding: 15px;
+  border-radius: 14px;
+}
+.genlet .pg-value:nth-child(3n + 2) {
+  border-color: #d3ece6;
+  background: #f0fcf8;
+}
+.genlet .pg-value:nth-child(3n + 3) {
+  border-color: #e9e1ff;
+  background: #f9f5ff;
+}
+.genlet .pg-value span {
+  display: block;
+  color: #465c7d;
+  font-size: 14px;
+  font-weight: 600;
+}
+.genlet .pg-value output {
+  display: block;
+  font-size: clamp(19px, 4cqi, 27px);
+  font-weight: 750;
+  margin-top: 6px;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.genlet .pg-value progress {
+  width: 100%;
+  height: 9px;
+  accent-color: #325ffd;
+  margin-top: 10px;
+}
+.genlet .pg-actions .primary {
+  padding: 11px 20px;
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  flex: 1 0 min(110px, 100%);
+  min-width: 0;
+}
+.genlet .pg-actions .primary:nth-child(3n + 2):enabled {
+  background: #08786d;
+  color: white;
+}
+.genlet .pg-actions .primary:nth-child(3n):enabled {
+  background: #7044c8;
+  color: white;
+}
+.genlet .program p.pg-error,
+.genlet .program p.pg-alert {
+  padding: 12px 15px;
+  background: #fff4dc;
+  border-radius: 12px;
+  color: #774108;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+}
+.genlet .program p.pg-error {
+  background: #fff0f1;
+  color: #962845;
+}
+.genlet .pg-section {
+  margin: 5px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 19px;
+  font-size: 17px;
+}
+.genlet .pg-caption {
+  margin-bottom: 10px;
+}
+.genlet .pg-list,
+.genlet .pg-grid {
+  display: grid;
+  gap: 7px;
+}
+.genlet .pg-grid {
+  width: 100%;
+  margin: 0 auto;
+  gap: clamp(2px, 1cqi, 8px);
+  contain: layout style;
+  grid-auto-rows: minmax(0, 1fr);
+}
+.genlet .pg-list .pg-cell,
+.genlet .pg-grid .pg-cell {
+  min-width: 0;
+  border-radius: 9px;
+  display: grid;
+  align-items: center;
+  color: #273950;
+  background: #f1f5fb;
+  white-space: normal;
+}
+.genlet .pg-list .pg-cell {
+  grid-template-columns: minmax(0, 1fr);
+  text-align: left;
+  padding: 10px 14px;
+  min-height: 42px;
+}
+.genlet .pg-grid .pg-cell {
+  display: block;
+  contain: strict;
+  min-height: 0;
+  text-align: center;
+  align-content: center;
+  transition: none;
+  appearance: none;
+  font-size: clamp(10px, 3cqi, 17px);
+  background: #ecf1fc;
+  overflow: hidden;
+}
+.genlet .pg-grid .pg-cell.filled {
+  background: #325bea;
+  color: #fff;
+}
+.genlet .program button.pg-cell:hover {
+  box-shadow: inset 0 0 0 2px #6585f6;
+}
+.genlet .pg-chart {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  height: 112px;
+  background: linear-gradient(#f3f6fb 1px, transparent 1px) 0 0 / 100% 25%;
+  border-bottom: 1px solid #e7ecf6;
+}
+.genlet .pg-chart .pg-cell {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  height: 100%;
+  flex: 1;
+  min-width: 0;
+}
+.genlet .pg-chart span {
+  background: #4e72fd;
+  width: 100%;
+  max-width: 64px;
+  border-radius: 5px 5px 0 0;
+}
+.genlet .pg-canvas,
+.genlet .pg-drawing {
+  width: 100%;
+  max-width: 396px;
+  display: block;
+  aspect-ratio: 1;
+  height: auto;
+  margin: auto;
+  background: #f4f7fc;
+  border-radius: 16px;
+  stroke: none;
+  stroke-width: 0.7;
+  overflow: hidden;
+}
+@container genlet (max-width:480px) {
+  .genlet .pg-heading h2 {
+    width: 100%;
+    font-size: 20px;
+  }
+  .genlet .pg-inputs,
+  .genlet .pg-outputs {
+    grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr));
+    gap: 8px;
+  }
+  .genlet .pg-value {
+    padding: 10px;
+  }
+  .genlet .pg-grid .pg-cell {
+    border-radius: 5px;
+  }
+}

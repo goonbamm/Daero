@@ -295,6 +295,15 @@ h1 {
 #ai {
   margin: 15px auto;
 }
+#message .cancel-question {
+  display: inline-block;
+  font: inherit;
+  color: inherit;
+  padding: 0.2em 0.4em;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  background: transparent;
+}
 #message {
   text-align: center;
   font-size: 14px;
@@ -357,8 +366,7 @@ h1 {
   order: 2;
 }
 #surface {
-  display: grid;
-  gap: 16px;
+  display: block;
 }
 #empty {
   border: 1px solid #e2e8f3;
@@ -383,6 +391,8 @@ h1 {
 }
 #follow {
   font-weight: 500;
+  white-space: normal;
+  overflow-wrap: anywhere;
   gap: 5px;
 }
 #follow svg {
@@ -943,5 +953,336 @@ nav button:hover,
   #scenario {
     grid-area: 2 / 1 / 3 / -1;
     width: 100%;
+  }
+}
+
+#text {
+  display: block;
+  resize: none;
+  line-height: 1.58;
+  max-height: 176px;
+  padding: 2px 4px;
+  font-family: inherit;
+  field-sizing: content;
+  min-height: 33px;
+}
+#prompt button {
+  flex: none;
+}
+#ideas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 17px auto 0;
+}
+#ideas button {
+  padding: 9px 14px;
+  gap: 6px;
+}
+#ideas svg {
+  width: 16px;
+  height: 16px;
+  color: var(--blue);
+}
+#ideas button[aria-pressed='true'],
+#other[aria-expanded='true'] {
+  color: #204ccf;
+  border-color: #9eb9ff;
+  background: #eaf1ff;
+}
+#ideas button:nth-child(2) svg {
+  color: #8143e9;
+}
+#ideas button:nth-child(3) svg {
+  color: #087b79;
+}
+#ideas button:nth-child(4) svg {
+  color: #b66108;
+}
+#other[aria-expanded='true'] svg {
+  transform: rotate(45deg);
+}
+#worker-note {
+  max-width: 590px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  margin: 0 auto;
+  color: #586680;
+}
+#route {
+  font-size: 12px;
+  color: #286558;
+  background: #e4f8f2;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+dialog.source-open {
+  width: min(1110px, 96vw);
+  max-width: 96vw;
+}
+.source-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.source-form .source {
+  height: clamp(240px, 40vh, 500px);
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.source-view .genlet .widget {
+  box-shadow: 0 1px 5px #33509a15;
+}
+.source-form .row {
+  flex-wrap: wrap;
+}
+.source-form button:disabled {
+  background: #eef1f6;
+  color: #63728d;
+  box-shadow: none;
+  cursor: default;
+}
+.pg-hints {
+  margin: 23px 0 0;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.pg-hints summary {
+  cursor: pointer;
+  color: #3056cf;
+}
+#message {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #ideas {
+    gap: 6px;
+    margin-top: 14px;
+  }
+  #ideas button {
+    padding: 7px 10px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  #ideas svg {
+    width: 14px;
+    height: 14px;
+  }
+  .source-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .source-form .source {
+    height: 220px;
+  }
+  #route {
+    display: none;
+  }
+  .tools .actions {
+    gap: 9px;
+  }
+  .tools .actions:before {
+    display: none;
+  }
+  .tools .actions button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .tools .label svg {
+    display: none;
+  }
+  #text {
+    font-size: 16px;
+  }
+}
+@media (max-width: 400px) {
+  #prompt {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    border-radius: 18px;
+  }
+  #text {
+    flex: 1 0 100%;
+  }
+  #prompt button {
+    width: 34px;
+    height: 34px;
+  }
+  #prompt svg {
+    width: 20px;
+    height: 20px;
+  }
+  .tools .actions button:not(#expand) svg {
+    display: none;
+  }
+}
+.input-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+  margin: 14px auto 0;
+}
+.input-options label {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #53637d;
+}
+#continuous {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue);
+}
+.input-options #ai {
+  margin: 0;
+  padding: 6px 11px;
+  font-size: 13px;
+}
+#worker-note {
+  margin-top: 10px;
+}
+
+#early {
+  margin: 16px auto;
+  max-width: 800px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #eef4ff;
+  color: #354564;
+  border: 1px solid #d7e3ff;
+}
+#early p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+#early > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: 12px;
+}
+#early label {
+  font-size: 14px;
+  text-align: left;
+  font-weight: 600;
+}
+#early input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  min-width: 0;
+  padding: 10px 12px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  border: 1px solid #bdcbe3;
+  border-radius: 10px;
+}
+
+#speech-language {
+  font: inherit;
+  background: #fff;
+  color: #354564;
+  border: 1px solid #d6dfee;
+  padding: 4px 6px;
+  border-radius: 7px;
+}
+#generation-elapsed {
+  font-size: 13px;
+  text-align: center;
+  color: #53647d;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+#message .secondary {
+  font-size: 13px;
+  padding: 6px 10px;
+  margin-top: 6px;
+}
+#worker-note {
+  text-wrap: balance;
+  padding: 0 8px;
+}
+#speech-note {
+  font-size: 13px;
+  color: #26459e;
+  background: #e7edff;
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-align: center;
+  margin: 10px auto 0;
+  text-wrap: balance;
+}
+@media (max-width: 500px) {
+  .input-options {
+    gap: 8px 12px;
+  }
+  #worker-note {
+    font-size: 12px;
+  }
+  #speech-language {
+    padding: 3px;
+  }
+}
+
+/* Keep the first controls in view while a transcript grows. */
+#editor {
+  padding-top: clamp(26px, 4.5vh, 55px);
+}
+#editor h1 {
+  margin-bottom: clamp(16px, 2.5vh, 24px);
+}
+.stage {
+  margin-top: clamp(22px, 3.8vh, 40px);
+}
+@media (max-width: 760px) {
+  #editor {
+    padding-top: 24px;
+  }
+  #editor h1 {
+    font-size: 27px;
+    margin-bottom: 16px;
+  }
+  #ideas {
+    gap: 5px;
+  }
+  .stage {
+    margin-top: 20px;
+  }
+  .input-options {
+    margin-top: 10px;
+  }
+  .intro:has(.listening) #ideas,
+  .intro:has(.listening) #examples,
+  .intro:has(.listening) .input-options {
+    display: none;
+  }
+  .intro:has(#generation-elapsed:not([hidden])) #ideas,
+  .intro:has(#generation-elapsed:not([hidden])) #examples {
+    display: none;
+  }
+  .intro:has(#generation-elapsed:not([hidden])) #worker-note {
+    display: none;
+  }
+}
+@media (max-width: 355px) {
+  #ideas button {
+    padding: 7px 8px;
+  }
+  #ideas svg {
+    display: none;
   }
 }

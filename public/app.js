@@ -6,6 +6,10 @@ import { plan } from './plan.js'
 import { createBook } from './book.js'
 import { valid } from './schema.js'
 import { button, el, createRenderer } from './widgets.js'
+import { createMachine, programLimit } from './program.js'
+import { synthesize } from './synthesis.js'
+import { answerExample } from './induce.js'
+import { createPrefill } from './prefill.js'
 import { icon } from './icons.js'
 
 const $ = (s) => document.querySelector(s)
@@ -25,9 +29,18 @@ const book = createBook({
     input.select()
   },
 })
-const session = createSession({ planner: book.planner, guard: book.guard })
+// Learn exact, successful standalone model requests only in this tab. Never
+// reuse an edit against a different base. A new explicit model call bypasses
+// this map. A personal recipe takes precedence over a model result.
+const generated = new Map()
+const cached = (text) => ($('#context').checked ? null : generated.get(text.trim().normalize()))
+const planner = (text, base) => book.planner(text, base) ?? cached(text) ?? null
+const interimPlanner = (text, base) =>
+  cached(text) ? planner(text, base) : book.interimPlanner(text, base)
+const session = createSession({ planner, interimPlanner, guard: book.guard })
 const lab = createLab()
 const input = $('#text')
+const early = createPrefill($('#early'))
 const examples = [
   ['timer', '집중 타이머', '25분 집중, 5분 휴식 타이머'],
   ['checklist', '체크리스트', '장보기 체크리스트에 우유, 달걀, 빵 넣어 줘'],
@@ -36,6 +49,44 @@ const examples = [
   ['tracker', '지출 기록', '지출 기록 만들어 줘'],
   ['calculator', '계산기', '주문 계산기: 단가 4500원 × 수량 12개 - 쿠폰 500원'],
 ]
+const ideas = [
+  [
+    'spark',
+    '유리 공방',
+    '유리 공방: 유리 24개로 시작해. 성형 버튼을 누르면 유리가 3 이상일 때만 유리를 3개 쓰고 고리가 1 늘어. 매출은 고리 곱하기 4500. 유리가 6 이하면 재료 보충 표시',
+  ],
+  ['tracker', '빛의 패턴', '빛의 패턴: 5행 9열 격자에서 누른 칸과 상하좌우를 반전해 줘'],
+  [
+    'wave',
+    '파도 관측',
+    '파도 관측: 높이 2, 관측 버튼을 누르면 높이를 기록에 추가하고 기록을 그래프로 보여 줘',
+  ],
+  [
+    'calculator',
+    '예시로 가르치기',
+    '증폭기: 가속 버튼을 누르면 세기가 1에서 3, 3에서 7, 7에서 15로 바뀌어.',
+  ],
+  [
+    'spark',
+    '거울 실험',
+    '거울 실험: 동쪽 27, 북쪽 38. 그림을 누르면 동쪽과 북쪽에 좌표를 저장해. 가로 동쪽 세로 북쪽에 반지름 6인 파란 원을 그려. 가로 100 빼기 동쪽 세로 북쪽에 반지름 6인 보라색 원을 그려.',
+  ],
+]
+let worker = false
+let followUp
+const reply = (value) => followUp && answerExample(followUp.text, followUp.question, value)
+const privacy = () =>
+  $('#ai').hidden
+    ? '현재 모델이 연결되지 않았습니다. 지원하는 문장과 직접 쓴 규칙은 브라우저 안에서 실행합니다.'
+    : (worker
+        ? '자유 요청을 제출하면 이 서버에서 실행되는 모델이 처리합니다. 별도 모델 API를 호출하지 않습니다.'
+        : 'AI로 생성을 누르면 요청을 설정된 모델 API로 보냅니다.') +
+      ' AI로 현재 앱 수정을 선택하면 이전 프로그램 정의도 보냅니다. 조작 중 입력한 메모나 동작 결과는 포함하지 않습니다. 이 탭에서는 AI가 새로 만든 최근 앱 20개까지 같은 요청으로 다시 열 수 있습니다.'
+function resize() {
+  if (CSS.supports('field-sizing', 'content')) return
+  input.style.height = 'auto'
+  input.style.height = Math.min(input.scrollHeight + 2, 176) + 'px'
+}
 let saved = { text: '', specs: [] }
 let current = [],
   history = [],
@@ -55,13 +106,17 @@ dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close()
 }
 dialog.addEventListener('close', () => {
-  if (!dialog.open) $('#body').replaceChildren()
+  if (!dialog.open) {
+    $('#body').replaceChildren()
+    dialog.classList.remove('source-open')
+  }
 })
 $('#help').onclick = () => {
   const personal = button('book', '내 레시피 편집', () => book.open(), 'secondary')
   const actions = el('div', 'row')
   actions.append(personal)
   modal('사용 가이드', actions, $('#guide').content.cloneNode(true))
+  $('#ai-privacy').textContent = privacy()
 }
 $('#history').onclick = () => {
   const entries = history.map((entry) =>
@@ -176,11 +231,20 @@ function message(text = '') {
 }
 function stop() {
   request?.abort()
-  if (request) $('#ai').textContent = 'AI로 생성'
+  if (request) {
+    clearInterval(request.progress)
+    $('#generation-elapsed').hidden = true
+    $('#ai').replaceChildren(icon('spark'), 'AI로 생성')
+    $('#context').disabled = false
+  }
   request = null
   const previous = speech
   speech = null
+  clearTimeout(previous?.genletTimer)
   previous?.abort()
+  $('#continuous').disabled = false
+  $('#prefill').disabled = false
+  $('#speech-language').disabled = false
   $('#prompt').classList.remove('listening')
   $('#mic').setAttribute('aria-pressed', false)
   message()
@@ -189,6 +253,15 @@ function paint(specs, start = performance.now(), measure = true) {
   render(specs, session.state.committed)
   current = specs
   $('#empty').hidden = specs.length !== 0
+  const pg = specs.find((s) => s.type === 'program')
+  $('#context-option').hidden = $('#ai').hidden || !saved.specs.some((s) => s.type === 'program')
+  $('#route').hidden = !pg
+  if (pg)
+    $('#route').textContent = /^section (?:예시에서 추정한 식|Inferred from examples)/m.test(
+      pg.source
+    )
+      ? '예시에서 추정 · 다른 값도 확인하세요'
+      : '내 규칙'
   const ledger = specs.find((s) => s.type === 'tracker')
   const canLink = ledger?.fields.some(
     (f) => f.label === '금액' && f.kind === 'number' && (!f.unit || f.unit === '원')
@@ -203,8 +276,22 @@ function paint(specs, start = performance.now(), measure = true) {
           : specs.some((s) => s.type === 'timer')
             ? '10분으로 바꿔 줘'
             : '10분 타이머도 추가해 줘'
-  $('#follow').replaceChildren('“' + add + '”', icon('enter'))
-  $('#follow').onclick = () => execute(add, plan(add, current))
+  const first = pg?.source.match(/^num (\S+)\s*=/m)?.[1]
+  const xy = pg?.source.match(/^draw 그림 = .+ => (\S+) = px; (\S+) = py$/m)
+  const mirror = xy
+    ? '가로 ' + xy[1] + ' 세로 100 빼기 ' + xy[2] + '에 반지름 4인 주황색 원을 그려'
+    : null
+  const suggestion =
+    mirror && !pg.source.includes('"orange"')
+      ? mirror
+      : first && !pg.source.includes('button 보충 ')
+        ? '보충 버튼을 누르면 ' + first + ' 6 증가'
+        : add
+  $('#follow').replaceChildren('“' + suggestion + '”', icon('enter'))
+  $('#follow').onclick = () => execute(suggestion, plan(suggestion, current))
+  for (const [i, b] of [...document.querySelectorAll('#ideas button[data-idea]')].entries()) {
+    b.setAttribute('aria-pressed', input.value === ideas[i][2])
+  }
   $('#tip').hidden = !specs.length
   for (const [i, b] of [...$('#examples').children].entries()) {
     const type = examples[i][0] === 'coins' ? 'split' : examples[i][0]
@@ -222,35 +309,136 @@ function paint(specs, start = performance.now(), measure = true) {
   )
 }
 function remember(text, specs) {
+  followUp = null
   draft = false
   saved = { text, specs }
+  $('#context').checked = false
+  $('#context-option').hidden = $('#ai').hidden || !specs.some((s) => s.type === 'program')
   history = [saved, ...history.filter((h) => h.text !== text)].slice(0, 20)
 }
 function execute(text, specs) {
+  followUp = null
   const start = performance.now()
   stop()
+  early.clear()
   input.value = text
-  paint(session.replace(specs ?? plan(text, [])).visible, start)
+  resize()
+  const next = specs ?? plan(text, [])
+  if (!next) {
+    session.cancel()
+    draft = true
+    message('아직 이 문장을 해석하지 못했어요. 동작 규칙을 확인해 주세요.')
+    return
+  }
+  paint(session.replace(next).visible, start)
   remember(text, current)
 }
 function restore() {
+  followUp = null
   stop()
+  early.clear()
   session.cancel()
   input.value = saved.text
+  resize()
   draft = false
   paint(saved.specs)
 }
-function update(commit = false) {
+function showQuestion(start) {
+  paint([{ type: 'program', source: followUp.source }], start, false)
+  $('#tip').hidden = true
+  $('#route').textContent = '예시를 더 기다리는 중'
+}
+function askAgain(start) {
+  early.clear()
+  session.cancel()
+  draft = true
+  showQuestion(start)
+  message(followUp.message + ' ')
+  $('#message').append(button(null, '질문 취소', restore, 'cancel-question'))
+  input.select()
+}
+function update(commit = false, prefetched = false) {
   const start = performance.now()
-  const text = input.value.trim()
+  const extended = reply(input.value)
+  const prompt = followUp?.message
+  // A misheard answer stays in this question. It cannot accidentally
+  // trigger an automatic model request, even with the worker enabled.
+  if (prompt && commit && !extended && !planner(input.value, saved.specs)) return askAgain(start)
+  if (commit) {
+    if (extended) input.value = extended
+    followUp = null
+  }
+  resize()
+  const text = extended || input.value.trim()
   const turn = session.active || session.begin({ policy: 'eager' })
   const result = commit ? turn.commit(text) : turn.preview(text)
   draft = true
-  paint(result.visible, start, result.phase === 'committed' || result.phase === 'preview')
+  const pending = result.phase === 'waiting' || result.phase === 'unrecognized'
+  if (followUp && !extended && pending) showQuestion(start)
+  else paint(result.visible, start, result.phase === 'committed' || result.phase === 'preview')
+  if (prompt && !commit && !speech && !extended) message(prompt)
+  if (pending && !$('#ai').hidden && !$('#context').checked) early.offer(text)
+  else if (!pending && result.visible.some((s) => s.type === 'program'))
+    early.transfer($('#surface'), commit)
+  else early.clear()
+  const repeat = cached(text)
+  if (repeat && repeat[0].source === result.visible[0]?.source) {
+    $('#route').textContent = '이 탭에서 다시 열기'
+    message('같은 요청으로 만든 앱을 바로 열었습니다. AI로 생성을 누르면 새로 만듭니다.')
+  }
   if (result.phase === 'unrecognized') {
-    message('이 요청은 로컬 규칙으로 해석하지 못했어요. 가이드의 예시를 확인해 주세요.')
+    const rejected = synthesize(text, saved.specs.find((v) => v.type === 'program')?.source)
+    if (rejected?.needsExamples && !$('#context').checked) {
+      if (rejected.question) {
+        const { action, names, values } = rejected.question
+        followUp = {
+          text,
+          question: rejected.question,
+          message: rejected.needsExamples,
+          // Show the exact counterfactual as a read-only reference. The
+          // demonstration's original input state may be quite different.
+          source: [
+            'app ' + action + ' 버튼을 누르기 전',
+            ...names.map((n, i) => 'show ' + n + ' = ' + values[i]),
+          ].join('\n'),
+        }
+        return askAgain(start)
+      }
+      message(rejected.needsExamples)
+      return
+    }
+    if (worker && text) {
+      startModel(prefetched)
+      return
+    }
+    const missing = rejected?.unparsed?.[0]
+    const detail = missing
+      ? '“' + missing.slice(0, 48) + '” 부분을 이해하지 못했어요. '
+      : '아직 이 문장을 해석하지 못했어요. '
+    message(
+      detail +
+        ($('#ai').hidden
+          ? '어떤 값을 언제 바꿀지 알려 주거나 규칙을 편집해 보세요.'
+          : 'AI로 생성을 눌러 더 자유로운 표현을 시도하세요.')
+    )
   } else if (commit) remember(text, result.visible)
 }
+for (const [name, label, example] of ideas) {
+  const chip = button(name, label, () => execute(example), 'secondary')
+  chip.dataset.idea = label
+  $('#other').before(chip)
+}
+$('#other').onclick = () => {
+  $('#examples').hidden = !$('#examples').hidden
+  $('#other').setAttribute('aria-expanded', String(!$('#examples').hidden))
+}
+input.onkeydown = (e) => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+    e.preventDefault()
+    $('#prompt').requestSubmit()
+  }
+}
+window.addEventListener('resize', resize)
 for (const [name, label, text] of examples) {
   $('#examples').append(button(name, label, () => execute(text), name))
 }
@@ -279,10 +467,53 @@ document.addEventListener('keydown', (e) => {
 })
 
 const localVoice = document.documentElement.hasAttribute('data-local-voice')
+const language = $('#speech-language')
+language.onchange = () => {
+  $('#speech-note').hidden = language.value !== 'server'
+}
+function addSpeechProvider(speech) {
+  if (!speech || localVoice || !['ko', 'en'].includes(speech.language)) return
+  const script = document.createElement('script')
+  script.src = new URL('local.js', document.baseURI).href
+  script.onload = () => {
+    const label = speech.language === 'ko' ? '한국어' : 'English'
+    language.add(new Option('서버 ' + label + ' · 음성 전송', 'server'))
+  }
+  document.head.append(script)
+}
+$('#speech-option').hidden = localVoice
 if (localVoice) $('#status').lastChild.textContent = '기기 내 음성'
 window.addEventListener('pagehide', () => {
   if (speech || request) restore()
 })
+
+// Send at most one stable word prefix per recording, only with explicit
+// opt-in to a resident worker. A provider API never sees this route.
+function maybePrepare(rec, text) {
+  if (
+    followUp ||
+    !worker ||
+    $('#prefill-option').hidden ||
+    !$('#prefill').checked ||
+    $('#context').checked ||
+    rec.prefetched
+  )
+    return
+  const words = text.trim().split(/\s+/)
+  const old = rec.words ?? []
+  rec.words = words
+  let end = 0
+  while (end < old.length && old[end] === words[end]) end++
+  if (end < 4) return
+  const partial = words.slice(0, end).join(' ')
+  if (partial.length < 12 || partial.length > 256 || planner(partial, saved.specs)) return
+  rec.prefetched = true
+  fetch('./prepare', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: partial }),
+  }).catch(() => {})
+}
 
 $('#mic').onclick = () => {
   if (speech) {
@@ -290,30 +521,69 @@ $('#mic').onclick = () => {
     return
   }
   stop()
-  const API = localVoice
-    ? window.GenletLocalSpeech
-    : window.SpeechRecognition || window.webkitSpeechRecognition
+  const hosted = language.value === 'server'
+  const API =
+    localVoice || hosted
+      ? window.GenletLocalSpeech
+      : window.SpeechRecognition || window.webkitSpeechRecognition
   if (!API)
     return message(
       '이 브라우저는 음성 인식을 지원하지 않아요. 키보드로 입력하거나 Chrome에서 열어 주세요.'
     )
   session.begin({ policy: 'guarded' })
+  early.clear()
   paint(saved.specs, performance.now(), false)
   const rec = new API()
-  rec.lang = 'ko-KR'
+  if (hosted) rec.hosted = true
+  else rec.lang = language.value
+  $('#speech-language').disabled = true
   rec.interimResults = true
+  rec.continuous = $('#continuous').checked
+  $('#continuous').disabled = true
+  $('#prefill').disabled = true
+  let heard = false,
+    finalText = ''
+  const readyMessage = rec.continuous
+    ? '이어서 말하세요. 마이크를 다시 누르면 끝납니다. 최대 20초.'
+    : '듣고 있어요.'
+  const listen = () => {
+    if (speech !== rec) return
+    if (rec.continuous)
+      rec.genletTimer = setTimeout(() => {
+        if (speech === rec) rec.stop()
+      }, 20_000)
+    message(
+      (followUp?.message ?? readyMessage) +
+        (hosted
+          ? ' 선택한 서버로 음성을 전송 중입니다.'
+          : localVoice
+            ? ' 이 기기에서만 처리합니다.'
+            : ' 브라우저의 인식 서비스로 음성이 전송될 수 있어요.')
+    )
+  }
+  rec.onstart = listen
   speech = rec
   rec.onresult = (e) => {
     if (speech !== rec) return
     const results = Array.from(e.results)
     input.value = results
       .map((r) => r[0].transcript)
-      .join(' ')
+      .join(rec.continuous ? '. ' : ' ')
       .trim()
-    if (results.length && results.every((r) => r.isFinal)) {
+    heard = Boolean(input.value)
+    finalText = results
+      .filter((r) => r.isFinal)
+      .map((r) => r[0].transcript)
+      .join('. ')
+      .trim()
+    resize()
+    if (!rec.continuous && results.length && results.every((r) => r.isFinal)) {
       stop()
-      update(true)
-    } else update()
+      update(true, rec.prefetched)
+    } else {
+      update()
+      maybePrepare(rec, input.value)
+    }
   }
   rec.onerror = (e) => {
     if (speech !== rec) return
@@ -325,14 +595,25 @@ $('#mic').onclick = () => {
     )
   }
   rec.onend = () => {
-    if (speech === rec) restore()
+    if (speech !== rec) return
+    if (rec.continuous && heard && finalText) {
+      input.value = finalText
+      stop()
+      update(true, rec.prefetched)
+    } else restore()
   }
   $('#prompt').classList.add('listening')
   $('#mic').setAttribute('aria-pressed', true)
-  if (localVoice) {
-    message('기기 내 음성 인식을 준비 중이에요.')
-    rec.onstart = () => {
-      if (speech === rec) message('듣고 있어요. 이 기기에서만 음성을 처리해요.')
+  if (localVoice || hosted) {
+    message(hosted ? '서버 음성 인식을 준비 중이에요.' : '기기 내 음성 인식을 준비 중이에요.')
+    rec.accept = (text) => Boolean(reply(text) || planner(text, saved.specs))
+    rec.onrefine = () => {
+      if (speech === rec)
+        message(
+          '녹음은 끝났어요. ' +
+            (hosted ? '서버' : '이 기기') +
+            '에서 한 번 더 인식하고 있습니다. Esc로 취소할 수 있어요.'
+        )
     }
   } else message('듣고 있어요. 음성은 브라우저의 인식 서비스로 전송될 수 있어요.')
   try {
@@ -346,12 +627,22 @@ $('#mic').onclick = () => {
 if (location.protocol !== 'file:' && !document.querySelector('[data-static]'))
   fetch('./config')
     .then((r) => r.json())
-    .then(({ ai }) => {
+    .then(({ ai, worker: local, prefill, speech }) => {
+      addSpeechProvider(speech)
+      worker = !!local
       $('#ai').hidden = !ai
-      if (ai) $('#status').lastChild.textContent = 'AI 사용 가능'
+      $('#context-option').hidden = !ai || !saved.specs.some((s) => s.type === 'program')
+      if (ai) $('#status').lastChild.textContent = worker ? '서버 AI 연결' : 'AI 사용 가능'
+      if (worker) {
+        $('#prefill-option').hidden = !prefill
+        $('#ai').title = privacy()
+        $('#worker-note').hidden = false
+      }
     })
     .catch(() => {})
-$('#ai').onclick = async () => {
+$('#ai').onclick = () => startModel()
+async function startModel(prefetched = false) {
+  followUp = null
   if (request) return restore()
   const text = input.value.trim()
   if (!text) return message('요청을 입력해 주세요.')
@@ -359,15 +650,32 @@ $('#ai').onclick = async () => {
   const turn = session.begin()
   paint(saved.specs, performance.now(), false)
   const controller = new AbortController()
+  const editing = $('#context').checked
+  if (editing) early.clear()
+  else early.offer(text)
   request = controller
+  $('#context').disabled = true
   $('#ai').textContent = '생성 취소'
-  message('모델이 앱을 구성하고 있어요.')
+  message('동작을 작성하고 있어요. 완성된 부분부터 사용할 수 있습니다.')
   const start = performance.now()
+  const clock = $('#generation-elapsed')
+  clock.textContent = '0초 경과'
+  clock.hidden = false
+  controller.progress = setInterval(() => {
+    clock.textContent = Math.floor((performance.now() - start) / 1000) + '초 경과'
+  }, 1000)
+  let first = true
+  let checkedPrefix
   try {
     const res = await fetch('./generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, previous: saved.specs }),
+      body: JSON.stringify({
+        text,
+        previous: editing ? saved.specs.filter((s) => s.type === 'program') : [],
+        mode: 'program',
+        ...(worker && prefetched && !editing ? { reuse: true } : {}),
+      }),
       signal: controller.signal,
     })
     if (!res.ok) throw new Error()
@@ -385,22 +693,57 @@ $('#ai').onclick = async () => {
           done = true
           continue
         }
+        if (packet.spec?.type === 'program' && specs[0]?.type === 'program') {
+          if (!packet.spec.source?.startsWith(specs[0].source + '\n')) throw new Error()
+          specs.length = 0
+        }
         specs.push(packet.spec)
         if (!valid(specs)) throw new Error()
-        paint(turn.stage(specs).visible, start, specs.length === 1)
+        paint(turn.stage(specs).visible, start, first)
+        if (packet.spec.type === 'program') {
+          checkedPrefix = packet.spec.source
+          early.transfer($('#surface'))
+          $('#route').textContent = 'AI · 작성 중'
+          message(
+            '작성 중 · ' + packet.spec.source.split('\n').length + '줄 · 지금도 조작할 수 있어요.'
+          )
+        }
+        first = false
       }
     }
     if (request !== controller) return
     if (!done || !specs.length || pending) throw new Error()
     remember(text, turn.finish(specs).visible)
+    render(saved.specs, saved.specs)
     stop()
+    if (specs[0]?.type === 'program') {
+      early.transfer($('#surface'), true)
+      if (!editing && specs.length === 1) {
+        const key = text.normalize()
+        generated.delete(key)
+        generated.set(key, saved.specs)
+        if (generated.size > 20) generated.delete(generated.keys().next().value)
+      }
+      $('#route').textContent = 'AI 생성'
+      message(
+        '전체 생성 ' +
+          ((performance.now() - start) / 1000).toFixed(1) +
+          '초 · 사용 전에 규칙과 계산 결과를 확인하세요.'
+      )
+    } else early.clear()
   } catch {
     if (request !== controller) return
     stop()
     turn.cancel()
     draft = true
     paint(saved.specs)
-    message('생성에 실패해 직전 구성으로 돌아갔어요. 모델 설정과 연결을 확인해 주세요.')
+    message(
+      '완전한 프로그램을 받지 못해 이전 화면으로 돌아왔어요. 값과 동작을 나눠서 다시 설명해 보세요.'
+    )
+    if (checkedPrefix) {
+      const open = button('code', '미완성 초안 검토', () => editRule(checkedPrefix), 'secondary')
+      $('#message').append(' ', open)
+    }
   }
 }
 function navigate() {
@@ -414,6 +757,7 @@ function navigate() {
   $('#editor').hidden = showLab
   $('#lab').hidden = !showLab
   if (showLab) $('#back').focus({ preventScroll: true })
+  if (!showLab) resize()
   window.scrollTo(0, 0)
 }
 $('#lab-link').onclick = () => {
@@ -437,7 +781,139 @@ function boot() {
       return
     }
   }
-  execute(examples[0][2])
+  execute(ideas[0][2])
   if (location.hash === '#lab') navigate()
 }
 boot()
+
+// The editor uses an independent renderer. Trying a new rule cannot mutate
+// the running app or record a history item before Apply.
+$('#edit-rule').onclick = () => editRule()
+function editRule(recovered) {
+  if (speech || request) restore()
+  const program = current.find((s) => s.type === 'program')
+  const example = [
+    'app 점 찍기',
+    'state dots = []',
+    'draw 종이 = dots => dots = append(dots, ["dot",px,py,3,"teal"])',
+    'show 개수 = len(dots)',
+    'button 비우기 => dots = []',
+  ].join('\n')
+  const editor = el('textarea', 'source')
+  editor.setAttribute('aria-label', '실행 규칙')
+  editor.maxLength = programLimit
+  editor.spellcheck = false
+  editor.value = recovered ?? program?.source ?? example
+  const box = el('div', 'source-grid')
+  const panel = el('div', 'source-form')
+  const output = el('div', 'source-view')
+  const preview = createRenderer(output, { language: 'ko' })
+  const feedback = el('p', 'recipe-error')
+  feedback.setAttribute('role', 'status')
+  const submit = button(
+    'arrow',
+    '앱에 적용',
+    () => {
+      const source = editor.value.trim()
+      if (!check()) return
+      const next = { type: 'program', source }
+      const specs = program && !recovered ? current.map((v) => (v === program ? next : v)) : [next]
+      dialog.close()
+      execute(source.split('\n')[0].slice(4).trim() + ' · 직접 편집', specs)
+    },
+    'primary'
+  )
+  const demo = button(
+    'spark',
+    '그리기 예시',
+    () => {
+      editor.value = example
+      check()
+      editor.focus()
+    },
+    'secondary'
+  )
+  const original = button(
+    'reset',
+    '원본',
+    () => {
+      editor.value = recovered ?? program?.source ?? example
+      check()
+    },
+    'secondary'
+  )
+  const copy = button(
+    null,
+    '복사',
+    async () => {
+      try {
+        await navigator.clipboard.writeText(editor.value)
+        copy.textContent = '복사 완료'
+      } catch {
+        editor.focus()
+        editor.select()
+      }
+    },
+    'secondary'
+  )
+  const actions = el('div', 'row')
+  actions.append(submit, copy, original, demo)
+  const explain = el(
+    'p',
+    null,
+    '값과 조건을 바꿔 보고 미리보기에서 직접 눌러 보세요. 미리보기에서 입력한 데이터는 적용되지 않습니다.'
+  )
+  panel.append(editor, feedback, actions)
+  box.append(panel, output)
+  const details = el('details', 'pg-hints')
+  details.append(
+    el('summary', null, '규칙 쓰는 법'),
+    el(
+      'p',
+      null,
+      'app으로 이름을 적고, num이나 text로 입력란을 만듭니다. state는 숨은 값, let은 다시 계산할 식입니다. 버튼을 누르면 => 뒤의 동작을 왼쪽부터 차례로 실행합니다.'
+    )
+  )
+  details.append(
+    el(
+      'pre',
+      null,
+      [
+        'app 나의 실험',
+        'slider 폭 = 5, 1, 10',
+        'state 기록 = []',
+        'show 넓이 = 폭 * 폭',
+        'button 저장 if 폭 > 0 => 기록 = append(기록, 폭 * 폭)',
+        'chart 변화 = 기록',
+        'list 기록 = 기록 => 기록 = remove(기록, i)',
+      ].join('\n')
+    )
+  )
+  function check() {
+    const source = editor.value.trim()
+    copy.textContent = '복사'
+    try {
+      createMachine(source)
+      preview.render([{ type: 'program', source }])
+      feedback.textContent = ''
+      submit.disabled = false
+      return true
+    } catch (error) {
+      const line = error.message.match(/at line (\d+)/)?.[1]
+      feedback.textContent =
+        (line ? line + '번째 줄을 확인하세요. ' : '제목, 이름, 계산 범위를 확인하세요. ') +
+        '유효한 마지막 화면만 표시됩니다.'
+      submit.disabled = true
+      return false
+    }
+  }
+  editor.oninput = check
+  dialog.classList.add('source-open')
+  dialog.addEventListener('close', () => preview.destroy(), { once: true })
+  if (recovered)
+    explain.textContent =
+      '생성이 중단된 지점까지 검증을 통과한 규칙입니다. 빠진 조건이나 잘못된 계산이 있을 수 있어요. 검토 후 적용하면 새 앱을 엽니다.'
+  modal(recovered ? '미완성 초안 검토' : '동작 규칙 편집', explain, box, details)
+  check()
+  editor.focus()
+}

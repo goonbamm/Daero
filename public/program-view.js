@@ -1,0 +1,270 @@
+import { createMachine } from './program.js'
+
+// This is the only boundary between programs and the DOM. The interpreter
+// returns data. It cannot supply HTML, tag names, styles, URLs or listeners.
+const ns = 'http://www.w3.org/2000/svg'
+const shapeFields = {
+  dot: ['circle', 'cx', 'cy', 'r'],
+  line: ['line', 'x1', 'y1', 'x2', 'y2'],
+  box: ['rect', 'x', 'y', 'width', 'height'],
+  text: ['text', 'x', 'y'],
+}
+const ink = {
+  blue: '#3659ED',
+  teal: '#007E70',
+  red: '#D33C47',
+  gold: '#E7A72A',
+  pink: '#D94487',
+  green: '#15834B',
+  purple: '#7646CC',
+  gray: '#ADB6CA',
+  white: '#FFFFFF',
+  black: '#20263D',
+  orange: '#DE680A',
+}
+function draw(svg, shapes) {
+  const nodes = shapes.map(([kind, ...args]) => {
+    const [tag, ...fields] = shapeFields[kind]
+    const node = document.createElementNS(ns, tag)
+    for (const [i, name] of fields.entries()) {
+      const value = ['r', 'height', 'width'].includes(name) ? Math.max(0, args[i]) : args[i]
+      node.setAttribute(name, value)
+    }
+    const color = args.at(-1).toLowerCase()
+    node.setAttribute(kind === 'line' ? 'stroke' : 'fill', ink[color] ?? color)
+    if (kind === 'text') {
+      node.textContent = args[2]
+      node.setAttribute('font-size', '5')
+    }
+    return node
+  })
+  svg.replaceChildren(...nodes)
+}
+
+const formats = new Map()
+export function programView(node, spec, ko, previous) {
+  let machine,
+    resetForEdit = false
+  try {
+    machine = previous?.fork(spec.source) ?? createMachine(spec.source)
+  } catch {
+    machine = createMachine(spec.source)
+    resetForEdit = true
+  }
+  const language = ko ? 'ko-KR' : 'en-US'
+  if (!formats.has(language))
+    formats.set(language, new Intl.NumberFormat(language, { maximumFractionDigits: 8 }))
+  const fmt = formats.get(language)
+  function display(v) {
+    if (Array.isArray(v)) return v.map(display).join(' · ')
+    if (typeof v === 'number') return fmt.format(v)
+    if (typeof v === 'boolean') return v ? (ko ? '예' : 'Yes') : ko ? '아니요' : 'No'
+    return v
+  }
+  function el(tag, cls, text) {
+    const n = document.createElement(tag)
+    if (cls) n.className = cls
+    if (text != null) n.textContent = text
+    if (tag === 'button') n.type = 'button'
+    return n
+  }
+  const issue = el('p', 'pg-error')
+  issue.setAttribute('role', 'status')
+  issue.hidden = true
+  const head = el('div', 'pg-heading')
+  const heading = el('h2', '', machine.title)
+  const undo = el('button', 'pg-back', ko ? '실행 취소' : 'Undo')
+  const reset = el('button', 'pg-back', ko ? '초기화' : 'Reset')
+  head.append(heading, undo, reset)
+  node.append(head, issue)
+  const refresh = []
+  function change(action, input) {
+    try {
+      action()
+      issue.hidden = true
+      input?.removeAttribute('aria-invalid')
+      undo.disabled = !machine.canUndo
+      for (const update of refresh) update(input)
+    } catch {
+      input?.setAttribute('aria-invalid', 'true')
+      issue.textContent = ko
+        ? '값 또는 계산 범위를 확인하세요. 마지막 결과를 유지합니다.'
+        : 'Check the value or calculation limits. The last result is unchanged.'
+      issue.hidden = false
+    }
+  }
+  undo.onclick = () => change(machine.undo)
+  reset.onclick = () => change(machine.reset)
+
+  function field(v, container) {
+    const label = el('label', 'pg-input')
+    const title = el('span', '', v.label)
+    const box = el(v.kind === 'choice' ? 'select' : 'input')
+    box.setAttribute('aria-label', v.label)
+    if (v.kind === 'choice') {
+      for (const value of v.options) box.append(el('option', '', value))
+    } else {
+      box.type = { num: 'number', text: 'text', slider: 'range', check: 'checkbox' }[v.kind]
+      if (v.kind === 'text') box.maxLength = 512
+      if (v.kind === 'num') box.step = 'any'
+      if (v.kind === 'slider') Object.assign(box, { min: v.lo, max: v.hi, step: v.step })
+    }
+    const update = (focused) => {
+      const value = machine.view[v.id].value
+      if (v.kind === 'slider') title.textContent = v.label + ' · ' + display(value)
+      if (box === focused) return
+      if (v.kind === 'check') box.checked = value
+      else if (box.value !== String(value)) box.value = value
+      box.removeAttribute('aria-invalid')
+    }
+    box.oninput = () => {
+      const next =
+        v.kind === 'check'
+          ? box.checked
+          : ['slider', 'num'].includes(v.kind)
+            ? box.valueAsNumber
+            : box.value
+      change(() => machine.set(v.label, next), box)
+    }
+    box.onblur = () => {
+      if (box.hasAttribute('aria-invalid')) update()
+    }
+    label.append(title, box)
+    container.append(label)
+    return update
+  }
+
+  let group, last
+  for (const v of machine.view) {
+    const { kind, id, label } = v
+    const part = () => machine.view[id]
+    const layout = {
+      num: 'inputs',
+      text: 'inputs',
+      check: 'inputs',
+      choice: 'inputs',
+      slider: 'inputs',
+      button: 'actions',
+      show: 'outputs',
+      meter: 'outputs',
+    }[kind]
+    if (!layout || layout !== last) {
+      group = el('div', 'pg-' + (layout || 'block'))
+      node.append(group)
+    }
+    last = layout
+    if (layout === 'inputs') refresh.push(field(v, group))
+    else if (kind === 'section') group.append(el('h3', 'pg-section', label))
+    else if (kind === 'button') {
+      const b = el('button', 'primary', label)
+      group.append(b)
+      b.onclick = () => change(() => machine.press(id))
+      refresh.push(() => {
+        b.disabled = part().enabled === false
+      })
+    } else if (kind === 'show' || kind === 'meter') {
+      const card = el('div', 'pg-value')
+      const out = el('output')
+      out.setAttribute('aria-label', label)
+      card.append(el('span', '', label), out)
+      const bar = el('progress')
+      if (kind === 'meter') {
+        bar.max = 1
+        bar.setAttribute('aria-label', label)
+        card.append(bar)
+      }
+      group.append(card)
+      refresh.push(() => {
+        const value = part().value
+        if (kind === 'meter') {
+          out.value = display(Math.round(value * 1000) / 10) + '%'
+          bar.value = value
+        } else out.value = display(value)
+      })
+    } else if (kind === 'alert') {
+      const block = group
+      const notice = el('p', 'pg-alert')
+      notice.setAttribute('role', 'status')
+      group.append(notice)
+      refresh.push(() => {
+        notice.hidden = block.hidden = !part().enabled
+        notice.textContent = notice.hidden ? '' : display(part().value)
+      })
+    } else {
+      group.append(el('div', 'pg-caption', label))
+      if (kind === 'draw') {
+        const svg = document.createElementNS(ns, 'svg')
+        svg.setAttribute('class', 'pg-drawing')
+        svg.setAttribute('viewBox', '0 0 100 100')
+        svg.setAttribute('role', 'img')
+        svg.setAttribute('aria-label', label)
+        if (v.interactive) {
+          const target = el('button', 'pg-canvas')
+          target.setAttribute('aria-label', label)
+          target.onclick = (e) => {
+            const r = svg.getBoundingClientRect()
+            const axis = (delta, max) =>
+              e.detail ? Math.max(0, Math.min(100, Math.round((delta * 100) / max))) : 50
+            change(() =>
+              machine.press(id, axis(e.clientX - r.x, r.width), axis(e.clientY - r.y, r.height))
+            )
+          }
+          target.append(svg)
+          group.append(target)
+        } else group.append(svg)
+        refresh.push(() => draw(svg, part().value))
+        continue
+      }
+      const table = el('div', 'pg-' + kind)
+      if (v.cols) {
+        table.style.gridTemplateColumns = 'repeat(' + v.cols + ',minmax(0,1fr))'
+        table.style.maxWidth = Math.min(540, v.cols * 112) + 'px'
+      }
+      group.append(table)
+      const empty = el('p', 'pg-empty', ko ? '아직 항목이 없어요.' : 'No entries yet.')
+      group.append(empty)
+      refresh.push(() => {
+        const values = part().value
+        // Size the whole grid once. The cells don't need intrinsic text
+        // measurements, even on a grid with hundreds of buttons.
+        if (v.cols && values.length)
+          table.style.aspectRatio = v.cols + ' / ' + Math.ceil(values.length / v.cols)
+        const max = kind === 'chart' ? Math.max(1, ...values.map(Math.abs)) : 0
+        empty.hidden = values.length > 0
+        table.hidden = !values.length
+        while (table.children.length > values.length) table.lastChild.remove()
+        values.forEach((value, index) => {
+          let cell = table.children[index]
+          if (!cell) {
+            cell = el(v.interactive ? 'button' : 'div', 'pg-cell')
+            if (v.interactive) cell.onclick = () => change(() => machine.press(id, index))
+            table.append(cell)
+          }
+          const text = display(value)
+          if (kind === 'chart') {
+            const col = el('span')
+            col.style.height = (Math.abs(value) * 100) / max + '%'
+            cell.replaceChildren(col)
+            cell.title = String(index + 1) + ' · ' + text
+            cell.setAttribute('aria-label', cell.title)
+          } else {
+            cell.textContent = text
+            if (kind === 'grid') {
+              cell.classList.toggle('filled', Boolean(value) && value !== '·' && value !== '□')
+              cell.setAttribute('aria-label', label + ' ' + (index + 1) + ' · ' + text)
+            }
+            cell.title = text
+          }
+        })
+      })
+    }
+  }
+  change(() => {})
+  if (resetForEdit) {
+    issue.hidden = false
+    issue.textContent = ko
+      ? '기존 값으로 새 규칙을 계산할 수 없어 초기값으로 표시합니다.'
+      : 'The new rule cannot use the old values. Showing initial values.'
+  }
+  return { machine }
+}

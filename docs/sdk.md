@@ -2,6 +2,48 @@
 
 ES modules, no runtime dependencies. The root entry point is headless. The optional browser entry needs a DOM. TypeScript declarations ship with both. With a checkout use relative paths to `public/index.js`, `public/browser.js` and `public/widgets.css`. In a bundler install `github:goonbamm/realtime-genapp`.
 
+## Generate behavior
+
+```js
+import { anticipate, synthesize, inferRule, createMachine, isProgram } from 'realtime-genapp'
+
+const draft = synthesize('Press Pulse to change spark from 1 to 3, 3 to 7, 7 to 15')
+if (draft?.complete && isProgram(draft.source)) {
+  const m = createMachine(draft.source)
+  m.press('Pulse')
+  console.log(m.read('spark')) // 3
+  const next = m.fork(draft.source + '\nbutton Invert => spark *= -1')
+  next.press('Invert')
+  console.log(next.read('spark'), m.read('spark')) // -3 3
+  next.undo()
+}
+console.log(inferRule(['x'], [[0, 1], [1, 4], [2, 7]])) // x * 3 + 1
+console.log(anticipate('Enter height and width. Show a design.')) // ['height', 'width']
+```
+
+`synthesize(text, previousSource?)` returns `null` when no program intent is detected. An incomplete result has `complete: false` with `unparsed` clauses. It can carry a valid `source` prefix for previews. The optional `inferred` field contains the arithmetic hypothesis obtained from input-output examples. `anticipate(text)` extracts up to four names of provisional inputs. A name is not a program. Keep typed values local and require a compatible control before moving them.
+
+`isProgram(value)` accepts a string only after compilation and a successful initial calculation. `createMachine(source)` throws on mistakes. Its immutable `view` array contains the visible parts and their IDs, values, labels, guard states and input options. `set(name,value)` accepts values for user inputs only. `press(labelOrId, indexOrX?, y?)` handles buttons, rows, cells and coordinates. A disabled button returns false. Invalid writes throw with no partial mutation. `read(name)` returns an immutable value. There is no browser dependency.
+
+`fork(newSource)` carries compatible values only for the same title and unchanged declarations. It can throw if an old value breaks a new calculation. The playground shows a warning and starts from the new defaults in that case. Undo is bounded, and entries invalid under a new rule are skipped. See the [program reference](program.md) for the full language and limits.
+
+## Learn simultaneous updates
+
+`inferEvolution(names, frames, extra?)` fits the next values of two or three fields from a sequence. It returns one expression per field or `null` when the observations do not establish a unique supported update. Every expression reads the same old values. Each optional extra example is a separate `[before, after]` pair. To answer an underdetermined request through text, use the returned question with `answerExample`.
+
+```js
+import { answerExample, inferEvolution, synthesize } from 'realtime-genapp'
+const sequence = [[2,3], [3,5], [5,8], [8,13], [13,21]]
+console.log(inferEvolution(['x','y'],sequence)) // ['y', 'x + y']
+const text = 'Press Rise to change seed and stem from 1 1 to 2 2 to 3 3 to 4 4 to 5 5'
+const result = synthesize(text)
+if (result?.question) {
+  console.log(result.needsExamples, result.question.values) // asks about [1, 0]
+  const next = answerExample(text, result.question, '2 and 1')
+  if (next) console.log(synthesize(next)?.inferred)
+}
+```
+
 ## Feed a turn
 
 ```js
@@ -93,10 +135,11 @@ This example expects a trusted transport that frames complete lines, bounds the 
 
 ## Records and limits
 
-Order is display order. At most one instance per type, seven total. Every prefix must form a valid app. Unknown keys are rejected. Integers are base ten. String lengths are measured in JavaScript UTF-16 code units.
+Order is display order. One program can share a surface with up to seven catalog records. Each record type can occur once. A program can have many fields, displays and actions within its source limits. Every prefix must form a valid app. Unknown keys are rejected. Integers are base ten. String lengths are measured in JavaScript UTF-16 code units.
 
 | Long form | Compact equivalent | Limits |
 | --- | --- | --- |
+| `{"type":"program","source":"app Echo\nnum n = 2\nshow Out = n * 4"}` | `["program","app Echo\nnum n = 2\nshow Out = n * 4"]` | 6,144 units and 80 lines. [Syntax](program.md) |
 | `{"type":"timer","seconds":600,"rest":300}` | `["timer",600,300]` | Both 1–5,999 seconds |
 | `{"type":"checklist","items":["A","B"]}` | `["checklist",["A","B"]]` | 0–20 items of 1–80 characters |
 | `{"type":"notes"}` | `["notes"]` | Text stays in the viewer |
@@ -105,7 +148,9 @@ Order is display order. At most one instance per type, seven total. Every prefix
 | `{"type":"split","amount":{"sum":"Cost"},"people":4}` | `["split",{"sum":"Cost"},4]` | A prior tracker number column with unit KRW, 원 or no unit. A literal amount may instead be 0–999,999,999 won. People 1–99. |
 | `{"type":"calculator","title":"Total","formula":"Price 45 * Qty 3"}` | `["calculator","Total","Price 45 * Qty 3"]` | Title 1–36, formula up to 240 characters |
 
-`encodeLine(spec)` and `decodeLine(text)` handle individual compact records. They check the local shape, not inter-record references. Always use `valid(app)` or a session before rendering. The two encodings specify the same behavior. This is a project-specific format, not an A2UI or SpecStream implementation.
+`encodeLine(spec)` and `decodeLine(text)` handle individual compact records. They check the local shape. Use `valid(app)` or a session to check inter-record references before rendering. The two encodings specify the same behavior. This project has its own wire format.
+
+In the model bridge each next program packet contains the **entire longer source**. Verify that it starts with the last source followed by a newline, and stage `[packet.spec]` on the same turn. Replace that single record on every update. Commit only after the explicit end marker. The [gateway](../server.js) checks the sequence independently of the browser.
 
 ### Arithmetic
 

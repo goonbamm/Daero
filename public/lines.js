@@ -3,6 +3,7 @@ import { valid, validSpec } from './schema.js'
 // An alternate wire format for the same app. Exact arity prevents a truncated
 // or extended tuple from silently falling back to a widget's default values.
 const layouts = new Map([
+  ['program', ['source']],
   ['timer', ['seconds', 'rest']],
   ['checklist', ['items']],
   ['counter', ['goal']],
@@ -85,7 +86,7 @@ export function compileRecipes(markdown) {
         } catch {
           fail()
         }
-        if (records.length > 7) fail()
+        if (records.length > 8) fail()
       }
     } else if (line.startsWith('## ')) {
       aliases = line.slice(3).split('|').map(normalizeAlias)

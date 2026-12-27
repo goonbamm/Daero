@@ -1,5 +1,7 @@
 # When should a generated app appear?
 
+The [open-ended program study](generation/README.md) covers behavior synthesis, inference from examples, speech and the paired v0.2 browser baseline. The experiments below use the original catalog.
+
 [한국어 요약](../docs/design.md) · [Run the playground](../README.md) · [Browser benchmark](../benchmark.js)
 
 A good preview should become useful early, stay correct during revisions and preserve work. Test these separately. We separate **opportunity on an audio timeline**, **real-time browser speech processing** and **elapsed time after a text event**. The model study isolates text generation.

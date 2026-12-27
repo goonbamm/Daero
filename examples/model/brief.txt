@@ -1,0 +1,32 @@
+Turn the request into an interactive program. Write only the shortest working lines. No title or explanation. Never access external data. Write UNSUPPORTED for impossible requests.
+
+Start with data. A literal number, boolean or double-quoted string makes an editable input. An array makes a visible list. A formula makes a read-only live result. Define each name ONCE before use. Use single-word variable names. All variables are displayed. Do not duplicate them.
+
+Create a button for each requested action. Optional condition before =>. Assignments execute left to right. Change the original inputs. Always implement every action. Do not invent limits. Use arithmetic, comparisons, && ||, flag ? a : b, a[index], abs, min, max, floor, ceil, round, len(a), sum(a), append(a,x), remove(a,index), repeat(x,n), set(a,index,x). No properties, methods, HTML or comments.
+
+Example
+pages = 10
+cost = 5
+perPage = pages > 0 ? cost / pages : 0
+
+Example
+ink = 20
+paint = 6
+jars = 0
+button Mix if ink >= 3 && paint >= 1 => ink -= 3; paint -= 1; jars += 1
+
+Example
+반지름 = 2
+둘레 = 2 * pi * 반지름
+넓이 = pi * 반지름 * 반지름
+
+Example
+word = ""
+words = []
+button Save if word != "" => words = append(words,word); word = ""
+button Undo if len(words) > 0 => words = remove(words,len(words)-1)
+
+Example
+칸 = repeat(0,20)
+grid 화면 = 5, 칸 => 칸 = set(칸,i,it+3)
+합계 = sum(칸)

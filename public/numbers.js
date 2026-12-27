@@ -87,3 +87,38 @@ export function spokenNumbers(input) {
   }
   return output + input.slice(offset)
 }
+
+const nativeNumbers = ['영', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉']
+const nativeTens = ['열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔']
+const units = { 십: 10, 백: 100, 천: 1000, 만: 10000 }
+export const numeral =
+  /[\d영일이삼사오육칠팔구십백천만]+(?:\.\d+[만천백십]?)?|(?:열|스물|서른|마흔|쉰|예순|일흔|여든|아흔)(?:\s*(?:[한두세네]|다섯|여섯|일곱|여덟|아홉))?|스무|[한두세네]|다섯|여섯|일곱|여덟|아홉/
+
+export function number(value) {
+  if (!value) return undefined
+  if (nativeNumbers.includes(value)) return nativeNumbers.indexOf(value)
+  if (value === '스무') return 20
+  const tens = nativeTens.findIndex((word) => value.startsWith(word))
+  if (tens >= 0) {
+    const ones = value.slice(nativeTens[tens].length).trim()
+    return 10 * (tens + 1) + (ones ? nativeNumbers.indexOf(ones) : 0)
+  }
+  let result = 0,
+    group = 0,
+    digit
+  for (const token of value.match(/\d+(?:\.\d+)?|./gu)) {
+    if (token === '만') {
+      result += (group + (digit ?? 0) || 1) * 10000
+      group = 0
+    } else if (units[token]) {
+      group += (digit ?? 1) * units[token]
+    } else {
+      digit = /\d/.test(token) ? Number(token) : '영일이삼사오육칠팔구'.indexOf(token)
+      continue
+    }
+    digit = undefined
+  }
+  return result + group + (digit ?? 0)
+}
+
+export const englishQuantity = (input) => value(input.toLowerCase().split(/[ -]+/))

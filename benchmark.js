@@ -13,7 +13,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
   const page = await browser.newPage()
   await page.goto(address)
-  await page.waitForSelector('.digits')
+  await page.waitForSelector('.widget.program')
   const environment = {
     node: process.version,
     chromium: browser.version(),

@@ -1,3 +1,4 @@
+import { programStream, programMessages } from './program-model.js'
 import { encodeLine, decodeLine } from './public/lines.js'
 import { valid, validSpec } from './public/schema.js'
 
@@ -113,11 +114,11 @@ async function* events(body) {
   throw new Error()
 }
 
-export async function* generate({ text, previous = [], signal }, fetchImpl = fetch) {
+async function* completion({ text, previous = [], signal, mode }, fetchImpl) {
   const format = process.env.GENAPP_FORMAT || 'json'
   const key = process.env.GENAPP_API_KEY
   if (!key) throw new Error('모델 API 키가 설정되지 않았습니다.')
-  const timeout = AbortSignal.timeout(30_000)
+  const timeout = AbortSignal.timeout(mode === 'program' ? 90_000 : 30_000)
   const controller = new AbortController()
   const combined = AbortSignal.any([controller.signal, timeout, ...(signal ? [signal] : [])])
   try {
@@ -134,27 +135,20 @@ export async function* generate({ text, previous = [], signal }, fetchImpl = fet
       body: JSON.stringify({
         model: process.env.GENAPP_MODEL || 'gpt-4.1-mini',
         stream: true,
-        messages: modelMessages(text, previous, format),
+        messages:
+          mode === 'program'
+            ? programMessages(text, previous)
+            : modelMessages(text, previous, format),
       }),
     })
     if (!response.ok || !response.body) throw new Error()
 
-    let pending = ''
-    let size = 0
-    const specs = []
-    function append(line) {
-      const spec = parseRecord(line, format)
-      specs.push(spec)
-      if (!valid(specs)) throw new Error()
-      return spec
-    }
+    let size = 0,
+      stopped = false
     for await (const data of events(response.body)) {
       combined.throwIfAborted()
       if (data.trim() === '[DONE]') {
-        if (pending.trim()) {
-          yield append(pending)
-        }
-        if (!specs.length) throw new Error()
+        if (mode === 'program' && !stopped) throw new Error()
         return
       }
       const event = JSON.parse(data)
@@ -162,17 +156,13 @@ export async function* generate({ text, previous = [], signal }, fetchImpl = fet
       if (!event.choices.length) continue // Optional usage event.
       const { finish_reason, delta } = event.choices[0]
       if (finish_reason != null && finish_reason !== 'stop') throw new Error()
-      if (delta?.refusal) throw new Error()
+      if (delta?.refusal || stopped) throw new Error()
+      if (finish_reason === 'stop') stopped = true
       const content = delta?.content ?? ''
       if (typeof content !== 'string') throw new Error()
       size += Buffer.byteLength(content)
       if (size > MAX_CONTENT_BYTES) throw new Error()
-      const lines = (pending + content).split('\n')
-      pending = lines.pop()
-      for (const line of lines) {
-        if (!line.trim()) continue
-        yield append(line)
-      }
+      yield content
     }
   } catch {
     if (signal?.aborted) throw new Error('생성을 취소했습니다.')
@@ -180,5 +170,34 @@ export async function* generate({ text, previous = [], signal }, fetchImpl = fet
     throw new Error('모델의 응답을 처리할 수 없습니다.')
   } finally {
     controller.abort()
+  }
+}
+
+export async function* generate(options, fetchImpl = fetch) {
+  const tokens = completion(options, fetchImpl)
+  if (options.mode === 'program') {
+    yield* programStream(tokens)
+    return
+  }
+  const format = process.env.GENAPP_FORMAT || 'json'
+  const specs = []
+  let pending = ''
+  function append(line) {
+    const spec = parseRecord(line, format)
+    specs.push(spec)
+    if (!valid(specs)) throw new Error()
+    return spec
+  }
+  try {
+    for await (const content of tokens) {
+      const lines = (pending + content).split('\n')
+      pending = lines.pop()
+      for (const line of lines) if (line.trim()) yield append(line)
+    }
+    if (pending.trim()) yield append(pending)
+    if (!specs.length) throw new Error()
+  } catch (error) {
+    if (/^모델|취소|API 키/.test(error.message) || options.signal?.aborted) throw error
+    throw new Error('모델의 응답을 처리할 수 없습니다.')
   }
 }

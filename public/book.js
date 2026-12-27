@@ -88,6 +88,7 @@ export function createBook({ modal, close, applied }) {
   return {
     open,
     planner: (text, base) => catalog.planner(text, base),
+    interimPlanner: (text, base) => catalog.interimPlanner(text, base),
     guard: (text, next, base) => catalog.guard(text, next, base),
   }
 }

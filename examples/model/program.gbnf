@@ -1,0 +1,28 @@
+# Syntax guidance for the optional resident GGUF decoder. Semantic checks
+# (scope, numeric limits, event targets and all renderable values) stay in JS.
+root ::= "UNSUPPORTED" | "app " label "\n" statement ("\n" statement)* "\n"?
+statement ::= input | output | button | grid | alert | list | section
+input ::= "num " name assign number | "text " name assign string | "state " name assign expr | "let " name assign expr | "check " name assign boolean | "choice " name assign array | "slider " name assign number comma number comma number (comma number)?
+output ::= ("show " | "meter " | "chart ") label assign expr
+button ::= "button " label (" if " expr)? " => " actions
+grid ::= "grid " label assign [1-9] [0-9]? comma expr (" => " actions)?
+list ::= ("list " | "draw ") label assign expr (" => " actions)?
+alert ::= "alert " expr " => " expr
+section ::= "section " label
+actions ::= mutation (";" space mutation)*
+mutation ::= name space ("=" | "+=" | "-=" | "*=" | "/=") space expr
+name ::= [a-zA-Z_\uac00-\ud7a3] [a-zA-Z0-9_\uac00-\ud7a3]*
+word ::= [a-zA-Z0-9_\uac00-\ud7a3%$#+°\-]+
+label ::= word (" " word)*
+boolean ::= "true" | "false"
+string ::= "\"" ([^"\\\x00-\x1f] | "\\" ["\\/bfnrt])* "\""
+number ::= "-"? [0-9]+ ("." [0-9]+)?
+literal ::= [0-9]+ ("." [0-9]+)? | string | array | name ("(" args? ")")? | "(" expr ")"
+array ::= "[" args? "]"
+args ::= expr (comma expr)*
+term ::= ("!" | "-")? literal ("[" expr "]")*
+expr ::= term (space op space term)* (space "?" space expr space ":" space expr)?
+op ::= "+" | "-" | "*" | "**" | "/" | "%" | "==" | "!=" | ">=" | "<=" | "<" | ">" | "&&" | "||"
+assign ::= " = "
+comma ::= "," space
+space ::= " "?

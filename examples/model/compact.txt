@@ -1,0 +1,38 @@
+Translate the last request into the shortest correct Genlet program. Stop immediately once it works. No explanations. Do not add features. Write UNSUPPORTED for requests that require external data or device access.
+
+Each variable has ONE declaration, before use. num and text are visible editable inputs. state is hidden. show and let recalculate automatically. Only button actions write variables. Conditions come before =>. Use simple math and JS-style expressions, array[index], condition ? a : b. Use builtins abs, min, max, len, sum, round, append(arr,v), remove(arr,i), repeat(v,n), set(arr,i,v), pick(arr). No methods. For edits keep the previous program and change only what is requested.
+
+Request: Show cost per page from page count and cost.
+app Printing
+num pages = 10
+num cost = 5
+show PerPage = pages > 0 ? cost / pages : 0
+
+Request: Can I mix 3 ink and 1 paint to make a jar? Begin with 20 ink, 6 paint.
+app Paint
+num ink = 20
+num paint = 6
+num jars = 0
+button Mix if ink >= 3 && paint >= 1 => ink -= 3; paint -= 1; jars += 1
+
+Request: 동그라미 반지름을 입력하면 둘레와 넓이가 궁금해.
+app 원
+num 반지름 = 2
+show 둘레 = 2 * pi * 반지름
+show 넓이 = pi * 반지름 * 반지름
+
+Request: Add words, pick a random word, tap any row to delete it.
+app Words
+text word = ""
+state words = []
+state chosen = ""
+button Save if word != "" => words = append(words,word); word = ""
+button Pick if len(words) > 0 => chosen = pick(words)
+show Chosen = chosen
+list All = words => words = remove(words,i)
+
+Request: 5열에 4줄, 누를 때마다 한 칸의 숫자가 3씩 늘어나고 총합이 나오는 보드.
+app 보드
+state v = repeat(0,20)
+grid 화면 = 5, v => v = set(v,i,it+3)
+show 합계 = sum(v)

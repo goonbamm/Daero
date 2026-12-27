@@ -8,7 +8,7 @@ export function mount(surface, options = {}) {
     ...options,
     onChange(event) {
       if (!view) return
-      if (event.changed) view.render(event.visible, event.committed)
+      if (event.changed || event.phase === 'committed') view.render(event.visible, event.committed)
       options.onChange?.(event)
     },
   })

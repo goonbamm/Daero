@@ -20,7 +20,79 @@ export type Calculator = {
   readonly title: string
   readonly formula: string
 }
-export type Spec = Timer | Checklist | Notes | Split | Counter | Tracker | Calculator
+export type Program = { readonly type: 'program'; readonly source: string }
+export type Value = number | string | boolean | readonly Value[]
+export type Part = Readonly<{
+  id: number
+  kind:
+    | 'num'
+    | 'text'
+    | 'choice'
+    | 'slider'
+    | 'check'
+    | 'button'
+    | 'show'
+    | 'meter'
+    | 'alert'
+    | 'grid'
+    | 'list'
+    | 'chart'
+    | 'draw'
+    | 'section'
+  label?: string
+  interactive?: boolean
+  enabled?: boolean
+  value?: Value
+  cols?: number
+  options?: readonly string[]
+  lo?: number
+  hi?: number
+  step?: number
+}>
+export interface Machine {
+  readonly title: string
+  readonly view: readonly Part[]
+  readonly canUndo: boolean
+  read(name: string): Value
+  set(name: string, value: number | string | boolean): boolean
+  press(control: number | string, indexOrX?: number, y?: number): boolean
+  undo(): boolean
+  reset(): boolean
+  fork(source: string): Machine
+}
+export type ExampleQuestion = Readonly<{
+  action: string
+  names: readonly string[]
+  values: readonly number[]
+}>
+export type Synthesis = Readonly<{
+  source: string | null
+  complete: boolean
+  unparsed: readonly string[]
+  inferred?: string
+  needsExamples?: string
+  question?: ExampleQuestion
+}>
+export function inferRule(
+  names: readonly string[],
+  samples: readonly (readonly number[])[]
+): string | null
+export function anticipate(input: string): string[]
+/** Simultaneous updates inferred from five to seventeen complete observations. */
+export function inferEvolution(
+  names: readonly string[],
+  frames: readonly (readonly number[])[],
+  extra?: readonly (readonly [readonly number[], readonly number[]])[]
+): string[] | null
+export function answerExample(
+  request: string,
+  question: ExampleQuestion,
+  answer: string
+): string | null
+export function synthesize(input: string, previousSource?: string): Synthesis | null
+export function isProgram(source: unknown): source is string
+export function createMachine(source: string): Machine
+export type Spec = Program | Timer | Checklist | Notes | Split | Counter | Tracker | Calculator
 export type App = readonly Spec[]
 export type Policy = 'guarded' | 'eager' | 'confirmed' | 'final'
 export type Phase = 'committed' | 'preview' | 'waiting' | 'cancelled' | 'unrecognized'
@@ -46,6 +118,7 @@ export interface SessionOptions {
   initial?: App
   policy?: Policy
   planner?: (text: string, previous: App) => App | null
+  interimPlanner?: (text: string, previous: App) => App | null
   guard?: (text: string, next: App, previous: App) => boolean
   onChange?: (event: Snapshot) => void
 }
@@ -76,6 +149,7 @@ export function ready(
 export function createPlanner(markdown?: string): {
   readonly aliases: readonly string[]
   readonly planner: (text: string, previous?: App) => App | null
+  readonly interimPlanner: (text: string, previous?: App) => App | null
   readonly guard: (text: string, next: App, previous?: App) => boolean
 }
 export function parseFormula(source: string): Formula | null

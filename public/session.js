@@ -20,6 +20,7 @@ const policies = ['eager', 'confirmed', 'guarded', 'final']
 export function createSession({
   initial = [],
   planner = plan,
+  interimPlanner = planner === plan ? (text, base) => plan(text, base, undefined, true) : planner,
   policy = 'guarded',
   guard = ready,
   onChange = () => {},
@@ -64,7 +65,7 @@ export function createSession({
       if (active !== turn) return null
       if (typeof input !== 'string') throw new TypeError('Expected a complete transcript')
       if (!final && mode === 'final') return emit('waiting', base)
-      const candidate = planner(input, base)
+      const candidate = (final ? planner : interimPlanner)(input, base)
       const next = candidate === null ? null : copy(candidate)
       if (final) return next ? close('committed', next) : close('unrecognized', base)
       const key = JSON.stringify(next)

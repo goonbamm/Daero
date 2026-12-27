@@ -43,3 +43,39 @@ const app = mount(target, {
 app.session.begin().finish(initial)
 app.destroy()
 createRenderer(target).render(initial)
+
+import { createMachine, isProgram, synthesize } from 'realtime-genapp'
+const novel = synthesize('Run 버튼 누르면 기압 10 증가')
+if (novel?.complete && isProgram(novel.source)) {
+  const machine = createMachine(novel.source)
+  machine.press('Run')
+  const edited = machine.fork(novel.source + '\nshow reading = 기압')
+  edited.view.map((p) => p.value)
+  session.replace([{ type: 'program', source: novel.source }])
+  // @ts-expect-error a program cannot write an object to a field
+  edited.set('x', { toString: 1 })
+}
+
+import { inferRule, inferEvolution } from 'realtime-genapp'
+const simultaneous: string[] | null = inferEvolution(
+  ['left', 'right'],
+  [
+    [1, 2],
+    [2, 3],
+    [3, 5],
+    [5, 8],
+    [8, 13],
+  ]
+)
+simultaneous?.map((r) => r.toLowerCase())
+const inferred: string | null = inferRule(
+  ['z'],
+  [
+    [0, 1],
+    [2, 5],
+    [4, 9],
+  ]
+)
+if (inferred) createMachine('app My example\nnum z = 4\nshow Out = ' + inferred).read('z')
+// @ts-expect-error training values must be numbers
+inferRule(['z'], [[true, 2]])

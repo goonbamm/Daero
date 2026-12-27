@@ -1,0 +1,363 @@
+// A closed expression language. Source is tokenized once, never passed to a
+// JavaScript evaluator. Values are scalars or small trees of dense arrays.
+// Host objects, property names, recursion and callable user values do not exist.
+export const limit = { count: 256, text: 512, work: 40000 }
+
+function requireValue(ok) {
+  if (!ok) throw new RangeError('Invalid value or operation limit')
+}
+export function charge(vm, n = 1) {
+  vm.left -= n
+  requireValue(vm.left >= 0)
+}
+export function numeric(x) {
+  requireValue(Number.isFinite(x) && Math.abs(x) <= 1e12)
+  return x
+}
+function integer(n) {
+  requireValue(Number.isSafeInteger(n))
+  return n
+}
+function string(s) {
+  requireValue(typeof s === 'string' && s.length <= limit.text)
+  return s
+}
+function array(a) {
+  requireValue(Array.isArray(a) && a.length <= limit.count)
+  return a
+}
+function sequence(a) {
+  return typeof a === 'string' ? string(a) : array(a)
+}
+
+// Charge for expanded size as well as operations. Even repeated references
+// count in full, so nested repeat/map cannot create an exponential output.
+export function checked(x, vm, depth = 0) {
+  charge(vm)
+  if (Array.isArray(x)) {
+    requireValue(depth < 4)
+    for (const v of array(x)) checked(v, vm, depth + 1)
+  } else if (typeof x === 'string') {
+    charge(vm, Math.ceil(x.length / 8))
+    string(x)
+  } else if (typeof x !== 'boolean') numeric(x)
+  return x
+}
+function display(x) {
+  requireValue(!Array.isArray(x))
+  return String(x)
+}
+
+export function binary(op, a, b) {
+  if (op === '==' || op === '===') return a === b
+  if (op === '!=' || op === '!==') return a !== b
+  if (op === '+' && (typeof a === 'string' || typeof b === 'string'))
+    return string(display(a) + display(b))
+  if (op === '+' && Array.isArray(a)) return array(a.concat(array(b)))
+  numeric(a)
+  numeric(b)
+  switch (op) {
+    case '+':
+      return numeric(a + b)
+    case '-':
+      return numeric(a - b)
+    case '*':
+      return numeric(a * b)
+    case '/':
+      return numeric(a / b)
+    case '%':
+      return numeric(a % b)
+    case '**':
+      return numeric(a ** b)
+    case '>':
+      return a > b
+    case '<':
+      return a < b
+    case '>=':
+      return a >= b
+    case '<=':
+      return a <= b
+    default:
+      throw new SyntaxError('Unknown operator')
+  }
+}
+
+function index(a, i) {
+  requireValue(integer(i) >= 0 && i < array(a).length)
+  return i
+}
+function size(n) {
+  requireValue(integer(n) >= 0 && n <= limit.count)
+  return n
+}
+function numbers(a) {
+  return array(a).map(numeric)
+}
+function combine(a, separator) {
+  let result = ''
+  for (const [i, v] of array(a).entries())
+    result = string(result + (i ? string(separator) : '') + display(v))
+  return result
+}
+const functions = new Map()
+// Fixed arity except where the range is explicit.
+function add(name, fn, min = fn.length, max = min) {
+  functions.set(name, { fn, min, max })
+}
+for (const name of ['floor', 'ceil', 'abs', 'sqrt', 'sin', 'cos', 'tan', 'log', 'exp'])
+  add(name, (x) => Math[name](numeric(x)))
+add('pow', (x, y) => numeric(x) ** numeric(y))
+add(
+  'round',
+  (x, d = 0) => {
+    requireValue(integer(d) >= 0 && d <= 8)
+    return Math.round(numeric(x) * 10 ** d) / 10 ** d
+  },
+  1,
+  2
+)
+add('fixed', (x, d) => {
+  requireValue(integer(d) >= 0 && d <= 8)
+  return numeric(x).toFixed(d)
+})
+for (const name of ['min', 'max'])
+  add(
+    name,
+    (...args) =>
+      Math[name](...numbers(args.length === 1 && Array.isArray(args[0]) ? args[0] : args)),
+    1,
+    16
+  )
+add('clamp', (x, lo, hi) => Math.min(numeric(hi), Math.max(numeric(lo), numeric(x))))
+add('sum', (a) => numbers(a).reduce((x, y) => x + y, 0))
+add('mean', (a) => (array(a).length ? numbers(a).reduce((x, y) => x + y, 0) / a.length : 0))
+add('len', (x) => sequence(x).length)
+add('str', display)
+add('number', (x) => Number(display(x)))
+add('upper', (s) => string(s).toUpperCase())
+add('lower', (s) => string(s).toLowerCase())
+add('trim', (s) => string(s).trim())
+add('includes', (a, v) => (typeof a === 'string' ? a.includes(string(v)) : array(a).includes(v)))
+add('index', (a, v) => array(a).indexOf(v))
+add('split', (s, sep) => string(s).split(string(sep)))
+add('join', (a, sep = ', ') => combine(a, sep), 1, 2)
+add('slice', (a, b, c) => sequence(a).slice(integer(b), c === undefined ? c : integer(c)), 2, 3)
+add('range', (n) => Array.from({ length: size(n) }, (_, i) => i))
+add('repeat', (x, n) => Array(size(n)).fill(x))
+add('append', (a, v) => [...array(a), v])
+add('concat', (a, b) => array(a).concat(array(b)))
+add('remove', (a, i) => {
+  const b = [...array(a)]
+  b.splice(index(a, i), 1)
+  return b
+})
+add('set', (a, i, v) => {
+  const b = [...array(a)]
+  b[index(a, i)] = v
+  return b
+})
+add('reverse', (a) => [...array(a)].reverse())
+add('unique', (a) => [...new Set(array(a))])
+add('sort', (a) =>
+  [...array(a)].sort((x, y) =>
+    typeof x === 'number' && typeof y === 'number' ? x - y : display(x).localeCompare(display(y))
+  )
+)
+add('random', () => Math.random())
+add('pick', (a) => {
+  requireValue(array(a).length > 0)
+  return a[Math.floor(Math.random() * a.length)]
+})
+add('shuffle', (a) => {
+  const b = [...array(a)]
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[b[i], b[j]] = [b[j], b[i]]
+  }
+  return b
+})
+const loops = new Set(['map', 'filter', 'count', 'find', 'reduce'])
+const random = new Set(['random', 'pick', 'shuffle'])
+const reserved = new Set([
+  'it',
+  'i',
+  'acc',
+  'row',
+  'col',
+  'px',
+  'py',
+  'true',
+  'false',
+  'pi',
+  'if',
+  'constructor',
+  'prototype',
+  '__proto__',
+])
+export const isName = (s) => /^[\p{L}_][\p{L}\p{N}_]{0,31}$/u.test(s) && !reserved.has(s)
+
+const binding = new Map([
+  ['||', 1],
+  ['&&', 2],
+  ['==', 3],
+  ['!=', 3],
+  ['===', 3],
+  ['!==', 3],
+  ['<', 4],
+  ['<=', 4],
+  ['>', 4],
+  ['>=', 4],
+  ['+', 5],
+  ['-', 5],
+  ['*', 6],
+  ['/', 6],
+  ['%', 6],
+  ['**', 7],
+])
+const token =
+  /\s+|\d+(?:\.\d+)?|\.\d+|"([^"\\\r\n]|\\.)*"|'([^'\\\r\n]|\\.)*'|[\p{L}_][\p{L}\p{N}_]*|===|!==|==|!=|>=|<=|&&|\|\||\*\*|[-+*/%()<>,!?[\]:]/uy
+
+function fail() {
+  throw new SyntaxError('Invalid expression')
+}
+export function expression(source, names, { locals = [], action = false } = {}) {
+  const tokens = []
+  for (let at = 0; at < source.length; ) {
+    token.lastIndex = at
+    const m = token.exec(source)
+    if (!m || tokens.length >= 192) fail()
+    at = token.lastIndex
+    if (m[0].trim()) tokens.push(m[0])
+  }
+  let pos = 0
+  const take = (t) => {
+    if (tokens[pos] !== t) return false
+    pos++
+    return true
+  }
+  const must = (t) => {
+    if (!take(t)) fail()
+  }
+  const allowed = new Set(locals)
+  function parse(min = 0, depth = 0, scope = allowed) {
+    if (depth > 24) fail()
+    const sub = (precedence = 0, env = scope) => parse(precedence, depth + 1, env)
+    const word = tokens[pos++]
+    if (!word) fail()
+    let read
+    if (word === '(') {
+      read = sub()
+      must(')')
+    } else if (word === '[') {
+      const values = []
+      if (!take(']')) {
+        do {
+          values.push(sub())
+        } while (take(','))
+        must(']')
+      }
+      read = (vm, s) =>
+        checked(
+          values.map((v) => v(vm, s)),
+          vm
+        )
+    } else if (word === '!' || word === '-' || word === '+') {
+      const v = sub(8)
+      read = (vm, s) => (word === '!' ? !v(vm, s) : numeric(v(vm, s)) * (word === '-' ? -1 : 1))
+    } else if (/^['"]/.test(word)) {
+      const v = string(
+        JSON.parse(
+          word[0] === '"'
+            ? word
+            : '"' + word.slice(1, -1).replaceAll("\\'", "'").replaceAll('"', '\\"') + '"'
+        )
+      )
+      read = () => v
+    } else if (/^[\d.]/.test(word)) {
+      const v = numeric(Number(word))
+      read = () => v
+    } else if (word === 'true' || word === 'false' || word === 'pi') {
+      const v = word === 'pi' ? Math.PI : word === 'true'
+      read = () => v
+    } else if (take('(')) {
+      if (loops.has(word)) {
+        const data = sub()
+        must(',')
+        const start = word === 'reduce' ? sub() : null
+        if (start) must(',')
+        const body = sub(0, new Set([...scope, 'it', 'i', ...(start ? ['acc'] : [])]))
+        must(')')
+        read = (vm, s) => {
+          const list = array(data(vm, s))
+          let acc = start?.(vm, s)
+          const out = []
+          for (let i = 0; i < list.length; i++) {
+            charge(vm)
+            const it = list[i]
+            const val = body(vm, { ...s, it, i, ...(start ? { acc } : {}) })
+            if (start) acc = checked(val, vm)
+            else if (word === 'map') out.push(val)
+            else if (word === 'find' && val) return i
+            else if (val) out.push(it)
+          }
+          if (start) return acc
+          if (word === 'count') return out.length
+          if (word === 'find') return -1
+          return checked(out, vm)
+        }
+      } else {
+        const f = functions.get(word)
+        if (!f || (random.has(word) && !action)) fail()
+        const args = []
+        if (!take(')')) {
+          do {
+            args.push(sub())
+          } while (take(','))
+          must(')')
+        }
+        if (args.length < f.min || args.length > f.max) fail()
+        read = (vm, s) => {
+          const values = args.map((a) => a(vm, s))
+          for (const v of values) if (Array.isArray(v)) charge(vm, v.length)
+          return checked(f.fn(...values), vm)
+        }
+      }
+    } else if (scope.has(word)) {
+      read = (_, s) => s[word]
+    } else if (names.has(word)) {
+      read = (vm) => vm.get(word)
+    } else fail()
+
+    while (true) {
+      const left = read
+      if (take('[')) {
+        const idx = sub()
+        must(']')
+        read = (vm, s) => sequence(left(vm, s)).at(integer(idx(vm, s))) ?? ''
+        continue
+      }
+      const op = tokens[pos],
+        level = binding.get(op)
+      if (!level || level < min) break
+      pos++
+      const right = sub(level + (op === '**' ? 0 : 1))
+      if (op === '&&') read = (vm, s) => left(vm, s) && right(vm, s)
+      else if (op === '||') read = (vm, s) => left(vm, s) || right(vm, s)
+      else read = (vm, s) => binary(op, left(vm, s), right(vm, s))
+    }
+    if (min === 0 && take('?')) {
+      const cond = read,
+        yes = sub()
+      must(':')
+      const no = sub()
+      read = (vm, s) => (cond(vm, s) ? yes(vm, s) : no(vm, s))
+    }
+    return (vm, s) => {
+      charge(vm)
+      return read(vm, s)
+    }
+  }
+  const result = parse()
+  if (pos !== tokens.length) fail()
+  return result
+}

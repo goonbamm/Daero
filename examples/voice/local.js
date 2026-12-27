@@ -1,9 +1,15 @@
-// Only the optional Python loopback server loads this adapter. It implements
-// the small subset of SpeechRecognition used by the playground.
+// Used by the Python loopback server or the optional same-origin bridge.
+// Hosted recognition requires the user's explicit choice in the speech menu.
 window.GenletLocalSpeech = class {
   async start() {
     try {
-      if (location.hostname !== '127.0.0.1') throw new Error('Local voice requires loopback')
+      if (
+        this.hosted
+          ? location.protocol !== 'https:' &&
+            !['localhost', '127.0.0.1'].includes(location.hostname)
+          : location.hostname !== '127.0.0.1'
+      )
+        throw new Error('Voice requires loopback or HTTPS')
       const context = (this.context = new AudioContext({ sampleRate: 16000 }))
       if (context.sampleRate !== 16000) throw new Error('A 16 kHz context is required')
       await context.resume()
@@ -18,7 +24,11 @@ window.GenletLocalSpeech = class {
       this.stream = stream
       const source = context.createMediaStreamSource(stream)
       const processor = (this.processor = new AudioWorkletNode(context, 'genlet-pcm'))
-      const socket = (this.socket = new WebSocket('ws://' + location.host + '/speech'))
+      const socket = (this.socket = new WebSocket(
+        (location.protocol === 'https:' ? 'wss://' : 'ws://') +
+          location.host +
+          (this.continuous ? '/speech?continuous=1' : '/speech')
+      ))
       this.timeout = setTimeout(() => this.fail(), 31_000)
       socket.onclose = () => this.fail()
       socket.onerror = () => this.fail()
@@ -37,6 +47,16 @@ window.GenletLocalSpeech = class {
             source.connect(processor)
             processor.connect(context.destination) // The processor writes silence.
             this.onstart?.()
+            return
+          }
+          if (typeof packet.candidate === 'string') {
+            this.finishing = true
+            this.release()
+            const accept = !!this.accept?.(packet.candidate)
+            if (!accept) this.onrefine?.()
+            clearTimeout(this.timeout)
+            this.timeout = setTimeout(() => this.fail(), 40_000)
+            socket.send(accept ? 'accept' : 'refine')
             return
           }
           const { text, final } = packet

@@ -1,3 +1,7 @@
+export { createMachine, isProgram } from './program.js'
+export { synthesize } from './synthesis.js'
+export { inferRule, inferEvolution, answerExample } from './induce.js'
+export { anticipate } from './prefill.js'
 export { createSession } from './session.js'
 export { plan, ready, createPlanner } from './plan.js'
 export { valid } from './schema.js'

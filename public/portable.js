@@ -15,7 +15,7 @@ async function loadSource() {
     // A file:// build already has the renderer and the inlined artwork.
     return { module: url(GENLET_VIEWER), css: document.getElementById('widget-css').textContent }
   }
-  const names = ['formula', 'schema', 'icons', 'widgets']
+  const names = ['expr', 'program', 'program-view', 'formula', 'schema', 'icons', 'widgets']
   const paths = [...names.map((n) => './' + n + '.js'), './widgets.css', './valley.webp']
   const bodies = await Promise.all(
     paths.map(async (path) => {
@@ -32,15 +32,16 @@ async function loadSource() {
   // Topological order, with no eval, dynamic URLs or user-provided modules.
   const modules = new Map()
   for (const [i, name] of names.entries()) {
-    const source = bodies[i].replace(/from (['"])(\.\/\w+\.js)\1/g, (_, quote, path) => {
+    const source = bodies[i].replace(/from (['"])(\.\/[\w-]+\.js)\1/g, (_, quote, path) => {
       if (!modules.has(path)) throw new Error('Unexpected dependency')
       return 'from ' + quote + modules.get(path) + quote
     })
+    if (/from ['"]\.\//.test(source)) throw new Error('Unresolved dependency')
     modules.set('./' + name + '.js', url(source))
   }
   return {
     module: modules.get('./widgets.js'),
-    css: bodies[4].replaceAll('./valley.webp', bodies[5]),
+    css: bodies[names.length].replaceAll('./valley.webp', bodies[names.length + 1]),
   }
 }
 
