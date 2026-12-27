@@ -24,7 +24,7 @@ const compare = new Map([
   ['gt', '>'],
 ])
 const decimal = /^-?(?:\d+\.?\d*|\.\d+)$/
-const types = { '@': 'date', '~': 'time', '#': 'num', '?': 'text', '': 'text' }
+const types = { '!': 'check', '@': 'date', '~': 'time', '#': 'num', '?': 'text', '': 'text' }
 function ensure(ok) {
   if (!ok) throw new SyntaxError('Invalid outline')
 }
@@ -87,7 +87,7 @@ function parse(text) {
   }
   const number = (key) => column.get(key)?.kind === 'num'
   for (const field of fields.split(/\s+/)) {
-    const [, name, suffix, value] = field.match(/^([\p{L}\p{N}_]+)([@~#?]?)(.*)$/u) ?? []
+    const [, name, suffix, value] = field.match(/^([\p{L}\p{N}_]+)([@~#?!]?)(.*)$/u) ?? []
     const optionalTime = (suffix === '@' || suffix === '~') && value === '?'
     ensure(name && (!value || optionalTime || (suffix === '#' && decimal.test(value))))
     const kind = types[suffix]
@@ -95,7 +95,7 @@ function parse(text) {
     inputs.push({
       kind,
       name,
-      initial: kind === 'num' ? value || '0' : '""',
+      initial: kind === 'num' ? value || '0' : kind === 'check' ? 'false' : '""',
       optional: suffix === '?' || optionalTime,
     })
   }
@@ -122,6 +122,18 @@ function parse(text) {
         fresh(name)
         shows.push([name, value])
       }
+    } else if (op === 'only') {
+      ensure(
+        args.length > 0 &&
+          args.every((k) => column.get(k)?.kind === 'check') &&
+          new Set(args).size === args.length
+      )
+      once('only', args)
+    } else if (op === 'during') {
+      const [day, period, name] = args
+      ensure(args.length === 3 && ['day', 'week', 'month', 'year'].includes(period))
+      ensure(inputs.some((f) => f.name === day && f.kind === 'date' && !f.optional))
+      once('during', { day, period, reference: fresh(name) })
     } else if (op === 'unique' || op === 'by') {
       ensure(args.length && args.length <= 8 && new Set(args).size === args.length)
       ensure(args.every((k) => column.has(k)))
@@ -162,7 +174,12 @@ function parse(text) {
     done,
     order,
     remain,
+    only = [],
+    during,
   } = Object.fromEntries(flags)
+  // Selection is a read operation. Keep it independent of deduplication,
+  // writes, and constraints on the eventual grouped result.
+  if (only.length || during) ensure(!signed && !roster && !done && !remain)
   // An optional observation timestamp may be blank. It cannot introduce
   // an ambiguous empty key, or be compared as a calendar value.
   const missing = inputs.filter((f) => f.optional && (f.kind === 'date' || f.kind === 'time'))
@@ -236,6 +253,8 @@ function parse(text) {
     done,
     sorts,
     desc: order?.desc,
+    only,
+    during,
     filters,
     remain,
   }
@@ -266,6 +285,8 @@ function lower(p, title) {
     desc,
     filters,
     remain,
+    only,
+    during,
   } = p
   const lines = ['app ' + title.trim()]
   const emit = (s) => lines.push(s)
@@ -282,10 +303,11 @@ function lower(p, title) {
   const button = (name, guard, write) => emit('button ' + name + ' if ' + guard + ' => ' + write)
   for (const line of notes) emit('section ' + line)
   for (const [k, n] of params) emit('num ' + k + ' = ' + n)
+  if (during) emit('date ' + during.reference + ' = ""')
   const required = []
   for (const { name, kind, initial, optional } of inputs) {
     emit(kind + ' ' + name + ' = ' + initial)
-    if (kind !== 'num' && !optional) required.push(value(name) + '!=""')
+    if (kind !== 'num' && kind !== 'check' && !optional) required.push(value(name) + '!=""')
   }
   def('_ready', required.concat(guards).join('&&') || 'true')
   for (const [name, expr] of computed) def(name, '+(' + expr + ')')
@@ -364,13 +386,30 @@ function lower(p, title) {
     const result = m.op + '(' + vals + ')'
     return ['min', 'max'].includes(m.op) ? 'len(' + rows + ')?' + result + ':"—"' : result
   }
-  let relation = '_rows'
+  const where = only.map(cell)
+  if (during) {
+    const { period, day, reference } = during
+    // Ordinal day 1 is a Monday. The reference is a separate control
+    // and never becomes part of an observation or its uniqueness key.
+    const key = (n) =>
+      period === 'week'
+        ? 'floor((dayNumber(' + n + ')-1)/7)'
+        : period === 'day'
+          ? n
+          : 'slice(' + n + ',0,' + (period === 'year' ? 4 : 7) + ')'
+    where.push(reference + '!=""&&' + key(cell(day)) + '==' + key(reference))
+    emit('alert ' + reference + '=="" => "비교할 기간의 기준일을 고르세요."')
+  }
+  const selected = where.length
+    ? def('_included', 'filter(_rows,' + where.join('&&') + ')')
+    : '_rows'
+  let relation = selected
   let headers = [...column.keys()].map(nameOf)
   if (by.length) {
     // A tuple, not a concatenated string. Keys containing separators stay distinct.
     const width = by.length
     const items = [...by.map(cell), ...metrics.map((m) => (m.key ? cell(m.key) : '0'))]
-    def('_groups', 'groupBy(map(_rows,' + list(items) + '),' + width + ')')
+    def('_groups', 'groupBy(map(' + selected + ',' + list(items) + '),' + width + ')')
     const keys = by.map((_, i) => 'it[0][' + i + ']')
     const stats = metrics.map((m, i) => aggregate(m, 'it', 'it[' + (width + i) + ']'))
     relation = def('_summary', 'map(_groups,' + list([...keys, ...stats]) + ')')
@@ -380,7 +419,7 @@ function lower(p, title) {
     // samples from a single key never count twice.
     const cover = metrics.find((m) => m.op === 'cover')
     if (cover) {
-      def('_population', 'len(unique(map(_rows,' + cell(cover.key) + ')))')
+      def('_population', 'len(unique(map(' + selected + ',' + cell(cover.key) + ')))')
       emit('show 등록된 ' + nameOf(cover.key) + ' 수 = _population')
       headers.push('공통 여부')
       relation = def(
@@ -392,7 +431,13 @@ function lower(p, title) {
     }
   } else if (metrics.length) {
     for (const m of metrics)
-      emit('show ' + m.label + ' = ' + aggregate(m, '_rows', m.key && cell(m.key)))
+      emit(
+        'show ' +
+          m.label +
+          ' = ' +
+          (during ? during.reference + '==""?"—":' : '') +
+          aggregate(m, selected, m.key && cell(m.key))
+      )
   }
   if (roster) {
     // Key lookup also covers people who have paid nothing. Keep the division
@@ -452,10 +497,10 @@ function lower(p, title) {
       emit(
         'list 완료 · 누르면 복원 = map(_past,concat(["✓"],_rows[it])) => _closed = set(_closed,_past[i],false)'
       )
-    } else if (by.length || sorts.length || filters.length) {
+    } else if (by.length || sorts.length || filters.length || where.length) {
       const label = sorts.length
         ? '비교 순위 · ' + headers[sorts[0].at] + (desc ? ' 내림차순' : ' 오름차순')
-        : filters.length
+        : filters.length || where.length
           ? '조건에 맞는 항목'
           : signed
             ? '현재 수량'

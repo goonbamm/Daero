@@ -128,6 +128,14 @@ function add(name, fn, min = fn.length, max = min) {
   functions.set(name, { fn, min, max })
 }
 add('dayNumber', dayNumber)
+// Exact inverse at UTC midnight. No clock read, locale or local timezone.
+// Date.UTC would reinterpret years 1–99, so offset from the Unix epoch.
+const unixDay = dayNumber('1970-01-01')
+const finalDay = dayNumber('9999-12-31')
+add('dateText', (day) => {
+  requireValue(integer(day) >= 1 && day <= finalDay)
+  return new Date((day - unixDay) * 86400000).toISOString().slice(0, 10)
+})
 add('minuteNumber', minuteNumber)
 add('clockText', (n) => {
   // The caller can show floor(n / 1440) separately for a day offset.
