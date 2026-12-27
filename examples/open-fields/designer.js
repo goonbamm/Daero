@@ -56,7 +56,7 @@ export function tag(text) {
 // Decline supplied magnitudes we would otherwise lose, and tasks that
 // cannot be resolved with inputs from the user alone.
 function restricted(t) {
-  return /[^\s가-힣a-zA-Z,.?!。·]|안해|하지마|말고|아니야|서로다른비율|가중|차등|비례|보내줘|전송|연동|자동|센서|진단|처방|결제해|송금|치료|검색|추천|알림|알람|촬영|예측|실시간|문자보내|음성인식|실제위치|시간대별|주가|누르는|버튼|먹어도되|먹여도되|복용량|투약량|용량|얼마나먹|얼마먹|건강상태|안전한지|내일날씨|계좌|이체/.test(t)
+  return /[^\s가-힣a-zA-Z,.?!。·]|안해|하지마|말고|아니야|서로다른비율|가중|차등|비례|보내줘|전송|연동|자동|센서|진단|처방|결제해|송금|치료|검색|추천|알림|알람|촬영|예측|실시간|문자보내|음성인식|실제위치|시간대별|주가|누르는|버튼|먹어도되|먹여도되|복용량|투약량|(?<!사)용량|얼마나먹|얼마먹|건강상태|안전한지|내일날씨|계좌|이체/.test(t)
 }
 
 // Require delimited, bounded nouns. None of the following rules can supply
@@ -127,6 +127,14 @@ const patterns = [
   [new RegExp(boundary+'('+token+')(?:와|과)\\s+('+token+')(?:의)?\\s+(차이|곱|합)(?=\\s|을|의|이|은|가)'),false],
   [new RegExp(boundary+'('+token+')\\s+(대비)\\s+('+token+')(?:의|이|가|을|를)?'+end),true],
 ]
+// Match a comparative word in the objective clause. A bare syllable such
+// as 작 also appears in unrelated Korean nouns like 작업장 or 제작비.
+function direction(text) {
+  const s=text.replace(/\s+/g,'')
+  if(/오름차순/.test(s))return 'asc'
+  if(/내림차순/.test(s))return 'desc'
+  return /낮(?:은|았|아|을|게)|작(?:은|았|아|을|게)|적은|짧(?:은|았|아|을|게)|가벼운/.test(s)?'asc':'desc'
+}
 function perObservation(c,keys,rest) {
   if (/합계끼리|총량끼리|평균끼리|비교해서|총합을|합의비|가중|단위환산|퍼센트|증가율/.test(c.raw))
     return null
@@ -148,7 +156,7 @@ function perObservation(c,keys,rest) {
     r.calculation = {left,right,operation}
     r.step('by',...keys).step(reduction(reduce[0][0]),'계산값')
     if (/순|제일|가장|높은|낮은|큰쪽|작은쪽/.test(tail))
-      r.step(/낮|작|적은|오름|짧/.test(tail) ? 'asc' : 'desc','계산값')
+      r.step(direction(tail),'계산값')
     return r
   }
   return null
@@ -196,8 +204,8 @@ function observation(c) {
   if (has('date') && /매일|날짜|날마다|일별/.test(raw)) r.field('날짜','@')
   r.field(field,'#')
   r.step('by',...keys).step(reduction(op),field)
-  if (/순으로|순서|제일|가장|오름차순|내림차순/.test(raw))
-    r.step(/낮|작|적은|짧|오름/.test(raw)?'asc':'desc',field)
+  if (/순으로|순서|제일|가장|오름차순|내림차순|(?:높은|낮은|큰|작은|많은|적은)\s*순/.test(rest))
+    r.step(direction(rest),field)
   return r
 }
 

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Daero · 말로 만드는 앱</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#152d29;background:#f5f5ef;--ink:#152d29;--dim:#516660;--line:#ccd4cb;--accent:#146452;--leaf:#cafa86;--paper:#fffefa;--mono:ui-monospace,"SF Mono",Consolas,monospace;font-synthesis:none;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+button,input,textarea,select{font:inherit;letter-spacing:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{background:transparent;border:1px solid var(--line);padding:.62rem .91rem;border-radius:9px;line-height:1.4;font-size:.91rem;font-weight:650;transition:background .15s,border-color .15s}
+button:hover:enabled,select:hover{border-color:var(--accent);background:#e6efe7}
+button:disabled{opacity:.55;cursor:default}
+button:active:enabled{transform:translateY(1px)}
+button.primary{background:var(--ink);border-color:var(--ink);color:white}
+button.primary:hover:enabled{background:#27534b}
+:focus-visible{outline:3px solid #126bca;outline-offset:3px}
+header,main,footer{max-width:1232px;padding:0 36px;margin:auto}
+header,footer,.row,.meta,.rowend,.pg-heading,.actions,.status,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.rowend,.meta,.line{justify-content:space-between}
+header{height:88px}
+.brand{font-size:1.6rem;font-weight:800;display:flex;align-items:center;gap:9px;letter-spacing:-.065em}
+.brand svg{width:34px;height:34px}
+mark{background:none;color:var(--accent)}
+.mono,.status,.tag,.small{font:600 .72rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.065em}
+.status{gap:8px;color:var(--dim)}
+.dot,.meta strong:before{display:inline-block;width:8px;height:8px;border-radius:100%;background:#168663}
+main{display:grid;grid-template-columns:minmax(300px,.92fr) minmax(0,1.27fr);align-items:start;gap:clamp(28px,5vw,74px);padding-top:44px;padding-bottom:64px;border-top:1px solid var(--line)}
+h1{font-size:clamp(2.25rem,3.33vw,3.1rem);line-height:1.24;letter-spacing:-.061em;margin:4px 0 15px;font-weight:760}
+.intro{color:var(--dim);line-height:1.65;font-size:.99rem;max-width:30em}
+form{margin:28px 0 17px;background:var(--paper);border:1px solid #aab9ad;border-radius:18px;box-shadow:0 3px 0 #152d290d;overflow:hidden}
+form:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #14645222}
+textarea{display:block;width:100%;resize:vertical;border:0;background:none;outline:none!important;padding:21px;line-height:1.59;font-size:1.13rem;min-height:122px;max-height:320px}
+textarea::placeholder{color:var(--dim)}
+.actions{padding:0 13px 13px;justify-content:flex-end;gap:8px}
+.actions button{min-height:44px}
+#send{display:flex;align-items:center;gap:13px;padding-inline:18px}
+#send svg{width:19px;height:19px}
+#stop{margin-right:auto}
+#mic[aria-pressed=true]{color:#8a2813;background:#ffebe2}
+.examples{display:flex;flex-wrap:wrap;gap:7px}
+.examples button{border-radius:100px;font-size:.83rem;font-weight:550;padding:8px 13px}
+.inset{border-top:1px solid var(--line);margin-top:28px;padding:20px 0 0}
+label[for=goal],.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+h2{font-size:1.15rem;letter-spacing:-.04em}
+.hint,#listening,.pg-empty,.pg-blank,.pg-alert{color:var(--dim);font-size:.85rem;line-height:1.65}
+#listening:not(:empty),#aiNote{margin-top:8px}
+select{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--paper)}
+details{font-size:.86rem;color:var(--dim);line-height:1.65;margin-top:15px}
+summary{display:list-item;padding-block:5px;font-weight:650}
+details p{margin:5px 0}
+details ul{padding-left:20px}
+.board{padding:22px;border-radius:24px;background-color:#e0e7dd;background-image:radial-gradient(#bdcdbb .85px,transparent .9px);background-size:16px 16px;min-width:0;border:1px solid #cedecc}
+.meta{margin:1px 4px 16px;gap:8px}
+.meta strong{background:var(--ink);color:white;border-radius:100px;padding:6px 13px;font-size:.8rem;display:flex;align-items:center;gap:8px}
+.meta strong:before{content:"";background:var(--leaf)}
+#phase{font-size:.82rem;color:#27493f;font-weight:650;max-width:100%;line-height:1.55;background:#e0e7dd}
+.sheet{background:var(--paper);padding:clamp(16px,2vw,29px);border-radius:16px;border:1px solid #c7d2c7;box-shadow:0 10px 28px #233f3210,0 2px 3px #233f3209}
+#which{color:var(--dim);font-size:.86rem;line-height:1.62;border-bottom:1px solid #e1e5db;padding-bottom:15px;margin-bottom:18px}
+#which:before{content:'“'}
+#which:after{content:'”'}
+#offer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#faf8df;border:1px solid #d7d098;padding:14px;border-radius:14px;margin-bottom:14px}
+#offer p{max-width:26em;flex:1 1 180px;font-size:.88rem;line-height:1.55}
+#footnote{line-height:1.65;margin-top:14px;color:var(--dim);font-size:.82rem}
+#previous{background:var(--paper)}
+#code{white-space:pre-wrap;font: .78rem/1.7 var(--mono);background:#11352d;color:#e2f7e1;border-radius:12px;padding:15px;max-height:290px;overflow:auto;word-break:break-all;letter-spacing:normal}
+#under{margin:12px 4px 0;align-items:baseline}
+#under details{margin:0;min-width:0;flex:1 1 180px;color:var(--ink)}
+#under details[open]{flex-basis:100%}
+#under summary{width:fit-content;background:#e0e7dd}
+#tally{color:#29433c}
+.pg-heading{gap:7px;margin:0 0 21px}
+.pg-heading h2{font-size:1.5rem;margin-right:auto;flex:1 1 150px}
+.pg-back{font-size:.78rem;font-weight:550;padding:8px 10px}
+.pg-inputs,.pg-outputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(134px,100%),1fr));gap:13px}
+.pg-input{display:grid;align-content:start;gap:7px;min-width:0}
+.pg-input>span,.pg-value>span,.pg-caption{font-size:.84rem;font-weight:650;color:#384f47}
+.pg-input :is(input,select){width:100%;min-width:0;border:1px solid #c5cfc3;border-radius:8px;padding:12px;background:white}
+.pg-input input[type=checkbox]{width:1.45rem;height:1.45rem;accent-color:var(--accent)}
+.pg-input input[type=range]{accent-color:var(--accent);padding-inline:0}
+.pg-input [aria-invalid]{border-color:#a93619}
+.pg-block,.pg-actions,.pg-inputs,.pg-outputs{margin-top:17px}
+.pg-actions{display:flex;flex-wrap:wrap;gap:7px}
+.pg-actions button{flex:1;min-width:min(120px,100%);padding-block:12px}
+.pg-actions button.primary{background:var(--accent);border-color:var(--accent)}
+.pg-actions button.primary:hover:enabled{background:#185648}
+.pg-value,.pg-alert,.pg-error{border-radius:12px;padding:14px;background:#eaf2df}
+.pg-value output{display:block;font-size:1.48rem;font-weight:720;letter-spacing:-.035em;margin-top:5px}
+.pg-value progress{max-width:100%;accent-color:var(--accent)}
+.pg-error{background:#fee9dd;color:#8a2713;font-size:.86rem}
+.pg-caption{margin-bottom:9px}
+.pg-empty,.pg-blank{padding:14px;background:#f5f6ef;border-radius:8px;text-align:center}
+.pg-list{display:grid;gap:5px}
+.pg-list .pg-cell{text-align:left;padding:11px 12px;background:#f4f6ef;border-radius:8px;font-size:.91rem;font-weight:550}
+.pg-scroll{overflow:auto}
+.pg-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.pg-table caption,.pg-table th{text-align:left;font-weight:650}
+.pg-table caption{padding:4px 0 10px}
+.pg-table :is(td,th){padding:9px 10px;border-bottom:1px solid #e4e9df}
+.pg-table th{background:#edf2e9}
+.pg-table .pg-numeric{text-align:right;font-variant-numeric:tabular-nums}
+.pg-grid{display:grid;gap:3px;margin:auto}
+.pg-grid .pg-cell{display:grid;place-items:center;font-size:.9rem;padding:0;min-width:0;background:#e8ece3;border-radius:5px}
+.pg-grid .filled{background:#b8ed7a}
+.pg-chart{height:138px;display:flex;gap:4px;align-items:end}
+.pg-chart .pg-cell{height:100%;display:flex;flex:1;min-width:0;align-items:end}
+.pg-chart span{width:100%;background:var(--accent);border-radius:5px 5px 0 0}
+.pg-canvas,.pg-drawing{width:100%;max-width:440px}
+footer{padding-block:18px 34px;color:var(--dim);border-top:1px solid var(--line);font-size:.81rem;line-height:1.65}
+@media(max-width:850px){main{grid-template-columns:minmax(0,1fr);padding-top:26px;gap:25px}header,main,footer{max-width:670px;padding-inline:20px}header{height:70px}.inset{margin-top:17px;padding-top:13px}.board{grid-row:2}form{margin:17px 0 13px}textarea{min-height:104px;padding:15px}.pg-heading h2{font-size:1.29rem}.board{padding:14px}}
+@media(max-width:470px){header,main,footer{padding-inline:14px}h1{font-size:2rem}.actions{gap:5px}.actions button{font-size:.86rem;padding-inline:9px}.board{padding:10px;border-radius:17px}.sheet{padding:14px}.intro{font-size:.93rem}.meta{margin:3px 3px 10px}.pg-inputs,.pg-outputs{gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(117px,100%),1fr))}.pg-heading h2{flex-basis:112px}.pg-back{padding:7px}.examples button{font-size:.79rem;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#152d29"/><path d="M10 22v-4m6 12V10m7 17V13m7 9v-4" fill="none" stroke="#cafa86" stroke-width="4" stroke-linecap="round"/></svg>Daero</div><span class="status"><i class="dot"></i> Local lab</span></header>
+<main>
+<section aria-labelledby="headline">
+<h1 id="headline">하고 싶은 일을<br><mark>말해 보세요.</mark></h1>
+<p class="intro">입력하는 동안 쓸 수 있는 앱을 만듭니다. 숫자나 이름을 직접 바꿔 보세요.</p>
+<form id="request">
+<label for="goal">하고 싶은 일</label>
+<textarea id="goal" rows="3" maxlength="200" placeholder="예를 들어, 냉장고 음식이 자꾸 상해요." required>양봉장별로 벌통과 수확량을 기록하고 싶어</textarea>
+<div class="actions">
+<button id="stop" type="button" hidden>취소</button>
+<button id="mic" type="button" aria-pressed="false" hidden>말하기</button>
+<button id="send" class="primary">앱 만들기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+</div></form>
+<div class="examples" aria-label="예시로 시작하기">
+<button type="button" data-goal="친구들이랑 여행 왔는데 누가 얼마를 냈는지 너무 헷갈려.">여행 경비</button>
+<button type="button" data-goal="냉장고에 있는 음식들이 자꾸 상해서 버리게 돼.">냉장고</button>
+<button type="button" data-goal="우리 강아지가 약을 먹었는지 가족끼리 자꾸 헷갈려.">반려견 약</button>
+<button type="button" data-goal="제방마다 수위의 평균이 높은 순으로 보고 싶어">수위 비교</button>
+</div>
+<p id="listening" class="hint" role="status" aria-live="polite"></p>
+<div class="inset">
+<div class="line"><h2>기기 AI 추가</h2><div class="row">
+<label class="sr" for="language">요청 언어</label>
+<select id="language" hidden><option value="ko">한국어</option><option value="en">English</option></select>
+<button id="enable" type="button" aria-pressed="false" hidden>켜기</button>
+</div></div>
+<p id="aiNote" class="hint" role="status">이 브라우저에서 사용할 수 있는 모델을 확인합니다.</p>
+<details><summary>작동 방식과 한계</summary>
+<p>기본 경로는 한국어 문장에서 항목과 관계를 찾는 규칙으로 작동합니다. 인식할 수 있는 표현과 연산이 제한돼요.</p>
+<p>기기 AI를 켜면 입력 중인 문장도 이 기기의 언어 모델로 전달합니다. 한국어는 영어로 번역해서 처리하고, 생성한 앱의 항목도 영어일 수 있습니다. 이미 설치된 모델만 사용합니다.</p>
+<p>앱의 로직과 예시 숫자를 확인하고 사용하세요. 기록은 이 탭에만 남습니다. 실제 송금이나 알림, 동기화, 의료 판단은 할 수 없습니다.</p>
+<p id="voiceInfo">이 기기에서 처리할 수 있는 음성 인식이 준비된 경우에만 말하기를 표시합니다. 키보드의 받아쓰기도 사용할 수 있어요.</p>
+</details>
+</div>
+</section>
+<section class="board" aria-label="생성된 앱">
+<div class="meta"><strong id="route">준비 중</strong><span id="phase" role="status"></span></div>
+<div id="offer" hidden><p id="proposal"></p><button id="take" type="button" class="primary">열어 보기</button></div>
+<div class="sheet">
+<p id="which" hidden></p>
+<div id="surface"></div>
+<p id="footnote"></p>
+</div>
+<div id="under" class="line"><details id="inspect" hidden><summary>생성된 로직</summary><pre id="code" tabindex="0"></pre><p id="tally" class="hint"></p></details><button id="previous" type="button" hidden>이전 앱으로</button></div>
+</section>
+</main>
+<footer><span>Daero · 실험용 오픈소스</span><span>기록은 새로고침하면 사라집니다.</span></footer>
+<script type="module" src="./hybrid-page.js"></script>
+</body>
+</html>
