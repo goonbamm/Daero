@@ -4,7 +4,7 @@ import { PassThrough } from 'node:stream'
 import { EventEmitter, once } from 'node:events'
 import { localModel } from '../local-model.js'
 
-function setup() {
+function setup(options = {}) {
   const log = []
   const events = new EventEmitter()
   let child,
@@ -36,7 +36,7 @@ function setup() {
     })
     return process
   }
-  const worker = localModel({ path: 'fake' }, launch)
+  const worker = localModel({ path: 'fake', ...options }, launch)
   return { worker, send, events, log, starts: () => starts, closes: () => closes }
 }
 
@@ -185,5 +185,101 @@ test('prepare and generation see the same won value without changing an edit', a
     send({ token: 'app Equipment\nnum cost = 543000' })
     send({ done: true })
     assert.match((await read).at(-1).source, /543000/)
+  }
+})
+
+test('optional relational generation receives just the goal and normalized facts', async (t) => {
+  const { worker, send, events, log } = setup({ outlines: true })
+  t.after(worker.close)
+  const text = '상점마다 들인 재료비의 평균을 기록하고 싶어'
+  assert.ok(await worker.prepare(text))
+  assert.equal(log[0].outlines, true)
+  assert.equal(log[0].formulas, false)
+  assert.equal(log.at(-1).outline, true)
+  const next = once(events, 'job')
+  const result = Array.fromAsync(worker.generate({ text, reuse: true }))
+  const [job] = await next
+  assert.equal(job.text, text)
+  assert.ok(job.outline && job.reuse && !job.formula)
+  send({ token: '상점 재료비# | by 상점' })
+  send({ token: ' | mean 재료비\n' })
+  send({ done: true })
+  const specs = await result
+  assert.equal(specs.length, 1)
+  assert.match(specs[0].source, /groupBy\(/)
+  assert.match(specs[0].source, /mean\(/)
+  assert.equal(log.filter((o) => o.text).length, 1)
+})
+test('invalid data designs restart the full model once and never leak prefixes', async (t) => {
+  const { worker, send, events, starts } = setup({ outlines: true })
+  t.after(worker.close)
+  await worker.warm()
+  const text = '예산 13만원 안에서 준비할 수 있을까?'
+  for (const output of [
+    '?',
+    '품목 금액# | by 잘못 | sum 금액',
+    '비용# | sum 비용 | remain 한도=9000',
+    '비용# | sum 비용',
+    '비용# | sum 비용\napp Anything',
+    null,
+  ]) {
+    const initial = once(events, 'job')
+    const result = Array.fromAsync(worker.generate({ text }))
+    const [job] = await initial
+    assert.ok(job.outline)
+    const next = once(events, 'job')
+    if (output) {
+      send({ token: output })
+      send({ done: true })
+    } else send({ error: true })
+    const [fallback] = await next
+    assert.ok(!fallback.outline && !fallback.formula && !fallback.reuse)
+    assert.equal(fallback.text, job.text)
+    send({ token: 'app Simple\nnum budget = 130000' })
+    send({ done: true })
+    assert.deepEqual(await result, [{ type: 'program', source: 'app Simple\nnum budget = 130000' }])
+  }
+  assert.equal(starts(), 1)
+})
+
+test('outline refusal, unsupported sensors and cancellation all stop without another attempt', async (t) => {
+  const { worker, send, events, log } = setup({ outlines: true })
+  t.after(worker.close)
+  await worker.warm()
+  const text = '내가 찍은 사진에서 병뚜껑을 자동으로 세어 줘'
+  assert.equal(await worker.prepare(text), false)
+  await assert.rejects(Array.fromAsync(worker.generate({ text })), /Unsupported/)
+  const ask = once(events, 'job')
+  const denied = Array.fromAsync(worker.generate({ text: 'Find the nearest stop' }))
+  await ask
+  send({ token: 'UNSUPPORTED\n' })
+  send({ done: true })
+  await assert.rejects(denied, /Unsupported/)
+  const controller = new AbortController()
+  const again = once(events, 'job')
+  const waiting = Array.fromAsync(
+    worker.generate({ text: 'I want to compare three pots', signal: controller.signal })
+  )
+  await again
+  send({ token: 'Name Cost# |' })
+  controller.abort()
+  send({ error: true })
+  await assert.rejects(waiting, { name: 'AbortError' })
+  assert.equal(log.filter((o) => o.text).length, 2)
+  assert.equal(log.filter((o) => o.cancel).length, 1)
+  for (const options of [
+    { full: true },
+    { previous: [{ type: 'program', source: 'app Big\nnum n = 1' }] },
+  ]) {
+    const next = once(events, 'job')
+    const result = Array.fromAsync(worker.generate({ text: 'start', ...options }))
+    const [job] = await next
+    assert.ok(!job.outline && !job.formula)
+    send({ token: 'app Big\nnum n = 9' })
+    send({ done: true })
+    assert.equal((await result)[0].source, 'app Big\nnum n = 9')
+  }
+  for (const settings of [{ guided: false }, { designer: false }, { brief: true }]) {
+    assert.throws(() => setup({ outlines: true, ...settings }), /guided designer/)
   }
 })

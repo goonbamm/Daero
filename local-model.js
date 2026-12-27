@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 import { instructions, programMessages, programStream } from './program-model.js'
 import { normalizeWon } from './public/ground.js'
 import { equationProgram, wantsEquation } from './equation-model.js'
+import { outlineProgram } from './outline-model.js'
+import { missingCapability } from './public/capabilities.js'
 
 const script = fileURLToPath(new URL('./examples/model/worker.py', import.meta.url))
 
@@ -19,13 +21,16 @@ export function localModel(
     designer = true,
     brief = false,
     formulas = true,
+    outlines = false,
     onEvent = () => {},
   },
   launch = spawn
 ) {
   if (!path || !Number.isInteger(threads) || threads < 1 || threads > 64)
     throw new TypeError('Check model settings')
-  const math = guided && designer && formulas && !brief
+  if (outlines && (!guided || !designer || brief))
+    throw new TypeError('Outlines require the guided designer')
+  const math = guided && designer && formulas && !brief && !outlines
   let worker,
     active,
     serial = 0,
@@ -73,14 +78,15 @@ export function localModel(
     child.stdin.write(
       JSON.stringify(
         guided || brief
-          ? { guided: true, brief, designer, formulas: math }
+          ? { guided: true, brief, designer, formulas: math, ...(outlines ? { outlines } : {}) }
           : { system: instructions }
       ) + '\n'
     )
     return worker
   }
   async function prepare(text) {
-    if (active || preparing || !text || text.length > 256) return false
+    if (active || preparing || !text || text.length > 256 || (outlines && missingCapability(text)))
+      return false
     const handle = start()
     preparing = (async () => {
       try {
@@ -89,8 +95,11 @@ export function localModel(
         if (handle !== worker) return false
         handle.preparedUntil = 0
         handle.child.stdin.write(
-          JSON.stringify({ prepare: normalizeWon(text), formula: math && wantsEquation(text) }) +
-            '\n'
+          JSON.stringify({
+            prepare: normalizeWon(text),
+            formula: math && wantsEquation(text),
+            ...(outlines ? { outline: true } : {}),
+          }) + '\n'
         )
         const packet = await handle.next()
         if (!packet.prepared) return false
@@ -123,7 +132,7 @@ export function localModel(
       clearTimeout(timeout)
     }
   }
-  async function* tokens(text, signal, allowReuse, formula = false) {
+  async function* tokens(text, signal, allowReuse, formula = false, outline = false) {
     if (active) throw new Error('Model is busy')
     signal.throwIfAborted()
     const handle = start()
@@ -149,7 +158,9 @@ export function localModel(
       const reuse = allowReuse && performance.now() < handle.preparedUntil
       handle.preparedUntil = 0
       sent = true
-      handle.child.stdin.write(JSON.stringify({ id, text, reuse, formula }) + '\n')
+      handle.child.stdin.write(
+        JSON.stringify({ id, text, reuse, formula, ...(outline ? { outline } : {}) }) + '\n'
+      )
       while (true) {
         signal.throwIfAborted()
         pending = handle.next()
@@ -162,7 +173,7 @@ export function localModel(
           return
         }
         if (typeof packet.token !== 'string') throw new Error('Broken response')
-        onEvent({ ...packet, formula })
+        onEvent({ ...packet, formula, ...(outline ? { outline } : {}) })
         yield packet.token
       }
     } finally {
@@ -179,25 +190,30 @@ export function localModel(
       const user = programMessages(previous.length ? text : normalizeWon(text), previous, true)[1]
         .content
       const stop = signal ? AbortSignal.any([signal, timeout]) : timeout
-      if (math && !full && !previous.length && wantsEquation(user)) {
+      if (outlines && !previous.length && missingCapability(user))
+        throw new Error('Unsupported source')
+      if ((outlines || (math && wantsEquation(user))) && !full && !previous.length) {
         let raw = ''
         try {
-          for await (const part of tokens(user, stop, reuse, true)) raw += part
+          for await (const part of tokens(user, stop, reuse, !outlines, outlines)) raw += part
         } catch (error) {
           if (stop.aborted || error.message !== 'Incomplete response') throw error
           raw = ''
         }
         stop.throwIfAborted()
-        const app = equationProgram(user, raw, { editable: true })
+        if (outlines && raw.trim() === 'UNSUPPORTED') throw new Error('Unsupported source')
+        const app = outlines
+          ? outlineProgram(user, raw)
+          : equationProgram(user, raw, { editable: true })
         if (app) {
           yield app
           return
         }
         // Reject the sketch atomically before showing anything. A longer
-        // design may handle a goal that doesn't fit one expression.
+        // design may handle a goal that doesn't fit one small expression or query.
         reuse = false
       }
-      yield* programStream(tokens(user, stop, reuse && !previous.length), {
+      yield* programStream(tokens(user, stop, reuse && !previous.length && !outlines), {
         brief,
         assist: guided && designer && !brief,
       })

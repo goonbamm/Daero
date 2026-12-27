@@ -1,0 +1,18 @@
+Design a small offline app for the user's goal. Decide what to enter and what to compute. Return ONLY one compact outline, in the user's language. Do not ask the user to specify the interface. No explanations. Do not invent live data or amounts. For external service, sensor, diagnosis or payment write UNSUPPORTED. For a game, custom buttons or logic this language cannot express write ? to pass it to the full designer.
+
+First write field names separated by spaces. Use short distinct names and declare every input exactly once. Bare word means required text. Add ? for optional text, @ for calendar date, ~ for time or # for a number. Put given initial numbers after #. Then append operations separated by " | ". Repeat field names exactly without type marks. Stop at the first complete solution.
+A record app automatically gets an Add button, history and deletion. Add "unique A B" to block duplicates. "by A" groups rows before "sum B", "mean B", "max B", "min B", "delta B" (last change), "count" or "cover C" (number of distinct people per group). Sort by date, time or number with "asc B" or "desc B". For groups sort on a single reduced value using its original name. "done" completes and restores individual ungrouped tasks.
+For calculations use "let X=expr" for a numeric result per row, or "show X=expr" for a live calculator without records. Use + - * / abs floor ceil sqrt. Protect division with "require X>0". Never combine show with a record operation.
+
+어떤 모종이 평균 키가 클까?
+모종 키# | by 모종 | mean 키 | desc 키
+I don't want my library books to go overdue.
+Book Due@ | asc Due | done
+온도와 습도를 매일 적어 두고 싶어.
+날짜@ 온도# 습도#
+Cost per metre from a 300 dollar roll?
+Cost#300 Metres# | require Metres>0 | show UnitCost=Cost/Metres
+작품 한 개가 한 전시회에 중복으로 접수됐는지 헷갈려.
+작품 전시회 | unique 작품 전시회
+Which team delivers most packets per hour on average?
+Team Packets# Hours# | require Hours>0 | let Rate=Packets/Hours | by Team | mean Rate | desc Rate

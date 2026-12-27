@@ -66,19 +66,22 @@ def engine(path, threads, system, guided=False, brief=False, fast=False, *,
 
 
 class Prompts:
-    """One model, two fixed prefixes. Never snapshot user tokens."""
+    """One model and up to two fixed prefixes. Never snapshot user tokens."""
 
-    def __init__(self, model, formulas, cache=None):
+    def __init__(self, model, formulas, cache=None, *, outlines=False):
         self.active = False
         self.runners = {False: model}
         self.snapshots = {}
-        if not formulas:
+        if not (formulas or outlines):
             return
+        if formulas and outlines:
+            raise ValueError("Only one auxiliary decoder can be active")
+        auxiliary = "outline" if outlines else "expression"
         llm, _, saved, _ = model
         self.snapshots[False] = cache.primary if cache else (
             saved if saved is not None else llm.save_state())
-        secondary = prompt_tokens(llm, (HERE / "expression.txt").read_text().strip())
-        rule = LlamaGrammar.from_string((HERE / "expression.gbnf").read_text(), verbose=False)
+        secondary = prompt_tokens(llm, (HERE / (auxiliary + ".txt")).read_text().strip())
+        rule = LlamaGrammar.from_string((HERE / (auxiliary + ".gbnf")).read_text(), verbose=False)
         llm.reset()
         if cache:
             from prefix import Prefix
@@ -89,20 +92,20 @@ class Prompts:
         self.active = True
         self.runners[True] = (llm, secondary, None if saved is None else self.snapshots[True], rule)
 
-    def select(self, formula):
-        runner = self.runners[formula]
-        if self.active != formula:
+    def select(self, compact):
+        runner = self.runners[compact]
+        if self.active != compact:
             # Other architectures always restore in prepare/decode. Only a
             # fast-rewind model needs an explicit restore on a mode switch.
             if runner[2] is None:
-                snapshot = self.snapshots[formula]
+                snapshot = self.snapshots[compact]
                 if hasattr(snapshot, "install"):
                     if not snapshot.install(runner[0]):
                         runner[0].reset()
                         runner[0].eval(runner[1])
                 else:
                     runner[0].load_state(snapshot)
-            self.active = formula
+            self.active = compact
         return runner
 
 
@@ -139,7 +142,7 @@ def over_limit(line):
     return len(unquoted.partition("=>")[2].rstrip().rstrip(";").split(";")) > 16
 
 
-def decode(model, request, prepared=None, cancelled=None, *, formula=False, primer=b""):
+def decode(model, request, prepared=None, cancelled=None, *, formula=False, primer=b"", outline=False):
     llm, prefix, state, grammar = model
     # User text cannot inject chat control tokens.
     text = llm.tokenize(request.encode(), add_bos=False, special=False)
@@ -152,7 +155,7 @@ def decode(model, request, prepared=None, cancelled=None, *, formula=False, prim
     if "enable_thinking" in template:
         ending += b"<think>\n\n</think>\n\n"
     suffix = llm.tokenize(ending + primer, add_bos=False, special=True)
-    limit = 48 if formula else 320
+    limit = 48 if formula else 96 if outline else 320
     if len(prefix) + len(text) + len(suffix) + limit > llm.n_ctx():
         raise ValueError("Request too long")
     segments = []
@@ -171,7 +174,7 @@ def decode(model, request, prepared=None, cancelled=None, *, formula=False, prim
             if any(over_limit(part) for part in parts):
                 raise ValueError("Too many actions")
             yield choice["text"]
-            if formula and "\n" in choice["text"]:
+            if (formula or outline) and "\n" in choice["text"]:
                 return
             if len(segments) >= 28:
                 tail = "".join(segments[-28:])
@@ -215,7 +218,8 @@ def main():
     guided = init.get("guided", False)
     brief = init.get("brief", False)
     name = "brief" if brief else "designer" if init.get("designer") else "compact"
-    formulas = guided and not brief and init.get("formulas", False)
+    outlines = guided and not brief and init.get("outlines", False)
+    formulas = guided and not brief and not outlines and init.get("formulas", False)
     system = (HERE / (name + ".txt")).read_text().strip() if guided else init["system"]
     cache_dir = os.environ.get("GENLET_PREFIX_CACHE")
     cache = None
@@ -226,9 +230,10 @@ def main():
     layers = int(os.environ.get("GENLET_GPU_LAYERS", "0"))
     selective = os.environ.get("GENLET_GREEDY_CHECK") == "1"
     model = engine(sys.argv[1], int(sys.argv[2]), system, guided, brief, fast=True,
-                   cache=cache, dual=formulas, gpu_layers=layers, selective=selective)
-    prompts = Prompts(model, formulas, cache)
+                   cache=cache, dual=formulas or outlines, gpu_layers=layers, selective=selective)
+    prompts = Prompts(model, formulas, cache, outlines=outlines)
     send(ready=True, cached=len(model[1]), formulaCached=len(prompts.runners[True][1]) if formulas else 0,
+         outlineCached=len(prompts.runners[True][1]) if outlines else 0,
          restored=cache.hits if cache else 0, reusedModelId=bool(cache and cache.reused_id),
          gpuLayers=layers, greedyCheck=selective,
          setupMs=round((time.monotonic() - start) * 1000))
@@ -242,15 +247,17 @@ def main():
             if cancelled.is_set():
                 raise ValueError("Cancelled")
             formula = bool(formulas and job.get("formula"))
-            runner = prompts.select(formula)
+            outline = bool(outlines and job.get("outline"))
+            compact = formula or outline
+            runner = prompts.select(compact)
             if "prepare" in job:
                 tokens = prepare(runner, job["prepare"])
-                staged = (formula, tokens) if tokens else None
+                staged = (compact, tokens) if tokens else None
                 send(prepared=bool(tokens))
                 continue
-            reuse = previous and previous[0] == formula and job.get("reuse")
+            reuse = previous and previous[0] == compact and job.get("reuse")
             for token in decode(runner, job["text"], previous[1] if reuse else None,
-                                cancelled, formula=formula):
+                                cancelled, formula=formula, outline=outline):
                 send(token=token)
             send(done=True)
         except (RuntimeError, ValueError, TypeError, KeyError):

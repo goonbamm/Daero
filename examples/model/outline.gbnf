@@ -1,0 +1,15 @@
+# One conditional record of field declarations and relational operations.
+# No markers for apps or task families. The JS compiler resolves names,
+# scopes, required fields and aggregate outputs before returning a program.
+root ::= ("?" | "UNSUPPORTED" | field (" " field)* (sep clause)*) "\n"?
+sep ::= " | "
+field ::= name ("#" number? | "@" | "~" | "?")?
+name ::= [a-zA-Z\uac00-\ud7a3] [a-zA-Z0-9_\uac00-\ud7a3]*
+number ::= [0-9]+ ("." [0-9]+)?
+clause ::= ("unique " | "by " | "asc " | "desc ") name (" " name)* | ("sum " | "mean " | "max " | "min " | "delta " | "cover " | "signed " | "roster ") name | ("le " | "lt " | "ge " | "gt ") name " " binding | "remain " binding | ("let " | "show ") name "=" expr | "require " expr compare expr | "done" | "count" | "center"
+binding ::= name "=" number
+compare ::= ">=" | "<=" | ">" | "<" | "!=" | "=="
+expr ::= term (op term)*
+op ::= "+" | "-" | "*" | "/" | "%" | "**"
+term ::= "-"? atom
+atom ::= number | name | "(" expr ")" | ("abs" | "round" | "ceil" | "floor" | "sqrt" | "dayNumber" | "minuteNumber" | "clockText") "(" expr ")" | ("min" | "max") "(" expr "," expr ")"
