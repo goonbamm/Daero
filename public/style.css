@@ -898,3 +898,25 @@ nav button:hover,
     min-height: 320px;
   }
 }
+#body .source {
+  display: block;
+  width: 100%;
+  min-height: 210px;
+  font:
+    14px/1.65 ui-monospace,
+    monospace;
+  color: #dceaff;
+  background: #15223c;
+  padding: 16px;
+  border: 0;
+  border-radius: 14px;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+#body .recipe-error {
+  color: #a52835;
+  font-size: 14px;
+}
+#body .recipe-error:empty {
+  margin-bottom: 16px;
+}

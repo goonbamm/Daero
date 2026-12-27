@@ -1,5 +1,6 @@
 import {
   createSession,
+  createPlanner,
   plan,
   valid,
   encodeLine,
@@ -20,6 +21,8 @@ for (const policy of policies) {
   turn.commit('10 minute timer')
   turn.cancel()
 }
+const cookbook = createPlanner()
+createSession(cookbook).begin().preview('15분 독서')
 const recipes = compileRecipes('')
 const json: unknown = JSON.parse('[]')
 if (valid(json)) session.replace(json.map(encodeLine).map(decodeLine))

@@ -115,12 +115,25 @@ The parser allows up to 12 operands, eight unique field labels, six nested paren
 
 ### Compile Markdown once
 
+To add a private overlay while keeping the built-in shortcuts, pass the Markdown source to `createPlanner`. This precompiles the pattern lookup and returns matching planner and guard functions. It rejects conflicts with the built-in catalog and exposes the normalized personal names in `aliases`.
+
 ```js
-import { compileRecipes, createSession, plan } from 'realtime-genapp'
+import { createPlanner, createSession } from 'realtime-genapp'
+
+const book = createPlanner(markdown)
+const session = createSession(book)
+session.begin().preview('study 25 min rest 5 min')
+```
+
+To supply a complete replacement catalog instead, use the lower-level API below.
+
+```js
+import { compileRecipes, createSession, plan, ready } from 'realtime-genapp'
 
 const recipes = compileRecipes(markdown)
 const session = createSession({
-  planner: (text, previous) => plan(text, previous, recipes)
+  planner: (text, previous) => plan(text, previous, recipes),
+  guard: (text, next, previous) => ready(text, next, previous, recipes)
 })
 ```
 

@@ -3,6 +3,7 @@ import { createSession } from './session.js'
 import { encodeLine } from './lines.js'
 import { createLab } from './lab.js'
 import { plan } from './plan.js'
+import { createBook } from './book.js'
 import { valid } from './schema.js'
 import { button, el, createRenderer } from './widgets.js'
 import { icon } from './icons.js'
@@ -11,7 +12,20 @@ const $ = (s) => document.querySelector(s)
 for (const span of document.querySelectorAll('[data-icon]'))
   span.replaceWith(icon(span.dataset.icon))
 const { render } = createRenderer($('#surface'))
-const session = createSession()
+const book = createBook({
+  modal,
+  close: () => dialog.close(),
+  applied(aliases) {
+    message(
+      aliases.length
+        ? '내 레시피를 적용했어요. 등록한 표현 ' + aliases.length + '개를 입력하거나 말해 보세요.'
+        : '내 레시피를 비웠어요.'
+    )
+    input.focus()
+    input.select()
+  },
+})
+const session = createSession({ planner: book.planner, guard: book.guard })
 const lab = createLab()
 const input = $('#text')
 const examples = [
@@ -33,13 +47,22 @@ const dialog = $('dialog')
 function modal(title, ...children) {
   $('.dialog-head h2').textContent = title
   $('#body').replaceChildren(...children)
-  dialog.showModal()
+  if (!dialog.open) dialog.showModal()
+  dialog.scrollTop = 0
 }
 $('#close').onclick = () => dialog.close()
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close()
 }
-$('#help').onclick = () => modal('사용 가이드', $('#guide').content.cloneNode(true))
+dialog.addEventListener('close', () => {
+  if (!dialog.open) $('#body').replaceChildren()
+})
+$('#help').onclick = () => {
+  const personal = button('book', '내 레시피 편집', () => book.open(), 'secondary')
+  const actions = el('div', 'row')
+  actions.append(personal)
+  modal('사용 가이드', actions, $('#guide').content.cloneNode(true))
+}
 $('#history').onclick = () => {
   const entries = history.map((entry) =>
     button(
@@ -109,7 +132,11 @@ $('#code').onclick = () => {
     'secondary'
   )
   buttons.append(copy, open, format)
-  if (shown.length) buttons.append(save)
+  if (shown.length)
+    buttons.append(
+      save,
+      button('book', '레시피 만들기', () => book.open(shown), 'secondary')
+    )
   modal(
     '앱 명세',
     el(
@@ -123,11 +150,11 @@ $('#code').onclick = () => {
 }
 $('#metric').onclick = () =>
   modal(
-    '첫 화면까지 걸린 시간',
+    '화면 반영 시간',
     el(
       'p',
       null,
-      '요청을 처리하기 시작한 시점부터 조작 가능한 첫 화면을 DOM에 반영하고 다음 두 번째 애니메이션 프레임에 도달하기까지의 시간입니다. 화면 표시 시점의 근삿값입니다.'
+      '최근에 해석한 입력을 처리하기 시작한 시점부터 화면을 갱신하고 두 번째 애니메이션 프레임에 도달하기까지의 시간입니다. 화면 표시 시점의 근삿값입니다.'
     ),
     el(
       'p',
@@ -251,13 +278,21 @@ document.addEventListener('keydown', (e) => {
   else restore()
 })
 
+const localVoice = document.documentElement.hasAttribute('data-local-voice')
+if (localVoice) $('#status').lastChild.textContent = '기기 내 음성'
+window.addEventListener('pagehide', () => {
+  if (speech || request) restore()
+})
+
 $('#mic').onclick = () => {
   if (speech) {
     speech.stop()
     return
   }
   stop()
-  const API = window.SpeechRecognition || window.webkitSpeechRecognition
+  const API = localVoice
+    ? window.GenletLocalSpeech
+    : window.SpeechRecognition || window.webkitSpeechRecognition
   if (!API)
     return message(
       '이 브라우저는 음성 인식을 지원하지 않아요. 키보드로 입력하거나 Chrome에서 열어 주세요.'
@@ -294,7 +329,12 @@ $('#mic').onclick = () => {
   }
   $('#prompt').classList.add('listening')
   $('#mic').setAttribute('aria-pressed', true)
-  message('듣고 있어요. 음성은 브라우저의 인식 서비스로 전송될 수 있어요.')
+  if (localVoice) {
+    message('기기 내 음성 인식을 준비 중이에요.')
+    rec.onstart = () => {
+      if (speech === rec) message('듣고 있어요. 이 기기에서만 음성을 처리해요.')
+    }
+  } else message('듣고 있어요. 음성은 브라우저의 인식 서비스로 전송될 수 있어요.')
   try {
     rec.start()
   } catch {

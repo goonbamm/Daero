@@ -67,7 +67,17 @@ export interface Formula {
 export function createSession(options?: SessionOptions): Session
 export function valid(input: unknown): input is App
 export function plan(input: string, previous?: App, recipes?: ReadonlyMap<string, App>): App | null
-export function ready(input: string, next: App, previous?: App): boolean
+export function ready(
+  input: string,
+  next: App,
+  previous?: App,
+  recipes?: ReadonlyMap<string, App>
+): boolean
+export function createPlanner(markdown?: string): {
+  readonly aliases: readonly string[]
+  readonly planner: (text: string, previous?: App) => App | null
+  readonly guard: (text: string, next: App, previous?: App) => boolean
+}
 export function parseFormula(source: string): Formula | null
 export function decodeLine(line: string): Spec
 export function encodeLine(spec: Spec): string

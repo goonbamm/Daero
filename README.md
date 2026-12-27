@@ -43,6 +43,14 @@ The lab replays timestamped recognition events from **machine-generated speech**
 | `장보기 체크리스트: 우유, 달걀, 빵` | A checklist with three initial items |
 | `counter for eight glasses of water` | A goal and progress counter |
 
+### Teach the playground a phrase
+
+1. Commit `10 minute timer and notes` and open **명세 → 레시피 만들기**.
+2. Replace the selected recipe name with `retro for {minutes} minutes`. Keep the two hash marks at the start. Press **이 탭에 적용**.
+3. Enter `retro for 35 minutes`. Change 35 to 15. The timer duration comes from the phrase. The notes stay editable.
+
+Personal recipes last until you close or refresh the tab. **가이드 → 내 레시피 편집** lets you copy the Markdown, paste other recipes or clear them. Adding a name does not upload your recipes. The regular model button, if enabled and pressed, still sends your current request and prior app definition.
+
 ## Embed it
 
 Install from GitHub in a project that supports ES modules and CSS imports.
@@ -95,7 +103,7 @@ You can set `CHROMIUM_PATH` to an installed Chromium binary. Run `npm run recipe
 ## Boundaries
 
 - Local planning uses rules and precompiled recipes. It does not generate arbitrary code or support all natural language. Each tool type can occur once in a composition.
-- Microphone input depends on browser support and permissions. A browser may send audio to its recognition provider. Text and the replay lab work without speech services.
+- Microphone input depends on browser support and permissions. A browser may send audio to its recognition provider. Text and the replay lab work without speech services. For on-device speech, see the [local Vosk adapter](examples/voice/README.md).
 - [Optional model mode](docs/model.md) streams validated records from a Chat Completions endpoint after explicit submission. It sends the prompt and previous specification, including initial list labels. No API key reaches the browser.
 - The demo keeps data in the tab. Refreshing clears live inputs. Bookmarks and exported files carry the initial specification and can expose its values. Use synthetic examples when reporting issues.
 - The viewer has no external action primitives. See [security notes](SECURITY.md) and [how to contribute](CONTRIBUTING.md).
