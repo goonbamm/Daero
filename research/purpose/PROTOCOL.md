@@ -42,3 +42,7 @@ After two animation frames, time the completion of **all** required scripted edi
 5. Preserve the v0.6 SDK. Run the unchanged regression suite, verify the public entry points and type declarations and install from the package tarball.
 
 Report failures and residual limitations even on a passing run. Keep pre-inspection and post-inspection results separate. Scope and thresholds are fixed across attempts.
+
+## Wording policy, before the first test
+
+The local writer is [write_cases.py](write_cases.py) using llama-cpp-python 0.3.38 and unsloth/Qwen3-4B-Instruct-2507-GGUF, Q4_K_M, SHA-256 `3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597`. It writes one Korean request per brief. During pilot authoring it sometimes dropped a critical word (e.g. an average became a total), added arbitrary prices or produced a solution instead of a question. The script therefore restricts form, checks a short list of semantic contrasts against the original brief and allows up to four attempts under the same brief. These constraints bias the language distribution and are published. No filtering by recognition quality or application behavior. Keep the full writing trail and count unresolved wording errors in the denominator. The replication uses the same local writer in new contexts. All evaluation uses the literal files committed by hash, independent of any variation in local model output when regenerating the study.
