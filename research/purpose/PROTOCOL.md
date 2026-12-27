@@ -1,0 +1,44 @@
+# Daero v0.7 · Spoken goals
+
+Pre-implementation plan. The product baseline is `ba62183`. Run the browser planner without an optional text generation server in both conditions. Keep the existing everyday set separate.
+
+## What this can measure
+
+Can a Korean speaker state an intended outcome and immediately operate a local app that carries it out? Known capabilities include records, time, arithmetic, comparison and allocation. A new combination or utterance need not imply an entirely new operation. This is a controlled generalization test within a published range of tasks. It is not a sample of arbitrary users, a test of native speech in noise, or evidence for arbitrary software synthesis.
+
+The implementer wrote the task families and the behavioral tests. [81 possible briefs](briefs.json) occupy 40 strata. The two tests share strata, never a selected brief. [Sampling](draw.py) takes two distinct variants from each stratum and separately shuffles the test order. In each set the distribution is 6 calculations, 7 journals, 7 schedules, 7 management tasks, 7 comparisons and 6 decisions. The second 40 cannot replace the first 40. In particular, no substitution for failed prompts, ASR errors or a low-scoring field.
+
+The selected variants, order, synthesis voices, seeds and final wording are withheld from development. An independent local language model with no access to Daero, its training data or its outputs supplies the spoken utterances. It receives only a generic brief and style guidance. Run the writer and commit to the corpus before changing production or training code. This is blind wording and assignment within known tasks, not an external human study. A second independent wording is reserved for replication. If the primary test is opened and used for development, later results on that set must be identified as retests and the second set run once after any changes are frozen. Always retain the first runs intact.
+
+| Frozen file | SHA-256 |
+| --- | --- |
+| briefs.json | `e10a79c31b40c245deee14c96bc8d9d8334a242c9f03be12de17ae934af8e34e` |
+| first.briefs | `c20d2633a62b30e1e5af389d0c8623f2199f942e70bc279acb882130f64bb421` |
+| second.briefs | `9ceb3931d9e58a648655e9341c1c1cb09c34e269604ee465cc14fc16b43191a6` |
+| seed | `ddccf5a888538f16cfa34d273fae76ef31f5f327ac72bfdb280b7a2d53d3febf` |
+
+## Behaviors
+
+Use only visible, enabled controls in the live surface. Require results with the right semantic roles. Report hand-review exclusions separately from the mechanical result. A bad question remains in the denominator. No beneficial manual corrections to automatic failures. Do not pass a displayed title, empty form, static example, confirmation or chat response.
+
+- Calculations must use independent inputs with appropriate labels, units, rounding and the same output across three changed sets of values. Tolerance is the larger of 0.006 and 0.2% of the expected magnitude.
+- Journal entries must survive subsequent additions. Verify values associated with their dates where dates matter. Test any requested aggregate after further edits. Check a sequence where mean, sum, extrema and last change differ.
+- For schedules, insert events out of order and verify the ordering or requested relationship. Check conflicts with separate events on the same day and on a different day. For a countdown, change dates across a month boundary. Verify attributes of assigned or attended events together.
+- Management requires observable changes to the relevant state. Examples include independent balances on two items, resolving one of two unrelated tasks, preventing a duplicate without blocking the next day, and changing a participant's net balance. Verify the association of possibly confusable roles.
+- Comparisons must identify the correct winner after multiple entries. For grouped measures a new observation changes the answer. For quantity-normalized prices, price alone gives the wrong answer.
+- Decisions must implement the requested rule. Exercise votes with a lead change, a full rotation, participant draws, two rounds of disjoint pairings, or a constrained choice in which a naive rank gets the wrong answer. For thresholds place values on both sides of the cutoff.
+- Verify the original 16 through the unmodified v0.6 behavioral and numeric role tests.
+
+## Timing and gates
+
+Supertonic 2 at 1.05×, six steps, 16 kHz mono WAVs, trailing samples below the existing reference threshold trimmed. Use all four voices F3, M3, F5 and M5 ten times each per set. Both builds receive identical bytes in real time in Chromium through Web Audio and the microphone path, Korean streaming Zipformer, batch review, early, tail, words and local Whisper fallback. No preloaded transcript, completion hint, goal id, WAV duration or expected answer supplied to program generation. A fresh page for each utterance, in file order. Record the browser version, speech settings, utterance hashes, stream, attempts and final surface. Use fixed code snapshots. Record timeouts and errors as failures. Also report typed controls for diagnosis, separately from the audio scores.
+
+After two animation frames, time the completion of **all** required scripted edits. Measure relative to the earlier of trimmed WAV duration and playback end callback. Negative means a fulfilled action before the end of speech. Preserve the result and inputs across later ASR revisions. Losing them invalidates the time and requires a fresh success. A false start cannot make a later correction fast. This measures scripted operation, not human reaction time.
+
+1. At least **20/40** successes at or before +250 ms from speech end.
+2. At least **32/40** successes at or before +2,000 ms, including the earlier successes.
+3. At least **15/16** on the existing everyday set at or before +250 ms.
+4. No lookup, training or code keyed to a held-out example. Check coverage by reviewing program composition, training/data boundaries, and independent perturbations.
+5. Preserve the v0.6 SDK. Run the unchanged regression suite, verify the public entry points and type declarations and install from the package tarball.
+
+Report failures and residual limitations even on a passing run. Keep pre-inspection and post-inspection results separate. Scope and thresholds are fixed across attempts.
