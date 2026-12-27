@@ -5,7 +5,7 @@ import { localModel } from '../../local-model.js'
 import { createMachine, plan } from '../../public/index.js'
 import { passes } from '../generation/probe.js'
 import { sha, lines } from './audit.js'
-import { readFileSync, appendFileSync, writeFileSync, createReadStream } from 'node:fs'
+import { readFileSync, appendFileSync, writeFileSync, createReadStream, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { basename } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -60,6 +60,41 @@ function enabled(source) {
 }
 
 const tenth = (ms) => Math.round(ms * 10) / 10
+
+// A long CPU run may lose its host. Only continue an intact sequence of
+// complete pairs. Never overwrite the original timings, drop a failure,
+// append behind a truncated line, or change the alternating arm order.
+export function resumeOffset(raw, meta, tests) {
+  assert.ok(raw.endsWith('\n'), 'Partial line at end of run')
+  const [prior, ...rows] = lines(raw)
+  const steady = ({ warmMs, ready, ...rest }) => ({
+    ...rest,
+    worker: {
+      cached: ready.cached,
+      outlineCached: ready.outlineCached,
+      formulaCached: ready.formulaCached,
+      gpuLayers: ready.gpuLayers,
+      greedyCheck: ready.greedyCheck,
+    },
+  })
+  assert.equal(prior.ready.ready, true)
+  assert.equal(meta.ready.ready, true)
+  assert.deepEqual(steady(prior), steady(meta), 'Model, code or experiment changed')
+  assert.deepEqual(
+    rows.map(({ id, request }) => ({ id, request })),
+    tests.slice(0, rows.length)
+  )
+  for (const row of rows) {
+    for (const arm of ['full', 'compact']) {
+      const item = row[arm]
+      assert.equal(item?.mode, arm)
+      assert.ok(Number.isFinite(item.elapsed) && item.elapsed >= 0)
+      assert.ok(Array.isArray(item.prefixes) && (item.error || item.source))
+    }
+  }
+  return rows.length
+}
+
 async function collect(model, out, group) {
   const tests = corpora[group]
   if (!tests || !model || !out)
@@ -99,7 +134,12 @@ async function collect(model, out, group) {
     start = performance.now()
     meta.ready = await worker.warm()
     meta.warmMs = clock()
-    writeFileSync(out, JSON.stringify(meta) + '\n', { flag: 'wx' })
+    let offset = 0,
+      resumed = false
+    if (process.env.GENLET_RESUME === '1' && existsSync(out)) {
+      offset = resumeOffset(readFileSync(out, 'utf8'), meta, tests)
+      resumed = true
+    } else writeFileSync(out, JSON.stringify(meta) + '\n', { flag: 'wx' })
     console.log('ready', meta.ready)
     async function attempt(text, mode) {
       const row = (current = {
@@ -126,9 +166,11 @@ async function collect(model, out, group) {
       return row
     }
     for (const [i, { id, request }] of tests.entries()) {
+      if (i < offset) continue
       const first = i % 2 === 0 ? 'full' : 'compact'
       const other = first === 'compact' ? 'full' : 'compact'
       const row = { id, request }
+      if (resumed && i === offset) row.restart = { offset, warmMs: meta.warmMs, ready: meta.ready }
       row[first] = await attempt(request, first)
       row[other] = await attempt(request, other)
       const spec = plan(request)?.[0]
@@ -169,7 +211,12 @@ export function loadRun(file) {
     rows.map(({ id, request }) => ({ id, request })),
     source
   )
-  for (const row of rows) {
+  for (const [i, row] of rows.entries()) {
+    if (row.restart) {
+      assert.equal(row.restart.offset, i)
+      assert.equal(row.restart.ready.ready, true)
+      assert.ok(Number.isFinite(row.restart.warmMs) && row.restart.warmMs >= 0)
+    }
     for (const mode of ['full', 'compact']) {
       const job = row[mode]
       assert.ok(Number.isFinite(job.elapsed) && job.elapsed >= 0)
