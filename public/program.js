@@ -304,6 +304,20 @@ function freeze(value) {
   return value
 }
 
+// A read-only projection is free to change between speech events. The
+// query planner emits its typed row schema in the state initializer.
+export function writeKey(source, exact = false) {
+  return source
+    .split('\n')
+    .filter(
+      (line) =>
+        (/^(?:state|text|date|time|slider|choice|check|button|list|grid|draw) /.test(line) &&
+          !/ => entries = \[\]$/.test(line)) ||
+        (exact && line.startsWith('num '))
+    )
+    .join('\n')
+}
+
 export function createMachine(source) {
   return build(source)
 }
@@ -413,22 +427,13 @@ function build(source, prior) {
     fork(nextSource, { sameTurn = false } = {}) {
       // Recognizers revise a provisional title while the user is already
       // typing. Never migrate across different event or record schemas.
-      const body = (s) =>
-        s
-          .split('\n')
-          .filter(
-            (line) =>
-              /^(?:state|text|date|time|slider|choice|check|button|list|grid|draw) /.test(line) &&
-              !/ => entries = \[\]$/.test(line)
-          )
-          .join('\n')
       // An extra numeric input can supply a late deadline. Keep old
       // declarations only if the entire prior set is still present.
       const numericNames = (s) => new Set([...s.matchAll(/^num (\S+) = /gm)].map((m) => m[1]))
       const nextNames = sameTurn && numericNames(nextSource)
       const continuing =
         sameTurn &&
-        body(source) === body(nextSource) &&
+        writeKey(source) === writeKey(nextSource) &&
         [...numericNames(source)].every((n) => nextNames.has(n))
       return build(nextSource, { model, data, history, continuing, sameTurn })
     },

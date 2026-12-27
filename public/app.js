@@ -5,6 +5,8 @@ import { createLab } from './lab.js'
 import { plan } from './plan.js'
 import { amountsIn, missingAmounts, trailingHypothesis } from './ground.js'
 import { designGoal } from './goals.js'
+import { describeQuery } from './query.js'
+import { changedSpokenFact, preferOutline } from './outline-review.js'
 import { readable } from './program-view.js'
 import { createBook } from './book.js'
 import { valid, proposalFor } from './schema.js'
@@ -63,14 +65,17 @@ const examples = [
 ]
 const goals = [
   ['coins', '자전거 자금', '90일 안에 자전거 살 돈 45만 원을 모으고 싶어'],
+  ['history', '여행비 정산', '친구들이랑 여행 왔는데 누가 얼마를 냈는지 너무 헷갈려.'],
+  ['checklist', '냉장고', '냉장고에 있는 음식들이 자꾸 상해서 버리게 돼.'],
+  ['wave', '반려견 약', '우리 강아지가 약을 먹었는지 가족끼리 자꾸 헷갈려.'],
   ['timer', '대기 시간', '어느 카페의 평균 대기 시간이 가장 짧을까?'],
+  ['calculator', '공동 주문', '단가와 수량에 배송비도 포함해서 똑같이 나누면 얼마야?'],
+]
+const ideas = [
   ['history', '설거지 당번', '식구들이 설거지 당번을 공평하게 맡았으면 좋겠어'],
   ['calculator', '축제 장사', '축제 때 레모네이드를 몇 잔 팔아야 본전일까?'],
   ['checklist', '빌려준 물건', '친구들에게 빌려준 물건을 자꾸 까먹어'],
   ['wave', '성장 관찰', '창가의 바질이 얼마나 자라는지 궁금해'],
-  ['calculator', '공동 주문', '단가와 수량에 배송비도 포함해서 똑같이 나누면 얼마야?'],
-]
-const ideas = [
   [
     'spark',
     '유리 공방',
@@ -701,23 +706,36 @@ $('#mic').onclick = () => {
     message(hosted ? '서버 음성 인식을 준비 중이에요.' : '기기 내 음성 인식을 준비 중이에요.')
     rec.accept = (text) => Boolean(reply(text) || planner(text, saved.specs))
     rec.hold = (draft, primary) => trailingHypothesis(draft, primary) && !rec.accept(primary)
+    const observedOutlines = new Set()
+    const evidence = (proposal, interim) => ({
+      interim,
+      visible: session.state.design,
+      edited: hasEditedDraft(),
+      confirmed: !!proposal?.outline && observedOutlines.has(proposal.outline),
+    })
+    const observe = (d) => {
+      if (d?.outline && observedOutlines.size < 16) observedOutlines.add(d.outline)
+    }
     rec.tail = (partial, primary) => {
       if (
         followUp ||
         rec.continuous ||
         !primary ||
         !partial ||
-        session.state.phase !== 'preview' ||
-        !session.state.design?.features.includes('both')
+        (session.state.phase !== 'preview' && session.state.phase !== 'waiting')
       )
         return false
       const key = (text) => text.replace(/[\s.,!?。]/g, '')
       if (!key(partial).startsWith(key(primary)) || key(partial) === key(primary)) return false
       const candidate = interimPlanner(partial, saved.specs)
-      return (
-        directionOnly(session.state.design, proposalFor(candidate)) &&
-        book.guard(partial, candidate, saved.specs)
-      )
+      if (!candidate || !book.guard(partial, candidate, saved.specs)) return false
+      const design = proposalFor(candidate)
+      const current = session.state.phase === 'preview' ? session.state.design : null
+      const accepted =
+        directionOnly(current, design) ||
+        preferOutline(primary, partial, current, design, evidence(design, true))
+      observe(design)
+      return accepted
     }
     const earlyFields = new Set()
     const calculationKeys = new Set()
@@ -732,9 +750,21 @@ $('#mic').onclick = () => {
           /^(geometry|motion|intensity|arithmetic|batches|durations|money):/.test(f)
         )
       if (math && calculationKeys.size < 12) calculationKeys.add(fieldNames(proposal))
-      if (rec.accept(primary)) {
-        if (!math || reply(primary) || hasEditedDraft()) return false
-        const current = proposalFor(planner(primary, saved.specs))
+      const prior = planner(primary, saved.specs)
+      if (accepted && proposal.outline) {
+        const preferred = preferOutline(
+          primary,
+          partial,
+          proposalFor(prior),
+          proposal,
+          evidence(proposal, true)
+        )
+        observe(proposal)
+        if (preferred) return true
+      }
+      if (prior) {
+        if (!math || hasEditedDraft()) return false
+        const current = proposalFor(prior)
         return !!current && preferCalculation(primary, partial, current, proposal, true)
       }
       if (accepted && proposal.features.includes('groupBy') && earlyFields.size < 12)
@@ -744,10 +774,17 @@ $('#mic').onclick = () => {
     rec.review = (first, second, wordChoice = false) => {
       // Check whole alternate transcripts for missing directions, a prior
       // agreement on a field, changed quantities or a failed stream.
-      if (!rec.accept(second)) return false
+      const revised = planner(second, saved.specs)
+      if (!reply(second) && !revised) return false
+      const primary = planner(first, saved.specs)
+      const a = proposalFor(primary)
+      const b = proposalFor(revised)
       if (!rec.continuous && !followUp) {
-        const a = proposalFor(planner(first, saved.specs))
-        const b = proposalFor(planner(second, saved.specs))
+        if (primary && (a?.outline || b?.outline) && changedSpokenFact(first, second)) return false
+        if (preferOutline(first, second, a, b, evidence(b, false))) {
+          rec.outlineChanged = true
+          return true
+        }
         if (
           preferCalculation(first, second, a, b, b && calculationKeys.has(fieldNames(b))) &&
           (!hasEditedDraft() ||
@@ -756,8 +793,6 @@ $('#mic').onclick = () => {
           return true
       }
       if (wordChoice && !rec.continuous && !followUp && !hasEditedDraft()) {
-        const a = proposalFor(planner(first, saved.specs))
-        const b = proposalFor(planner(second, saved.specs))
         if (preferWords(first, second, a, b)) {
           rec.wordChanged = true
           return true
@@ -767,16 +802,14 @@ $('#mic').onclick = () => {
       // on a field name while the streaming decoder revises one noun.
       // Never splice transcripts or use this signal to alter a quantity.
       if (earlyFields.size || /(?:가장|제일)[.?!]?$/.test(first.trim())) {
-        const a = proposalFor(planner(first, saved.specs))
-        const b = proposalFor(planner(second, saved.specs))
         if (preferReview(a, b, earlyFields)) {
           if (a.features.includes('both') && !b.features.includes('both')) rec.orderChanged = true
           else rec.fieldChanged = true
           return true
         }
       }
-      const numbers = (text) => {
-        const proposal = designGoal(text)
+      const numbers = (text, inferred) => {
+        const proposal = inferred ?? designGoal(text)
         if (!proposal) return null
         // Compare grounded facts only. Alternative labels and guessed
         // default values are not evidence of a changed spoken quantity.
@@ -784,14 +817,14 @@ $('#mic').onclick = () => {
           .filter((m) => !proposal.examples.includes(m[1]))
           .map((m) => m[2])
       }
-      const before = numbers(first),
-        after = numbers(second)
+      const before = numbers(first, a),
+        after = numbers(second, b)
       rec.quantityChanged = !!(
         after?.length &&
         before &&
         JSON.stringify(before) !== JSON.stringify(after)
       )
-      return rec.quantityChanged || !rec.accept(first)
+      return rec.quantityChanged || !(reply(first) || primary)
     }
     rec.onrefine = () => {
       if (speech === rec)
@@ -812,7 +845,9 @@ $('#mic').onclick = () => {
 
 function warnAboutReview(rec) {
   if (request) return
-  if (rec.wordChanged)
+  if (rec.outlineChanged)
+    message('두 인식 결과 중 더 긴 문장으로 설계했어요. 입력 항목과 계산 방식을 확인해 주세요.')
+  else if (rec.wordChanged)
     message(
       '두 인식 문장 중 비교 질문을 더 자연스럽게 읽은 쪽을 골랐습니다. 항목 이름을 확인해 주세요.'
     )
@@ -1002,7 +1037,7 @@ function boot() {
       return
     }
   }
-  execute(goals[0][2])
+  execute(goals[location.hash === '#purpose' ? 1 : 0][2])
   if (location.hash === '#lab') navigate()
 }
 boot()
@@ -1160,6 +1195,35 @@ function explainGoal(design) {
   list('입력과 초기값', ['num', 'text', 'choice', 'check'], true)
   list('할 수 있는 일', ['button', 'list', 'grid'])
   list('자동으로 계산하는 값', ['show', 'meter', 'chart', 'table'])
+  if (design.outline) {
+    const { descriptions, suggestions } = describeQuery(design)
+    if (descriptions.length) {
+      const rules = el('ul', 'design-steps')
+      for (const line of descriptions) rules.append(el('li', null, line))
+      groups.push(el('h3', null, '계산과 기록 방식'), rules)
+    }
+    if (suggestions.length && proposalFor(current) === design && !draft && !speech && !request) {
+      const row = el('div', 'row')
+      for (const suggestion of suggestions)
+        row.append(
+          button(
+            'history',
+            suggestion,
+            () => {
+              const updated = plan(suggestion, current)
+              if (!updated) return
+              dialog.close()
+              execute(suggestion, updated)
+            },
+            'secondary'
+          )
+        )
+      groups.push(el('h3', null, '입력한 기록을 그대로 두고 바꾸려면'), row)
+    }
+    const code = el('details', 'pg-hints')
+    code.append(el('summary', null, '생성된 짧은 명세'), el('pre', null, design.outline))
+    groups.push(code)
+  }
   modal(
     'AI가 제안한 설계',
     el(

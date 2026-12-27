@@ -113,7 +113,11 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
   issue.setAttribute('role', 'status')
   issue.hidden = true
   const head = el('div', 'pg-heading')
-  const heading = el('h2', '', proposal ? headline(machine.title) : machine.title)
+  const heading = el(
+    'h2',
+    '',
+    proposal?.caption ?? (proposal ? headline(machine.title) : machine.title)
+  )
   const undo = el('button', 'pg-back', ko ? '실행 취소' : 'Undo')
   const reset = el('button', 'pg-back', ko ? '초기화' : 'Reset')
   head.append(heading, undo, reset)
@@ -145,6 +149,10 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
       ? el('small', 'pg-example', ko ? '예시' : 'Example')
       : null
     const box = el(v.kind === 'choice' ? 'select' : 'input')
+    if (proposal?.outline && v.kind === 'text' && !v.format) {
+      const fields = proposal.outline.split(' | ', 1)[0].split(' ')
+      if (fields.includes(v.label + '?')) box.placeholder = ko ? '선택 사항' : 'Optional'
+    }
     box.setAttribute('aria-label', caption)
     box.dataset.variable = v.label
     if (v.kind === 'choice') {

@@ -1,3 +1,4 @@
+import { writeKey } from './program.js'
 import { programView } from './program-view.js'
 import { observationBody } from './question-review.js'
 import { icon } from './icons.js'
@@ -462,8 +463,10 @@ export function createRenderer(surface, { language } = {}) {
   // A hypothesis can disappear between two matching revisions. Within that
   // one turn, remember up to four edited drafts. For generated comparisons
   // the two projections of the exact same observations share one draft.
-  // A change in the key, data, action or aggregation must never share it.
+  // Grouped v0.6 statements also include the aggregation in their key.
+  // For typed outlines a query-only change can safely retain the raw rows.
   function draftKey(program, proposal) {
+    if (proposal.outline) return 'outline:' + writeKey(program.source, true)
     if (proposal.features?.includes('groupBy')) return observationBody(program.source)
     return program.source.slice(program.source.indexOf('\n'))
   }

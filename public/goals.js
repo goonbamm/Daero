@@ -437,7 +437,7 @@ export function proposeGoal(request, interim) {
     }
     if (!result?.lines?.length || result.confidence < 0.675) return null
     const { flags, equations, bindings } = result.options
-    const source = ['app ' + (result.title ?? titleOf(text)), ...result.lines].join('\n')
+    const source = ['app ' + titleOf(text), ...result.lines].join('\n')
     if (!isProgram(source)) return null
     const examples = [...source.matchAll(/^num (\S+) = /gm)]
       .map((m) => m[1])
@@ -445,7 +445,7 @@ export function proposeGoal(request, interim) {
     const features = [...flags, ...[...equations].map(([k, v]) => k + '=' + v)]
     return Object.freeze({
       source,
-      ...(result.outline ? { outline: result.outline } : {}),
+      ...(result.outline ? { outline: result.outline, caption: result.title } : {}),
       score: Math.round(result.confidence * 1000) / 1000,
       features: Object.freeze(features),
       examples: Object.freeze(examples),

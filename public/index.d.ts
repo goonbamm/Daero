@@ -162,6 +162,7 @@ export function createPlanner(markdown?: string): {
 export function parseFormula(source: string): Formula | null
 export interface GoalDesign {
   readonly outline?: string
+  readonly caption?: string
   readonly source: string
   readonly score: number
   readonly features: readonly string[]

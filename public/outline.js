@@ -404,14 +404,21 @@ function lower(p, title) {
     if (done) {
       def('_queue', relation)
       def('_past', 'filter(range(len(_rows)),_closed[it])')
-      const badge = sorts.length
-        ? nameOf([...column.keys()][sorts[0].at]) + (desc ? ' 높은 순' : ' 빠른 순') + ' · '
-        : ''
-      emit(
-        'list ' +
-          badge +
-          '누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)'
-      )
+      if (sorts.length) {
+        const badge = nameOf([...column.keys()][sorts[0].at])
+        emit(
+          'section ' +
+            badge +
+            (sorts[0].kind === 'num'
+              ? desc
+                ? ' 높은 순'
+                : ' 낮은 순'
+              : desc
+                ? ' 늦은 순'
+                : ' 빠른 순')
+        )
+      }
+      emit('list 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)')
       emit(
         'list 완료 · 누르면 복원 = map(_past,concat(["✓"],_rows[it])) => _closed = set(_closed,_past[i],false)'
       )

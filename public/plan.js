@@ -1,3 +1,4 @@
+import { reviseQuery } from './query.js'
 import { synthesize } from './synthesis.js'
 import { proposeGoal } from './goals.js'
 import { questionReady } from './questions.js'
@@ -259,6 +260,10 @@ export function plan(input, previous = [], recipes = presets, interim = false) {
     !/[:：]/.test(input)
   )
     return null
+  if (previous.length && !recipes.has(normalizeAlias(input))) {
+    const query = reviseQuery(input, previous)
+    if (query) return query
+  }
   const known = direct(input, previous, recipes, interim)
   if (known === false) return null
   // A noun or a number in a longer goal may incidentally name a tool.

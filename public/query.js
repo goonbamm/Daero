@@ -1,0 +1,115 @@
+import { compileOutline } from './outline.js'
+import { proposalFor, markProposal } from './schema.js'
+
+// Edits are deliberately restricted to a single read-only projection.
+// Every original write, type, precondition, limit and revision key is kept.
+// This cannot turn a debit into a deposit or alter how a dose is recorded.
+const names = {
+  sum: '합계',
+  mean: '평균',
+  max: '최댓값',
+  min: '최솟값',
+  delta: '직전과의 차이',
+  asc: '오름차순',
+  desc: '내림차순',
+}
+const choice =
+  /^(?:지금|아까|방금|기존|같은|이|그)?(?:이?기록|이?목록|자료|표|데이터|결과|이번에|이번엔|이거)?(?:은|는|로|을|를)?(?:이대로|그대로|두고|유지하고|에서)?(?:(평균|합계|총합|최소|최대|오름차순|내림차순)(?:대신|말고))?(평균|합계|총합|최소|최대|최솟값|최댓값|오름차순|내림차순|낮은순|높은순|작은순|큰순|낮은것부터|높은것부터|반대순서|역순)(?:으?로|을|를)?(?:다시)?(?:보여줘|보자|보고싶어|바꿔줘|바꿔|해줘|정렬해줘|정렬|해줄래|볼래|표시해줘|보여|보여줄래)요?$/
+const resolve = (s) => {
+  if (/평균/.test(s)) return 'mean'
+  if (/합계|총합/.test(s)) return 'sum'
+  if (/최소|최솟값/.test(s)) return 'min'
+  if (/최대|최댓값/.test(s)) return 'max'
+  if (/오름|낮은|작은/.test(s)) return 'asc'
+  if (/내림|높은|큰/.test(s)) return 'desc'
+  return 'reverse'
+}
+function simpleSteps(design) {
+  if (!design?.outline || design.outline.includes('||')) return null
+  return design.outline.split(' | ')
+}
+
+export function reviseQuery(text, previous) {
+  const design = proposalFor(previous)
+  const steps = simpleSteps(design)
+  if (!steps || text.length > 90) return null
+  const m = choice.exec(text.trim().replace(/[\s.?!。]/g, ''))
+  if (!m) return null
+  const action = resolve(m[2])
+  const sort = action === 'reverse' || action === 'asc' || action === 'desc'
+  const find = sort ? /^(?:asc|desc) / : /^(?:sum|mean|min|max|delta) /
+  const possible = steps.filter((s, i) => i > 0 && find.test(s))
+  if (
+    possible.length !== 1 ||
+    (!sort && steps.some((s) => /^(?:roster|center|signed|remain)\b/.test(s)))
+  )
+    return null
+  const [old, ...args] = possible[0].split(' ')
+  if (m[1] && resolve(m[1]) !== old) return null
+  const next = action === 'reverse' ? (old === 'asc' ? 'desc' : 'asc') : action
+  steps[steps.indexOf(possible[0], 1)] = [next, ...args].join(' ')
+  const outline = steps.join(' | ')
+  const title = design.source.split('\n', 1)[0].slice(4)
+  const source = compileOutline(outline, title)
+  if (!source) return null
+  const features = design.features.map((k) => (k === 'op:' + old ? 'op:' + next : k))
+  return markProposal(
+    [{ type: 'program', source }],
+    Object.freeze({
+      ...design,
+      source,
+      outline,
+      features: Object.freeze(features),
+    })
+  )
+}
+
+// Only describe the operations in the validated outline. This never reads
+// live field contents, quiet edits, or the input transcript.
+export function describeQuery(design) {
+  const descriptions = []
+  const suggestions = []
+  const steps = simpleSteps(design)
+  if (!steps) return { descriptions, suggestions }
+  const locked = steps.some((s) => /^(?:roster|center|signed|remain)\b/.test(s))
+  const aggregates = steps.filter((s) => /^(?:sum|mean|min|max|delta) /.test(s))
+  for (const step of steps.slice(1)) {
+    const [op, ...args] = step.split(' ')
+    const label = args.join(' · ').replaceAll('_', ' ')
+    if (op === 'note') descriptions.push(step.slice(5))
+    if (op === 'by') descriptions.push('묶는 기준은 ' + label + '입니다.')
+    if (op === 'unique') descriptions.push(label + ' 값이 모두 같으면 중복 등록을 막아요.')
+    if (op === 'signed') descriptions.push(label + ' 항목은 남은 양까지만 사용할 수 있어요.')
+    if (op === 'count') descriptions.push('등록된 횟수를 셉니다.')
+    if (op === 'center')
+      descriptions.push(
+        '결제한 금액에서 본인 분담금을 빼요. 양수는 받을 돈, 음수는 더 낼 돈입니다.'
+      )
+    if (op === 'done') descriptions.push('기록을 누르면 완료하고, 완료한 항목을 누르면 복원해요.')
+    if (op === 'remain')
+      descriptions.push('금액을 추가할 때마다 합계를 빼고 남은 금액을 보여 줘요.')
+    if (['ge', 'le', 'gt', 'lt'].includes(op)) {
+      const compare = { lt: '미만', le: '이하', gt: '초과', ge: '이상' }[op]
+      descriptions.push(
+        (
+          args[0] +
+          ' 값이 ' +
+          args[1].split('=')[0] +
+          ' ' +
+          compare +
+          '인 행을 보여 줘요.'
+        ).replaceAll('_', ' ')
+      )
+    }
+    if (op === 'asc' || op === 'desc') {
+      descriptions.push(label + ' 기준으로 ' + names[op] + ' 정렬합니다.')
+      suggestions.push(op === 'asc' ? '내림차순으로 바꿔 줘' : '오름차순으로 바꿔 줘')
+    }
+    if (aggregates.includes(step)) {
+      descriptions.push(label + ' 항목은 ' + names[op] + ' 방식으로 계산합니다.')
+      if (!locked && aggregates.length === 1)
+        suggestions.push(op === 'mean' ? '합계로 바꿔 줘' : '평균으로 바꿔 줘')
+    }
+  }
+  return { descriptions, suggestions }
+}
