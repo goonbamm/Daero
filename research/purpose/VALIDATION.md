@@ -16,3 +16,9 @@ python3 research/purpose/transfer.py --study validation --dir "$WORK" --draw
 python3 research/purpose/transfer.py --study validation --dir "$WORK" --generate --model "$MODEL"
 python3 research/purpose/transfer.py --study validation --dir "$WORK" --check
 ```
+
+## Writer commitment before scoring
+
+The writer produced 50 completions for 40 assignments. The digest of the complete, ordered attempts file is `5d1882889a35ae54f712405a37798ff2f81ef5c1890f91b8c8ce91ad2537b914`. The exact accepted JSON Lines file has SHA-256 `860c6a8cbbdad128383d0e4dd0c2888e0b9cc8ece20f211a1637cf39cac77046`.
+
+The writer's automatic summary reported zero repeats within this draw and two normalized matches with the three earlier sets. Both matches remain in the denominator and get no credit in either arm, including typed input. No replacement draw is permitted. At this stage only aggregate writer counts and file digests were inspected.
