@@ -1,0 +1,26 @@
+{"id":"ko-timer","lang":"ko","text":"삼 분 타이머가 필요해요.","initial":[],"target":[{"type":"timer","seconds":180,"rest":300}]}
+{"id":"en-timer","lang":"en","text":"Can you give me a three minute timer?","initial":[],"target":[{"type":"timer","seconds":180,"rest":300}]}
+{"id":"ko-break","lang":"ko","text":"사십 분 집중하고 십 분 휴식하는 타이머.","initial":[],"target":[{"type":"timer","seconds":2400,"rest":600}]}
+{"id":"en-break","lang":"en","text":"Forty minute focus timer with a ten minute break.","initial":[],"target":[{"type":"timer","seconds":2400,"rest":600}]}
+{"id":"ko-dual","lang":"ko","text":"메모장이랑 체크리스트 만들어 줘.","initial":[],"target":[{"type":"notes"},{"type":"checklist","items":[]}]}
+{"id":"en-dual","lang":"en","text":"A notepad and a checklist please.","initial":[],"target":[{"type":"notes"},{"type":"checklist","items":[]}]}
+{"id":"ko-groceries","lang":"ko","text":"오늘 살 물건을 위한 장보기 목록.","initial":[],"target":[{"type":"checklist","items":[]}]}
+{"id":"en-groceries","lang":"en","text":"Please start a shopping list.","initial":[],"target":[{"type":"checklist","items":[]}]}
+{"id":"ko-habit","lang":"ko","text":"운동 열두 회 카운터를 띄워 줘.","initial":[],"target":[{"type":"counter","goal":12}]}
+{"id":"en-habit","lang":"en","text":"Start a counter for twelve reps.","initial":[],"target":[{"type":"counter","goal":12}]}
+{"id":"ko-fare","lang":"ko","text":"택시비 이만 원을 네 명이서 더치페이.","initial":[],"target":[{"type":"split","amount":20000,"people":4}]}
+{"id":"en-fare","lang":"en","text":"Split twenty thousand won among four friends.","initial":[],"target":[{"type":"split","amount":20000,"people":4}]}
+{"id":"ko-ledger","lang":"ko","text":"여행 가기 전에 가계부가 필요해요.","initial":[],"target":[{"type":"tracker","title":"지출 기록","fields":[{"label":"항목","kind":"text"},{"label":"금액","kind":"number","unit":"원"}]}]}
+{"id":"en-ledger","lang":"en","text":"I would like an expense tracker.","initial":[],"target":[{"type":"tracker","title":"지출 기록","fields":[{"label":"항목","kind":"text"},{"label":"금액","kind":"number","unit":"원"}]}]}
+{"id":"ko-amend","lang":"ko","text":"인원을 다섯 명으로 변경해 줘.","initial":[{"type":"split","amount":24000,"people":3}],"target":[{"type":"split","amount":24000,"people":5}]}
+{"id":"en-amend","lang":"en","text":"Change the number to five people.","initial":[{"type":"split","amount":24000,"people":3}],"target":[{"type":"split","amount":24000,"people":5}]}
+{"id":"ko-pair","lang":"ko","text":"할 일 목록도 추가해 줘.","initial":[{"type":"notes"}],"target":[{"type":"notes"},{"type":"checklist","items":[]}]}
+{"id":"en-pair","lang":"en","text":"Include a checklist, please.","initial":[{"type":"notes"}],"target":[{"type":"notes"},{"type":"checklist","items":[]}]}
+{"id":"ko-change","lang":"ko","text":"이 분 말고 칠 분 타이머.","initial":[],"target":[{"type":"timer","seconds":420,"rest":300}]}
+{"id":"en-change","lang":"en","text":"A two minute actually a seven minute timer.","initial":[],"target":[{"type":"timer","seconds":420,"rest":300}]}
+{"id":"ko-negative-length","lang":"ko","text":"오 분짜리 동영상을 검색해 줘.","initial":[],"target":null}
+{"id":"en-negative-length","lang":"en","text":"Search for a five minute video.","initial":[],"target":null}
+{"id":"ko-negative-cancel","lang":"ko","text":"메모장은 열지 마세요.","initial":[],"target":null}
+{"id":"en-negative-cancel","lang":"en","text":"Please do not open any notes.","initial":[],"target":null}
+{"id":"ko-negative-text","lang":"ko","text":"목요일에 비가 올까요.","initial":[],"target":null}
+{"id":"en-negative-text","lang":"en","text":"Will it rain on Thursday?","initial":[],"target":null}

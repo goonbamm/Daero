@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Genlet · 실시간 앱 생성</title>
+    <link rel="icon" href="./logo.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./widgets.css" />
+    <link rel="preload" as="image" href="./valley.webp" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="./logo.svg" alt="" />Genlet</div>
+      <nav>
+        <span id="status"><i></i>로컬 모드</span>
+        <button id="lab-link"><span data-icon="lab"></span>실험실</button>
+        <button id="history"><span data-icon="history"></span>기록</button>
+        <button id="help"><span data-icon="book"></span>가이드</button>
+      </nav>
+    </header>
+    <main id="editor">
+      <div class="intro">
+        <h1>어떤 앱을 만들까요?</h1>
+        <form id="prompt">
+          <div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <input
+            id="text"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="앱 요청"
+            maxlength="2000"
+            placeholder="말하거나 입력해 보세요"
+          />
+          <button id="mic" type="button" aria-label="음성으로 입력" title="음성으로 입력">
+            <span data-icon="mic"></span>
+          </button>
+          <button class="primary" aria-label="요청 적용" title="요청 적용 (Enter)">
+            <span data-icon="arrow"></span>
+          </button>
+        </form>
+        <div id="examples"></div>
+        <button id="ai" hidden><span data-icon="spark"></span>AI로 생성</button>
+        <div role="status" id="message" hidden></div>
+      </div>
+      <section class="stage" aria-label="생성한 앱">
+        <div class="tools">
+          <div class="label"><span data-icon="monitor"></span>실행 화면</div>
+          <button id="metric" title="생성 시간 측정 방식">
+            <span data-icon="bolt"></span><span id="ms">…</span>
+          </button>
+          <div class="actions">
+            <button id="code" title="앱 명세 보기"><span data-icon="code"></span>명세</button>
+            <button id="expand" aria-label="크게 보기" title="크게 보기">
+              <span data-icon="expand"></span>
+            </button>
+          </div>
+        </div>
+        <div id="surface"></div>
+        <div id="empty" hidden>앱 이름을 입력하거나 위 예시를 선택하세요.</div>
+        <div id="tip">
+          <span data-icon="spark"></span>이어서 요청해 보세요<button id="follow"></button>
+        </div>
+      </section>
+    </main>
+    <main id="lab" hidden>
+      <div class="topline">
+        <button id="back"><span data-icon="back"></span>앱 만들기</button>
+        <span>Vosk · 합성 음성 전사</span>
+      </div>
+      <h1>음성 실험실</h1>
+      <p class="explain">
+        같은 문장을 듣고 어느 시점에 앱을 보여 줄지 비교해 보세요.<br />인식된 텍스트를 원래 시각에
+        맞춰 재생합니다. 소리는 나지 않아요.
+      </p>
+      <div class="console">
+        <div class="lab-row">
+          <select id="scenario" aria-label="실험 문장"></select>
+          <select id="speed" aria-label="재생 속도">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+        <p id="reference"></p>
+        <div id="transcript" aria-label="현재 인식 결과" aria-live="polite"></div>
+        <div class="lab-row">
+          <button id="run" class="primary"></button>
+          <input type="range" id="seek" aria-label="발화 재생 위치" step="1" min="0" />
+          <span id="elapsed"></span>
+        </div>
+        <div class="lab-row legend"><span id="speech-end"></span><span id="endpoint"></span></div>
+      </div>
+      <div class="compare">
+        <section>
+          <div class="lab-row">
+            <select id="policy" aria-label="미리보기 정책">
+              <option value="guarded">단서 확인</option>
+              <option value="eager">즉시 표시</option>
+              <option value="confirmed">두 번 일치</option>
+            </select>
+            <span id="a-phase"></span>
+          </div>
+          <div id="a-view"></div>
+          <div id="a-empty" class="waiting"></div>
+        </section>
+        <section>
+          <div class="lab-row">
+            <h2>최종 인식 후 표시</h2>
+            <span id="b-phase"></span>
+          </div>
+          <div id="b-view"></div>
+          <div id="b-empty" class="waiting"></div>
+        </section>
+      </div>
+      <p id="lab-note"></p>
+    </main>
+    <dialog>
+      <div class="dialog-head">
+        <h2></h2>
+        <button id="close" aria-label="닫기"><span data-icon="x"></span></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <template id="guide">
+      <p>
+        타이머, 체크리스트, 더치페이, 카운터, 메모장, 지출 기록을 조합해 보세요. 입력 도중에도
+        화면이 바뀝니다.
+      </p>
+      <h3>요청을 이어 가는 방법</h3>
+      <p>
+        새 요청을 입력하고 Enter로 확정하세요. 확정 전에는 Esc로 돌아갑니다. 예시를 누르면 새 구성을
+        바로 적용해요.
+      </p>
+      <ul>
+        <li>“15분 타이머와 메모장”</li>
+        <li>“체크리스트도 추가해 줘”</li>
+        <li>“10분으로 바꿔 줘”</li>
+        <li>“메모장 빼 줘”</li>
+      </ul>
+      <h3>나만의 기록표</h3>
+      <p>
+        “운동 기록표에 날짜, 운동명, 무게(kg), 횟수(회)”처럼 열을 4개까지 지정하세요. 괄호에 단위를
+        쓰면 숫자를 입력하고 열별 합계를 볼 수 있어요.
+      </p>
+      <p>
+        “지출 기록”에 금액을 입력하고 “금액 합계를 4명이서 정산해 줘”라고 이어서 요청하면 합계가
+        더치페이에 연결됩니다. 항목을 바꾸면 1인당 금액도 갱신돼요.
+      </p>
+      <h3>계산식과 미리 정한 조합</h3>
+      <p>
+        “주문 계산기: 단가 4500원 × 수량 12개 - 쿠폰 500원”을 입력하면 값을 바꿀 수 있는 계산기가
+        생겨요. “독서 모드”, “여행 가계부”, “커피 원두 계산기”도 써 보세요.
+      </p>
+      <h3>음성 실험실</h3>
+      <p>
+        실험실은 합성 음성을 인식한 기록을 재생합니다. 두 화면의 도구를 직접 사용할 수 있고 재생을
+        다시 시작하면 실험실 입력은 초기화됩니다.
+      </p>
+      <h3>데이터와 음성</h3>
+      <p>
+        기본 모드는 브라우저의 규칙으로 동작해요. 지원하는 브라우저에서 마이크를 누르면 한국어를
+        인식하며, 브라우저가 음성을 외부로 전송할 수 있어요. 미리 보기에서 마이크가 차단되면
+        로컬에서 실행해 주세요.
+      </p>
+      <p>
+        기록은 요청과 구성을 다시 엽니다. 각 도구의 입력값은 이 탭에서 공유하며 새로고침하면
+        사라집니다. 타이머의 시간 설정을 바꾸면 시간이 초기화됩니다.
+      </p>
+    </template>
+  </body>
+</html>

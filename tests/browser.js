@@ -1,0 +1,259 @@
+// Optional browser dependency. No remote API, microphone or model is used.
+import { createRequire } from 'node:module'
+import { once } from 'node:events'
+import assert from 'node:assert/strict'
+import { createApp } from '../server.js'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { pathToFileURL } from 'node:url'
+import { join } from 'node:path'
+import axe from 'axe-core'
+
+const { chromium } = createRequire(import.meta.url)('playwright')
+const server = createApp({
+  ai: true,
+  async *generator({ text }) {
+    yield { type: 'notes' }
+    await new Promise((resolve) => setTimeout(resolve, 250))
+    if (text === '오류') throw new Error()
+    yield { type: 'counter', goal: 3 }
+  },
+}).listen(0, '127.0.0.1')
+await once(server, 'listening')
+const address = 'http://127.0.0.1:' + server.address().port
+let browser
+try {
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
+  const page = await browser.newPage()
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.setDefaultTimeout(10000)
+  await page.addInitScript(() => {
+    window.SpeechRecognition = class {
+      start() {
+        window.rec = this
+      }
+      abort() {}
+      say(transcript, isFinal = false) {
+        this.onresult({ results: [Object.assign([{ transcript }], { isFinal })] })
+      }
+    }
+  })
+  await page.goto(address)
+  const check = async (selector) => page.locator(selector).waitFor({ state: 'visible' })
+  const prompt = async (text) => {
+    await page.fill('#text', text)
+    await page.press('#text', 'Enter')
+  }
+
+  await check('.digits')
+  await page.click('.timer .primary')
+  await page.waitForFunction(() => document.querySelector('.digits').textContent.startsWith('24:'))
+  await page.click('.timer .primary')
+  await page.click('.timer .round')
+  await page.click('.modes button:last-child')
+  assert.equal(await page.textContent('.digits'), '05:00')
+  await prompt('10분 타이머와 메모장')
+  await page.fill('textarea', '입력값')
+  await page.click('#mic')
+  await page.evaluate(() => window.rec.say('체크리스트'))
+  await check('.widget.checklist')
+  await page.evaluate(() => window.rec.say('체크리스트도 추가해 줘'))
+  assert.equal(await page.inputValue('textarea'), '입력값')
+  await page.fill('.widget.checklist .row input', '사과')
+  await page.click('.widget.checklist .primary')
+  await page.check('input[type=checkbox]')
+  await page.evaluate(() => window.rec.say('체크리스트도 추가해 줘', true))
+  assert.ok(await page.isChecked('input[type=checkbox]'))
+  assert.equal(await page.textContent('.digits'), '10:00')
+  await page.evaluate(() => window.rec.say('5분 타이머', true))
+  assert.equal(await page.textContent('.digits'), '10:00')
+  await page.click('#examples .coins')
+  assert.equal(await page.textContent('.split strong'), '1인당 21,500원')
+  await page.click('#examples .counter')
+  await page.click('.widget.counter .primary')
+  assert.equal(await page.textContent('.counter strong'), '1 / 8')
+  await prompt('운동 기록표에 날짜, 운동명, 무게(kg), 횟수(회)')
+  for (const [i, value] of ['2026-01-01', '스쿼트', '40', '12'].entries()) {
+    await page.locator('.tracker input').nth(i).fill(value)
+  }
+  await page.click('.tracker .primary')
+  assert.match(await page.textContent('.tracker p'), /12회/)
+  await page.click('#code')
+  const opened = page.context().waitForEvent('page')
+  await page.getByRole('button', { name: '앱만 열기' }).click()
+  const other = await opened
+  await other.waitForSelector('.big .widget.tracker', { timeout: 4000 })
+  assert.equal(await other.locator('.tracker .entry').count(), 0)
+  await other.close()
+  await page.click('#close')
+  await page.fill('#text', '오류')
+  await page.click('#ai')
+  await check('textarea')
+  await check('.widget.tracker')
+  await page.fill('#text', '모델')
+  await page.click('#ai')
+  await check('.widget.counter')
+  assert.equal(await page.inputValue('textarea'), '입력값')
+  await page.fill('#text', '다시')
+  await page.click('#ai')
+  await page.click('#examples .coins')
+  await page.waitForTimeout(300)
+  assert.equal(await page.locator('.widget').count(), 1)
+  await check('.widget.split')
+  for (const width of [320, 390, 768, 1366]) {
+    await page.setViewportSize({ width, height: 820 })
+    for (let i = 0; i < 6; i++) {
+      await page.locator('#examples button').nth(i).click()
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    }
+  }
+  // Manual edits must survive changes to the provisional split amount.
+  await page.click('#examples .coins')
+  await page.fill('.split input[aria-label="총액"]', '99000')
+  await page.fill('#text', '3만원으로 변경')
+  assert.equal(await page.inputValue('.split input[aria-label="총액"]'), '30000')
+  await page.press('#text', 'Escape')
+  assert.equal(await page.inputValue('.split input[aria-label="총액"]'), '99000')
+  await prompt('주문 계산기: 단가 4500원 × 수량 12개 - 쿠폰 500원')
+  assert.match(await page.textContent('.calculator output'), /53,500/)
+  await page.fill('.calculator input[aria-label="수량"]', '3')
+  assert.match(await page.textContent('.calculator output'), /13,000/)
+  await prompt('메모장도 추가해 줘')
+  assert.match(await page.textContent('.calculator output'), /13,000/)
+  await page.fill('textarea', 'PRIVATE_VALUE')
+  await page.click('#lab-link')
+  await check('#seek')
+  const seek = async (at) =>
+    page.locator('#seek').evaluate((input, at) => {
+      input.value = String(at)
+      input.dispatchEvent(new Event('input'))
+    }, at)
+  await seek(2650)
+  await check('#a-view .digits')
+  await check('#b-empty')
+  await page.click('#a-view .controls .primary')
+  await seek(4960)
+  await check('#b-view .digits')
+  assert.match(await page.textContent('#a-view .controls .primary'), /일시정지/)
+  assert.match(await page.textContent('#lab-note'), /3.12/)
+  await page.selectOption('#scenario', '2')
+  await seek(1500)
+  await check('#a-empty')
+  await page.selectOption('#policy', 'eager')
+  await check('#a-view .widget.counter')
+  assert.match(await page.textContent('#a-phase'), /목표와 다름/)
+  await seek(2800)
+  assert.match(await page.textContent('#a-phase'), /2.08/)
+  await page.selectOption('#scenario', '4')
+  await seek(3520)
+  assert.match(await page.textContent('#lab-note'), /못했습니다/)
+  await page.click('#back')
+  assert.equal(await page.inputValue('textarea'), 'PRIVATE_VALUE')
+  assert.match(await page.textContent('.calculator output'), /13,000/)
+
+  await page.click('#examples .tracker')
+  await page.fill('input[aria-label="항목"]', '식사')
+  await page.fill('input[aria-label="금액"]', '12000')
+  await page.click('.tracker .primary')
+  await page.click('#follow')
+  assert.equal(await page.textContent('.split strong'), '1인당 3,000원')
+  await page.fill('input[aria-label="항목"]', '디저트')
+  await page.fill('input[aria-label="금액"]', '4000')
+  await page.click('.tracker .primary')
+  assert.equal(await page.textContent('.split strong'), '1인당 4,000원')
+  await prompt('2명으로 변경')
+  assert.equal(await page.textContent('.split strong'), '1인당 8,000원')
+  await page.locator('.tracker .entry button').first().click()
+  assert.equal(await page.textContent('.split strong'), '1인당 2,000원')
+
+  // Test both the development origin and the single-file offline build.
+  const temp = await mkdtemp(join(tmpdir(), 'genlet-browser-'))
+  try {
+    const offline = new URL('../dist/index.html', import.meta.url).href
+    for (const [index, url] of [address, offline].entries()) {
+      const context = await browser.newContext({ offline: index === 1 })
+      const preview = await context.newPage()
+      preview.on('pageerror', (e) => errors.push(e.message))
+      const requests = []
+      preview.on('request', (r) => {
+        if (/^https?:/.test(r.url())) requests.push(r.url())
+      })
+      preview.setDefaultTimeout(10000)
+      // Managed browsers can disable all file: URLs. Test the exact bytes
+      // in a blank offline origin there, and use native file URLs in CI.
+      if (index && !process.env.TEST_FILE_URLS) {
+        await preview.setContent(await readFile('dist/index.html', 'utf8'))
+      } else await preview.goto(url)
+      await preview.waitForSelector('.digits')
+      await preview.fill('#text', '체크리스트: <img src=x onerror=alert(1)>, 검토')
+      await preview.press('#text', 'Enter')
+      await preview.waitForSelector('.entry span')
+      assert.equal(await preview.locator('.entry img').count(), 0)
+      await preview.fill('.checklist input[placeholder]', 'PRIVATE_VALUE')
+      await preview.click('.widget.checklist .primary')
+      await preview.click('#code')
+      const download = preview.waitForEvent('download')
+      await preview.getByRole('button', { name: 'HTML 저장' }).click()
+      const dest = join(temp, 'viewer' + index + '.html')
+      await (await download).saveAs(dest)
+      const html = await readFile(dest, 'utf8')
+      assert.ok(!html.includes('PRIVATE_VALUE'))
+      assert.ok(!html.includes('<img src=x'))
+      if (index) assert.deepEqual(requests, [])
+      const viewer = await context.newPage()
+      viewer.setDefaultTimeout(10000)
+      const external = []
+      viewer.on('request', (r) => {
+        if (/^https?:/.test(r.url())) external.push(r.url())
+      })
+      viewer.on('pageerror', (e) => errors.push(e.message))
+      if (process.env.TEST_FILE_URLS) await viewer.goto(pathToFileURL(dest).href)
+      else await viewer.setContent(html)
+      await viewer.waitForSelector('input[type=checkbox]')
+      assert.equal(await viewer.locator('.entry').count(), 2)
+      assert.equal(await viewer.locator('.entry img').count(), 0)
+      await viewer.locator('input[type=checkbox]').first().check()
+      assert.deepEqual(external, [])
+      await context.close()
+    }
+  } finally {
+    await rm(temp, { recursive: true, force: true })
+  }
+
+  // Build accessibility checks into the suite rather than relying on a
+  // one-off review. Inject via the browser test runner, not the product.
+  const audit = async (selector) => {
+    const results = await page.evaluate(async (selector) => {
+      const { violations } = await window.axe.run(document.querySelector(selector), {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+      })
+      return violations.map((v) => ({
+        id: v.id,
+        first: v.nodes.slice(0, 3).map((n) => [n.target, n.failureSummary]),
+      }))
+    }, selector)
+    assert.deepEqual(results, [])
+  }
+  await page.goto(address)
+  await page.evaluate(axe.source)
+  await audit('body')
+  await page.click('#lab-link')
+  await check('#seek')
+  await seek(2650)
+  await audit('body')
+  await page.click('#back')
+  await prompt('메모장과 체크리스트, 지출 기록, 카운터, 더치페이')
+  await audit('body')
+  await page.click('#examples .calculator')
+  await audit('body')
+  assert.deepEqual(errors, [])
+  console.log(
+    'Browser, offline export and accessibility checks passed, Chromium',
+    browser.version()
+  )
+} finally {
+  await browser?.close()
+  server.close()
+  server.closeAllConnections()
+}

@@ -1,0 +1,14 @@
+# Contributing
+
+Contributions can start with one small case where the wrong screen appeared. Use synthetic data. The most useful example includes the complete sequence of replacement hypotheses, the last committed app and the intended result. Keep voice clips, personal data and credentials out of issues and commits.
+
+## Local setup
+
+- Use Node 22 or 24 and npm. Run `npm ci`, `npx playwright install chromium` and `npm run check`. To use your own Chromium set `CHROMIUM_PATH`. The default offline test loads the file bytes in a blank page. Set `TEST_FILE_URLS=1` to additionally exercise native file navigation instead.
+- Run `npm start` to try changes. No API key is needed. Use `npm run format` for source formatting.
+- For a new shortcut, edit [recipes.md](recipes.md), run `npm run recipes` and include the generated file. Run `npm run fixtures` to refresh the five lab examples if the research traces change.
+- A new widget needs a bounded definition, long and compact forms, a browser implementation, public types, examples and tests. Document state identity and cancellation. Never evaluate model code or grant a speculative widget authority to send data.
+- Add regression tests for final results and interim corrections. Compare with `npm run replay`. If the expected reports change, describe the trade-off before updating the checked-in snapshots with the documented research commands. Preserve past failures as fixtures.
+- Keep contributions under the MIT license. Include sources and licenses for any assets. Do not commit third-party model weights.
+
+Please explain what changed, how to reproduce it and which tests you ran. Include a screenshot for UI changes and separate local rendering measurements from model and speech latency.

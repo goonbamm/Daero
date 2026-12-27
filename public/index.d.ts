@@ -1,0 +1,74 @@
+export type Timer = { readonly type: 'timer'; readonly seconds: number; readonly rest: number }
+export type Checklist = { readonly type: 'checklist'; readonly items: readonly string[] }
+export type Notes = { readonly type: 'notes' }
+export type Split = {
+  readonly type: 'split'
+  readonly amount: number | { readonly sum: string }
+  readonly people: number
+}
+export type Counter = { readonly type: 'counter'; readonly goal: number }
+export type Field =
+  | { readonly kind: 'text' | 'date'; readonly label: string; readonly unit?: never }
+  | { readonly kind: 'number'; readonly label: string; readonly unit?: string }
+export type Tracker = {
+  readonly type: 'tracker'
+  readonly title: string
+  readonly fields: readonly Field[]
+}
+export type Calculator = {
+  readonly type: 'calculator'
+  readonly title: string
+  readonly formula: string
+}
+export type Spec = Timer | Checklist | Notes | Split | Counter | Tracker | Calculator
+export type App = readonly Spec[]
+export type Policy = 'guarded' | 'eager' | 'confirmed' | 'final'
+export type Phase = 'committed' | 'preview' | 'waiting' | 'cancelled' | 'unrecognized'
+export interface Snapshot {
+  readonly id: number
+  readonly phase: Phase
+  readonly visible: App
+  readonly committed: App
+  readonly changed: boolean
+}
+export interface Turn {
+  readonly id: number
+  readonly active: boolean
+  /** Send the entire replacement transcript. Stale callbacks return null. */
+  preview(text: string): Snapshot | null
+  commit(text: string): Snapshot | null
+  /** Supply a complete, validated prefix from a separate planner. */
+  stage(specs: App): Snapshot | null
+  finish(specs: App): Snapshot | null
+  cancel(): Snapshot | null
+}
+export interface SessionOptions {
+  initial?: App
+  policy?: Policy
+  planner?: (text: string, previous: App) => App | null
+  guard?: (text: string, next: App, previous: App) => boolean
+  onChange?: (event: Snapshot) => void
+}
+export interface Session {
+  readonly state: Snapshot
+  readonly active: Turn | null
+  begin(options?: { policy?: Policy }): Turn
+  replace(specs: App): Snapshot
+  cancel(): Snapshot | null
+}
+export interface Formula {
+  readonly fields: readonly {
+    readonly label: string
+    readonly value: number
+    readonly unit: string
+  }[]
+  evaluate(values: readonly number[]): number | null
+}
+export function createSession(options?: SessionOptions): Session
+export function valid(input: unknown): input is App
+export function plan(input: string, previous?: App, recipes?: ReadonlyMap<string, App>): App | null
+export function ready(input: string, next: App, previous?: App): boolean
+export function parseFormula(source: string): Formula | null
+export function decodeLine(line: string): Spec
+export function encodeLine(spec: Spec): string
+export function compileRecipes(markdown: string): Map<string, App>

@@ -1,0 +1,32 @@
+{"id":"ko-focus","lang":"ko","text":"십 분 타이머를 만들어 주세요.","initial":[],"target":[{"type":"timer","seconds":600,"rest":300}]}
+{"id":"en-focus","lang":"en","text":"Create a ten minute timer for me please.","initial":[],"target":[{"type":"timer","seconds":600,"rest":300}]}
+{"id":"ko-double","lang":"ko","text":"이십오 분 집중하고 오 분 쉬는 타이머 만들어 줘.","initial":[],"target":[{"type":"timer","seconds":1500,"rest":300}]}
+{"id":"en-double","lang":"en","text":"Set a twenty five minute timer and a five minute break.","initial":[],"target":[{"type":"timer","seconds":1500,"rest":300}]}
+{"id":"ko-memo","lang":"ko","text":"메모장을 하나 열어 주세요.","initial":[],"target":[{"type":"notes"}]}
+{"id":"en-memo","lang":"en","text":"Open a notepad so I can jot something down.","initial":[],"target":[{"type":"notes"}]}
+{"id":"ko-list","lang":"ko","text":"장보기 체크리스트를 만들어 주세요.","initial":[],"target":[{"type":"checklist","items":[]}]}
+{"id":"en-list","lang":"en","text":"Make a shopping list for this afternoon.","initial":[],"target":[{"type":"checklist","items":[]}]}
+{"id":"ko-water","lang":"ko","text":"오늘 마실 물 여덟 잔을 세는 카운터가 필요해.","initial":[],"target":[{"type":"counter","goal":8}]}
+{"id":"en-water","lang":"en","text":"I need a counter for eight glasses of water.","initial":[],"target":[{"type":"counter","goal":8}]}
+{"id":"ko-split","lang":"ko","text":"육만 원을 세 명이서 나눠 줘.","initial":[],"target":[{"type":"split","amount":60000,"people":3}]}
+{"id":"en-split","lang":"en","text":"Split sixty thousand won between three people.","initial":[],"target":[{"type":"split","amount":60000,"people":3}]}
+{"id":"ko-budget","lang":"ko","text":"이번 주 지출 기록을 보여 줘.","initial":[],"target":[{"type":"tracker","title":"지출 기록","fields":[{"label":"항목","kind":"text"},{"label":"금액","kind":"number","unit":"원"}]}]}
+{"id":"en-budget","lang":"en","text":"Open an expense tracker for this week.","initial":[],"target":[{"type":"tracker","title":"지출 기록","fields":[{"label":"항목","kind":"text"},{"label":"금액","kind":"number","unit":"원"}]}]}
+{"id":"ko-compose","lang":"ko","text":"오 분 타이머랑 메모장을 같이 만들어 줘.","initial":[],"target":[{"type":"timer","seconds":300,"rest":300},{"type":"notes"}]}
+{"id":"en-compose","lang":"en","text":"Give me a five minute timer and a notepad.","initial":[],"target":[{"type":"timer","seconds":300,"rest":300},{"type":"notes"}]}
+{"id":"ko-compose2","lang":"ko","text":"체크리스트와 이십 분 타이머가 필요해.","initial":[],"target":[{"type":"checklist","items":[]},{"type":"timer","seconds":1200,"rest":300}]}
+{"id":"en-compose2","lang":"en","text":"I need a checklist and a twenty minute timer.","initial":[],"target":[{"type":"checklist","items":[]},{"type":"timer","seconds":1200,"rest":300}]}
+{"id":"ko-append","lang":"ko","text":"옆에 메모장도 추가해 줘.","initial":[{"type":"timer","seconds":900,"rest":300}],"target":[{"type":"timer","seconds":900,"rest":300},{"type":"notes"}]}
+{"id":"en-append","lang":"en","text":"Add a notepad on the side.","initial":[{"type":"timer","seconds":900,"rest":300}],"target":[{"type":"timer","seconds":900,"rest":300},{"type":"notes"}]}
+{"id":"ko-edit","lang":"ko","text":"집중 시간을 삼십 분으로 바꿔 줘.","initial":[{"type":"notes"},{"type":"timer","seconds":900,"rest":300}],"target":[{"type":"notes"},{"type":"timer","seconds":1800,"rest":300}]}
+{"id":"en-edit","lang":"en","text":"Change the timer to thirty minutes.","initial":[{"type":"notes"},{"type":"timer","seconds":900,"rest":300}],"target":[{"type":"notes"},{"type":"timer","seconds":1800,"rest":300}]}
+{"id":"ko-correct","lang":"ko","text":"십 분 아니 이십 분 타이머를 만들어 줘.","initial":[],"target":[{"type":"timer","seconds":1200,"rest":300}]}
+{"id":"en-correct","lang":"en","text":"A ten minute no make that a twenty minute timer.","initial":[],"target":[{"type":"timer","seconds":1200,"rest":300}]}
+{"id":"ko-remove","lang":"ko","text":"메모장만 빼 줘.","initial":[{"type":"timer","seconds":600,"rest":300},{"type":"notes"}],"target":[{"type":"timer","seconds":600,"rest":300}]}
+{"id":"en-remove","lang":"en","text":"Please remove the notepad.","initial":[{"type":"timer","seconds":600,"rest":300},{"type":"notes"}],"target":[{"type":"timer","seconds":600,"rest":300}]}
+{"id":"ko-negative-time","lang":"ko","text":"십 분 거리에 있는 식당을 찾아 줘.","initial":[],"target":null}
+{"id":"en-negative-time","lang":"en","text":"Find a restaurant ten minutes away.","initial":[],"target":null}
+{"id":"ko-negative-negation","lang":"ko","text":"타이머는 만들지 마.","initial":[],"target":null}
+{"id":"en-negative-negation","lang":"en","text":"Do not create a timer.","initial":[],"target":null}
+{"id":"ko-negative-place","lang":"ko","text":"내일 서울 날씨는 어때.","initial":[],"target":null}
+{"id":"en-negative-place","lang":"en","text":"What is the weather like tomorrow in Seoul?","initial":[],"target":null}

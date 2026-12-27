@@ -1,0 +1,82 @@
+{
+  "name": "realtime-genapp",
+  "version": "0.2.0",
+  "description": "Compose small browser apps from partial, revisable speech and text. Includes a headless session engine and a DOM renderer.",
+  "license": "MIT",
+  "author": "goonbamm",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/goonbamm/realtime-genapp.git"
+  },
+  "keywords": [
+    "generative-ui",
+    "incremental",
+    "speech",
+    "streaming",
+    "korean",
+    "browser"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./public/index.js",
+  "types": "./public/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./public/index.d.ts",
+      "import": "./public/index.js"
+    },
+    "./browser": {
+      "types": "./public/browser.d.ts",
+      "import": "./public/browser.js"
+    },
+    "./widgets.css": "./public/widgets.css"
+  },
+  "files": [
+    "public/index.js",
+    "public/browser.js",
+    "public/session.js",
+    "public/plan.js",
+    "public/recipes.js",
+    "public/numbers.js",
+    "public/schema.js",
+    "public/lines.js",
+    "public/icons.js",
+    "public/formula.js",
+    "public/widgets.js",
+    "public/*.d.ts",
+    "public/widgets.css",
+    "public/valley.webp",
+    "docs/sdk.md",
+    "README.ko.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "recipes": "node scripts/recipes.js",
+    "fixtures": "node scripts/fixtures.js",
+    "build": "node scripts/build.js",
+    "bench": "node benchmark.js",
+    "replay": "node research/replay.js && node research/replay.js --validation",
+    "tokens": "node research/encoding.js",
+    "types": "tsc --noEmit",
+    "format": "prettier --write public scripts tests research examples *.js package.json",
+    "check:research": "node research/replay.js --check && node research/replay.js --validation --check && node research/encoding.js --check",
+    "check:data": "node scripts/recipes.js --check && node scripts/fixtures.js --check",
+    "test:browser": "node tests/browser.js",
+    "check": "npm test && npm run types && npm run check:data && npm run check:research && npm run build && npm run test:browser",
+    "capture": "node scripts/capture.js"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.0",
+    "esbuild": "0.25.12",
+    "gpt-tokenizer": "4.1.2",
+    "playwright": "1.56.1",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3"
+  }
+}

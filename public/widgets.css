@@ -1,0 +1,439 @@
+.genlet {
+  --valley: url('./valley.webp');
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  container: genlet / inline-size;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Arial,
+    'Apple SD Gothic Neo',
+    'Noto Sans CJK KR',
+    sans-serif;
+  color: #192238;
+  --blue: #325ffd;
+  --pale: #edf3ff;
+  --line: #e1e6ef;
+  --gray: #626e84;
+  letter-spacing: -0.025em;
+}
+.genlet * {
+  box-sizing: border-box;
+}
+.genlet button,
+.genlet input,
+.genlet textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.genlet button,
+.genlet .controls,
+.genlet .entry,
+.genlet .row,
+.genlet .modes,
+.genlet h2,
+.genlet .summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.genlet button {
+  background: none;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  justify-content: center;
+  line-height: 1.4;
+  white-space: nowrap;
+  font-weight: 600;
+  border-radius: 10px;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+.genlet button:hover {
+  color: var(--blue);
+}
+.genlet button:active {
+  transform: scale(0.97);
+}
+.genlet :focus-visible {
+  outline: 3px solid #719aff;
+  outline-offset: 3px;
+}
+.genlet svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.genlet .primary {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 3px 7px #2753f21f;
+}
+.genlet .primary:hover {
+  background: #194bed;
+  color: white;
+  box-shadow: 0 4px 12px #294fc938;
+}
+.genlet .checklist svg,
+.genlet .notes svg {
+  color: #00a384;
+}
+.genlet .coins svg,
+.genlet .split svg {
+  color: #e59922;
+}
+.genlet .counter svg {
+  color: #269bec;
+}
+.genlet .tracker svg {
+  color: #9467eb;
+}
+.genlet .widget {
+  border: 1px solid #e2e8f3;
+  border-radius: 26px;
+  background: white;
+  box-shadow:
+    0 9px 26px #3245640b,
+    0 2px 6px #32456406;
+  overflow: hidden;
+  min-width: 0;
+  padding: 36px 42px;
+}
+.genlet .widget.timer {
+  background:
+    linear-gradient(90deg, #fff 0%, #fbfdff 30%, #f5fafff0 38%, #f2f8ff00 65%),
+    var(--valley) center / 100% 100% no-repeat,
+    #eaf7ff;
+  aspect-ratio: 2.5;
+  width: 100%;
+  border: none;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  box-shadow:
+    inset 0 0 0 1px #2447780d,
+    0 10px 32px #33497410,
+    0 2px 5px #31466a0a;
+  container-type: inline-size;
+}
+.genlet .clock {
+  width: 48%;
+  display: grid;
+  justify-items: center;
+  padding-left: 2%;
+}
+.genlet .modes {
+  background: #eaf0f8e8;
+  padding: 4px;
+  border-radius: 66px;
+  gap: 1px;
+}
+.genlet .modes button {
+  color: #6b7890;
+  font-size: clamp(14px, 1.7cqw, 18px);
+  height: clamp(30px, 4.1cqw, 46px);
+  border-radius: 40px;
+  padding: 0 2.2cqw;
+  gap: 6px;
+}
+.genlet .modes svg {
+  width: 1.15em;
+  height: 1.15em;
+  color: inherit;
+}
+.genlet .modes button[aria-pressed='true'] {
+  background: white;
+  color: #2858f4;
+  box-shadow: 0 1px 5px #233e6720;
+}
+.genlet .digits {
+  font-size: 11cqw;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin: 2cqw 0 3cqw;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+  color: #14233d;
+  font-variant-numeric: tabular-nums;
+}
+.genlet .controls {
+  gap: 13px;
+}
+.genlet .controls button {
+  height: 50px;
+  border-radius: 50px;
+  font-size: 17px;
+}
+.genlet .controls .primary {
+  min-width: 140px;
+  padding: 0 22px;
+}
+.genlet .round {
+  background: #ffffffc9;
+  border: 1px solid #d9e2ed;
+  width: 50px;
+  color: #42516b;
+}
+.genlet .round:hover {
+  background: #f3f7ff;
+}
+.genlet .timer .controls button {
+  height: clamp(40px, 5.8cqw, 64px);
+  font-size: clamp(15px, 1.95cqw, 20px);
+}
+.genlet .timer .primary {
+  min-width: 16cqw;
+}
+.genlet .timer .round {
+  width: clamp(40px, 5.8cqw, 64px);
+}
+.genlet .timer .controls svg {
+  color: inherit;
+  width: 1.17em;
+  height: 1.17em;
+}
+.genlet h2 {
+  margin: 0;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+.genlet .widget h2 {
+  margin-bottom: 24px;
+}
+.genlet .widget h2 svg {
+  width: 23px;
+  height: 23px;
+}
+.genlet .widget input:not([type='checkbox']),
+.genlet textarea {
+  background: #f8faff;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #dce3ef;
+  border-radius: 12px;
+  font-size: 16px;
+  color: #1b2c49;
+}
+.genlet .widget input:focus,
+.genlet textarea:focus {
+  border-color: #719aff;
+  box-shadow: 0 0 0 3px #e7edff;
+}
+.genlet textarea {
+  height: 170px;
+  resize: vertical;
+  padding: 14px;
+  line-height: 1.6;
+}
+.genlet .row {
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.genlet .row label,
+.genlet .row > input {
+  flex: 1 1 120px;
+  font-size: 14px;
+  color: var(--gray);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.genlet .row label input {
+  margin-top: 6px;
+}
+.genlet .row button {
+  height: 46px;
+  padding: 0 20px;
+}
+.genlet .row button svg,
+.genlet .controls svg,
+.genlet .entry svg {
+  color: inherit;
+}
+.genlet .entry {
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0f6;
+  gap: 12px;
+}
+.genlet .entry > span,
+.genlet .entry label {
+  flex: 1;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.genlet .entry button {
+  color: #748197;
+  width: 30px;
+  height: 30px;
+}
+.genlet .entry button:hover {
+  color: #ee495f;
+}
+.genlet .entry label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.genlet .entry input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--blue);
+}
+.genlet .entry input:checked + span {
+  text-decoration: line-through;
+  color: #8894a6;
+}
+.genlet .widget strong {
+  display: block;
+  margin-top: 24px;
+  font-size: 32px;
+}
+.genlet progress {
+  display: block;
+  width: 100%;
+  height: 16px;
+  accent-color: var(--blue);
+  margin: 16px 0 24px;
+}
+.genlet p,
+.genlet ul {
+  color: #56647a;
+  line-height: 1.75;
+  margin: 12px 0;
+  font-size: 15px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.genlet .summary {
+  justify-content: space-between;
+  margin-top: 26px;
+}
+.genlet .summary output {
+  font-size: 28px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.genlet .summary button {
+  height: 46px;
+  flex: none;
+}
+.genlet .equation {
+  background: #edf3ff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  color: #27488a;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+.genlet .calculator h2 svg {
+  color: #4e67e1;
+}
+.genlet .row,
+.genlet .entry {
+  min-width: 0;
+}
+.genlet .entry > button {
+  flex: none;
+}
+.genlet input::placeholder,
+.genlet textarea::placeholder {
+  color: #606e86;
+}
+.genlet .modes button {
+  color: #52627c;
+}
+.genlet .widget .round svg {
+  color: inherit;
+}
+.genlet :focus-visible {
+  outline: 3px solid #516aad;
+  outline-offset: 2px;
+}
+@container genlet (max-width:720px) {
+  .genlet .widget {
+    padding: 24px;
+    border-radius: 20px;
+  }
+  .genlet .modes button {
+    padding: 0 16px;
+  }
+  .genlet .timer .primary {
+    min-width: 106px;
+  }
+}
+@container genlet (max-width:545px) {
+  .genlet .widget.timer {
+    aspect-ratio: auto;
+    min-height: 386px;
+    align-items: start;
+    background:
+      linear-gradient(180deg, #fff 2%, #f3f8ff 40%, #edf6ffe0 52%, transparent 75%),
+      var(--valley) right bottom / max(150%, 600px) auto no-repeat,
+      #f5faff;
+  }
+  .genlet .clock {
+    width: 100%;
+    padding: 28px 0 0;
+  }
+  .genlet .digits {
+    font-size: clamp(58px, 20cqw, 80px);
+    margin: 12px 0 18px;
+  }
+  .genlet .timer .controls button {
+    height: 46px;
+  }
+  .genlet .timer .round {
+    width: 46px;
+  }
+  .genlet .timer .primary {
+    min-width: 125px;
+  }
+  .genlet .row {
+    gap: 8px;
+  }
+}
+@container genlet (max-width:330px) {
+  .genlet .widget:not(.timer) {
+    padding: 18px;
+  }
+  .genlet .row label {
+    flex-basis: 100%;
+  }
+  .genlet .controls {
+    gap: 6px;
+  }
+  .genlet .controls .primary {
+    padding: 0 10px;
+    min-width: 105px;
+  }
+  .genlet .widget strong {
+    font-size: 25px;
+  }
+  .genlet .entry {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .genlet * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
