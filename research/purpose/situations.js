@@ -131,8 +131,15 @@ for (const model of ['model4', 'model08']) {
   const { meta, rows } = await results(path(model + '.jsonl'), judge)
   assert.equal(meta.mode, 'adaptive')
   assert.equal(meta.threads, 3)
+  assert.equal(meta.order, 'odd full first')
+  assert.equal(meta.ready.greedyCheck, true)
+  assert.equal(meta.ready.gpuLayers, 0)
   assert.equal(meta.group, 'situations')
   assert.equal(meta.sha, lock[model])
+  const sameWorker = model === 'model4' ? 'adaptive4-extra' : 'adaptive08-extra'
+  const header = lines(read(join(root, '../results/purpose', sameWorker + '.jsonl')))[0]
+  assert.equal(meta.model, header.model)
+  assert.deepEqual(meta.sources, header.sources)
   for (const key of ['full', 'compact']) {
     const exclude = negative(model + '-' + key)
     returns.push([model + '-' + key, invalid.filter((i) => rows[i][key].source).length])

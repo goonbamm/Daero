@@ -52,10 +52,14 @@ async function verifyEmissions(row, mode, decode) {
     assert.ok(spec, 'rejected saved outline ' + row.id)
     out.push(spec.source)
   } else if (job.program.parts) {
+    // Preserve the line boundaries. If a broken final line exceeds the
+    // buffer limit, replaying the entire answer as one chunk would reject
+    // it before emitting any of the earlier, already published lines.
     // An interrupted response can have a syntactically valid last line.
-    // Do not close the stream by hand and credit it with a terminal result.
+    // Never infer a successful terminal result from that line.
     try {
-      for await (const spec of programStream([job.program.answer], { assist: true }))
+      const chunks = job.program.answer.split(/(?<=\n)/)
+      for await (const spec of programStream(chunks, { assist: true }))
         out.push(spec.source)
     } catch (err) {
       if (!job.error) throw err
@@ -372,6 +376,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
       ['bind08', 'BIND08.md'],
       ['adaptive4', 'ADAPTIVE4.md'],
       ['adaptive08', 'ADAPTIVE08.md'],
+      ['adaptive2', 'ADAPTIVE2.md'],
     ])
     const document = docs.get(prefix.split('/').at(-1))
     assert.ok(document, 'Unknown decoder experiment')

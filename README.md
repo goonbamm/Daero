@@ -57,9 +57,6 @@ All 21 structures in the replication's 23 successful programs were also present 
 
 [Inspect each case](demo/Daero-purpose.zip?raw=true) · [All outcomes](research/purpose/RESULTS.md) · [Prospective criteria](research/purpose/PROTOCOL.md) · [12 unrestricted settings](research/purpose/OPEN.md) · [24 notebook prompts](research/purpose/NOTEBOOK.md)
 
-<details>
-<summary>Earlier v0.6 results, reading-group video, savings and cafe examples</summary>
-
 ### When the model designs the app
 
 An optional selector tries a one-line design for likely formulas and observations. It sends other requests directly to the full generator. We [measured both approaches](research/purpose/WORKER.md) on a warm local CPU. Each entry shows **behavioral passes and median response time** over all requests, including retries and errors.
@@ -72,6 +69,11 @@ An optional selector tries a one-line design for likely formulas and observation
 | Qwen3.5 0.8B · additional 8 | 0 · 2.64 s | 2 · 0.88 s | 2 |
 
 The clock excludes speech recognition and rendering. Earlier failures on the eight goals informed the design. Compare times within each row. The historical 41.34-second experiment used different settings. Try [the optional worker](research/purpose/DECODER.md#reproduction) with `GENLET_OUTLINE=adaptive`.
+
+In a [separate experiment with no task list](research/purpose/SITUATIONS-RESULTS.md), the writer produced 15 questions with too little information. The sixteenth asked which lighting setting was most common. The two adaptive models passed in 7.97 s (4B) and 1.30 s (0.8B). The browser and full-generation arms failed. A single usable question cannot establish typical performance.
+
+<details>
+<summary>Earlier v0.6 results, reading-group video, savings and cafe examples</summary>
 
 ### v0.6 · A working interaction by 250 ms after speech
 

@@ -6,6 +6,8 @@
 
 ## What was timed
 
+For shorter experiments see the [questions from settings](SITUATIONS-RESULTS.md) and the [plan for testing all four sets again](RETEST.md). The former produced only one question we could answer from local observations. We keep these results separate.
+
 Each WAV was played in real time on a new page, through the same microphone adapter as the local demo. A scripted operator watched the generated surface, used its displayed identifiers and input types to enter values and pressed enabled buttons. A result had to survive final recognition. The first preserved action sequence sets the time. A negative time means the browser had already completed those actions while the recording was still playing. It does not mean a person could perform the actions this quickly.
 
 The measured process has no access to reference fields, the intended operation, WAV end time or answer. The test controller does. Both the baseline and the treatment receive identical audio in the same order. A second, separate run supplies the written utterances to distinguish planner errors from transcription and timing effects. There is no external LLM in this path. The three optional acoustic models and the word scorer run locally. The local LLM used to **write** the evaluation text is never invoked to solve this evaluation.
@@ -20,6 +22,8 @@ From the root of a source checkout, use Node.js 22 or newer, Python 3.11 or newe
 npm ci
 python3 research/purpose/verify_seal.py --check
 python3 research/purpose/paper.py --check
+python3 research/purpose/situations.py
+node research/purpose/situations.js --check
 node research/purpose/report.js --check
 node research/purpose/size.js --check
 node research/purpose/boundaries.js

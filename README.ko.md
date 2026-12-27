@@ -57,9 +57,6 @@ Daero는 ‘말하는 대로’에서 따온 이름입니다. 이전 이름은 G
 
 [요청별로 직접 조작하기](demo/Daero-purpose.zip?raw=true) · [전체 결과](research/purpose/RESULTS.md) · [먼저 정한 기준](research/purpose/PROTOCOL.md) · [자유 요청 12건](research/purpose/OPEN.md) · [공책 실험 24건](research/purpose/NOTEBOOK.md)
 
-<details>
-<summary>이전 v0.6 결과와 독서 모임 영상, 저축 및 카페 예시</summary>
-
 ### AI가 직접 설계할 때 걸린 시간
 
 모델이 입력과 연산을 한 줄로 표현할 수 있는 요청을 골라 짧게 생성하고, 나머지는 전체 프로그램을 쓰게 했습니다. 아래는 [로컬 CPU에서 같은 요청을 두 방식으로 실행한 실험](research/purpose/WORKER.md)입니다. 각 칸은 **동작 통과 건수와 전체 응답 시간 중앙값**입니다. 실패와 재시도도 시간에 포함합니다.
@@ -72,6 +69,11 @@ Daero는 ‘말하는 대로’에서 따온 이름입니다. 이전 이름은 G
 | Qwen3.5 0.8B · 추가 8건 | 0건 · 2.64초 | 2건 · 0.88초 | 2건 |
 
 모델이 준비된 뒤부터 응답이 끝날 때까지 쟀습니다. 음성 인식과 화면 표시는 제외했습니다. 추가 8건은 첫 실패를 확인한 뒤 설계를 고친 개발용 사례입니다. 과거 41.34초를 잰 실험과 실행 조건이 달라 각 행 안에서만 시간을 비교하세요. `GENLET_OUTLINE=adaptive`는 [선택 기능](research/purpose/DECODER.md#reproduction)입니다.
+
+[상황만 준 별도 실험](research/purpose/SITUATIONS-RESULTS.md)에서는 모델이 쓴 질문 16건 중 15건에 답할 근거가 부족했습니다. 유일하게 판정할 수 있던 조명 설정별 사용 횟수 질문은 4B와 0.8B가 요청별 선택 방식으로 각각 7.97초, 1.30초에 풀었습니다. 브라우저와 전체 생성은 실패했습니다. 이 한 사례로 일반적인 속도와 정확도를 가늠할 수 없습니다.
+
+<details>
+<summary>이전 v0.6 결과와 독서 모임 영상, 저축 및 카페 예시</summary>
 
 ### v0.6 · 말끝에서 250ms 안에 조작하기
 

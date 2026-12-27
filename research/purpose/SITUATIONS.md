@@ -26,3 +26,28 @@ The independent writer completed one question per setting. The primary planner a
 | --- | --- |
 | situations.attempts | `94d8d070530ab12cfa828fe032f6f665b665dd8ee774357f73d5300bc7f8db19` |
 | situations.jsonl | `60ba2eefeaf29e06652664a9c36339226f855e21bd70259aaeed2402d90d25fb` |
+
+## What went wrong with the writer
+
+After [recording both hashes](https://github.com/goonbamm/realtime-genapp/commit/ed3b40a41f09e8fa0b42d21f08c7fcc5903a3ed3), we opened the questions and [committed the rubric and executable checks](https://github.com/goonbamm/realtime-genapp/commit/0da191bf445cd12326be3c3387f089ff6abc5d3f). Ten completions reached the 72-token limit. Of the sixteen, fifteen lacked a complete question answerable from local observations. These include requests about a person's surroundings or information from outside the app. All fifteen count as misses even when the system declined. We also report how often a system returned a program for these inputs. A returned program alone says little about its effect on the user.
+
+The sixteenth completion asks about the most frequent evening lighting setting and then trails off during an example. We accepted the first clause as the question. We tried observations that put a warm light ahead and then changed the leader to a bright light. This is the only interpretable case under the rubric. [All results and failure counts](SITUATIONS-RESULTS.md) describe this writer failure. One usable request cannot support a general performance estimate.
+
+## Reproduce
+
+Run these commands from the project root in a checkout with Git history. Use the [speech models](README.md), [local inference environment](../../docs/model.md) and the two GGUF files matching the [stored hashes](situations.lock.json). The first run used three worker threads, CPU inference and a local prefix cache on the 4B model. Disable the disk prefix cache for 0.8B. The cached system instructions do not contain user text. A new run can differ.
+
+```sh
+python3 research/purpose/situations.py
+node research/purpose/situations.js --check
+out=$(mktemp -d)
+for step in audio before after before-typed after-typed
+do
+  bash research/purpose/situations.sh "$out" "$step"
+done
+MODEL="$FOUR" bash research/purpose/situations.sh "$out" model4
+MODEL="$SMALL" bash research/purpose/situations.sh "$out" model08
+node research/purpose/situations.js --directory="$out"
+```
+
+Set `TTS_PYTHON` and `TTS_PYTHONPATH` separately if the synthesis environment differs from the recognizer. Set `GENLET_PYTHON` for the model worker. Reruns use the committed wording. Supplying a different writer output to the original rubric would invalidate it.
