@@ -36,10 +36,11 @@ const documents = [
   '../../public/outline.js',
   '../../program-model.js',
 ]
-const fingerprint = (implicit, adaptive) =>
+const fingerprint = (implicit, adaptive, focused) =>
   Object.fromEntries(
     [
       ...documents,
+      ...(focused ? ['../../focus.js', '../../examples/model/focus.py'] : []),
       ...(adaptive
         ? [
             '../../decode-policy.js',
@@ -73,6 +74,9 @@ function enabled(source) {
 
 const tenth = (ms) => Math.round(ms * 10) / 10
 
+export const arms = (meta) =>
+  meta.mode === 'focused' ? ['adaptive', 'focused'] : ['full', 'compact']
+
 // A long CPU run may lose its host. Only continue an intact sequence of
 // complete pairs. Never overwrite the original timings, drop a failure,
 // append behind a truncated line, or change the alternating arm order.
@@ -97,7 +101,7 @@ export function resumeOffset(raw, meta, tests) {
     tests.slice(0, rows.length)
   )
   for (const row of rows) {
-    for (const arm of ['full', 'compact']) {
+    for (const arm of arms(meta)) {
       const item = row[arm]
       assert.equal(item?.mode, arm)
       assert.ok(Number.isFinite(item.elapsed) && item.elapsed >= 0)
@@ -114,19 +118,20 @@ async function collect(model, out, group) {
       'node research/purpose/decoder.js MODEL_PATH OUTPUT_FILE classic|extra|situations'
     )
   const threads = Number(process.env.GENLET_THREADS || 2)
-  const adaptive = process.env.GENLET_OUTLINE === 'adaptive'
+  const focused = process.env.GENLET_OUTLINE === 'focused'
+  const adaptive = focused || process.env.GENLET_OUTLINE === 'adaptive'
   const implicit = adaptive || process.env.GENLET_OUTLINE === 'implicit'
   const meta = {
     group,
-    ...(implicit ? { mode: adaptive ? 'adaptive' : 'implicit' } : {}),
+    ...(implicit ? { mode: focused ? 'focused' : adaptive ? 'adaptive' : 'implicit' } : {}),
     model: basename(model),
     sha: await modelHash(model),
     prompts: sha(JSON.stringify(tests)),
-    sources: fingerprint(implicit, adaptive),
+    sources: fingerprint(implicit, adaptive, focused),
     threads,
     processor: cpus()[0]?.model,
     version: process.version,
-    order: 'odd full first',
+    order: focused ? 'odd adaptive first' : 'odd full first',
     temperature: 0,
   }
   let current, start
@@ -139,6 +144,11 @@ async function collect(model, out, group) {
     onEvent(packet) {
       if (!packet.token) return
       const row = packet.outline ? current.sketch : current.program
+      if (packet.scope) {
+        assert.ok(packet.outline && current.mode === 'focused')
+        assert.ok(!row.scope || row.scope === packet.scope)
+        row.scope = packet.scope
+      }
       row.first ??= clock()
       row.last = clock()
       row.parts++
@@ -168,7 +178,11 @@ async function collect(model, out, group) {
       const specs = []
       start = performance.now()
       try {
-        for await (const { source } of worker.generate({ text, full: mode === 'full' }))
+        for await (const { source } of worker.generate({
+          text,
+          full: mode === 'full',
+          adaptiveControl: mode === 'adaptive',
+        }))
           specs.push({ time: clock(), source })
         row.elapsed = clock()
         row.source = specs.at(-1)?.source ?? null
@@ -182,8 +196,8 @@ async function collect(model, out, group) {
     }
     for (const [i, { id, request }] of tests.entries()) {
       if (i < offset) continue
-      const first = i % 2 === 0 ? 'full' : 'compact'
-      const other = first === 'compact' ? 'full' : 'compact'
+      const [baseline, treatment] = arms(meta)
+      const [first, other] = i % 2 === 0 ? [baseline, treatment] : [treatment, baseline]
       const row = { id, request }
       if (resumed && i === offset) row.restart = { offset, warmMs: meta.warmMs, ready: meta.ready }
       row[first] = await attempt(request, first)
@@ -207,10 +221,10 @@ async function collect(model, out, group) {
       }
       console.log(
         id,
-        status('full'),
+        status(baseline),
         '→',
-        status('compact'),
-        row.compact.program.parts ? 'full designer' : 'outline'
+        status(treatment),
+        row[treatment].program.parts ? 'full designer' : (row[treatment].sketch.scope ?? 'outline')
       )
     }
   } finally {
@@ -232,7 +246,7 @@ export function loadRun(file) {
       assert.equal(row.restart.ready.ready, true)
       assert.ok(Number.isFinite(row.restart.warmMs) && row.restart.warmMs >= 0)
     }
-    for (const mode of ['full', 'compact']) {
+    for (const mode of arms(meta)) {
       const job = row[mode]
       assert.ok(Number.isFinite(job.elapsed) && job.elapsed >= 0)
       assert.equal(job.mode, mode)

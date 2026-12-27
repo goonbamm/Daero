@@ -7,6 +7,7 @@ import { equationProgram, wantsEquation } from './equation-model.js'
 import { outlineProgram } from './outline-model.js'
 import { implicitProgram } from './implicit-model.js'
 import { tryInline } from './decode-policy.js'
+import { focusOf } from './focus.js'
 import { missingCapability } from './public/capabilities.js'
 
 const script = fileURLToPath(new URL('./examples/model/worker.py', import.meta.url))
@@ -30,7 +31,8 @@ export function localModel(
 ) {
   if (!path || !Number.isInteger(threads) || threads < 1 || threads > 64)
     throw new TypeError('Check model settings')
-  const adaptive = outlines === 'adaptive'
+  const focused = outlines === 'focused'
+  const adaptive = focused || outlines === 'adaptive'
   if (adaptive) outlines = 'implicit'
   if (![false, true, 'implicit'].includes(outlines)) throw new TypeError('Unknown outline mode')
   const useOutline = (text) => Boolean(outlines && (!adaptive || tryInline(text)))
@@ -85,7 +87,14 @@ export function localModel(
     child.stdin.write(
       JSON.stringify(
         guided || brief
-          ? { guided: true, brief, designer, formulas: math, ...(outlines ? { outlines } : {}) }
+          ? {
+              guided: true,
+              brief,
+              designer,
+              formulas: math,
+              ...(outlines ? { outlines } : {}),
+              ...(focused ? { focused: true } : {}),
+            }
           : { system: instructions }
       ) + '\n'
     )
@@ -139,7 +148,7 @@ export function localModel(
       clearTimeout(timeout)
     }
   }
-  async function* tokens(text, signal, allowReuse, formula = false, outline = false) {
+  async function* tokens(text, signal, allowReuse, formula = false, outline = false, scope = null) {
     if (active) throw new Error('Model is busy')
     signal.throwIfAborted()
     const handle = start()
@@ -166,7 +175,14 @@ export function localModel(
       handle.preparedUntil = 0
       sent = true
       handle.child.stdin.write(
-        JSON.stringify({ id, text, reuse, formula, ...(outline ? { outline } : {}) }) + '\n'
+        JSON.stringify({
+          id,
+          text,
+          reuse,
+          formula,
+          ...(outline ? { outline } : {}),
+          ...(scope ? { scope } : {}),
+        }) + '\n'
       )
       while (true) {
         signal.throwIfAborted()
@@ -174,13 +190,21 @@ export function localModel(
         const packet = await Promise.race([pending, cancelled.promise])
         signal.throwIfAborted()
         pending = undefined
+        if (!packet.error && (packet.scope ?? null) !== scope) {
+          close()
+          throw new Error('Model grammar mismatch')
+        }
         if (packet.done || packet.error) {
           drained = true
           if (packet.error) throw new Error('Incomplete response')
           return
         }
         if (typeof packet.token !== 'string') throw new Error('Broken response')
-        onEvent({ ...packet, formula, ...(outline ? { outline } : {}) })
+        onEvent({
+          ...packet,
+          formula,
+          ...(outline ? { outline } : {}),
+        })
         yield packet.token
       }
     } finally {
@@ -192,7 +216,14 @@ export function localModel(
     close,
     prepare,
     warm: () => start().ready,
-    async *generate({ text, previous = [], signal, reuse = false, full = false }) {
+    async *generate({
+      text,
+      previous = [],
+      signal,
+      reuse = false,
+      full = false,
+      adaptiveControl = false,
+    }) {
       const timeout = AbortSignal.timeout(180_000)
       const user = programMessages(previous.length ? text : normalizeWon(text), previous, true)[1]
         .content
@@ -202,7 +233,9 @@ export function localModel(
       if ((useOutline(user) || (math && wantsEquation(user))) && !full && !previous.length) {
         let raw = ''
         try {
-          for await (const part of tokens(user, stop, reuse, !outlines, outlines)) raw += part
+          const scope = focused && !adaptiveControl ? focusOf(user) : null
+          for await (const part of tokens(user, stop, reuse, !outlines, outlines, scope))
+            raw += part
         } catch (error) {
           if (stop.aborted || error.message !== 'Incomplete response') throw error
           raw = ''

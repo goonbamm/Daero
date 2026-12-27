@@ -234,6 +234,12 @@ def main():
     model = engine(sys.argv[1], int(sys.argv[2]), system, guided, brief, fast=True,
                    cache=cache, dual=formulas or outlines, gpu_layers=layers, selective=selective)
     prompts = Prompts(model, formulas, cache, outlines=outlines)
+    scopes = {}
+    if init.get("focused"):
+        if outlines != "implicit":
+            raise ValueError("Focused generation requires the inline language")
+        from focus import build
+        scopes = build()
     send(ready=True, cached=len(model[1]), formulaCached=len(prompts.runners[True][1]) if formulas else 0,
          outlineCached=len(prompts.runners[True][1]) if outlines else 0,
          restored=cache.hits if cache else 0, reusedModelId=bool(cache and cache.reused_id),
@@ -252,6 +258,14 @@ def main():
             outline = bool(outlines and job.get("outline"))
             compact = formula or outline
             runner = prompts.select(compact)
+            scope = {}
+            if "scope" in job:
+                if not outline or not isinstance(job["scope"], str):
+                    raise ValueError("Invalid scope")
+                # A restriction only concerns generation. Never change the
+                # shared prefix or the grammar for any subsequent request.
+                runner = (*runner[:3], scopes[job["scope"]])
+                scope = {"scope": job["scope"]}
             if "prepare" in job:
                 tokens = prepare(runner, job["prepare"])
                 staged = (compact, tokens) if tokens else None
@@ -260,8 +274,8 @@ def main():
             reuse = previous and previous[0] == compact and job.get("reuse")
             for token in decode(runner, job["text"], previous[1] if reuse else None,
                                 cancelled, formula=formula, outline=outline):
-                send(token=token)
-            send(done=True)
+                send(token=token, **scope)
+            send(done=True, **scope)
         except (RuntimeError, ValueError, TypeError, KeyError):
             send(error=True)
 

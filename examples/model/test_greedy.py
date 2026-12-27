@@ -64,6 +64,28 @@ class SamplerTest(unittest.TestCase):
     def test_nested_expression(self):
         self.sequence("expression", "ceil(max(0, mass-b)/weight)")
 
+    def test_focused_grammar_with_the_same_tokenizer(self):
+        from focus import ROOTS, source
+        cases = {
+            "equation": ["=m/v", "=ceil(Height/Step)", "=(Breadth+Depth)*2"],
+            "pending": ["text 원본 | done", "text Piece | text Tool | done"],
+            "temporal": ["by 오븐 | latest 점검일", "earliest Appointment"],
+            "grouped": ["by Room | mean Depth | desc", "by Seed | all Site"],
+        }
+        self.assertEqual(cases.keys(), ROOTS.keys())
+        for shape, allowed in cases.items():
+            for sample in allowed + ["?", "UNSUPPORTED"]:
+                with self.subTest(shape=shape, sample=sample):
+                    self.start(source(shape))
+                    for token in self.tokens(sample) + [self.model.token_eos()]:
+                        self.check({token: 8}, token)
+            self.start(source(shape))
+            target, = self.tokens("?")
+            illegal, = self.tokens("!" if shape == "equation" else "=")
+            self.check({illegal: 9, target: 7}, target)
+        with self.assertRaises(KeyError):
+            source("unrecognized")
+
     def test_ties_and_penalties_after_fallback(self):
         self.start('root ::= [AB] [AB] [AB]')
         a, = self.tokens("A")

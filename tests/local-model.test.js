@@ -3,6 +3,7 @@ import test from 'node:test'
 import { PassThrough } from 'node:stream'
 import { EventEmitter, once } from 'node:events'
 import { localModel } from '../local-model.js'
+import { focusOf } from '../focus.js'
 
 function setup(options = {}) {
   const log = []
@@ -39,6 +40,88 @@ function setup(options = {}) {
   const worker = localModel({ path: 'fake', ...options }, launch)
   return { worker, send, events, log, starts: () => starts, closes: () => closes }
 }
+
+test('only structural evidence narrows generation, with no preset control names', () => {
+  for (const [query, expected] of [
+    ['What is the volume of a cone?', 'equation'],
+    ['구슬 세공에 드는 비용이 얼마지?', 'equation'],
+    ['어느 동굴의 평균 습도가 가장 낮을까?', 'grouped'],
+    ['Which alloy has the largest measured strain?', 'grouped'],
+    ['When did I last inspect each smoke detector?', 'temporal'],
+    ['체육관마다 마지막으로 언제 청소했는지 기억하고 싶어.', 'temporal'],
+    ['I want to track orders I still have to package.', 'pending'],
+    ['아직 끝내지 못한 수리를 기록하고 싶어.', 'pending'],
+    ['I want to track repairs that are still open with the due date.', null],
+    ['I want to track outstanding repair costs over time.', null],
+    ['Change my app whenever I press the new button.', null],
+    [null, null],
+  ])
+    assert.equal(focusOf(query), expected, query)
+})
+
+test('focused samples and adaptive controls share a model but keep separate grammars', async (t) => {
+  const received = []
+  const { worker, send, events, log, starts } = setup({
+    outlines: 'focused',
+    onEvent: (e) => {
+      if (e.token) received.push(e)
+    },
+  })
+  t.after(worker.close)
+  const text = 'How much cloth for a circular rug?'
+  assert.ok(await worker.prepare(text))
+  assert.equal(log[0].focused, true)
+  assert.equal(log[0].outlines, 'implicit')
+  assert.equal(log[1].scope, undefined)
+  const begin = async (options = {}) => {
+    const pending = once(events, 'job')
+    const result = Array.fromAsync(worker.generate({ text, ...options }))
+    return { result, job: (await pending)[0] }
+  }
+  const a = await begin({ reuse: true })
+  assert.equal(a.job.text, text)
+  assert.equal(a.job.scope, 'equation')
+  assert.ok(a.job.outline && a.job.reuse)
+  send({ token: '=pi*Radius**2', scope: 'equation' })
+  send({ done: true, scope: 'equation' })
+  assert.match((await a.result)[0].source, /Radius/)
+  assert.equal(received.at(-1).scope, 'equation')
+  const b = await begin({ adaptiveControl: true })
+  assert.equal(b.job.scope, undefined)
+  assert.ok(b.job.outline)
+  send({ token: 'by Room | count | desc' })
+  send({ done: true })
+  assert.match((await b.result)[0].source, /text Room/)
+  assert.equal(received.at(-1).scope, undefined)
+  const c = await begin()
+  const next = once(events, 'job')
+  send({ token: '?', scope: 'equation' })
+  send({ done: true, scope: 'equation' })
+  const [again] = await next
+  assert.ok(!again.scope && !again.outline && !again.formula && !again.reuse)
+  send({ token: 'app Surface\nnum Width = 1' })
+  send({ done: true })
+  assert.equal((await c.result).length, 1)
+  const d = await begin()
+  send({ token: 'UNSUPPORTED', scope: 'equation' })
+  send({ done: true, scope: 'equation' })
+  await assert.rejects(d.result, /Unsupported/)
+  assert.equal(starts(), 1)
+  assert.equal(log.filter((x) => x.text).length, 5)
+})
+
+test('a worker using a different grammar cannot publish the proposal', async (t) => {
+  const { worker, events, send, closes } = setup({ outlines: 'focused' })
+  t.after(worker.close)
+  await worker.warm()
+  const child = once(events, 'job')
+  const out = Array.fromAsync(worker.generate({ text: 'What is the area of a circle?' }))
+  const [ask] = await child
+  assert.equal(ask.scope, 'equation')
+  send({ token: 'by City | count', scope: 'grouped' })
+  await assert.rejects(out, /grammar mismatch/)
+  assert.equal(closes(), 1)
+})
 
 test('cancel a blocked request without passing stale packets into the next one', async (t) => {
   const { worker, send, events, log, starts, closes } = setup()

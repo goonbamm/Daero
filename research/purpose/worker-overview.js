@@ -4,54 +4,13 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { median, results, report } from './decoder-report.js'
 import { fileURLToPath } from 'node:url'
-import { execFileSync } from 'node:child_process'
-import { sha } from './audit.js'
+import { verifySources } from './worker-sources.js'
 
 const revisions = {
   outline: 'b6493b25a79587414a521dba2fbc7bfe7b5f313b',
   implicit: 'b2078b6793ea63fed6f433a507509c676768593e',
   adaptive: '47f5e9dcbd4c6861560038cd5fd82cce30fb74a9',
 }
-const cached = new Map()
-function verifySources(meta) {
-  const ref = revisions[meta.mode ?? 'outline']
-  const paths = [
-    'examples/model/worker.py',
-    'examples/model/outline.txt',
-    'examples/model/outline.gbnf',
-    'examples/model/designer.txt',
-    'examples/model/program.gbnf',
-    'local-model.js',
-    'outline-model.js',
-    'public/outline.js',
-    'program-model.js',
-  ]
-  if (meta.mode === 'adaptive')
-    paths.push('decode-policy.js', 'public/program-stream.js', 'public/capabilities.js')
-  if (meta.mode === 'adaptive' || meta.mode === 'implicit')
-    paths.push(
-      'examples/model/implicit.txt',
-      'examples/model/implicit.gbnf',
-      'implicit-model.js',
-      'equation-model.js'
-    )
-  const expected = {}
-  for (const path of paths) {
-    const key = ref + ':' + path
-    if (!cached.has(key))
-      cached.set(
-        key,
-        sha(
-          execFileSync('git', ['show', key], {
-            cwd: fileURLToPath(new URL('../..', import.meta.url)),
-          })
-        )
-      )
-    expected[path.split('/').at(-1)] = cached.get(key)
-  }
-  assert.deepEqual(meta.sources, expected, 'Different model inputs at ' + ref)
-}
-
 const docs = new Map([
   ['test4', ['DECODER-RESULTS.md', 'Declared fields']],
   ['bind4', ['BIND4.md', 'Inline fields']],
@@ -83,7 +42,7 @@ async function table(group) {
       meta.model,
       prefix.endsWith('08') ? 'Qwen3.5-0.8B-Q4_K_M.gguf' : 'Qwen3-4B-Instruct-2507-Q4_K_M.gguf'
     )
-    if (process.argv.includes('--sources')) verifySources(meta)
+    if (process.argv.includes('--sources')) verifySources(meta, revisions[meta.mode ?? 'outline'])
     assert.equal(
       meta.mode ?? 'outline',
       prefix.startsWith('adaptive')

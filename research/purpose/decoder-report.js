@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { loadRun } from './decoder.js'
+import { arms, loadRun } from './decoder.js'
 import { sha } from './audit.js'
 import { passes } from '../generation/probe.js'
 import { extraCheck } from './extra-check.js'
@@ -59,8 +59,7 @@ async function verifyEmissions(row, mode, decode) {
     // Never infer a successful terminal result from that line.
     try {
       const chunks = job.program.answer.split(/(?<=\n)/)
-      for await (const spec of programStream(chunks, { assist: true }))
-        out.push(spec.source)
+      for await (const spec of programStream(chunks, { assist: true })) out.push(spec.source)
     } catch (err) {
       if (!job.error) throw err
     }
@@ -85,12 +84,12 @@ export async function results(file, judge = reason) {
   assert.equal(meta.temperature, 0)
   for (const row of rows) {
     row.failed = {}
-    for (const mode of ['full', 'compact', 'local']) {
+    for (const mode of [...arms(meta), 'local']) {
       if (mode !== 'local')
         await verifyEmissions(
           row,
           mode,
-          meta.mode === 'implicit' || meta.mode === 'adaptive' ? implicitProgram : outlineProgram
+          ['implicit', 'adaptive', 'focused'].includes(meta.mode) ? implicitProgram : outlineProgram
         )
       row.failed[mode] = judge(meta.group, row.id, row[mode]?.source)
     }
