@@ -13,6 +13,7 @@ const groupNames = {
 let current,
   index = 0,
   which = 'after',
+  input = 'voice',
   tab = 'use'
 
 function element(tag, cls, text) {
@@ -102,9 +103,12 @@ function history(row, result) {
   function pair(name, value) {
     field.append(element('dt', '', name), element('dd', '', value))
   }
-  content.replaceChildren(element('h3', '', '시간별 인식 문장'))
+  const speech = input === 'voice'
+  content.replaceChildren(element('h3', '', speech ? '시간별 인식 문장' : '원문을 글로 넣은 결과'))
   const events = result.events
-  if (events?.length) {
+  if (!speech) {
+    content.append(element('p', 'live', row.request))
+  } else if (events?.length) {
     const live = element('p', 'live')
     const range = element('input')
     const axis = element('div', 'axis')
@@ -129,11 +133,13 @@ function history(row, result) {
     content.append(live, range, axis)
   } else content.append(element('p', '', '저장된 인식 결과가 없습니다.'))
   pair('평가 상황', row.meaning)
-  pair('음성 길이', result.duration == null ? '—' : result.duration + 'ms')
-  pair('최종 인식', result.finalLag == null ? '—' : stamp(result.finalLag))
-  pair('보존된 조작', result.lag == null ? '실패' : stamp(result.lag))
-  pair('사라진 결과', (result.lost ?? 0) + '회')
-  pair('문자 입력 검사', result.typed ? '통과' : '실패')
+  if (speech) {
+    pair('음성 길이', result.duration == null ? '—' : result.duration + 'ms')
+    pair('최종 인식', result.finalLag == null ? '—' : stamp(result.finalLag))
+    pair('보존된 조작', result.lag == null ? '실패' : stamp(result.lag))
+    pair('사라진 결과', (result.lost ?? 0) + '회')
+  } else pair('같은 원문 음성', stamp(row[which].lag))
+  pair('글 입력 검사', row[which].typed ? '통과' : '실패')
   if (result.review) pair('검토 메모', result.review)
   if (result.error) pair('오류', result.error)
   content.append(field)
@@ -160,23 +166,33 @@ function inspect() {
   if (!current) return
   select($('#rows'), current.id)
   select($('#which'), which)
-  const picked = current[which]
+  select($('#input-type'), input)
+  const voice = current[which]
+  const speech = input === 'voice'
+  const picked = speech ? voice : voice.written
+  const passed = speech ? picked.lag != null : voice.typed
   $('#id').textContent = [
     current.id.toUpperCase(),
     groupNames[current.group],
-    current.speaker,
+    speech ? current.speaker : '글 입력',
   ].join(' · ')
   $('#quote').textContent = current.request
-  $('#context').replaceChildren(
-    lag(picked.lag),
-    element(
-      'span',
-      '',
-      colorKey(picked.lag) +
-        ' · 최종 인식 ' +
-        (picked.finalLag == null ? '기록 없음' : stamp(picked.finalLag))
+  if (!speech) {
+    $('#context').replaceChildren(
+      element('span', passed ? 'lag fast' : 'lag miss', passed ? '통과' : '실패'),
+      element('span', '', '글 입력 · 음성 시간 집계에서 제외')
     )
-  )
+  } else
+    $('#context').replaceChildren(
+      lag(picked.lag),
+      element(
+        'span',
+        '',
+        colorKey(picked.lag) +
+          ' · 최종 인식 ' +
+          (picked.finalLag == null ? '기록 없음' : stamp(picked.finalLag))
+      )
+    )
   const widget = $('#widget')
   widget.replaceChildren()
   $('#notice').textContent = ''
@@ -185,27 +201,34 @@ function inspect() {
     widget.append(node)
     try {
       programView(node, { type: 'program', source: picked.source }, true)
-      $('#notice').textContent =
-        picked.lag == null
-          ? '채점을 통과하지 못했습니다. 아래에서 당시 생성된 앱의 동작을 확인할 수 있습니다.'
-          : '당시 생성된 앱을 초기 상태로 열었습니다. 값을 바꿔 보세요.'
+      $('#notice').textContent = !passed
+        ? '채점을 통과하지 못했습니다. 아래에서 당시 생성된 앱의 동작을 확인할 수 있습니다.'
+        : '당시 생성된 앱을 초기 상태로 열었습니다. 값을 바꿔 보세요.'
     } catch {
       widget.replaceChildren()
       $('#notice').textContent = '이 실행기에서 명세를 열 수 없습니다.'
     }
   } else
     $('#notice').textContent =
-      '조작 가능한 실행 명세가 남지 않았습니다. 인식과 채점 탭에서 음성 기록을 확인하세요.'
+      '조작 가능한 실행 명세가 남지 않았습니다. 인식과 채점 탭에서 기록을 확인하세요.'
   history(current, picked)
   $('#code pre').textContent = picked.source || '저장된 실행 명세가 없습니다.'
   view()
+}
+
+function matches(record, outcome) {
+  if (outcome === 'textOnly') return record.lag == null && record.typed
+  if (outcome === 'voiceOnly') return record.lag != null && !record.typed
+  if (outcome === 'neither') return record.lag == null && !record.typed
+  if (outcome === 'review') return !!(record.review || record.written.review)
+  return !outcome || category(record.lag) === outcome
 }
 
 function list() {
   const group = $('#domain').value
   const outcome = $('#filter').value
   const rows = studies[index].rows.filter(
-    (row) => (!group || group === row.group) && (!outcome || category(row.after.lag) === outcome)
+    (row) => (!group || group === row.group) && matches(row.after, outcome)
   )
   $('#count').textContent = rows.length + '건'
   const host = $('#rows')
@@ -244,6 +267,7 @@ choices(
   studies.map((s, i) => [i, s.label]),
   (i) => {
     index = i
+    input = 'voice'
     $('#filter').value = $('#domain').value = ''
     summary()
     list()
@@ -257,6 +281,17 @@ choices(
   ],
   (k) => {
     which = k
+    inspect()
+  }
+)
+choices(
+  $('#input-type'),
+  [
+    ['voice', '음성'],
+    ['text', '글'],
+  ],
+  (k) => {
+    input = k
     inspect()
   }
 )

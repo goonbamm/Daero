@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
-import { corpus, distinct, paired, score, sha } from './audit.js'
+import { corpus, distinct, paired, score, sha, wordingCollisions } from './audit.js'
 import { structures } from './structure.js'
 import { check } from './diagnose.js'
 import { misplacedTime } from './inspection.js'
@@ -47,7 +47,12 @@ export function sets() {
   const wording = (g) => g.request.normalize().replace(/[^\p{L}\p{N}]/gu, '')
   // The draw kept every utterance. The prereveal check reported zero repeats.
   assert.equal(new Set([...first.goals, ...second.goals, ...third.goals].map(wording)).size, 120)
-  return { first, second, third }
+  const validation = corpus(read(join(path, 'validation.jsonl')), lock['validation.jsonl'], 'v')
+  validation.collisions = wordingCollisions(
+    [...first.goals, ...second.goals, ...third.goals],
+    validation.goals
+  )
+  return { first, second, third, validation }
 }
 
 export function trials(dir = stored) {
@@ -91,8 +96,8 @@ export function trials(dir = stored) {
       // The released study includes the actual manual review. New runs
       // get a negative-only check and remain explicitly unreviewed.
       function exclusions(raw, tag) {
-        if (dir === stored) return review[tag]
-        return Object.fromEntries(
+        if (dir === stored) return { ...review[tag], ...set.collisions }
+        const rejected = Object.fromEntries(
           raw.logs.flatMap((log) => {
             const issue = log.passed && misplacedTime(log)
             return issue
@@ -100,6 +105,7 @@ export function trials(dir = stored) {
               : []
           })
         )
+        return { ...rejected, ...set.collisions }
       }
       const measured = score(set, voice, { exclude: exclusions(voice, tag) })
       const typed = score(set, text, { speech: false, exclude: exclusions(text, tag + 'Typed') })
@@ -126,12 +132,17 @@ export function trials(dir = stored) {
       const onlyTyped = typed.rows.filter(
         (row, i) => row.lag != null && measured.rows[i].lag == null
       ).length
-      observations[tag] = { voice, measured, typed, onlyVoice, onlyTyped }
+      observations[tag] = { voice, measured, typed, onlyVoice, onlyTyped, text }
     }
     const { before: a, after: b } = observations
     paired(a.voice, b.voice)
     const rows = set.goals.map((g, i) => {
-      const point = (s) => details(s.voice.logs[i], s.measured.rows[i], s.typed.rows[i].lag != null)
+      const point = (s) => {
+        const row = s.typed.rows[i]
+        const voice = details(s.voice.logs[i], s.measured.rows[i], row.lag != null)
+        const { source, steps, readings, error, review } = details(s.text.logs[i], row)
+        return { ...voice, written: { source, steps, readings, error, review } }
+      }
       return {
         id: g.id,
         request: g.request,
@@ -200,7 +211,7 @@ export function markdown(runs) {
       )
     )
     output.push(
-      '시간 단위는 ms다. 성공 시간은 통과한 요청만, 갱신 비용은 인식 이벤트마다 동기적으로 실행한 처리만 포함한다. 검토 제외 건수는 자동으로 통과한 음성 사례 중 의미 검토에서 탈락한 수다.'
+      '시간 단위는 ms다. 성공 시간은 통과한 요청만, 갱신 비용은 인식 이벤트마다 동기적으로 실행한 처리만 포함한다. 검토 제외 건수는 자동으로 통과한 음성 사례 중 의미 검토나 문장 중복으로 탈락한 수다.'
     )
     const finals = viewer.rows.flatMap((r) => (r.after.finalLag == null ? [] : [r.after.finalLag]))
     const window = viewer.rows.filter(
@@ -208,7 +219,7 @@ export function markdown(runs) {
     )
     output.push(
       table(
-        ['말끝 기준', '개선판에서 조작 성공', '최종 인식 도착 · 정오 무관'],
+        ['말끝 기준', '개선판에서 조작 성공', '최종 인식 도착 · 성공 여부와 무관'],
         [
           [0, '말끝까지'],
           [250, '250ms 이내'],
@@ -279,6 +290,25 @@ export function markdown(runs) {
         '건, 음성으로만 성공한 요청은 ' +
         after.onlyVoice +
         '건이다.'
+    )
+    // Each 2 s miss belongs to exactly one group. A text-only success
+    // need not mean the speech recognizer was the sole source of error.
+    const missed = viewer.rows.filter((r) => r.after.lag == null || r.after.lag > 2000)
+    const buckets = [
+      ['기한 뒤 음성 성공', (r) => r.lag != null],
+      ['음성 실패 · 글로 성공', (r) => r.lag == null && r.typed],
+      ['음성 · 글 모두 실패', (r) => r.lag == null && !r.typed],
+    ].map(([name, select]) => {
+      const ids = missed.filter((r) => select(r.after)).map((r) => r.id)
+      return [name, ids.length, ids.join(', ') || '—']
+    })
+    assert.equal(
+      buckets.reduce((total, r) => total + r[1], 0),
+      40 - after.measured.all.usable
+    )
+    output.push(
+      table(['개선판 2초 안에 실패한 요청', '건수', '요청 번호'], buckets),
+      '글로 성공한 표본도 음성에서는 인식, 중간 앱을 고르는 과정, 입력 보존 중 하나 이상에서 차이가 생길 수 있다. 중복 제외는 양쪽 모두 실패에 포함한다.'
     )
     if (comparison)
       output.push(

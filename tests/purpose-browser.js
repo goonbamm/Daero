@@ -50,6 +50,20 @@ try {
               const last = record.events.at(-1)?.[1]
               if (last && $('#timeline .live')?.textContent !== last)
                 problems.push('transcript ' + j)
+              $('#input-type [data-id="text"]').click()
+              if ($('#timeline .live')?.textContent !== row.request)
+                problems.push('text request ' + j)
+              if ($('#context .lag')?.textContent !== (record.typed ? '통과' : '실패'))
+                problems.push('text outcome ' + j)
+              const typed = record.written
+              if (!!typed.source !== !!$('#widget .program')) problems.push('text mount ' + j)
+              if (typed.source && $('#code pre').textContent !== typed.source)
+                problems.push('text source ' + j)
+              if (typed.review && !$('#timeline').textContent.includes(typed.review))
+                problems.push('text exclusion ' + j)
+              if (document.documentElement.scrollWidth > innerWidth + 1)
+                problems.push('text overflow ' + j)
+              $('#input-type [data-id="voice"]').click()
             }
           }
           return problems
@@ -64,6 +78,17 @@ try {
         await page.locator('#rows button').count(),
         study.rows.filter((r) => r.after.lag == null).length
       )
+      for (const [key, matches] of [
+        ['textOnly', (r) => r.typed && r.lag == null],
+        ['voiceOnly', (r) => !r.typed && r.lag != null],
+        ['neither', (r) => !r.typed && r.lag == null],
+        ['review', (r) => r.review || r.written.review],
+      ]) {
+        await page.selectOption('#filter', key)
+        const expected = study.rows.filter((r) => matches(r.after))
+        assert.equal(await page.locator('#rows button').count(), expected.length)
+        assert.equal(await page.isVisible('#empty'), !expected.length)
+      }
       await page.selectOption('#filter', '')
       await page.locator('#tabs [data-id="timeline"]').click()
       if (study.rows[0].after.events.length) {

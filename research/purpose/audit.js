@@ -30,10 +30,31 @@ export function corpus(text, hash, prefix) {
     strata.add(g.group + '.' + slot)
   }
   assert.equal(strata.size, 40, 'Repeated or missing task stratum')
-  assert.equal(new Set(goals.map((g) => g.request)).size, 40, 'Duplicate wording')
+  // Only the prospective validation uses mandatory negative grading of
+  // collisions. It must retain all 40 rows even in case of exact repeats.
+  if (prefix !== 'v')
+    assert.equal(new Set(goals.map((g) => g.request)).size, 40, 'Duplicate wording')
   for (const [k, n] of Object.entries(totals))
     assert.equal(goals.filter((g) => g.group === k).length, n)
   return { hash, goals }
+}
+
+// The validation contract counts every member of a within-set collision
+// and any overlap with earlier wording as a miss. Never resample.
+export function wordingCollisions(previous, validation) {
+  const key = (r) => r.request.normalize().replace(/[^가-힣a-zA-Z0-9]/g, '')
+  const seen = new Set(previous.map(key))
+  const repeat = new Set()
+  for (const row of validation) {
+    const id = key(row)
+    if (seen.has(id)) repeat.add(id)
+    seen.add(id)
+  }
+  return Object.fromEntries(
+    validation
+      .filter((r) => repeat.has(key(r)))
+      .map((r) => [r.id, '정규화한 문장이 중복되어 제외했다.'])
+  )
 }
 
 export function distinct(primary, replication) {

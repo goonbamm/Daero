@@ -42,8 +42,12 @@ Chromium plays synthetic Korean speech in real time. Scripted edits must change 
 | First attempt · replication | 19 | 20 | 23 | 22 | 16 |
 | v0.6 · third wording set | 5 | 5 | 5 | 8 | 14 |
 | First attempt · new wording of mostly familiar goals | 27 | 27 | 27 | 29 | 14 |
+| v0.6 · final wording sample | 1 | 1 | 2 | 3 | 14 |
+| Final validation · two duplicates counted as misses | **20** | **21** | **26** | **26** | **16** |
 
-All three prospective tests reached **20 by +250 ms** and missed **32 by +2 s**. The 33 is a retest on exposed prompts. The developer chose 40 task families. Assignments and wording within them were withheld. An independent local model wrote the requests. Speech trials used the browser planner and local ASR. There were no outside participants.
+All four prospective tests reached **20 by +250 ms** and missed **32 by +2 s**. The 33 in the table is a retest on exposed prompts. The developer chose 40 task families. Assignments and wording within them were withheld. An independent local model wrote the requests. Speech trials used the browser planner and local ASR. There were no outside participants.
+
+The [final validation](research/purpose/VALIDATION.md) excluded two duplicates and five semantic errors from 33 automatic successes. A requested ceiling of 10,000 won, for instance, opened at 50,000 won. No further requests passed after two seconds. All 23 successful program structures had appeared in development. In the [offline viewer](demo/Daero-purpose.zip?raw=true), select **최종 검증** and compare the actual app built from speech (**음성**) to the one generated from text (**글**).
 
 All 21 structures in the replication's 23 successful programs were also present in the development examples. With just a setting and no assigned task, the first attempts solved 1 of 12 unrestricted requests and 0 of 24 notebook requests. On the new wordings, two of 27 successful structures were absent from the 81 development examples. The legacy set fell below the 15-case floor. A separate constructed test with explicit operations passed **39/40 typed requests**. All 39 structures were absent from the 161 reference prompts. Chromium checks compared 273 tables after edits.
 

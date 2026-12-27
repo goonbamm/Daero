@@ -2,13 +2,15 @@
 
 [실험 계획](PROTOCOL.md) · [본평가와 별도 검증](RESULTS.md) · [자유 요청의 한계](OPEN.md) · [공책 실험](NOTEBOOK.md) · [검색 및 음성 실험](RESEARCH.md) · [실행 명세](../../docs/outline.md) · [모델의 직접 생성](DECODER.md) · [5개 형식 비교](../comparison/FIVE.md)
 
-[Third wording set](TRANSFER.md) · [Composed operations](CROSSED.md) · [Compact decoder](IMPLICIT.md) · [4B measured pairs](BIND4.md) · [Alternate phrasings](WORDING.md) · [Early generation](AHEAD.md)
+[Third wording set](TRANSFER.md) · [Final wording check](VALIDATION.md) · [Questions without a task list](SITUATIONS.md) · [Composed operations](CROSSED.md) · [Compact decoder](IMPLICIT.md) · [4B measured pairs](BIND4.md) · [Alternate phrasings](WORDING.md) · [Early generation](AHEAD.md)
 
 ## What was timed
 
 Each WAV was played in real time on a new page, through the same microphone adapter as the local demo. A scripted operator watched the generated surface, used its displayed identifiers and input types to enter values and pressed enabled buttons. A result had to survive final recognition. The first preserved action sequence sets the time. A negative time means the browser had already completed those actions while the recording was still playing. It does not mean a person could perform the actions this quickly.
 
 The measured process has no access to reference fields, the intended operation, WAV end time or answer. The test controller does. Both the baseline and the treatment receive identical audio in the same order. A second, separate run supplies the written utterances to distinguish planner errors from transcription and timing effects. There is no external LLM in this path. The three optional acoustic models and the word scorer run locally. The local LLM used to **write** the evaluation text is never invoked to solve this evaluation.
+
+The [results](RESULTS.md) separate missed two-second deadlines into eventual successes, failures that still worked when typed and failures on both inputs. A text-only success suggests investigating speech recognition, plan selection and preservation of edits. Both inputs failing suggests checking the goal and the generated behavior before spending time on latency. Each row is one paired observation. It cannot isolate the cause on its own.
 
 ## Audit without speech models
 
@@ -40,6 +42,8 @@ node research/purpose/paraphrases.js
 
 Install Chromium with `npx playwright install chromium` or set `CHROMIUM_PATH` to a local binary. Run `npm run demo`, then open `dist/Daero-purpose.html` or decompress [the saved viewer](../../demo/Daero-purpose.zip?raw=true). The viewer contains no audio and makes no network requests. It can render a fresh instance of the final program and replay the timing of recorded transcript changes. It also shows the actual edits and final readings for passing cases. App inputs you enter in the viewer cannot influence the score.
 
+Try the **글만 성공** filter. Pick a request, switch between **음성** (speech) and **글** (text) and compare the two actual programs. Open **인식과 채점** for the recording timeline, interaction trace and any review notes. **실행 명세** shows the source. Switching versions or input methods starts each displayed app with its original defaults. The score cards and times in the request list always refer to speech.
+
 ```sh
 node tests/purpose-browser.js
 node tests/cross-browser.js
@@ -59,7 +63,7 @@ export MODELS=/absolute/path/to/models
 export PYTHON=/absolute/path/to/speech-environment/bin/python
 export TTS_PYTHON=/absolute/path/to/synthesis-environment/bin/python
 export TTS_PYTHONPATH=
-CANDIDATE=ebe850ab20bc580d776b66071c077f01b7dd99c8 bash research/purpose/reproduce.sh
+CANDIDATE=149ebe6dc4c781cc0ab6a832e041d105b36dbf8a bash research/purpose/reproduce.sh
 ```
 
 This requires the baseline and candidate Git objects. It synthesizes once per corpus and runs one paired comparison in a fresh temporary directory. The two builds are extracted from Git archives with a shared driver. [trial.sh](trial.sh) refuses to overwrite results. Reruns are new measurements. The new report is mechanical and does not import post-run manual exclusions. The [additional negative check](inspection.js) flags attempts to use a generic memo as a day or time input. The raw automatic outcomes in the logs and the original scorer are unchanged. Different devices, software builds or initial audio alignment can change both timing and text. Inspect all output, including early failures. To reproduce the preregistration history, see the specific revisions in [PROTOCOL.md](PROTOCOL.md) and the adjacent `.rev` files in [results](../results/purpose).

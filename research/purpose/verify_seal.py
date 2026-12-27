@@ -24,7 +24,8 @@ def main():
     seed=int((base / "seed").read_text())
     index = draw(seed)
     index['third'] = briefs(int((base / "third.seed").read_text()))
-    files=["seed","open.jsonl","third.seed"]
+    index['validation'] = briefs(int((base / "validation.seed").read_text()), 'validation')
+    files=["seed","open.jsonl","third.seed","validation.seed"]
     counts=[]
     for key,cases in index.items():
         assert read_lines(base / (key + ".briefs")) == cases

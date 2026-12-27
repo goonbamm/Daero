@@ -20,7 +20,7 @@ legacy=research/goals/everyday.jsonl
 generate "$legacy" everyday
 run "$before" "$legacy" everyday before everyday
 run "$after" "$legacy" everyday after everyday
-for study in first second third; do
+for study in first second third validation; do
   corpus=research/purpose/corpus/$study.jsonl
   generate "$corpus" "$study"
   run "$before" "$corpus" "$study" before voice

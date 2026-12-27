@@ -20,7 +20,7 @@ export function details(log, row, typed) {
     duration: log.duration,
     finalLag: log.final == null ? null : Math.round((log.final - end) * 10) / 10,
     lost: log.lost,
-    events: log.events.map(([at, s]) => [Math.round((at - end) * 10) / 10, s]),
+    events: (log.events ?? []).map(([at, s]) => [Math.round((at - end) * 10) / 10, s]),
     steps: trace?.slice(1).map(([command], i) => operation(command, i ? trace[i][1] : trace[0])),
     readings: !terminal
       ? []

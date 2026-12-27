@@ -47,7 +47,11 @@
             <option value="fast">250ms 이내</option>
             <option value="near">250ms 초과 ~ 2초</option>
             <option value="late">2초 초과</option>
-            <option value="miss">실패</option>
+            <option value="miss">음성 실패</option>
+            <option value="textOnly">글만 성공</option>
+            <option value="voiceOnly">음성만 성공</option>
+            <option value="neither">모두 실패</option>
+            <option value="review">검토 메모 있음</option>
           </select>
         </div>
         <span class="unit">말끝 기준 · 음수는 말이 끝나기 전</span>
@@ -65,6 +69,7 @@
             <div class="meta">
               <small id="id"></small>
               <div id="which" class="seg" role="group" aria-label="앱 판본"></div>
+              <div id="input-type" class="seg" role="group" aria-label="입력 방식"></div>
             </div>
             <h2 id="quote"></h2>
             <div id="context"></div>
@@ -87,9 +92,9 @@
       <form method="dialog"><button class="ghost" type="submit">닫기</button></form>
       <h2 id="guide">측정 방법</h2>
       <p>
-        개발자가 정한 여섯 분야, 마흔 개 과제군에서 상황을 뽑았습니다. 처음 두 묶음은 세부
-        과제가 다릅니다. 세 번째 묶음은 이미 다뤘던 과제를 포함해 새 문장으로 측정했습니다.
-        각 묶음에서 별도 언어 모델이 쓴 문장을 합성 음성 네 종류로 열 건씩 읽었습니다.
+        개발자가 정한 여섯 분야, 마흔 개 과제군에서 상황을 뽑았습니다. 처음 두 묶음은 세부 과제가
+        다릅니다. 세 번째와 마지막 묶음에는 앞서 다뤘던 과제를 다른 문장으로 표현한 요청이
+        포함됩니다. 각 묶음에서 별도 언어 모델이 쓴 문장을 합성 음성 네 종류로 열 건씩 읽었습니다.
       </p>
       <p>
         같은 음성 파일을 두 판본의 Chromium 마이크 경로로 실시간 재생했습니다. 인식 결과가 바뀌면 두
@@ -106,8 +111,13 @@
         전체 건수에 포함합니다.
       </p>
       <p>
-        아래에서 여는 앱은 당시 저장한 최종 실행 명세를 초기 상태로 시작합니다. 조작 기록과 인식
-        타임라인은 당시 실측값입니다. 화면에서 새로 바꾼 값은 그 점수에 영향을 주지 않습니다.
+        목록과 상단 점수는 음성 검사 결과입니다. ‘글’을 선택하면 같은 원문을 한 번에 입력한 별도
+        실행을 확인할 수 있습니다. 250ms와 2초 기한은 음성에만 적용합니다. ‘글만 성공’과 ‘음성만
+        성공’은 시간 제한 없이 판정합니다.
+      </p>
+      <p>
+        여는 앱은 당시 저장한 최종 실행 명세를 초기 상태로 시작합니다. 조작 기록과 인식 타임라인은
+        당시 실측값입니다. 화면에서 새로 바꾼 값은 그 점수에 영향을 주지 않습니다.
       </p>
       <p>
         실제 사람의 발음, 생활 소음, 다른 기기에서의 동작과 사용자의 조작 속도는 측정하지
