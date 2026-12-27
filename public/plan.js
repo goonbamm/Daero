@@ -1,9 +1,10 @@
 import { valid } from './schema.js'
-import { normalizeAlias } from './lines.js'
+import { normalizeAlias, indexPatterns, bindPattern } from './lines.js'
 import { spokenNumbers } from './numbers.js'
 import catalog from './recipes.js'
 
 const presets = new Map(catalog)
+const presetPatterns = indexPatterns(presets)
 
 // A small, deterministic planner for interim transcripts. Pass the last committed
 // plan on every call, including when a recognizer revises an earlier word.
@@ -171,11 +172,20 @@ function numericText(text) {
   return spokenNumbers(text.replace(/\[(\d{1,9})\]/g, '$1').replace(/(\d)\s+(?=[만천백십])/g, '$1'))
 }
 
+const koreanQuantity = new RegExp('(' + numeral.source + ')(?=\\s*(?:분|초|명|원|회|잔|개))', 'g')
+function pattern(text, recipes) {
+  if (!text || text.length > 256 || /[{}#]/.test(text)) return undefined
+  const normalized = text.replace(koreanQuantity, (token) => String(number(token)))
+  const index = recipes === presets ? presetPatterns : indexPatterns(recipes)
+  return bindPattern(normalized, index)
+}
+
 // Evidence for reversible previews only. A final hypothesis is always planned
 // in full. In particular, bare times often become walking distances.
 export function ready(input, next, previous = []) {
   const text = input.trim()
   if (presets.has(normalizeAlias(text))) return true
+  if (text.length > 2000) return false
   if (remove.test(text) || !next.length) return false
   // An interim mention of a tool already on screen is often the prefix of
   // an edit/removal. Never let that mention hide its siblings.
@@ -183,6 +193,7 @@ export function ready(input, next, previous = []) {
   if (existing && next.length < previous.length) return false
   const numeric = numericText(text.replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, ''))
   if (numeric === null) return false
+  if (pattern(numeric.replace(/[.!?。]+$/, ''), presets)) return true
   return next.every((spec) => {
     const before = previous.find((s) => s.type === spec.type)
     if (before && JSON.stringify(before) === JSON.stringify(spec)) return true
@@ -219,7 +230,7 @@ export function plan(input, previous = [], recipes = presets) {
     .trim()
     .replace(/[.!?。]+$/, '')
     .trim()
-  const recipe = recipes.get(normalizeAlias(normalized))
+  const recipe = !/[{}]/.test(normalized) && recipes.get(normalizeAlias(normalized))
   if (recipe) return valid(recipe) ? structuredClone(recipe) : null
   const text = normalized
     .replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, '')
@@ -241,6 +252,8 @@ export function plan(input, previous = [], recipes = presets) {
 
   const numeric = numericText(text)
   if (numeric === null) return null
+  const resolved = pattern(numeric, recipes)
+  if (resolved !== undefined) return resolved
   const time = durations(numeric)
   const people = number(
     numeric.match(party)?.[1] ?? numeric.match(/(?:between|among)\s+(\d+)\b/i)?.[1]

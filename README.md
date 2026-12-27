@@ -33,8 +33,8 @@ The lab replays timestamped recognition events from **machine-generated speech**
 
 | Request | What it builds |
 | --- | --- |
-| `독서 모드` or `reading mode` | A 20-minute focus timer and a notepad from a Markdown recipe |
-| `여행 가계부` or `travel budget` | A trip ledger with a live total shared by a bill splitter |
+| `독서 모드` or `reading mode` | A 20-minute timer and a notepad. Try `read for 45 minutes` to set a different duration |
+| `여행 가계부` or `travel budget` | A trip ledger with a live total shared by a bill splitter. Try `travel budget for six people` |
 | `주문 계산기: 단가 4500원 × 수량 12개 - 쿠폰 500원` | Three editable numbers and a computed order total |
 | `Cost calculator: Price 45 * Qty 3 * (1 - Discount 10%)` | An editable calculator with operator precedence and percentages |
 | `Run tracker: Date, Route, Distance(km), Time(min)` | A custom form and table with numeric column totals |

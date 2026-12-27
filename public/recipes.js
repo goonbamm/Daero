@@ -27,6 +27,32 @@ export default [
     ]
   ],
   [
+    "{minutes}분 독서",
+    [
+      {
+        "type": "timer",
+        "seconds": 1200,
+        "rest": 300
+      },
+      {
+        "type": "notes"
+      }
+    ]
+  ],
+  [
+    "read for {minutes} minutes",
+    [
+      {
+        "type": "timer",
+        "seconds": 1200,
+        "rest": 300
+      },
+      {
+        "type": "notes"
+      }
+    ]
+  ],
+  [
     "회의 준비",
     [
       {
@@ -49,6 +75,48 @@ export default [
   ],
   [
     "meeting kit",
+    [
+      {
+        "type": "checklist",
+        "items": [
+          "안건 확인",
+          "결정 사항 정리",
+          "담당자 지정"
+        ]
+      },
+      {
+        "type": "timer",
+        "seconds": 1800,
+        "rest": 300
+      },
+      {
+        "type": "notes"
+      }
+    ]
+  ],
+  [
+    "{minutes}분 회의 준비",
+    [
+      {
+        "type": "checklist",
+        "items": [
+          "안건 확인",
+          "결정 사항 정리",
+          "담당자 지정"
+        ]
+      },
+      {
+        "type": "timer",
+        "seconds": 1800,
+        "rest": 300
+      },
+      {
+        "type": "notes"
+      }
+    ]
+  ],
+  [
+    "{minutes} minute meeting kit",
     [
       {
         "type": "checklist",
@@ -163,6 +231,68 @@ export default [
   ],
   [
     "여행 정산",
+    [
+      {
+        "type": "tracker",
+        "title": "여행 가계부",
+        "fields": [
+          {
+            "label": "날짜",
+            "kind": "date"
+          },
+          {
+            "label": "항목",
+            "kind": "text"
+          },
+          {
+            "label": "금액",
+            "kind": "number",
+            "unit": "원"
+          }
+        ]
+      },
+      {
+        "type": "split",
+        "amount": {
+          "sum": "금액"
+        },
+        "people": 4
+      }
+    ]
+  ],
+  [
+    "{people}명 여행 가계부",
+    [
+      {
+        "type": "tracker",
+        "title": "여행 가계부",
+        "fields": [
+          {
+            "label": "날짜",
+            "kind": "date"
+          },
+          {
+            "label": "항목",
+            "kind": "text"
+          },
+          {
+            "label": "금액",
+            "kind": "number",
+            "unit": "원"
+          }
+        ]
+      },
+      {
+        "type": "split",
+        "amount": {
+          "sum": "금액"
+        },
+        "people": 4
+      }
+    ]
+  ],
+  [
+    "travel budget for {people} people",
     [
       {
         "type": "tracker",

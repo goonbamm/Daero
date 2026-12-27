@@ -183,3 +183,26 @@ test('spoken numbers reject malformed groups and unresolved party sizes', () => 
   assert.equal(plan('서른 두 명 정산')[0].people, 32)
   assert.equal(plan('스무 개 카운터')[0].goal, 20)
 })
+
+test('preset numeric arguments customize a safe app and leave its defaults unchanged', async () => {
+  const { createSession, compileRecipes } = await import('../public/index.js')
+  for (const text of ['열다섯 분 독서', '15분 독서', 'Read for fifteen minutes.', '[15] 분 독서']) {
+    const event = createSession().begin().preview(text)
+    assert.equal(event.phase, 'preview')
+    assert.deepEqual(event.visible, [{ ...timer, seconds: 900 }, notes])
+  }
+  assert.equal(plan('독서 모드')[0].seconds, 1200)
+  assert.equal(plan('여섯 명 여행 가계부')[1].people, 6)
+  assert.equal(plan('travel budget for five people')[1].people, 5)
+  assert.deepEqual(plan('여행 가계부')[1].amount, { sum: '금액' })
+  assert.equal(plan('read for 100 minutes'), null)
+  assert.equal(plan('0명 여행 가계부'), null)
+  const recipes = compileRecipes(
+    '## sprint {minutes} and {break}\n```genlet\n["timer",600,300]\n["counter",8]\n```'
+  )
+  assert.deepEqual(plan('sprint 35 and 7', [], recipes), [
+    { ...timer, seconds: 2100, rest: 420 },
+    counter,
+  ])
+  assert.equal(plan('sprint 40 and 0', [], recipes), null)
+})

@@ -95,9 +95,68 @@ export function compileRecipes(markdown) {
     } else if (line.startsWith('```')) otherFence = true
   }
   if (records) throw new SyntaxError('Unclosed Genlet block')
+  indexPatterns(recipes)
   return recipes
 }
 
 export function normalizeAlias(input) {
   return input.normalize().trim().toLowerCase().replace(/\s+/g, ' ')
+}
+
+// A small set of typed arguments. Headings can only address numeric fields
+// already present in the recipe. There is no templated JavaScript or markup.
+const argumentsByName = new Map([
+  ['minutes', ['timer', 'seconds', 60]],
+  ['seconds', ['timer', 'seconds', 1]],
+  ['break', ['timer', 'rest', 60]],
+  ['people', ['split', 'people', 1]],
+  ['amount', ['split', 'amount', 1]],
+  ['goal', ['counter', 'goal', 1]],
+])
+const spaces = (key) => key.replace(/#\s+(?=[분초명원회잔개])/g, '#')
+
+export function indexPatterns(recipes) {
+  const index = new Map()
+  for (const [alias, app] of recipes) {
+    if (!/[{}]/.test(alias)) continue
+    const args = []
+    const keys = new Set()
+    const fail = () => {
+      throw new SyntaxError('Invalid Genlet recipe pattern ' + alias)
+    }
+    if (/[\d#]/.test(alias)) fail()
+    const shape = spaces(
+      alias.replace(/\{([a-z]+)\}/g, (_, name) => {
+        if (!argumentsByName.has(name)) fail()
+        const [type, key, scale] = argumentsByName.get(name)
+        const i = app.findIndex((spec) => spec.type === type)
+        if (i < 0 || typeof app[i][key] !== 'number' || keys.has(key)) fail()
+        keys.add(key)
+        args.push({ i, key, scale })
+        return '#'
+      })
+    )
+    if (/[{}]|##/.test(shape) || !/[\p{L}]/u.test(shape) || index.has(shape)) fail()
+    index.set(shape, { app, args })
+  }
+  return index
+}
+
+// A missing pattern allows ordinary intent recognition. A matching pattern
+// with an out-of-range argument must not fall through to a default guess.
+export function bindPattern(input, index) {
+  const values = []
+  const shape = spaces(
+    normalizeAlias(input).replace(/\d+/g, (n) => {
+      values.push(Number(n))
+      return '#'
+    })
+  )
+  const pattern = index.get(shape)
+  if (!pattern || input.includes('#')) return undefined
+  const app = structuredClone(pattern.app)
+  pattern.args.forEach(({ i, key, scale }, j) => {
+    app[i][key] = values[j] * scale
+  })
+  return valid(app) ? app : null
 }

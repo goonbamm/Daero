@@ -1,10 +1,12 @@
 # Genlet recipes
 
-Each level-two heading lists exact aliases separated by a vertical bar.
+Each level-two heading lists aliases separated by a vertical bar.
+Optional numeric slots override fields in the records below the heading.
+See the [SDK guide](docs/sdk.md) for the supported slots.
 The fenced lines define one app. Edit this file, then run `npm run recipes`.
 The compiler only reads tuple data. You can describe the recipe in any language.
 
-## 독서 모드 | reading mode
+## 독서 모드 | reading mode | {minutes}분 독서 | read for {minutes} minutes
 
 Keep a book open for twenty minutes and take notes.
 
@@ -13,7 +15,7 @@ Keep a book open for twenty minutes and take notes.
 ["notes"]
 ```
 
-## 회의 준비 | meeting kit
+## 회의 준비 | meeting kit | {minutes}분 회의 준비 | {minutes} minute meeting kit
 
 ```genlet
 ["checklist",["안건 확인","결정 사항 정리","담당자 지정"]]
@@ -21,7 +23,7 @@ Keep a book open for twenty minutes and take notes.
 ["notes"]
 ```
 
-## 여행 가계부 | travel budget | 모임 정산 | 여행 정산
+## 여행 가계부 | travel budget | 모임 정산 | 여행 정산 | {people}명 여행 가계부 | travel budget for {people} people
 
 ```genlet
 ["tracker","여행 가계부",[["날짜","date"],["항목","text"],["금액","number","원"]]]

@@ -124,7 +124,29 @@ const session = createSession({
 })
 ```
 
-The small Markdown subset accepts a level-two heading of exact aliases separated by a vertical bar and one triple-backtick block tagged `genlet`. The compiler ignores prose, trims and lowercases aliases, and rejects duplicate aliases or invalid records. A supplied map replaces the built-in aliases. It does not replace the natural language rules. See the repository's `recipes.md` for examples.
+The small Markdown subset accepts a level-two heading of aliases separated by a vertical bar and one triple-backtick block tagged `genlet`. The compiler ignores prose, trims and lowercases aliases, and rejects duplicate aliases or invalid records. A supplied map replaces the built-in aliases. It does not replace the natural language rules. See the repository's `recipes.md` for examples.
+
+An alias can include typed numeric slots. For example, save this recipe and try `study 25 min rest 5 min`.
+
+````md
+## study mode | study {minutes} min rest {break} min
+
+```genlet
+["timer",1200,300]
+["notes"]
+```
+````
+
+| Slot | Existing field to override | Input |
+| --- | --- | --- |
+| `{minutes}` | timer.seconds | Whole minutes, multiplied by 60 |
+| `{seconds}` | timer.seconds | Seconds |
+| `{break}` | timer.rest | Whole minutes, multiplied by 60 |
+| `{people}` | split.people | People |
+| `{amount}` | split.amount | Won, literal amounts only |
+| `{goal}` | counter.goal | Count |
+
+The heading controls overrides. Initial records must form a complete, valid app. Literal aliases use those defaults and take precedence over patterns. Parameterized aliases require at least one letter, no literal digits or number signs, and separators between slots. Each field can appear once. A slot cannot insert text or select another component. Patterns with identical literal parts are ambiguous and rejected. Recognized integers must still pass all field limits. Some spoken quantities are normalized next to recognized English or Korean units. For portable recipes, always test the digit form too. Custom guards can use exact recipe matches to decide when a partial should be displayed.
 
 ## State boundary
 

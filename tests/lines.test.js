@@ -71,3 +71,31 @@ test('references are explicit, acyclic, and restricted to a prior numeric KRW co
   assert.equal(valid([table, { ...split, amount: { sum: '돈' } }]), false)
   assert.equal(valid([table, { ...split, amount: { sum: '금액', url: 'test' } }]), false)
 })
+
+test('only named numeric fields already present in a recipe are addressable', () => {
+  for (const alias of [
+    '{minutes} rest',
+    '{people} for {people}',
+    '{goal} bags',
+    '{people} {people}',
+    '{people}{amount} bill',
+    '{__proto__}',
+    '{people};{text}',
+    '{people}',
+    '1 and {people} seats',
+    '#{people} seats',
+  ]) {
+    assert.throws(
+      () => compileRecipes('## ' + alias + '\n```genlet\n["split",500,4]\n```'),
+      SyntaxError
+    )
+  }
+  assert.throws(
+    () => compileRecipes('## {seconds} read | {minutes} read\n```genlet\n["timer",60,30]\n```'),
+    SyntaxError
+  )
+  assert.throws(
+    () => compileRecipes('## {minutes} min {seconds} s\n```genlet\n["timer",60,30]\n```'),
+    SyntaxError
+  )
+})
