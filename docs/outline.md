@@ -27,6 +27,7 @@ A data outline has a field list followed by zero or more single-pipe clauses. Ba
 
 | Operation | Meaning |
 | --- | --- |
+| `Body*`, `done Chosen` | Require a multiline text entry, or label the reversible per-item action. Adding a record clears its paragraph editor. Undo restores it. |
 | `Flag!`, `only Flag1 Flag2` | Capture a checkbox and require every named flag to be true when selecting records. All writes stay in history. |
 | `during Date week Reference` | Select a day, Monday-based week, calendar month or year before aggregating. The separate reference date is editable. |
 | `require test`, `let name=expr` | Check a predicate of input fields, or derive a numeric column from the fields and earlier derived columns. |
@@ -73,12 +74,22 @@ Maximums include 2,048 UTF-16 units on one line, 24 pipe-separated parts, ten in
 | `remain 한도=45000` | 전체 합계를 뺀 잔액 표시 |
 | `note 같은 날짜는 한 번만 입력하세요.` | 가정이나 사용 방법 표시 |
 | `done` | 정렬된 행을 개별 완료하고 다시 복원 |
+| `본문*`, `done 선택` | 줄바꿈을 유지하는 입력칸과 상태를 나타내는 동작 이름. 한 번에 최대 512 UTF-16 단위 |
 | `가능!`, `only 가능 확정` | 체크한 사실을 저장하고 표시된 조건을 전부 만족하는 행만 계산 |
 | `during 날짜 week 기준일` | 기준일과 같은 달력 기간의 행을 고른 뒤 집계. `day`, `week`(월요일부터), `month`, `year` 지원 |
 | `signed 양` | 같은 수량을 입고와 사용에 연결 |
 | `roster 사람`, `center` | 별도 참여자를 포함하고 균등 분담액과 낸 금액의 차이를 계산 |
 
 입력 날짜는 사용자가 고른 달력 날짜다. `dayNumber`는 연속된 달력 일수, `minuteNumber`는 자정부터의 분 수를 계산한다. 예를 들어 `clockText(minuteNumber(시작)+소요_분)`은 자정을 지나도 올바른 시각을 돌려준다. `floor((minuteNumber(시작)+소요_분)/1440)`으로 날짜가 며칠 바뀌는지 구한다. 빈 날짜나 시각을 계산하는 식은 미리 조건을 확인해야 한다. 타임존, 백그라운드 시계, 휴대전화 알람에는 접근하지 않는다.
+
+### 기록을 쌓고 상태를 나누기
+
+```text
+작성일@? 본문* | let 글자수=len(trim(본문)) | sum 글자수
+회원 | done 납부
+```
+
+문단을 추가하면 본문 칸만 비우고 나머지 항목은 유지한다. 글자 수는 양 끝의 공백을 제외한 UTF-16 단위로 세며 이모지 하나가 두 단위 이상일 수 있다. `done` 뒤에는 이 상태로 바꿀 동작 이름을 한 단어로 붙일 수 있다. 완료된 항목도 명단에 남아 다시 누르면 진행 중으로 돌아간다. 표시는 사용자가 입력한 사실이며 외부에 돈을 보내거나 다른 기기로 상태를 보내지 않는다.
 
 ### 기준일에 따라 기록을 골라 보기
 

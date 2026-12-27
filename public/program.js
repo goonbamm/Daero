@@ -12,7 +12,17 @@ import {
 // Programs are ordered declarations and event handlers. No browser APIs.
 // All views are derived from one immutable state. Rejected edits never publish
 // partial writes. Only the renderer decides how to draw a view.
-const fields = new Set(['num', 'text', 'date', 'time', 'state', 'slider', 'choice', 'check'])
+const fields = new Set([
+  'num',
+  'text',
+  'paragraph',
+  'date',
+  'time',
+  'state',
+  'slider',
+  'choice',
+  'check',
+])
 const outputs = new Set(['show', 'meter', 'list', 'grid', 'table', 'chart', 'draw', 'let'])
 const identifier = /^([\p{L}_][\p{L}\p{N}_]*)\s*(\+=|-=|\*=|\/=|=(?!=))\s*(.+)$/u
 const outputName = /^([^=]{1,48}?)\s*=\s*(.+)$/
@@ -82,7 +92,9 @@ function declare(kind, name, source, model) {
   const field =
     kind === 'date' || kind === 'time'
       ? { kind: 'text', format: kind, label: name }
-      : { kind, label: name }
+      : kind === 'paragraph'
+        ? { kind: 'text', multiline: true, label: name }
+        : { kind, label: name }
   const vm = context(model.start, model)
   const initial = (s) => checked(expression(s, model.names)(vm), vm)
   const parts = split(source, ',')
@@ -311,7 +323,9 @@ export function writeKey(source, exact = false) {
     .split('\n')
     .filter(
       (line) =>
-        (/^(?:state|text|date|time|slider|choice|check|button|list|grid|draw) /.test(line) &&
+        (/^(?:state|text|paragraph|date|time|slider|choice|check|button|list|grid|draw) /.test(
+          line
+        ) &&
           !/ => entries = \[\]$/.test(line)) ||
         (exact && line.startsWith('num '))
     )

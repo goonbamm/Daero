@@ -63,6 +63,7 @@ Write one statement per line. Start with `app Title`. Labels can contain spaces.
 | --- | --- |
 | `num amount = 3` | Editable number |
 | `text sample = ""` | Editable text |
+| `paragraph entry = ""` | A multiline field. Like text, up to 512 UTF-16 code units. The SDK exposes `kind: "text"` and `multiline: true`. |
 | `date due = ""` | A calendar date in `YYYY-MM-DD` format or empty |
 | `time start = "09:30"` | A 24-hour time in `HH:mm` format or empty |
 | `check rush = false` | Boolean checkbox |

@@ -411,6 +411,7 @@ export function proposeGoal(request, interim) {
     )
     let result = literal ? null : infer(text, text, interim)
     if (!literal && !camera) result = purpose(text, interim, result) ?? result
+    if (result?.decline) return null
     if (interim && !literal && (!result?.lines?.length || result.options.flags.size <= 2))
       result = anticipate(text) ?? result
     if (!literal && !result?.lines?.length && /[가-힣]/.test(text)) {

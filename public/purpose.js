@@ -6,6 +6,7 @@ import { quantities } from './ground.js'
 import { isName } from './expr.js'
 import { projection } from './columns.js'
 import { bindAmounts } from './amounts.js'
+import { activity, ungroundedTarget } from './activities.js'
 
 // A relation is a proposed data model, not a chosen application. Every axis
 // can supply a column, a constraint, a projection, or a reduction. Lowering,
@@ -1225,7 +1226,13 @@ export function purpose(text, interim, prior) {
     return null
   const c = analyze(text, interim, prior)
   if (!c.keys.length) return null
-  const open = projection(c, Relation) ?? intersection(c) ?? clockShift(c) ?? changeRate(c)
+  const open =
+    projection(c, Relation) ??
+    intersection(c) ??
+    clockShift(c) ??
+    changeRate(c) ??
+    activity(c, Relation)
+  if (!open && ungroundedTarget(c)) return { decline: true }
   const literals =
     !open &&
     c.facts.length &&
@@ -1244,7 +1251,7 @@ export function purpose(text, interim, prior) {
     /포인트|마일리지|보상|스탬프/.test(c.raw) ||
     (c.legacy.includes('capacity') && !c.has('purchase', 'box', 'journey')) ||
     (!open && !batch && c.facts.filter((n) => n.value > 2).length > 1) ||
-    /\d+도/.test(c.raw)
+    (!open && /\d+도/.test(c.raw))
   )
     return null
   if (c.legacy.includes('weighted') || /비례|가중치|빚|대출금|환전|급여세|부가가치세/.test(c.raw))

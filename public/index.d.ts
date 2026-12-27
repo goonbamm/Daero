@@ -43,6 +43,8 @@ export type Part = Readonly<{
   label?: string
   /** Optional stricter text input with local calendar or 24-hour clock semantics. */
   format?: 'date' | 'time'
+  /** A multiline text control. The regular text length limit still applies. */
+  multiline?: boolean
   interactive?: boolean
   enabled?: boolean
   value?: Value

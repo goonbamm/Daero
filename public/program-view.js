@@ -148,7 +148,11 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
     const badge = proposal?.examples.includes(v.label)
       ? el('small', 'pg-example', ko ? '예시' : 'Example')
       : null
-    const box = el(v.kind === 'choice' ? 'select' : 'input')
+    const box = el(v.kind === 'choice' ? 'select' : v.multiline ? 'textarea' : 'input')
+    if (v.multiline) {
+      box.rows = 4
+      label.classList.add('pg-prose')
+    }
     if (proposal?.outline && v.kind === 'text') {
       const fields = proposal.outline.split(' | ', 1)[0].split(' ')
       const mark = v.format === 'date' ? '@' : v.format === 'time' ? '~' : ''
@@ -165,8 +169,9 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
     if (v.kind === 'choice') {
       for (const value of v.options) box.append(el('option', '', value))
     } else {
-      box.type =
-        v.format ?? { num: 'number', text: 'text', slider: 'range', check: 'checkbox' }[v.kind]
+      if (!v.multiline)
+        box.type =
+          v.format ?? { num: 'number', text: 'text', slider: 'range', check: 'checkbox' }[v.kind]
       if (v.kind === 'text') box.maxLength = 512
       if (v.kind === 'num') box.step = 'any'
       if (v.kind === 'slider') Object.assign(box, { min: v.lo, max: v.hi, step: v.step })

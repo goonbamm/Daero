@@ -507,7 +507,10 @@
   font-weight: 600;
   color: #455570;
 }
-.genlet .pg-input :is(input, select) {
+.genlet .pg-prose {
+  grid-column: 1 / -1;
+}
+.genlet .pg-input :is(input, select, textarea) {
   width: 100%;
   min-width: 0;
   font: inherit;
@@ -694,6 +697,8 @@
   white-space: normal;
 }
 .genlet .pg-list .pg-cell {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   grid-template-columns: minmax(0, 1fr);
   text-align: left;
   padding: 10px 14px;

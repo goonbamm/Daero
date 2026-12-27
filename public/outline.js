@@ -24,7 +24,15 @@ const compare = new Map([
   ['gt', '>'],
 ])
 const decimal = /^-?(?:\d+\.?\d*|\.\d+)$/
-const types = { '!': 'check', '@': 'date', '~': 'time', '#': 'num', '?': 'text', '': 'text' }
+const types = {
+  '*': 'paragraph',
+  '!': 'check',
+  '@': 'date',
+  '~': 'time',
+  '#': 'num',
+  '?': 'text',
+  '': 'text',
+}
 function ensure(ok) {
   if (!ok) throw new SyntaxError('Invalid outline')
 }
@@ -87,7 +95,7 @@ function parse(text) {
   }
   const number = (key) => column.get(key)?.kind === 'num'
   for (const field of fields.split(/\s+/)) {
-    const [, name, suffix, value] = field.match(/^([\p{L}\p{N}_]+)([@~#?!]?)(.*)$/u) ?? []
+    const [, name, suffix, value] = field.match(/^([\p{L}\p{N}_]+)([@~#?!*]?)(.*)$/u) ?? []
     const optionalTime = (suffix === '@' || suffix === '~') && value === '?'
     ensure(name && (!value || optionalTime || (suffix === '#' && decimal.test(value))))
     const kind = types[suffix]
@@ -160,6 +168,9 @@ function parse(text) {
       ensure(args.length === 1 && inputs.some((f) => f.name === key && !f.optional))
       ensure(column.get(key).kind === (op === 'signed' ? 'num' : 'text'))
       once(op, key)
+    } else if (op === 'done' && args.length === 1) {
+      ensure(isName(key) && key.length <= 14)
+      once(op, key)
     } else {
       ensure((op === 'center' || op === 'done') && args.length === 0)
       once(op, true)
@@ -220,7 +231,7 @@ function parse(text) {
   const resolve = (key) => {
     if (!metrics.length) {
       const field = column.get(key)
-      ensure(field && field.kind !== 'text')
+      ensure(field && !['text', 'check', 'paragraph'].includes(field.kind))
       return field
     }
     ensure(grouped)
@@ -294,7 +305,8 @@ function lower(p, title) {
     emit('let ' + name + ' = ' + value)
     return name
   }
-  const value = (name) => (column.get(name).kind === 'text' ? 'trim(' + name + ')' : name)
+  const value = (name) =>
+    ['text', 'paragraph'].includes(column.get(name).kind) ? 'trim(' + name + ')' : name
   const cell = (name) => 'it[' + column.get(name).at + ']'
   const values = [...column.keys()].map(value)
   const keyMatches = (keys) => keys.map((k) => cell(k) + '==' + value(k)).join('&&')
@@ -325,13 +337,17 @@ function lower(p, title) {
     signed ? by : [],
     signed,
     roster,
-    Boolean(done),
+    typeof done === 'string' ? done : Boolean(done),
   ]
   const token = literal(schema)
   ensure(token.length <= 512)
-  emit('state _rows = repeat(' + literal(token) + ',0)')
+  // Parallel state must reset as a unit when a same-title revision
+  // changes a write schema. A naked [] would otherwise keep obsolete
+  // completion flags or payers while discarding the corresponding rows.
+  const empty = 'repeat(' + literal(token) + ',0)'
+  emit('state _rows = ' + empty)
   const ready = ['_ready', 'len(_rows)<256']
-  if (done) emit('state _closed = []')
+  if (done) emit('state _closed = ' + empty)
   if (unique.length) {
     def('_exists', '_ready&&find(_rows,' + keyMatches(unique) + ')>=0')
     ready.push('!_exists')
@@ -340,7 +356,7 @@ function lower(p, title) {
   if (roster) {
     const amount = metrics[0].key
     emit('section 참여자 모두 같은 몫 · 남는 1원은 등록순으로 분담')
-    emit('state _members = []')
+    emit('state _members = ' + empty)
     def('_new', '!includes(_members,' + value(roster) + ')')
     button(
       '참여자 추가',
@@ -355,7 +371,11 @@ function lower(p, title) {
       list(data) +
       ')' +
       (done ? '; _closed = append(_closed,false)' : '') +
-      (roster ? '; _members = _new?append(_members,' + value(roster) + '):_members' : '')
+      (roster ? '; _members = _new?append(_members,' + value(roster) + '):_members' : '') +
+      inputs
+        .filter((f) => f.kind === 'paragraph')
+        .map((f) => '; ' + f.name + ' = ""')
+        .join('')
     )
   }
   if (signed) {
@@ -493,9 +513,16 @@ function lower(p, title) {
                 : ' 빠른 순')
         )
       }
-      emit('list 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)')
+      const action = typeof done === 'string' ? nameOf(done) : '완료'
       emit(
-        'list 완료 · 누르면 복원 = map(_past,concat(["✓"],_rows[it])) => _closed = set(_closed,_past[i],false)'
+        'list 누르면 ' +
+          action +
+          ' = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)'
+      )
+      emit(
+        'list ' +
+          action +
+          ' · 누르면 복원 = map(_past,concat(["✓"],_rows[it])) => _closed = set(_closed,_past[i],false)'
       )
     } else if (by.length || sorts.length || filters.length || where.length) {
       const label = sorts.length

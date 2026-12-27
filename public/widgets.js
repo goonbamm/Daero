@@ -496,7 +496,9 @@ export function createRenderer(surface, { language } = {}) {
       focus &&
       active.find(
         (w) =>
-          w.machine && w.node.contains(focus) && focus.matches('.pg-input input,.pg-input select')
+          w.machine &&
+          w.node.contains(focus) &&
+          focus.matches('.pg-input :is(input,select,textarea)')
       )
     const caret =
       reading && focus.selectionStart != null
@@ -596,7 +598,7 @@ export function createRenderer(surface, { language } = {}) {
         (w) => w.machine && (sameTurn || w.spec.source.startsWith(reading.spec.source + '\n'))
       )
       if (next) {
-        const box = [...next.node.querySelectorAll('.pg-input input,.pg-input select')].find(
+        const box = [...next.node.querySelectorAll('.pg-input :is(input,select,textarea)')].find(
           (v) => v.type === focus.type && v.dataset.variable === focus.dataset.variable
         )
         box?.focus({ preventScroll: true })
