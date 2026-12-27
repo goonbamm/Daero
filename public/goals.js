@@ -16,6 +16,7 @@ import { inferActivity } from './activity.js'
 import { inferMotion } from './motion.js'
 import { inferIntensity } from './intensity.js'
 import { inferArithmetic } from './arithmetic.js'
+import { purpose } from './purpose.js'
 
 // Leave code, explicit unsupported instructions and effects out of the
 // statistical path. The VM itself never has device or network capabilities.
@@ -407,6 +408,7 @@ export function proposeGoal(request, interim) {
       text
     )
     let result = literal ? null : infer(text, text, interim)
+    if (!literal && !camera) result = purpose(text, interim, result) ?? result
     if (interim && !literal && (!result?.lines?.length || result.options.flags.size <= 2))
       result = anticipate(text) ?? result
     if (!literal && !result?.lines?.length && /[가-힣]/.test(text)) {
@@ -435,7 +437,7 @@ export function proposeGoal(request, interim) {
     }
     if (!result?.lines?.length || result.confidence < 0.675) return null
     const { flags, equations, bindings } = result.options
-    const source = ['app ' + titleOf(text), ...result.lines].join('\n')
+    const source = ['app ' + (result.title ?? titleOf(text)), ...result.lines].join('\n')
     if (!isProgram(source)) return null
     const examples = [...source.matchAll(/^num (\S+) = /gm)]
       .map((m) => m[1])
@@ -443,6 +445,7 @@ export function proposeGoal(request, interim) {
     const features = [...flags, ...[...equations].map(([k, v]) => k + '=' + v)]
     return Object.freeze({
       source,
+      ...(result.outline ? { outline: result.outline } : {}),
       score: Math.round(result.confidence * 1000) / 1000,
       features: Object.freeze(features),
       examples: Object.freeze(examples),

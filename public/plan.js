@@ -253,8 +253,31 @@ export function ready(input, next, previous = [], recipes = presets) {
 export function plan(input, previous = [], recipes = presets, interim = false) {
   if (typeof input !== 'string' || input.length > 2000) return null
   if (!valid(previous)) return null
+  if (
+    /(?:송금|전송|연동|문자\s*보내|알림\s*보내|카메라를?\s*(?:켜|사용)|자동\s*인식)/.test(input) &&
+    !recipes.has(normalizeAlias(input)) &&
+    !/[:：]/.test(input)
+  )
+    return null
   const known = direct(input, previous, recipes, interim)
   if (known === false) return null
+  // A noun or a number in a longer goal may incidentally name a tool.
+  // Keep explicit commands, edits and recipes separate from role inference.
+  if (
+    known?.length === 1 &&
+    ['tracker', 'split', 'checklist', 'counter', 'notes'].includes(known[0].type) &&
+    input.length >= 10 &&
+    !table(input) &&
+    !recipes.has(normalizeAlias(input)) &&
+    !/[:：]|체크\s*리스트|타이머|메모장|계산기|카운터|카운팅|계수기|더치\s*페이|제거|삭제|없애|취소/.test(
+      input
+    ) &&
+    !previous.some((v) => v.type === known[0].type && /추가|수정|변경|바꿔|빼|지워/.test(input))
+  ) {
+    const implicit = proposeGoal(input, interim)
+    if (implicit?.outline || implicit?.features.includes('purpose:people'))
+      return markProposal([{ type: 'program', source: implicit.source }], implicit)
+  }
   // A bare quantity can make "cut down to two cups" look like a request
   // for a counter. Keep explicit tools, personal recipes and edits first.
   if (
