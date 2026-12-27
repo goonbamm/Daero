@@ -17,6 +17,8 @@ const studyFile = args.find((x) => x.startsWith('--study='))?.slice(8)
 const recordFile = args.find((x) => x.startsWith('--record='))?.slice(9)
 if (studyFile && (!recordFile || !args.includes('--field') || args.includes('--write')))
   throw Error('Study requires --field and --record=... without --write')
+const purpose = args.includes('--purpose')
+if (purpose && !studyFile) throw Error('--purpose requires a study')
 const questions = args.find((x) => x.startsWith('--questions='))?.slice(12)
 if (questions != null && !['pilot', 'challenge', 'more', 'order', 'ending'].includes(questions))
   throw Error('Expected a question set (pilot, challenge, more, order, ending)')
@@ -45,11 +47,13 @@ const fieldScript = field
   ? (
       await build({
         entryPoints: [
-          studyFile
-            ? 'research/sprint/judge.js'
-            : questions
-              ? 'research/questions/drive.js'
-              : 'research/goals/drive.js',
+          purpose
+            ? 'research/purpose/dom.js'
+            : studyFile
+              ? 'research/sprint/judge.js'
+              : questions
+                ? 'research/questions/drive.js'
+                : 'research/goals/drive.js',
         ],
         bundle: true,
         write: false,
@@ -144,6 +148,36 @@ function setup(goal) {
     if (epoch !== rev) return
     const app = document.querySelector('#surface .program')
     const at = now()
+    if (goal.purpose) {
+      const checkpoint = { at: epoch, ready: at }
+      if (witness && !window.keptPurpose(witness, window.purposeView())) {
+        log.lost++
+        log.ready = log.finished = witness = null
+        checkpoint.lost = true
+      }
+      if (app && !witness) {
+        const reset = () => app.querySelector('.pg-back:last-child')?.click()
+        if (log.wrong || log.lost) reset()
+        witness = window.tryPurpose(goal)
+        if (witness) {
+          log.ready = at
+          log.finished = now()
+          log.earliest ??= log.finished
+        } else {
+          log.wrong++
+          reset()
+        }
+      }
+      checkpoint.finished = now()
+      checkpoint.active = !!witness
+      ;(log.checkpoints ??= []).push(checkpoint)
+      if (final) {
+        log.passed = !!witness
+        log.terminal = window.purposeView()
+        log.checked = now()
+      }
+      return
+    }
     if (goal.speaker && goal.measures) {
       const { observed, entered, ranked } = window.observeEntry(goal, app, final)
       const completed = now()
@@ -318,7 +352,14 @@ async function trial(goal, speaker, origin) {
     if (worker) await page.waitForSelector('#worker-note')
     if (studyFile) {
       const { request, meaning, ...probe } = goal
-      await page.evaluate(setup, { ...probe, benchmark: true })
+      // A purpose trial needs only the operation to exercise. The id,
+      // speaker, synthesis seed, brief and expected wording stay outside.
+      await page.evaluate(
+        setup,
+        purpose
+          ? { group: goal.group, task: goal.task, purpose: true, benchmark: true }
+          : { ...probe, benchmark: true }
+      )
     } else await page.evaluate(setup, goal)
     if (!speaker) {
       const data = await page.evaluate((value) => window.paste(value), goal.request)
@@ -338,14 +379,15 @@ async function trial(goal, speaker, origin) {
     const data = await page.evaluate(() => window.study)
     if (studyFile) {
       data.audioHash = hash(wav)
-      data.terminal = await page.evaluate(() =>
-        Array.from(
-          document.querySelectorAll(
-            '#surface .program :is(.pg-input input,.pg-value output,.pg-actions button,.pg-list .pg-cell)'
-          ),
-          (el) => [el.ariaLabel, el.value ?? el.textContent]
+      if (!purpose)
+        data.terminal = await page.evaluate(() =>
+          Array.from(
+            document.querySelectorAll(
+              '#surface .program :is(.pg-input input,.pg-value output,.pg-actions button,.pg-list .pg-cell)'
+            ),
+            (el) => [el.ariaLabel, el.value ?? el.textContent]
+          )
         )
-      )
     }
     assert.ok(await page.evaluate(() => window.stopped()))
     assert.equal(await page.getAttribute('#mic', 'aria-pressed'), 'false')
@@ -448,7 +490,8 @@ try {
         speaker ?? '',
         row.passed
           ? Math.round(
-              row.finished - (studyFile ? Math.min(row.ended, row.duration) : (row.ended ?? 0))
+              row.finished -
+                (studyFile && speech ? Math.min(row.ended, row.duration) : (row.ended ?? 0))
             ) + 'ms'
           : 'miss',
         row.lost,
@@ -475,10 +518,13 @@ try {
       tail: args.includes('--tail'),
       words: args.includes('--words'),
       worker: !!worker,
+      ...(purpose ? { purpose: true } : {}),
       corpusHash: hash(await readFile(studyFile)),
       logs,
     }
-    await writeFile(recordFile, JSON.stringify(measurements, null, 2) + '\n', { flag: 'wx' })
+    await writeFile(recordFile, JSON.stringify(measurements, null, purpose ? 0 : 2) + '\n', {
+      flag: 'wx',
+    })
   }
   if (save) {
     if (questions) {
