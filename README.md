@@ -53,6 +53,8 @@ The [final validation](research/purpose/VALIDATION.md) excluded two duplicates a
 
 All 21 structures in the replication's 23 successful programs were also present in the development examples. With just a setting and no assigned task, the first attempts solved 1 of 12 unrestricted requests and 0 of 24 notebook requests. On the new wordings, two of 27 successful structures were absent from the 81 development examples. The legacy set fell below the 15-case floor. A separate constructed test with explicit operations passed **39/40 typed requests**. All 39 structures were absent from the 161 reference prompts. Chromium checks compared 273 tables after edits.
 
+After reading all four sets, we [replayed the same recordings on one revised build](research/purpose/RETEST.md). It passed **36, 32, 33 and 32** by 250 ms and **36, 33, 35 and 37** by two seconds. Legacy speech passed 15/16 by 250 ms. Relative to each set’s first candidate, 41 cases gained a pass by two seconds and four lost one. These are regression results on exposed prompts. The original validation above remains the estimate for new wording in these task families.
+
 [40 new wordings](research/purpose/TRANSFER.md) · [40 operator combinations](research/purpose/CROSSED.md)
 
 [Inspect each case](demo/Daero-purpose.zip?raw=true) · [All outcomes](research/purpose/RESULTS.md) · [Prospective criteria](research/purpose/PROTOCOL.md) · [12 unrestricted settings](research/purpose/OPEN.md) · [24 notebook prompts](research/purpose/NOTEBOOK.md)

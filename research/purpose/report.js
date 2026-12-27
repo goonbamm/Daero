@@ -163,10 +163,59 @@ export function viewerStudies() {
   return trials().map((t) => t.viewer)
 }
 
+function retests(runs) {
+  const followups = runs.filter((r) => r.candidate === r.key + '-v5')
+  if (!followups.length) return []
+  assert.equal(followups.length, 4)
+  assert.equal(new Set(followups.map((r) => r.key)).size, 4)
+  assert.equal(new Set(followups.map((r) => r.viewer.revision)).size, 1)
+  const rows = followups.flatMap((run) => {
+    const first = runs.find((r) => r.candidate === run.key + '-after')
+    paired(first.after.voice, run.after.voice)
+    const current = run.viewer.rows
+    return [
+      ['250ms', (p) => p.lag != null && p.lag <= 250],
+      ['2초', (p) => p.lag != null && p.lag <= 2000],
+      ['글', (p) => p.typed],
+    ].map(([metric, pass]) => {
+      const before = first.viewer.rows.filter((r) => pass(r.after))
+      const after = current.filter((r) => pass(r.after))
+      const lost = before.filter((r) => !after.some((v) => v.id === r.id))
+      const gained = after.filter((r) => !before.some((v) => v.id === r.id))
+      return [
+        first.viewer.label,
+        metric,
+        before.length,
+        after.length,
+        gained.length,
+        lost.length,
+        lost.map((r) => r.id).join(', ') || '—',
+      ]
+    })
+  })
+  return [
+    '## 최초 실행과 공개 후 재시험의 차이',
+    '각 묶음의 첫 후보와 [같은 수정판](RETEST.md)을 비교했다. 음성은 같은 녹음을 다시 들려줬다. 인식 결과와 실행 부하도 달라질 수 있다. 이 표는 요청을 본 뒤의 개선과 퇴행을 추적한다. 처음 보는 질문에 대한 성공률은 각 묶음의 최초 실행을 참고한다.',
+    table(
+      [
+        '처음 실행한 묶음',
+        '기준',
+        '최초 통과',
+        '재시험 통과',
+        '새로 통과',
+        '통과 취소',
+        '최초에만 통과한 요청',
+      ],
+      rows
+    ),
+  ]
+}
+
 export function markdown(runs) {
   const output = [
     '# 말끝에서 앱까지',
     '한국어 합성 음성으로 실시간 브라우저 조작을 검사했다. 평가마다 40건이고 기존 16건은 별도 지표다. 앞 구간의 성공도 뒤 구간의 성공에 포함했다. 최종 성공은 시간 제한이 없다. 음수는 말을 마치기 전이다.',
+    ...retests(runs),
   ]
   for (const { viewer, before, after, met, comparison } of runs) {
     output.push('## ' + viewer.label + ' · `' + viewer.revision.slice(0, 7) + '`')
