@@ -7,6 +7,7 @@ import assert from 'node:assert/strict'
 import { corpus, distinct, paired, score, sha } from './audit.js'
 import { structures } from './structure.js'
 import { check } from './diagnose.js'
+import { misplacedTime } from './inspection.js'
 import { details } from './viewer.js'
 import { score as scoreLegacy, corpus as readLegacy } from '../sprint/report.js'
 import { auditEveryday } from '../sprint/audit.js'
@@ -92,6 +93,11 @@ export function trials(dir = stored) {
           [typed, text],
         ]) {
           if (stats.rows[i].lag == null) continue
+          assert.equal(
+            misplacedTime(run.logs[i]),
+            null,
+            key + ' ' + tag + ' ' + g.id + ' review time role'
+          )
           const proof = check(g, run.logs[i].source)
           assert.ok(proof.passed, key + ' ' + tag + ' ' + g.id + ' export: ' + proof.reason)
         }

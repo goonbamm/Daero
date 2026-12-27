@@ -183,3 +183,27 @@ test('count structures, ignoring column names, example amounts and interface cop
   )
   assert.deepEqual(report, { known: 1, distinct: 2, novel: 1, unseen: ['2'] })
 })
+
+test('an ISO date written into a generic memo triggers a separate role review', async () => {
+  const { misplacedTime } = await import('../research/purpose/inspection.js')
+  const record = (label, type, v = '2032-10-05') => ({
+    probes: [{ trace: [{ fields: [[label, type, '']] }, [['set', 0, v], {}]] }],
+  })
+  assert.deepEqual(misplacedTime(record('메모', 'text')), {
+    label: '메모',
+    type: 'text',
+    expected: 'date',
+  })
+  assert.deepEqual(misplacedTime(record('기록', 'text', '09:35')), {
+    label: '기록',
+    type: 'text',
+    expected: 'time',
+  })
+  for (const r of [
+    record('메모', 'text', '여행'),
+    record('날짜', 'text'),
+    record('여행', 'date'),
+    record('시작 시각', 'text', '12:00'),
+  ])
+    assert.equal(misplacedTime(r), null)
+})
