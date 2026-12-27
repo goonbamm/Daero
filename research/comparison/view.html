@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Genlet · 오픈소스 성능 비교</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color: #16263e;
+        background: #f4f6fb;
+        font:
+          16px/1.6 system-ui,
+          'Noto Sans KR',
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      body,
+      h1,
+      h2,
+      p,
+      pre {
+        margin: 0;
+      }
+      main {
+        max-width: 1040px;
+        margin: auto;
+        padding: 34px 28px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #d5deea;
+        margin-bottom: 26px;
+      }
+      header b {
+        font-size: 20px;
+        letter-spacing: -0.8px;
+      }
+      header b:before {
+        content: '✦';
+        color: #3651d4;
+        padding-right: 7px;
+      }
+      small,
+      footer {
+        font-size: 13px;
+        color: #4c5c77;
+      }
+      h1 {
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        line-height: 1.3;
+        letter-spacing: -0.045em;
+      }
+      h2 {
+        font-size: 1.26rem;
+        letter-spacing: -0.025em;
+      }
+      p {
+        color: #45556c;
+        margin-top: 7px;
+        max-width: 85ch;
+      }
+      nav,
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      nav {
+        margin: 22px 0 16px;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border: 1px solid #c1ccdc;
+        background: white;
+        border-radius: 9px;
+        padding: 9px 16px;
+        font-weight: 650;
+        font-size: 14px;
+        max-width: 100%;
+      }
+      button[aria-pressed='true'] {
+        background: #203eab;
+        border-color: #203eab;
+        color: white;
+      }
+      button:hover,
+      select:hover {
+        border-color: #334fcc;
+      }
+      :focus-visible {
+        outline: 3px solid #3869fe;
+        outline-offset: 3px;
+      }
+      article,
+      details {
+        background: white;
+        border: 1px solid #d9e0ed;
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 5px #29458904;
+      }
+      .controls {
+        justify-content: space-between;
+        margin-bottom: 4px;
+      }
+      .controls > div {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .controls label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+      #question {
+        font-weight: 650;
+        color: #25448f;
+        margin: 16px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 19px 0 14px;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #e4e9f3;
+        padding: 13px 10px;
+        vertical-align: middle;
+      }
+      thead {
+        background: #f3f6fb;
+        font-size: 13px;
+        color: #3d506a;
+      }
+      th:first-child {
+        text-align: left;
+      }
+      tbody th {
+        font-size: 15px;
+        min-width: 110px;
+      }
+      td {
+        font-size: 15px;
+      }
+      td.track {
+        min-width: 136px;
+        font-weight: 700;
+        color: #1e419b;
+      }
+      .track:after {
+        display: block;
+        content: '';
+        height: 5px;
+        border-radius: 8px;
+        background: linear-gradient(to right, #4566da var(--w), #e9edf7 var(--w));
+        margin-top: 6px;
+      }
+      .tag {
+        font-size: 13px;
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-weight: 650;
+      }
+      .good {
+        color: #076151;
+        background: #e0f5f0;
+      }
+      .bad {
+        color: #884006;
+        background: #fff0de;
+      }
+      .note {
+        padding: 14px 17px;
+        background: #eff4ff;
+        font-size: 14px;
+        border-radius: 9px;
+        color: #2a427a;
+      }
+      details {
+        padding: 16px 22px;
+        font-size: 15px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      pre {
+        font:
+          13px/1.65 ui-monospace,
+          monospace;
+        white-space: pre-wrap;
+        word-break: break-all;
+        overflow-wrap: anywhere;
+        background: #f6f8fb;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 12px;
+      }
+      footer {
+        margin: 23px 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 720px) {
+        main {
+          padding: 18px 13px;
+        }
+        header {
+          padding-bottom: 12px;
+          margin-bottom: 18px;
+        }
+        article,
+        details {
+          padding: 16px;
+        }
+        nav {
+          gap: 5px;
+        }
+        button,
+        select {
+          padding: 8px;
+          font-size: 13px;
+        }
+        h2 {
+          font-size: 1.1rem;
+        }
+        p {
+          font-size: 14px;
+        }
+        .controls {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        .controls label {
+          display: grid;
+          align-items: center;
+          grid-template-columns: auto 1fr;
+        }
+        table,
+        tbody {
+          display: block;
+        }
+        thead {
+          position: absolute;
+          clip-path: inset(50%);
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+        }
+        tr {
+          display: block;
+          padding: 7px 0;
+          border-top: 1px solid #d9e2f2;
+        }
+        td,
+        tbody th {
+          display: block;
+          text-align: right;
+          padding: 5px 0;
+          border: none;
+        }
+        tbody th {
+          font-size: 16px;
+        }
+        td:before {
+          content: attr(data-label);
+          float: left;
+          color: #4c5c77;
+          font-size: 13px;
+          font-weight: 500;
+        }
+        td {
+          clear: both;
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><b>Genlet</b><small>비교 실험 · v0.5.3</small></header>
+      <h1>앱이 만들어지는 데 걸린 시간</h1>
+      <p>
+        같은 모델이 프로그램을 쓰는 시간, 브라우저에서 첫 조작을 확인하는 시간, 말을 마친 뒤 실제로
+        기다린 시간을 구분해 봅니다.
+      </p>
+      <nav aria-label="실험 선택">
+        <button data-mode="model" aria-pressed="true">모델 출력</button>
+        <button data-mode="runtime" aria-pressed="false">화면과 조작</button>
+        <button data-mode="speech" aria-pressed="false">말끝 기준</button>
+      </nav>
+      <article>
+        <div class="controls">
+          <h2 id="title"></h2>
+          <div>
+            <label id="criterion"
+              >입력 순서<select id="policy">
+                <option value="passed">요청 순서 고정</option>
+                <option value="byLabel">라벨에 맞춰 입력</option>
+                <option value="independent">라벨과 단독 변경 확인</option>
+              </select></label
+            >
+            <label id="wait"
+              >첫 입력<select id="start">
+                <option value="main">두 프레임 뒤</option>
+                <option value="stress">보이면 즉시</option>
+              </select></label
+            >
+            <label id="task"
+              >동작<select id="fixture">
+                <option value="all">전체</option>
+                <option value="product">수량 × 단가</option>
+                <option value="counter">카운터</option>
+                <option value="roster">명단 등록</option>
+              </select></label
+            >
+            <label id="budget"
+              >기한<select id="deadline">
+                <option value="0">말끝까지</option>
+                <option value="100">100ms</option>
+                <option value="250" selected>250ms</option>
+                <option value="500">500ms</option>
+                <option value="1000">1초</option>
+                <option value="60000">60초</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <p id="explain"></p>
+        <div id="summary" aria-live="polite"></div>
+        <p id="note" class="note"></p>
+      </article>
+      <article>
+        <div class="controls">
+          <h2 id="detail"></h2>
+          <label id="goal">요청<select id="prompt"></select></label>
+          <label id="tool">도구<select id="arm"></select></label>
+        </div>
+        <p id="question"></p>
+        <div id="table"></div>
+        <p id="legend"></p>
+      </article>
+      <div id="files"></div>
+      <footer id="env"></footer>
+      <details>
+        <summary>라이선스</summary>
+        <pre id="license"></pre>
+      </details>
+    </main>
+    <!-- data -->
+    <!-- script -->
+  </body>
+</html>

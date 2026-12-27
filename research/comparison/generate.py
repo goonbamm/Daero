@@ -44,7 +44,8 @@ def main():
     for i, goal in enumerate(pilot["goals"]):
         for name in order[i:] + order[:i]:
             prefix = cached[name]
-            assert prefix.install(llm)
+            if not prefix.install(llm):
+                raise RuntimeError("Cannot restore the fixed instruction prefix")
             start = perf_counter()
             text = llm.tokenize(goal["text"].encode(), add_bos=False, special=False)
             prompt = prefix.tokens + text + suffix
