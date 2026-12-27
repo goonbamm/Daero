@@ -1,0 +1,62 @@
+# One sentence, one editable program
+
+[한국어](#한국어) · [VM reference](program.md) · [SDK](sdk.md)
+
+An **outline** describes data and operations. Field names and formulas belong to the generated app. The compiler produces an ordinary, inspectable Daero program. A host can generate an outline from speech, ask another model to write one, or supply its own. The person making the request does not need this syntax.
+
+```js
+import { compileOutline, createMachine } from 'realtime-genapp'
+
+const source = compileOutline(
+  'Bed SampleDay@ Yield# Size# | require Size>0 | let Density=Yield/Size | unique Bed SampleDay | by Bed | mean Density | desc Density',
+  'Garden plots'
+)
+if (!source) throw new Error('The outline is not valid')
+const garden = createMachine(source)
+garden.set('Bed', 'A')
+garden.set('SampleDay', '2030-06-02')
+garden.set('Yield', 18)
+garden.set('Size', 4)
+garden.press(garden.view.find((p) => p.kind === 'button').id)
+console.log(garden.view.find((p) => p.kind === 'table').value)
+```
+
+Each row has a bed, date, harvest and area. The example disallows two observations for one bed on one date. A different bed can have an observation on the same date. The reported quantity is the mean of the per-observation densities. Pooling all harvests before dividing by total area would answer a different question.
+
+## 한국어
+
+입력창이 몇 개 필요한지, 어느 항목이 중복을 가르는지, 어떤 값을 계산할지를 생성기가 정한다. 짧은 명세인 `outline`은 모델과 실행기 사이에서만 사용한다. 아래 첫 줄은 식품의 기한을 관리하고, 둘째 줄은 같은 연산을 다른 이름의 데이터에 적용한다.
+
+```text
+식품 소비기한@ | asc 소비기한 | done
+장비 점검일@ 관리자 | asc 점검일 | done
+```
+
+첫 칸은 항목을 선언하고 이후의 `|`는 연산을 구분한다. 한 줄에서 쓸 이름은 중복 없이 지정한다. 한글을 쓸 수 있고 밑줄은 화면에서 띄어쓰기로 나타난다. 아래 기호는 앱의 이름이나 업종을 지정하지 않는다.
+
+| 쓰는 방법 | 역할 |
+| --- | --- |
+| `이름`, `메모?` | 필수 문자열과 선택 문자열 |
+| `무게#`, `높이#12` | 숫자와 예시 초깃값 |
+| `시행일@`, `시작~` | 달력 날짜와 시각. 저장 형식은 `YYYY-MM-DD`, `HH:mm` |
+| `require 너비>0` | 저장이나 계산 전에 확인할 조건 |
+| `let 면적=너비*높이` | 한 행에서 계산하는 파생값 |
+| `show 면적=너비*높이` | 행을 쌓지 않는 실시간 계산 |
+| `unique 장소 시행일` | 두 값이 모두 같은 기록의 중복 방지 |
+| `by 지점 상품` | 지정한 값들의 조합이 같은 행을 묶기 |
+| `sum 양`, `mean 길이`, `min 시간`, `max 점수`, `count` | 전체 또는 그룹 단위 집계 |
+| `delta 시도값` | 직전 값과의 차이 |
+| `asc 기한`, `desc 점수` | 오름차순과 내림차순 |
+| `le 비용 예산=50000`, `lt 재고 기준=3` | 바꿀 수 있는 상한 이하, 기준 미만의 행을 선별 |
+| `done` | 정렬된 행을 개별 완료 |
+| `signed 양` | 같은 수량을 입고와 사용에 연결 |
+| `roster 사람`, `center` | 별도 참여자를 포함하고 균등 분담액과 낸 금액의 차이를 계산 |
+
+입력 날짜는 사용자가 고른 달력 날짜다. `dayNumber`는 연속된 달력 일수, `minuteNumber`는 자정부터의 분 수를 계산한다. 빈 날짜나 시각을 계산하는 식은 미리 조건을 확인해야 한다. 타임존, 백그라운드 시계, 휴대전화 알람에는 접근하지 않는다.
+
+## 안전성과 범위
+
+- `compileOutline(text, title?)`은 실행 가능한 전체 소스나 `null`을 반환한다. 정해진 입력 타입과 맞지 않는 정렬, 알 수 없는 변수, 중복 선언, 길이 초과처럼 성립하지 않는 조합은 거절한다.
+- 결과는 기존의 [제한된 표현식 실행기](program.md)에서 작동한다. 직접 만든 식도 같은 연산 횟수, 문자열, 배열 크기와 중첩 제한을 받는다. 네트워크, HTML, 외부 함수를 호출할 수 없다.
+- 저장하는 것은 이 화면에서 조작하는 상태다. 다른 사람의 기기와 동기화하지 않는다. 가족이 함께 쓰려면 같은 화면에서 확인해야 한다. 식품의 안전성이나 의료상의 복용 여부를 판단하지 않는다.
+- 알 수 없는 앱을 무조건 생성할 수는 없다. 익숙하지 않은 요청에 대한 추론, 동작을 조합하는 언어, 수동으로 작성한 명세의 실행은 각각 다른 능력이다. [실험 계획](../research/purpose/PROTOCOL.md)은 이를 나누어 측정한다.
