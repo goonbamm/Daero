@@ -434,3 +434,36 @@ test('an unpaid break is deducted from each shift before calculating pay', () =>
     1740000
   )
 })
+
+test('infer an hourly rate from actual pay, and share tips independently of personal pay', () => {
+  const daily = '일당을 근무 시간으로 따지면'
+  for (const text of [daily, daily + ' 시급이 얼마인지 알려줘'])
+    check(text, /시급/, { 일당_원: 72000, 근무_시간: 4.5 }, 16000)
+  check(daily, /시급/, { 근무_시간: 0 }, '—')
+  const tips = '직원끼리 모은 팁을 나누고 내 일당까지 합치면 얼마 받아?'
+  check(tips, /수령액/, { 모인_팁_원: 22000, 근무_인원: 4, 일당_원: 83000 }, 88500)
+  check(tips, /수령액/, { 근무_인원: 0 }, '—')
+})
+
+test('cap a percentage reduction and apply a surcharge before splitting', () => {
+  const capped = '주문 금액을 몇 퍼센트 깎는 쿠폰인데 할인 한도가 있어'
+  for (const [limit, expected] of [
+    [2500, 17500],
+    [3000, 17000],
+    [5000, 17000],
+  ])
+    check(capped, /결제/, { 주문_금액_원: 20000, 할인율: 15, 할인_한도_원: limit }, expected)
+  check(capped, /결제/, { 할인율: 105 }, '—')
+  check(
+    '택시 요금에 야간 할증까지 붙어서 반반 낼래',
+    /부담금/,
+    { 할증전_금액_원: 27000, 할증률: 30 },
+    17550
+  )
+  check(
+    '운임에 할증 적용해서 여러 명이 나눠 내면',
+    /한 명당/,
+    { 할증전_금액_원: 27000, 할증률: 30, 인원: 3 },
+    11700
+  )
+})

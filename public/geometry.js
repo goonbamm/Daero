@@ -2,9 +2,10 @@
 // apply to that measurement independently of the objects being described.
 import { quantities } from './ground.js'
 import { rates } from './units.js'
+import { spatial } from './spatial-rates.js'
 
 const forms =
-  /직육면체|직사각(?:형|경)?|정사각(?:형|경)?|삼각형|사다리꼴|원기둥|원뿔|원통|원형|원모양|동그란|둥근|원판|원반|원둘레/g
+  /정육면체|직육면체|직사각(?:형|경)?|정사각(?:형|경)?|삼각형|사다리꼴|원기둥|원뿔|원통|원형|원모양|동그란|둥근|원판|원반|원둘레/g
 const dimensions = {
   length: ['둘레_m', '미터당_단가_원', '시간당_길이_m', '한개당_길이_m'],
   area: ['면적_m²', '제곱미터당_단가_원', '시간당_면적_m²', '한개당_면적_m²'],
@@ -122,18 +123,31 @@ export function inferGeometry(text) {
   // between 각 and 형. Require a geometric operation or rate as well.
   const s = text
     .replace(/[\s,.?!]/g, '')
-    .replace(/사(?:가경|각경)/g, '사각형')
+    .replace(/사(?:가경|각경|각형|각영|각혀)/g, '사각형')
+    .replace(/(?:삼|3)(?:가경|각경|각영|각형)/g, '삼각형')
+    .replace(/(?:직|직사)가경/g, '직사각형')
+    .replace(/재고(?:미터|미타|미터스)|제곱미터스/g, '제곱미터')
+    .replace(/(?:지름|지름이)(?=랑)/g, '지름')
+    .replace(/밑뼌|밑편|믿변|밑면(?=이?랑높이)/g, '밑변')
     .replace(/[제째재]곱(?:미터|미터스|미타)/g, '제곱미터')
     .replace(/(원|직사각형|정사각형|삼각형)의?너비가몇제곱/g, '$1의면적이몇제곱')
+    .replace(/[정전]사(?:각형|각경|가경)/g, '정사각형')
+    .replace(/(?:직|정)육면채/g, (w) => w[0] + '육면체')
+    .replace(/네모난|네모모양/g, '직사각형')
+    .replace(/직껑|직꼉/g, '직경')
     .replace(/돌래|둘래|돌레/g, '둘레')
     .replace(/넓기(?:는|가|를)/g, '넓이')
     .replace(/대각서(?:는|니|늘)/g, '대각선')
     .replace(/(?:사|4)다리(?:꼴|골|꼬리)/g, '사다리꼴')
   const metric = /센티|센치|cm/i.test(s) ? 'cm' : /밀리미터|mm/i.test(s) ? 'mm' : 'm'
-  const litres = /리터|몇L/.test(s)
-  if (metric !== 'm' && /(?<!센티|센치|밀리)미터/.test(s)) return null
+  const areaRate =
+    /(?<!세)제곱(?:미터|센티미터)당|면적당|페인트|도료|칠하|칠할|도배|벽지|덮을|덮는|덮이/.test(s)
+  const litres = !areaRate && /리터|몇L/.test(s)
+  const mass = /무게|질량|밀도|킬로그램/.test(s)
+  if (mass && !areaRate && !/세제곱미터당|부피당|미터당/.test(s)) return null
+  if (metric !== 'm' && /(?<!센티|센치|밀리)미터(?!당|마다|에몇)/.test(s)) return null
   if (
-    /\d|[₩$%]|그려|그림|무게|질량|농도|도형을만들|말고|취소|하지마|밀도|겉넓이|표면적|부채꼴|타원|구형|밀리리터|킬로|평당|인치|피트|야드|정육면체/.test(
+    /\d|[₩$%]|그려|그림|농도|도형을만들|말고|취소|하지마|부채꼴|타원|구형|밀리리터|킬로(?!그램)|평당|인치|피트|야드/.test(
       s
     )
   )
@@ -168,6 +182,26 @@ export function inferGeometry(text) {
     return { lines, cues: ['geometry:center', 'ask:' + from], confidence: 0.89 }
   }
   const words = s.match(forms) ?? []
+  if (
+    !words.length &&
+    /(?:각|모든|모두|모서리).*?(?:모서리|세변|길이).*?(?:같|동일)/.test(s) &&
+    /상자|육면체|입체|부피/.test(s)
+  )
+    words.push('정육면체')
+  if (
+    !words.length &&
+    /지름|직경/.test(s) &&
+    /높이|깊이/.test(s) &&
+    /물통|수조|용기|탱크|부피|용량|리터/.test(s)
+  )
+    words.push('원기둥')
+  if (
+    !words.length &&
+    /한변|한편/.test(s) &&
+    /네변|사방|네면|네쪽|사각형/.test(s) &&
+    !/가로|세로/.test(s)
+  )
+    words.push('정사각형')
   if (!words.length && /원주(?:와|로|를|가|가로|의|에서)/.test(s) && /넓이|면적|직경|지름/.test(s))
     words.push('원형')
   if (!words.length && /(?:^|\s)원의\s*(?:넓이|면적|둘레)/.test(text)) words.push('원형')
@@ -176,6 +210,8 @@ export function inferGeometry(text) {
   if (incline && /(?:사다리|경사로|빗면)의?길이(?:를?알|가주어|랑|와|로|를재)/.test(s)) return null
   if (!words.length && incline) words.push('삼각형')
   const hasSides = /가로/.test(s) && /세로/.test(s)
+  if (!words.length && /밑변/.test(s) && /높이/.test(s) && !/아랫변|윗변|위쪽변|평행사변/.test(s))
+    words.push('삼각형')
   if (!words.length && /윗변|위쪽변/.test(s) && /아랫변|밑변/.test(s)) words.push('사다리꼴')
   if (!words.length && (hasSides || (/둘레/.test(s) && /가로|세로/.test(s)))) words.push('직사각형')
   if (!words.length && /지름|직경/.test(s) && /둘레|원주|넓이|면적/.test(s)) words.push('원형')
@@ -188,7 +224,7 @@ export function inferGeometry(text) {
   )
     return null
   if (
-    /(?:한|두|세|네|두세|일|이|삼|사|오|육|칠|팔|구|십|백|천)미터|두개|세개|두장|여러개|다섯|여섯|일곱|여덟|아홉|열한/.test(
+    /(?:한|두|세|네|두세|일|이|삼|사|오|육|칠|팔|구|십|백|천)미터|두개|세개|두장|다섯|여섯|일곱|여덟|아홉|열한/.test(
       s
     )
   )
@@ -199,7 +235,27 @@ export function inferGeometry(text) {
     )
   )
     return null
-  if (words.length === 1) {
+  const cube = words.length === 1 && words[0] === '정육면체'
+  if (!cube && /겉넓이|표면적/.test(s)) return null
+  // A constant border changes both ends of each span but only one
+  // radius. Resolve inside/outside before applying any measurement rate.
+  const rim =
+    words.length === 1 &&
+    !cube &&
+    ['rectangle', 'square', 'circle'].includes(shape(words[0])) &&
+    /사방|가장자리|둘레|테두|태두|네변|내변|네쪽|사면|안쪽|바깥|외곽|네면|네방향|모서리|가운데/.test(
+      s
+    ) &&
+    /통로|산책로|보도|띠를|띠의|여백|같은폭|일정한폭|일정한너비|같은너비|테두리의?폭|길의?폭|테두리두께|너비의길|폭의길|균일한폭|동일한폭|길을내|길을만들|길을놓/.test(
+      s
+    )
+  const repeat =
+    words.length === 1 &&
+    /여러|같은크기|동일한크기|똑같은|개수|장수|수량/.test(s) &&
+    /합|모두|전체|총|전부|모은/.test(s) &&
+    !/몇개|몇장/.test(s)
+  if (!repeat && /여러개|여러장/.test(s)) return null
+  if (words.length === 1 && !rim && !cube && !repeat && !areaRate) {
     const reversed = inverse(s, metric, shape(words[0]))
     if (reversed) return reversed
   }
@@ -224,10 +280,11 @@ export function inferGeometry(text) {
         : kind === 'triangle'
           ? ['밑변', '높이']
           : ['가로', '세로']
-    if (/직육면체|공간대각선/.test(s)) sides.push('높이')
+    if (!cube && /직육면체|공간대각선/.test(s)) sides.push('높이')
     const inputs = sides.map((side, i) => ({ label: side + '_' + metric, suggested: 3 + i }))
     const powers = inputs.map(({ label }) => label + '*' + label)
     if (square) powers.push(powers[0])
+    if (cube) powers.push(powers[0])
     const from = (kind === 'triangle' ? '빗변' : '대각선') + '_' + metric
     const base = {
       inputs,
@@ -238,14 +295,18 @@ export function inferGeometry(text) {
     const lines = rates({ edges: [], base, from, to: from, ko: true, bindings: new Set() })
     return { lines, cues: ['geometry:length', 'shape:' + kind, 'ask:' + from], confidence: 0.91 }
   }
-  const remove = /제외|빼|뺀|덜어|도려|오려|잘라내/.test(s)
-  const combine = remove || /합친|합계|합하|합치|더한|더하면/.test(s)
+  const remove = !rim && /제외|빼|뺀|덜어|도려|오려|잘라내/.test(s)
+  const combine = remove || (!repeat && /합친|합계|합하|합치|더한|더하면/.test(s))
   if (combine !== (words.length === 2)) return null
-  const perimeter = /[테태]두|둘레|원주|가장자리|울타리/.test(s)
-  const area = /넓이|면적|제곱|너비가얼마나넓|얼마나넓|도배|덮|칠할|페인트|시공/.test(
-    s.replaceAll('세제곱미터', '')
-  )
-  const solid = litres || /기둥|원통|원뿔|육면체|부피|세제곱미터|용량/.test(s)
+  const perimeter =
+    !rim && /[테태]두|둘레|원주|가장자리|울타리|둘러|두르|두를|한바퀴|빙돌|둘러쌀|둘러싸/.test(s)
+  const area =
+    rim ||
+    areaRate ||
+    /표면적|넓이|면적|제곱|너비가얼마나넓|얼마나넓|도배|덮|칠할|페인트|타일|바닥재|깔려|깔면|깔고|(?:바닥|벽)시공/.test(
+      s.replaceAll('세제곱미터', '')
+    )
+  const solid = !(cube && area) && (litres || /기둥|원통|원뿔|육면체|부피|세제곱미터|용량/.test(s))
   const pump = /펌프|모터|유량/.test(s)
   const fill = /채우|채울|채워|채운|비우|비울|가득|배수/.test(s)
   const timed = /몇시간|얼마나걸|걸리|소요|시간당|유량/.test(s) || (pump && fill)
@@ -259,7 +320,7 @@ export function inferGeometry(text) {
   if (solid && (perimeter || area || combine)) return null
   if (perimeter && area) return null
   const dimension = solid || (pump && fill) ? 'volume' : perimeter ? 'length' : 'area'
-  if (/분당|초당|하루|일당|시간에|시간동안|반원|넓혀|두께|간격|양끝/.test(s)) return null
+  if (/초당|하루|일당|시간동안|반원|넓혀|간격|양끝/.test(s) || (!rim && /두께/.test(s))) return null
   if (
     dimension === 'volume' &&
     !litres &&
@@ -271,19 +332,104 @@ export function inferGeometry(text) {
 
   const inputs = []
   if (combine && (perimeter || /직경|(?<!반)지름/.test(s))) return null
+  if (rim && dimension !== 'area') return null
   const prefixes = !combine ? [''] : remove ? ['전체_', '제외_'] : ['첫째_', '둘째_']
   const pieces = words.map((word, i) =>
     size(shape(word), dimension, prefixes[i], inputs, /직경|(?<!반)지름/.test(s), /원뿔/.test(word))
   )
   if (pieces.includes(null)) return null
   let formula = pieces.join(remove ? '-' : '+')
+  let adjusted
+  if (cube) {
+    if (dimension === 'length' || /밑면|한면만/.test(s)) return null
+    inputs.length = 1
+    formula = dimension === 'volume' ? '한변*한변*한변' : '6*한변*한변'
+  }
+  if (rim) {
+    if (/세로만|가로만|한쪽만|양옆만/.test(s)) return null
+    const outer = /바깥|외부|밖으로|밖에|외곽에/.test(s) && !/안쪽|내부/.test(s)
+    const band =
+      /(?:통로|길|보도|테두리|여백|띠|산책로)(?:의|자체의|이차지하는|에해당하는)?(?:넓이|면적)|차지하는면적/.test(
+        s
+      )
+    const span = '테두리_폭'
+    const sign = outer ? '+' : '-'
+    const sides = inputs.map((v) => v.label)
+    const extent = sides.map((k) => '(' + k + sign + (k === '반지름' ? '' : '2*') + span + ')')
+    const enclosed = extent.reduce((e, v, i) => e.replaceAll(sides[i], v), formula)
+    const strip = outer
+      ? '(' + enclosed + ')-(' + formula + ')'
+      : '(' + formula + ')-(' + enclosed + ')'
+    inputs.push({ label: span, suggested: 0.5 })
+    adjusted = {
+      checks: outer ? [] : extent.map((x) => x + '>0'),
+      prefix: band ? '테두리_' : outer ? '전체_' : '남은_',
+      note: outer ? '바깥쪽에 일정한 폭을 더함' : '안쪽에 같은 폭을 두르고 남은 부분과 띠를 구분',
+      extra: band ? (outer ? formula : enclosed) : strip,
+      extraPrefix: band ? (outer ? '안쪽_' : '남은_') : '테두리_',
+    }
+    formula = band ? strip : enclosed
+  }
+  if (repeat) {
+    inputs.push({ label: '개수', suggested: 3 })
+    formula = '(' + formula + ')*개수'
+    adjusted = {
+      ...adjusted,
+      checks: [...(adjusted?.checks ?? []), 'floor(개수)==개수'],
+      prefix: '합계_',
+      note: '동일한 크기의 도형 · 개수는 양의 정수',
+    }
+    if (adjusted.extra) adjusted.extra = '(' + adjusted.extra + ')*개수'
+  }
+  return finishGeometry({
+    s,
+    dimension,
+    inputs,
+    formula,
+    metric,
+    remove,
+    combine,
+    words,
+    litres,
+    priced,
+    timed,
+    count,
+    adjusted,
+    mass,
+  })
+}
+
+function finishGeometry({
+  s,
+  dimension,
+  inputs,
+  formula,
+  metric,
+  remove,
+  combine,
+  words,
+  litres,
+  priced,
+  timed,
+  count,
+  adjusted,
+  mass,
+}) {
+  const linked = spatial({ s, dimension, inputs, formula, metric, remove, combine, words })
+  if (linked) return linked
+  if (mass || (/리터/.test(s) && !litres)) return null
   let [unit, price, rate, capacity] = dimensions[dimension]
   if (metric !== 'm') {
     // The expression uses exactly the symbols in the list of inputs.
     if (/제곱미터|(?<!센티|센치|밀리)미터당/.test(s)) return null
     for (const input of inputs) {
+      if (input.label === '개수') continue
       const newLabel = input.label + '_' + metric
       formula = formula.replaceAll(input.label, newLabel)
+      if (adjusted) {
+        adjusted.checks = adjusted.checks.map((c) => c.replaceAll(input.label, newLabel))
+        if (adjusted.extra) adjusted.extra = adjusted.extra.replaceAll(input.label, newLabel)
+      }
       input.label = newLabel
     }
     if (priced || count || timed) return null
@@ -295,12 +441,13 @@ export function inferGeometry(text) {
     formula = '(' + formula + ')*' + conversion[metric]
     unit = '부피_L'
   }
-  const from = (remove ? '남은_' : combine ? '합계_' : '') + unit
-  const checks = remove ? [formula + '>=0'] : []
+  const from = (adjusted?.prefix ?? (remove ? '남은_' : combine ? '합계_' : '')) + unit
+  const checks = remove ? [formula + '>=0'] : (adjusted?.checks ?? [])
   let note =
     dimension === 'volume' ? '길이는 m, 부피는 m³로 입력하세요' : '길이는 m, 면적은 m² 기준입니다'
   if (metric !== 'm' || litres)
     note = '길이는 ' + metric + ' · 결과는 ' + (litres ? '리터' : unit.replace('_', ' '))
+  if (adjusted) note = adjusted.note + ' · ' + metric + ' 기준'
   if (count) note += ' · 자투리 재사용 기준으로 올림'
   const base = { formula, checks, inputs, note }
   const edges = []
@@ -325,6 +472,16 @@ export function inferGeometry(text) {
     rounding: count ? 'ceil' : null,
   })
   if (!lines) return null
+  if (adjusted)
+    lines[lines.length - 1] =
+      'alert !_possible => "양수인 치수와 안쪽에 남는 길이, 개수를 확인하세요"'
+  if (adjusted?.extra) {
+    const other = adjusted.extraPrefix + unit
+    lines.push(
+      'let ' + other + ' = _possible ? ' + adjusted.extra + ' : 0',
+      'show ' + other + ' = _possible ? round(' + other + ',8) : "—"'
+    )
+  }
   if (remove)
     lines[lines.length - 1] =
       'alert !_possible => "치수와 단가는 양수이고 제외할 면적은 전체 이하여야 합니다"'

@@ -41,7 +41,17 @@ const freight = /배송비|배달비|택배비|운송비|배달료|배송료/
 const quantity = /판매량|판매수(?!수료)|수량|개수|갯수|팔린수|팔린개|판개|팔았|주식수|주수|장수/
 const split =
   /나눠|나누|각자|더치페이|균등|똑같이(?:분배|부담|정산|내|나눌)|한명당얼마|인당얼마|한사람당얼마/
+const halves = /반씩|반반|절반씩|반으로나|둘이서?나/
 const coupon = /쿠폰|할인액|할인금액|정액할인/
+const surcharge = /할증|가산[율률]|추가[율률]|추가비율|(?:야간|심야|주말)추가요금/
+
+function capped(s) {
+  return (
+    /쿠폰|할인|깎/.test(s) &&
+    /한도|상한|할인제한|최대할인|할인최대/.test(s) &&
+    /퍼센트|프로|할인[율률]|정률|비율/.test(s)
+  )
+}
 
 function commission(s, b, amount, sign) {
   if (!fee.test(s)) return amount
@@ -51,9 +61,17 @@ function commission(s, b, amount, sign) {
 }
 
 function markedDown(s, b, amount) {
+  if (capped(s)) {
+    const rate = b.rate('할인율', 20)
+    const limit = b.won('할인_한도', 5000)
+    return '(' + amount + '-min(' + amount + '*' + rate + ',' + limit + '))'
+  }
   // A fixed voucher is one reduction, even when called a 할인 쿠폰.
   // Only stack it with a rate when there is separate percentage evidence.
-  const rateVoucher = /정률쿠폰|퍼센트쿠폰|할인[율률]쿠폰|쿠폰(?:으로|은|이)?(?:몇)?퍼센트/.test(s)
+  const rateVoucher =
+    /정률쿠폰|퍼센트쿠폰|할인[율률]쿠폰|쿠폰(?:으로|은|이)?(?:몇)?퍼센트|퍼센트(?:를)?깎.*쿠폰/.test(
+      s
+    )
   const repeated =
     /(?:퍼센트|할인[율률]).*(?:퍼센트|할인[율률])|할인.*(?:또|추가로|한번더).*할인/.test(s)
   if (repeated && (rateVoucher || !coupon.test(s))) {
@@ -76,6 +94,8 @@ function markedDown(s, b, amount) {
 }
 
 function payable(s, b, kind, amount, note) {
+  if (halves.test(s))
+    return b.result(kind, '한 명당 부담금', '(' + amount + ')/2', note + ' · 절반씩 분담')
   if (split.test(s)) {
     amount = '(' + amount + ')/' + b.count('인원', 4, '>0')
     return b.result(kind, '한 명당 금액', amount, note + ' · 균등 분배')
@@ -252,9 +272,53 @@ function interest(s, b) {
   )
 }
 
+function workedHours(s, b, days, rest) {
+  const shift = b.input(days ? '하루_근무시간' : '근무_시간', 8)
+  if (!rest) return shift
+  const minutes = /분으로|몇분|분단위|휴게분|휴식분|분을빼/.test(s)
+  const pause = minutes ? b.input('휴게_분', 30) + '/60' : b.input('휴게_시간', 1)
+  b.guards.add(shift + '>=' + pause)
+  return '(' + shift + '-' + pause + ')'
+}
+
+// The tip pool is shared by workers. The worker's own base pay is not.
+function tipIncome(s, b) {
+  if (!/팁|봉사료|서비스료|사례금/.test(s) || !/나누|나눠|나눌|분배|균등|똑같이|반씩|반반/.test(s))
+    return null
+  const pay = /일당|일급|하루급|기본급|급여|임금|알바비|품삯|보수/.test(s)
+  if (!pay && !/일한사람|직원|근무자|종업원|모인팁|모은팁/.test(s)) return null
+  if (/시간에따라|비례|시급|퍼센트|식비|식사비|세후/.test(s)) return null
+  const tips = b.won('모인_팁', 40000)
+  const share = tips + '/' + (halves.test(s) ? '2' : b.count('근무_인원', 4, '>0'))
+  const amount = pay ? share + '+' + b.won('일당', 80000) : share
+  return b.result(
+    'tips',
+    pay ? '총 수령액' : '인당 팁',
+    amount,
+    pay ? '팁을 균등하게 나눈 뒤 개인 일당을 더함' : '본인을 포함한 인원으로 균등 분배'
+  )
+}
+
 function wages(s, b) {
   if (/초과|야간|주휴|최저|연장|누진|보험|퇴직|역산/.test(s)) return null
   const rest = /휴게|휴식|쉰시간|쉬는시간|점심시간|쉬었던시간|쉬었던분/.test(s) && !/유급/.test(s)
+  const paid = /일당|일급|하루급|받은돈|번돈|총급여|받은급여|알바비|월급|품삯|보수/.test(s)
+  const askRate =
+    /시급(?:이|은|을|으로)?(?:얼마|따지|구|환산|계산|궁금|알고)|시간당(?:으로)?(?:얼마|수입|급여)|(?:일당|일급|급여|번돈).*시간.*시급[이은]?$/.test(
+      s
+    )
+  if (paid && /시간/.test(s) && (askRate || !/시급|시간당/.test(s))) {
+    if (/세금|공제|세후|일수|주급/.test(s)) return null
+    const salary = b.won(/일당|일급/.test(s) ? '일당' : '받은_급여', 80000)
+    const worked = workedHours(s, b, false, rest)
+    b.guards.add(worked + '>0')
+    return b.result(
+      'hourly',
+      '실제 시급',
+      salary + '/' + worked,
+      '받은 금액을 실제 근무시간으로 나눈 값'
+    )
+  }
   if (rest && !/시급|시간당/.test(s)) return null
   const hours = /시급|시간당/.test(s)
   const daily = !hours && /일당|일급/.test(s)
@@ -270,17 +334,7 @@ function wages(s, b) {
     hours ? '시급' : daily ? '일당' : yearly ? '연봉' : '세전_급여',
     hours ? 12000 : 3000000
   )
-  if (hours) {
-    const shift = b.input(days ? '하루_근무시간' : '근무_시간', 8)
-    let work = shift
-    if (rest) {
-      const minutes = /분으로|몇분|분단위|휴게분|휴식분|분을빼/.test(s)
-      const pause = minutes ? b.input('휴게_분', 30) + '/60' : b.input('휴게_시간', 1)
-      b.guards.add(shift + '>=' + pause)
-      work = '(' + shift + '-' + pause + ')'
-    }
-    amount += '*' + work
-  }
+  if (hours) amount += '*' + workedHours(s, b, days, rest)
   if (daily || (hours && days)) amount += '*' + b.count('근무_일수', 20)
   if (yearly && /매월|한달|월급|월실수령/.test(s)) amount += '/12'
   amount = commission(s, b, amount, '-')
@@ -517,6 +571,7 @@ function recurring(s, b) {
 
 function adjusted(s, b, amount, net = false) {
   amount = markedDown(s, b, amount)
+  if (surcharge.test(s)) amount += '*(1+' + b.rate('할증률', 20, null) + ')'
   amount = commission(s, b, amount, net ? '-' : '+')
   if (tax.test(s)) amount += (net ? '*(1-' : '*(1+') + b.rate('세율') + ')'
   if (/팁/.test(s)) amount += '*(1+' + b.rate('팁_비율') + ')'
@@ -675,7 +730,9 @@ function checkout(s, b) {
     (!coupon.test(s) && /떼[면고]|(?<!결)제[하한]|차감|빼고|빼면|뺀/.test(s))
   const prices = /단가|개당|장당|권당|수량|개수|갯수|한개가격|하나에|하나당|한개에/.test(s)
   const deposit = /계약금|선금|예약금|선납금|선불금|보증금/.test(s)
-  const share = split.test(s)
+  const share = split.test(s) || halves.test(s)
+  const premium = surcharge.test(s)
+  const limited = capped(s)
   const steps =
     /연속|중복|추가할인|또할인|한번더|이중|(?:퍼센트|할인[율률]).*(?:퍼센트|할인[율률])|할인.*(?:또|추가로|한번더).*할인/.test(
       s
@@ -698,8 +755,9 @@ function checkout(s, b) {
       '세금 포함 금액을 기준으로 역산 · 세율은 %'
     )
   }
-  if (/정가를|할인전|원래가격|세전금액을구/.test(s)) return null
+  if (!limited && /정가를|할인전|원래가격|세전금액을구/.test(s)) return null
   if (
+    !limited &&
     discount.test(s) &&
     /할인액|할인금액|할인되는금액|얼마나싸|얼마나아끼/.test(s) &&
     !/쿠폰|적용|빼고|빼면|최종|결제|배송/.test(s)
@@ -712,20 +770,34 @@ function checkout(s, b) {
     )
   if (
     !deposit &&
+    !limited &&
+    !premium &&
     !coupon.test(s) &&
     !(discount.test(s) && (steps || (prices && !/할인[율률]|쿠폰/.test(s)))) &&
     !(extra && (prices || share || freight.test(s) || fee.test(s) || net || /쿠폰/.test(s)))
   )
     return null
   if (
-    !/가격|금액|상품|단가|식사|물건|구매|결제|정산|실수령|잔금|총액|요금|지불|나눠|비용|남는돈|팁|주문|배송비|개당|수량/.test(
+    !limited &&
+    !/가격|금액|상품|단가|식사|물건|구매|결제|정산|실수령|잔금|총액|요금|운임|택시비|교통비|차비|지불|나눠|비용|남는돈|팁|주문|배송비|개당|수량/.test(
       s
     )
   )
     return null
   let amount = prices
     ? b.won('개당_가격') + '*' + b.count('수량')
-    : b.won(net ? '세전_금액' : discount.test(s) ? '정가' : '기준_금액', 50000)
+    : b.won(
+        limited
+          ? '주문_금액'
+          : premium
+            ? '할증전_금액'
+            : net
+              ? '세전_금액'
+              : discount.test(s)
+                ? '정가'
+                : '기준_금액',
+        50000
+      )
   amount = adjusted(s, b, amount, net)
   if (deposit) {
     if (!/잔금|남은|나머지|빼면|뺀|차감|추가로|더내/.test(s)) return null
@@ -736,6 +808,9 @@ function checkout(s, b) {
     return b.result('balance', '남은 잔금', amount + '-' + paid, '총금액에서 이미 낸 금액 차감')
   }
   if (net) return b.result('net', '실수령액', amount, '수수료와 세율(%)은 순서대로 차감')
+  if (limited)
+    return payable(s, b, 'cap', amount, '할인율(%)로 계산한 금액과 한도 중 작은 금액 차감')
+  if (premium) return payable(s, b, 'surcharge', amount, '기준 금액에 할증률(%) 적용')
   return payable(s, b, 'checkout', amount, '비율(%) 순차 적용 후 배송비는 한 번만 합산')
 }
 
@@ -777,7 +852,7 @@ function structuredMoney(text) {
     .replace(/몇(?=(?:분|시간|건|개|회)(?:까지|동안)?[은는이가]?(?:무료|공짜|면제))/g, '')
   if (
     !/[가-힣]/.test(s) ||
-    /[\d%₩$€£]|기록|내역|장부|비교|로그(?![램람])|순위|제일|가장|조회|찾아줘|알아봐|검색|취소|말고|삭제|지워|하지마|실시간|예측|어느|추천|별로|각각|손익분기|본전|회수|증감|성장률|증가율|감소율|몇개|몇장|몇잔|몇명|몇시간|팔아야|최대|최소|누적|목표금액/.test(
+    /[\d%₩$€£]|기록|내역|장부|비교|로그(?![램람])|순위|제일|가장|조회|찾아줘|알아봐|검색|취소|말고|삭제|지워|하지마|실시간|예측|어느|추천|별로|각각|손익분기|본전|회수|증감|성장률|증가율|감소율|몇개|몇장|몇잔|몇명|몇시간|팔아야|최대(?!할인)|최소|누적|목표금액/.test(
       s
     )
   )
@@ -796,6 +871,11 @@ function structuredMoney(text) {
     .replace(/일\s+한\s*시간/g, '일한시간')
   if (quantities(facts).length) return null
   const b = budget()
+  const tips = tipIncome(s, b)
+  if (tips) return tips
+  if (capped(s) || surcharge.test(s)) return checkout(s, b)
+  if (/일당|일급|하루급|받은급여|번돈|받은돈|총급여|품삯/.test(s) && /시간/.test(s))
+    return wages(s, b)
   const share = contribution(s, b)
   if (share) return share
   if (/예산/.test(s)) return null

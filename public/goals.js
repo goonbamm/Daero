@@ -246,6 +246,21 @@ function anticipate(text) {
   if (!/[가-힣]/.test(text) || /아니|말고|취소|비교|모두|삭제|바꿔/.test(text)) return null
   const s = text.replace(/[\s,.!?。]/g, '')
   const candidates = []
+  // A pair of measurements is available before the predicate. Propose
+  // the simplest editable quantity until there is evidence of a rate.
+  if (
+    /직사각|정사각|삼각형|원형|원기둥|직육면체|사다리꼴|원통|원뿔/.test(s) &&
+    /가로|높이|세로|지름|직경|한변|밑변|센티|미터|밀리/.test(s) &&
+    !/면적|넓이|[제재]곱|비용|가격|단가|요금|시간|당|몇|부피|리터|겉|대각|둘레|길이차|비교|제외|빼|넓혀|개수|공사|울타리|테두|채우|채울|펌프|유량|기록|도배|칠|원주|남아|얼마|필요|어떤/.test(
+      s
+    )
+  ) {
+    const solid = /기둥|육면체|원통|원뿔/.test(s)
+    candidates.push([
+      text + (solid ? ' 부피' : ' 면적'),
+      solid ? 'geometry:volume' : 'geometry:area',
+    ])
+  }
   // Two observations of a quantity in successive periods provide the
   // same input pair for an increase or decrease. Use signed change until
   // the last verb determines the sign convention.

@@ -51,7 +51,18 @@ export function build(runs) {
     return { ...run, rows: run.rows.map(observation) }
   })
   const template = readFileSync(new URL('./timeline.html', import.meta.url), 'utf8')
-  return template.replace('<!--DATA-->', () => JSON.stringify(data).replaceAll('<', '\\u003c'))
+  const firstTests = runs.filter(
+    (r) => !r.kept && !r.name.endsWith('-before') && !r.name.endsWith('-mixed')
+  )
+  const first = firstTests.flatMap((r) => r.rows)
+  const score = first.filter((r) => r.timely).length + '/' + first.length
+  const history = firstTests
+    .map((r, i) => i + 1 + '차 ' + r.all.timely + '/' + r.all.total)
+    .join(' · ')
+  return template
+    .replace('<!--HISTORY-->', () => history)
+    .replace('<!--ALL-->', () => score)
+    .replace('<!--DATA-->', () => JSON.stringify(data).replaceAll('<', '\\u003c'))
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

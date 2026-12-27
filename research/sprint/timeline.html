@@ -49,6 +49,9 @@
         font-size: 14px; font-weight: 650; padding: 3px 7px;
       }
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+      aside { margin: 16px 0; background: #eef3fb; border-radius: 10px; padding: 14px 18px; font-size: 14px }
+      aside div { line-height: 1.9; margin: 6px 0; font-variant-numeric: tabular-nums }
+      aside p { margin: 0 }
       .key { margin: 12px 0 8px; flex-wrap: wrap; gap: 5px 18px }
       .key span::before {
         content: ''; display: inline-block; width: 9px; height: 9px;
@@ -105,6 +108,12 @@
       <p>같은 합성 음성을 듣고 만든 도구가 기능 검사를 통과하고 최종 인식 뒤에도 유지됐는지 비교합니다.</p>
       <div class="pair" id="score" aria-live="polite"></div>
       <p id="target"></p>
+      <aside id="history" hidden>
+        <strong>여러 판본의 독립 세트 첫 시도 합계 <!--ALL--></strong>
+        <div><!--HISTORY--></div>
+        <p>이 탭은 마지막 세트만 비교합니다. 1~8차는 여러 분야, 9차부터는 한 분야 안의 새로운 조합을 시험했습니다.
+          합계는 자동 채점 기준이며 판본마다 문제가 달라 최종판의 일반 성능을 보여주지 않습니다.</p>
+      </aside>
       <h2>요청별 기록</h2>
       <div class="key">
         <span class="good">+250 ms 이내 성공</span>
@@ -201,6 +210,7 @@
 
       function render(set) {
         const blind = set === 'blind'
+        document.getElementById('history').hidden = !blind
         const [before, after] = blind ? runs.slice(2) : runs.slice(0, 2)
         for (const button of document.querySelectorAll('button')) {
           button.setAttribute('aria-pressed', String(button.dataset.set === set))

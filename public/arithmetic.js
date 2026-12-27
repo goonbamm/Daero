@@ -56,7 +56,9 @@ function adjustments(s) {
     !tip &&
     inverse &&
     later &&
-    /(?:할인율|할인률|몇퍼센트)(?:이|은|가)?(?:얼마|궁금|알고|몫|몇|일까|인지|야)/.test(s)
+    /(?:할인율|할인률|몇퍼센트)(?:이|은|가)?(?:얼마|궁금|알고|몫|몇|일까|인지|야)|몇퍼센트(?:나|가|를)?(?:할인|세일|깎)/.test(
+      s
+    )
   ) {
     const base = input('정가_원', 10000, '>0')
     const reduced = input('할인가_원', 7500)
@@ -131,6 +133,21 @@ function recovery(s) {
 
 function allocation(s) {
   const material = /원단|천을|옷감|가죽|목재|실타래|리본|끈을|재료|밀가루|반죽|보유량|재고/.test(s)
+  if (
+    /잔액|충전금|교통카드|선불카드|남은금액/.test(s) &&
+    /몇번|몇회|횟수|최대/.test(s) &&
+    /요금|타|탈|이용|사용|가격/.test(s) &&
+    !/추가|환승|할인/.test(s)
+  ) {
+    const { input, fraction, show } = calculation('capacity')
+    const credit = input('잔액_원', 10000)
+    const cost = input('회당_요금_원', 1500)
+    return show(
+      '최대 이용 횟수 · 회',
+      fraction(credit, cost, 'floor'),
+      '각 회차에 동일한 요금을 한 번 지불'
+    )
+  }
   const budget = /예산|가진돈|남은돈|소지금/.test(s)
   const packageUnit = /봉지|상자|박스|묶음|포대|병에|포장|나누어담|나눠담|담으/.test(s)
   const count =

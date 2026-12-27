@@ -29,6 +29,19 @@ function calculation(kind) {
 }
 
 function electricity(s) {
+  if (/가스비|수도세|가스요금|수도요금|임대료|관리비/.test(s)) return null
+  if (/계량기|기량기|검침|지침|눈금/.test(s)) {
+    if (!/기준|이전|지난|전월|저번|시작|처음/.test(s)) return null
+    const { field, checks, show, finish } = calculation('meter')
+    const a = field('지난달_계량기_kWh', 1200)
+    const b = field('이번달_계량기_kWh', 1350)
+    const usage = '(' + b + '-' + a + ')'
+    const price = /당|단가|얼마꼴|평균요금/.test(s)
+    checks.push(usage + (price ? '>0' : '>=0'))
+    show('전력 사용량 · kWh', usage)
+    if (price) show('평균 단가 · 원/kWh', field('전기요금_원', 30000) + '/' + usage)
+    return finish('동일 계량기의 연속 검침값 · 초기화가 없는 경우')
+  }
   // Consumption in kWh, regardless of whether the input was W, kW or
   // already an energy. Bill estimates assume a flat marginal tariff.
   if (
