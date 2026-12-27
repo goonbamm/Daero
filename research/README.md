@@ -1,5 +1,7 @@
 # When should a generated app appear?
 
+The [v0.7 spoken goal study](purpose/README.md) checks whether an intended outcome can imply the data model, behavior and useful defaults. It uses frozen Korean speech and typed tasks in six domains, a separate replication, and an [exploratory open set](purpose/OPEN.md). It preserves first attempts, program sources and interaction traces.
+
 The [comparison question experiment](questions/README.md) tests whether a question alone identifies what to record, how to group observations and what to compute. It includes two rounds of unseen prompts and Korean synthesized speech.
 
 The [goal inference study](goals/README.md) measures how often a high-level goal becomes a working program by the end of speech. [Recompute the scores](goals/README.md#reproduction) or [read the Korean summary](../docs/goals.md).

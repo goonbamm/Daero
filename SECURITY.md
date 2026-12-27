@@ -24,6 +24,8 @@ During one speech or typing turn, the renderer can keep up to four edited provis
 
 ## Program boundary
 
+Date and time fields use calendar arithmetic without a server clock. The optional **오늘** button reads the device's local date only on a user action. The rendered examples do not check food safety, prescribe medication, monitor a patient, or synchronize a care log across devices. A duplicate check compares the keys entered on one screen. A spelling change, different slot or reload can bypass it. Always use an authoritative record for critical decisions.
+
 Generated source, URL fragments, Markdown and model packets are untrusted. The interpreter uses a closed expression grammar, bounded arrays, operation budgets and atomic event updates. It does not invoke a JavaScript evaluator. The renderer chooses elements and listeners and uses text or validated values for content and shapes. A program cannot fetch, submit a form, select a URL or act on a device. The host application is responsible for the security of any additional effects it connects to these APIs.
 
 Validation rejects malformed or out-of-budget programs. It cannot prove that a generated action implements the user's intent. A valid source can produce incorrect results, fail for a later input or display misleading instructions. Check boundary values and inspect the source before relying on it. Avoid sensitive or high-impact uses.

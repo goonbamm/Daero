@@ -10,6 +10,8 @@ The browser models use [authored relation phrases](research/goals/README.md#trai
 
 For grouped questions, the [sequence trainer](scripts/slots.js) uses `K` for a grouping field and `V` for a measure in [annotated constructions](research/questions/spans.txt). Include a new synthetic example or a counterexample and keep new evaluation requests separate. Use `npm run train` and `npm run report:questions`. If changing the planner, preserve the old trace metadata and explicitly version or capture the new results before changing hash assertions. See the [protocol](research/questions/README.md).
 
+For Korean situations, [signals.txt](scripts/signals.txt) contains short semantic cues and counterexamples. The [span scorer](public/spans.js) and [decoder](public/purpose.js) propose independent fields, conditions and operations. Start with a composable operation that works on at least two different kinds of data. Write headless tests for both, including a case where the operation must stay off. To change the [outline language](docs/outline.md), check typed input, operation ordering, invalid combinations, row identity after sorting, and rollback. Keep the frozen [spoken study](research/purpose/README.md) and its output hashes intact. Run `npm run report:purpose` and `node research/purpose/compatibility.js` from a checkout with the v0.6 Git object available.
+
 ## Local setup
 
 For new program behavior, prefer an example in the existing [language](docs/program.md). If you extend the interpreter, test the cost bound, invalid inputs, undo, migration, the browser renderer and offline exports. For an open-ended request, supply an independent action sequence with expected outputs. Keep task-specific solutions outside the generator. See the [program study](research/generation/README.md).
@@ -23,6 +25,6 @@ For new program behavior, prefer an example in the existing [language](docs/prog
 
 Use `npm run report` to inspect the recorded experiments. Follow the [research guide](research/README.md) to repeat them. The optional [local speech service](examples/voice/README.md) has a separate Python test suite. Regenerate screenshots and the animated lab demo with `npm run capture` using Chromium, Korean fonts and FFmpeg.
 
-The three downloads in the README are checked-in snapshots. Maintainers can rebuild them with `npm run demo` (Node and Python 3). `npm run check:demo` compares the single HTML file in each archive with a fresh build. Review source changes before regenerating them.
+The downloads in the README are checked-in snapshots. Maintainers can rebuild them with `npm run demo` (Node and Python 3). `npm run check:demo` compares the single HTML file in each archive with a fresh build. Review source changes before regenerating them.
 
 Please explain what changed, how to reproduce it and which tests you ran. Include a screenshot for UI changes and separate local rendering measurements from model and speech latency.

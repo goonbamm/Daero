@@ -1,0 +1,56 @@
+# Spoken goals · Daero
+
+[실험 계획](PROTOCOL.md) · [본평가와 별도 검증](RESULTS.md) · [자유 요청의 한계](OPEN.md) · [검색 및 음성 실험](RESEARCH.md) · [실행 명세](../../docs/outline.md)
+
+## What was timed
+
+Each WAV was played in real time on a new page, through the same microphone adapter as the local demo. A scripted operator watched the generated surface, used its displayed identifiers and input types to enter values and pressed enabled buttons. A result had to survive final recognition. The first preserved action sequence sets the time. A negative time means the browser had already completed those actions while the recording was still playing. It does not mean a person could perform the actions this quickly.
+
+The measured process has no access to reference fields, the intended operation, WAV end time or answer. The test controller does. Both the baseline and the treatment receive identical audio in the same order. A second, separate run supplies the written utterances to distinguish planner errors from transcription and timing effects. There is no external LLM in this path. The three optional acoustic models and the word scorer run locally. The local LLM used to **write** the evaluation text is never invoked to solve this evaluation.
+
+## Audit without speech models
+
+From the root of a source checkout, use Node.js 22 or newer, Python 3.11 or newer and the locked dependencies.
+
+```sh
+npm ci
+python3 research/purpose/verify_seal.py --check
+node research/purpose/report.js --check
+node research/purpose/size.js --check
+node research/purpose/boundaries.js
+node research/purpose/combinations.js
+node research/purpose/names.js
+node research/purpose/diagnose.js
+node research/purpose/paraphrases.js
+```
+
+- [Draw](draw.py), [writer](write_cases.py) and [verification](verify_seal.py) preserve every brief, first-pass completion, retry, selection and speaker assignment. The 40 distinct task strata are developer-specified. Only the assignments and wordings were hidden. A transcription, writing or planning failure stays in the denominator.
+- [Action checks](exercise.js) call [measurement](measures.js) and [record](changes.js) probes through the [DOM adapter](dom.js). The [audit](audit.js) checks receipts, timestamps and retained results and pairs audio hashes. The [report](report.js) runs successful terminal programs again. It preserves both the mechanical score and exclusions from semantic review. The default audit checks data integrity without suppressing failed experiments.
+- [Structure comparison](structure.js) discards most literals and names. Even a syntactically new structure can implement a familiar behavior. [Combinations](combinations.js) and [unknown labels](names.js) are constructed probes the implementer could inspect. They test factor changes at fixed wording. Do not combine those numbers with the blind test.
+- [Size comparison](size.js) checks that compiling the outline reproduces the whole program. It counts just the body including one newline on each side. It omits the common title. It has no prompt cost or LLM latency component.
+- [Dependency and text check](boundaries.js) inspects the browser import graph, training sources, scripts and recipes. It cannot rule out a hand-coded family of behaviors. Read [the planner](../../public/purpose.js), [open vocabulary extraction](../../public/columns.js) and [compiler](../../public/outline.js) to inspect their inductive biases.
+- [Package compatibility](compatibility.js) also requires the baseline Git object in a complete checkout. Run `node research/purpose/compatibility.js`. If all you have is a source ZIP, use the accompanying Git bundle for this particular check.
+
+## Inspect the browser
+
+Install Chromium with `npx playwright install chromium` or set `CHROMIUM_PATH` to a local binary. Run `npm run demo`, then open `dist/Daero-purpose.html` or decompress [the saved viewer](../../demo/Daero-purpose.zip?raw=true). The viewer contains no audio and makes no network requests. It can render a fresh instance of the final program and replay the timing of recorded transcript changes. It also shows the actual edits and final readings for passing cases. App inputs you enter in the viewer cannot influence the score.
+
+```sh
+node tests/purpose-browser.js
+node tests/outline-browser.js
+node tests/open-browser.js
+```
+
+## Re-run on local audio
+
+Use the [synthesis instructions](../README.md) to set up Supertonic 2 and [the optional speech stack](../../examples/voice/README.md) for the two Korean Zipformers, word scoring and Whisper small. The model weights are not in the repository. Lay out `$MODELS/supertonic-2`, `$MODELS/zip-stream`, `$MODELS/zip-batch` and `$MODELS/faster-whisper-small`. Install the browser as above.
+
+```sh
+export MODELS=/absolute/path/to/models
+export PYTHON=/absolute/path/to/speech-environment/bin/python
+export TTS_PYTHON=/absolute/path/to/synthesis-environment/bin/python
+export TTS_PYTHONPATH=
+CANDIDATE=ded3d135c310dbb109242c7f48074ca8da41d88f bash research/purpose/reproduce.sh
+```
+
+This requires the baseline and candidate Git objects. It synthesizes once per corpus and runs one paired comparison in a fresh temporary directory. The two builds are extracted from Git archives with a shared driver. [trial.sh](trial.sh) refuses to overwrite results. Reruns are new measurements. The new report is mechanical and does not import post-run manual exclusions. Different devices, software builds or initial audio alignment can change both timing and text. Inspect all output, including early failures. To reproduce the preregistration history, see the specific revisions in [PROTOCOL.md](PROTOCOL.md) and the adjacent `.rev` files in [results](../results/purpose).
