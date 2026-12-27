@@ -1,0 +1,82 @@
+[
+  {
+    "id": "o01",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 학교에서 수업 시간이 끝나는 시간을 알려줘서 빠르게 출근할 수 있도록 도와줘요\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+      }
+    ]
+  },
+  {
+    "id": "o02",
+    "result": null
+  },
+  {
+    "id": "o03",
+    "result": null
+  },
+  {
+    "id": "o04",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 여행 가기 전에 내가 어디에서 뭘 먹을지 몰라서 지도나 맛집 정보 없이…\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && !includes(names,trim(이름)) => entries = append(entries,trim(이름)); 이름 = \"\"\nstate selected = \"\"\nbutton 추첨 if len(entries)>0 => selected = pick(names)\nshow 선정 = includes(names,selected) ? selected : \"—\"\nshow 항목 수 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+      }
+    ]
+  },
+  {
+    "id": "o05",
+    "result": null
+  },
+  {
+    "id": "o06",
+    "result": null
+  },
+  {
+    "id": "o07",
+    "result": null
+  },
+  {
+    "id": "o08",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 식당에서 주문할 때 음식을 먹기 전에 얼마나 맛있는지 빠르게 판단할 수…\nsection 전체를 담도록 올림 · 마지막 단위의 여유 포함\nnum 전체_개 = 25\nnum 판당_용량_개 = 6\nlet _valid = 전체_개>=0 && floor(전체_개)==전체_개 && 판당_용량_개>0 && floor(판당_용량_개)==판당_용량_개\nshow 필요 수량 · 판 = _valid ? round(ceil((전체_개)/(판당_용량_개)),8) : \"—\"\nshow 여유 용량 · 개 = _valid ? round(ceil((전체_개)/(판당_용량_개))*판당_용량_개-(전체_개),8) : \"—\"\nalert !_valid => \"수량과 단위를 확인하세요. 나누는 값은 양수, 개수는 정수로 입력하세요\""
+      }
+    ]
+  },
+  {
+    "id": "o09",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 가족이랑 함께하는 시간을 더 많이 갖고 싶어서 간단한 계획을 세우는 앱이…\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+      }
+    ]
+  },
+  {
+    "id": "o10",
+    "result": null
+  },
+  {
+    "id": "o11",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 내 핸드폰에 공연 시간이 빠르게 바뀌는 걸 확인할 수 있는 작은 도구가…\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+      }
+    ]
+  },
+  {
+    "id": "o12",
+    "result": [
+      {
+        "type": "checklist",
+        "items": [
+          "할 때 필요한 음식 재료를 빠르게 기억나게 해주는 작은 도구가 있으면 좋겠다"
+        ]
+      }
+    ]
+  }
+]

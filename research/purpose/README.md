@@ -54,3 +54,7 @@ CANDIDATE=ded3d135c310dbb109242c7f48074ca8da41d88f bash research/purpose/reprodu
 ```
 
 This requires the baseline and candidate Git objects. It synthesizes once per corpus and runs one paired comparison in a fresh temporary directory. The two builds are extracted from Git archives with a shared driver. [trial.sh](trial.sh) refuses to overwrite results. Reruns are new measurements. The new report is mechanical and does not import post-run manual exclusions. Different devices, software builds or initial audio alignment can change both timing and text. Inspect all output, including early failures. To reproduce the preregistration history, see the specific revisions in [PROTOCOL.md](PROTOCOL.md) and the adjacent `.rev` files in [results](../results/purpose).
+
+### Recorded environment
+
+The primary run used a Linux x86-64 container (Intel Xeon Platinum 8573C host, four CPU equivalents and a 16 GiB memory limit), Node 24.22.3, Playwright 1.56.1, Chromium 156.0.8078.79 and Python 3.12.14. The speech environment used NumPy 2.5.5, ONNX Runtime 1.32.0, sherpa-onnx 2.0.4, faster-whisper 1.2.1, CTranslate2 4.9.5, kiwipiepy 0.26.0 and aiohttp 3.14.5. Each arm ran sequentially. The baseline was run first. This is one run per input and arm, without a randomized crossover or repeated device trials. Changes in host load, audio phase and scheduling can affect differences, especially near a deadline.

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "o01",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 학교에서 수업 시간이 끝나는 시간을 알려줘서 빠르게 출근할 수 있도록 도와줘요\ntext 일정 = \"\"\ntime 시작_시각 = \"\"\nlet _ready = trim(일정)!=\"\"&&시작_시각!=\"\"\nstate _rows = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"시작_시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = []\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(일정),시작_시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][1]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _queue = _sorted0\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 시작 시각 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+      }
+    ]
+  },
+  {
+    "id": "o02",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 내폰에 내가 먹은 음식을 기준으로 몸이 뭔가 이상해졌을 때 바로 알아차릴…\ntext 식재료 = \"\"\ndate 소비기한 = \"\"\nlet _ready = trim(식재료)!=\"\"&&소비기한!=\"\"\nstate _rows = repeat(\"[[[\\\"식재료\\\",\\\"text\\\",0],[\\\"소비기한\\\",\\\"date\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = []\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(식재료),소비기한]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[dayNumber(_rows[it][1]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _queue = _sorted0\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 소비기한 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+      }
+    ]
+  },
+  {
+    "id": "o03",
+    "result": null
+  },
+  {
+    "id": "o04",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 여행 가기 전에 내가 어디에서 뭘 먹을지 몰라서 지도나 맛집 정보 없이…\ntext 물건 = \"\"\ntext 보관_장소 = \"\"\nlet _ready = trim(물건)!=\"\"&&trim(보관_장소)!=\"\"\nstate _rows = repeat(\"[[[\\\"물건\\\",\\\"text\\\",0],[\\\"보관_장소\\\",\\\"text\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(물건),trim(보관_장소)])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+      }
+    ]
+  },
+  {
+    "id": "o05",
+    "result": null
+  },
+  {
+    "id": "o06",
+    "result": null
+  },
+  {
+    "id": "o07",
+    "result": null
+  },
+  {
+    "id": "o08",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 식당에서 주문할 때 음식을 먹기 전에 얼마나 맛있는지 빠르게 판단할 수…\nsection 전체를 담도록 올림 · 마지막 단위의 여유 포함\nnum 전체_개 = 25\nnum 판당_용량_개 = 6\nlet _valid = 전체_개>=0 && floor(전체_개)==전체_개 && 판당_용량_개>0 && floor(판당_용량_개)==판당_용량_개\nshow 필요 수량 · 판 = _valid ? round(ceil((전체_개)/(판당_용량_개)),8) : \"—\"\nshow 여유 용량 · 개 = _valid ? round(ceil((전체_개)/(판당_용량_개))*판당_용량_개-(전체_개),8) : \"—\"\nalert !_valid => \"수량과 단위를 확인하세요. 나누는 값은 양수, 개수는 정수로 입력하세요\""
+      }
+    ]
+  },
+  {
+    "id": "o09",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 가족이랑 함께하는 시간을 더 많이 갖고 싶어서 간단한 계획을 세우는 앱이…\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+      }
+    ]
+  },
+  {
+    "id": "o10",
+    "result": null
+  },
+  {
+    "id": "o11",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 내 핸드폰에 공연 시간이 빠르게 바뀌는 걸 확인할 수 있는 작은 도구가…\ntext 일정 = \"\"\ntime 시작_시각 = \"\"\nlet _ready = trim(일정)!=\"\"&&시작_시각!=\"\"\nstate _rows = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"시작_시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = []\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(일정),시작_시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][1]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _queue = _sorted0\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 시작 시각 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+      }
+    ]
+  },
+  {
+    "id": "o12",
+    "result": [
+      {
+        "type": "checklist",
+        "items": [
+          "할 때 필요한 음식 재료를 빠르게 기억나게 해주는 작은 도구가 있으면 좋겠다"
+        ]
+      }
+    ]
+  }
+]

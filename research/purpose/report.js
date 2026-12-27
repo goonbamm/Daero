@@ -25,6 +25,11 @@ const groups = {
   decision: '의사결정',
 }
 const signed = (n) => (n == null ? '—' : (n > 0 ? '+' : '') + n.toFixed(1))
+function median(arr) {
+  if (!arr.length) return null
+  const s = [...arr].sort((a, b) => a - b)
+  return (s[Math.floor((s.length - 1) / 2)] + s[Math.floor(s.length / 2)]) / 2
+}
 const q = (arr, p) => [...arr].sort((a, b) => a - b)[Math.ceil(p * arr.length) - 1]
 const table = (head, body) =>
   [head, head.map(() => '---'), ...body].map((row) => '| ' + row.join(' | ') + ' |').join('\n')
@@ -144,7 +149,7 @@ export function markdown(runs) {
         m.eventual + '/40',
         r.typed.all.eventual + '/40',
         m.rejected,
-        signed(q(lag, 0.5)),
+        signed(median(lag)),
         signed(q(lag, 0.95)),
         q(costs, 0.95)?.toFixed(1) ?? '—',
       ]
@@ -197,7 +202,26 @@ export function markdown(runs) {
       )
     )
     output.push(
-      '개선판에서 글로만 성공한 요청은 ' +
+      table(
+        ['같은 음성 조건', '양쪽 성공', '개선판만 성공', '기준판만 성공', '양쪽 실패'],
+        [0, 250, 2000, Infinity].map((limit) => {
+          const counts = [0, 0, 0, 0]
+          const onTime = (value) => value != null && value <= limit
+          for (const { before: a, after: b } of viewer.rows)
+            counts[(onTime(a.lag) ? 0 : 1) + (onTime(b.lag) ? 0 : 2)]++
+          return [
+            limit === 0 ? '말끝까지' : limit === Infinity ? '시간 제한 없음' : limit + 'ms 이내',
+            ...counts,
+          ]
+        })
+      )
+    )
+    const losses = after.voice.logs.filter((x) => x.lost > 0)
+    output.push(
+      '개선판에서 한 번 성공한 조작이 인식 수정 중 사라진 요청은 ' +
+        losses.length +
+        '건이다. 이 경우 사라진 조작은 인정하지 않고 다시 성공한 시점만 썼다. ' +
+        '개선판에서 글로만 성공한 요청은 ' +
         after.onlyTyped +
         '건, 음성으로만 성공한 요청은 ' +
         after.onlyVoice +
@@ -236,6 +260,16 @@ export function markdown(runs) {
       )
     )
     if (rejects.length) output.push('### 음성 결과의 의미 검토', rejects.join('\n'))
+    const typedExclusions = [
+      ['기준판', before],
+      ['개선판', after],
+    ].flatMap(([name, study]) =>
+      study.typed.rows
+        .filter((row) => row.rejected)
+        .map((row) => '- ' + row.id + ' ' + name + ' · ' + row.rejected)
+    )
+    if (typedExclusions.length)
+      output.push('### 텍스트 결과의 의미 검토', typedExclusions.join('\n'))
   }
   return output.join('\n\n') + '\n'
 }
