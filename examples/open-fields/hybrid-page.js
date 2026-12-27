@@ -1,16 +1,20 @@
 import { programView } from '../../public/program-view.js'
-import { deviceStatus, openDevice } from './device.js'
+import { deviceStatus, openDevice, prepareAsset } from './device.js'
 import { liveDesk } from './race.js'
 
 const $ = (id) => document.getElementById(id)
 const goal = $('goal'),
   button = $('enable'),
+  install = $('install'),
+  installNote = $('installNote'),
   languages = $('language'),
   mic = $('mic')
 const Recognition = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition
 const currentLanguage = () => device?.language || 'ko'
 let device = null,
   opening,
+  installing,
+  assetCheck = 0,
   recognizer,
   voiceCheck = 0,
   displayed
@@ -236,6 +240,9 @@ mic.onclick = () => {
 
 function resetDevice() {
   stop()
+  assetCheck++
+  installing?.abort()
+  installing = null
   opening?.abort()
   opening = null
   device = null
@@ -247,12 +254,56 @@ function resetDevice() {
   goal.placeholder = '예를 들어, 냉장고 음식이 자꾸 상해요.'
   void voice()
 }
-async function discover() {
+async function discover(message = '') {
+  const version = ++assetCheck
   const status = await deviceStatus()
+  if (version !== assetCheck || device || opening || installing) return
   const note = $('aiNote')
+  const name = status.en ? 'translation' : 'model'
+  const label = status.en ? '한영 번역 모델' : '언어 모델'
+  const possible =
+    ['downloadable', 'downloading'].includes(status[name]) && !!navigator.userActivation
+  install.hidden = installNote.hidden = !possible
+  button.disabled = languages.disabled = false
+  button.hidden = !status.en
+  languages.hidden = !status.ko
+  install.textContent = label + (status[name] === 'downloading' ? ' 진행 확인' : ' 다운로드')
+  install.onclick = async () => {
+    if (!possible || device || opening || version !== assetCheck) return
+    if (installing) {
+      installing.abort()
+      installing = null
+      void discover('준비 요청을 취소했습니다. 브라우저에서 다운로드가 계속될 수 있어요.')
+      return
+    }
+    stop()
+    const controller = (installing = new AbortController())
+    button.disabled = languages.disabled = true
+    install.textContent = '준비 요청 취소'
+    note.textContent = label + ' 준비 중입니다. 기존 앱은 계속 사용할 수 있습니다.'
+    let feedback
+    try {
+      await prepareAsset({
+        name,
+        signal: controller.signal,
+        progress(percent) {
+          if (installing === controller) note.textContent = label + ' 다운로드 ' + percent + '%'
+        },
+      })
+      feedback = label + '을 준비했습니다. '
+    } catch {
+      feedback = '모델을 준비하지 못했습니다. 기기 저장 공간과 연결을 확인하세요. '
+    }
+    if (installing !== controller) return
+    installing = null
+    await discover(feedback)
+  }
   if (!status.en) {
     note.textContent =
-      '이 브라우저에 준비된 언어 모델이 없어 한국어 규칙으로만 작동합니다. 새 모델을 다운로드하지 않습니다.'
+      message ||
+      (possible
+        ? '언어 모델을 준비하면 기기 AI를 켤 수 있습니다. 지금은 한국어 규칙으로 작동합니다.'
+        : '이 브라우저에는 쓸 수 있는 언어 모델이 없어 한국어 규칙으로 작동합니다.')
     return
   }
   button.hidden = false
@@ -261,13 +312,15 @@ async function discover() {
   const info = status.ko
     ? '이 기기에 있는 모델을 사용합니다. 한국어 요청은 영어로 번역합니다.'
     : '한영 번역 모델이 없어 기기 AI에는 영어로 입력해 주세요.'
-  note.textContent = info
+  note.textContent = message + info
   button.onclick = async () => {
+    if (version !== assetCheck || installing) return
     if (device || opening) {
       resetDevice()
-      note.textContent = info
+      void discover()
       return
     }
+    install.hidden = installNote.hidden = true
     stop()
     const controller = (opening = new AbortController())
     languages.disabled = true
@@ -296,7 +349,7 @@ async function discover() {
     } catch {
       if (opening !== controller) return
       resetDevice()
-      note.textContent = '기기 AI를 시작하지 못했습니다. 한국어 규칙은 계속 사용할 수 있습니다.'
+      void discover('기기 AI를 시작하지 못했습니다. 한국어 규칙은 계속 사용할 수 있습니다. ')
     }
   }
 }

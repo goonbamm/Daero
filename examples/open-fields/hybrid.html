@@ -142,12 +142,14 @@ footer{padding-block:18px 34px;color:var(--dim);border-top:1px solid var(--line)
 <div class="line"><h2>기기 AI 추가</h2><div class="row">
 <label class="sr" for="language">요청 언어</label>
 <select id="language" hidden><option value="ko">한국어</option><option value="en">English</option></select>
+<button id="install" type="button" aria-describedby="installNote" hidden>모델 다운로드</button>
 <button id="enable" type="button" aria-pressed="false" hidden>켜기</button>
 </div></div>
+<p id="installNote" class="hint" hidden>브라우저가 모델을 받으려면 네트워크와 기기 저장 공간이 필요해요. 준비 후 켜기를 눌러야 동작합니다.</p>
 <p id="aiNote" class="hint" role="status">이 브라우저에서 사용할 수 있는 모델을 확인합니다.</p>
 <details><summary>작동 방식과 한계</summary>
 <p>기본 경로는 한국어 문장에서 항목과 관계를 찾는 규칙으로 작동합니다. 인식할 수 있는 표현과 연산이 제한돼요.</p>
-<p>기기 AI를 켜면 입력 중인 문장도 이 기기의 언어 모델로 전달합니다. 한국어는 영어로 번역해서 처리하고, 생성한 앱의 항목도 영어일 수 있습니다. 이미 설치된 모델만 사용합니다.</p>
+<p>기기 AI를 켜면 입력 중인 문장도 이 기기의 언어 모델로 전달합니다. 한국어는 영어로 번역해서 처리하고, 생성한 앱의 항목도 영어일 수 있습니다. 브라우저가 지원하는 경우 다운로드 버튼으로 모델을 따로 준비할 수 있습니다. 다운로드 요청을 취소해도 브라우저는 파일을 계속 받을 수 있습니다.</p>
 <p>앱의 로직과 예시 숫자를 확인하고 사용하세요. 기록은 이 탭에만 남습니다. 실제 송금이나 알림, 동기화, 의료 판단은 할 수 없습니다.</p>
 <p id="voiceInfo">이 기기에서 처리할 수 있는 음성 인식이 준비된 경우에만 말하기를 표시합니다. 키보드의 받아쓰기도 사용할 수 있어요.</p>
 </details>

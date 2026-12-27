@@ -13,7 +13,7 @@ function pack(get) {
     ['relation.js', 'Relation,programFor'],
     ['objectives.js', 'compareOptions'],
     ['designer.js', 'generate'],
-    ['device.js', 'modelTurn,deviceStatus,openDevice'],
+    ['device.js', 'modelTurn,deviceStatus,openDevice,prepareAsset'],
     ['race.js', 'liveDesk'],
     ['hybrid-page.js', ''],
   ]

@@ -4,6 +4,12 @@ The deterministic planner has a limited vocabulary and a finite set of operators
 
 Korean input uses an already installed Korean-to-English Translator followed by an already installed English Prompt API session. Labels from the model may be in English. English input can skip translation. If either required service is unavailable, creation fails explicitly. There is no server fallback, automatic model download or inclusion of current form values in a prompt.
 
+## Optional setup, one browser gesture per component
+
+When a device reports `downloadable` or `downloading`, the demo can offer a browser-managed download. The user explicitly chooses the language model, then the Korean-to-English translation pair if needed. Each choice authorizes a single setup request. It can use significant network and device storage. The app supplies no goal, records or text prompts during setup. It shows browser progress, releases each setup session and checks availability again. Cancellation stops the app's request. A browser-managed download may continue independently.
+
+When both pieces are ready, press **켜기** to enable inference. English input is available after just the first component. Opening the demo or submitting a goal cannot invoke the setup helper. If the browser reports no compatible model, the local planner still works. Browser version, hardware, language and origin restrictions can affect availability. The offline integration checks simulate both readiness states and never download a model.
+
 ## Try the adapter
 
 ```js

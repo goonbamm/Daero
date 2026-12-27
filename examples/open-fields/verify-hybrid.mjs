@@ -73,6 +73,36 @@ const watch = async (page, withDevice = false) => {
         },
       }),
     }
+    if (mock === 'install') {
+      counts.prepared = []
+      for (const [api, key] of [
+        [window.LanguageModel, 'model'],
+        [window.Translator, 'translation'],
+      ]) {
+        let ready = false
+        api.availability = async () => (ready ? 'available' : 'downloadable')
+        const create = api.create
+        api.create = async (options) => {
+          if (ready) return create(options)
+          if (!navigator.userActivation.isActive) throw new Error('Missing activation')
+          counts.prepared.push(key)
+          let listen
+          options.monitor({
+            addEventListener(name, cb) {
+              listen = cb
+            },
+          })
+          listen({ loaded: 0.4 })
+          listen({ loaded: 1 })
+          ready = true
+          return {
+            destroy() {
+              counts.closed++
+            },
+          }
+        }
+      }
+    }
     window.SpeechRecognition = class {
       get processLocally() {
         return this.local
@@ -169,6 +199,32 @@ try {
   await add(page, { 제방: '해', 수위: 17 })
   assert.deepEqual(await names(), ['해', '달'])
   await page.close()
+
+  const setup = await browser.newPage({ viewport: { width: 320, height: 920 } })
+  await watch(setup, 'install')
+  await setup.locator('#install').waitFor()
+  assert.deepEqual(await setup.evaluate(() => window.counts.prepared), [])
+  assert(await setup.locator('#enable').isHidden())
+  await capture(setup, 'install')
+  await accessible(setup)
+  await click(setup, '언어 모델 다운로드')
+  await setup.getByRole('button', { name: '한영 번역 모델 다운로드' }).waitFor()
+  assert.deepEqual(await setup.evaluate(() => window.counts.prepared), ['model'])
+  assert(await setup.locator('#enable').isVisible())
+  assert(await setup.locator('#language').isHidden())
+  await capture(setup, 'translation')
+  await click(setup, '한영 번역 모델 다운로드')
+  await setup.locator('#language').waitFor()
+  const prepared = await setup.evaluate(() => window.counts)
+  assert.deepEqual(prepared.prepared, ['model', 'translation'])
+  assert.equal(prepared.opens, 0)
+  assert.equal(prepared.closed, 2)
+  assert.deepEqual(prepared.requests, [])
+  assert(await setup.locator('#install').isHidden())
+  await click(setup, '켜기')
+  await click(setup, '끄기')
+  assert.equal(await setup.evaluate(() => window.counts.opens), 1)
+  await setup.close()
 
   const active = await browser.newPage()
   await watch(active, true)

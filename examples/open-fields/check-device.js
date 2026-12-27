@@ -1,4 +1,4 @@
-import { modelTurn, deviceStatus, openDevice } from './device.js'
+import { modelTurn, deviceStatus, openDevice, prepareAsset } from './device.js'
 import { createMachine } from '../../public/program.js'
 
 // Exercise the browser boundary without requiring a Chrome AI installation.
@@ -122,7 +122,82 @@ function recorder(device, options = {}) {
   return { events, turn, done: () => wait(done.promise), prepared: () => wait(prepared.promise) }
 }
 
+async function checkInstall() {
+  let active = false
+  let creates = 0,
+    destroyed = 0,
+    downloaded = false,
+    listener
+  const history = []
+  const host = {
+    navigator: {
+      userActivation: {
+        get isActive() {
+          return active
+        },
+      },
+    },
+    LanguageModel: {
+      async availability() {
+        return downloaded ? 'available' : 'downloadable'
+      },
+      async create(o) {
+        creates++
+        check(o.initialPrompts == null, 'Setup does not prompt')
+        o.monitor({
+          addEventListener(key, fn) {
+            check(key === 'downloadprogress', 'Unexpected event')
+            listener = fn
+          },
+        })
+        listener({ loaded: 0.471 })
+        listener({ loaded: NaN })
+        listener({ loaded: 1 })
+        downloaded = true
+        return {
+          destroy() {
+            destroyed++
+          },
+        }
+      },
+    },
+  }
+  const request = { host, name: 'model', progress: (percent) => history.push(percent) }
+  await fails(() => prepareAsset(request), 'No model installation without activation')
+  active = true
+  await fails(() => prepareAsset({ ...request, name: 'translation' }), 'Translation unsupported')
+  await fails(() => prepareAsset({ ...request, name: 'voice' }), 'Unknown asset')
+  check(creates === 0, 'Only create on explicit activation')
+  await prepareAsset(request)
+  listener({ loaded: 0.32 })
+  await prepareAsset(request)
+  check(creates === 1 && destroyed === 1, 'No redundant setup and release on success')
+  check(history.join(',') === '47,100', 'Display only finite progress from a live request')
+  const controller = new AbortController()
+  host.Translator = {
+    async availability() {
+      return 'downloading'
+    },
+    async create(o) {
+      check(o.sourceLanguage === 'ko' && o.targetLanguage === 'en', 'Wrong pair')
+      check(o.signal === controller.signal, 'Forward signal')
+      controller.abort()
+      return {
+        destroy() {
+          destroyed++
+        },
+      }
+    },
+  }
+  await fails(
+    () => prepareAsset({ host, name: 'translation', signal: controller.signal }),
+    'Late cancellation'
+  )
+  check(destroyed === 2, 'Release a cancelled setup')
+}
+
 export async function checkDevice() {
+  await checkInstall()
   check(!(await deviceStatus({})).en, 'Do not assume model availability')
   for (const model of ['downloadable', 'unavailable', 'downloading']) {
     const f = setup({ model })

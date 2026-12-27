@@ -1,5 +1,5 @@
 // Optional local inference in a browser with a resident Prompt API model.
-// No endpoints, secrets, downloads, system fallback or personal records.
+// No inference endpoints, secrets, automatic downloads or personal records.
 // The model produces data for the original bounded interpreter.
 import { programStream } from '../../program-model.js'
 import { createMachine } from '../../public/program.js'
@@ -65,12 +65,47 @@ const release = (object) => {
 const check = (signal) => {
   if (signal?.aborted) throw new Error('Cancelled')
 }
+// Installation is intentionally separate from availability and inference.
+// The caller must bind *one* asset to each explicit browser user gesture.
+export async function prepareAsset({ host = globalThis, name, signal, progress } = {}) {
+  if (name !== 'model' && name !== 'translation') throw new Error('Unknown asset')
+  check(signal)
+  const model = name === 'model'
+  const api = model ? host.LanguageModel : host.Translator
+  const options = model ? languages : pair
+  const state = await available(api, options)
+  check(signal)
+  if (state === 'available') return
+  if (!['downloadable', 'downloading'].includes(state)) throw new Error('Asset unavailable')
+  if (!host.navigator?.userActivation?.isActive)
+    throw new Error('Requires an explicit user gesture')
+  let alive = true
+  let session
+  try {
+    session = await api.create({
+      ...options,
+      signal,
+      monitor(m) {
+        m.addEventListener('downloadprogress', (e) => {
+          if (alive && !signal?.aborted && Number.isFinite(e.loaded))
+            progress?.(Math.round(100 * Math.min(1, Math.max(0, e.loaded))))
+        })
+      },
+    })
+    check(signal)
+    if ((await available(api, options)) !== 'available') throw new Error('Asset not ready')
+    check(signal)
+  } finally {
+    alive = false
+    release(session)
+  }
+}
+
 export async function openDevice({ host = globalThis, language = 'ko', signal } = {}) {
   if (!['ko', 'en'].includes(language)) throw new Error('Unsupported input language')
   const status = await deviceStatus(host)
   check(signal)
-  // Chrome requires an activation to download missing assets. This demo
-  // deliberately does not request one or start a download.
+  // Normal use requires a resident model. It cannot initiate installation.
   if (!status[language]) throw new Error('On-device models unavailable')
   let model,
     translator,
