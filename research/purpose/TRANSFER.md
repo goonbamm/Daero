@@ -20,4 +20,6 @@ python3 research/purpose/transfer.py --generate --dir "$WORK" --model "$MODEL"
 python3 research/purpose/transfer.py --check --dir "$WORK"
 ```
 
+The 50 writer responses, including rejections, have SHA-256 `3bdf4708971ee89f455623f7ccbadb8a9dca9c527759d994a5caf363025557bf`. The ordered 40 accepted prompts have SHA-256 `1f556545536b4873648d5b3b51019763c6c0b771ea0bc9d86f4dd4b4c9501ff1`. The automatic duplicate check reported no collisions within this set or with the earlier two. Only these counts and hashes were inspected before the evaluation.
+
 An independent new draw uses a random seed. The published seed and completion history allow offline verification without running the model.
