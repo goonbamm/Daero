@@ -12,6 +12,8 @@ const metricNames = new Map(
     min: '최소',
     max: '최대',
     delta: '직전과 차이',
+    earliest: '가장 이른',
+    latest: '가장 늦은',
   })
 )
 const nameOf = (s) => s.replaceAll('_', ' ')
@@ -152,6 +154,11 @@ function parse(text) {
           args.length === 1 &&
             inputs.some((f) => f.name === key && !f.optional && f.kind === 'text')
         )
+      else if (op === 'earliest' || op === 'latest')
+        ensure(
+          args.length === 1 &&
+            inputs.some((f) => f.name === key && !f.optional && f.kind === 'date')
+        )
       else ensure(op === 'count' ? args.length === 0 : args.length === 1 && number(key))
       ensure(!metrics.some((m) => m.op === op && m.key === key))
       metrics.push({ op, key, label: metricNames.get(op) + (key ? ' ' + nameOf(key) : '') })
@@ -239,7 +246,9 @@ function parse(text) {
       .map((m, i) => [m.key ?? 'count', by.length + i])
       .filter(([k]) => key === k)
     ensure(candidates.length === 1 && metrics[candidates[0][1] - by.length].op !== 'delta')
-    return { at: candidates[0][1], kind: 'num' }
+    const at = candidates[0][1]
+    const op = metrics[at - by.length].op
+    return { at, kind: op === 'earliest' || op === 'latest' ? 'date' : 'num' }
   }
   const sorts = order?.keys.map(resolve) ?? []
   for (const f of filters) {
@@ -400,6 +409,11 @@ function lower(p, title) {
   if (remain) emit('show 남은_금액 = ' + remain + '-sum(map(_rows,' + cell(metrics[0].key) + '))')
   const aggregate = (m, rows, expr) => {
     if (m.op === 'count') return 'len(' + rows + ')'
+    if (m.op === 'earliest' || m.op === 'latest') {
+      const pick = m.op === 'earliest' ? 'min' : 'max'
+      const days = 'map(' + rows + ',dayNumber(' + expr + '))'
+      return 'len(' + rows + ')?dateText(' + pick + '(' + days + ')):"—"'
+    }
     const vals = 'map(' + rows + ',' + expr + ')'
     if (m.op === 'delta') return 'len(' + rows + ')<2?"—":' + vals + '[-1]-' + vals + '[-2]'
     if (m.op === 'cover') return 'len(unique(' + vals + '))'

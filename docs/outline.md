@@ -35,6 +35,7 @@ A data outline has a field list followed by zero or more single-pipe clauses. Ba
 | `unique a b`, `by a b` | Prevent duplicate keys on insertion, or group rows by a tuple for reductions. |
 | `sum x`, `mean x`, `min x`, `max x`, `delta x`, `count` | Reduce all rows or each group. Delta uses the last two entries in insertion order. |
 | `by x \| cover y` | Count the distinct required text values of y in each group x. Indicates whether all recorded participants share the value. With fewer than two participants, it shows a pending comparison. No other metric is allowed alongside this one. |
+| `earliest Day`, `latest Day` | Take the first or last calendar date from a required date field in each group or the full journal. Sorting uses calendar order. |
 | `asc a b`, `desc x` | Order rows by number, date or time, or order groups by an unambiguous metric. |
 | `le x Cap=500`, `gt x Floor=1` | Filter the result by an editable numeric threshold. Also supports `lt` and `ge`. |
 | `remain Budget=70` | Show an editable budget less a single ungrouped sum. |

@@ -178,3 +178,38 @@ test('reject ambiguous references, illegal writes, invalid arity and expansion a
   assert.equal(compileOutline('장소', 'Title\nstate unsafe = 0'), null)
   assert.equal(compileOutline(null), null)
 })
+
+test('calendar aggregates compare actual dates, can be ordered and survive deletion', () => {
+  const { act, rows, m, of } = open('공간 검사일@ | by 공간 | latest 검사일 | asc 검사일')
+  for (const [공간, 검사일] of [
+    ['동쪽', '2024-02-29'],
+    ['서쪽', '2025-01-02'],
+    ['동쪽', '2025-01-11'],
+    ['서쪽', '2024-12-31'],
+  ])
+    assert.ok(act({ 공간, 검사일 }))
+  assert.deepEqual(rows(), [
+    ['서쪽', '2025-01-02'],
+    ['동쪽', '2025-01-11'],
+  ])
+  assert.ok(m.press(of('list')[0].id, 2))
+  assert.deepEqual(rows(), [
+    ['동쪽', '2024-02-29'],
+    ['서쪽', '2025-01-02'],
+  ])
+  assert.ok(m.undo())
+  assert.equal(rows()[0][0], '서쪽')
+  const history = open('시작일@ | earliest 시작일 | latest 시작일')
+  const span = () => history.of('show').map((v) => v.value)
+  assert.deepEqual(span(), ['—', '—'])
+  history.act({ 시작일: '2025-02-03' })
+  history.act({ 시작일: '2023-01-01' })
+  assert.deepEqual(span(), ['2023-01-01', '2025-02-03'])
+  for (const bad of [
+    '가 날짜@? | latest 날짜',
+    '가 숫자# | earliest 숫자',
+    '가 날짜@ | by 가 | latest 날짜 | le 날짜 상한=500',
+    '가 날짜@ | by 가 | earliest 날짜 | latest 날짜 | desc 날짜',
+  ])
+    assert.equal(compileOutline(bad), null, bad)
+})
