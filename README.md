@@ -37,7 +37,7 @@ We asked the same CPU Qwen3 4B model for four Korean calculators per format. The
 
 ## How close to instant?
 
-We tested [16 everyday goals in speech and text](research/goals/README.md#everyday-goals-in-speech-and-text). Six spoken requests worked by speech end. The same nine passed the automated tests in each mode, including one with a wrong interpretation. Counting that case as a failure, 7/16 written and 6/16 spoken requests worked within 250 ms. All six spoken successes were familiar goals (6/8). Applied calculations (0/4) and new formulas (0/4) missed this deadline. Inferring the original price from a discount and sale price took 52.45 s after speech.
+**Earlier experiment with optional model generation.** We tested [16 everyday goals in speech and text](research/goals/README.md#everyday-goals-in-speech-and-text). Six spoken requests worked by speech end. The same nine passed the automated tests in each mode, including one with a wrong interpretation. Counting that case as a failure, 7/16 written and 6/16 spoken requests worked within 250 ms. All six spoken successes were familiar goals (6/8). Applied calculations (0/4) and new formulas (0/4) missed this deadline. Inferring the original price from a discount and sale price took 52.45 s after speech.
 
 **It depends on the goal.** Three small models in the browser infer relations, numerical roles and measurements. A fourth model locates the fields in comparison questions. A solver uses the quantities in the utterance, fills in missing inputs and constructs a program for a [bounded interpreter](docs/program.md). The number of resources, their names and paths between units can come from the user. An optional server can generate one equation or write a whole program if local inference declines.
 
