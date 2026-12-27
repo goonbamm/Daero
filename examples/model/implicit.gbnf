@@ -1,0 +1,20 @@
+# Operators introduce their own controls. There are no free references
+# in the record language. Keep the expression grammar independently checked.
+root ::= ("?" | "UNSUPPORTED" | "=" space expr | grouped | simple | summary) "\n"?
+grouped ::= "by " label (sep "by " label)? sep (metric | "all " label) ordering?
+simple ::= field (sep field)* ordering? (sep "done")?
+summary ::= measure (sep measure)*
+metric ::= "count" | measure
+measure ::= ("mean " | "sum " | "min " | "max " | "latest " | "earliest ") label
+field ::= ("text " | "date " | "time " | "num ") label
+ordering ::= sep ("asc" | "desc")
+sep ::= " | "
+label ::= word (" " word)? (" " word)?
+word ::= [a-zA-Z\uac00-\ud7a3] [a-zA-Z_\uac00-\ud7a3]*
+expr ::= term (space op space term)*
+term ::= "-"? atom
+atom ::= name | number | "(" expr ")" | ("abs"|"floor"|"ceil"|"sqrt") "(" expr ")" | ("max"|"min") "(" expr "," space expr ")"
+name ::= [a-zA-Z] [a-zA-Z_]{0,22}
+number ::= [0-9]+ ("." [0-9]+)?
+op ::= "+" | "-" | "*" | "/" | "**"
+space ::= " "?

@@ -5,6 +5,7 @@ import { instructions, programMessages, programStream } from './program-model.js
 import { normalizeWon } from './public/ground.js'
 import { equationProgram, wantsEquation } from './equation-model.js'
 import { outlineProgram } from './outline-model.js'
+import { implicitProgram } from './implicit-model.js'
 import { missingCapability } from './public/capabilities.js'
 
 const script = fileURLToPath(new URL('./examples/model/worker.py', import.meta.url))
@@ -28,6 +29,8 @@ export function localModel(
 ) {
   if (!path || !Number.isInteger(threads) || threads < 1 || threads > 64)
     throw new TypeError('Check model settings')
+  if (![false, true, 'implicit'].includes(outlines)) throw new TypeError('Unknown outline mode')
+  const compileLine = outlines === 'implicit' ? implicitProgram : outlineProgram
   if (outlines && (!guided || !designer || brief))
     throw new TypeError('Outlines require the guided designer')
   const math = guided && designer && formulas && !brief && !outlines
@@ -203,7 +206,7 @@ export function localModel(
         stop.throwIfAborted()
         if (outlines && raw.trim() === 'UNSUPPORTED') throw new Error('Unsupported source')
         const app = outlines
-          ? outlineProgram(user, raw)
+          ? compileLine(user, raw)
           : equationProgram(user, raw, { editable: true })
         if (app) {
           yield app

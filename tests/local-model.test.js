@@ -283,3 +283,24 @@ test('outline refusal, unsupported sensors and cancellation all stop without ano
     assert.throws(() => setup({ outlines: true, ...settings }), /guided designer/)
   }
 })
+
+test('implicit fields share the resident decoder and are bound only on completion', async (t) => {
+  const { worker, send, events, log } = setup({ outlines: 'implicit' })
+  t.after(worker.close)
+  const text = '가마마다 가장 최근에 언제 문을 열었는지 궁금해'
+  assert.ok(await worker.prepare(text))
+  assert.equal(log[0].outlines, 'implicit')
+  const next = once(events, 'job')
+  const result = Array.fromAsync(worker.generate({ text, reuse: true }))
+  const [job] = await next
+  assert.equal(job.text, text)
+  assert.ok(job.outline && job.reuse && !job.formula)
+  send({ token: 'by 가마 | latest 날짜' })
+  send({ token: ' | desc\n' })
+  send({ done: true })
+  const [program] = await result
+  assert.match(program.source, /dateText\(max\(/)
+  assert.match(program.source, /orderBy\(/)
+  assert.equal(log.filter((o) => o.text).length, 1)
+  assert.throws(() => setup({ outlines: 'anything' }), /Unknown outline mode/)
+})

@@ -76,7 +76,9 @@ class Prompts:
             return
         if formulas and outlines:
             raise ValueError("Only one auxiliary decoder can be active")
-        auxiliary = "outline" if outlines else "expression"
+        if outlines not in (True, False, "implicit"):
+            raise ValueError("Unknown outline mode")
+        auxiliary = ("implicit" if outlines == "implicit" else "outline") if outlines else "expression"
         llm, _, saved, _ = model
         self.snapshots[False] = cache.primary if cache else (
             saved if saved is not None else llm.save_state())

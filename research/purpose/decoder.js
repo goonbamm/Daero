@@ -31,8 +31,20 @@ const documents = [
   '../../public/outline.js',
   '../../program-model.js',
 ]
-const fingerprint = () =>
-  Object.fromEntries(documents.map((file) => [basename(file), sha(read(file))]))
+const fingerprint = (implicit) =>
+  Object.fromEntries(
+    [
+      ...documents,
+      ...(implicit
+        ? [
+            '../../examples/model/implicit.txt',
+            '../../examples/model/implicit.gbnf',
+            '../../implicit-model.js',
+            '../../equation-model.js',
+          ]
+        : []),
+    ].map((file) => [basename(file), sha(read(file))])
+  )
 const modelHash = async (file) => {
   const h = createHash('sha256')
   for await (const block of createReadStream(file)) h.update(block)
@@ -53,12 +65,14 @@ async function collect(model, out, group) {
   if (!tests || !model || !out)
     throw new Error('node research/purpose/decoder.js MODEL_PATH OUTPUT_FILE classic|extra')
   const threads = Number(process.env.GENLET_THREADS || 2)
+  const implicit = process.env.GENLET_OUTLINE === 'implicit'
   const meta = {
     group,
+    ...(implicit ? { mode: 'implicit' } : {}),
     model: basename(model),
     sha: await modelHash(model),
     prompts: sha(JSON.stringify(tests)),
-    sources: fingerprint(),
+    sources: fingerprint(implicit),
     threads,
     processor: cpus()[0]?.model,
     version: process.version,
@@ -71,7 +85,7 @@ async function collect(model, out, group) {
     path: model,
     python: process.env.GENLET_PYTHON,
     threads,
-    outlines: true,
+    outlines: implicit ? 'implicit' : true,
     onEvent(packet) {
       if (!packet.token) return
       const row = packet.outline ? current.sketch : current.program

@@ -2,7 +2,17 @@
 // come from the world outside the tab. This is a language aid, not the
 // security boundary. The interpreter independently restricts effects.
 export function missingCapability(request) {
-  if (typeof request !== 'string' || request.length > 2000 || !/[가-힣]/.test(request)) return null
+  if (typeof request !== 'string' || request.length > 2000) return null
+  if (!/[가-힣]/.test(request)) {
+    if (
+      !/^(?:app\s|checklist\s*:)|[=<>]/i.test(request) &&
+      /\b(?:search (?:the )?(?:internet|web)|send (?:an? |the )?(?:text message|email|payment)|make (?:an? |the )?payment|use (?:my |the )?(?:gps|camera|microphone)|(?:fetch|download|get|look up|find|show me) (?:the )?(?:current|live|latest) (?:price|weather|exchange rate|news|traffic))\b/i.test(
+        request
+      )
+    )
+      return 'This app cannot fetch live data, use sensors or send messages or payments. Enter your own observations to work with them locally.'
+    return null
+  }
   const s = request.normalize().replace(/[\s.,!?。]/g, '')
   if (/^(?:app|체크리스트[:：])/.test(s) || /[=<>]/.test(s)) return null
   const own = /직접(?:적|기록|측정|입력)|내가기록|측정한|기록한|내가적|재본|재서|안에서만/.test(s)
@@ -37,6 +47,7 @@ export function missingCapability(request) {
     (/현위치|현재위치|길찾기|길안내|맛집(?:추천|정보)|추천맛집|정류장이어디|가까운역위치|어디로가야|지도에서찾|실시간교통|막차시간|운행정보|자동조회|현재날씨|오늘날씨|실시간환율|주가조회/.test(
       s
     ) ||
+      (/뉴스|신문기사/.test(s) && /검색해|찾아줘|불러와|가져와|최신|실시간|현재/.test(s)) ||
       (/(?:공연|항공편|노선|교통|열차|날씨|주가|시세|방송)/.test(s) &&
         /실시간|최신|변경사항|바뀌는|바뀔때|자동확인/.test(s)))
   )

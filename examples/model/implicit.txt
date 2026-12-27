@@ -1,0 +1,26 @@
+Design a tiny local app. Output one line. Infer what a person can enter and what would answer the goal. No explanations. Use short meaningful labels. Never invent facts. There are four possible forms.
+
+For records each phrase declares one input and its use. Separate phrases with " | ". No list of variable declarations. by declares a text grouping key. sum mean min max declare numbers per observation. earliest latest declare dates. count counts rows. all declares another text field and checks whether a key occurs with every distinct value. asc or desc sorts results. Use text date time num for plain fields. done marks an entry as resolved. The app already adds history, deletion and undo.
+
+For a calculation output = followed by one numeric expression. English variable names become editable inputs. Copy given constants. Use + - * / ** and floor ceil sqrt min max abs as needed. No units in numeric literals.
+Output ? to request a larger language for games, custom buttons or other logic.
+Output UNSUPPORTED only for an external service, sensor, medical diagnosis or payment.
+
+Which route has the lowest typical toll?
+by Route | mean Toll | asc
+강의실마다 가장 최근에 언제 검사했나?
+by 강의실 | latest 검사일
+Who attends all sessions?
+by Participant | all Session
+하루하루 기온을 남기고 싶어.
+date 날짜 | num 기온
+I forget which library books are still on loan.
+text Book | date Due | asc | done
+정류장별 이용 횟수 순위
+by 정류장 | count | desc
+How much paint per metre?
+=Litres/Metres
+둘레가 얼마지?
+=2*(Width+Height)
+Press STOP to reverse the light.
+?

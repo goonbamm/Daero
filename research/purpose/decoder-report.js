@@ -10,6 +10,7 @@ import { extraCheck } from './extra-check.js'
 import { normalizeWon } from '../../public/ground.js'
 import { createMachine } from '../../public/program.js'
 import { outlineProgram } from '../../outline-model.js'
+import { implicitProgram } from '../../implicit-model.js'
 import { programStream } from '../../program-model.js'
 
 export const median = (values) => {
@@ -31,7 +32,7 @@ function usable(source) {
   )
 }
 
-async function verifyEmissions(row, mode) {
+async function verifyEmissions(row, mode, decode) {
   const job = row[mode]
   let prev = 0
   for (const event of [job.sketch, job.program]) {
@@ -46,7 +47,7 @@ async function verifyEmissions(row, mode) {
   }
   const out = []
   if (!job.program.parts && job.source != null) {
-    const spec = outlineProgram(normalizeWon(row.request), job.sketch.answer)
+    const spec = decode(normalizeWon(row.request), job.sketch.answer)
     assert.ok(spec, 'rejected saved outline ' + row.id)
     out.push(spec.source)
   } else if (job.program.parts) {
@@ -80,7 +81,12 @@ export async function results(file) {
   for (const row of rows) {
     row.failed = {}
     for (const mode of ['full', 'compact', 'local']) {
-      if (mode !== 'local') await verifyEmissions(row, mode)
+      if (mode !== 'local')
+        await verifyEmissions(
+          row,
+          mode,
+          meta.mode === 'implicit' ? implicitProgram : outlineProgram
+        )
       row.failed[mode] = reason(meta.group, row.id, row[mode]?.source)
     }
   }

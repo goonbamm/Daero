@@ -174,7 +174,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         guided: process.env.GENLET_GUIDED !== '0',
         designer: process.env.GENLET_DESIGNER !== '0',
         formulas: process.env.GENLET_FORMULAS !== '0',
-        outlines: process.env.GENLET_OUTLINE === '1',
+        outlines:
+          process.env.GENLET_OUTLINE === 'implicit'
+            ? 'implicit'
+            : process.env.GENLET_OUTLINE === '1',
         brief: process.env.GENLET_BRIEF === '1',
       })
     : undefined
