@@ -121,10 +121,11 @@ function select(index) {
       g.cases[index]?.id === trial.id &&
       g.cases[index].request === request
   )
-  const match =
-    group.speakers || group.suite === 'fresh-full' || /^(?:guarded|tail)-/.test(group.suite)
+  const prior = group.suite?.replace(/^(?:words|tail)-/, '')
+  const match = alternatives.find((g)=>prior && g.suite===prior) ?? (
+    group.speakers || group.suite === 'fresh-full' || group.suite?.startsWith('guarded-')
       ? alternatives.at(-1)
-      : alternatives[0]
+      : alternatives[0])
   const compare = $('compare')
   compare.hidden = !match
   if (match) {
@@ -133,7 +134,7 @@ function select(index) {
       match.name +
       ' 보기 · ' +
       (match.summary.entries
-        ? group.questions === 'ending' || group.suite.startsWith('tail-')
+        ? group.questions === 'ending' || group.suite.includes('tail-')
           ? '순위 ' + delta(v.lead)
           : '기록 ' + delta(v.entered)
         : match.speech
@@ -162,7 +163,7 @@ function select(index) {
         ['인식 확정 시점', delta(trial.asrEnd - trial.end)],
         ...(trial.model ? [['서버 모델 대기', duration(trial.final - trial.asrEnd)]] : []),
         ...(group.summary.entries ? [] : [['중간 동작 검사 실패', trial.wrong + '회']]),
-        ...(group.suite?.startsWith('tail-') ? [['끝소리 후보 채택', trial.tails + '회']] : []),
+        ...(group.suite?.includes('tail-') ? [['끝소리 후보 채택', trial.tails + '회']] : []),
         ['조작 상태가 바뀐 횟수', trial.lost + '회'],
       ]
     : [
@@ -193,7 +194,7 @@ function select(index) {
       (passed
         ? '말끝 ' + delta(lead) + '에 동작 확인을 마쳤습니다.'
         : '최종 결과가 동작 검사를 통과하지 못했습니다. 요청과 인식 문장을 비교해 보세요.') +
-      (trial.review ? ' 두 번째 인식 결과를 채택했습니다.' : '') +
+      (trial.original ? ' 문장 점수로 다른 후보를 채택했습니다. 처음 들은 문장은 “'+trial.original+'”입니다.' : trial.review ? ' 두 번째 인식 결과를 채택했습니다.' : '') +
       (trial.refined ? ' Whisper로 한 번 더 인식했습니다.' : '') +
       (trial.model ? ' 음성 확정 후 모델 대기 구간은 8배속으로 재생하고 최종 앱만 표시합니다.' : '')
     go(trial.final)
@@ -280,8 +281,9 @@ function choose(index, selected = 0) {
   if (s.entries) {
     $('method').textContent =
       (group.questions === 'ending'
-        ? '구현을 마친 뒤에 쓴 새 질문 12개를 다른 합성 화자 네 명이 읽었습니다. 같은 녹음을 기본 설정과 끝소리 미리 읽기로 한 번씩 검사했습니다. '
-        : '처음 4건은 카페 질문을 합성 화자 네 명이 읽었고 다음 8건은 다른 질문입니다. 같은 음성 12건으로 세 가지 설정을 비교했습니다. ') +
+        ? '끝소리 기능을 구현한 뒤에 쓴 새 질문 12개를 다른 합성 화자 네 명이 읽었습니다. '
+        : '처음 4건은 카페 질문을 합성 화자 네 명이 읽었고 다음 8건은 다른 질문입니다. ') +
+      (group.suite.startsWith('words-') ? '실패 사례를 보고 최상급 표현과 두 인식 문장의 선택 방식을 수정해 같은 음성으로 다시 측정했습니다. ' : '') +
       '먼저 기록하기는 정렬 방향을 듣는 동안 양쪽 결과를 함께 보여 줍니다. 끝소리 미리 읽기는 현재까지의 소리로 방향을 한 번 더 확인합니다. 이미 열린 표의 입력과 계산이 일치해야 임시 순위를 표시합니다. 세 건을 입력해 표가 끝까지 맞는지 확인한 시각과 요청한 방향으로 순위가 맞은 시각을 따로 쟀습니다. 기록 시점 중앙값은 세 건이 유지된 경우만 포함합니다. 여기서는 빈 표를 직접 조작할 수 있습니다.'
     select(selected)
     return

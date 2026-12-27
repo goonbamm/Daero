@@ -14,13 +14,13 @@ import { synthesize } from './synthesis.js'
 import { answerExample } from './induce.js'
 import { createPrefill } from './prefill.js'
 import { speechClock } from './speech-clock.js'
-import { directionOnly, fieldNames, preferReview } from './question-review.js'
+import { directionOnly, fieldNames, preferReview, preferWords } from './question-review.js'
 import { icon } from './icons.js'
 
 const $ = (s) => document.querySelector(s)
 for (const span of document.querySelectorAll('[data-icon]'))
   span.replaceWith(icon(span.dataset.icon))
-const { render } = createRenderer($('#surface'))
+const { render, hasEditedDraft } = createRenderer($('#surface'))
 const book = createBook({
   modal,
   close: () => dialog.close(),
@@ -708,10 +708,18 @@ $('#mic').onclick = () => {
         earlyFields.add(fieldNames(proposal))
       return accepted
     }
-    rec.review = (first, second) => {
+    rec.review = (first, second, wordChoice = false) => {
       // Check whole alternate transcripts for missing directions, a prior
       // agreement on a field, changed quantities or a failed stream.
       if (!rec.accept(second)) return false
+      if (wordChoice && !rec.continuous && !followUp && !hasEditedDraft()) {
+        const a = proposalFor(planner(first, saved.specs))
+        const b = proposalFor(planner(second, saved.specs))
+        if (preferWords(first, second, a, b)) {
+          rec.wordChanged = true
+          return true
+        }
+      }
       // An early observation and a full-utterance review sometimes agree
       // on a field name while the streaming decoder revises one noun.
       // Never splice transcripts or use this signal to alter a quantity.
@@ -761,7 +769,9 @@ $('#mic').onclick = () => {
 
 function warnAboutReview(rec) {
   if (request) return
-  if (rec.orderChanged)
+  if (rec.wordChanged)
+    message('두 인식 문장 중 비교 질문을 더 자연스럽게 읽은 쪽을 골랐습니다. 항목 이름을 확인해 주세요.')
+  else if (rec.orderChanged)
     message('전체 음성을 다시 들은 뒤 비교 방향을 확인했어요. 순위를 확인해 주세요.')
   else if (rec.fieldChanged)
     message(

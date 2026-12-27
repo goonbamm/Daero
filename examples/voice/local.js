@@ -81,7 +81,7 @@ window.GenletLocalSpeech = class {
             typeof packet.alternative === 'string' &&
             packet.alternative.length > 0 &&
             packet.alternative.length <= 2000 &&
-            this.review?.(primary, packet.alternative)
+            this.review?.(primary, packet.alternative, packet.wordChoice === true)
           if (typeof packet.candidate === 'string') {
             this.finishing = true
             this.release()

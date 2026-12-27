@@ -48,6 +48,7 @@ const suite =
   (args.includes('--retest') ? 'retest-' : '') +
   (args.includes('--guarded') ? 'guarded-' : '') +
   (args.includes('--before') ? 'before-' : '') +
+  (args.includes('--words') ? 'words-' : '') +
   (args.includes('--tail') ? 'tail-' : '') +
   (questions ? 'questions-' + questions + '-' : field ? 'field-' : '') +
   (speech
@@ -256,8 +257,10 @@ function setup(goal) {
           log.refined = true
           onrefine()
         }
-        this.review = (a, b) => {
-          const changed = review(a, b)
+        this.review = (a, b, preferred) => {
+          const changed = review(a, b, preferred)
+          if (preferred) log.wordChoice = true
+          if (this.wordChanged) log.wordChanged = true
           log.review = [now(), a, b, changed, this.quantityChanged]
           return changed
         }
@@ -374,6 +377,7 @@ try {
       zipformer,
       early,
       tail: args.includes('--tail'),
+      words: args.includes('--words'),
       python: process.env.PYTHON,
     })
   server = createApp({ voice, worker, ai: false }).listen(0, '127.0.0.1')

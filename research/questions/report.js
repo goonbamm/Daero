@@ -20,6 +20,7 @@ const more = await jsonl(file('more.jsonl'))
 const order = await jsonl(file('order.jsonl'))
 const ending = await jsonl(file('ending.jsonl'))
 const oldPlanner = '3422dd1c94727d5051cf669826c4ad5b71dbb82a611c9caaacb29c0358e2237c'
+const entryPlanner = '27f03928a70a4d40a56c3e31bbb2b298f8f1fd13b3722bfcfa5891e05deb384d'
 const check = (task, source) => !!source && verify(task, fromVM(createMachine(source)))
 const [meta, ...full] = await jsonl(file(data('pilot-model.jsonl')))
 assert.equal(meta.instructions, await digest('../../examples/model/designer.txt'))
@@ -169,6 +170,8 @@ const orderRuns = [
   ['tail-', 'order'],
   ['', 'ending'],
   ['tail-', 'ending'],
+  ['words-tail-', 'ending'],
+  ['words-tail-', 'order'],
 ]
 for (const [prefix, cohort] of orderRuns) {
   const tasks = cohort === 'order' ? order : ending
@@ -179,7 +182,8 @@ for (const [prefix, cohort] of orderRuns) {
   assert.equal(suite, name)
   assert.equal(questions, cohort)
   assert.equal(slots, await digest('../../public/slot-weights.js'))
-  assert.equal(planner, before ? oldPlanner : await digest('../../public/questions.js'))
+  const words = prefix.startsWith('words-')
+  assert.equal(planner, before ? oldPlanner : words ? await digest('../../public/questions.js') : entryPlanner)
   const frozen = JSON.parse(await input(data(name + '-frames.json')))
   assert.equal(frozen.input, hash(raw))
   assert.deepEqual(
@@ -196,8 +200,13 @@ for (const [prefix, cohort] of orderRuns) {
     if (opportunity(tasks[i], r, frames)) archived++
     if (opportunity(tasks[i], r, timeline(r))) current++
     if (r.tails != null) {
-      assert.equal(prefix, 'tail-')
+      assert.ok(prefix.endsWith('tail-'))
       assert.ok(Number.isInteger(r.tails) && r.tails >= 1 && r.tails <= 32)
+    }
+    if (r.wordChoice) assert.ok(words && r.review)
+    if (r.wordChanged) {
+      assert.ok(r.wordChoice && r.review[3])
+      assert.equal(r.review[2],r.events.at(-1)[1])
     }
   }
   const passed = logs.filter((r) => r.passed)
@@ -216,6 +225,8 @@ for (const [prefix, cohort] of orderRuns) {
           }
         : {}),
       proposed: logs.filter((r) => r.tails).length,
+      wordHints: logs.filter((r)=>r.wordChoice).length,
+      wordChanges: logs.filter((r)=>r.wordChanged).length,
       opportunities: { archived, current },
       rankEvent: lead,
       afterEvent: apply,

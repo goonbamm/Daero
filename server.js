@@ -57,6 +57,7 @@ export function createApp({
           refine: voice.refine,
           ...(voice.review ? { review: true } : {}),
           ...(voice.tail ? { tail: true } : {}),
+          ...(voice.words ? { words: true } : {}),
         }
       return send(200, JSON.stringify(config))
     }
@@ -191,6 +192,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         review: process.env.GENLET_REVIEW_PATH,
         early: process.env.GENLET_EARLY === '1',
         tail: process.env.GENLET_TAIL_PREVIEW === '1',
+        words: process.env.GENLET_KOREAN_WORDS === '1',
         language: process.env.GENLET_LANGUAGE,
         python: process.env.GENLET_PYTHON,
       })

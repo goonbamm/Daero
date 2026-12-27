@@ -617,5 +617,10 @@ export function createRenderer(surface, { language } = {}) {
     branches.clear()
     root.remove()
   }
-  return { render, destroy }
+  // A recognizer may suggest an alternative while an edited provisional
+  // branch is briefly hidden. A label preference must not discard it.
+  function hasEditedDraft() {
+    return branches.size > 0 || active.some((w) => w.branch && w.machine?.canUndo)
+  }
+  return { render, destroy, hasEditedDraft }
 }

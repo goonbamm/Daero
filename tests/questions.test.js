@@ -2,12 +2,36 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createMachine, createSession, designGoal, isProgram, plan } from '../public/index.js'
 import { question, questionReady } from '../public/questions.js'
-import { directionOnly, fieldNames, preferReview } from '../public/question-review.js'
+import { directionOnly, fieldNames, preferReview, preferWords } from '../public/question-review.js'
 import { jsonl } from '../research/generation/score.js'
 import { verify, fromVM } from '../research/questions/probe.js'
 
 const table = (m) => m.view.find((v) => v.kind === 'table')
 const open = (s) => createMachine(plan(s)[0].source)
+
+test('the adjective after a closed measurement never becomes a second observation', () => {
+  for (const adjective of ['긴지 궁금해', '클까?', '큰지 알려 줘', '높을까?']) {
+    const text = '어느 학교의 평균 거리가 제일 ' + adjective
+    const d = designGoal(text)
+    assert.deepEqual(d.features, ['groupBy', 'key:학교', 'mean:거리', 'high'])
+    assert.deepEqual(d.examples, ['거리'])
+  }
+  const ambiguous = '어느 학교의 평균 거리가 가장 길고 가장 짧아?'
+  assert.ok(!designGoal(ambiguous)?.features.includes('groupBy'))
+})
+
+test('Korean rescoring is limited to a measurement name or a clipped superlative', () => {
+  const choose = (a,b) => preferWords(a,b,designGoal(a),designGoal(b))
+  const complete = '어느 매장의 평균 집세가 가장 낮을까?'
+  assert.equal(choose('가장 낮을까?',complete), true)
+  assert.equal(choose('가장 높을까?',complete), false)
+  assert.equal(choose('어느 매장의 평균 월세가 가장 낮을까?',complete), true)
+  for (const other of [
+    complete, '어느 매장의 평균 집세가 가장 높을까?',
+    '어느 매장의 합계 집세가 가장 낮을까?', '어느 동네의 평균 집세가 가장 낮을까?',
+    '하루에 12잔을 마시고 싶어', '식사비 5만원을 기록하고 싶어'
+  ]) assert.equal(choose(other,complete), false)
+})
 
 test('a speculative ending may choose a direction but cannot change a write schema', () => {
   const question = '어느 카페의 평균 대기 시간이 가장'

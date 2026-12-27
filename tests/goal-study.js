@@ -19,7 +19,7 @@ try {
   const sets = await page.evaluate(() => JSON.parse(document.querySelector('#data').textContent))
   assert.deepEqual(
     sets.map((s) => s.cases.length),
-    [24, 16, 16, 16, 16, 20, 24, 24, 20, 20, 20, 12, 20, 20, 10, 10, 10, 16, 8, 12, 12, 12, 12, 12]
+    [24, 16, 16, 16, 16, 20, 24, 24, 20, 20, 20, 12, 20, 20, 10, 10, 10, 16, 8, 12, 12, 12, 12, 12, 12, 12]
   )
   async function chooseSet(i) {
     const button = page.locator('#sets button').nth(i)
@@ -133,10 +133,14 @@ try {
   assert.match(await page.locator('#view table').textContent(), /Pine.*19/)
   await page.click('#compare')
   assert.equal(await page.locator('#sets button').nth(20).getAttribute('aria-pressed'), 'true')
-  await chooseSet(23)
+  await chooseSet(25)
+  await page.locator('#cases button').nth(10).click()
+  assert.match(await page.textContent('#outcome'), /문장 점수/)
+  await page.click('#compare')
+  assert.equal(await page.locator('#sets button').nth(24).getAttribute('aria-pressed'), 'true')
   assert.match(await page.textContent('#stats'), /끝소리 후보/)
   await page.click('#compare')
-  assert.equal(await page.locator('#sets button').nth(22).getAttribute('aria-pressed'), 'true')
+  assert.equal(await page.locator('#sets button').nth(23).getAttribute('aria-pressed'), 'true')
   for (const width of [320, 390, 768, 890, 1366]) {
     await page.setViewportSize({ width, height: 870 })
     for (const i of sets.keys()) {

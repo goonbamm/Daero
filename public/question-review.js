@@ -24,6 +24,34 @@ export function directionOnly(before, after) {
     observationBody(before.source) === observationBody(after.source)
   )
 }
+
+// A language score can resolve one uncertain measurement label. Require
+// identical keys, aggregation and direction. Alternatively, a recognizer
+// may have returned only the final superlative, with no object at all.
+export function preferWords(first, second, a, b) {
+  if (!b?.features.includes('groupBy') || !['high', 'low'].includes(b.features.at(-1)))
+    return false
+  const trim = (s) => s.replace(/[\s.,!?]/g, '')
+  const short = trim(first)
+  if (!/^[가-힣]+$/.test(short) || !/^[가-힣]+$/.test(trim(second))) return false
+  if (!a?.features.includes('groupBy')) {
+    return /^(?:가장|제일)(?:크|클|큰|길|긴|짧|적|작|많|높|낮)[가-힣]{0,5}$/.test(short) &&
+      trim(second).endsWith(short)
+  }
+  const original = fieldNames(a).split('|')
+  const revised = fieldNames(b).split('|')
+  if (original.length !== revised.length) return false
+  let changed = 0
+  for (const [i, field] of original.entries()) {
+    if (field === revised[i]) continue
+    const [role, name] = field.split(':')
+    const [other, value] = revised[i].split(':')
+    if (role !== other || role === 'key' || !name || !value) return false
+    changed++
+  }
+  return changed === 1 && a.examples.length === b.examples.length &&
+    !a.source.includes('\nchoice ') && !b.source.includes('\nchoice ')
+}
 export function preferReview(a, b, observed) {
   if (!a?.features.includes('groupBy') || !b?.features.includes('groupBy')) return false
   const first = fieldNames(a)

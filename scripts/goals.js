@@ -110,8 +110,10 @@ const questionSets = [
   ['before-questions-order-zipformer-ko-review-early-refine', '정렬 방향을 기다림'],
   ['questions-order-zipformer-ko-review-early-refine', '먼저 기록하기'],
   ['tail-questions-order-zipformer-ko-review-early-refine', '끝소리 미리 읽기'],
+  ['words-tail-questions-order-zipformer-ko-review-early-refine', '표현·인식 개선 후'],
   ['questions-ending-zipformer-ko-review-early-refine', '새 질문 · 기본'],
   ['tail-questions-ending-zipformer-ko-review-early-refine', '새 질문 · 미리 읽기'],
+  ['words-tail-questions-ending-zipformer-ko-review-early-refine', '새 질문 · 개선 후'],
 ]
 for (const [suite, name] of questionSets) {
   const root = 'research/results/questions/' + suite
@@ -149,6 +151,7 @@ for (const [suite, name] of questionSets) {
       lost: row.lost,
       wrong: row.wrong,
       review: !!row.review?.[3],
+      ...(row.wordChanged ? {original: row.review[1]} : {}),
     }
   })
   sets.push({

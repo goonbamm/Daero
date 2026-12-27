@@ -39,7 +39,10 @@ def decode(recognizer, data):
     return False, json.loads(recognizer.PartialResult())["partial"]
 
 
-def create_app(model, refine=None, transducer=False, review=None, early=False, tail=None):
+def create_app(model, refine=None, transducer=False, review=None, early=False, tail=None,
+               rank_words=None):
+    if rank_words and not review:
+        raise ValueError("Word scoring requires an independent review")
     if tail and not transducer:
         raise ValueError("Tail previews require a streaming Zipformer")
     if early and not (review and transducer):
@@ -141,6 +144,13 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
                                 checked = await second_pass(bytes(audio))
                             if checked and len(checked) <= 2000 and checked != text:
                                 alternative["alternative"] = checked
+                                if rank_words and not continuous:
+                                    try:
+                                        if await asyncio.to_thread(rank_words, text, checked):
+                                            alternative["wordChoice"] = True
+                                    except Exception:
+                                        # No preference if optional scoring fails.
+                                        pass
                         if refine and audio:
                             # Let the same in-browser planner accept the stream now
                             # or ask for another pass. No reference is sent.
@@ -276,7 +286,9 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
 
 
 async def run(model_path, port, second_pass=None, language="ko", transducer=False, review_path=None,
-              early=False, tail=False):
+              early=False, tail=False, words=False):
+    if words and (not review_path or not transducer or language != "ko"):
+        raise ValueError("Word scoring requires both Korean Zipformer models")
     if tail and (not transducer or language != "ko"):
         raise ValueError("Tail previews require the streaming Korean Zipformer")
     if transducer:
@@ -298,7 +310,12 @@ async def run(model_path, port, second_pass=None, language="ko", transducer=Fals
     if tail:
         from tail import projections
         projector = projections(model_path, model)
-    runner = web.AppRunner(create_app(model, refine, transducer, review, early, projector),
+    rank_words = None
+    if words:
+        from korean import scorer
+        rank_words = scorer()
+    runner = web.AppRunner(create_app(model, refine, transducer, review, early, projector,
+                                      rank_words),
                            access_log=None, shutdown_timeout=2)
     await runner.setup()
     try:
@@ -318,12 +335,13 @@ if __name__ == "__main__":
     parser.add_argument("--review", type=Path, help="Optional local offline Zipformer model directory")
     parser.add_argument("--early", action="store_true", help="Also propose bounded interim offline hypotheses")
     parser.add_argument("--tail", action="store_true", help="Preview the ending of Korean comparisons")
+    parser.add_argument("--words", action="store_true", help="Score complete Korean alternatives with Kiwi")
     parser.add_argument("--language", choices=("ko", "en"), default="ko")
     args = parser.parse_args()
     if not args.model.is_dir():
         parser.error("Pass an extracted speech model directory")
     try:
         asyncio.run(run(args.model, args.port, args.refine, args.language,
-                        args.zipformer, args.review, args.early, args.tail))
+                        args.zipformer, args.review, args.early, args.tail, args.words))
     except KeyboardInterrupt:
         pass

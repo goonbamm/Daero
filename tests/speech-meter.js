@@ -121,6 +121,25 @@ try {
   assert.equal(await count(), 0)
   assert.equal(await page.locator('#surface').getByLabel('동네', { exact: true }).inputValue(), '')
   assert.ok(!(await page.textContent('#surface')).includes('다른 기록'))
+  const before = '어느 동네의 평균 월세가 가장 낮을까?'
+  const alternate = '어느 동네의 평균 집세가 가장 낮을까?'
+  const mayCorrect = (hint) =>
+    page.evaluate(([a,b,h]) => mic.review(a,b,h), [before,alternate,hint])
+  await page.click('#mic')
+  await page.evaluate((t) => mic.say(t), before)
+  assert.equal(await mayCorrect(false), false)
+  assert.equal(await mayCorrect(true), true)
+  await page.evaluate((t) => mic.say(t,true), alternate)
+  assert.match(await page.textContent('#message'), /항목 이름/)
+  await page.click('#mic')
+  await page.evaluate((t) => mic.say(t), before)
+  await page.locator('#surface').getByLabel('동네', { exact: true }).fill('기록 보존')
+  await page.locator('#surface .pg-actions button').first().click()
+  assert.equal(await mayCorrect(true), false)
+  await page.evaluate(() => mic.say('어느'))
+  assert.equal(await mayCorrect(true), false)
+  await page.evaluate((t) => mic.say(t, true), before)
+  assert.match(await page.locator('#surface table').textContent(), /기록 보존/)
   for (const [key, ending, expected] of [
     ['구역', '높을까?', 'A'],
     ['방', '낮을까?', 'B'],

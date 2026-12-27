@@ -196,6 +196,15 @@
       .switches[data-count='8'] button {
         grid-column: span 1;
       }
+      .switches[data-count='7'] {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+      .switches[data-count='7'] button {
+        grid-column: span 3;
+      }
+      .switches[data-count='7'] button:nth-last-child(-n+3) {
+        grid-column: span 4;
+      }
     }
     button:hover {
       color: var(--accent);
@@ -532,7 +541,8 @@
         padding: 9px 4px;
       }
       .switches[data-count='5'] button:nth-child(5),
-      .switches[data-count='5'] button:last-child {
+      .switches[data-count='5'] button:last-child,
+      .switches[data-count='7'] button:last-child {
         grid-column: 1/-1;
       }
       .panel {

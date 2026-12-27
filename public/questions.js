@@ -89,6 +89,16 @@ function extract(text, interim) {
   const tokens = lex(text)
   if (!tokens.length || tokens.length > 100) return null
   const path = decode(observations(tokens, known), weights)
+  // An inflected superlative after a closed measurement contributes the
+  // ordering. Avoid inventing a second measure out of its adjective.
+  const suffix = ko && /[이가은는]\s*((?:가장|제일)\s*(?:많|높|큰|크|클|긴|길|적|낮|작|짧)[가-힣]*)/.exec(text)
+  if (suffix && tokens.some(t=>t.cue==='which')) {
+    const end = suffix.index + suffix[0].length
+    const start = end - suffix[1].length
+    for (const [i,t] of tokens.entries()) {
+      if (t.start >= start && t.start < end) path[i] = 0
+    }
+  }
   const spans = fields(text, tokens, path)
   if (!spans) return null
   const keys = spans.filter((s) => s.key),
@@ -97,7 +107,7 @@ function extract(text, interim) {
   const names = keys.map((k) => k.name)
   if (new Set(names).size !== keys.length || values.some((s) => names.includes(s.name))) return null
   const cues = tokens.filter((t, i) => t.cue && !path[i]).map((t) => t.cue)
-  const high = cues.includes('desc') || /(?:제일|가장)\s*(?:많|높|큰|크|긴|길)|\bbest\b/i.test(text)
+  const high = cues.includes('desc') || /(?:제일|가장)\s*(?:많|높|큰|크|클|긴|길)|\bbest\b/i.test(text)
   const low = cues.includes('asc') || /(?:제일|가장)\s*(?:적|낮|작|짧)|\bworst\b/i.test(text)
   if (high && low) return null
   // Korean often names both fields before revealing the sort direction.

@@ -3,6 +3,7 @@ export interface RenderOptions {
   language?: 'en' | 'ko'
 }
 export interface Renderer {
+  hasEditedDraft(): boolean
   render(
     specs: App,
     committed?: App,
