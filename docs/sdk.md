@@ -27,6 +27,8 @@ console.log(snapshot.design?.source)
 | Field | Meaning |
 | --- | --- |
 | `source` | Validated program source that can run in `createMachine` |
+| `outline` | Optional, compact data and operations before compilation |
+| `caption` | Optional, shorter display title, independent of the source title |
 | `features` | Internal semantic evidence used in proposing the app. Names may change between releases. |
 | `examples` | Identifiers of numeric fields filled with editable sample values. Other assumptions can exist in the rules. |
 | `score` | A ranking signal that can exceed one. It has no probability interpretation. |
@@ -38,6 +40,36 @@ A renderer or machine can receive `{sameTurn:true}` in the optional last argumen
 Pass `{sameTurn:true, turn:snapshot}` to a custom renderer on revisions, including the final revision. A fresh turn needs a unique `id`. Always send cancellation and commit events. This lets the renderer recover up to four edited drafts if an identical program body briefly disappears during one utterance. For generated comparisons, changing the sort direction keeps the same draft. `mount` already sends these events.
 
 `createRenderer` exposes `hasEditedDraft()`. It reports whether a provisional program has undoable changes or the renderer retains an edited draft from this turn, even while hidden. Check it before applying an optional correction that could replace a measurement name. This signal does not guarantee that a later recognition event preserves the changes.
+
+### Generate and revise a data app
+
+The Korean planner can propose a schema and a query from a situation. Its new analysis covers up to 200 UTF-16 code units inside the existing planner. A proposal can also use an earlier language path. Only some proposals have an `outline`.
+
+```js
+import { compileOutline, createMachine, createSession } from 'realtime-genapp'
+
+const session = createSession()
+const a = session.begin().commit('냉장고에 있는 음식들이 자꾸 상해서 버리게 돼.')
+if (a.design?.outline) {
+  const app = createMachine(a.design.source)
+  app.set('식재료', '두부')
+  app.set('소비기한', '2031-05-06')
+  app.press('추가')
+  const b = session.begin().commit('내림차순으로 바꿔 줘')
+  if (b.design?.outline) {
+    const revised = app.fork(b.design.source)
+    console.log(revised.view.filter(p => p.kind === 'list'))
+  }
+}
+
+// Or use a different planner to decide which data and operations are needed.
+const source = compileOutline('Plot Date@ Weight# | unique Plot Date | by Plot | mean Weight | desc Weight', 'Plots')
+if (source) console.log(createMachine(source).view)
+```
+
+`compileOutline(text, title?)` returns ordinary source or `null`. The compiler creates an app with its own fields, actions and derived views. The UI for generated actions and messages currently uses Korean. See the [outline grammar](outline.md) for types, limits and compatibility rules. Calendar and clock inputs appear in `machine.view` as `kind: 'text'` with an optional `format` of `'date'` or `'time'`. The browser renders native controls. The machine accepts ISO calendar dates, 24-hour clock times and the empty string.
+
+A compatible change of a single sort or reduction can keep entered data. Pass the actual preceding spec array to `plan(text, previous)` or use one session. JSON serialization loses the proposal metadata used to recognize conversational edits. Changing a declaration, write or constraint may create a different app. The history, app source and exported HTML do not store the user's live records.
 
 ### Infer the fields from a question
 

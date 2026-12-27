@@ -30,6 +30,10 @@ Edits that name a button can add or replace it. For example, after the bell requ
 
 `Enter base and mist` starts each number at 1. A sentence can refer to their sum, product, absolute difference or average. Phrase a Korean calculation as `합산은 재료 곱하기 단가` or `비교는 재료와 재고의 차이`. For drawing, name the two coordinates that a tap should set. Use the names anywhere in subsequent formulas. For example, after the canvas request add `Draw a green line from ax ay to 50 50`. The same coordinates now drive three live marks. The grammar recognizes a subset of each language. Try one sentence at a time.
 
+## Generate a schema and operations
+
+A request such as `냉장고에 있는 음식들이 자꾸 상해서 버리게 돼.` can imply a date, a sort and a reversible completion action. **설계 보기** shows assumptions and the compact [outline](outline.md) when one was generated. **규칙** shows the ordinary executable source. A host can supply an outline programmatically or work directly with the program language below.
+
 ## Write the behavior directly
 
 Choose **규칙** to see the source, test it in an isolated preview, and choose **앱에 적용**. A syntax error keeps the last working preview. The preview's test inputs are private to that preview. You can also paste a short multiline program into the main request field.
@@ -59,6 +63,8 @@ Write one statement per line. Start with `app Title`. Labels can contain spaces.
 | --- | --- |
 | `num amount = 3` | Editable number |
 | `text sample = ""` | Editable text |
+| `date due = ""` | A calendar date in `YYYY-MM-DD` format or empty |
+| `time start = "09:30"` | A 24-hour time in `HH:mm` format or empty |
 | `check rush = false` | Boolean checkbox |
 | `choice size = ["S","M","L"]` | Select one of up to 32 strings, initially the first |
 | `slider n = 2, 0, 5, 0.5` | Initial value, lower bound, upper bound and optional UI step |
@@ -119,6 +125,7 @@ table Results = ["Cafe","Average minutes"], orderBy(averages,1,false)
 - Values are finite numbers, strings, booleans and arrays. Use double quotes for strings. `a[i]` indexes an array or string. Negative positions count from the end. A missing read returns an empty string. Writes through `set` and `remove` require an in-range index.
 - Operators include `+ - * / % **`, `== != < <= > >=`, `! && ||`, and `test ? yes : no`. Exponentiation associates to the right. Unary signs bind more tightly than exponentiation. Use parentheses for clarity. Conditions short-circuit. Addition can concatenate two arrays or join a string with a scalar.
 - Math includes `pi`, `abs`, `min`, `max`, `round(x,digits)`, `floor`, `ceil`, `sqrt`, `pow`, `log`, `exp`, `sin`, `cos`, `tan`, `clamp(x,lo,hi)`. Angles are radians. `fixed(x,digits)` returns text. Rounding accepts 0–8 decimal places. Numeric calculations use JavaScript floating point.
+- `dayNumber("0001-01-01")` is one. Subtract two day numbers for calendar distance through year and leap-day boundaries. `minuteNumber("09:05")` is 545. They accept valid Gregorian dates between 0001 and 9999 and hours between 00 and 23 respectively. Guard empty fields before computing. Neither function reads the wall clock. Only pressing **오늘** in the browser sends the current local date as an edit.
 - Text and sequences include `len`, `str`, `number`, `upper`, `lower`, `trim`, `split(s,separator)`, `join(array,separator)`, `slice(sequence,from,to)`, `includes(sequence,value)` and `index(array,value)`.
 - `sumBy(values, labels)` accepts equally sized arrays of numbers and strings. It returns pairs in first-seen order, summing amounts with the same key. For example, `sumBy([2,7,3],["ink","paper","ink"])` gives `[["ink",5],["paper",7]]`. It uses the ordinary array and operation limits.
 - Arrays support `range(n)`, `repeat(value,n)`, `append`, `concat`, `remove`, `set`, `sort`, `reverse`, `unique`, `sum` and `mean`. They produce new values. `mean([])` is zero. Guard `min` and `max` on empty arrays.

@@ -23,6 +23,23 @@ console.log(garden.view.find((p) => p.kind === 'table').value)
 
 Each row has a bed, date, harvest and area. The example disallows two observations for one bed on one date. A different bed can have an observation on the same date. The reported quantity is the mean of the per-observation densities. Pooling all harvests before dividing by total area would answer a different question.
 
+A data outline has a field list followed by zero or more single-pipe clauses. Bare names are required text. Append `?` for optional text, `#` for a number (optionally followed by a decimal initial value), `@` for a calendar date and `~` for a time. The compiler adds controls, guards, row storage, edits, aggregation and ordering as needed. It supplies Korean action labels even when identifiers are English. To localize the result, keep the identifiers and customize the display labels in the compiled program.
+
+| Operation | Meaning |
+| --- | --- |
+| `require test`, `let name=expr` | Check a predicate of input fields, or derive a numeric column from the fields and earlier derived columns. |
+| `show name=expr` | Calculate immediately, without appending records. Can use guards, calculations and notes. |
+| `unique a b`, `by a b` | Prevent duplicate keys on insertion, or group rows by a tuple for reductions. |
+| `sum x`, `mean x`, `min x`, `max x`, `delta x`, `count` | Reduce all rows or each group. Delta uses the last two entries in insertion order. |
+| `asc a b`, `desc x` | Order rows by number, date or time, or order groups by an unambiguous metric. |
+| `le x Cap=500`, `gt x Floor=1` | Filter the result by an editable numeric threshold. Also supports `lt` and `ge`. |
+| `remain Budget=70` | Show an editable budget less a single ungrouped sum. |
+| `done`, `signed Amount` | Add reversible completion to unaggregated records, or record additions and withdrawals with a quantity guard. |
+| `roster Person`, `center` | Include non-payers and compute integral equal shares. Requires grouping by that person and summing a single payment field. |
+| `note text` | Display a short explanation of an assumption. |
+
+Maximums include 2,048 UTF-16 units on one line, 24 pipe-separated parts, ten inputs, twelve columns including derived values, eight grouping keys, four sort keys in a single direction, 48 units per note and 256 rows. The compiled program must also fit the [VM limits](program.md). A valid program can still fail at run time on an invalid operation, exhausted work budget or incompatible value. All state writes in one action are atomic. The compiler rejects unknown names, leading underscores, ambiguous aggregate sorts and incompatible operations. Inspect the meaning independently of validity.
+
 ## 한국어
 
 입력창이 몇 개 필요한지, 어느 항목이 중복을 가르는지, 어떤 값을 계산할지를 생성기가 정한다. 짧은 명세인 `outline`은 모델과 실행기 사이에서만 사용한다. 아래 첫 줄은 식품의 기한을 관리하고, 둘째 줄은 같은 연산을 다른 이름의 데이터에 적용한다.
@@ -48,7 +65,9 @@ Each row has a bed, date, harvest and area. The example disallows two observatio
 | `delta 시도값` | 직전 값과의 차이 |
 | `asc 기한`, `desc 점수` | 오름차순과 내림차순 |
 | `le 비용 예산=50000`, `lt 재고 기준=3` | 바꿀 수 있는 상한 이하, 기준 미만의 행을 선별 |
-| `done` | 정렬된 행을 개별 완료 |
+| `remain 한도=45000` | 전체 합계를 뺀 잔액 표시 |
+| `note 같은 날짜는 한 번만 입력하세요.` | 가정이나 사용 방법 표시 |
+| `done` | 정렬된 행을 개별 완료하고 다시 복원 |
 | `signed 양` | 같은 수량을 입고와 사용에 연결 |
 | `roster 사람`, `center` | 별도 참여자를 포함하고 균등 분담액과 낸 금액의 차이를 계산 |
 
