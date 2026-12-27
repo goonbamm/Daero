@@ -95,6 +95,8 @@ test('uniform travel time can appear early and changes scale with the requested 
   scenario(text + ' 몇 분 걸리지')([12, 8], 90, /분$/)
   scenario('이동 거리가 몇 미터인지와 초속으로 몇 초 걸릴까')([240, 6], 40, /초$/)
   scenario('시속과 이동 시간으로 몇 미터 이동했는지 알려 줘')([5, 1.5], 7500, /m$/)
+  scenario('달린 거리와 걸린 시간으로 평균 속도는')([9, 1.5], 6, /km\/h/)
+  scenario('러닝 평균 페이스가 얼마일까')([10, 53], 5.3, /분\/km/)
   scenario('달린 거리와 걸린 시간으로 킬로미터당 평균 페이스 계산해줘')([5, 32], 6.4, /분\/km/)
   scenario('마라톤 거리와 페이스로 몇 시간 걸릴까')([30, 6], 3, /시간/)
   for (const goal of [

@@ -23,3 +23,7 @@ The third validation attempt on `f676c8c` scored 2/4 applied and 1/4 novel. A se
 ## Transfer reserve
 
 An additional author fixed SHA-256 `cd315b5f88e176e943f75dbdb6bb830dae7495ac5be9e906b25bf86bbf1792c8` before the fourth validation run. Only open this reserve if another development round becomes necessary. It covers a household cost, time, quantity and measurement in each group. Keep all eight and the same grading rules. A later passing set cannot erase any earlier failures. Report outcomes on all first attempts as well.
+
+## Technical interruption in trial five
+
+The motion unit change was saved at 14:21:49 UTC, 3.9 s after the benchmark process started at 14:21:45 UTC. Browser modules are loaded per page. The code on the first page is therefore uncertain. Before inspecting any content or outcome, classify that pass as mixed, keep its raw data, and repeat the entire set once from a fixed snapshot with the same audio. Use the second pass regardless of which scored higher. Do not tune on either pass before the repeat. The earlier four sets remain development data.
