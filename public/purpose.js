@@ -6,7 +6,7 @@ import { quantities } from './ground.js'
 import { isName } from './expr.js'
 import { projection } from './columns.js'
 import { bindAmounts } from './amounts.js'
-import { activity, ungroundedTarget } from './activities.js'
+import { activity, calendarWindow, ungroundedTarget } from './activities.js'
 
 // A relation is a proposed data model, not a chosen application. Every axis
 // can supply a column, a constraint, a projection, or a reduction. Lowering,
@@ -759,6 +759,7 @@ function observations(c) {
   // series even when the speaker doesn't explicitly specify a day.
   // A real daily constraint still requires a date, with no inferred clock.
   if (!multi && !daily && (logged || has('delta', 'best', 'mean'))) r.field('날짜', '@?')
+  if (grouped) calendarWindow(c, r)
   if (conflict || (!multi && daily)) {
     const date = r.field('날짜', '@')
     if (conflict) r.step('unique', ...[label, date].filter(Boolean))

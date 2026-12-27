@@ -88,20 +88,36 @@ function compareReading(c, Relation) {
     .step('show', '기준과_차이=' + observed + '-' + cap)
 }
 
-const spanOf = (raw) =>
+const spanOf = (raw, text) =>
   /금주|이번주|주별|지난주|매주|주간|저번주/.test(raw)
     ? 'week'
-    : /이달|이번달|금월|지난달|월별|월간|매월/.test(raw)
+    : /이번달|금월|지난달|월별|월간|매월/.test(raw) || /(?:^|\s)이달(?!라|리|렸)/.test(text)
       ? 'month'
       : /금년|올해|작년|해마다|연간|연도별/.test(raw)
         ? 'year'
         : null
+// Use the same editable calendar boundary for a whole journal and for
+// rankings. Filter observations before computing any group aggregate.
+export function calendarWindow(c, r) {
+  const period = spanOf(c.raw, c.text)
+  if (!period || !c.has('calendarWindow') || /지난주와|지난달과|대비|직전/.test(c.raw)) return false
+  r.field('날짜', '@')
+  const scope =
+    period === 'week'
+      ? '월요일부터 일요일까지'
+      : period === 'month'
+        ? '해당 달의 첫날부터 말일까지'
+        : '해당 연도의 처음부터 끝까지'
+  r.step('note', '기준일을 고르면 ' + scope + ' 집계합니다.')
+  r.step('during', '날짜', period, '기준일')
+  return true
+}
+
 function windowed(c, Relation) {
   const { has, raw } = c
-  const period = spanOf(raw)
   if (
-    !period ||
     !has('calendarWindow') ||
+    c.ranked ||
     has('fee', 'moneyUnit', 'wage', 'months', 'goal', 'page', 'purchase', 'shared', 'threshold') ||
     /앞으로|예산|한도|제한|넘지|며칠|비교해서|대비|바로전|직전|남았|남는지|모으고|몇개까지|대출|분납|금리를|세금|구독료|절약|나누|바뀌|그동안|평균적으로|날짜별|지난주와|지난달과/.test(
       raw
@@ -127,17 +143,9 @@ function windowed(c, Relation) {
   )
     return null
   const r = new Relation('기간별 ' + amount.split('_')[0])
-  r.field('날짜', '@')
+  if (!calendarWindow(c, r)) return null
   r.field('내용', '?')
   r.field(amount, '#')
-  const scope =
-    period === 'week'
-      ? '월요일부터 일요일까지'
-      : period === 'month'
-        ? '해당 달의 첫날부터 말일까지'
-        : '해당 연도의 처음부터 끝까지'
-  r.step('note', '기준일을 고르면 ' + scope + ' 집계합니다.')
-  r.step('during', '날짜', period, '기준일')
   return r.step(has('mean') ? 'mean' : 'sum', amount)
 }
 
@@ -184,6 +192,7 @@ function journal(c, Relation) {
   }
   if (
     has('distinguish') &&
+    !has('expiry', 'deadline', 'order', 'due', 'once') &&
     has('memory', 'item', 'memo') &&
     !/인식|사진|자동|어디|위치/.test(raw)
   ) {

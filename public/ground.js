@@ -42,6 +42,8 @@ export function quantities(raw) {
     // Do not read a syllable inside a noun as a number (사과, 모으고 싶어).
     if (!hasDigit && !inEnglish) {
       if (/[가-힣]$/.test(left) || (!unit && !currency)) continue
+      // 이달 is the current month. Two months is 두 달 or 이 개월.
+      if (literal === '이' && unit === '달' && right.startsWith('달')) continue
       if (literal === '이' && /^번(?:에|은|의|$|\s)/.test(right)) continue
       const trailing = right.trim().slice(unit.length)
       if (

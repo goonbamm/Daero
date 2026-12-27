@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createMachine, compileOutline, designGoal, plan } from '../public/index.js'
+import { quantities } from '../public/ground.js'
 
 test('multi-line entries clear only after a successful append and retain undo', () => {
   const r = createMachine(compileOutline('작성자 본문* | let 글자수=len(trim(본문)) | sum 글자수'))
@@ -105,4 +106,54 @@ test('do not present personal preference or a calendar time as a quantity withou
     '이름# | done _unsafe?',
   ])
     assert.equal(compileOutline(s), null, s)
+})
+
+test('an explicit reference period scopes ranked averages before grouping, with editable boundaries', () => {
+  const d = designGoal(
+    '이번 주에 선수마다 걸린 시간이 달라서 평균 시간이 제일 짧은 사람이 누구인지 궁금해'
+  )
+  assert.match(d.outline, /during 날짜 week 기준일/)
+  const m = createMachine(d.source)
+  const table = () => m.view.find((v) => v.kind === 'table').value
+  for (const [person, day, value] of [
+    ['온', '2024-12-29', 90],
+    ['온', '2024-12-30', 11],
+    ['미', '2025-01-02', 20],
+    ['온', '2025-01-05', 3],
+    ['미', '2025-01-06', 8],
+  ]) {
+    m.set('사람', person)
+    m.set('날짜', day)
+    m.set('시간_분', value)
+    assert.ok(m.press('추가'))
+  }
+  assert.deepEqual(table(), [])
+  m.set('기준일', '2025-01-01')
+  assert.deepEqual(table(), [
+    ['온', 7],
+    ['미', 20],
+  ])
+  m.set('기준일', '2025-01-06')
+  assert.deepEqual(table(), [['미', 8]])
+  assert.equal(m.view.find((v) => v.kind === 'list').value.length, 5)
+})
+
+test('Korean word boundaries disambiguate calendar references and pending deadlines', () => {
+  assert.deepEqual(quantities('이달'), [])
+  for (const text of ['두 달', '이 개월', '2달', '이달러'])
+    assert.equal(quantities(text)[0]?.value, 2, text)
+  const compare = designGoal(
+    '선수마다 완주 시간이 달라서 평균 시간이 제일 짧은 사람이 누구인지 알려줘'
+  )
+  assert.match(compare.outline, /by 사람 \| mean 시간_분 \| asc 시간_분/)
+  assert.doesNotMatch(compare.outline, /during/)
+  for (const prefix of ['이달', '이번 달'])
+    assert.match(
+      designGoal(prefix + '에 쓴 돈을 기록해서 총 지출을 알고 싶어').outline,
+      /during 날짜 month 기준일/
+    )
+  assert.match(
+    designGoal('유통기한을 적는데도 뭐부터 먹을지 구분이 잘 안 돼').outline,
+    /asc 소비기한 \| done/
+  )
 })
