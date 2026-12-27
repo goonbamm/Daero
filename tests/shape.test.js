@@ -88,3 +88,23 @@ test('shape and dimensional context resolve homophones without changing unrelate
   tank.set('분당_부피_L', 50)
   assert.ok(Math.abs(tank.read('소요_시간_분') - 40 * Math.PI) < 1e-7)
 })
+
+test('a conventional preview scale yields to an explicit scale', () => {
+  const partial = '평행사변형 색종이 한 장의 넓이는'
+  const proposal = plan(partial, [], undefined, true)[0]
+  assert.match(proposal.source, /밑변_cm/)
+  const revised = plan(partial + ' 몇 제곱밀리미터야?')[0]
+  assert.match(revised.source, /밑변_mm/)
+  assert.doesNotMatch(revised.source, /밑변_cm/)
+})
+
+test('a closed circuit shares its first and last point, with a positive spacing', () => {
+  const vm = createMachine(
+    source('원형 정원의 둘레에 일정한 간격으로 가로등을 놓으면 몇 개 필요해?')
+  )
+  assert.ok(vm.set('반지름', 3))
+  assert.ok(vm.set('배치_간격_m', 2))
+  assert.equal(vm.read('필요_수량_개'), 10)
+  assert.ok(vm.set('배치_간격_m', 0))
+  assert.ok(vm.view.some((v) => v.kind === 'alert' && v.enabled))
+})

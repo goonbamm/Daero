@@ -18,6 +18,7 @@ const eighth = '9b8dc31f914b3f73b7dd6c040680d6ebb174d9d1d7fd4bde9384473687ab5a24
 const ninth = 'e96021964c2467255ee10a8b12b841fd11a137295bfacaee0d32bb3a78852cc1'
 const tenth = '2a23384659f1611931aa7d491d89cfcf54401558e74a677638a93b84b6991772'
 const eleventh = '4966318f4a6169a4a2ea23acc3638c879841972f2b41edf23aeee2a00932f367'
+const twelfth = 'ac9cce41a837eed903e1ef3555db17e38fbbcb5da15f484bf77a70f894cb1007'
 const prior = ['newgear', 'archive', 'marathon', 'buddy', 'outing', 'booth']
 const everyday = {
   basic: ['newgear', 'studio', 'archive', 'marathon', 'buddy', 'bags', 'outing', 'booth'],
@@ -280,7 +281,7 @@ export function loadRuns(args = []) {
     .map((arg) => arg.replace(/\.json$/, ''))
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
   const dev = corpus(read('../goals/everyday.jsonl'))
-  const blind = corpus(read('holdout.jsonl'), sha?.slice(9) ?? eleventh)
+  const blind = corpus(read('holdout.jsonl'), sha?.slice(9) ?? twelfth)
   const runs = []
   let version
   for (const [set, names] of [
@@ -298,6 +299,7 @@ export function loadRuns(args = []) {
           [corpus(read('eighth.jsonl'), eighth), ['eighth-before', 'eighth-run9']],
           [corpus(read('ninth.jsonl'), ninth), ['ninth-before', 'ninth-run10']],
           [corpus(read('tenth.jsonl'), tenth), ['tenth-before', 'tenth-run11']],
+          [corpus(read('eleventh.jsonl'), eleventh), ['eleventh-before', 'eleventh-run12']],
         ]),
     [blind, ['blind-before', 'blind-after']],
   ]) {

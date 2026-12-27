@@ -28,10 +28,10 @@ const exclude =
 function dimensionalReading(text) {
   const words = text.replace(/\s/g, '')
   if (
-    !/사각|삼각|가경|육면|원형|원통|기둥|름모|른모|원뿔|밑변|사다리|경사|칸막이|지름|가로|넓이|면적|두께|평행사변|정삼각|반원|세로/.test(
+    !/사각|삼각|가경|육면|원형|원통|기둥|름모|른모|원뿔|밑변|사다리|경사|칸막이|지름|가로|넓이|면적|두께|[평병]행사변|정삼각|반원|세로/.test(
       words
     ) ||
-    !/미터|미타|센[티치트]|밀리|세로|새로|지름|[제재]곱|넓|면적|둘레|부피|경사|대각|높이|테두리|길이|단가|가격|비용|유량|시간당/.test(
+    !/미터|미타|센[티치트]|밀리|세로|새로|지름|[제재]곱|넓|면적|둘레|부피|경사|대각|높이|테두리|길이|단가|가격|비용|유량|시간당|분당|간격|밀도|질량|겉|사변형/.test(
       words
     )
   )
@@ -43,6 +43,17 @@ function dimensionalReading(text) {
     )
     .replace(/센트(?=\s*(?:로|라는|짜리|나|씩))/g, '센티')
     .replace(/미타/g, '미터')
+    .replace(/(몇|무게가|무게는)\s*[킬키]로(?!\s*(?:그램|그람|미터))/g, (match, head) =>
+      /제곱|무게|질량|밀도|중량|면적당|kg/i.test(words) ? head + ' 킬로그램' : match
+    )
+    .replace(/병행\s*사\s*변형/g, '평행사변형')
+    .replace(/(분당|시간당)\s*1\s*종\s*한/g, '$1 일정한')
+    .replace(/(분당|시간당|일정한)\s*면접/g, '$1 면적')
+    .replace(/(?:각뿔|각불|각뿌리|각풀|각뿔이)(?=\s*(?:모양|틀|의|에서|에|을|이|$))/g, '각뿔')
+    .replace(/각\s*물(?=\s*모양)/g, '각뿔')
+    .replace(/밀리\s*리\s*더/g, '밀리리터')
+    .replace(/들래(?=\s*(?:미터|단위|간격|가|에))/g, '둘레')
+    .replace(/몇\s*째\s*옵(?=\s*센티)/g, '몇 제곱')
     .replace(/(?:겉|건)\s*(?:널비|너비|넓비|돌비|넓이)/g, '겉넓이')
     .replace(/넓비|널비|널이|넒이|너비(?=\s*가\s*몇\s*제곱)/g, '넓이')
     .replace(/가루(?=\s*(?:가|랑|와|는|를|길이|세로|새로))/g, '가로')
@@ -75,7 +86,18 @@ function infer(text, evidence = text, interim = false) {
       )
     ) {
       const measurement = dimensionalReading(text)
-      const spatial = inferPartition(measurement) ?? inferGeometry(measurement)
+      // Early previews of small physical objects use the conventional
+      // centimetre scale until an explicit unit is heard. A correction
+      // to another scale invalidates the preview's labelled quantities.
+      const centimetres =
+        interim &&
+        /색종이|스티커|명함|라벨|리본핀|단추|필통|음료수?\s*캔|종이컵|장난감|모형|포장지|액세서리|연필|나무토막|손목|팔찌/.test(
+          text
+        ) &&
+        !/센[티치]|미터|밀리|[cm]m|리터|인치|mm|제곱미|당|가격|단가/i.test(measurement)
+      const spatial =
+        inferPartition(measurement) ??
+        inferGeometry(centimetres ? measurement + ' 센티' : measurement)
       if (!spatial) {
         const activity = inferActivity(text)
         if (activity) return activity
