@@ -73,7 +73,7 @@ export function series({ flags, numbers, ko, bindings }) {
   line('let total = round(' + (both && !unit ? start + '+' : '') + 'sum(samples),8)')
   if (bound) line('let gap = round(' + cap + '-total,8)')
   const enough = ['len(entries)<256']
-  if (!unit && !track) enough.push(step + '>0')
+  if (!unit && (!track || has('duration'))) enough.push(step + '>0')
   if (bound) enough.push(cap + '>0')
   const record = (value) =>
     'entries = append(entries,' +

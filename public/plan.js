@@ -185,6 +185,10 @@ export function ready(input, next, previous = [], recipes = presets) {
     const proposal = proposalFor(next)
     if (proposal) {
       if (!questionReady(text, proposal.features)) return false
+      // An area difference can contain 빼 (“subtract”) without referring to
+      // deletion of a control. Keep actual removal commands confirmation-only.
+      if (proposal.features.includes('geometry:difference') && !/삭제|없애|지워|제거/.test(text))
+        return true
       // A generic log or an isolated object often becomes a more
       // specific operation in the next few syllables.
       const simple = proposal.features.every(

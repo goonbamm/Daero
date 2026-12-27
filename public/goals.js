@@ -7,6 +7,11 @@ import { measure } from './measures.js'
 import { unitFacts } from './units.js'
 import { question } from './questions.js'
 import { isProgram } from './program.js'
+import { inferGeometry } from './geometry.js'
+import { inferActivity } from './activity.js'
+import { inferMotion } from './motion.js'
+import { inferIntensity } from './intensity.js'
+import { inferArithmetic } from './arithmetic.js'
 
 // Leave code, explicit unsupported instructions and effects out of the
 // statistical path. The VM itself never has device or network capabilities.
@@ -17,6 +22,26 @@ const exclude =
 // never presented as calibrated probabilities.
 function infer(text, evidence = text, interim = false) {
   if (text === evidence) {
+    // Direct measurements are independent of the nouns in the request.
+    // Prefer a complete, unit-bearing path to a generic intent such as log.
+    if (/[가-힣]/.test(text) && !/별로|어느|정렬|순위|삭제|지워|취소|하지마/.test(text)) {
+      const activity = inferActivity(text)
+      if (activity) return activity
+      const solution =
+        inferGeometry(text) ?? inferMotion(text) ?? inferIntensity(text) ?? inferArithmetic(text)
+      if (solution)
+        return {
+          ...solution,
+          options: {
+            text,
+            ko: true,
+            numbers: [],
+            bindings: new Set(),
+            flags: new Set(solution.cues),
+            equations: new Map(),
+          },
+        }
+    }
     const analysis = question(text, interim)
     if (analysis) return analysis
   }
