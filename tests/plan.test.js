@@ -165,3 +165,21 @@ test('a bill split can read a tracker total without copying user data', () => {
   assert.deepEqual(plan('여행 가계부')[1], { type: 'split', amount: { sum: '금액' }, people: 4 })
   assert.equal(plan('합계 2명 정산', plan('구매 장부: 세금(원), 매출(원)')), null)
 })
+
+test('spoken numbers reject malformed groups and unresolved party sizes', () => {
+  assert.equal(plan('change the number two five people', [split]), null)
+  assert.equal(plan('split twenty thousand one among for friends'), null)
+  assert.equal(plan('split ten thousand between'), null)
+  assert.equal(plan('counter for five seven reps'), null)
+  assert.equal(plan('timer for three point five minutes'), null)
+  assert.equal(plan('timer for two hundred hundred seconds'), null)
+  assert.equal(plan('timer for one hundred and thirty-five seconds')[0].seconds, 135)
+  assert.equal(
+    plan('split two hundred and fifty thousand won between five people')[0].amount,
+    250000
+  )
+  assert.equal(plan('counter for twenty-one reps')[0].goal, 21)
+  assert.equal(plan('타이머 열다섯 분')[0].seconds, 900)
+  assert.equal(plan('서른 두 명 정산')[0].people, 32)
+  assert.equal(plan('스무 개 카운터')[0].goal, 20)
+})

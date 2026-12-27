@@ -46,7 +46,12 @@ test('never count a wrong final app as a fast response and charge negative previ
   assert.equal(bad.match, false)
   assert.equal(bad.relativeMs, null)
   assert.equal(bad.revisions, 1)
-  assert.equal(summarize([bad, negative]).negativeFalseAccepts, 1)
+  const wrong = replay({ ...trace, events: [[20, '20분 타이머']] }, 'guarded')
+  const counts = summarize([bad, negative, wrong])
+  assert.equal(counts.negativeFalseAccepts, 1)
+  assert.equal(counts.declined, 1)
+  assert.equal(counts.wrongFinal, 1)
+  assert.equal(counts.solved + counts.declined + counts.wrongFinal, counts.positive)
   assert.equal(median([null, 0, 10]), 5)
 })
 test('edits must reach the changed control and retain old controls', () => {

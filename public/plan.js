@@ -21,16 +21,22 @@ const append = /추가|붙여|도\s*(?:만들|보여|넣어|띄워)|옆에|\b(?:
 const remove = /빼|제거|삭제|없애|지워|\b(?:remove|delete|close)\b/i
 const edit = /바꿔|바꾸|바꿨|변경|수정|조정|\b(?:change|update|set)\b/i
 
-const nativeNumbers = ['영', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열']
+const nativeNumbers = ['영', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉']
+const nativeTens = ['열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔']
 const units = { 십: 10, 백: 100, 천: 1000, 만: 10000 }
 const numeral =
-  /[\d영일이삼사오육칠팔구십백천만]+(?:\.\d+[만천백십]?)?|열?[한두세네]|다섯|여섯|일곱|여덟|아홉|열/
+  /[\d영일이삼사오육칠팔구십백천만]+(?:\.\d+[만천백십]?)?|(?:열|스물|서른|마흔|쉰|예순|일흔|여든|아흔)(?:\s*(?:[한두세네]|다섯|여섯|일곱|여덟|아홉))?|스무|[한두세네]|다섯|여섯|일곱|여덟|아홉/
 const valueBefore = (suffix) => new RegExp(`(${numeral.source})[-\\s]*(?:${suffix.source})`, 'i')
 
 function number(value) {
   if (!value) return undefined
   if (nativeNumbers.includes(value)) return nativeNumbers.indexOf(value)
-  if (value.startsWith('열')) return 10 + nativeNumbers.indexOf(value.slice(1))
+  if (value === '스무') return 20
+  const tens = nativeTens.findIndex((word) => value.startsWith(word))
+  if (tens >= 0) {
+    const ones = value.slice(nativeTens[tens].length).trim()
+    return 10 * (tens + 1) + (ones ? nativeNumbers.indexOf(ones) : 0)
+  }
   let result = 0,
     group = 0,
     digit
@@ -176,6 +182,7 @@ export function ready(input, next, previous = []) {
   const existing = next.every((s) => previous.some((old) => old.type === s.type))
   if (existing && next.length < previous.length) return false
   const numeric = numericText(text.replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, ''))
+  if (numeric === null) return false
   return next.every((spec) => {
     const before = previous.find((s) => s.type === spec.type)
     if (before && JSON.stringify(before) === JSON.stringify(spec)) return true
@@ -233,11 +240,16 @@ export function plan(input, previous = [], recipes = presets) {
     .sort((a, b) => a.match.index - b.match.index)
 
   const numeric = numericText(text)
+  if (numeric === null) return null
   const time = durations(numeric)
   const people = number(
     numeric.match(party)?.[1] ?? numeric.match(/(?:between|among)\s+(\d+)\b/i)?.[1]
   )
   const money = numeric.match(price)?.[1] ?? numeric.match(/(?:₩|krw\s*|split\s+)(\d+)/i)?.[1]
+  // If the speaker explicitly starts a party size, do not guess a default
+  // while the recognizer is still revising or has produced a homophone.
+  if (people === undefined && intents.split.test(text) && /\b(?:between|among)\b/i.test(text))
+    return null
   const amount = number(money)
   const target = number(numeric.match(count)?.[1] ?? numeric.match(goal)?.[1])
   const old = (type) => previous.find((spec) => spec.type === type)

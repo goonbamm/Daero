@@ -61,20 +61,20 @@ turn.commit('ten minute timer and notes')   // preserve the timer, add a notepad
 // Call destroy() when unmounting.
 ```
 
-Use `createSession` from `realtime-genapp` for a headless integration. Supply full replacement hypotheses, including corrections. Callbacks from superseded turns return `null`. The [SDK guide](docs/sdk.md) covers streaming, custom planners, the record grammar and the state boundary.
+Use `createSession` from `realtime-genapp` for a [headless integration](examples/headless.js). Supply full replacement hypotheses, including corrections. Callbacks from superseded turns return `null`. The [SDK guide](docs/sdk.md) covers streaming, custom planners, the record grammar and the state boundary.
 
 ## What did we learn?
 
-We replayed identical incremental transcripts under four policies. In a second set of **52 synthetic speech traces** with 40 app requests and 12 distractors, every policy solved 32 requests and rejected all 12 distractors. Applying a few intent and argument checks before displaying a guess cut total incorrect preview exposure from **14.64 to 6.96 seconds**. It gave up one successful pre-speech-end preview.
+We replayed identical incremental transcripts under four policies. In a second set of **52 synthetic speech traces** with 40 app requests and 12 distractors, every policy solved 31 requests, declined nine and rejected all 12 distractors. Applying a few intent and argument checks before displaying a guess cut total incorrect preview exposure from **11.76 to 6.00 seconds**. Both policies produced 22 stable previews before speech ended.
 
 | Preview policy | Correct before speech ended, out of 40 requests | Traces with incorrect previews, out of 52 | Median lead over waiting for the final transcript¹ |
 | --- | ---: | ---: | ---: |
 | Final only | 0 | 0 | 0 ms |
-| Every recognized guess | 23 | 12 | 1,440 ms |
-| Two distinct agreeing guesses | 13 | 9 | 720 ms |
-| Intent and argument checks | 22 | 7 | 1,221.5 ms |
+| Every recognized guess | 22 | 11 | 1,440 ms |
+| Two distinct agreeing guesses | 12 | 8 | 720 ms |
+| Intent and argument checks | 22 | 6 | 1,243 ms |
 
-¹ Among the 32 final exact matches. A lead uses audio timeline timestamps. It excludes device computation and screen painting. The first correct changed control must stay correct through the end. Eight missed requests remain in the table denominator. These are small synthetic experiments, with no human speech or user study. [Methods, raw traces and limitations](research/README.md).
+¹ Among the 31 final exact matches. A lead uses audio timeline timestamps. It excludes device computation and screen painting. The first correct changed control must stay correct through the end. Nine missed requests remain in the table denominator. We refined number parsing after inspecting failures. These are small synthetic experiments, with no human speech or user study. [Methods, raw traces and limitations](research/README.md).
 
 ## Develop and verify
 

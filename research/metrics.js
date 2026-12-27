@@ -74,6 +74,8 @@ export function summarize(rows) {
     exact: rows.filter((r) => r.match).length,
     positive: rows.filter((r) => !r.negative).length,
     solved: matched.length,
+    wrongFinal: rows.filter((r) => !r.negative && !r.match && !r.abstained).length,
+    declined: rows.filter((r) => !r.negative && r.abstained).length,
     negativeFalseAccepts: rows.filter((r) => r.negative && !r.match).length,
     beforeSpeechEnd: matched.filter((r) => r.relativeMs < 0).length,
     beforeFinal: matched.filter((r) => r.leadMs > 0).length,

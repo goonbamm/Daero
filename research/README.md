@@ -35,21 +35,25 @@ The [development set](voice/prompts.jsonl) has 16 paired scripts, 32 utterances,
 
 ### Results on the second set
 
-| Policy | Correct before speech end / 40 requests | Correct before final / 32 successes | Median lead vs final | Median relative to speech end | Any wrong preview / 52 | Sum of wrong intervals |
+| Policy | Correct before speech end / 40 requests | Correct before final / 31 successes | Median lead vs final | Median relative to speech end | Any wrong preview / 52 | Sum of wrong intervals |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Final | 0 | 0 | 0 ms | +1,022 ms | 0 | 0 ms |
-| Eager | 23 | 32 | 1,440 ms | −365.5 ms | 12 | 14,640 ms |
-| Confirmed | 13 | 23 | 720 ms | +310 ms | 9 | 7,920 ms |
-| Guarded | 22 | 31 | 1,221.5 ms | −218.5 ms | 7 | 6,960 ms |
+| Final | 0 | 0 | 0 ms | +1,025 ms | 0 | 0 ms |
+| Eager | 22 | 31 | 1,440 ms | −323 ms | 11 | 11,760 ms |
+| Confirmed | 12 | 22 | 720 ms | +324 ms | 8 | 6,480 ms |
+| Guarded | 22 | 31 | 1,243 ms | −253 ms | 6 | 6,000 ms |
 
-All policies produced the exact final app on 32/40 requests and declined all 12 distractors. The remaining eight requests count as misses. Guarded reduced cumulative wrong exposure by 52.5% compared to eager here. Waiting for two matching parses lost more early successes. [Full results by language and voice](results/validation-replay.json).
+All policies produced the exact final app on 31/40 requests and declined all 12 distractors. The remaining nine requests were declined and count as misses. Guarded reduced cumulative wrong exposure by 49.0% compared to eager here. Waiting for two matching parses lost more early successes. [Full results by language and voice](results/validation-replay.json).
 
 | Guarded | Final exact on requests | Before speech end | Median lead on successes | Wrong previews |
 | --- | ---: | ---: | ---: | ---: |
 | Korean | 16/20 | 14/20 | 1,440 ms | 4/26 |
-| English | 16/20 | 8/20 | 960 ms | 3/26 |
+| English | 15/20 | 8/20 | 960 ms | 2/26 |
 
-On the [development set](results/replay.json), 61/78 requests were exact, 17 were missed and one of 18 distractors was accepted. Guarded gave 49 early successes and 9,813 ms of wrong exposure across six traces. Eager gave 51 early successes and 34,341 ms of wrong exposure across 22 traces. The final transcript of `en-negative-negation-M1` was “do create a timer” for the spoken “Do not create a timer.” A recognition hypothesis cannot authorize an irreversible action.
+On the [development set](results/replay.json), 61/78 requests were exact, 13 produced a wrong app, four were declined and one of 18 distractors was accepted. Guarded gave 49 early successes and 9,813 ms of wrong exposure across six traces. Eager gave 51 early successes and 33,621 ms of wrong exposure across 22 traces. The final transcript of `en-negative-negation-M1` was “do create a timer” for the spoken “Do not create a timer.” A recognition hypothesis cannot authorize an irreversible action.
+
+### What changed after inspecting mistakes?
+
+In [the initial run](https://github.com/goonbamm/realtime-genapp/blob/076395e89ab3748b50ea19e5b679ea5df6fa56ff/research/results/validation-replay.json) the parser got 32/40 requests right, returned two wrong apps and declined six. It summed “two five people” to seven in `en-amend-M2` and supplied a default party size when Vosk recognized “among for friends” in `en-fare-F2` and `en-fare-M2`. One of these guessed values happened to match. We tightened cardinal grammar and declined unfinished party sizes. Both wrong results and one lucky match became abstentions. Guarded wrong exposure went from 6,960 to 6,000 ms. The updated scores describe behavior on known cases. A separate test with new speech is needed for generalization.
 
 ### Scoring
 
