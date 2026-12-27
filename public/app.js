@@ -11,6 +11,8 @@ import { describeQuery } from './query.js'
 import {
   changedSpokenFact,
   clippedQuestion,
+  competingDraft,
+  confirmsDraft,
   confirmsPrice,
   preferOutline,
 } from './outline-review.js'
@@ -734,9 +736,13 @@ $('#mic').onclick = () => {
         !rec.continuous &&
         !followUp &&
         session.state.phase === 'preview' &&
-        (questionFragment(input.value, session.state.design) ||
-          clippedQuestion(rec.lastHypothesis, input.value, session.state.design)) &&
-        performance.now() - (rec.lastCalculation ?? -Infinity) < 2200
+        ((performance.now() - (rec.lastCalculation ?? -Infinity) < 2200 &&
+          (questionFragment(input.value, session.state.design) ||
+            clippedQuestion(rec.lastHypothesis, input.value, session.state.design))) ||
+          (performance.now() - (rec.lastCalculation ?? -Infinity) < 3000 &&
+            competingDraft(rec.lastHypothesis, input.value, session.state.design, () =>
+              proposalFor(interimPlanner(input.value, saved.specs))
+            )))
       )
         return
       update(false, false, meter)
@@ -845,6 +851,13 @@ $('#mic').onclick = () => {
       const b = proposalFor(revised)
       if (!rec.continuous && !followUp) {
         if (primary && (a?.outline || b?.outline) && changedSpokenFact(first, second)) return false
+        if (
+          session.state.phase === 'preview' &&
+          confirmsDraft(rec.lastHypothesis, first, second, a, b, session.state.design)
+        ) {
+          rec.draftConfirmed = true
+          return true
+        }
         if (confirmsPrice(first, second, a, b, session.state.design)) return true
         if (preferOutline(first, second, a, b, evidence(b, false))) {
           rec.outlineChanged = true
@@ -910,7 +923,11 @@ $('#mic').onclick = () => {
 
 function warnAboutReview(rec) {
   if (request) return
-  if (rec.outlineChanged)
+  if (rec.draftConfirmed)
+    message(
+      '두 인식 결과 중 먼저 뜬 계산식과 일치하는 문장을 골랐어요. 입력값과 식을 확인해 주세요.'
+    )
+  else if (rec.outlineChanged)
     message('두 인식 결과 중 더 긴 문장으로 설계했어요. 입력 항목과 계산 방식을 확인해 주세요.')
   else if (rec.wordChanged)
     message(

@@ -191,6 +191,27 @@ try {
   await page.evaluate(() => mic.say('스마트워치가 실시간으로 심박수를 측정하면 좋겠어', true))
   assert.match(await page.textContent('#message'), /기기 센서.*이전 화면/)
   assert.equal(await width.inputValue(), '37')
+  // A competing partial is followed by a separate whole-utterance pass.
+  const phrase = '야시장에서 주스를 얼마나 팔아'
+  const revised = phrase + '야 참가비라도 건질까?'
+  const stale = phrase + ' 차례 수납 또 건질까'
+  await page.click('#mic')
+  await page.evaluate((s) => mic.say(s), phrase)
+  const entry = page.locator('#surface').getByLabel('고정비', { exact: true })
+  await entry.fill('912')
+  await page.evaluate((s) => mic.say(s), stale)
+  assert.equal(await entry.inputValue(), '912')
+  const confirm = (a, b) => page.evaluate(([a, b]) => mic.review(a, b), [a, b])
+  assert.equal(await confirm(stale, revised), true)
+  await page.evaluate((s) => mic.say(s, true), revised)
+  assert.equal(await entry.inputValue(), '912')
+  assert.match(await page.textContent('#message'), /계산식과 일치/)
+  // A final replacement without independent confirmation always wins.
+  await page.click('#mic')
+  await page.evaluate((s) => mic.say(s), phrase)
+  await page.evaluate((s) => mic.say(s, true), stale)
+  assert.equal(await entry.count(), 0)
+  assert.equal(await page.locator('#surface input[type=text]').count(), 1)
   assert.deepEqual(errors, [])
   console.log('Verified the live speech timing panel for early, model and silent turns')
 } finally {

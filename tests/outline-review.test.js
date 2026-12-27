@@ -1,8 +1,99 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { preferOutline, clippedQuestion, confirmsPrice } from '../public/outline-review.js'
+import {
+  preferOutline,
+  clippedQuestion,
+  confirmsPrice,
+  competingDraft,
+  confirmsDraft,
+} from '../public/outline-review.js'
 import { proposalFor } from '../public/schema.js'
 import { designGoal, plan } from '../public/index.js'
+
+test('a competing collection needs confirmation of the entire earlier calculation', () => {
+  const first = '야시장에서 주스를 얼마나 팔아'
+  const short = first + ' 차례'
+  const draft = short + ' 수납 또 건질까'
+  const final = first + '야 참가비라도 건질까?'
+  const shown = proposalFor(plan(first, [], undefined, true))
+  const interim = (text) => proposalFor(plan(text, [], undefined, true))
+  const primary = designGoal(draft),
+    verified = designGoal(final)
+  assert.ok(competingDraft(first, short, shown, () => interim(short)))
+  assert.ok(confirmsDraft(first, draft, final, primary, verified, shown))
+  assert.ok(!confirmsDraft(first, draft, final, primary, null, shown))
+  assert.ok(!confirmsDraft(first, draft, final, primary, verified, null))
+  assert.ok(!confirmsDraft(first, draft, final.replace('주스', '차'), primary, verified, shown))
+  assert.ok(
+    !confirmsDraft(first, draft, final.replace('건질까', '꿔야지'), primary, verified, shown)
+  )
+  assert.ok(
+    !confirmsDraft(
+      first,
+      draft,
+      final,
+      primary,
+      { ...verified, source: verified.source.replace('30', '90') },
+      shown
+    )
+  )
+  for (const s of [
+    ' 아니야',
+    ' 말고',
+    ' 10명',
+    ' 추가',
+    ' 바꿔 줘',
+    ' 7천 원',
+    ' 버튼',
+    ' 그리고 차례도 정해 줘',
+  ]) {
+    assert.ok(!competingDraft(first, short + s, shown, () => primary), s)
+    assert.ok(
+      !confirmsDraft(
+        first,
+        draft,
+        final.replace('건질까', s + ' 건질까'),
+        primary,
+        verified,
+        shown
+      ),
+      s
+    )
+  }
+})
+
+test('an unrelated formula, a stateful preview or an incomplete anchor cannot veto an update', () => {
+  const start = '아직 얼마나 달릴 수 있을까'
+  const later = start + ' 나중 차례'
+  const features = ['length=pace*hours']
+  const measured = {
+    source: 'app 남은 거리\nnum pace = 7\nnum hours = 2\nshow 거리 = pace*hours',
+    features,
+    score: 0.93,
+  }
+  const same = {
+    source: 'app 기록\ntext 이름 = ""\nbutton 비우기 => 이름=""',
+    features: ['write', ...features],
+  }
+  assert.ok(competingDraft(start, later, measured, () => same))
+  assert.ok(!competingDraft('얼마', '얼마 후에', measured, () => same))
+  assert.ok(
+    !competingDraft(start, later, measured, () => ({
+      ...same,
+      features: ['write', 'length=speed*duration'],
+    }))
+  )
+  assert.ok(
+    !competingDraft(
+      start,
+      later,
+      { ...measured, source: measured.source + '\nstate extra = 10' },
+      () => same
+    )
+  )
+  assert.ok(!competingDraft(start, later, measured, () => null))
+  assert.ok(!competingDraft(start, later, measured, () => measured))
+})
 
 test('accept a complete alternative with a compatible prefix and additional evidence', () => {
   const s = '오늘부터 며칠'

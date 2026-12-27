@@ -84,6 +84,12 @@ python examples/voice/test_server.py
 
 The low-latency Korean configuration uses two separate transducers from k2-fsa. Only the streaming one is required. `--review` adds full-utterance verification. `--early` allows bounded, speculative prefixes for single utterances. Audio stays in memory on the selected server for the turn. See [measurements and limitations](../../research/goals/README.md).
 
+### 인식 도중 계산식 유지
+
+먼저 계산기가 떴을 때 인식기가 단어를 더하면서 이름을 적는 목록으로 해석이 바뀌기도 합니다. 처음 문장과 수식의 근거가 모두 남고 새 수량이나 수정 지시가 없다면, 기존 계산기를 마지막으로 표시한 지 3초 이내의 중간 결과에 한해 그 화면을 유지합니다. 확정 문장은 항상 별도로 해석합니다.
+
+두 번째 인식기가 같은 앞부분과 어미를 읽고 초기값을 포함한 실행식 전체가 앞서 보인 계산기와 같으면, 그 인식 문장을 통째로 채택하고 선택 사실을 화면에 표시합니다. 한 문장 입력에서만 사용합니다. 문장 조각이나 값을 합치지 않습니다. 두 인식기가 함께 오인할 수도 있어요. [판정 코드](../../public/outline-review.js)와 [입력 보존 검사](../../tests/speech-meter.js)를 확인하세요.
+
 ### 한국어 끝소리 미리 읽기
 
 “어느 교실의 평균 습도가 가장 낮아?”에서 ‘낮’을 일찍 알아보려는 선택 기능입니다. 위에 명시한 스트리밍 Zipformer의 39프레임 입력과 32프레임 이동에 맞췄습니다. 메모리에 ONNX 세션을 추가해 CPU 사용량이 늘어납니다.

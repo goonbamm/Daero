@@ -42,6 +42,80 @@ export function changedSpokenFact(first, second) {
     numbers(first) !== numbers(second)
   )
 }
+
+// Sometimes the recognizer adds a noun that suggests a different *kind*
+// of app. The planner still detects every previous equation but proposes a
+// stateful collection without any numerical controls. Let a pure, reversible
+// calculation stay visible during that ambiguity. Always process the final
+// utterance independently. Do not match a topic, an app name or a formula.
+const calculationBody = (d) => d.source.slice(d.source.indexOf('\n'))
+const newRequest =
+  /(?:그리고|또한|이어서|동시에|추가|바꾸|해줘|해주|배정|정해|돌려|입력|누[르를]|버튼|목록|기록|정렬|필요없|하지마|아닐|그만|제외|새로|함께|각각|다음엔|다음으로)/
+
+export function competingDraft(anchor, draft, visible, resolve) {
+  if (
+    !anchor ||
+    !draft ||
+    anchor.length > 160 ||
+    draft.length > 200 ||
+    !visible?.source ||
+    visible.outline ||
+    visible.score < 0.75 ||
+    !visible.features.some((s) => s.includes('=')) ||
+    !/^num /m.test(visible.source) ||
+    !/^show /m.test(visible.source) ||
+    /^(?:state|button|text|date|time|check|slider|choice|draw|list|grid) /m.test(visible.source)
+  )
+    return false
+  const from = clean(anchor)
+  const to = clean(draft)
+  if (
+    !/^[가-힣]{8,}$/.test(from) ||
+    !to.startsWith(from) ||
+    to.length <= from.length ||
+    to.length - from.length > 20 ||
+    newRequest.test(to.slice(from.length)) ||
+    changedSpokenFact(anchor, draft)
+  )
+    return false
+  const other = resolve()
+  return !!(
+    other?.source &&
+    !other.outline &&
+    /^button /m.test(other.source) &&
+    !/^num /m.test(other.source) &&
+    other.features.includes('write') &&
+    visible.features.filter((s) => s.includes('=')).every((s) => other.features.includes(s))
+  )
+}
+
+// Selecting a different transcript needs independent confirmation. The
+// second recognizer must agree on the entire executable body including
+// every initial value. A pure program title may follow the new wording.
+export function confirmsDraft(anchor, first, second, a, b, visible) {
+  if (
+    !second ||
+    second.length > 200 ||
+    !b?.source ||
+    !visible?.source ||
+    !anchor ||
+    !first ||
+    b.score < 0.75 ||
+    calculationBody(b) !== calculationBody(visible) ||
+    !competingDraft(anchor, first, visible, () => a)
+  )
+    return false
+  const prefix = clean(anchor)
+  const left = clean(first),
+    right = clean(second)
+  return (
+    right.startsWith(prefix) &&
+    Math.min(left.length, right.length) >= prefix.length + 3 &&
+    left.slice(-2) === right.slice(-2) &&
+    !newRequest.test(right.slice(prefix.length)) &&
+    !changedSpokenFact(first, second)
+  )
+}
 // The streaming decoder can miss a commercial verb while a complete
 // alternative agrees with a reversible price preview. Take the whole
 // alternative only when it preserves the measurement, every field and
