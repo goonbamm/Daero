@@ -1,0 +1,127 @@
+{
+  "revision": "ba6218395df146db8ab94174786c2035478080f0",
+  "hash": "cd97e956172d3c60e66522746055cfbc60b69ae379477f175a78d8aaa6d56c56",
+  "rows": [
+    {
+      "id": "n01",
+      "result": null
+    },
+    {
+      "id": "n02",
+      "result": null
+    },
+    {
+      "id": "n03",
+      "result": null
+    },
+    {
+      "id": "n04",
+      "result": null
+    },
+    {
+      "id": "n05",
+      "result": null
+    },
+    {
+      "id": "n06",
+      "result": null
+    },
+    {
+      "id": "n07",
+      "result": [
+        {
+          "type": "counter",
+          "goal": 1
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 다음 수업 전에 꼭 끝내고 싶은 논문 초안 하나를 오늘 밤까지 써내려가고 싶어\nnum 목표 = 10\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표-total,8)\nbutton 기록 if len(entries)<256 && 수량>0 && 목표>0 => entries = append(entries,수량)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 누적 = total\nshow 남은 양 = max(0,gap)\nmeter 달성률 = 목표>0 ? clamp(total/목표,0,1) : 0\nalert gap<=0 && 목표>0 => \"목표에 도달했어요\"\nalert 목표<=0 => \"양수를 입력하세요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "result": null
+    },
+    {
+      "id": "n10",
+      "result": null
+    },
+    {
+      "id": "n11",
+      "result": [
+        {
+          "type": "counter",
+          "goal": 1
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "result": null
+    },
+    {
+      "id": "n13",
+      "result": null
+    },
+    {
+      "id": "n14",
+      "result": null
+    },
+    {
+      "id": "n15",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 씨를 심고 물을 주는 날마다 텃밭이 살아나는 걸 보고 그게 나에게 기분이…\nnum 목표 = 10\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표-total,8)\nbutton 기록 if len(entries)<256 && 수량>0 && 목표>0 => entries = append(entries,수량)\nshow 누적 = total\nshow 남은 양 = max(0,gap)\nmeter 달성률 = 목표>0 ? clamp(total/목표,0,1) : 0\nalert gap<=0 && 목표>0 => \"목표에 도달했어요\"\nalert 목표<=0 => \"양수를 입력하세요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "result": null
+    },
+    {
+      "id": "n17",
+      "result": null
+    },
+    {
+      "id": "n18",
+      "result": null
+    },
+    {
+      "id": "n19",
+      "result": null
+    },
+    {
+      "id": "n20",
+      "result": null
+    },
+    {
+      "id": "n21",
+      "result": null
+    },
+    {
+      "id": "n22",
+      "result": [
+        {
+          "type": "program",
+          "source": "app 그냥 조용히 앉아서 책을 읽고 싶다\nnum 목표 = 10\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표-total,8)\nbutton 기록 if len(entries)<256 && 수량>0 && 목표>0 => entries = append(entries,수량)\nshow 누적 = total\nshow 남은 양 = max(0,gap)\nmeter 달성률 = 목표>0 ? clamp(total/목표,0,1) : 0\nalert gap<=0 && 목표>0 => \"목표에 도달했어요\"\nalert 목표<=0 => \"양수를 입력하세요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ]
+    },
+    {
+      "id": "n23",
+      "result": null
+    },
+    {
+      "id": "n24",
+      "result": null
+    }
+  ]
+}
