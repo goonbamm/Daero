@@ -164,17 +164,28 @@ export function attributes(c, Relation) {
     /^(?:시간|날짜|이름|제목|관리자)$/.test(name)
   )
     return null
+  const sorting = clause.replace(/\s/g, '')
+  const rank = /순으로|순서|제일|가장|오름차순|내림차순|(?:높은|낮은|큰|작은|많은|적은)순/.test(
+    sorting
+  )
   // Prefer the established measured-unit and group-query paths if they
   // already bound this noun. Their labels carry units and specialized hints.
   if (
-    c.legacy.includes('groupBy') ||
-    has('score', 'duration', 'moneyUnit', 'weight', 'length', 'income', 'quantity', 'speed') ||
+    (c.legacy.includes('groupBy') && !/(?:높은|낮은|큰|작은)순으로/.test(sorting)) ||
+    has('score', 'duration', 'moneyUnit', 'length', 'income', 'speed') ||
+    (!rank && has('weight', 'quantity')) ||
     /금액|비용|가격|요금|지출|소득|급여|수입/.test(name)
   )
     return null
   r.field(name, '#')
   r.step('by', ...keys).step(reduction.get(counts[0]), name)
-  if (/순으로|순서|제일|가장|오름차순|내림차순/.test(raw))
-    r.step(/낮|작|적은|짧|오름/.test(raw) ? 'asc' : 'desc', name)
+  // Inspect the direction in the comparison clause. A syllable in
+  // the key (e.g. 작업실, 제작소) says nothing about numeric order.
+  if (rank) {
+    const ascending =
+      !/내림차순/.test(sorting) &&
+      /낮(?:은|아|았|게)|작(?:은|아|았|게)|적은|짧(?:은|아|았)|오름/.test(sorting)
+    r.step(ascending ? 'asc' : 'desc', name)
+  }
   return r
 }

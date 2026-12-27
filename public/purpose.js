@@ -5,6 +5,7 @@ import { collection } from './records.js'
 import { quantities } from './ground.js'
 import { isName } from './expr.js'
 import { projection } from './columns.js'
+import { readObjectives, objectiveProgram } from './objectives.js'
 import { attributes } from './attributes.js'
 import { bindAmounts } from './amounts.js'
 import { activity, calendarWindow, ungroundedTarget } from './activities.js'
@@ -1240,12 +1241,38 @@ export function purpose(text, interim, prior) {
     !/[가-힣]/.test(text) ||
     text.length < 4 ||
     text.length > 200 ||
-    /[=<>:;{}[\]#\\]|하지\s*말|말고|취소|연동|취소해|지워|삭제|바꾸라고|보내|전송|이메일|전해\s*줘|추천\s*검색|조회|구글|뉴스|검색|기온|현위치|실제\s*시간|환율|주식|복리|어디\s*있어\s*$|정확한\s*위치|무슨\s*뜻|번역|알려\s*주지|예측|확률|미분|표준편차|중앙값|가중|자동\s*인식|자동\s*결제/.test(
+    /[=<>:;{}[\]#\\]|하지\s*말|말고|취소|연동|취소해|지워|삭제|바꾸라고|보내|전송|이메일|전해\s*줘|추천\s*검색|조회|구글|뉴스|검색|기온|현위치|실제\s*시간|환율|주식|복리|어디\s*있어\s*$|정확한\s*위치|무슨\s*뜻|번역|알려\s*주지|예측(?!치(?:의|이|와|가|를|을|에서|에|로|\s|$))|확률|미분|표준편차|중앙값|가중|자동\s*인식|자동\s*결제/.test(
       text
     )
   )
     return null
   const c = analyze(text, interim, prior)
+  // Several stated preferences can conflict. Keep non-dominated
+  // alternatives unless the speaker specified a different rule.
+  if (!c.has('medicine') && !/의약|약물|복용|투약|처방|추천|자동/.test(c.raw)) {
+    const criteria = readObjectives(text)
+    if (criteria) {
+      const source = objectiveProgram(criteria)
+      if (source)
+        return {
+          lines: source.split('\n').slice(1),
+          confidence: 0.88,
+          options: {
+            text,
+            ko: true,
+            numbers: [],
+            bindings: new Set(),
+            equations: new Map(),
+            flags: new Set([
+              'purpose:frontier',
+              'compare',
+              'write',
+              ...criteria.map(({ name, higher }) => (higher ? 'max:' : 'min:') + name),
+            ]),
+          },
+        }
+    }
+  }
   if (!c.keys.length) return null
   const open =
     attributes(c, Relation) ??

@@ -38,3 +38,11 @@ node research/purpose/cross-capture.js 902e46a research/purpose/corpus "$OUT/cro
 node research/purpose/cross-capture.js ebe850a research/purpose/corpus "$OUT/cross-after.json"
 node research/purpose/cross-report.js research/purpose/corpus "$OUT"
 ```
+
+## 별도 개발 검사
+
+이후 [분류 항목과 정렬 방향](ranks.js)을 조합한 400건을 점검했다. 작업실이나 제작소에 든 ‘작’을 오름차순 지시로 읽고, 단위가 있는 측정 열을 수용량으로 읽는 문제가 있었다. `ebe850a`에서 378건이 통과했다. 비교 구절을 따로 해석하고 나서 같은 400건이 모두 통과했다. 요청마다 두 그룹에 세 값을 넣어 평균과 합계에서 순위가 뒤바뀌는지도 확인한다.
+
+`node research/purpose/attributes.js`는 생성 문장 3,000건의 항목과 자료형, 입력 두 번과 되돌리기를 검사한다. 소스는 1,000종이고 이름과 수치를 지우면 자료형 구조는 4종이다. 합성 문장을 많이 통과한 것만으로 그 수만큼 독립적인 앱을 만들었다고 볼 수 없다.
+
+[다중 조건 비교](../../public/objectives.js)는 우선순위나 가중치를 모를 때 가능한 후보를 남긴다. 다른 후보가 모든 사용 조건에서 같거나 앞서고, 한 조건이라도 더 좋을 경우에만 제외한다. 높고 낮음의 방향 28개 조합에 동점, 체크 해제, 삭제와 복구를 포함한 672개 결과표를 [별도의 직접 계산](../../tests/objectives.test.js)과 대조한다. 수치 조건 두 개에서 네 개, 후보 열 개까지다.
