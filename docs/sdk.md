@@ -58,7 +58,7 @@ const app = mount(document.querySelector('#app'), {
 const turn = app.session.begin()
 turn.preview('이십 분 타이머')
 turn.commit('이십 분 타이머와 메모장')
-// On teardown:
+// Use this on teardown.
 app.destroy()
 ```
 

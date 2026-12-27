@@ -42,7 +42,7 @@ window.GenletLocalSpeech = class {
           const { text, final } = packet
           if (typeof text !== 'string' || text.length > 2000 || typeof final !== 'boolean')
             return this.fail()
-          if (!text && final) return this.fail()
+          if (!text && final) return this.fail('no-speech')
           this.onresult?.({ results: [Object.assign([{ transcript: text }], { isFinal: final })] })
           if (final && !this.closed) {
             this.abort()

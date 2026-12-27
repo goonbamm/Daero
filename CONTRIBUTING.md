@@ -6,10 +6,12 @@ Contributions can start with one small case where the wrong screen appeared. Use
 
 - Use Node 22 or 24 and npm. Run `npm ci`, `npx playwright install chromium` and `npm run check`. To use your own Chromium set `CHROMIUM_PATH`. The default offline test loads the file bytes in a blank page. Set `TEST_FILE_URLS=1` to additionally exercise native file navigation instead.
 - Run `npm start` to try changes. No API key is needed. Use `npm run format` for source formatting.
-- For a new shortcut, edit [recipes.md](recipes.md), run `npm run recipes` and include the generated file. Run `npm run fixtures` to refresh the five lab examples if the research traces change.
+- For a new shortcut, edit [recipes.md](recipes.md), run `npm run recipes` and include the generated file. Run `npm run fixtures` to refresh the five lab examples and the 52 paired timelines if you intentionally replace the research traces.
 - A new widget needs a bounded definition, long and compact forms, a browser implementation, public types, examples and tests. Document state identity and cancellation. Never evaluate model code or grant a speculative widget authority to send data.
 - Add regression tests for final results and interim corrections. Compare with `npm run replay`. If the expected reports change, describe the trade-off before updating the checked-in snapshots with the documented research commands. Preserve past failures as fixtures.
 - Keep contributions under the MIT license. Include sources and licenses for any assets. Do not commit third-party model weights.
+
+Use `npm run report` to inspect the recorded experiments. Follow the [research guide](research/README.md) to repeat them. The optional [local speech service](examples/voice/README.md) has a separate Python test suite. Regenerate screenshots and the animated lab demo with `npm run capture` using Chromium, Korean fonts and FFmpeg.
 
 The download in the README is a checked-in snapshot. Maintainers can rebuild it with `npm run demo` (Node and Python 3). `npm run check:demo` compares the only file in the archive with a fresh build. Review source changes before regenerating it.
 

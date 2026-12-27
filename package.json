@@ -67,11 +67,12 @@
     "tokens": "node research/encoding.js",
     "types": "tsc --noEmit",
     "format": "prettier --write public scripts tests research examples *.js package.json",
-    "check:research": "node research/replay.js --check && node research/replay.js --validation --check && node research/encoding.js --check",
+    "report": "node research/check-runs.js && node research/voice/report.js && node research/model/report.js research/results/model.jsonl research/results/model-cached.jsonl",
+    "check:research": "node research/replay.js --check && node research/replay.js --validation --check && node research/encoding.js --check && npm run report",
     "check:data": "node scripts/recipes.js --check && node scripts/fixtures.js --check",
     "test:browser": "node tests/browser.js",
     "check": "npm test && npm run types && npm run check:data && npm run check:research && npm run build && npm run test:browser",
-    "capture": "node scripts/capture.js"
+    "capture": "node scripts/capture.js && node scripts/ledger.js"
   },
   "devDependencies": {
     "axe-core": "4.11.0",

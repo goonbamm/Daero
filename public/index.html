@@ -70,12 +70,14 @@
         <span>Vosk · 합성 음성 전사</span>
       </div>
       <h1>음성 실험실</h1>
-      <p class="explain">
-        같은 문장을 듣고 어느 시점에 앱을 보여 줄지 비교해 보세요.<br />인식된 텍스트를 원래 시각에
-        맞춰 재생합니다. 소리는 나지 않아요.
-      </p>
+      <p id="explain" class="explain"></p>
       <div class="console">
-        <div class="lab-row">
+        <div class="lab-row choose">
+          <select id="timing" aria-label="실험 자료">
+            <option value="examples">대표 예시 · 5개</option>
+            <option value="audio">음성 시각 · 52개</option>
+            <option value="browser">브라우저 실측 · 52개</option>
+          </select>
           <select id="scenario" aria-label="실험 문장"></select>
           <select id="speed" aria-label="재생 속도">
             <option value="0.5">0.5×</option>

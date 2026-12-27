@@ -8,6 +8,8 @@ import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { join } from 'node:path'
 import axe from 'axe-core'
+import paired from '../public/validation.js'
+import { replay } from '../research/metrics.js'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 const server = createApp({
@@ -148,6 +150,38 @@ try {
   await page.selectOption('#scenario', '4')
   await seek(3520)
   assert.match(await page.textContent('#lab-note'), /못했습니다/)
+  // Match the lab's final verdict to the research scorer on every paired timeline.
+  await page.selectOption('#policy', 'guarded')
+  for (const timing of ['audio', 'browser']) {
+    await page.selectOption('#timing', timing)
+    const verdicts = await page.evaluate(() => {
+      const scenario = document.getElementById('scenario')
+      const slider = document.getElementById('seek')
+      return [...scenario.options].map((option) => {
+        scenario.value = option.value
+        scenario.dispatchEvent(new Event('change'))
+        slider.value = slider.max
+        slider.dispatchEvent(new Event('input'))
+        return ['a', 'b'].map((id) => document.getElementById(id + '-phase').className === 'ok')
+      })
+    })
+    assert.equal(verdicts.length, 52)
+    for (const [i, trace] of paired.entries()) {
+      const { match } = replay({ ...trace, ...trace[timing] }, 'guarded')
+      assert.deepEqual(verdicts[i], [match, match], trace.id + ' ' + timing)
+    }
+  }
+  await page.selectOption('#scenario', '14')
+  await seek(0)
+  assert.equal(await page.locator('#a-view .split').count(), 1)
+  await seek(100000)
+  for (const width of [320, 390, 768, 1366]) {
+    await page.setViewportSize({ width, height: 820 })
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  }
+  await page.selectOption('#timing', 'audio')
+  assert.equal(await page.inputValue('#scenario'), '14')
+  await page.selectOption('#timing', 'examples')
   await page.click('#back')
   assert.equal(await page.inputValue('textarea'), 'PRIVATE_VALUE')
   assert.match(await page.textContent('.calculator output'), /13,000/)

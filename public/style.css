@@ -920,3 +920,28 @@ nav button:hover,
 #body .recipe-error:empty {
   margin-bottom: 16px;
 }
+
+#lab .choose {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+#lab .choose select {
+  max-width: 100%;
+  min-width: 0;
+  justify-self: start;
+  text-overflow: ellipsis;
+}
+#lab #explain {
+  max-width: 660px;
+  margin-inline: auto;
+}
+@media (max-width: 640px) {
+  #lab .choose {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  #scenario {
+    grid-area: 2 / 1 / 3 / -1;
+    width: 100%;
+  }
+}

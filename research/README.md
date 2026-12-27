@@ -2,7 +2,7 @@
 
 [한국어 요약](../docs/design.md) · [Run the playground](../README.md) · [Browser benchmark](../benchmark.js)
 
-A good preview should become useful early, stay correct during revisions and preserve work. Test these separately. The speech experiment measures **opportunity on an audio timeline**. The browser benchmark measures **elapsed time after a text event**. Neither includes the other.
+A good preview should become useful early, stay correct during revisions and preserve work. Test these separately. We separate **opportunity on an audio timeline**, **real-time browser speech processing** and **elapsed time after a text event**. The model study isolates text generation.
 
 ## Reproduce the results
 
@@ -13,10 +13,11 @@ npm run replay
 node research/replay.js --validation --detail
 npm ci
 npm run tokens
+npm run report               # inspect archived CPU and browser runs
 npm run check:research
 ```
 
-The check compares reports computed by the current source against committed JSON. To make an intentional change, inspect results before passing `--write` to the relevant script. Keep any performance claim attached to a commit and a set of fixtures.
+The check compares deterministic reports computed by the current source against committed JSON and checks the consistency of recorded measurements. It does not rerun inference or regenerate wall-clock data. To make an intentional change, inspect results before passing `--write` to the relevant script. Keep any performance claim attached to a commit and a set of fixtures.
 
 ## Experiment 1 · revisable speech
 
@@ -93,11 +94,50 @@ python research/voice/run.py --models ../models --validation > /tmp/genlet-valid
 | o200k_base | 482 | 302 | 381 | 242 | 401 / 358 |
 | cl100k_base | 510 | 325 | 407 | 263 | 405 / 363 |
 
-On o200k_base the reference outputs used 37.3% fewer tokens. System counts are for one prompt, without chat framing. The output columns sum reference strings across apps. [Raw counts](results/encoding.json). Different tokenizers, model errors, retries, prefill and decoding rate all influence elapsed time.
+On o200k_base the reference outputs used 37.3% fewer tokens. The counts use the default record values. Parameterized names that share a default app are counted once. System counts are for one prompt, without chat framing. The output columns sum reference strings across apps. [Raw counts](results/encoding.json). Different tokenizers, model errors, retries, prefill and decoding rate all influence elapsed time.
+
+## Experiment 3 · the cost of reading the instructions
+
+We tested the same 26 clean app requests in both output formats, with and without a precomputed system prompt. This is **104 scored local generations** on Qwen3 0.6B Q8_0 with four CPU threads. The two warm contexts reused 431 and 389 system tokens, respectively. All times are medians. [Protocol, pinned model and commands](model/README.md) · [Uncached scores](results/model.jsonl) · [Cached scores](results/model-cached.jsonl)
+
+| Qwen condition | First text | Completion | Valid / 26 | Exact / 26 | First record on four shared successes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Objects, reset each prompt | 11.79 s | 17.98 s | 14 | 5 | 15.92 s |
+| Tuples, reset each prompt | 10.94 s | 27.55 s | 7 | 4 | 13.74 s |
+| Objects, cached prefix | 1.64 s | 7.92 s | 14 | 5 | 6.13 s |
+| Tuples, cached prefix | 1.61 s | 24.55 s | 7 | 4 | 4.59 s |
+
+The first two timing columns include failed generations. Only four prompts were correct in every condition. They are the Korean and English timer-with-break and water-counter prompts. Both happen to request the sample numeric values in the model instructions. On this narrow intersection the compact record arrived earlier. Across all 26 prompts the tuple format produced fewer valid outputs and took longer to finish. One tuple output in each pass reached the generation limit. Exact equality is strict about order and labels, but even basic schema adherence was weak.
+
+This is a practical reason to serve common requests locally and make model planning opt-in. Precomputing the system prefix affected first output much more than removing field names in this setup. It does not solve semantic extraction. Different models and constrained decoding could change the result. Some trials shared the CPU with browser and audio tests. These measurements are exploratory and exclude model loading, initial cache creation, network transport and browser work.
+
+## Experiment 4 · from audio to browser controls
+
+We played the five illustrative synthetic WAVs through the on-device [voice adapter](../examples/voice/README.md) with a Web Audio stream substituted for the microphone. A Playwright action landed before recognition finished in 5/5 trials and before the audio ended in 2/5. All five actions survived the final update. Median click lead relative to the final callback was 1,325 ms. These deliberately chosen examples illustrate interaction. A separate run under heavy CPU load missed one full composition and delivered no clicks before speech end. [Methods and raw click results](voice/README.md).
+
+We then repeated the complete **52-case second set** through the actual Chromium audio pipeline without concurrent model generation. In this pass the test checked the enabled controls and read layout after every transcript event. The timing includes audio playback, loopback transport, Vosk processing and DOM work. It excludes human reaction, permission dialogs, physical audio capture, network model calls and the time before playback. [Raw observations](results/validation-live.json).
+
+| Guarded timing | Requests solved | Correct before speech end | Correct before recognition ended | Wrong final / declined requests | Median lead on successes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Audio timeline, all | 31/40 | 22/40 | 31/31 | 0 / 9 | 1,243 ms |
+| Browser, all | 29/40 | 8/40 | 29/29 | 2 / 9 | 837 ms |
+| Browser, Korean | 14/20 | 2/20 | 14/14 | 2 / 4 | 630 ms |
+| Browser, English | 15/20 | 6/20 | 15/15 | 0 / 5 | 914 ms |
+
+The difference between timing modes includes changes in **what was recognized**. 12 of 52 final transcripts differed. Web Audio framing and scheduling can change Vosk's results. 22 browser trials used the defined manual stop at 1,280 ms after audio ended. This stopping rule affects the measured lead. All 12 distractors were declined. The six traces with wrong previews totaled 5,634 ms. The median setup was 255.5 ms before signal playback, with both the application and Vosk model already loaded.
+
+The Korean request for 40 minutes of work and ten minutes of rest illustrates two failure modes. In one browser trial, the decoder omitted a break duration and the default was wrong. In another, the recognizer transcribed 40 as four. Values need to be visible and easy to correct. Decisions about exposing a preliminary tool should account for the cost of being wrong.
 
 ## Browser timing
 
-With Playwright Chromium installed, use `npm run bench` or set `CHROMIUM_PATH`. [The benchmark](../benchmark.js) warms up on 14 events and cycles through seven requests 20 more times. It checks for an enabled control with a nonzero layout width after an input event. It separately records time until the second animation frame. A frame callback approximates when the change may be visible. The renderer cache is warm. No download, speech recognition or model is timed here.
+With Playwright Chromium installed, use `npm run bench` or set `CHROMIUM_PATH`. [The benchmark](../benchmark.js) runs two conditions. For each, it warms up on 14 events and cycles through seven requests 20 more times. It checks for an enabled control with nonzero layout width after a text input. It separately records the second animation frame as a proxy for visible output. Percentiles use nearest rank.
+
+| Condition | Enabled + layout p50 / p95 | Second frame p50 / p95 |
+| --- | ---: | ---: |
+| Playground input event, reusable widgets | 5.0 / 8.2 ms | 33.3 / 36.3 ms |
+| SDK mount and commit with a new renderer | 4.1 / 6.9 ms | 33.0 / 35.5 ms |
+
+[All 280 samples](results/browser.json) are from one headless Chromium 156 run on Linux x64 with Node 24.22.3 and four available CPU threads. The two paths do different work. The playground also updates examples and follow-up actions. Both have loaded the modules and assets. No initial download, speech recognition, model response or human reaction time is measured. Write a new local report with `npm run bench -- --write`.
 
 ## Related work
 

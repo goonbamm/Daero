@@ -29,14 +29,14 @@ Open [the playground](http://127.0.0.1:3000) or go straight to the [speech repla
 3. Try `remove timer` and press Escape before committing. Your last committed composition returns.
 4. Open **명세 → HTML 저장** to take the current app with you. The file includes the initial specification, styles and controls. It excludes data entered into the controls. Its viewer works offline.
 
-The lab replays timestamped recognition events from **machine-generated speech** without playing audio or requiring a microphone. Move the slider, compare policies and click the controls during playback. The last example shows a real recognition failure.
+The lab replays timestamped recognition events from **machine-generated speech** without playing audio or requiring a microphone. Move the slider, compare policies and click the controls during playback. The fifth example shows a recognition failure. **음성 시각** and **브라우저 실측** switch between two recordings of the same 52 cases. You can inspect recognition mistakes, edits and negated requests.
 
 ### Compose an app
 
 | Request | What it builds |
 | --- | --- |
 | `독서 모드` or `reading mode` | A 20-minute timer and a notepad. Try `read for 45 minutes` to set a different duration |
-| `여행 가계부` or `travel budget` | A trip ledger with a live total shared by a bill splitter. Try `travel budget for six people` |
+| `여행 가계부` or `travel budget` | A [trip ledger](docs/media/ledger.jpg) with a live total shared by a bill splitter. Try `travel budget for six people` |
 | `주문 계산기: 단가 4500원 × 수량 12개 - 쿠폰 500원` | Three editable numbers and a computed order total |
 | `Cost calculator: Price 45 * Qty 3 * (1 - Discount 10%)` | An editable calculator with operator precedence and percentages |
 | `Run tracker: Date, Route, Distance(km), Time(min)` | A custom form and table with numeric column totals |
@@ -75,7 +75,13 @@ Use `createSession` from `realtime-genapp` for a [headless integration](examples
 
 ## What did we learn?
 
-We replayed identical incremental transcripts under four policies. In a second set of **52 synthetic speech traces** with 40 app requests and 12 distractors, every policy solved 31 requests, declined nine and rejected all 12 distractors. Applying a few intent and argument checks before displaying a guess cut total incorrect preview exposure from **11.76 to 6.00 seconds**. Both policies produced 22 stable previews before speech ended.
+**Measuring actual audio processing changes the answer.** We fed 52 synthetic utterances through a Chromium MediaStream, a local Vosk recognizer and the UI. Of 40 app requests the final result was exact for 29, wrong for two timer settings and declined for nine. All 12 distractors were declined. The first requested change was ready before final recognition on all 29 successes, with a **median lead of 837 ms**. Only eight were ready before speech ended.
+
+In five separate, illustrative trials Playwright actually clicked a generated control before the final recognition callback. All five actions survived the update. The larger sample measured enabled controls. Neither experiment used human microphone recordings. [Raw timing and reproduction](research/voice/README.md).
+
+### How much earlier could a preview appear on the audio timeline?
+
+We decoded the same 52 utterances offline and replayed each transcript under four policies using timestamps from the audio. All four policies solved 31 of 40 requests, declined nine and rejected all 12 distractors. Applying a few intent and argument checks before displaying a guess cut total incorrect preview exposure from **11.76 to 6.00 seconds**. Immediate display and intent checks each produced 22 stable previews before speech ended.
 
 | Preview policy | Correct before speech ended, out of 40 requests | Traces with incorrect previews, out of 52 | Median lead over waiting for the final transcript¹ |
 | --- | ---: | ---: | ---: |
@@ -86,6 +92,10 @@ We replayed identical incremental transcripts under four policies. In a second s
 
 ¹ Among the 31 final exact matches. A lead uses audio timeline timestamps. It excludes device computation and screen painting. The first correct changed control must stay correct through the end. Nine missed requests remain in the table denominator. We refined number parsing after inspecting failures. These are small synthetic experiments, with no human speech or user study. [Methods, raw traces and limitations](research/README.md).
 
+### Is a shorter language enough?
+
+Across 24 reference apps the compact representation reduced o200k_base output tokens from 482 to 302. In [104 local model trials](research/model/README.md), Qwen3 0.6B on CPU matched only 5/26 targets as objects and 4/26 as tuples. Reusing the fixed system prefix reduced median time to first text for objects from 11.79 s to 1.64 s in this environment. The exact-match counts stayed the same. That is why Genlet's default path uses local rules, with optional model streaming for experimentation.
+
 ## Develop and verify
 
 ```sh
@@ -93,7 +103,8 @@ npm test                     # Node tests only
 npm ci
 npx playwright install chromium
 npm run check                # tests, types, fixtures, replay, token counts, build, browser checks
-npm run bench                # warm DOM and animation-frame timing
+npm run report               # inspect recorded browser and local model results
+npm run bench                # DOM and animation-frame timing, no speech or inference
 npm run build                # portable playground at dist/index.html
 npm run check:demo           # verify the GitHub ZIP with Python 3
 ```

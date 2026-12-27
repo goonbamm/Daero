@@ -1,5 +1,6 @@
 import { isDeepStrictEqual as same } from 'node:util'
 import { createSession, valid } from '../public/index.js'
+import { createJudge } from '../public/judge.js'
 
 export const policies = ['final', 'eager', 'confirmed', 'guarded']
 
@@ -15,8 +16,7 @@ export function replay({ events, target, initial = [], speechEnd }, policy) {
   const session = createSession({ initial, policy })
   const turn = session.begin()
   const contains = (list, spec) => list.some((s) => same(s, spec))
-  const firstChange = target?.find((spec) => !contains(initial, spec))
-  const retained = target?.filter((spec) => contains(initial, spec)) || []
+  const judge = createJudge(initial, target)
   const end = events.at(-1)[0]
   let stable = null
   let wrongMs = 0
@@ -29,18 +29,9 @@ export function replay({ events, target, initial = [], speechEnd }, policy) {
     }
     const final = i === events.length - 1
     const { visible } = final ? turn.commit(text) : turn.preview(text)
-    const candidate = !same(visible, initial)
-    // A correct subset of the requested app can already be useful. Dropping
-    // a retained tool or showing a wrong value is charged until the next event.
-    const wrong =
-      candidate &&
-      (target === null ||
-        visible.some((s) => !contains(target, s)) ||
-        retained.some((s) => !contains(visible, s)))
+    const { wrong, actionable } = judge(visible)
     if (!final && wrong) wrongMs += events[i + 1][0] - at
     if (!same(last, initial) && last.some((s) => !contains(visible, s))) revisions++
-    const actionable =
-      target && !wrong && (firstChange ? contains(visible, firstChange) : same(visible, target))
     if (!actionable) stable = null
     else if (stable === null) stable = at
     last = visible

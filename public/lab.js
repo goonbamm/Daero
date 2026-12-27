@@ -1,6 +1,8 @@
 import { mount } from './browser.js'
 import { icon } from './icons.js'
 import traces from './traces.js'
+import measured from './validation.js'
+import { createJudge } from './judge.js'
 
 const times = (n) => (n / 1000).toFixed(2) + '초'
 
@@ -8,7 +10,8 @@ const times = (n) => (n / 1000).toFixed(2) + '초'
 // to annotate the display; they are never passed to the planner.
 export function createLab() {
   const $ = (s) => document.getElementById(s)
-  const scenario = $('scenario'),
+  const timing = $('timing'),
+    scenario = $('scenario'),
     policy = $('policy'),
     run = $('run'),
     seek = $('seek')
@@ -19,7 +22,29 @@ export function createLab() {
     '말을 고칠 때',
     '인식이 틀린 경우',
   ]
-  titles.forEach((title, i) => scenario.add(new Option(title, i)))
+  const explanations = {
+    examples:
+      '중간 전사를 활용할 때와 최종 인식을 기다릴 때를 비교해 보세요. 합성 음성의 전사문만 재생하며 소리는 나지 않아요.',
+    audio:
+      '인식기에 입력한 음성의 진행 시각입니다. 같은 문장에서 브라우저 실측으로 전환해 인식과 화면 처리에 걸린 시간을 확인해 보세요.',
+    browser:
+      '합성 음성을 재생하고 단서 확인 방식으로 화면이 바뀐 시각입니다. 다른 정책도 이 시각에 맞춰 재생합니다. 마이크 준비 시간은 제외했습니다.',
+  }
+  function choices() {
+    const old = scenario.value
+    const paired = scenario.options.length === measured.length
+    scenario.replaceChildren()
+    if (timing.value === 'examples')
+      titles.forEach((title, i) => scenario.add(new Option(title, i)))
+    else {
+      measured.forEach(({ id, text }, i) =>
+        scenario.add(new Option(id.slice(-2) + ' · ' + text, i))
+      )
+      if (paired) scenario.value = old
+    }
+    $('explain').textContent = explanations[timing.value]
+  }
+  choices()
   let a,
     b,
     trace,
@@ -37,49 +62,54 @@ export function createLab() {
   function panel(id, mode) {
     const phase = $(id + '-phase'),
       empty = $(id + '-empty')
-    const view = mount($(id + '-view'), { policy: mode })
+    const initial = trace.initial ?? []
+    const view = mount($(id + '-view'), { policy: mode, initial })
     const turn = view.session.begin()
-    empty.hidden = false
-    empty.replaceChildren(
-      icon('wave'),
-      mode === 'final' ? '최종 결과를 기다리는 중' : '단어를 기다리는 중'
-    )
-    phase.textContent = '대기'
+    const judge = createJudge(initial, trace.target)
+    const waiting = mode === 'final' ? '최종 결과를 기다리는 중' : '단서를 기다리는 중'
+    empty.hidden = initial.length > 0
+    empty.replaceChildren(icon('wave'), waiting)
+    phase.textContent = initial.length ? '이전 앱' : '대기'
     phase.className = ''
     let first = null
     function push([at, text], final) {
-      const { visible } = final ? turn.commit(text) : turn.preview(text)
-      const ready = visible.length > 0
-      empty.hidden = ready
-      const fits =
-        ready &&
-        visible.every((s) => trace.target.some((t) => JSON.stringify(s) === JSON.stringify(t)))
-      if (!fits) first = null
+      const event = final ? turn.commit(text) : turn.preview(text)
+      const { actionable, wrong, complete } = judge(event.visible)
+      const declined = event.phase === 'unrecognized'
+      const match = trace.target === null ? declined : complete && !declined
+      empty.hidden = event.visible.length > 0
+      if (!actionable) first = null
       else if (first === null) first = at
-      if (ready) {
-        phase.textContent = fits ? times(first) + '에 표시' : '목표와 다름'
-        phase.className = fits ? 'ok' : 'miss'
-        if (final && id === 'a') {
-          const lead = at - first
-          $('lab-note').textContent = !fits
-            ? '인식한 문장이 원문과 달라 원하는 구성을 만들지 못했습니다. 도구의 값과 원문을 비교해 보세요.'
-            : lead > 0
-              ? '첫 도구가 최종 인식보다 ' +
-                times(lead) +
-                ' 먼저 준비됐습니다. 전사 시각을 기준으로 계산한 값입니다.'
-              : '첫 도구가 최종 인식과 동시에 준비됐습니다.'
-        }
-      } else {
-        phase.textContent = final ? '미인식' : '대기'
-        phase.className = ''
+
+      if (!empty.hidden)
         empty.replaceChildren(
           icon('wave'),
-          final
-            ? '인식하지 못했어요'
-            : mode === 'final'
-              ? '최종 결과를 기다리는 중'
-              : '단서를 기다리는 중'
+          final ? (match ? '앱을 만들지 않았어요' : '인식하지 못했어요') : waiting
         )
+      if ((final && !match) || wrong) {
+        phase.textContent = declined ? '미인식' : '목표와 다름'
+        phase.className = 'miss'
+      } else if (final && declined) {
+        phase.textContent = '생성 안 함'
+        phase.className = 'ok'
+      } else if (first !== null) {
+        phase.textContent = times(first) + '에 표시'
+        phase.className = 'ok'
+      } else {
+        phase.textContent = event.visible.length ? '이전 앱' : '대기'
+        phase.className = ''
+      }
+      if (final && id === 'a') {
+        const lead = at - first
+        const detail = !match
+          ? '원하는 구성을 만들지 못했습니다. 인식한 단어와 도구의 값을 원문과 비교해 보세요.'
+          : declined
+            ? '앱을 만들지 않는 것이 목표인 문장입니다. 마지막에는 앱을 만들지 않았습니다.'
+            : lead > 0
+              ? '첫 변경이 최종 인식보다 ' + times(lead) + ' 먼저 준비됐습니다.'
+              : '첫 변경이 최종 인식과 동시에 준비됐습니다.'
+        $('lab-note').textContent =
+          detail + (trace.speechEnd > at ? ' 음성이 끝나기 전에 인식이 끊겼습니다.' : '')
       }
     }
     return { push, destroy: view.destroy }
@@ -94,11 +124,14 @@ export function createLab() {
   function reset() {
     a?.destroy()
     b?.destroy()
-    trace = traces[Number(scenario.value)]
+    const i = Number(scenario.value)
+    trace =
+      timing.value === 'examples' ? traces[i] : { ...measured[i], ...measured[i][timing.value] }
     seek.max = trace.events.at(-1)[0]
     $('reference').textContent = '원문  ·  ' + trace.text
     $('speech-end').textContent = '발화 끝 ' + times(trace.speechEnd)
-    $('endpoint').textContent = '인식 확정 ' + times(Number(seek.max))
+    $('endpoint').textContent =
+      (trace.stop === 'flush' ? '수동 종료 ' : '인식 확정 ') + times(Number(seek.max))
     $('lab-note').textContent =
       descriptions[policy.value] +
       ' 표시 시간은 전사 이벤트 기준입니다. 마이크, 추론, 화면 렌더링 속도는 기기마다 달라집니다.'
@@ -114,7 +147,7 @@ export function createLab() {
     while (step < trace.events.length && trace.events[step][0] <= position) {
       const event = trace.events[step++]
       const final = step === trace.events.length
-      $('transcript').textContent = event[1] || '인식 중'
+      $('transcript').textContent = event[1] || (final ? '인식 결과 없음' : '인식 중')
       a.push(event, final)
       b.push(event, final)
     }
@@ -150,6 +183,10 @@ export function createLab() {
     reset()
     show(0)
     play()
+  }
+  timing.onchange = () => {
+    choices()
+    scenario.onchange()
   }
   policy.onchange = () => {
     const at = position,
