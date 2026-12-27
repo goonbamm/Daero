@@ -334,6 +334,9 @@ export function ungroundedTarget(c) {
     c.legacy.includes('amount') &&
     !c.facts.length &&
     !c.has(
+      'deadline',
+      'due',
+      'attendance',
       'sum',
       'score',
       'cost',

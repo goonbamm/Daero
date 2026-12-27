@@ -5,6 +5,7 @@ import { collection } from './records.js'
 import { quantities } from './ground.js'
 import { isName } from './expr.js'
 import { projection } from './columns.js'
+import { attributes } from './attributes.js'
 import { bindAmounts } from './amounts.js'
 import { activity, calendarWindow, ungroundedTarget } from './activities.js'
 
@@ -155,6 +156,25 @@ function analyze(text, interim, prior) {
   )
     tags.add('stock')
   if (tags.has('back') && (tags.has('date') || tags.has('order'))) tags.add('deadline')
+  // An observed visit and a proposed meeting can mention the same people.
+  // Enforce once per person and day only on explicit attendance evidence.
+  if (
+    tags.has('date') &&
+    tags.has('once') &&
+    /참석|참여|방문|출석|입실|입장/.test(uninterrupted) &&
+    !/시간대|예약|인원수|횟수제한|몇명|장소별|공간별/.test(uninterrupted) &&
+    /사람|누구|누가|개인|이름|본인|회원|한명|인당/.test(uninterrupted)
+  )
+    tags.add('attendance')
+  if (
+    (tags.has('deadline') || (tags.has('order') && tags.has('date'))) &&
+    /납부|납입|지불|내야|내려고|내고싶|결제예정/.test(uninterrupted) &&
+    /비[를와랑]|요금|월세|관리비|청구|대금|세금|이용료/.test(uninterrupted) &&
+    !/영수증|돌려|분담|인상|할인|미납한사람|자동/.test(uninterrupted)
+  ) {
+    tags.add('due')
+    tags.add('cost')
+  }
   if (tags.has('rotation') && tags.has('clock') && tags.has('order')) tags.delete('rotation')
   const has = (...labels) => labels.some((k) => tags.has(k))
   const raw = compact(text)
@@ -223,7 +243,7 @@ function intersection(c) {
   const { has, raw, text } = c
   if (
     !has('align') ||
-    has('speed', 'length', 'mean', 'cut', 'charge', 'score') ||
+    has('speed', 'length', 'mean', 'cut', 'charge', 'score', 'expiry', 'back', 'due') ||
     /피하|없도록|빼고|제외|중복|충돌|서로다른|겹치지|미포함|없는항목/.test(raw)
   )
     return null
@@ -1228,6 +1248,7 @@ export function purpose(text, interim, prior) {
   const c = analyze(text, interim, prior)
   if (!c.keys.length) return null
   const open =
+    attributes(c, Relation) ??
     projection(c, Relation) ??
     intersection(c) ??
     clockShift(c) ??
