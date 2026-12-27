@@ -124,12 +124,12 @@ try {
   const before = '어느 동네의 평균 월세가 가장 낮을까?'
   const alternate = '어느 동네의 평균 집세가 가장 낮을까?'
   const mayCorrect = (hint) =>
-    page.evaluate(([a,b,h]) => mic.review(a,b,h), [before,alternate,hint])
+    page.evaluate(([a, b, h]) => mic.review(a, b, h), [before, alternate, hint])
   await page.click('#mic')
   await page.evaluate((t) => mic.say(t), before)
   assert.equal(await mayCorrect(false), false)
   assert.equal(await mayCorrect(true), true)
-  await page.evaluate((t) => mic.say(t,true), alternate)
+  await page.evaluate((t) => mic.say(t, true), alternate)
   assert.match(await page.textContent('#message'), /항목 이름/)
   await page.click('#mic')
   await page.evaluate((t) => mic.say(t), before)

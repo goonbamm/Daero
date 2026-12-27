@@ -53,7 +53,15 @@ export async function startSpeech({
     output.close()
     child.kill()
   }
-  const voice = { language, refine: Boolean(refine), review: Boolean(review), tail, words, close, port: 0 }
+  const voice = {
+    language,
+    refine: Boolean(refine),
+    review: Boolean(review),
+    tail,
+    words,
+    close,
+    port: 0,
+  }
   const abort = new AbortController()
   const timeout = setTimeout(() => abort.abort(), 90_000)
   try {

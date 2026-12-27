@@ -20,8 +20,11 @@ def main():
     parser.add_argument("--ending", action="store_true", help="use new questions with --order")
     parser.add_argument("--questions", action="store_true", help="new grouped questions in Korean")
     parser.add_argument("--field", action="store_true", help="new Korean goals, alternate F1/M1")
+    parser.add_argument("--everyday", action="store_true", help="use independent goals with --field")
     parser.add_argument("--speakers", action="store_true", help="same field goals, alternate F4/M4")
     args = parser.parse_args()
+    if args.everyday and (not args.field or args.speakers):
+        parser.error("--everyday needs --field and already specifies the speakers")
     if args.ending and not args.order:
         parser.error("--ending needs --order")
     if args.order and (not args.audio or any((args.field, args.wishes, args.speakers,
@@ -48,16 +51,16 @@ def main():
         elif args.questions:
             corpus = ("questions", "more.jsonl" if args.more else "challenge.jsonl")
         else:
-            corpus = ("goals", "field.jsonl")
+            corpus = ("goals", "everyday.jsonl" if args.everyday else "field.jsonl")
         rows = HERE.parent.joinpath(*corpus).read_text().splitlines()
         for i, row in enumerate(map(json.loads, rows)):
             if args.questions and not row["id"].startswith("ko-"):
                 continue
             voice = (("F4", "M4") if args.speakers else ("F1", "M1"))[i % 2]
-            if args.order:
+            if args.order or args.everyday:
                 voice = row["speaker"]
             pcm = synthesize(tts, dict(text=row["request"], lang="ko"),
-                             tts.get_voice_style(voice), row["seed"] if args.order else 10891 + i)
+                             tts.get_voice_style(voice), row.get("seed", 10891 + i))
             uid = row["id"] + "-" + voice
             with wave.open(str(args.audio / (uid + ".wav")), "wb") as out:
                 out.setparams((1, 2, RATE, 0, "NONE", ""))

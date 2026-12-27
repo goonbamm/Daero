@@ -151,7 +151,7 @@ for (const [suite, name] of questionSets) {
       lost: row.lost,
       wrong: row.wrong,
       review: !!row.review?.[3],
-      ...(row.wordChanged ? {original: row.review[1]} : {}),
+      ...(row.wordChanged ? { original: row.review[1] } : {}),
     }
   })
   sets.push({

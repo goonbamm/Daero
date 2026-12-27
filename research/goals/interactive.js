@@ -20,11 +20,13 @@ const [path, ...args] = process.argv.slice(2)
 const offline = path === '--offline'
 const replay = args.includes('--replay')
 const fresh = args.includes('--fresh')
+const everyday = args.includes('--everyday')
+if (everyday && fresh) throw Error('Select a single set of prompts')
 const direct = args.includes('--full')
 if (direct && (replay || offline)) throw new Error('--full needs a live model')
-const open = args.includes('--open') || fresh
+const open = args.includes('--open') || fresh || everyday
 const samples = open
-  ? await jsonl(here(fresh ? 'fresh.jsonl' : 'open.jsonl'))
+  ? await jsonl(here(everyday ? 'everyday.jsonl' : fresh ? 'fresh.jsonl' : 'open.jsonl'))
   : [
       ...(await jsonl(here('../generation/prompts.jsonl'))),
       ...(await jsonl(here('../generation/holdout.jsonl'))),
@@ -98,6 +100,7 @@ try {
     replay,
     open,
     fresh,
+    ...(everyday ? { everyday } : {}),
     measures: await fingerprint('../../public/measure-weights.js'),
     browser: browser.version(),
     offline,

@@ -770,7 +770,9 @@ $('#mic').onclick = () => {
 function warnAboutReview(rec) {
   if (request) return
   if (rec.wordChanged)
-    message('두 인식 문장 중 비교 질문을 더 자연스럽게 읽은 쪽을 골랐습니다. 항목 이름을 확인해 주세요.')
+    message(
+      '두 인식 문장 중 비교 질문을 더 자연스럽게 읽은 쪽을 골랐습니다. 항목 이름을 확인해 주세요.'
+    )
   else if (rec.orderChanged)
     message('전체 음성을 다시 들은 뒤 비교 방향을 확인했어요. 순위를 확인해 주세요.')
   else if (rec.fieldChanged)

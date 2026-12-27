@@ -19,10 +19,19 @@ if (questions != null && !['pilot', 'challenge', 'more', 'order', 'ending'].incl
 const ranking = questions === 'order' || questions === 'ending'
 const field = args.includes('--field') || !!questions
 const speakers = args.includes('--speakers')
+const everyday = args.includes('--everyday')
+if (everyday && (!field || questions || speakers))
+  throw Error('--everyday needs --field and already specifies the speakers')
 if (speakers && !field) throw Error('--speakers needs --field')
 const cases = await jsonl(
   new URL(
-    questions ? '../questions/' + questions + '.jsonl' : field ? 'field.jsonl' : 'wishes.jsonl',
+    questions
+      ? '../questions/' + questions + '.jsonl'
+      : everyday
+        ? 'everyday.jsonl'
+        : field
+          ? 'field.jsonl'
+          : 'wishes.jsonl',
     import.meta.url
   )
 )
@@ -44,6 +53,7 @@ const zipformer = args.includes('--zipformer')
 const early = args.includes('--early')
 const review = args.find((x) => x.startsWith('--review='))?.slice(9)
 const suite =
+  (everyday ? 'everyday-' : '') +
   (speakers ? 'speakers-' : '') +
   (args.includes('--retest') ? 'retest-' : '') +
   (args.includes('--guarded') ? 'guarded-' : '') +
@@ -307,7 +317,7 @@ async function trial(goal, speaker, origin) {
     const data = await page.evaluate(() => window.study)
     assert.ok(await page.evaluate(() => window.stopped()))
     assert.equal(await page.getAttribute('#mic', 'aria-pressed'), 'false')
-    if (speakers && data.passed) {
+    if ((speakers || everyday) && data.passed) {
       // This device-side proxy is independent of the synthetic behavioral
       // witness. Collect only the displayed offsets, never the microphone.
       await page.click('#metric')

@@ -19,7 +19,10 @@ try {
   const sets = await page.evaluate(() => JSON.parse(document.querySelector('#data').textContent))
   assert.deepEqual(
     sets.map((s) => s.cases.length),
-    [24, 16, 16, 16, 16, 20, 24, 24, 20, 20, 20, 12, 20, 20, 10, 10, 10, 16, 8, 12, 12, 12, 12, 12, 12, 12]
+    [
+      24, 16, 16, 16, 16, 20, 24, 24, 20, 20, 20, 12, 20, 20, 10, 10, 10, 16, 8, 12, 12, 12, 12, 12,
+      12, 12,
+    ]
   )
   async function chooseSet(i) {
     const button = page.locator('#sets button').nth(i)

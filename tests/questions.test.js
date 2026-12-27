@@ -21,16 +21,27 @@ test('the adjective after a closed measurement never becomes a second observatio
 })
 
 test('Korean rescoring is limited to a measurement name or a clipped superlative', () => {
-  const choose = (a,b) => preferWords(a,b,designGoal(a),designGoal(b))
+  const choose = (a, b) => preferWords(a, b, designGoal(a), designGoal(b))
   const complete = '어느 매장의 평균 집세가 가장 낮을까?'
-  assert.equal(choose('가장 낮을까?',complete), true)
-  assert.equal(choose('가장 높을까?',complete), false)
-  assert.equal(choose('어느 매장의 평균 월세가 가장 낮을까?',complete), true)
+  assert.equal(choose('가장 낮을까?', complete), true)
+  assert.equal(choose('가장 높을까?', complete), false)
+  assert.equal(choose('어느 매장의 평균 월세가 가장 낮을까?', complete), true)
+  const first = '어느 서점의 평균 채값이 가장 낮을까?'
+  assert.equal(choose(first, '어느 서점의 평균 색깔이 가장 낮을까?'), false)
+  assert.equal(choose(first, '어느 서점의 평균 책값이 가장 낮을까?'), true)
+  assert.equal(
+    choose('어느 숙소의 평균 재료 기간이 가장 짧아?', '어느 숙소의 평균 체류 기간이 가장 짧아?'),
+    true
+  )
   for (const other of [
-    complete, '어느 매장의 평균 집세가 가장 높을까?',
-    '어느 매장의 합계 집세가 가장 낮을까?', '어느 동네의 평균 집세가 가장 낮을까?',
-    '하루에 12잔을 마시고 싶어', '식사비 5만원을 기록하고 싶어'
-  ]) assert.equal(choose(other,complete), false)
+    complete,
+    '어느 매장의 평균 집세가 가장 높을까?',
+    '어느 매장의 합계 집세가 가장 낮을까?',
+    '어느 동네의 평균 집세가 가장 낮을까?',
+    '하루에 12잔을 마시고 싶어',
+    '식사비 5만원을 기록하고 싶어',
+  ])
+    assert.equal(choose(other, complete), false)
 })
 
 test('a speculative ending may choose a direction but cannot change a write schema', () => {

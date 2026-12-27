@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { jsonl, hash } from '../generation/score.js'
 import { programStream } from '../../program-model.js'
-import { createMachine, plan } from '../../public/index.js'
+import { createMachine, plan, designGoal } from '../../public/index.js'
+import { preferWords } from '../../public/question-review.js'
 import { verify, fromVM } from './probe.js'
 import { observeVM } from './entry.js'
 import { distribution, spoken, entries, end, entryTime } from '../goals/statistics.js'
@@ -21,6 +22,8 @@ const order = await jsonl(file('order.jsonl'))
 const ending = await jsonl(file('ending.jsonl'))
 const oldPlanner = '3422dd1c94727d5051cf669826c4ad5b71dbb82a611c9caaacb29c0358e2237c'
 const entryPlanner = '27f03928a70a4d40a56c3e31bbb2b298f8f1fd13b3722bfcfa5891e05deb384d'
+// Recorded before the final-syllable check and formatting (5886cb4).
+const wordsPlanner = 'ddd184330bee06232cb972f490e253a0502c381bd32dad4243bf185137df2f97'
 const check = (task, source) => !!source && verify(task, fromVM(createMachine(source)))
 const [meta, ...full] = await jsonl(file(data('pilot-model.jsonl')))
 assert.equal(meta.instructions, await digest('../../examples/model/designer.txt'))
@@ -183,7 +186,8 @@ for (const [prefix, cohort] of orderRuns) {
   assert.equal(questions, cohort)
   assert.equal(slots, await digest('../../public/slot-weights.js'))
   const words = prefix.startsWith('words-')
-  assert.equal(planner, before ? oldPlanner : words ? await digest('../../public/questions.js') : entryPlanner)
+  assert.equal(planner, before ? oldPlanner : words ? wordsPlanner : entryPlanner)
+  let stillAccepted = 0
   const frozen = JSON.parse(await input(data(name + '-frames.json')))
   assert.equal(frozen.input, hash(raw))
   assert.deepEqual(
@@ -206,7 +210,13 @@ for (const [prefix, cohort] of orderRuns) {
     if (r.wordChoice) assert.ok(words && r.review)
     if (r.wordChanged) {
       assert.ok(r.wordChoice && r.review[3])
-      assert.equal(r.review[2],r.events.at(-1)[1])
+      assert.equal(r.review[2], r.events.at(-1)[1])
+      const [, first, second] = r.review
+      const accepted = preferWords(first, second, designGoal(first), designGoal(second))
+      if (accepted) stillAccepted++
+      // Re-evaluate the outcome only. The archival browser timings stay fixed.
+      const source = plan(accepted ? second : first)?.[0]?.source
+      assert.equal(observeVM(tasks[i], source && createMachine(source)).ranked, r.passed)
     }
   }
   const passed = logs.filter((r) => r.passed)
@@ -225,8 +235,9 @@ for (const [prefix, cohort] of orderRuns) {
           }
         : {}),
       proposed: logs.filter((r) => r.tails).length,
-      wordHints: logs.filter((r)=>r.wordChoice).length,
-      wordChanges: logs.filter((r)=>r.wordChanged).length,
+      wordHints: logs.filter((r) => r.wordChoice).length,
+      wordChanges: logs.filter((r) => r.wordChanged).length,
+      stillAccepted,
       opportunities: { archived, current },
       rankEvent: lead,
       afterEvent: apply,

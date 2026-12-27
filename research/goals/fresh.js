@@ -31,6 +31,12 @@ export const outcomes = {
   load: [(limit, a, b, c) => limit - a - b - c],
   lunches: [(cash, fare, price) => Math.floor((cash - fare) / price)],
   weighted: [(pool, a, b) => (pool * a) / (a + b)],
+  // Four extra quantitative contracts for everyday.jsonl. Speeds and
+  // dimensions share units. Treat a discount as percentage points.
+  approach: [(distance, a, b) => distance / (a + b)],
+  cutout: [(w, h, x, y) => w * h - x * y],
+  original: [(price, percent) => price / (1 - percent / 100)],
+  returnSpeed: [(a, b) => (2 * a * b) / (a + b)],
 }
 
 // One invariant output across four changed inputs, plus any stated initial

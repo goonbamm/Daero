@@ -172,6 +172,9 @@ test('voice assets and the same-origin speech option are gated on a live worker'
   voice.tail = true
   assert.equal((await (await fetch(origin + '/config')).json()).speech.tail, true)
   assert.equal((await fetch(origin + '/tail.py')).status, 404)
+  voice.words = true
+  assert.equal((await (await fetch(origin + '/config')).json()).speech.words, true)
+  assert.equal((await fetch(origin + '/korean.py')).status, 404)
   voice.port = 0
   assert.deepEqual(await (await fetch(origin + '/config')).json(), { ai: false })
 })
