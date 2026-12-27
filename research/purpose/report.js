@@ -198,6 +198,33 @@ export function markdown(runs) {
     output.push(
       '시간 단위는 ms다. 성공 시간은 통과한 요청만, 갱신 비용은 인식 이벤트마다 동기적으로 실행한 처리만 포함한다. 검토 제외 건수는 자동으로 통과한 음성 사례 중 의미 검토에서 탈락한 수다.'
     )
+    const finals = viewer.rows.flatMap((r) => (r.after.finalLag == null ? [] : [r.after.finalLag]))
+    const window = viewer.rows.filter(
+      (r) => r.after.lag != null && r.after.finalLag != null && r.after.lag < r.after.finalLag
+    )
+    output.push(
+      table(
+        ['말끝 기준', '개선판에서 조작 성공', '최종 인식 도착 · 정오 무관'],
+        [
+          [0, '말끝까지'],
+          [250, '250ms 이내'],
+          [2000, '2초 이내'],
+        ].map(([ms, label]) => [
+          label,
+          viewer.rows.filter((r) => r.after.lag != null && r.after.lag <= ms).length,
+          finals.filter((n) => n <= ms).length,
+        ])
+      )
+    )
+    output.push(
+      '최종 인식을 기다리는 경우의 시간 하한을 보기 위해 인식 도착 수를 함께 적었다. 개선판이 받은 최종 전사 ' +
+        finals.length +
+        '건의 도착 중앙값은 ' +
+        signed(median(finals)) +
+        'ms다. 최종 인식 전에 조작을 마치고 그 결과를 유지한 요청은 ' +
+        window.length +
+        '건이다. 같은 기록에서 읽은 두 시각이며 별도 실행에서 대기 방식을 바꿔 잰 값은 아니다.'
+    )
     output.push(
       '기존 16건은 기준판 ' +
         viewer.legacy.before +
