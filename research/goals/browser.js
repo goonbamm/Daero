@@ -361,8 +361,17 @@ async function trial(goal, speaker, origin) {
           : { ...probe, benchmark: true }
       )
     } else await page.evaluate(setup, goal)
+    // After timing & the terminal snapshot, inspect the same source a user
+    // can export. Neither the scorer nor the app is given an expected program.
+    const source = () =>
+      page.evaluate(() => {
+        document.querySelector('#code').click()
+        const app = JSON.parse(document.querySelector('dialog pre').textContent)
+        return app.find((spec) => spec.type === 'program')?.source ?? null
+      })
     if (!speaker) {
       const data = await page.evaluate((value) => window.paste(value), goal.request)
+      if (purpose) data.source = await source()
       assert.deepEqual(errors, [])
       return data
     }
@@ -379,7 +388,8 @@ async function trial(goal, speaker, origin) {
     const data = await page.evaluate(() => window.study)
     if (studyFile) {
       data.audioHash = hash(wav)
-      if (!purpose)
+      if (purpose) data.source = await source()
+      else
         data.terminal = await page.evaluate(() =>
           Array.from(
             document.querySelectorAll(

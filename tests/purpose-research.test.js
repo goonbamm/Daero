@@ -162,3 +162,24 @@ test('the typed diagnostic spans every stratum without loading a test set', () =
   )
   assert.ok(cases.every((r) => ['F1', 'M1', 'F4', 'M4'].includes(r.speaker)))
 })
+
+import { shape, structures } from '../research/purpose/structure.js'
+test('count structures, ignoring column names, example amounts and interface copy', () => {
+  const one = 'app 짧게\nnum 깊이 = 45\nnum 길이 = 30\nshow 결과 = 깊이 * 길이'
+  const other = 'app Paint\nsection demo\nnum a = 5\nnum b = 42\nshow total = a*b'
+  const third = other.replace('a*b', 'a/b')
+  assert.equal(shape(one), shape(other))
+  assert.notEqual(shape(one), shape(third))
+  const report = structures(
+    [one],
+    { logs: [{ source: other }, { source: third }, {}] },
+    {
+      rows: [
+        { id: '1', lag: -42 },
+        { id: '2', lag: 8000 },
+        { id: '3', lag: null },
+      ],
+    }
+  )
+  assert.deepEqual(report, { known: 1, distinct: 2, novel: 1, unseen: ['2'] })
+})
