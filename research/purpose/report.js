@@ -54,6 +54,7 @@ export function trials(dir = stored) {
       : ['first', 'second'].map((key) => ({
           corpus: key,
           label: key,
+          note: '새 실행의 자동 판정이다. 원래 판본의 의미 검토를 가져오지 않았다. 날짜와 시각을 무관한 칸에 적었는지 자동으로 확인한다.',
           candidate: key + '-after',
           legacy: 'everyday-after',
           review: {},
@@ -83,8 +84,21 @@ export function trials(dir = stored) {
       const text = record(files[tag] + '-typed')
       assert.equal(voice.version, old.version)
       assert.equal(text.version, old.version)
-      const measured = score(set, voice, { exclude: review[tag] })
-      const typed = score(set, text, { speech: false, exclude: review[tag + 'Typed'] })
+      // The released study includes the actual manual review. New runs
+      // get a negative-only check and remain explicitly unreviewed.
+      function exclusions(raw, tag) {
+        if (dir === stored) return review[tag]
+        return Object.fromEntries(
+          raw.logs.flatMap((log) => {
+            const issue = log.passed && misplacedTime(log)
+            return issue
+              ? [[log.id, '자동 추가 검사에서 ' + issue.label + ' 칸에 날짜나 시각을 적었다.']]
+              : []
+          })
+        )
+      }
+      const measured = score(set, voice, { exclude: exclusions(voice, tag) })
+      const typed = score(set, text, { speech: false, exclude: exclusions(text, tag + 'Typed') })
       // Also execute the terminal source independently. A preserved picture
       // of a passing result must not conceal a broken exported program.
       for (const [i, g] of set.goals.entries()) {
@@ -139,7 +153,7 @@ export function viewerStudies() {
 export function markdown(runs) {
   const output = [
     '# 말끝에서 앱까지',
-    '한국어 합성 음성으로 실시간 브라우저 조작을 검사했다. 본평가와 별도 검증은 각 40건이고 기존 16건은 별도 지표다. 말끝 기준 두 번째 구간에 앞 구간의 성공도 모두 포함했다. 최종 성공은 시간 제한이 없다. 음수는 말을 마치기 전이다.',
+    '한국어 합성 음성으로 실시간 브라우저 조작을 검사했다. 본평가와 별도 검증은 각 40건이고 기존 16건은 별도 지표다. 앞 구간의 성공도 뒤 구간의 성공에 포함했다. 최종 성공은 시간 제한이 없다. 음수는 말을 마치기 전이다.',
   ]
   for (const { viewer, before, after, met, comparison } of runs) {
     output.push('## ' + viewer.label + ' · `' + viewer.revision.slice(0, 7) + '`')
@@ -150,6 +164,7 @@ export function markdown(runs) {
       const costs = r.voice.logs.flatMap((x) => x.dispatch ?? [])
       return [
         tag,
+        lag.filter((t) => t <= 0).length + '/40',
         m.fast + '/40',
         m.usable + '/40',
         m.eventual + '/40',
@@ -164,6 +179,7 @@ export function markdown(runs) {
       table(
         [
           '판본',
+          '말끝까지',
           '250ms 이내',
           '2초 이내',
           '최종 성공',

@@ -51,10 +51,10 @@ export MODELS=/absolute/path/to/models
 export PYTHON=/absolute/path/to/speech-environment/bin/python
 export TTS_PYTHON=/absolute/path/to/synthesis-environment/bin/python
 export TTS_PYTHONPATH=
-CANDIDATE=ded3d135c310dbb109242c7f48074ca8da41d88f bash research/purpose/reproduce.sh
+CANDIDATE=82fbfe665a81c224e39d917413c192bb62657606 bash research/purpose/reproduce.sh
 ```
 
-This requires the baseline and candidate Git objects. It synthesizes once per corpus and runs one paired comparison in a fresh temporary directory. The two builds are extracted from Git archives with a shared driver. [trial.sh](trial.sh) refuses to overwrite results. Reruns are new measurements. The new report is mechanical and does not import post-run manual exclusions. Different devices, software builds or initial audio alignment can change both timing and text. Inspect all output, including early failures. To reproduce the preregistration history, see the specific revisions in [PROTOCOL.md](PROTOCOL.md) and the adjacent `.rev` files in [results](../results/purpose).
+This requires the baseline and candidate Git objects. It synthesizes once per corpus and runs one paired comparison in a fresh temporary directory. The two builds are extracted from Git archives with a shared driver. [trial.sh](trial.sh) refuses to overwrite results. Reruns are new measurements. The new report is mechanical and does not import post-run manual exclusions. The [additional negative check](inspection.js) flags attempts to use a generic memo as a day or time input. The raw automatic outcomes in the logs and the original scorer are unchanged. Different devices, software builds or initial audio alignment can change both timing and text. Inspect all output, including early failures. To reproduce the preregistration history, see the specific revisions in [PROTOCOL.md](PROTOCOL.md) and the adjacent `.rev` files in [results](../results/purpose).
 
 ### Recorded environment
 
