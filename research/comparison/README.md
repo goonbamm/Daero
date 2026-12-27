@@ -1,14 +1,16 @@
 # Four UI runtimes on the same CPU and browser
 
-[한국어 비교표](../../docs/comparison.md) · [Offline comparison](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-compare.zip) · [Frozen protocol](PROTOCOL.md) · [Reader changes](scoring-note.md) · [Raw records](../results/comparison)
+[한국어 비교표](../../docs/comparison.md) · [Offline comparison](../../demo/Daero-compare.zip?raw=true) · [Frozen protocol](PROTOCOL.md) · [Reader changes](scoring-note.md) · [Raw records](../results/comparison)
 
 We measured two questions. How long did one local model take to write a two-input calculator in each format, and did the resulting program work? Given a complete hand-written program, when could the browser accept an input and keep the correct result? Separate clocks keep model work, browser overhead and recognition latency identifiable. None of these timings rank the products as a whole.
 
 ## Scope
 
+Daero was named Genlet when the measurements were recorded. The original `genlet` identifiers, prompts and scores are unchanged.
+
 | Implementation | Setup for this comparison | Logic supplied by the host |
 | --- | --- | --- |
-| [Genlet](../../docs/program.md) 0.5.3 | Default browser renderer and bounded program interpreter | The reference program declares inputs, expressions, state changes and lists. The renderer includes undo and reset. |
+| [Daero (Genlet)](../../docs/program.md) 0.5.3 | Default browser renderer and bounded program interpreter | The reference program declares inputs, expressions, state changes and lists. The renderer includes undo and reset. |
 | [Thesys OpenUI](https://github.com/thesysdev/openui/blob/5b9dc3dbfb762894a98d3fa5a59c6c1405cf5070/README.md) React Lang 1.4.2 | Stack, Field, Text, Button, Result and Rows. Reactive inputs, arithmetic expressions and Set actions. | Shared React leaf components and an Append function |
 | [Vercel json-render](https://github.com/vercel-labs/json-render/blob/6907fa9944d22878bb3b62eb36b4dc1963d45f0b/README.md) React and Core 0.24.0 | Same React leaves. State bindings, computed values and pushState. | Add, subtract, multiply and divide, plus an adjust handler for the counter |
 | [A2UI](https://github.com/a2ui-project/a2ui/blob/dcc9f1820f6daacb2b8cd78ef2aa630c7f517651/README.md) protocol 1.0, Lit 0.17.3, Web Core 0.19.1 | Derived basic catalog. A createSurface message carries both model and components. | The four arithmetic functions and handlers for counter changes and list insertion |
@@ -21,7 +23,7 @@ See [reference programs](specs.js), [React adapters](react.js), [A2UI messages a
 
 | Format | Ordered | By label | Also initial + single edits | Median first chunk | Median completion | Median tokens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Genlet | 3/4 | 4/4 | 4/4 | 2.41 s | 22.79 s | 42 |
+| Daero (Genlet) | 3/4 | 4/4 | 4/4 | 2.41 s | 22.79 s | 42 |
 | OpenUI Lang | 3/4 | 4/4 | 4/4 | 2.52 s | 25.79 s | 46.5 |
 | json-render | 2/4 | 3/4 | 3/4 | 2.85 s | 77.72 s | 123 |
 | A2UI · Lit | 2/4 | 3/4 | 3/4 | 3.54 s | 89.72 s | 166.5 |
@@ -40,7 +42,7 @@ For the photograph frame, the correct perimeter at width 9 and height 4 is 26. T
 
 | Renderer | Main passes | Median DOM | Median stable | Stable p95 | Within 250 ms | Immediate passes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Genlet | 144/144 | 2.5 ms | 67.2 ms | 84.7 ms | 144/144 | 36/36 |
+| Daero (Genlet) | 144/144 | 2.5 ms | 67.2 ms | 84.7 ms | 144/144 | 36/36 |
 | OpenUI Lang | 144/144 | 5.2 ms | 67.1 ms | 84.9 ms | 144/144 | 36/36 |
 | json-render | 144/144 | 2.6 ms | 67.2 ms | 84.0 ms | 144/144 | 36/36 |
 | A2UI · Lit | 144/144 | 6.8 ms | 67.2 ms | 84.4 ms | 144/144 | 36/36 |

@@ -184,7 +184,7 @@ function voice() {
   const limit = Number($('deadline').value)
   const cohort = $('cohort').value
   const speech = allSpeech.filter((row) => cohort === 'all' || cohort === row.cohort)
-  text('title', 'Genlet 생활 목표 ' + speech.length + '건')
+  text('title', 'Daero 생활 목표 ' + speech.length + '건')
   text(
     'explain',
     '이전 실험에서 같은 목표를 글과 합성 음성으로 한 번씩 입력한 기록입니다. 나머지 세 도구의 음성 성능은 측정하지 않았습니다.'
@@ -259,7 +259,7 @@ function update() {
   text(
     'env',
     mode === 'speech'
-      ? 'Genlet · 한국어 합성 음성 4종 · 과거에 기록한 시험'
+      ? 'Daero · 한국어 합성 음성 4종 · 이전 이름인 Genlet으로 측정'
       : environment.cpu +
           ' · Chromium ' +
           environment.browser +

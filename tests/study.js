@@ -11,10 +11,12 @@ try {
   page.on('request', (r) => {
     if (/^https?:/.test(r.url())) errors.push(r.url())
   })
-  const path = 'dist/Genlet-study.html'
+  const path = 'dist/Daero-study.html'
   if (process.env.TEST_FILE_URLS) await page.goto(pathToFileURL(path).href)
   else await page.setContent(await readFile(path, 'utf8'))
   await page.waitForSelector('#view input')
+  assert.match(await page.title(), /^Daero · /)
+  assert.match(await page.textContent('header'), /Daero/)
   await page.locator('#view input').fill('100')
   assert.equal(await page.textContent('#view output'), '212')
   // A valid early field exists before the complete program. Typing into it

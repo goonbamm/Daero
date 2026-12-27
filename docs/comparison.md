@@ -1,6 +1,6 @@
 # 오픈소스 비교와 성능 측정
 
-[한국어 소개](../README.ko.md) · [오프라인 비교표](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-compare.zip) · [실행 명령과 방법](../research/comparison/README.md) · [원본 기록](../research/results/comparison)
+[한국어 소개](../README.ko.md) · [오프라인 비교표](../demo/Daero-compare.zip?raw=true) · [실행 명령과 방법](../research/comparison/README.md) · [원본 기록](../research/results/comparison)
 
 **우리가 궁금한 것은 “하고 싶은 일을 말했을 때 언제 제대로 쓸 수 있는가”입니다.** 첫 글자나 첫 화면만으로는 답하기 어렵습니다. 사람 대신 브라우저가 실제로 값을 바꾸고 버튼을 누른 다음, 결과가 맞고 계속 남아 있는지 확인합니다.
 
@@ -8,9 +8,11 @@
 
 ## 무엇을 비교했나
 
+Daero의 이전 이름은 Genlet입니다. 측정 당시 이름과 원본 데이터의 `genlet` 식별자를 보존했습니다. 두 이름은 같은 구현을 가리킵니다.
+
 | 프로젝트 | 자연어에서 화면까지 | 이번에 비교한 부분 | 라이선스와 출처 |
 | --- | --- | --- | --- |
-| [Genlet](goals.md) | 브라우저에서 목적과 관계를 추론하거나 모델이 실행 언어를 생성함 | 동일 모델의 명세 생성, 브라우저 렌더링, 별도의 과거 음성 실험 | [MIT](../LICENSE) |
+| [Daero (Genlet)](goals.md) | 브라우저에서 목적과 관계를 추론하거나 모델이 실행 언어를 생성함 | 동일 모델의 명세 생성, 브라우저 렌더링, 별도의 과거 음성 실험 | [MIT](../LICENSE) |
 | [Thesys OpenUI](https://github.com/thesysdev/openui/blob/5b9dc3dbfb762894a98d3fa5a59c6c1405cf5070/README.md) | 모델이 등록된 컴포넌트와 변수·동작을 OpenUI Lang으로 표현함 | React Lang 1.4.2 | [MIT](https://github.com/thesysdev/openui/blob/5b9dc3dbfb762894a98d3fa5a59c6c1405cf5070/LICENSE) |
 | [Vercel json-render](https://github.com/vercel-labs/json-render/blob/6907fa9944d22878bb3b62eb36b4dc1963d45f0b/README.md) | 앱이 정한 카탈로그를 따라 외부 모델이 JSON 명세를 생성함. SpecStream으로 점진 표시 가능 | Core·React 0.24.0 | [Apache-2.0](https://github.com/vercel-labs/json-render/blob/6907fa9944d22878bb3b62eb36b4dc1963d45f0b/LICENSE) |
 | [A2UI](https://github.com/a2ui-project/a2ui/blob/dcc9f1820f6daacb2b8cd78ef2aa630c7f517651/README.md) | 에이전트가 UI와 데이터를 메시지로 전달하고 클라이언트가 렌더링함 | 프로토콜 1.0, Lit 0.17.3, Web Core 0.19.1 | [Apache-2.0](https://github.com/a2ui-project/a2ui/blob/dcc9f1820f6daacb2b8cd78ef2aa630c7f517651/LICENSE) |
@@ -25,7 +27,7 @@
 
 | 출력 형식 | 순서 고정 | 라벨 기준 | 초기값·단독 변경도 통과 | 첫 출력 중앙값 | 완료 중앙값 | 토큰 중앙값 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Genlet | 3/4 | 4/4 | 4/4 | 2.41초 | 22.79초 | 42 |
+| Daero (Genlet) | 3/4 | 4/4 | 4/4 | 2.41초 | 22.79초 | 42 |
 | OpenUI Lang | 3/4 | 4/4 | 4/4 | 2.52초 | 25.79초 | 46.5 |
 | json-render | 2/4 | 3/4 | 3/4 | 2.85초 | 77.72초 | 123 |
 | A2UI · Lit | 2/4 | 3/4 | 3/4 | 3.54초 | 89.72초 | 166.5 |
@@ -46,7 +48,7 @@
 
 | 브라우저 구현 | 기본 동작 통과 | DOM 중앙값 | 첫 조작 유지 중앙값 | 유지 p95 | 250ms 이내 | 즉시 조작 통과 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Genlet | 144/144 | 2.5 ms | 67.2 ms | 84.7 ms | 144/144 | 36/36 |
+| Daero (Genlet) | 144/144 | 2.5 ms | 67.2 ms | 84.7 ms | 144/144 | 36/36 |
 | OpenUI Lang | 144/144 | 5.2 ms | 67.1 ms | 84.9 ms | 144/144 | 36/36 |
 | json-render | 144/144 | 2.6 ms | 67.2 ms | 84.0 ms | 144/144 | 36/36 |
 | A2UI · Lit | 144/144 | 6.8 ms | 67.2 ms | 84.4 ms | 144/144 | 36/36 |

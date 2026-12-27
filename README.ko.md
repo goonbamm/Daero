@@ -1,8 +1,10 @@
-# Genlet · 하고 싶은 일을 말하면 생기는 앱
+# Daero · 대로
 
-[English](README.md) · [실행 데모](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip) · [측정 기록 재생](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip) · [연구 결과](docs/goals.md) · [SDK](docs/sdk.md) · [MIT](LICENSE)
+[English](README.md) · [실행 데모](demo/Daero.zip?raw=true) · [측정 기록 재생](demo/Daero-goals.zip?raw=true) · [연구 결과](docs/goals.md) · [SDK](docs/sdk.md) · [MIT](LICENSE)
 
-**원하는 일만 말해 보세요.** Genlet이 어떤 값을 입력하고 무엇을 계산할지 정해, 말하는 도중부터 쓸 수 있는 앱을 제안합니다. 한국어와 영어를 지원합니다.
+**하고 싶은 일을 말하면, 그 말대로 앱이 만들어집니다.** Daero는 한국어와 영어로 말하거나 쓴 요청에서 입력 항목과 동작을 추론합니다. 말하는 중에도 먼저 뜬 화면에 값을 입력할 수 있고 완성된 앱을 HTML 한 파일로 저장할 수 있습니다.
+
+Daero는 ‘말하는 대로’에서 따온 이름입니다. 이전 이름은 Genlet입니다. [설치 방법과 기존 앱 호환성](docs/daero.md)을 확인하세요.
 
 **[14초 시연 보기 · 독서 모임 짝 정하기](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/docs/media/voice.mp4)**
 
@@ -26,14 +28,14 @@
 
 | 출력 형식 | 순서 고정 | 라벨 기준 | 초기값·단독 변경도 통과 | 첫 출력 중앙값 | 완료 중앙값 | 토큰 중앙값 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Genlet | 3/4 | 4/4 | 4/4 | 2.41초 | 22.79초 | 42 |
+| Daero (Genlet) | 3/4 | 4/4 | 4/4 | 2.41초 | 22.79초 | 42 |
 | OpenUI Lang | 3/4 | 4/4 | 4/4 | 2.52초 | 25.79초 | 46.5 |
 | json-render | 2/4 | 3/4 | 3/4 | 2.85초 | 77.72초 | 123 |
 | A2UI · Lit | 2/4 | 3/4 | 3/4 | 3.54초 | 89.72초 | 166.5 |
 
 ‘순서 고정’은 요청 순서대로 값을 넣은 첫 검사입니다. ‘라벨 기준’은 두 입력칸이 뒤집힌 경우 이름대로 다시 넣은 사후 검사입니다. 셋째 점수는 두 초기값과 한 칸씩 바꾼 결과도 검사합니다. 네 건으로 제품 전체의 성능이나 음성 속도를 판단할 수 없습니다. Genlet의 브라우저 추론은 이 시험에서 껐습니다.
 
-[실제 조작 시간과 오픈소스 5개 비교](docs/comparison.md) · [입력별 원문과 점수 보기](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-compare.zip) · [재현 방법](research/comparison/README.md)
+[실제 조작 시간과 오픈소스 5개 비교](docs/comparison.md) · [입력별 원문과 점수 보기](demo/Daero-compare.zip?raw=true) · [재현 방법](research/comparison/README.md)
 
 ## 말이 끝날 때 바로 쓸 수 있을까?
 
@@ -63,7 +65,7 @@
 
 [비교 질문 실험](research/questions/README.md)에서는 새 문장 16개 중 통과한 11개의 조작 완료 중앙값이 61.3ms였습니다. “월요일이랑 금요일 중에 어느 쪽이 출근길이 더 오래 걸릴까?”에서는 두 요일을 묶는 기준과 측정할 시간을 추론하지 못했습니다. 음성에서는 “공정별”을 “공정멸”로 들어 비교 기준을 놓치기도 했습니다.
 
-[실험 결과와 해석](docs/goals.md) · [측정 원본과 재현 방법](research/goals/README.md) · [실험 뷰어 내려받기](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip)
+[실험 결과와 해석](docs/goals.md) · [측정 원본과 재현 방법](research/goals/README.md) · [실험 뷰어 내려받기](demo/Daero-goals.zip?raw=true)
 
 **마지막 단어보다 먼저 기록할 수 있을까요?** “어느 구역의 평균 온도가”까지만 들려도 두 항목에 값을 넣을 수 있습니다. 이후 “가장 높을까” 또는 “가장 낮을까”를 듣고 순위를 정합니다. [별도 합성 음성 실험](docs/goals.md#마지막-단어를-기다리는-동안-기록할-수-있을까)에서 말끝까지 세 건을 입력하고 끝까지 보존한 경우는 1/12에서 8/12로 늘었습니다. 최종 순위는 8/12에서 7/12로 줄었고, 새 버전에서 7건의 순위 확인은 말끝 뒤 중앙값 443ms에 끝났습니다.
 
@@ -73,7 +75,7 @@
 
 ## 바로 해 보기
 
-[ZIP을 내려받아](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip) 압축을 풀고 `Genlet.html`을 여세요. 인터넷 없이 텍스트로 만들고 실행할 수 있습니다. Node.js 22 이상이 있으면 다음 명령으로 로컬 서버를 시작할 수 있습니다. 기본 실행에 패키지 설치나 API 키는 필요 없습니다.
+[ZIP을 내려받아](demo/Daero.zip?raw=true) 압축을 풀고 `Daero.html`을 여세요. 인터넷 없이 텍스트로 만들고 실행할 수 있습니다. Node.js 22 이상이 있으면 다음 명령으로 로컬 서버를 시작할 수 있습니다. 기본 실행에 패키지 설치나 API 키는 필요 없습니다.
 
 ```sh
 git clone https://github.com/goonbamm/realtime-genapp.git
@@ -136,7 +138,7 @@ npm start
 
 [연구와 한계](docs/generation.md) · [원본과 재현 방법](research/generation/README.md) · [언어 전체 문법](docs/program.md) · [모델 설정](docs/model.md)
 
-**[실험 뷰어 내려받기](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-study.zip)**. 압축을 풀고 `Genlet-study.html`을 여세요. 모델이 보낸 원문과 시점별 초안을 인터넷 없이 볼 수 있습니다. 검사에 실패한 프로그램도 유효한 부분까지 직접 조작할 수 있습니다. 이 기록은 실험 뷰어에만 들어갑니다. 소스에서 만들려면 `npm ci` 후 `npm run study`를 실행합니다.
+**[실험 뷰어 내려받기](demo/Daero-study.zip?raw=true)**. 압축을 풀고 `Daero-study.html`을 여세요. 모델이 보낸 원문과 시점별 초안을 인터넷 없이 볼 수 있습니다. 검사에 실패한 프로그램도 유효한 부분까지 직접 조작할 수 있습니다. 이 기록은 실험 뷰어에만 들어갑니다. 소스에서 만들려면 `npm ci` 후 `npm run study`를 실행합니다.
 
 ## 기존 도구와 레시피
 

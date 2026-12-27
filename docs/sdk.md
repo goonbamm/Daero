@@ -1,4 +1,6 @@
-# Genlet SDK
+# Daero SDK
+
+Daero was previously called Genlet. Existing projects keep the `realtime-genapp` package name and imports, `GENLET_*` settings, `genlet` recipe blocks and `.genlet` styles.
 
 ES modules, no runtime dependencies. The root entry point is headless. The optional browser entry needs a DOM. TypeScript declarations ship with both. With a checkout use relative paths to `public/index.js`, `public/browser.js` and `public/widgets.css`. In a bundler install `github:goonbamm/realtime-genapp`.
 
@@ -24,7 +26,7 @@ console.log(snapshot.design?.source)
 
 | Field | Meaning |
 | --- | --- |
-| `source` | Validated Genlet source that can run in `createMachine` |
+| `source` | Validated program source that can run in `createMachine` |
 | `features` | Internal semantic evidence used in proposing the app. Names may change between releases. |
 | `examples` | Identifiers of numeric fields filled with editable sample values. Other assumptions can exist in the rules. |
 | `score` | A ranking signal that can exceed one. It has no probability interpretation. |

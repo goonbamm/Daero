@@ -10,9 +10,11 @@ try {
   page.on('request', (r) => {
     if (/^https?:/.test(r.url())) errors.push(r.url())
   })
-  await page.setContent(await readFile('dist/Genlet-compare.html', 'utf8'))
+  await page.setContent(await readFile('dist/Daero-compare.html', 'utf8'))
   page.setDefaultTimeout(6000)
   await page.waitForSelector('#summary tbody')
+  assert.match(await page.title(), /^Daero · /)
+  assert.match(await page.textContent('header'), /Daero/)
   const data = await page.evaluate(() => JSON.parse(document.getElementById('data').textContent))
   assert.equal(data.runs.length, 16)
   const fits = async () => {

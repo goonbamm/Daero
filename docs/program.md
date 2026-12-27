@@ -1,8 +1,8 @@
-# Genlet programs
+# Daero programs
 
 [한국어 실험 노트](generation.md) · [JavaScript SDK](sdk.md) · [Model adapters](model.md)
 
-A program describes its own state, view and transitions. The runtime has no registry of app names. Each event runs a short list of assignments. All displayed values and guards are derived from the resulting state. A program works in a tab, in a standalone HTML file or headlessly in Node.
+Daero still reads the original `genlet` code blocks. A program describes its own state, view and transitions. The runtime has no registry of app names. Each event runs a short list of assignments. All displayed values and guards are derived from the resulting state. A program works in a tab, in a standalone HTML file or headlessly in Node.
 
 ## Start with a sentence
 
@@ -133,7 +133,7 @@ Text transitions compile to a finite lookup table. The first source state is ini
 
 ### Teaching several values together
 
-Describe five consecutive states for two quantities or six for three. Give up to 17 complete states. Genlet fits a distinct weighted sum and offset for each next value. It needs at least one more distinct transition than unknown coefficients and independent variation of each coordinate. Every expression is checked on all observations. A temporary array holds the new values before any input changes. This makes the update simultaneous in a language with sequential assignments. Ordinary buttons still run left to right.
+Describe five consecutive states for two quantities or six for three. Give up to 17 complete states. Daero fits a distinct weighted sum and offset for each next value. It needs at least one more distinct transition than unknown coefficients and independent variation of each coordinate. Every expression is checked on all observations. A temporary array holds the new values before any input changes. This makes the update simultaneous in a language with sequential assignments. Ordinary buttons still run left to right.
 
 Try `Press Rise to change seed and stem from 1 and 1 to 2 and 2 to 3 and 3 to 4 and 4 to 5 and 5`. Both values always agree, so the app asks what happens at 1 and 0. Reply `2 and 1` to add one to each, or `1 and 2` to exchange them and add one. Use the main text field or microphone. An answer appends an explicit independent example such as `; case 1 0 => 2 1` to your request. Up to four additional pairs are supported. Escape cancels the turn. New instructions can replace the question.
 

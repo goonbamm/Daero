@@ -211,5 +211,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         console.error('Local model unavailable. Check the Python environment and GGUF path.')
       )
   }
-  server.listen(port, host, () => console.log('Genlet http://' + host + ':' + port))
+  server.listen(port, host, () => console.log('Daero http://' + host + ':' + port))
 }

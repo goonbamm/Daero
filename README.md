@@ -1,20 +1,22 @@
-# Genlet · realtime-genapp
+# Daero
 
-[한국어](README.ko.md) · [Download the demo](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip) · [Replay the experiments](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip) · [Research](research/goals/README.md) · [SDK](docs/sdk.md) · [MIT](LICENSE)
+[한국어](README.ko.md) · [Download the demo](demo/Daero.zip?raw=true) · [Replay the experiments](demo/Daero-goals.zip?raw=true) · [Research](research/goals/README.md) · [SDK](docs/sdk.md) · [MIT](LICENSE)
 
-**Say what you want to do. Genlet proposes an app you can use while you're still speaking.** It infers editable inputs, actions, constraints and live results from a Korean or English goal. When a recognizer revises a word, compatible controls keep their state. You can inspect the logic and take the app away as a single HTML file.
+**Say what you want to do.** Daero turns a spoken or written goal into an interactive browser app. It infers controls and logic from Korean or English. You can start entering values while you speak, inspect the rules and save the app as a single HTML file.
+
+Daero comes from the Korean phrase *말하는 대로*, “as you say it.” Previously called Genlet, it still uses the [`realtime-genapp` package and imports](docs/sdk.md).
 
 **[Watch the 14-second demo](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/docs/media/voice.mp4)** · “I want to talk to a different partner each time our book club meets.” A first name is entered while the synthetic Korean voice is still speaking. The browser pairs four readers over three rounds, covering all six pairs exactly once. [Recording details and automated actions](research/goals/README.md#record-the-reading-group-demo)
 
 > I want to finish a 360 page novel in 12 days.
 
-Enter 30 pages and press **Record**. The remaining work falls to 330. Set the days left to 11 and the daily target returns to 30. The request supplied two numbers. Genlet inferred that you might want a log, an undoable action and a running target.
+Enter 30 pages and press **Record**. The remaining work falls to 330. Set the days left to 11 and the daily target returns to 30. The request supplied two numbers. Daero inferred that you might want a log, an undoable action and a running target.
 
-![Genlet running offline in Korean, after saving 45,000 towards a 450,000 goal over 90 days](docs/media/goals.jpg)
+![Daero running offline in Korean, after saving 45,000 towards a 450,000 goal over 90 days](docs/media/goals.jpg)
 
 > Which cafe has the shortest average wait time?
 
-Genlet infers a text field for the cafe, a numeric field for each wait, an action to log a visit, and a ranked table. Record 12 at Neuti, 15 at Pado and 20 at Neuti. Pado takes the lead as Neuti's average reaches 16. The results use your entries. No live data is fetched.
+Daero infers a text field for the cafe, a numeric field for each wait, an action to log a visit, and a ranked table. Record 12 at Neuti, 15 at Pado and 20 at Neuti. Pado takes the lead as Neuti's average reaches 16. The results use your entries. No live data is fetched.
 
 ![Ranking two cafes in the Korean version after three visits](docs/media/questions.jpg)
 
@@ -24,14 +26,14 @@ We asked the same CPU Qwen3 4B model for four Korean calculators per format. The
 
 | Format | Ordered | By label | Also initial + single edits | Median first chunk | Median completion | Median tokens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Genlet | 3/4 | 4/4 | 4/4 | 2.41 s | 22.79 s | 42 |
+| Daero (Genlet) | 3/4 | 4/4 | 4/4 | 2.41 s | 22.79 s | 42 |
 | OpenUI Lang | 3/4 | 4/4 | 4/4 | 2.52 s | 25.79 s | 46.5 |
 | json-render | 2/4 | 3/4 | 3/4 | 2.85 s | 77.72 s | 123 |
 | A2UI · Lit | 2/4 | 3/4 | 3/4 | 3.54 s | 89.72 s | 166.5 |
 
 “Ordered” uses the requested field order. The secondary “By label” check allows reversed fields if their labels and behavior match. The next column also checks both initial values and single-field updates. Genlet's local planner was disabled. Four tasks cannot establish overall or voice performance.
 
-[Scope, renderer timings and reproduction](research/comparison/README.md) · [Inspect the outputs offline](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-compare.zip) · [한국어 비교표](docs/comparison.md)
+[Scope, renderer timings and reproduction](research/comparison/README.md) · [Inspect the outputs offline](demo/Daero-compare.zip?raw=true) · [한국어 비교표](docs/comparison.md)
 
 ## How close to instant?
 
@@ -59,9 +61,9 @@ The old 4B run passed 9/20 behavioral probes. On those **seen** requests, the ne
 
 In the [comparison study](research/questions/README.md) the 11 passing cases on new text took a median **61.3 ms** through verification. Failures include inferring a day-of-week field from two named days, losing a word in “charging speed” and mishearing the grouping cue in Korean speech.
 
-[Inspect the data, methods, failure cases and prior work](research/goals/README.md) or [download the offline trial reader](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip). Scrub to the end of speech, switch between versions of a trial and change values in the resulting program.
+[Inspect the data, methods, failure cases and prior work](research/goals/README.md) or [download the offline trial reader](demo/Daero-goals.zip?raw=true). Scrub to the end of speech, switch between versions of a trial and change values in the resulting program.
 
-**Can you start before the last adjective?** Some Korean questions identify the fields before saying “highest” or “lowest.” Genlet accepts entries and shows both extremes while waiting for the direction. In a [separate 12-clip test](research/questions/README.md#can-a-person-do-useful-work-before-the-last-word), three recorded values survived from speech end through the final revision in 8/12 cases, up from 1/12. Final rankings passed in 7/12, down from 8/12. The revised run verified those seven rankings a median 443 ms after speech ended.
+**Can you start before the last adjective?** Some Korean questions identify the fields before saying “highest” or “lowest.” Daero accepts entries and shows both extremes while waiting for the direction. In a [separate 12-clip test](research/questions/README.md#can-a-person-do-useful-work-before-the-last-word), three recorded values survived from speech end through the final revision in 8/12 cases, up from 1/12. Final rankings passed in 7/12, down from 8/12. The revised run verified those seven rankings a median 443 ms after speech ended.
 
 An [optional Korean speech experiment](research/questions/README.md#can-we-hear-the-order-sooner) checked the most recent syllables while the primary recognizer waited for more sound. It verified six rankings by speech end and eight within 250 ms on those clips. With **12 new questions and four other synthetic voices**, both settings verified only one by speech end and two in total. Recognizing the wrong noun can defeat a fast planner.
 
@@ -69,7 +71,7 @@ After inspecting the misses, we separated Korean superlatives from field names a
 
 ## Run it
 
-[Download Genlet.zip](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip), extract it and open `Genlet.html`. The compiler, interpreter, exporter and speech replay lab work offline. To use the microphone, your browser may require a local web server. For source checkout use Node.js 22 or newer. The default demo needs no npm install or API key.
+[Download Daero.zip](demo/Daero.zip?raw=true), extract it and open `Daero.html`. The compiler, interpreter, exporter and speech replay lab work offline. To use the microphone, your browser may require a local web server. For source checkout use Node.js 22 or newer. The default demo needs no npm install or API key.
 
 ```sh
 git clone https://github.com/goonbamm/realtime-genapp.git
@@ -92,7 +94,7 @@ The offline file carries the trained browser models. [Server generation](docs/mo
 
 > Press Pulse to change spark from 1 to 3, 3 to 7, 7 to 15
 
-From these transitions Genlet proposes `spark * 2 + 1`. Press **Pulse** four times. You should see 31, a value you never supplied. Continue with a second request.
+From these transitions Daero proposes `spark * 2 + 1`. Press **Pulse** four times. You should see 31, a value you never supplied. Continue with a second request.
 
 > Press Cool to subtract 4 from spark. When spark is at least 20 show Hot
 
@@ -113,7 +115,7 @@ The new button starts from the current state. Press it three times and the warni
 
 Use **규칙** to inspect the generated rules, change them and try the revision in an isolated preview. Choose **앱에 적용** to apply it. **명세 → HTML 저장** downloads the app with its initial values. The export omits data entered into the running app.
 
-Genlet has a small Korean and English compiler, an arithmetic search over examples, a transition-table compiler and an optional [streaming model adapter](docs/model.md). If you describe something outside the local language, a model can attempt a new program. See the [language and limits](docs/program.md).
+Daero has a small Korean and English compiler, an arithmetic search over examples, a transition-table compiler and an optional [streaming model adapter](docs/model.md). If you describe something outside the local language, a model can attempt a new program. See the [language and limits](docs/program.md).
 
 ## Earlier experiments with explicit behavior (v0.3)
 
@@ -127,15 +129,15 @@ We checked the old release and new compiler in the same warm Chromium process. T
 
 **140/140 generated programs** passed the interaction check. This is a small synthetic timing study. It excludes page load, speech recognition and inference. The first request in a cold tab can take longer.
 
-We also sampled **120 unknown systems of two or three simultaneous updates** with random coefficients. We showed only a short sequence of values. Genlet inferred 107, each correct on two new starting states, at a median 7.6 ms to an enabled button. It deferred 13. In a separate simulation, asking for one or two more transitions recovered those 13. All were generated from affine functions. [Details](research/generation/README.md#coupled-updates)
+We also sampled **120 unknown systems of two or three simultaneous updates** with random coefficients. We showed only a short sequence of values. Daero inferred 107, each correct on two new starting states, at a median 7.6 ms to an enabled button. It deferred 13. In a separate simulation, asking for one or two more transitions recovered those 13. All were generated from affine functions. [Details](research/generation/README.md#coupled-updates)
 
 For **20 free-form requests** outside the local grammar, a grammar-guided 4B CPU model produced 16 runnable programs and **9 passed behavioral probes**. Median first control was 13.0 s among the 19 streams that had one. Median completion was 41.3 s. In a separate test of explicit instructions using 16 synthetic speech clips, 13 browser interactions were correct, one was wrong and two were declined. These experiments do not establish accuracy for arbitrary apps or human speech.
 
 [Methods, attempts and failure cases](research/generation/README.md) · [Korean research notes](docs/generation.md)
 
-**[Try the experiments offline](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-study.zip).** Extract the ZIP and open `Genlet-study.html` or build it with `npm ci` and `npm run study`. The reader shows each recorded draft, the model's raw output and the last valid program. You can interact with the result, including programs that failed a test. These recordings belong only to the reader.
+**[Try the experiments offline](demo/Daero-study.zip?raw=true).** Extract the ZIP and open `Daero-study.html` or build it with `npm ci` and `npm run study`. The reader shows each recorded draft, the model's raw output and the last valid program. You can interact with the result, including programs that failed a test. These recordings belong only to the reader.
 
-## More ways to use Genlet
+## More ways to use Daero
 
 The original seven tools remain available under **더 보기**. Try `10 minute timer and a notepad`, start the timer, write a note and request `add a checklist`. [The replay lab](http://127.0.0.1:3000/#lab) compares intermediate recognition events with waiting for the final transcript.
 
@@ -210,7 +212,7 @@ We decoded the same 52 utterances offline and replayed each transcript under fou
 
 ### Is a shorter language enough?
 
-Across 24 reference apps the compact representation reduced o200k_base output tokens from 482 to 302. In [104 local model trials](research/model/README.md), Qwen3 0.6B on CPU matched only 5/26 targets as objects and 4/26 as tuples. Reusing the fixed system prefix reduced median time to first text for objects from 11.79 s to 1.64 s in this environment. The exact-match counts stayed the same. That is why Genlet's default path uses local rules, with optional model streaming for experimentation.
+Across 24 reference apps the compact representation reduced o200k_base output tokens from 482 to 302. In [104 local model trials](research/model/README.md), Qwen3 0.6B on CPU matched only 5/26 targets as objects and 4/26 as tuples. Reusing the fixed system prefix reduced median time to first text for objects from 11.79 s to 1.64 s in this environment. The exact-match counts stayed the same. That is why Daero's default path uses local rules, with optional model streaming for experimentation.
 
 </details>
 

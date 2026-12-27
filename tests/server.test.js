@@ -45,7 +45,7 @@ test('no model requests in default mode and no access to server sources', async 
   assert.equal((await post(body)).status, 403)
   assert.equal((await fetch(origin + '/server.js')).status, 404)
   assert.equal((await fetch(origin + '/model.js')).status, 404)
-  assert.match(await (await fetch(origin)).text(), /Genlet/)
+  assert.match(await (await fetch(origin)).text(), /<title>Daero · 실시간 앱 생성<\/title>/)
 })
 
 test('model gateway accepts only same-origin bounded requests and streams allowed data', async (t) => {

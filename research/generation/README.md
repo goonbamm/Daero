@@ -12,7 +12,7 @@ npm ci
 npm run study
 ```
 
-Open `dist/Genlet-study.html` for a standalone interactive reader in Korean. It shows 86 recorded attempts on 30 requests, including malformed output. Select a trial, move through its valid prefixes and actually use the controls. Times come from the CPU captures. Changing trials or restarting playback resets the machine. Stepping forward can preserve edits to matching fields. The reader is separate from the playground. Its recordings and probes are never compiled into the app or sent to the model.
+Open `dist/Daero-study.html` for a standalone interactive reader in Korean. It shows 86 recorded attempts on 30 requests, including malformed output. Select a trial, move through its valid prefixes and actually use the controls. Times come from the CPU captures. Changing trials or restarting playback resets the machine. Stepping forward can preserve edits to matching fields. The reader is separate from the playground. Its recordings and probes are never compiled into the app or sent to the model.
 
 ## Browser comparison
 

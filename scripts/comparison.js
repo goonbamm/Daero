@@ -25,9 +25,9 @@ const page = template
   .replace('<!-- data -->', () => '<script type="application/json" id="data">' + raw + '</script>')
   .replace('<!-- script -->', () => '<script>' + script + '</script>')
 await mkdir('dist', { recursive: true })
-await writeFile('dist/Genlet-compare.html', page)
+await writeFile('dist/Daero-compare.html', page)
 console.log(
-  'Genlet-compare.html',
+  'Daero-compare.html',
   data.runs.length,
   'model outputs,',
   data.main.rows.length + data.stress.rows.length,

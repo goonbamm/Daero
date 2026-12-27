@@ -12,10 +12,12 @@ try {
   page.on('request', (r) => {
     if (/^https?:/.test(r.url())) errors.push(r.url())
   })
-  const path = 'dist/Genlet-goals.html'
+  const path = 'dist/Daero-goals.html'
   if (process.env.TEST_FILE_URLS) await page.goto(pathToFileURL(path).href)
   else await page.setContent(await readFile(path, 'utf8'))
   await page.waitForSelector('#view .program')
+  assert.match(await page.title(), /^Daero · /)
+  assert.match(await page.textContent('header'), /Daero/)
   const sets = await page.evaluate(() => JSON.parse(document.querySelector('#data').textContent))
   assert.deepEqual(
     sets.map((s) => s.cases.length),

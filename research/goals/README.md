@@ -2,7 +2,7 @@
 
 This study describes the v0.4 goal planner and its 216 viewer trials. The [follow-up on comparison questions](../questions/README.md) adds a sequence model, 106 comparison trials and 84 speech runs measuring early entry and ranking. Another [16 everyday goals](#everyday-goals-in-speech-and-text) were measured twice, once spoken and once typed. Browser tests cover all 438 entries. Historical measurements refer to the versions used when captured.
 
-[한국어 요약](../../docs/goals.md) · [Offline reader](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip) · [Traces](../results/goals) · [Scoring code](report.js)
+[한국어 요약](../../docs/goals.md) · [Offline reader](../../demo/Daero-goals.zip?raw=true) · [Traces](../results/goals) · [Scoring code](report.js)
 
 **Question.** If someone says “I want to finish a 360 page novel in 12 days”, can we infer what to record, the relevant state and the live outputs, and let them use the result before the recognizer declares the sentence final?
 

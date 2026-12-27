@@ -1,4 +1,4 @@
-# Genlet recipes
+# Daero recipes
 
 Each level-two heading lists aliases separated by a vertical bar.
 Optional numeric slots override fields in the records below the heading.

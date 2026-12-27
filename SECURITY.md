@@ -1,6 +1,6 @@
 # Security and privacy
 
-Genlet is experimental. The Node and Python servers are development tools for one trusted user. They do not provide accounts, authentication, billing isolation or durable storage. Use synthetic data to test them.
+Daero (formerly Genlet) is experimental. The Node and Python servers are development tools for one trusted user. They do not provide accounts, authentication, billing isolation or durable storage. Use synthetic data to test them.
 
 ## Data boundaries
 

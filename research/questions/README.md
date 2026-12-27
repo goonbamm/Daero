@@ -1,10 +1,10 @@
 # Inferring observations from a question
 
-[한국어](../../docs/goals.md#무엇이-궁금한지만-말하기) · [Raw records](../results/questions) · [Offline replay](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip) · [Earlier goal experiments](../goals/README.md)
+[한국어](../../docs/goals.md#무엇이-궁금한지만-말하기) · [Raw records](../results/questions) · [Offline replay](../../demo/Daero-goals.zip?raw=true) · [Earlier goal experiments](../goals/README.md)
 
 **Can the question someone wants to answer specify a whole interactive app?** “Which cafe has the shortest average wait time?” implies that each visit needs a name and a wait, the same cafe can appear several times, and the shortest mean wins. No interaction instructions were supplied. A useful app still needs to accept an observation, update the ranking and let a user correct a mistake.
 
-Enter that question in Genlet or choose **대기 시간** for the Korean version. Log visits A 12, B 15, A 20. B wins with 15 versus A's 16. Delete the last row. A wins again. Undo restores B. The generated app starts with an empty history. No observations are fetched or fabricated.
+Enter that question in Daero or choose **대기 시간** for the Korean version. Log visits A 12, B 15, A 20. B wins with 15 versus A's 16. Delete the last row. A wins again. Undo restores B. The generated app starts with an empty history. No observations are fetched or fabricated.
 
 ## How it works
 

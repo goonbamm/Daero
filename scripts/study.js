@@ -61,11 +61,11 @@ const page = ui
 const licenses = (await read('LICENSE')) + '\nGSM8K\n' + (await read(folder + 'GSM8K-LICENSE'))
 await mkdir('dist', { recursive: true })
 await writeFile(
-  'dist/Genlet-study.html',
+  'dist/Daero-study.html',
   page.replace(
     '<pre id="licenses"></pre>',
     () =>
       '<pre id="licenses">' + licenses.replaceAll('&', '&amp;').replaceAll('<', '&lt;') + '</pre>'
   )
 )
-console.log('Genlet-study.html', records.length, 'prompts,', trials.length, 'attempts')
+console.log('Daero-study.html', records.length, 'prompts,', trials.length, 'attempts')
