@@ -5,7 +5,7 @@ import { compileOutline } from './outline.js'
 import { collection } from './records.js'
 import { quantities } from './ground.js'
 import { isName } from './expr.js'
-import { projection } from './columns.js'
+import { pooled, projection } from './columns.js'
 import { readObjectives, objectiveProgram } from './objectives.js'
 import { attributes } from './attributes.js'
 import { bindAmounts } from './amounts.js'
@@ -1771,7 +1771,8 @@ export function purpose(text, interim, prior) {
   }
   // A measured rate can identify both inputs and the requested output
   // even when the phrase model has never seen the unit.
-  const observed = observedRate(c, Relation)
+  const observed = observedRate(c, Relation) ?? pooled(c, Relation)
+  if (observed?.decline) return observed
   if (!observed && !c.keys.length) return null
   const open =
     observed ??

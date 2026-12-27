@@ -3,7 +3,7 @@ import { isName } from './expr.js'
 // These are grammatical binders. The names on their left and right are open
 // vocabulary. They are checked as identifiers, never interpolated as syntax.
 // A per-observation ratio and the ratio of two totals have different
-// meanings. Only the former is supported by this projection.
+// meanings. Resolve the scope of both quantities before deriving a row.
 const noun = /^[a-zA-Z가-힣][a-zA-Z가-힣0-9]{0,14}$/
 const cue =
   /^(?:제일|가장|같은|어느|어떤|지금|언제|일자|날짜|날자|매일|하루|저번|한번만|떨어진|나중에|자동|총|평균|최대|최소|합계|가장높은|얼마|내가|열심히|누가|같은날|항상|기록하고|일정한|어디|얼마나|있어|원래|듣고|내고|쌓아|높은|낮은|많은|적은|싶어|하고|날마다|직전|이전|때마다|하고싶어|할때|그중|오름차순|내림차순)$/
@@ -165,6 +165,178 @@ function outputRules(tail) {
     cap: cap ? { op: boundOps[cap[2]], value: +cap[1] } : null,
     direction: last ? (/낮|작|적|짧|빠른|오름/.test(last) ? 'asc' : 'desc') : null,
   }
+}
+
+// Bind both sides of a comparison to aggregates. A budget or a unit
+// alone is insufficient to infer the order of these operations.
+const chunk = '(?:(?:총|누적|전체)\\s*' + word + '|' + word + '(?:의)?\\s*(?:합계|총합|누계))'
+const combinePattern = new RegExp(
+  prefix +
+    chunk +
+    '\\s*(대비|에\\s*비해|에서|을|를|에)\\s*' +
+    chunk +
+    '(?:으로|로|이|가|을|를|은|는|의)?(?:\\s*(나눈|나누|나눠|곱한|곱하|더한|더하|뺀|빼))?(?=\\s|[.,?!]|$)'
+)
+
+function grouping(text) {
+  const group = axes(text)
+  if (group.length) return group
+  const item =
+    text.match(new RegExp(prefix + word + '마다(?=\\s|$)'))?.[1] ??
+    text.match(new RegExp('(?:어떤|어느|무슨)\\s+' + word + '(?:이|가|의|에서)(?=\\s|$)'))?.[1]
+  return item && safe(item) ? [item] : []
+}
+
+function combineTotals(text) {
+  const grouped = text.replace(
+    /([a-zA-Z가-힣]{1,13})\s+(수|량|액|개수|인원|시간|비용)(?=(?:을|를|이|가|은|는|대비|로|으로|에서|당|와|과|\s+(?:대비|합계|총합)))/g,
+    (token, x, y) => (/^(?:총|누적|전체)$|별로$|대비$|에서$/.test(x) ? token : x + y)
+  )
+  const m = grouped.match(combinePattern)
+  if (!m) return null
+  const [, left1, left2, connect, right1, right2, verb] = m
+  const left = left1 ?? left2,
+    right = right1 ?? right2
+  const relative = /대비|비해/.test(connect)
+  const sign = relative ? '/' : symbols[verb?.[0]]
+  if (
+    !sign ||
+    (relative && verb) ||
+    (!relative &&
+      (connect === '에서'
+        ? sign !== '-'
+        : connect === '에'
+          ? !['+', '*'].includes(sign)
+          : !['/', '*'].includes(sign)))
+  )
+    return { decline: true }
+  const tail = grouped.slice(m.index + m[0].length)
+  // Avoid taking a leading adjective as the entire second quantity.
+  if (
+    !/^\s*(?:$|[.,?!]|가장|제일|순위|높|낮|큰|작|많|적|긴|짧|오름|내림|어느|궁금|어떻|어떤|얼마|몇|좀|값|결과|비교|정리|보고|보여|알|확인|좋|같|각각|\d)/.test(
+      tail
+    )
+  )
+    return { decline: true }
+  return { left, right, sign, relative, tail }
+}
+
+// A proportion needs both a population and the event observed within it.
+// Bind open phrases when the speaker names them. A bare "rate" can be
+// continuous, so only infer counts for explicit countable outcomes.
+const sharePattern =
+  /^(?:전체\s*)?([a-zA-Z가-힣]+(?:\s+[a-zA-Z가-힣]+){0,2}?)\s*중(?:에서|에)?\s+([a-zA-Z가-힣]+(?:\s+[a-zA-Z가-힣]+){0,2}?)\s*(?:비율|비중|백분율|건의\s*비율)(?:이|가|은|는|을|를)?(?=\s|[.,?!]|$)/
+const outcomePattern =
+  /(?:^|\s)(?:누적\s*|전체\s*)?(성공|실패|불량|폐기|회수|취소|재사용|발아|반품|통과|합격|정답|오답|선정|응답|도착|탈락|완료|승)[률율](?:이|가|은|는|을|를)?(?=\s|[.,?!]|$)/
+function shares(text, group) {
+  const rest = text
+    .split(/별로?\s+|마다\s+|(?:어느|어떤|무슨)\s+[가-힣a-zA-Z]{1,15}(?:이|가|의|에서)\s+/)
+    .at(-1)
+  const pair = rest.match(sharePattern)
+  const outcome = pair ? null : rest.match(outcomePattern)
+  if (!pair && !outcome) return null
+  if (outcome && !/누적|전체|%|퍼센트|횟수|건수|합계|모두합|비중/.test(rest)) return null
+  const topic = outcome?.[1]
+  const stem = (s) => s.trim().replace(/의$/, '').replaceAll(/\s+/g, '_')
+  const population = pair ? stem(pair[1]) : topic === '승' ? '전체_경기' : '전체'
+  const event = pair ? stem(pair[2]) : topic === '승' ? '이긴_경기' : topic
+  const named = [population, event]
+  if (
+    named.some((s) => s.length > 13 || !isName(s) || group.includes(s)) ||
+    event === population ||
+    /금액|비용|수입|지출|면적|거리|온도|소득|점유|무게|질량|부피|농도|매출|이익|시간|사용량|금리|와_|과_|대비|_중_/.test(
+      named.join(' ')
+    )
+  )
+    return { decline: true }
+  const found = pair ?? outcome
+  if (!pair && rest.slice(0, found.index).trim()) return { decline: true }
+  const suffix = pair || topic === '승' ? '_수' : '_건수'
+  return {
+    left: population + suffix,
+    right: event + suffix,
+    sign: '/',
+    relative: true,
+    percent: true,
+    tail: rest.slice(found.index + found[0].length),
+  }
+}
+
+// Resolve whether each row or each aggregate contributes one value.
+// "어느 현장이 총 인원 대비 총 수확량이 가장 많지?" gives a group
+// and two quantities without prescribing the controls or arithmetic.
+export function pooled(c, Relation) {
+  const { text, raw, has } = c
+  if (has('medicine', 'care') || !/합계|총합|총|누적|전체|누계|비중|율|률/.test(raw)) return null
+  const group = grouping(text)
+  if (!group.length) return null
+  const spec = combineTotals(text) ?? shares(text, group)
+  if (!spec || spec.decline) return spec
+  const { left, right, sign, relative, percent, tail } = spec
+  const all = [...group, left, right]
+  const reject = { decline: true }
+  if (
+    group.length > 2 ||
+    (!percent && (!safe(left) || !safe(right))) ||
+    new Set(all).size !== all.length ||
+    (!percent && /비중|퍼센트|백분율|%/.test(raw)) ||
+    /가중|평균|매일|하루|중복|이번|지난|주말|주중|제외|빼고|세금|이자|세후|전월|반올림|올림|버림|아닌|말고|예정|추정|추이|변화|증가|감소|변동|비교하지|누적하지|두번째|날짜|일자|직전|최근/.test(
+      raw
+    )
+  )
+    return reject
+  const rules = outputRules(percent ? tail.replace(/%|퍼센트/g, '') : tail)
+  if ((tail.match(/가장|제일|크[고면]|[높낮많적작짧길]고|오름차순|내림차순/g) ?? []).length > 1)
+    return reject
+  if (
+    !rules ||
+    rules.reduction ||
+    /대비|더하|빼|곱|나누|나눈|나눠|차이|제곱|총액|제외|이후|이전|보다|이거나|또는|비율|비중|율|률|면서|그리고|동시에|하고싶고|[좋높낮많적작짧길]고/.test(
+      tail
+    )
+  )
+    return reject
+  const cap = rules.cap
+  if (
+    c.facts.length !== (cap ? 1 : 0) ||
+    (cap && c.facts[0]?.value !== cap.value) ||
+    (percent && cap && (c.facts[0].kind !== 'percent' || cap.value > 100)) ||
+    (/(?:미만|초과|이상|이하)/.test(raw) && !cap)
+  )
+    return reject
+  const label = percent
+    ? '비율_퍼센트'
+    : sign === '/'
+      ? '단위당_값'
+      : sign === '-'
+        ? '합계_차감_후'
+        : '합계_계산값'
+  const a = relative ? right : left,
+    b = relative ? left : right
+  const r = new Relation(group.join(' · ') + '별 ' + label.replaceAll('_', ' '))
+  for (const k of group) r.field(k)
+  for (const k of [left, right]) r.field(k, '#')
+  if (percent) {
+    r.step('require', left + '>0&&' + right + '>=0&&' + right + '<=' + left)
+    for (const key of [left, right]) r.step('require', 'floor(' + key + ')==' + key)
+    r.step('note', '각 묶음의 전체 건수와 그중 해당한 건수를 적으세요.')
+  }
+  r.step('by', ...group)
+    .step('sum', left)
+    .step('sum', right)
+    .step('combine', label + '=' + a + sign + b + (percent ? '*100' : ''))
+  if (sign !== '/') {
+    r.step('note', '각 항목을 먼저 더한 뒤 합계끼리 계산해요.')
+    r.step('note', a + ' 합계 ' + sign + ' ' + b + ' 합계')
+  }
+  if (cap) {
+    const name = ['ge', 'gt'].includes(cap.op) ? '하한' : '상한'
+    if (all.includes(name)) return reject
+    r.step(cap.op, label, name + '=' + cap.value)
+    r.given.add(name)
+  }
+  if (rules.direction) r.step(rules.direction, label)
+  return r
 }
 
 function measures(text) {

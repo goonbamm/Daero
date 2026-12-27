@@ -133,6 +133,24 @@ function parse(text) {
         fresh(name)
         shows.push([name, value])
       }
+    } else if (op === 'combine' || op === 'meanRatio') {
+      // A computation on two summaries, scoped to a group. No input
+      // column or user expression can be smuggled into this projection.
+      const [, name, left, sign, right, percent] =
+        body.match(
+          /^([\p{L}\p{N}_]+)\s*=\s*([\p{L}\p{N}_]+)\s*([-+*/])\s*([\p{L}\p{N}_]+)(\s*\*\s*100)?$/u
+        ) ?? []
+      ensure(
+        name && left !== right && (!percent || sign === '/') && (op !== 'meanRatio' || sign === '/')
+      )
+      once('combine', {
+        name: fresh(name),
+        left,
+        right,
+        sign,
+        percent: Boolean(percent),
+        average: op === 'meanRatio',
+      })
     } else if (op === 'only') {
       ensure(
         args.length > 0 &&
@@ -188,6 +206,7 @@ function parse(text) {
   const {
     unique = [],
     by = [],
+    combine,
     signed,
     roster,
     center,
@@ -212,7 +231,7 @@ function parse(text) {
   ensure(!metrics.some((m) => by.includes(m.key)))
   const coverage = metrics.find((m) => m.op === 'cover')
   if (coverage) ensure(grouped && metrics.length === 1)
-  ensure(metrics.length + by.length + (coverage ? 1 : 0) <= 12)
+  ensure(metrics.length + by.length + (coverage ? 1 : 0) + Number(!!combine) <= 12)
   ensure(!done || !metrics.length)
   ensure(!remain || (!grouped && metrics.length === 1 && metrics[0].op === 'sum'))
   if (signed)
@@ -238,7 +257,7 @@ function parse(text) {
     )
   // Resolve filter and sort columns on the output relation, not the input
   // projection. Ambiguous aggregate names must never silently pick a result.
-  const resolve = (key) => {
+  const resolveMeasure = (key) => {
     if (!metrics.length) {
       const field = column.get(key)
       ensure(field && !['text', 'check', 'paragraph'].includes(field.kind))
@@ -253,6 +272,25 @@ function parse(text) {
     const op = metrics[at - by.length].op
     return { at, kind: op === 'earliest' || op === 'latest' ? 'date' : 'num' }
   }
+  if (combine) {
+    ensure(
+      grouped &&
+        !coverage &&
+        !roster &&
+        !signed &&
+        !metrics.some((m) => (m.key ?? m.op) === combine.name)
+    )
+    const a = resolveMeasure(combine.left),
+      b = resolveMeasure(combine.right)
+    ensure(a.kind === 'num' && b.kind === 'num')
+    combine.a = a.at
+    combine.b = b.at
+    if (combine.average) ensure([a.at, b.at].every((i) => metrics[i - by.length].op === 'sum'))
+  }
+  const resolve = (key) =>
+    combine && key === combine.name
+      ? { kind: 'num', at: by.length + metrics.length }
+      : resolveMeasure(key)
   const sorts = order?.keys.map(resolve) ?? []
   for (const f of filters) {
     const { kind, at } = resolve(f.key)
@@ -261,6 +299,7 @@ function parse(text) {
   }
   return {
     inputs,
+    combine,
     computed,
     guards,
     shows,
@@ -292,6 +331,7 @@ function lower(p, title) {
   )
   const {
     inputs,
+    combine,
     computed,
     guards,
     shows,
@@ -326,6 +366,20 @@ function lower(p, title) {
     emit('table ' + title + ' = ' + literal(columns) + ',' + rows)
   const button = (name, guard, write) => emit('button ' + name + ' if ' + guard + ' => ' + write)
   for (const line of notes) emit('section ' + line)
+  if (combine?.sign === '/') {
+    const numerator = nameOf(combine.left),
+      denominator = nameOf(combine.right)
+    const mode = combine.average ? '기록마다 나눈 값의 평균' : '그룹별로 집계한 뒤 나눠요'
+    emit(
+      'section ' +
+        mode +
+        ' · ' +
+        numerator +
+        ' ÷ ' +
+        denominator +
+        (combine.percent ? ' × 100' : '')
+    )
+  }
   for (const [k, n] of params) emit('num ' + k + ' = ' + n)
   if (during) emit('date ' + during.reference + ' = ""')
   const required = []
@@ -452,6 +506,38 @@ function lower(p, title) {
     const stats = metrics.map((m, i) => aggregate(m, 'it', 'it[' + (width + i) + ']'))
     relation = def('_summary', 'map(_groups,' + list([...keys, ...stats]) + ')')
     headers = [...by.map(nameOf), ...metrics.map((m) => m.label)]
+    if (combine) {
+      const { name, a, b, sign } = combine
+      const left = 'it[' + a + ']',
+        right = 'it[' + b + ']'
+      const equation = left + (combine.percent ? '*100' : '') + sign + right
+      if (combine.average) {
+        // Change only the readout. Keep the same observation columns,
+        // group membership, undo history and filters as the pooled view.
+        const at = by.length + metrics.length
+        def('_rates', 'map(_groups,map(filter(it,' + right + '!=0),' + equation + '))')
+        def('_withRates', 'map(_summary,concat(it,[_rates[i]]))')
+        def('_defined', 'filter(_withRates,len(it[' + at + '])>0)')
+        emit(
+          'alert find(' +
+            selected +
+            ',' +
+            cell(combine.right) +
+            '==0)>=0 => "분모가 0인 개별 기록은 평균에서 제외했어요."'
+        )
+        relation = def('_combined', 'map(_defined,set(it,' + at + ',mean(it[' + at + '])))')
+      } else {
+        if (sign === '/') {
+          // Keep zero-denominator rows in history. An excluded group may
+          // become defined when a later observation changes its denominator.
+          relation = def('_defined', 'filter(_summary,' + right + '!=0)')
+          emit('alert len(_defined)<len(_summary) => "분모가 0인 그룹은 결과에서 제외했어요."')
+        }
+        // Multiply before dividing for exact percentage cutoffs on counts.
+        relation = def('_combined', 'map(' + relation + ',concat(it,[' + equation + ']))')
+      }
+      headers.push(nameOf(name))
+    }
     // Relational division. A row belongs to the intersection exactly
     // when all distinct keys have been observed in this group. Repeated
     // samples from a single key never count twice.

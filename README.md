@@ -22,6 +22,8 @@ Unzip [the demo](demo/Daero.zip?raw=true), open **Daero.html** and select **예�
 | 우리 강아지가 약을 먹었는지 가족끼리 자꾸 헷갈려. | Another carer cannot record the same pet, medication, date and dose slot twice. It compares manual entries in this tab. It gives no dosing advice. |
 | 각 농장에 공통으로 있는 작물을 비교하고 싶어. | Record crops at two farms, then add a third. The intersection changes. Only farms present in the records count. |
 | 집을 고르는데 월세는 낮고 면적은 넓었으면 좋겠어. | Add rents and areas for several homes. The table keeps the trade-offs. Uncheck rent to compare by area alone. Supports 2–4 directions and up to 10 candidates. |
+| 공방별로 구운 접시 중 금이 간 비율이 가장 낮은 곳은? | Compare cracked plates by studio. With batches of 2 out of 2 and 0 out of 18, the studio rate is 10%. Follow up with **기록별 비율의 평균을 보여 줘** for the mean of both rates, 50%. The records stay in place. |
+| 3분에 7장씩 인쇄하면 2시간 30분 동안 몇 장? | At 7 sheets every 3 minutes, the print job yields 350 sheets. Set the extra 30 minutes to zero to see 280. Change the batch size and time independently. |
 
 The new [phrase model](scripts/signals.txt) identifies properties of a Korean request. A [planner](public/purpose.js) binds names, fields, conditions, formulas and ordering. A [compiler](docs/outline.md) writes controls and state transitions for the bounded interpreter. There is no need to register each combination. The recognizer covers a limited set of relationships. Check the units, inferred assumptions and output before relying on the result.
 

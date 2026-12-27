@@ -29,11 +29,37 @@ function simpleSteps(design) {
   return design.outline.split(' | ')
 }
 
+// Both readings must use the two *same* observations and the same groups.
+// No transition is offered on a single field or a mixed pair of reducers.
+function ratioStep(steps) {
+  for (const step of steps.slice(1)) {
+    const m = step.match(
+      /^(combine|meanRatio) [\p{L}\p{N}_]+=([\p{L}\p{N}_]+)\/([\p{L}\p{N}_]+)(?:\*100)?$/u
+    )
+    if (m && steps.includes('sum ' + m[2]) && steps.includes('sum ' + m[3])) return step
+  }
+  return null
+}
+
 export function reviseQuery(text, previous) {
   const design = proposalFor(previous)
   const steps = simpleSteps(design)
   if (!steps || text.length > 90) return null
-  const m = choice.exec(text.trim().replace(/[\s.?!。]/g, ''))
+  const normalized = text.trim().replace(/[\s.?!。]/g, '')
+  const ratio = ratioStep(steps)
+  if (ratio) {
+    const individual =
+      /^(?:각각|개별|기록별|건별|한건씩|기록마다)(?:로|의)?(?:나눈값의?|비율의?)?평균(?:으로|을)?(?:다시)?(?:보여줘|바꿔줘|보고싶어|볼래|계산해줘)요?$/
+    const combined =
+      /^(?:전체|모두|다|전부|그룹별로)?(?:다)?(?:합쳐서|합한뒤에?|합계끼리|합산해서)(?:다시)?(?:나눠줘|나눈값을보여줘|보여줘|계산해줘|보고싶어)요?$/
+    const next = individual.test(normalized)
+      ? 'meanRatio'
+      : combined.test(normalized)
+        ? 'combine'
+        : null
+    if (next) return replaceOperation(design, steps, ratio, next)
+  }
+  const m = choice.exec(normalized)
   if (!m) return null
   const action = resolve(m[2])
   const sort = action === 'reverse' || action === 'asc' || action === 'desc'
@@ -44,10 +70,15 @@ export function reviseQuery(text, previous) {
     (!sort && steps.some((s) => /^(?:roster|center|signed|remain)\b/.test(s)))
   )
     return null
-  const [old, ...args] = possible[0].split(' ')
+  const [old] = possible[0].split(' ')
   if (m[1] && resolve(m[1]) !== old) return null
   const next = action === 'reverse' ? (old === 'asc' ? 'desc' : 'asc') : action
-  steps[steps.indexOf(possible[0], 1)] = [next, ...args].join(' ')
+  return replaceOperation(design, steps, possible[0], next)
+}
+
+function replaceOperation(design, steps, target, next) {
+  const [old, ...args] = target.split(' ')
+  steps[steps.indexOf(target, 1)] = [next, ...args].join(' ')
   const outline = steps.join(' | ')
   const title = design.source.split('\n', 1)[0].slice(4)
   const source = compileOutline(outline, title)
@@ -73,11 +104,20 @@ export function describeQuery(design) {
   if (!steps) return { descriptions, suggestions }
   const locked = steps.some((s) => /^(?:roster|center|signed|remain)\b/.test(s))
   const aggregates = steps.filter((s) => /^(?:sum|mean|min|max|delta) /.test(s))
+  const ratio = ratioStep(steps)
   for (const step of steps.slice(1)) {
     const [op, ...args] = step.split(' ')
     const label = args.join(' · ').replaceAll('_', ' ')
     if (op === 'note') descriptions.push(step.slice(5))
     if (op === 'by') descriptions.push('묶는 기준은 ' + label + '입니다.')
+    if (step === ratio) {
+      descriptions.push(
+        op === 'combine'
+          ? '합계를 먼저 구하고, 같은 그룹의 두 합계를 나눕니다.'
+          : '기록마다 나눈 다음 그룹 안에서 각 기록에 같은 비중을 둬요.'
+      )
+      suggestions.push(op === 'combine' ? '기록별 비율의 평균을 보여 줘' : '합계끼리 나눠 줘')
+    }
     if (op === 'unique') descriptions.push(label + ' 값이 모두 같으면 중복 등록을 막아요.')
     if (op === 'signed') descriptions.push(label + ' 항목은 남은 양까지만 사용할 수 있어요.')
     if (op === 'count') descriptions.push('등록된 횟수를 셉니다.')
