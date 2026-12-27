@@ -7,10 +7,15 @@ function calculation(kind, note) {
   const lines = ['section ' + note]
   const conditions = []
   const cues = ['motion:' + kind]
-  function field(name, initial) {
+  function field(name, initial, rule = '>0') {
     lines.push('num ' + name + ' = ' + initial)
-    conditions.push(name + '>0')
+    conditions.push(name + rule)
     return name
+  }
+  function count(name, initial) {
+    const n = field(name, initial, '>=0')
+    conditions.push('floor(' + n + ')==' + n)
+    return n
   }
   function result(name, value, extra) {
     if (extra) conditions.push(extra)
@@ -19,17 +24,97 @@ function calculation(kind, note) {
       'show ' + name + ' = _valid ? round(' + value + ',8) : "—"',
       'alert !_valid => "' +
         (extra ? '첫 번째 값이 두 번째보다 커야 합니다. ' : '') +
-        '각 값은 0보다 크게 입력하세요"'
+        (conditions.some((c) => c.includes('>=0'))
+          ? '입력 범위와 횟수를 확인하세요"'
+          : '각 값은 0보다 크게 입력하세요"')
     )
     return { lines, cues, confidence: 0.9 }
   }
-  return { field, result }
+  return { field, count, result }
 }
 
 function duration(result, s, hours, extra) {
+  if (/몇초|초단위|초로/.test(s)) return result('소요 시간 · 초', '(' + hours + ')*3600', extra)
   return /몇분|분단위|분으로/.test(s)
     ? result('소요 시간 · 분', '(' + hours + ')*60', extra)
     : result('소요 시간 · h', hours, extra)
+}
+
+// Retain the first measurement scale when a later clause changes only
+// the answer's unit. All linear distances are normalized to kilometres.
+const metres = /(?<!킬로|키로|센티)미터|(?<![kc])m(?![a-z])/
+const kilometres = /킬로|키로|km/
+const distanceWord = /거리|편도|이동량|길이|킬로|키로|미터|km|몇m/
+const moving =
+  /걷|걸었|걸어|걸은|산책|조깅|러닝|달리|달린|마라톤|뛰|뛴|자전거|수영|이동|운전|주행|트랙|코스|레인|왕복|바퀴|출퇴근/
+const timeAsked =
+  /얼마나걸|시간이얼마|몇시간|몇분|몇초|걸릴|걸리|걸려|소요시간|필요한시간|이동시간이/
+function lengthResult(result, s, km) {
+  const output = s.split(/총|전체|합쳐|모두|결과|환산/).at(-1)
+  const scales = output.match(/킬로미터|키로미터|킬로|키로|km|미터|m/g) ?? []
+  const last = scales.at(-1) ?? ''
+  const convert =
+    metres.test(last) && (scales.length > 1 || output !== s || /미터로|m로|미터단위/.test(s))
+  return convert ? result('이동 거리 · m', '(' + km + ')*1000') : result('이동 거리 · km', km)
+}
+
+function repeated(s) {
+  const trip = /왕복|오가|왔다갔다|다녀온|갔다온|출퇴근/.test(s)
+  const step = /보폭|걸음수|걸음길이|몇걸음/.test(s)
+  const lap = /바퀴|랩수|트랙|코스|레인|수영장/.test(s)
+  const repeats =
+    /몇(?:번|회|차례|바퀴)|여러(?:번|회|바퀴)|횟수|회수|바퀴수|랩수|돌았는지|왕복수|출근일수|다닌날|걸음수|몇걸음/.test(
+      s
+    )
+  if (!(step || lap || trip || (repeats && moving.test(s)))) return null
+  if (!distanceWord.test(s) && !/보폭|한바퀴|레인|수영장|트랙/.test(s)) return null
+  if (
+    !repeats &&
+    !(trip && /편도/.test(s) && /총거리|전체거리|왕복거리|몇(?:킬로|키로|km)/.test(s))
+  )
+    return null
+  if (/시속|속도|속력|평균|시간|몇분|몇초|페이스|반지름|지름|원형|면적|각각|다른|매일|하루/.test(s))
+    return null
+  if (
+    /몇(?:번|회|바퀴|걸음)(?:을|를|이나)?(?:해야|걸어야|돌아야|가야|뛰어야|가능|필요|할수)/.test(s)
+  )
+    return null
+  const daily = /출근일수|다닌날/.test(s)
+  const input = s.split(/몇번|몇회|몇바퀴|총|전체|합쳐/)[0]
+  const cm = /센티|cm/.test(input) || (step && !metres.test(input))
+  const m = metres.test(input) || (lap && !kilometres.test(input) && !/코스/.test(s))
+  const unit = cm ? 'cm' : m ? 'm' : 'km'
+  const label = step ? '보폭' : trip ? '편도_거리' : lap ? '한_바퀴_거리' : '한_번의_거리'
+  const { field, count, result } = calculation(
+    'lengths',
+    (trip ? '왕복은 편도의 두 배' : '매번 같은 거리') + ' · 길이는 ' + unit
+  )
+  let length = field(label + '_' + unit, cm ? 70 : m ? 50 : 2)
+  if (trip) length += '*2'
+  if (repeats)
+    length +=
+      '*' +
+      count(
+        step ? '걸음_수' : daily ? '출근_일수' : trip ? '왕복_횟수' : lap ? '바퀴_수' : '횟수',
+        10
+      )
+  return lengthResult(result, s, length + (cm ? '/100000' : m ? '/1000' : ''))
+}
+
+function pace(s) {
+  if (
+    !/페이스|(?:킬로미터|키로미터|킬로|키로|km)당/.test(s) ||
+    (!moving.test(s) && !distanceWord.test(s))
+  )
+    return null
+  if (/마일|구간|왕복|시속|속도|속력|휴식|쉬|고도|목표페이스.*유지/.test(s)) return null
+  const given = /페이스(?:를유지|로|와|랑|에따라|대로|를알|가주어)|당걸리는시간/.test(s)
+  const { field, result } = calculation('pace', '1 km당 걸린 시간 · 분은 소수로 입력')
+  const km = field('거리_km', 5)
+  if (given && timeAsked.test(s))
+    return duration(result, s, km + '*' + field('페이스_분_per_km', 6) + '/60')
+  const minutes = field('이동_시간_분', 30)
+  return result('평균 페이스 · 분/km', minutes + '/' + km)
 }
 
 // A leg can be specified by its speed and either time or distance.
@@ -113,16 +198,35 @@ function arity(text) {
 
 export function inferMotion(text) {
   if (typeof text !== 'string' || text.length > 320) return null
-  const s = text.replace(/[\s,.?!。]/g, '')
+  const s = text.toLowerCase().replace(/[\s,.?!。]/g, '')
+  if (
+    /비용|요금|연비|기름|칼로리|열량|전력|금액|가격|배속|생산|인쇄|정렬|순위|비교|기록해|기록하|말고|버튼|취소|몇시(?!간)|가속|감속|분당요금/.test(
+      s
+    ) &&
+    !/동시|같이|함께/.test(s)
+  )
+    return null
+  const normalized = text
+    .replace(/(?:1|한|일)\s*(?:km|킬로미터|키로미터|킬로|키로)\s*당/gi, 'km당')
+    .replace(/한\s*(?:바퀴|걸음|번|회)(?=\s*(?:당|의|에|길이|거리|가|를))/g, '')
+  const explicit =
+    /\d|(?:두|세|네|다섯|여섯|일곱|여덟|아홉|열|십|백|천)\s*(?:번|회|바퀴|걸음|미터|킬로|키로|분|초|시간|km)|시속\s*[영일이삼사오육칠팔구십백천만]+(?:\s*(?:킬로|키로|으로|로)|$)/i.test(
+      normalized
+    )
+  if (!explicit && !quantities(normalized).length) {
+    const leg = repeated(s) ?? pace(s)
+    if (leg) return leg
+  }
   // Solve one continuous journey with a possible stop. A repeated leg
   // scales the variable time only. Do not average rates in this branch.
   if (
-    !/\d|거리당|가속|몇시(?!간)|추월|중간속도|몇회|서로|구간|평균|속력차|분속|초속|비용|금액|기름|연비|제외/.test(
+    !explicit &&
+    !/\d|거리당|가속|몇시(?!간)|추월|중간속도|몇회|서로|구간|속력차|분속|초속|비용|금액|기름|연비|제외|몇번|횟수/.test(
       s
     ) &&
     /거리|편도|출발지/.test(s) &&
     /시속|속력|속도/.test(s) &&
-    /몇분|몇시간|얼마나걸|걸릴|소요시간|걸리나|몇분이나/.test(s) &&
+    timeAsked.test(s) &&
     /왕복|쉬|휴식|정차|머무|체류/.test(s) &&
     !/달랐|다르|각각|갈때|올때/.test(s) &&
     !quantities(text).length
@@ -136,11 +240,11 @@ export function inferMotion(text) {
     const km = field(round ? '편도_거리_km' : '거리_km', 20)
     const speed = field('속도_kmh', 60)
     const hours = km + (round ? '*2' : '') + '/' + speed
-    const wait = stop ? '+' + field('총_휴식시간_분', 15) + '/60' : ''
+    const wait = stop ? '+' + field('총_휴식시간_분', 15, '>=0') + '/60' : ''
     return duration(result, s, hours + wait)
   }
   if (
-    !/속도|속력|시속|거리|왕복|구간|마주|서로|양쪽|양끝|뒤쫓|따라잡|따라붙|추월|동시|함께|같이/.test(
+    !/속도|속력|시속|초속|분속|거리|왕복|구간|마주|서로|양쪽|양끝|뒤쫓|따라잡|따라붙|추월|동시|함께|같이/.test(
       s
     )
   )
@@ -148,7 +252,7 @@ export function inferMotion(text) {
   // Do not reinterpret explicit measurements, other target quantities, or
   // non-constant speed and multi-part journeys as a two-rate calculation.
   if (
-    /초속|분속|(?<!얼)마일|미터|가속|감속|정차|휴식|쉬[어는고]|비용|요금|가격|연비|기록|비교|정렬|순위|몇시(?!간)|후출발|늦게|시차|뒤에출발|나중에|몇초|초단위|시속[영일이삼사오육칠팔구십백천만]+(?:킬로|키로|으로|로)|키로/.test(
+    /(?<!얼)마일|가속|감속|정차|휴식|쉬[어는고]|비용|요금|가격|연비|기록|비교|정렬|순위|몇시(?!간)|후출발|늦게|시차|뒤에출발|나중에|시속[영일이삼사오육칠팔구십백천만]+(?:킬로|키로|으로|로)/.test(
       s
     )
   )
@@ -156,11 +260,8 @@ export function inferMotion(text) {
   const count = arity(text)
   if (!count) return null
 
-  const durationAsked =
-    /얼마나걸|얼마만|얼마후|시간이얼마|언제|몇시간|몇분|걸릴|걸리|걸려|걸린시간|소요시간|필요한시간/.test(
-      s
-    )
-  const speed = /속도|속력|시속/.test(s)
+  const durationAsked = timeAsked.test(s) || /얼마만|얼마후|언제|걸린시간/.test(s)
+  const speed = /속도|속력|시속|분속|초속/.test(s)
   const average =
     /평균(?:이동|주행)?(?:속도|속력|시속)(?!으로|로|와|과)/.test(s) ||
     (speed && /평균은|평균이얼마/.test(s))
@@ -169,6 +270,11 @@ export function inferMotion(text) {
     /같은(?:길|거리|구간|코스)|동일한?거리|거리가같|절반씩/.test(s) ||
     (roundTrip && !/다른길|다른코스|거리가다/.test(s))
   const sameTime = /같은시간|시간이같|동일한?시간/.test(s)
+  if (
+    /초속|분속|미터|키로/.test(s) &&
+    /왕복|같은거리|구간|마주|함께|같이|따라잡|동시(?!간)/.test(s)
+  )
+    return null
   if (roundTrip && count !== 2) return null
   if (roundTrip || sameDistance || /구간|전반.*후반/.test(s) || (sameTime && average)) {
     if (average || (speed && durationAsked && !sameTime && !/평균/.test(s)))
@@ -183,7 +289,7 @@ export function inferMotion(text) {
     if (!durationAsked && !/만나는시간|따라잡는시간/.test(s)) return null
     return count === 2 ? parallel(s, false, true, chase, count) : null
   }
-  if (durationAsked && /동시|함께|같이/.test(s)) {
+  if (durationAsked && /동시(?!간)|함께|같이/.test(s)) {
     const liquid = /수도|호스|펌프|배수|급수|유량|물탱크/.test(s)
     if (/원통|원기둥|정육면체|직육면체|반지름/.test(s)) return null
     if (!liquid && !/작업|일[하할해]|일을|완성|생산|제작/.test(s)) return null
@@ -193,25 +299,54 @@ export function inferMotion(text) {
     return parallel(s, liquid, false, subtract, count)
   }
 
-  if (/\d/.test(s) || count !== 2) return null
-  const distance = /거리|이동량/.test(s)
-  const time = /시간|분동안/.test(s)
+  if (explicit || count !== 2 || /페이스|파일|전송|데이터|다운로드|출력|업로드|배수/.test(s))
+    return null
+  const distance = distanceWord.test(s)
+  const time = /시간|분동안|초동안|걸린|몇분|몇초/.test(s)
   if (Number(speed) + Number(distance) + Number(time) < 2) return null
-  if (!/얼마|몇|걸리|걸릴|구하|궁금|알고|계산|싶|평균/.test(s)) return null
-  const { field, result } = calculation('uniform', '일정한 속도로 이동 · 속도는 km/h')
+  const perSecond = /초속|m\/s/.test(s)
+  const perMinute = /분속/.test(s)
+  const unit = perSecond ? 'm/s' : perMinute ? 'm/min' : 'km/h'
+  const { field, result } = calculation('uniform', '일정한 속도로 이동 · 속도는 ' + unit)
+  const km = () =>
+    metres.test(s) && !/m\/s/.test(s) ? field('거리_m', 500) + '/1000' : field('거리_km', 10)
+  const hours = () =>
+    /분동안|분단위|몇분|시간_분/.test(s)
+      ? field('이동_시간_분', 30) + '/60'
+      : /초동안|몇초/.test(s)
+        ? field('이동_시간_초', 30) + '/3600'
+        : field('이동_시간_h', 2)
+  const rate = () =>
+    perSecond
+      ? field('초속_m', 5) + '*3.6'
+      : perMinute
+        ? field('분속_m', 80) + '*0.06'
+        : field('속도_kmh', 10)
   if (
     speed &&
     time &&
-    /얼마나(?:멀리|갈|가|이동)|(?:갈|간|이동한|달린|가능한)거리|거리가얼마/.test(s)
+    !timeAsked.test(s) &&
+    !/시속(?:이|은)?몇/.test(s) &&
+    /얼마나(?:멀리|갈|가|이동)|(?:갈|간|이동한|달린|가능한)거리|거리가얼마|몇(?:킬로|키로|km|미터|m)|(?:이동|주행)거리를(?:알|계산|구)/.test(
+      s
+    )
   )
-    return result('이동 거리 · km', field('속도_kmh', 10) + '*' + field('이동_시간_h', 2))
+    return lengthResult(result, '총' + s, rate() + '*' + hours())
   if (
     distance &&
     time &&
-    (average || /(?:시속|속력|속도)(?:가|이|을|를|은|는)?(?:얼마|알고|구하|계산|궁금)/.test(s))
+    ((!durationAsked && average) ||
+      /(?:시속|속력|속도|초속|분속)(?:가|이|을|를|은|는)?(?:얼마|알고|구하|계산|궁금|몇)/.test(s))
   )
-    return result('평균 속도 · km/h', field('거리_km', 10) + '/' + field('이동_시간_h', 2))
-  if (speed && distance && durationAsked)
-    return duration(result, s, field('거리_km', 10) + '/' + field('속도_kmh', 5))
+    return result(
+      '평균 속도 · ' + unit,
+      km() + '/(' + hours() + ')' + (perSecond ? '/3.6' : perMinute ? '/0.06' : '')
+    )
+  if (
+    speed &&
+    distance &&
+    (durationAsked || /거리(?:랑|와|를|하고|에|가)|(?:속도|속력|시속)(?:와|과|랑|하고)거리/.test(s))
+  )
+    return duration(result, s, km() + '/(' + rate() + ')')
   return null
 }

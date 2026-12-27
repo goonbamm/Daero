@@ -38,7 +38,9 @@ const tax = /부가세|부가가치세|세금|세율|원천징수|소득세|세�
 const discount = /할인|세일/
 const freight = /배송비|배달비|택배비|운송비|배달료|배송료/
 const quantity = /판매량|판매수(?!수료)|수량|개수|갯수|팔린수|팔린개|판개|팔았|주식수|주수|장수/
-const split = /나눠|나누|각자|더치페이|균등|똑같이(?:분배|부담|정산)|한명당얼마|인당얼마/
+const split =
+  /나눠|나누|각자|더치페이|균등|똑같이(?:분배|부담|정산|내|나눌)|한명당얼마|인당얼마|한사람당얼마/
+const coupon = /쿠폰|할인액|할인금액|정액할인/
 
 function commission(s, b, amount, sign) {
   if (!fee.test(s)) return amount
@@ -48,12 +50,16 @@ function commission(s, b, amount, sign) {
 }
 
 function markedDown(s, b, amount) {
-  if (discount.test(s) && !/할인액|할인금액|정액할인/.test(s)) {
+  // A fixed voucher is one reduction, even when called a 할인 쿠폰.
+  // Only stack it with a rate when there is separate percentage evidence.
+  const rateVoucher = /정률쿠폰|퍼센트쿠폰|할인[율률]쿠폰/.test(s)
+  const hasRate = /할인[율률]|퍼센트할인|할인후|할인하고|세일/.test(s)
+  if (rateVoucher || (discount.test(s) && (!coupon.test(s) || hasRate))) {
     amount += '*(1-' + b.rate('할인율', 20) + ')'
     if (/연속|중복|추가할인|또할인|한번더|이중/.test(s))
       amount += '*(1-' + b.rate('추가_할인율') + ')'
   }
-  if (/쿠폰|할인액|할인금액|정액할인/.test(s)) {
+  if (coupon.test(s) && !rateVoucher) {
     const cut = b.won('할인액', 1000)
     b.guards.add(amount + '>=' + cut)
     amount = '(' + amount + '-' + cut + ')'
@@ -165,7 +171,11 @@ function exchange(s, b) {
     [/위안|cny/i, '위안', 190],
     [/파운드|gbp/i, '파운드', 1700],
   ].filter(([pattern]) => pattern.test(s))
-  if (currencies.length !== 1 || /우대|시세|매매|관세|오늘|최신|지금|찾아|조회/.test(s)) return null
+  if (
+    currencies.length !== 1 ||
+    /우대|시세|매매|관세|오늘|최신|지금|찾아|조회|환율[이가은는]?(?:얼마|알려|몇)/.test(s)
+  )
+    return null
   const [, currency, example] = currencies[0]
   // "달러로 결제" describes the source of a payment, but "달러로
   // 바꿔" names the destination. A spoken purchase can contain both.
@@ -174,12 +184,14 @@ function exchange(s, b) {
     s
   )
   const toWon =
-    /(?:원화|한화|한국돈|우리돈|원)(?:로|으로)(?:바꾸|바꿔|환전|환산|계산|얼마|따지)|몇원/.test(s)
+    /(?:원화|한화|한국돈|우리돈|원)(?:로|으로|을|은|이)(?:바꾸|바꿔|환전|환산|계산|얼마|따지)|몇원|(?:달러|유로|엔화|위안|파운드)(?:는|가|를|을)?(?:우리돈|한국돈|원화)/.test(
+      s
+    )
   const fromWon =
     buying ||
     (!toWon &&
       !paying &&
-      /(?:원화|한국돈|한화|우리돈|원)(?:을|를|로부터)|달러로|유로로|엔화로|엔으로|위안으로|파운드로|몇달러/.test(
+      /(?:원화|한국돈|한화|우리돈|원)(?:을|를|로부터)|(?:가진|보유한|있는)(?:원화|우리돈|한국돈)|달러로|유로로|엔화로|엔으로|위안으로|파운드로|몇달러/.test(
         s
       ))
   const rate = b.input(currency + '당_환율_원', example, '>0')
@@ -401,12 +413,42 @@ function recurring(s, b) {
   return payable(s, b, 'recurring', amount, period + ' 비용 합산 · 초기 비용은 한 번만 반영')
 }
 
+function adjusted(s, b, amount, net = false) {
+  amount = markedDown(s, b, amount)
+  amount = commission(s, b, amount, net ? '-' : '+')
+  if (tax.test(s)) amount += (net ? '*(1-' : '*(1+') + b.rate('세율') + ')'
+  if (/팁/.test(s)) amount += '*(1+' + b.rate('팁_비율') + ')'
+  if (freight.test(s)) amount += (net ? '-' : '+') + b.won('배송비', 3000)
+  return amount
+}
+
+// A relative child fare shares the adult price. Independent fares
+// receive independent price fields. Counts remain editable in both cases.
+function fares(s, b) {
+  if (!/어른|성인|대인/.test(s) || !/어린이|아이|아동|소인|청소년|학생/.test(s)) return null
+  if (!/요금|가격|입장료|관람료|표값|티켓|운임|표를|반값|절반/.test(s)) return null
+  if (/무료|면제|나이|몇살|어른은반값|성인은반값/.test(s)) return null
+  const teen = /청소년|학생/.test(s)
+  if (teen && /어린이|아이|아동|소인/.test(s)) return null
+  const youth = teen ? '청소년' : '어린이'
+  const half = /절반|반값|반갑|반가격|반액|의반/.test(s)
+  const adult = b.won('성인_요금')
+  const child = half ? adult + '/2' : b.won(youth + '_요금', 7000)
+  const adults = b.count('성인_수', 2)
+  const children = b.count(youth + '_수', 1)
+  const subtotal = '(' + adult + '*' + adults + '+' + child + '*' + children + ')'
+  const amount = adjusted(s.replace(/(?:반값|반액|절반)할인/g, ''), b, subtotal)
+  const note = half ? youth + ' 요금은 성인 요금의 절반' : '연령별 요금에 해당 인원수를 곱해 합산'
+  return payable(s, b, 'fares', amount, note)
+}
+
 function checkout(s, b) {
   // Leave plain bills and discount reversals to the arithmetic solver.
   const vat = /부가세|부가가치세/.test(s)
   const net =
-    /실수령|세후|원천징수|공제|남는|남아|남을|떼[면고]|(?<!결)제[하한]|차감|빼고|빼면|뺀/.test(s)
-  const prices = /단가|개당|장당|권당|수량|개수|갯수/.test(s)
+    /실수령|세후|원천징수|공제|남는|남아|남을/.test(s) ||
+    (!coupon.test(s) && /떼[면고]|(?<!결)제[하한]|차감|빼고|빼면|뺀/.test(s))
+  const prices = /단가|개당|장당|권당|수량|개수|갯수|한개가격|하나에|하나당|한개에/.test(s)
   const deposit = /계약금|선금|예약금|선납금|선불금|보증금/.test(s)
   const share = split.test(s)
   const steps = /연속|중복|추가할인|또할인|한번더|이중/.test(s)
@@ -442,12 +484,13 @@ function checkout(s, b) {
     )
   if (
     !deposit &&
+    !coupon.test(s) &&
     !(discount.test(s) && (steps || (prices && !/할인[율률]|쿠폰/.test(s)))) &&
     !(extra && (prices || share || freight.test(s) || fee.test(s) || net || /쿠폰/.test(s)))
   )
     return null
   if (
-    !/가격|금액|상품|단가|식사|물건|구매|결제|정산|실수령|잔금|총액|요금|지불|나눠|비용|남는돈|팁/.test(
+    !/가격|금액|상품|단가|식사|물건|구매|결제|정산|실수령|잔금|총액|요금|지불|나눠|비용|남는돈|팁|주문|배송비|개당|수량/.test(
       s
     )
   )
@@ -455,11 +498,7 @@ function checkout(s, b) {
   let amount = prices
     ? b.won('개당_가격') + '*' + b.count('수량')
     : b.won(net ? '세전_금액' : discount.test(s) ? '정가' : '기준_금액', 50000)
-  amount = markedDown(s, b, amount)
-  amount = commission(s, b, amount, net ? '-' : '+')
-  if (tax.test(s)) amount += (net ? '*(1-' : '*(1+') + b.rate('세율') + ')'
-  if (/팁/.test(s)) amount += '*(1+' + b.rate('팁_비율') + ')'
-  if (freight.test(s)) amount += (net ? '-' : '+') + b.won('배송비', 3000)
+  amount = adjusted(s, b, amount, net)
   if (deposit) {
     if (!/잔금|남은|나머지|빼면|뺀|차감|추가로|더내/.test(s)) return null
     const paid = /비율|계약금률|퍼센트/.test(s)
@@ -473,10 +512,20 @@ function checkout(s, b) {
 }
 
 export function inferMoney(text) {
+  // Repair clipped currency syllables only in a conversion context.
+  // Normalize before grounding so an amount in spoken dollars still
+  // prevents placeholder values from taking its place.
+  if (/환\s*[율률전산]|원\s*화|(?:우리|한국)\s*돈/.test(text)) {
+    text = text
+      .replace(/[딸달덜]\s*[러라]|[날달딸]\s*로(?=\s*당)/g, '달러')
+      .replace(/원\s*화\s*[율률]/g, '원화환율')
+      .replace(/환\s*률/g, '환율')
+  }
   // "몇 분은 무료" describes an unknown allowance. Elsewhere "몇 분"
   // can ask for duration, which the forward charge cannot answer.
   const s = text
     .replace(/[\s,.?!。]/g, '')
+    .replace(/각각(?=다른|달라|다르고|요금|표값|가격|단가|인원)/g, '')
     .replace(/몇(?=(?:분|시간|건|개|회)(?:까지|동안)?[은는이가]?(?:무료|공짜|면제))/g, '')
   if (
     !/[가-힣]/.test(s) ||
@@ -493,21 +542,28 @@ export function inferMoney(text) {
     return null
   const facts = text
     .replace(/세\s*일(?=\s*(?:가|금액|중|하|후|전|상품))/g, '할인')
-    .replace(/한\s*(명|번|시간)\s*당/g, '$1당')
+    .replace(/한\s*(명|번|시간|개)\s*당/g, '$1당')
+    .replace(/한\s*개\s*(?:에|가격)/g, '개당')
     .replace(/일\s+한\s*시간/g, '일한시간')
   if (quantities(facts).length) return null
   const b = budget()
   // Strong rate + quantity evidence often precedes the question ending.
   if (/시급|시간당/.test(s) && /근무|일한|일하|일했|알바|노동|일당|일급|임금|급여/.test(s))
     return wages(s, b)
-  const bill = pooled(s, b) ?? usageBill(s, b)
+  const bill = pooled(s, b) ?? usageBill(s, b) ?? fares(s, b)
   if (bill) return bill
   if (
-    /환율|환전|환산|원화로|한국돈으로|우리돈으로/.test(s) &&
-    /환전|환산|바꾸|바꿔|결제|구매|가격|수수료|원화|한국돈|우리돈/.test(s)
+    /환율|환전|환산|원화|한국돈|우리돈/.test(s) &&
+    /환전|환산|바꾸|바꿔|결제|구매|가격|수수료|원화|한국돈|우리돈|가진|보유한/.test(s)
   )
     return exchange(s, b)
   if (/원금|예금/.test(s) && /금리|이자율|이율|복리|단리/.test(s)) return interest(s, b)
+  if (
+    coupon.test(s) &&
+    /주문|배송|상품|구매|결제|나눠|수량/.test(s) &&
+    !/판매|매출|원가|이익/.test(s)
+  )
+    return checkout(s, b)
   if (/기간|개월|달간|동안|일수|주수|여러날|며칠간|연간|초기비|가입비|설치비/.test(s)) {
     const cost = recurring(s, budget())
     if (cost) return cost

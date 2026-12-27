@@ -74,3 +74,33 @@ test('decline ambiguous directions, units, quantities and out-of-scope goals', (
 test('a fixed stop is not doubled with a return trip', () => {
   scenario('편도 거리와 속도를 알면 휴식까지 합쳐 왕복 몇 분이 걸릴까?')([40, 80, 15], 75, /분/)
 })
+
+test('repeat lengths, doubling only a return trip, with a stable preview', () => {
+  const partial = '수영장 레인이 몇 미터인지랑 몇 번 왕복했는지'
+  const complete = partial + '로 내가 총 몇 km 수영했는지 알고 싶어.'
+  for (const goal of [partial, complete]) {
+    const swim = scenario(goal)
+    swim([25, 12], 0.6, /km$/)
+    swim([50, 0], 0, /km$/)
+    swim([50, 1.5], null, /km$/)
+  }
+  scenario('트랙 한 바퀴가 몇 미터인지랑 바퀴 수로 총 몇 km를 뛴 걸까')([400, 7], 2.8, /km$/)
+  scenario('보폭이랑 걸음 수로 총 몇 미터를 걸었나')([75, 1200], 900, /m$/)
+  scenario('집에서 회사까지 편도 거리와 출근 일수로 총 왕복 거리가 궁금해')([7, 5], 70, /km$/)
+})
+
+test('uniform travel time can appear early and changes scale with the requested unit', () => {
+  const text = '달릴 거리랑 평균 속도를 알면'
+  scenario(text)([12, 8], 1.5, /h$/)
+  scenario(text + ' 몇 분 걸리지')([12, 8], 90, /분$/)
+  scenario('이동 거리가 몇 미터인지와 초속으로 몇 초 걸릴까')([240, 6], 40, /초$/)
+  scenario('시속과 이동 시간으로 몇 미터 이동했는지 알려 줘')([5, 1.5], 7500, /m$/)
+  scenario('달린 거리와 걸린 시간으로 킬로미터당 평균 페이스 계산해줘')([5, 32], 6.4, /분\/km/)
+  scenario('마라톤 거리와 페이스로 몇 시간 걸릴까')([30, 6], 3, /시간/)
+  for (const goal of [
+    '400미터 트랙을 몇 바퀴 달렸는지로 거리를 알려줘',
+    '수영장 레인을 두 번 왕복한 거리',
+    '시속 오십으로 달리면 거리에 따라 몇 시간 걸릴까',
+  ])
+    assert.equal(inferMotion(goal), null)
+})

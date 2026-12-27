@@ -3,7 +3,7 @@
 export function conversion(s, calculation) {
   if (/절약|저렴|누진|월별|효율|손실|예약|이자|매출|목표금액|주문|평균|순위|비교|가장|기록/.test(s))
     return null
-  if (/체질량지수|비엠아이|bmi/i.test(s)) {
+  if (/체질[량랑양][지짓]수|비엠아이|bmi/i.test(s)) {
     if (/몇키로|몇킬로|몇센티|목표|정상|적정|예상/.test(s)) return null
     const { input, fraction, show } = calculation('index')
     const height = input('키_cm', 170, '>0')

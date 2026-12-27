@@ -720,11 +720,23 @@ $('#mic').onclick = () => {
       )
     }
     const earlyFields = new Set()
+    const calculationKeys = new Set()
     rec.suggest = (partial, primary) => {
-      if (followUp || rec.continuous || !partial || rec.accept(primary)) return false
+      if (followUp || rec.continuous || !partial) return false
       const candidate = interimPlanner(partial, saved.specs)
       const proposal = proposalFor(candidate)
       const accepted = (proposal?.score ?? 0) >= 0.75 && book.guard(partial, candidate, saved.specs)
+      const math =
+        accepted &&
+        proposal.features.some((f) =>
+          /^(geometry|motion|intensity|arithmetic|batches|durations|money):/.test(f)
+        )
+      if (math && calculationKeys.size < 12) calculationKeys.add(fieldNames(proposal))
+      if (rec.accept(primary)) {
+        if (!math || reply(primary) || hasEditedDraft()) return false
+        const current = proposalFor(planner(primary, saved.specs))
+        return !!current && preferCalculation(primary, partial, current, proposal, true)
+      }
       if (accepted && proposal.features.includes('groupBy') && earlyFields.size < 12)
         earlyFields.add(fieldNames(proposal))
       return accepted
@@ -737,7 +749,7 @@ $('#mic').onclick = () => {
         const a = proposalFor(planner(first, saved.specs))
         const b = proposalFor(planner(second, saved.specs))
         if (
-          preferCalculation(first, second, a, b) &&
+          preferCalculation(first, second, a, b, b && calculationKeys.has(fieldNames(b))) &&
           (!hasEditedDraft() ||
             (session.state.design && fieldNames(session.state.design) === fieldNames(b)))
         )

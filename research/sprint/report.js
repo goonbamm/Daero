@@ -10,6 +10,7 @@ const original = '991ddb78862658adc5da5d58a377e471b15854c8c0ede434b49f0e209f4f69
 const reserve = 'e3f5f7a2874e450ba0a9d79f6cb823129d0bca83767721321b48f52867e6faa8'
 const third = '13116ef6adf171d026e50c199e4769accc452686430d6c12aa51d47bfa43612b'
 const fourth = '7899fdfec2c88aeafeef3b8487d9208000b822e08de1ada3beaba94ae198579a'
+const fifth = 'cd315b5f88e176e943f75dbdb6bb830dae7495ac5be9e906b25bf86bbf1792c8'
 const prior = ['newgear', 'archive', 'marathon', 'buddy', 'outing', 'booth']
 const everyday = {
   basic: ['newgear', 'studio', 'archive', 'marathon', 'buddy', 'bags', 'outing', 'booth'],
@@ -272,7 +273,7 @@ export function loadRuns(args = []) {
     .map((arg) => arg.replace(/\.json$/, ''))
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
   const dev = corpus(read('../goals/everyday.jsonl'))
-  const blind = corpus(read('holdout.jsonl'), sha?.slice(9) ?? fourth)
+  const blind = corpus(read('holdout.jsonl'), sha?.slice(9) ?? fifth)
   const runs = []
   let version
   for (const [set, names] of [
@@ -283,6 +284,7 @@ export function loadRuns(args = []) {
           [corpus(read('retired.jsonl'), original), ['retired-before', 'retired-run2']],
           [corpus(read('second.jsonl'), reserve), ['second-before', 'second-run3']],
           [corpus(read('third.jsonl'), third), ['third-before', 'third-run4']],
+          [corpus(read('fourth.jsonl'), fourth), ['fourth-before', 'fourth-run5']],
         ]),
     [blind, ['blind-before', 'blind-after']],
   ]) {
@@ -311,6 +313,25 @@ function main(args) {
   const { runs, version, digest } = loadRuns(args)
   console.log(`Chromium ${version}. Holdout SHA-256 \`${digest}\`.\n`)
   report(runs)
+  const attempts = runs.filter(
+    (r) => r.name === 'blind-after' || (!r.kept && !r.name.endsWith('-before'))
+  )
+  const firstAttempts = attempts.flatMap((r) => r.rows)
+  const describe = (rows) => {
+    const { timely, total } = count(rows)
+    return timely + '/' + total
+  }
+  console.log(
+    'Across ' +
+      attempts.length +
+      ' independent sets at first exposure across successive builds, on time ' +
+      describe(firstAttempts) +
+      ', applied ' +
+      describe(firstAttempts.filter((r) => r.group === 'applied')) +
+      ', novel ' +
+      describe(firstAttempts.filter((r) => r.group === 'novel')) +
+      '. This is a development history spanning multiple versions.\n'
+  )
   for (const run of runs.filter((r) => ['after', 'blind-after'].includes(r.name))) {
     console.log(`**${run.name}** ${run.met ? 'met' : 'missed'} the +250 ms targets.\n`)
     if (!run.met) process.exitCode = 1

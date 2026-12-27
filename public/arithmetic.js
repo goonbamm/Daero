@@ -349,6 +349,60 @@ function pace(s) {
   )
 }
 
+// Totals and averages can be reconstructed from a value and its weight.
+// Increment, combine and target inversion share the same weighted sum.
+function summary(s) {
+  if (/비교|순위|어느|기록|빼고|제외|학점|중간고사.*기말고사|성적표/.test(s)) return null
+  if (/일교차|최고기온.*최저기온|최저기온.*최고기온/.test(s)) {
+    const { input, guards, show } = calculation('range')
+    const high = input('최고_기온_섭씨', 10, '>=-273.15')
+    const low = input('최저_기온_섭씨', -1, '>=-273.15')
+    guards.add(high + '>=' + low)
+    return show('일교차 · °C', high + '-' + low, '같은 날의 최고 기온과 최저 기온 · 영하는 음수')
+  }
+  if (
+    /승률|승리비율|이긴비율|이긴경기.*몇퍼센트/.test(s) &&
+    /진경기|패배|패한|승패|무승부가없|비긴적이없|비기지않/.test(s)
+  ) {
+    const { input, guards, fraction, show } = calculation('share')
+    const count = (key, n) => {
+      const field = input(key, n)
+      guards.add('floor(' + field + ')==' + field)
+      return field
+    }
+    const wins = count('이긴_경기수', 5)
+    const losses = count('진_경기수', 3)
+    const ties = /무승부수|비긴경기수/.test(s) ? '+' + count('비긴_경기수', 1) : ''
+    return show(
+      '승률 · %',
+      fraction(wins, wins + '+' + losses + ties) + '*100',
+      ties ? '비긴 경기도 전체 횟수에 포함' : '승패가 결정된 경기 기준'
+    )
+  }
+  if (!/평균/.test(s) || !/점수|시험|성적|평점|평균점|몇점|후기|리뷰/.test(s)) return null
+  if (!/지난|지금까지|이번|기존|이전|추가|합친|하나더|다음/.test(s)) return null
+  const { input, guards, fraction, show } = calculation('weighted')
+  const reviews = /리뷰|평점|후기/.test(s)
+  const n = input(reviews ? '기존_리뷰수' : '이전_시험_횟수', 4, '>0')
+  guards.add('floor(' + n + ')==' + n)
+  const previous = input('기존_평균_점수', reviews ? 4 : 75)
+  const total = n + '*' + previous
+  if (/목표|받아야|맞아야/.test(s)) {
+    const target = input('목표_평균_점수', reviews ? 4.1 : 77)
+    return show(
+      '필요한 점수 · 점',
+      target + '*(' + n + '+1)-' + total,
+      '평가별 비중 동일 · 범위 초과 시 목표 달성 불가'
+    )
+  }
+  const next = input('새_점수', reviews ? 5 : 90)
+  return show(
+    '새 평균 점수 · 점',
+    fraction(total + '+' + next, n + '+1'),
+    '평가별 비중 동일 · 새 점수 한 건 반영'
+  )
+}
+
 function comparison(s) {
   if (/기록|어느|매일|가장|누가|가격차|세금|퍼센트포인트|남은양|완료한목록/.test(s)) return null
   const difference =
@@ -440,7 +494,7 @@ function proportion(s) {
     )
   }
   if (recipe) {
-    if (!/재료|얼마나넣|필요|그램|리터|몇컵|몇스푼/.test(s)) return null
+    if (!/재료|무게|분량|얼마나넣|필요|그램|리터|몇컵|몇스푼/.test(s)) return null
     const unit = /킬로그램|키로그램/.test(s)
       ? 'kg'
       : /밀리리터/.test(s)
@@ -510,7 +564,10 @@ function flow(s) {
 }
 
 export function inferArithmetic(text) {
-  const s = text.replace(/[\s,.?!。]/g, '')
+  const s = text
+    .replace(/[\s,.?!。]/g, '')
+    .replace(/1교차/g, '일교차')
+    .replace(/(최고|최저)기운/g, '$1기온')
   if (
     !/[가-힣]/.test(s) ||
     /[\d%₩$]|기록|비교해|로그|순위|제일|가장|당번|알려주지|말고|취소|지우|삭제/.test(s)
@@ -520,12 +577,14 @@ export function inferArithmetic(text) {
   if (
     quantities(
       text
+        .replace(/1교차/g, '일교차')
         .replace(/세\s*일(?=\s*(?:가|금액|중|하|후|전|상품))/g, '할인')
         .replace(/한\s*(개|장|병|봉지|상자|명|사람|권|리터|킬로그램|그램|박|시간)\s*당/g, '$1당')
     ).length
   )
     return null
   return (
+    summary(s) ??
     conversion(s, calculation) ??
     recovery(s) ??
     proportion(s) ??

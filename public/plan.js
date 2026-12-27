@@ -267,6 +267,22 @@ export function plan(input, previous = [], recipes = presets, interim = false) {
     if (comparison?.features.includes('groupBy'))
       return markProposal([{ type: 'program', source: comparison.source }], comparison)
   }
+  // A count can also be an operand of a larger calculation.
+  if (
+    known?.length === 1 &&
+    known[0].type === 'counter' &&
+    !recipes.has(normalizeAlias(input)) &&
+    !/카운터|카운팅|계수기/.test(input) &&
+    /평균|왕복|거리|소요|단가|이동|입장료|총량/.test(input)
+  ) {
+    const calculation = proposeGoal(input, interim)
+    if (
+      calculation?.features.some((f) =>
+        /^(geometry|motion|intensity|arithmetic|money|batches|durations):/.test(f)
+      )
+    )
+      return markProposal([{ type: 'program', source: calculation.source }], calculation)
+  }
   const implicitCount =
     known?.length === 1 &&
     known[0].type === 'counter' &&

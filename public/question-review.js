@@ -77,10 +77,17 @@ export function preferReview(a, b, observed) {
   return items.every((s, i) => s.split(':')[0] === before[i].split(':')[0])
 }
 
+// Require a multi-syllable shared span, not a single common suffix.
+function sharesPhrase(first, full) {
+  if (first.length > 200 || full.length > 200) return false
+  for (let i = 0; i <= first.length - 5; i++) if (full.includes(first.slice(i, i + 5))) return true
+  return false
+}
+
 // A complete decoder hypothesis can restore an omitted first clause.
-// Require a contiguous suffix and a high-confidence calculation with no
+// Require a suffix or independent corroboration, plus a calculation with no
 // grounded quantities or persistent actions. Never splice two transcripts.
-export function preferCalculation(primary, alternative, before, after) {
+export function preferCalculation(primary, alternative, before, after, corroborated = false) {
   if (!after || after.score < 0.88) return false
   const letters = (text) => text.replace(/[\s,.?!。]/g, '')
   const first = letters(primary)
@@ -88,8 +95,11 @@ export function preferCalculation(primary, alternative, before, after) {
   if (
     !/^[가-힣]{4,}$/.test(first) ||
     !/^[가-힣]+$/.test(full) ||
-    full.length < first.length + 4 ||
-    !full.endsWith(first)
+    /말고|아니|취소|대신|지워|하지마|필요없/.test(full + first) ||
+    !(
+      (full.length >= first.length + 4 && full.endsWith(first)) ||
+      (corroborated && full.length >= first.length && sharesPhrase(first, full))
+    )
   )
     return false
   if (

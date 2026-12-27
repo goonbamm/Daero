@@ -235,3 +235,56 @@ test('payment currency is distinct from conversion target, and interest scales w
     1210000
   )
 })
+
+test('currency direction survives clipped rate names and destination particles', () => {
+  for (const text of [
+    '날로당 원화 환율이 이 정도면 내가 가진 딸러는 우리 돈을 얼마야?',
+    '달러당 원화율이 이 정도면 내가 가진 달러는 우리 돈으로 얼마야?',
+    '딸러당 원화율이 이 정도면',
+    '내가 가진 달러는 우리 돈을',
+  ])
+    check(text, /금액 · 원/, { 달러당_환율_원: 1300, 금액_달러: 3.5 }, 4550)
+  check(
+    '환율이 이 정도면 내가 가진 원화를 딸러로',
+    /금액 · 달러/,
+    { 달러당_환율_원: 1250, 환전_금액_원: 100000 },
+    80
+  )
+  assert.equal(inferMoney('백 딸러는 우리 돈으로 얼마야'), null)
+  assert.equal(inferMoney('달러 환율이 얼마야'), null)
+})
+
+test('independent and relative ticket prices multiply by the right counts', () => {
+  check(
+    '어른과 아이의 입장료가 달라. 표를 다 사면 얼마야?',
+    /결제/,
+    { 성인_요금_원: 12000, 어린이_요금_원: 7100, 성인_수: 2, 어린이_수: 3 },
+    45300
+  )
+  check(
+    '어린이 표값은 어른 표값의 절반인데',
+    /결제/,
+    { 성인_요금_원: 12000, 성인_수: 2, 어린이_수: 3 },
+    42000
+  )
+  check('청소년은 성인 요금의 반값', /결제/, { 청소년_수: 2.5 }, '—')
+})
+
+test('apply one voucher after a rate and before shipping and splitting', () => {
+  const text = '상품 단가와 수량에서 할인 쿠폰을 빼고 배송비까지 똑같이 나눠'
+  const fields = { 개당_가격_원: 1200, 수량: 10, 할인액_원: 2000, 배송비_원: 3000, 인원: 4 }
+  check(text, /한 명당/, fields, 3250)
+  check(
+    text.replace('할인 쿠폰', '할인율 적용 후 쿠폰'),
+    /한 명당/,
+    { ...fields, 할인율: 25 },
+    2500
+  )
+  check(text, /한 명당/, { ...fields, 할인액_원: 13000 }, '—')
+  check(
+    '주문 금액에서 쿠폰 빼고 배송비 포함하면',
+    /결제/,
+    { 기준_금액_원: 21000, 할인액_원: 5000, 배송비_원: 3300 },
+    19300
+  )
+})

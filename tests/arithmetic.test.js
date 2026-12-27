@@ -119,3 +119,11 @@ test('distinguish absence from attendance, and account for prior progress', () =
   const pace = solve('이미 읽은 페이지를 빼고, 매일 읽으면 며칠 걸릴까?', 'pace')
   pace({ 전체_페이지_쪽: 253, 이미_읽은_쪽수_쪽: 50, 하루_독서량_쪽: 20 }, /일수/, 11)
 })
+test('infer a range, an updating mean and a two-outcome percentage', () => {
+  const range = solve('최저 기온과 최고 기온으로 일교차를 계산해', 'range')
+  range({ 최고_기온_섭씨: 7, 최저_기온_섭씨: -4 }, /일교차/, 11)
+  const update = solve('기존 평점에 새 리뷰 점수를 추가하면 평균은?', 'weighted')
+  update({ 기존_리뷰수: 9, 기존_평균_점수: 4, 새_점수: 5 }, /평균/, 4.1)
+  const share = solve('승패로 승률을 구할래', 'share')
+  share({ 이긴_경기수: 6, 진_경기수: 2 }, /승률/, 75)
+})
