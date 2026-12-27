@@ -178,3 +178,42 @@ test('voice assets and the same-origin speech option are gated on a live worker'
   voice.port = 0
   assert.deepEqual(await (await fetch(origin + '/config')).json(), { ai: false })
 })
+
+test('foreground generations preempt a single local speculative stream, never a provider', async (t) => {
+  const early = { text: 'Plan unfinished work.', previous: [], mode: 'program', speculative: true }
+  const remote = await start(t, {
+    ai: true,
+    generator: async function* () {
+      throw Error('provider')
+    },
+  })
+  assert.equal((await remote.post(early)).status, 400)
+  const calls = []
+  const { post } = await start(t, {
+    worker: {
+      async *generate({ signal, text }) {
+        calls.push(text)
+        if (text === early.text) {
+          await new Promise((resolve) => signal.addEventListener('abort', resolve, { once: true }))
+          throw Error('cancelled')
+        }
+        yield { type: 'program', source: 'app Ready\nnum n = 1' }
+      },
+    },
+  })
+  for (const extra of [
+    { previous: [{ type: 'notes' }] },
+    { text: 'x'.repeat(257) },
+    { full: true },
+    { mode: 'catalog' },
+    { speculative: 'yes' },
+  ])
+    assert.equal((await post({ ...early, ...extra })).status, 400)
+  assert.deepEqual(calls, [])
+  const stream = await post(early)
+  assert.equal((await post(early)).status, 409)
+  const foreground = await post({ ...body, text: 'Another goal.' })
+  assert.match(await foreground.text(), /"done":true/)
+  assert.match(await stream.text(), /"error":true/)
+  assert.deepEqual(calls, [early.text, 'Another goal.'])
+})

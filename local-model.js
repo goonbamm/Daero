@@ -6,6 +6,7 @@ import { normalizeWon } from './public/ground.js'
 import { equationProgram, wantsEquation } from './equation-model.js'
 import { outlineProgram } from './outline-model.js'
 import { implicitProgram } from './implicit-model.js'
+import { tryInline } from './decode-policy.js'
 import { missingCapability } from './public/capabilities.js'
 
 const script = fileURLToPath(new URL('./examples/model/worker.py', import.meta.url))
@@ -29,7 +30,10 @@ export function localModel(
 ) {
   if (!path || !Number.isInteger(threads) || threads < 1 || threads > 64)
     throw new TypeError('Check model settings')
+  const adaptive = outlines === 'adaptive'
+  if (adaptive) outlines = 'implicit'
   if (![false, true, 'implicit'].includes(outlines)) throw new TypeError('Unknown outline mode')
+  const useOutline = (text) => Boolean(outlines && (!adaptive || tryInline(text)))
   const compileLine = outlines === 'implicit' ? implicitProgram : outlineProgram
   if (outlines && (!guided || !designer || brief))
     throw new TypeError('Outlines require the guided designer')
@@ -101,7 +105,7 @@ export function localModel(
           JSON.stringify({
             prepare: normalizeWon(text),
             formula: math && wantsEquation(text),
-            ...(outlines ? { outline: true } : {}),
+            ...(useOutline(normalizeWon(text)) ? { outline: true } : {}),
           }) + '\n'
         )
         const packet = await handle.next()
@@ -195,7 +199,7 @@ export function localModel(
       const stop = signal ? AbortSignal.any([signal, timeout]) : timeout
       if (outlines && !previous.length && missingCapability(user))
         throw new Error('Unsupported source')
-      if ((outlines || (math && wantsEquation(user))) && !full && !previous.length) {
+      if ((useOutline(user) || (math && wantsEquation(user))) && !full && !previous.length) {
         let raw = ''
         try {
           for await (const part of tokens(user, stop, reuse, !outlines, outlines)) raw += part
@@ -216,10 +220,13 @@ export function localModel(
         // design may handle a goal that doesn't fit one small expression or query.
         reuse = false
       }
-      yield* programStream(tokens(user, stop, reuse && !previous.length && !outlines), {
-        brief,
-        assist: guided && designer && !brief,
-      })
+      yield* programStream(
+        tokens(user, stop, reuse && !previous.length && (!outlines || adaptive)),
+        {
+          brief,
+          assist: guided && designer && !brief,
+        }
+      )
     },
   }
 }

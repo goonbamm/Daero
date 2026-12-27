@@ -60,11 +60,26 @@
             ><input type="checkbox" id="continuous" /> 여러 문장 듣기</label
           >
           <label
+            id="device-option"
+            hidden
+            title="지원하는 브라우저에 이미 설치된 언어 모델만 사용합니다."
+          >
+            <input type="checkbox" id="device" autocomplete="off" aria-describedby="device-note" />
+            기기 AI로 보완
+          </label>
+          <label
             id="prefill-option"
             hidden
             title="실험 기능입니다. 인식 중 일치한 앞부분을 이 서버에 한 번 먼저 보냅니다."
           >
             <input type="checkbox" id="prefill" autocomplete="off" /> 음성 앞부분 미리 보내기
+          </label>
+          <label
+            id="ahead-option"
+            hidden
+            title="현재 기기의 AI로 음성 인식 중 한 문장을 보내 생성을 한 번 시도하며, 인식이 바뀌면 취소합니다."
+          >
+            <input type="checkbox" id="ahead" autocomplete="off" /> 인식 확정 전 생성
           </label>
           <label id="context-option" hidden title="생성할 때 지금 화면의 프로그램도 함께 보냅니다."
             ><input type="checkbox" id="context" /> AI로 현재 앱 수정</label
@@ -74,9 +89,14 @@
           </button>
           <button id="ai" hidden><span data-icon="spark"></span>AI로 생성</button>
         </div>
+        <p id="device-note" role="status" hidden></p>
         <p id="worker-note" hidden>
           미지원 요청을 확정하면 이 서버의 AI로 보냅니다. 수십 초 이상 걸릴 수 있어요. 민감한 정보는
           입력하지 마세요.
+        </p>
+        <p id="ahead-note" hidden>
+          인식 중인 문장 하나를 이 기기의 모델에 먼저 보냅니다. 최종 문장과 같을 때만 사용합니다.
+          여러 문장 듣기와 현재 앱 수정에서는 작동하지 않습니다. CPU 사용량이 늘 수 있습니다.
         </p>
         <p id="speech-note" hidden>
           마이크를 누르면 최대 20초의 음성을 이 서버로 전송해 인식합니다. 앱에서 녹음 파일을

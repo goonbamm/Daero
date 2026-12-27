@@ -1,3 +1,4 @@
+import { openResident, residentResponse } from './resident.js'
 import { missingCapability } from './capabilities.js'
 import { portable, downloadHTML } from './portable.js'
 import { createSession } from './session.js'
@@ -21,6 +22,7 @@ import { createMachine, programLimit } from './program.js'
 import { synthesize } from './synthesis.js'
 import { answerExample } from './induce.js'
 import { createPrefill } from './prefill.js'
+import { aheadOfFinal, confirmedChunks } from './anticipate-stream.js'
 import { speechClock } from './speech-clock.js'
 import {
   directionOnly,
@@ -104,16 +106,20 @@ const ideas = [
     '거울 실험: 동쪽 27, 북쪽 38. 그림을 누르면 동쪽과 북쪽에 좌표를 저장해. 가로 동쪽 세로 북쪽에 반지름 6인 파란 원을 그려. 가로 100 빼기 동쪽 세로 북쪽에 반지름 6인 보라색 원을 그려.',
   ],
 ]
-let worker = false
+let worker = false,
+  resident = null,
+  provider = false
 let followUp
 const reply = (value) => followUp && answerExample(followUp.text, followUp.question, value)
 const privacy = () =>
-  $('#ai').hidden
-    ? '현재 모델이 연결되지 않았습니다. 지원하는 문장과 직접 쓴 규칙은 브라우저 안에서 실행합니다.'
-    : (worker
-        ? '자유 요청을 제출하면 이 서버에서 실행되는 모델이 처리합니다. 별도 모델 API를 호출하지 않습니다.'
-        : 'AI로 생성을 누르면 요청을 설정된 모델 API로 보냅니다.') +
-      ' AI로 현재 앱 수정을 선택하면 이전 프로그램 정의도 보냅니다. 조작 중 입력한 메모나 동작 결과는 포함하지 않습니다. 이 탭에서는 AI가 새로 만든 최근 앱 20개까지 같은 요청으로 다시 열 수 있습니다.'
+  resident
+    ? '이 브라우저의 모델을 사용합니다. 이 탭의 입력 기록이나 이전 대화는 모델에 전달하지 않습니다. 음성 인식은 선택한 서비스의 별도 설정을 따릅니다.'
+    : $('#ai').hidden
+      ? '현재 모델이 연결되지 않았습니다. 지원하는 문장과 직접 쓴 규칙은 브라우저 안에서 실행합니다.'
+      : (worker
+          ? '자유 요청을 제출하면 이 서버에서 실행되는 모델이 처리합니다. 별도 모델 API를 호출하지 않습니다.'
+          : 'AI로 생성을 누르면 요청을 설정된 모델 API로 보냅니다.') +
+        ' AI로 현재 앱 수정을 선택하면 이전 프로그램 정의도 보냅니다. 조작 중 입력한 메모나 동작 결과는 포함하지 않습니다. 이 탭에서는 AI가 새로 만든 최근 앱 20개까지 같은 요청으로 다시 열 수 있습니다.'
 function resize() {
   if (CSS.supports('field-sizing', 'content')) return
   input.style.height = 'auto'
@@ -297,9 +303,11 @@ function stop() {
   const previous = speech
   speech = null
   clearTimeout(previous?.genletTimer)
+  previous?.ahead?.cancel()
   previous?.abort()
   $('#continuous').disabled = false
   $('#prefill').disabled = false
+  $('#ahead').disabled = false
   $('#speech-language').disabled = false
   $('#prompt').classList.remove('listening')
   $('#mic').setAttribute('aria-pressed', false)
@@ -315,7 +323,8 @@ function paint(specs, start = performance.now(), measure = true) {
   lastGoal = inferred && session.state.phase === 'preview' ? session.state.id : null
   current = specs
   $('#empty').hidden = specs.length !== 0
-  $('#context-option').hidden = $('#ai').hidden || !saved.specs.some((s) => s.type === 'program')
+  $('#context-option').hidden =
+    !!resident || $('#ai').hidden || !saved.specs.some((s) => s.type === 'program')
   $('#route').hidden = !pg
   if (pg)
     $('#route').textContent = design?.features.includes('both')
@@ -388,7 +397,8 @@ function remember(text, specs) {
   draft = false
   saved = { text, specs }
   $('#context').checked = false
-  $('#context-option').hidden = $('#ai').hidden || !specs.some((s) => s.type === 'program')
+  $('#context-option').hidden =
+    !!resident || $('#ai').hidden || !specs.some((s) => s.type === 'program')
   history = [saved, ...history.filter((h) => h.text !== text)].slice(0, 20)
 }
 function execute(text, specs) {
@@ -432,7 +442,7 @@ function askAgain(start) {
   $('#message').append(button(null, '질문 취소', restore, 'cancel-question'))
   input.select()
 }
-function update(commit = false, prefetched = false, meter) {
+function update(commit = false, prefetched = false, meter, prepared) {
   const start = performance.now()
   const extended = reply(input.value)
   const prompt = followUp?.message
@@ -488,8 +498,8 @@ function update(commit = false, prefetched = false, meter) {
       message(rejected.needsExamples)
       return
     }
-    if (worker && text) {
-      startModel(prefetched, false, meter)
+    if ((worker || resident) && text) {
+      startModel(prefetched, false, meter, prepared)
       return
     }
     const missing = rejected?.unparsed?.[0]
@@ -633,6 +643,38 @@ $('#mic').onclick = () => {
   rec.continuous = $('#continuous').checked
   $('#continuous').disabled = true
   $('#prefill').disabled = true
+  $('#ahead').disabled = true
+  if (
+    (worker || resident) &&
+    !$('#ahead-option').hidden &&
+    $('#ahead').checked &&
+    !followUp &&
+    !rec.continuous &&
+    !$('#context').checked
+  ) {
+    rec.ahead = aheadOfFinal({
+      allowed: (text) =>
+        rec === speech &&
+        !request &&
+        !followUp &&
+        !$('#context').checked &&
+        !hasEditedDraft() &&
+        !resident?.unavailable(text) &&
+        !missingCapability(text) &&
+        !planner(text, saved.specs) &&
+        !synthesize(text, saved.specs.find((s) => s.type === 'program')?.source)?.needsExamples,
+      begin: (text, signal) =>
+        fetchProgram(
+          {
+            text,
+            previous: [],
+            speculative: true,
+            ...(rec.prefetched ? { reuse: true } : {}),
+          },
+          signal
+        ),
+    })
+  }
   let heard = false,
     finalText = ''
   const readyMessage = rec.continuous
@@ -671,10 +713,17 @@ $('#mic').onclick = () => {
     resize()
     if (!rec.continuous && results.length && results.every((r) => r.isFinal)) {
       meter?.confirm()
+      const prepared = rec.ahead?.take(input.value)
       stop()
-      update(true, rec.prefetched, meter)
+      try {
+        update(true, rec.prefetched, meter, prepared)
+      } finally {
+        // A local app or a follow-up question may still win the request.
+        if (prepared && request !== prepared.controller) prepared.controller.abort()
+      }
       warnAboutReview(rec)
     } else {
+      rec.ahead?.observe(input.value)
       // An acoustic restart can leave only a short question fragment.
       // Wait for the next replacement, preserving the complete preview.
       // Apply every correction and final transcript without this shortcut.
@@ -877,33 +926,134 @@ function warnAboutReview(rec) {
     )
 }
 
+// The standalone app never fetches a provider config. In the server
+// build, offer a resident model only after a successful no-provider config.
+// A failed or closed local session can never select a remote transport.
+let settingUp
+function deviceNotice(text = '') {
+  $('#device-note').textContent = text
+  $('#device-note').hidden = !text
+}
+function disconnectDevice(note = '') {
+  if (!settingUp && !resident) return
+  if (resident && (speech || request)) restore()
+  settingUp?.abort()
+  settingUp = null
+  resident?.close()
+  resident = null
+  $('#device').checked = false
+  $('#ai').hidden = true
+  $('#context').checked = false
+  $('#context-option').hidden = true
+  $('#ahead').checked = false
+  $('#ahead-option').hidden = true
+  $('#ahead-note').hidden = true
+  $('#status').lastChild.textContent = localVoice ? '기기 내 음성' : '로컬 모드'
+  deviceNotice(note)
+}
+function offerDevice() {
+  if (!globalThis.LanguageModel?.create || !globalThis.LanguageModel?.availability) return
+  $('#device-option').hidden = false
+  $('#device').checked = false
+  $('#device').onchange = async () => {
+    if (!$('#device').checked) return disconnectDevice()
+    if (speech || request) {
+      $('#device').checked = false
+      deviceNotice('요청을 마친 뒤 기기 AI를 켤 수 있습니다.')
+      return
+    }
+    const turn = (settingUp = new AbortController())
+    deviceNotice('설치된 기기 AI를 확인하고 있습니다. 체크를 해제하면 중단합니다.')
+    try {
+      const next = await openResident(turn.signal)
+      if (settingUp !== turn || turn.signal.aborted || speech || request) {
+        next.close()
+        if (turn === settingUp) disconnectDevice('요청을 마친 뒤 기기 AI를 다시 켜 주세요.')
+        return
+      }
+      resident = next
+      settingUp = null
+      $('#context').checked = false
+      $('#context-option').hidden = true
+      $('#ai').hidden = false
+      $('#ai').title = privacy()
+      $('#ahead-option').hidden = false
+      $('#ahead').onchange = () => {
+        $('#ahead-note').hidden = !$('#ahead').checked
+      }
+      $('#status').lastChild.textContent = '기기 AI 연결'
+      deviceNotice(
+        (resident.korean
+          ? '한국어는 이 기기에서 영어로 번역합니다.'
+          : '이 기기에서는 영어 요청만 AI로 처리할 수 있어요.') +
+          ' 기본 해석기가 풀지 못한 요청은 확정 후 기기 AI가 앱을 설계합니다. 영어로 표시될 수 있어요. 숫자와 계산식을 확인하세요.'
+      )
+    } catch {
+      if (turn === settingUp)
+        disconnectDevice(
+          '설치된 브라우저 모델을 열 수 없습니다. 기본 해석기는 계속 사용할 수 있어요.'
+        )
+    }
+  }
+  window.addEventListener('pagehide', () => disconnectDevice())
+}
+
 if (location.protocol !== 'file:' && !document.querySelector('[data-static]'))
   fetch('./config')
     .then((r) => r.json())
     .then(({ ai, worker: local, prefill, speech }) => {
       addSpeechProvider(speech)
       worker = !!local
+      provider = !!ai
+      if (!provider && !worker) offerDevice()
       $('#ai').hidden = !ai
       $('#context-option').hidden = !ai || !saved.specs.some((s) => s.type === 'program')
       if (ai) $('#status').lastChild.textContent = worker ? '서버 AI 연결' : 'AI 사용 가능'
       if (worker) {
         $('#prefill-option').hidden = !prefill
+        const onDevice =
+          location.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(location.hostname)
+        $('#ahead-option').hidden = !onDevice
+        $('#ahead').onchange = () => {
+          $('#ahead-note').hidden = !onDevice || !$('#ahead').checked
+        }
         $('#ai').title = privacy()
         $('#worker-note').hidden = false
       }
     })
     .catch(() => {})
+else offerDevice()
 $('#ai').onclick = () => startModel(false, true)
-async function startModel(prefetched = false, full = false, meter) {
+function fetchProgram(data, signal) {
+  if (resident) {
+    if (data.previous?.length) throw new Error('No context on this device')
+    return residentResponse(resident, data.text, signal)
+  }
+  if (!provider) throw new Error('No provider')
+  return fetch('./generate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...data, mode: 'program' }),
+    signal,
+  })
+}
+async function startModel(prefetched = false, full = false, meter, prepared) {
   followUp = null
   if (request) return restore()
   const text = input.value.trim()
   if (!text) return message('요청을 입력해 주세요.')
+  if (!provider && !resident) return
+  const unavailable = resident?.unavailable(text)
+  if (unavailable) return message(unavailable)
   stop()
   const turn = session.begin()
   paint(saved.specs, performance.now(), false)
-  const controller = new AbortController()
-  const editing = $('#context').checked
+  const editing = !resident && $('#context').checked
+  const claim =
+    !editing && !full && (worker || resident) && prepared?.text === text.normalize()
+      ? prepared
+      : null
+  const controller = claim?.controller ?? new AbortController()
   if (editing) early.clear()
   else early.offer(text)
   request = controller
@@ -922,23 +1072,30 @@ async function startModel(prefetched = false, full = false, meter) {
   const money = editing ? [] : amountsIn(text)
   let missing = []
   try {
-    const res = await fetch('./generate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        text,
-        previous: editing ? saved.specs.filter((s) => s.type === 'program') : [],
-        mode: 'program',
-        ...(worker && prefetched && !editing ? { reuse: true } : {}),
-        ...(worker && full ? { full: true } : {}),
-      }),
-      signal: controller.signal,
-    })
-    if (!res.ok) throw new Error()
+    let reused = false
+    const chunks = confirmedChunks(
+      claim,
+      controller.signal,
+      () =>
+        fetchProgram(
+          {
+            text,
+            previous: editing ? saved.specs.filter((s) => s.type === 'program') : [],
+            ...(worker && prefetched && !editing ? { reuse: true } : {}),
+            ...(worker && full ? { full: true } : {}),
+          },
+          controller.signal
+        ),
+      () => {
+        reused = true
+      }
+    )
+    const decoder = new TextDecoder('utf-8', { fatal: true })
     const specs = []
     let pending = '',
       done = false
-    for await (const chunk of res.body.pipeThrough(new TextDecoderStream())) {
+    for await (const bytes of chunks) {
+      const chunk = decoder.decode(bytes, { stream: true })
       if (request !== controller) return
       const lines = (pending + chunk).split('\n')
       pending = lines.pop()
@@ -974,7 +1131,7 @@ async function startModel(prefetched = false, full = false, meter) {
       }
     }
     if (request !== controller) return
-    if (!done || !specs.length || pending || missing.length) throw new Error()
+    if (!done || !specs.length || pending || decoder.decode() || missing.length) throw new Error()
     remember(text, turn.finish(specs).visible)
     render(saved.specs, saved.specs)
     meter?.show(saved.specs, true)
@@ -990,7 +1147,7 @@ async function startModel(prefetched = false, full = false, meter) {
       const formula = /^section (?:추정한 계산식|Estimated formula) ·/m.test(specs[0].source)
       $('#route').textContent = formula ? 'AI · 수식 추정' : 'AI 생성'
       message(
-        '전체 생성 ' +
+        (reused ? '미리 생성 · 인식 확정 후 ' : '전체 생성 ') +
           ((performance.now() - start) / 1000).toFixed(1) +
           (formula
             ? '초 · 계산식을 확인하세요. 다른 동작도 필요하면 AI로 생성을 누르세요.'

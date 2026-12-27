@@ -304,3 +304,59 @@ test('implicit fields share the resident decoder and are bound only on completio
   assert.equal(log.filter((o) => o.text).length, 1)
   assert.throws(() => setup({ outlines: 'anything' }), /Unknown outline mode/)
 })
+
+test('adaptive generation avoids an outline for stateful actions, including prefill', async (t) => {
+  const { worker, send, events, log } = setup({ outlines: 'adaptive' })
+  t.after(worker.close)
+  const text = 'Add three items whenever I press a button and block withdrawals below zero.'
+  assert.ok(await worker.prepare(text))
+  assert.equal(log[0].outlines, 'implicit')
+  assert.equal(log[1].outline, undefined)
+  const job = once(events, 'job')
+  const out = Array.fromAsync(worker.generate({ text, reuse: true }))
+  const [event] = await job
+  assert.ok(!event.outline && !event.formula && event.reuse)
+  send({ token: 'app Stock\nstate items = 0\nbutton Add => items+=3\nshow Total = items' })
+  send({ done: true })
+  const [app] = await out
+  assert.match(app.source, /button Add/)
+  assert.equal(log.filter((p) => p.text).length, 1)
+})
+
+test('adaptive generation uses a single worker and respects explicit full, refusal and retries', async (t) => {
+  const { worker, send, events, log, starts } = setup({ outlines: 'adaptive' })
+  t.after(worker.close)
+  const text = '각 무대에서 가장 최근에 언제 리허설을 했는지 까먹어'
+  assert.ok(await worker.prepare(text))
+  assert.ok(log[1].outline)
+  const begin = async (options = {}) => {
+    const pending = once(events, 'job')
+    const result = Array.fromAsync(worker.generate({ text, ...options }))
+    return { result, first: (await pending)[0] }
+  }
+  const first = await begin({ reuse: true })
+  assert.ok(first.first.outline && first.first.reuse)
+  send({ token: 'by 무대 | latest 리허설일' })
+  send({ done: true })
+  assert.match((await first.result)[0].source, /dateText\(max\(/)
+  const retry = await begin()
+  const next = once(events, 'job')
+  send({ token: '?' })
+  send({ done: true })
+  const [full] = await next
+  assert.ok(!full.outline && !full.formula && !full.reuse)
+  send({ token: 'app Rehearsal\ntext Stage = ""' })
+  send({ done: true })
+  await retry.result
+  const force = await begin({ full: true })
+  assert.ok(!force.first.outline)
+  send({ token: 'app Full\ntext Stage = ""' })
+  send({ done: true })
+  await force.result
+  const refusal = await begin()
+  send({ token: 'UNSUPPORTED' })
+  send({ done: true })
+  await assert.rejects(refusal.result, /Unsupported/)
+  assert.equal(starts(), 1)
+  assert.equal(log.filter((p) => p.text).length, 5)
+})

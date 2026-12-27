@@ -29,6 +29,9 @@ export function createApp({
   origin,
   voice,
 } = {}) {
+  // A user-confirmed request gets priority over one optional prediction
+  // on this computer. The worker already drains cancelled packets.
+  let prediction
   const server = createServer(async (req, res) => {
     const expected = allowedOrigin(req, origin)
     const speech = Boolean(voice?.port && expected)
@@ -96,6 +99,15 @@ export function createApp({
           data.text.length > 2000 ||
           (data.reuse !== undefined && (!localWorker || typeof data.reuse !== 'boolean')) ||
           (data.full !== undefined && (!localWorker || typeof data.full !== 'boolean')) ||
+          (data.speculative !== undefined &&
+            (!localWorker ||
+              !expected.startsWith('http://') ||
+              data.speculative !== true ||
+              data.full ||
+              data.mode !== 'program' ||
+              data.text.length > 256 ||
+              !Array.isArray(data.previous) ||
+              data.previous.length)) ||
           (data.mode !== undefined && !['program', 'catalog'].includes(data.mode)) ||
           !valid(data.previous)
         )
@@ -104,7 +116,17 @@ export function createApp({
         return send(400)
       }
       const controller = new AbortController()
-      res.on('close', () => controller.abort())
+      if (data.speculative) {
+        if (prediction && !prediction.signal.aborted) return send(409)
+        prediction = controller
+      } else if (localWorker) {
+        prediction?.abort()
+        prediction = undefined
+      }
+      res.on('close', () => {
+        controller.abort()
+        if (prediction === controller) prediction = undefined
+      })
       res.writeHead(200, {
         'Content-Type': 'application/x-ndjson; charset=utf-8',
         'X-Accel-Buffering': 'no',
@@ -174,10 +196,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         guided: process.env.GENLET_GUIDED !== '0',
         designer: process.env.GENLET_DESIGNER !== '0',
         formulas: process.env.GENLET_FORMULAS !== '0',
-        outlines:
-          process.env.GENLET_OUTLINE === 'implicit'
-            ? 'implicit'
-            : process.env.GENLET_OUTLINE === '1',
+        outlines: ['implicit', 'adaptive'].includes(process.env.GENLET_OUTLINE)
+          ? process.env.GENLET_OUTLINE
+          : process.env.GENLET_OUTLINE === '1',
         brief: process.env.GENLET_BRIEF === '1',
       })
     : undefined

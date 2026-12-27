@@ -1003,7 +1003,7 @@ nav button:hover,
 #other[aria-expanded='true'] svg {
   transform: rotate(45deg);
 }
-#worker-note {
+:is(#worker-note, #device-note, #ahead-note) {
   max-width: 590px;
   font-size: 12px;
   line-height: 1.5;
@@ -1151,7 +1151,7 @@ dialog.source-open {
   padding: 6px 11px;
   font-size: 13px;
 }
-#worker-note {
+:is(#worker-note, #device-note, #ahead-note) {
   margin-top: 10px;
 }
 
@@ -1212,7 +1212,7 @@ dialog.source-open {
   padding: 6px 10px;
   margin-top: 6px;
 }
-#worker-note {
+:is(#worker-note, #device-note, #ahead-note) {
   text-wrap: balance;
   padding: 0 8px;
 }
@@ -1230,7 +1230,7 @@ dialog.source-open {
   .input-options {
     gap: 8px 12px;
   }
-  #worker-note {
+  :is(#worker-note, #device-note, #ahead-note) {
     font-size: 12px;
   }
   #speech-language {
@@ -1274,7 +1274,7 @@ dialog.source-open {
   .intro:has(#generation-elapsed:not([hidden])) #examples {
     display: none;
   }
-  .intro:has(#generation-elapsed:not([hidden])) #worker-note {
+  .intro:has(#generation-elapsed:not([hidden])) :is(#worker-note, #device-note, #ahead-note) {
     display: none;
   }
 }

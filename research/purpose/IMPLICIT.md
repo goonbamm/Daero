@@ -19,6 +19,8 @@ The [saved pairs](../results/purpose/bind4-extra.jsonl) include all outputs and 
 | Generate the entire program | 1/8 | 12.47 s |
 | Declare inputs inside the operation or equation | 5/8 | 3.78 s |
 
+Here the median time to the first nonempty chunk changed little (1.61 to 1.50 seconds). The span between the first and last nonempty chunks, including fallback, went from 10.78 to 2.12 seconds. The elapsed p95 increased from 16.56 to 18.42 seconds. With eight requests the nearest-rank p95 is the maximum. Neither route solved a request within 2 seconds. All durations are conditional on this hardware and workload.
+
 The shorter route correctly grouped foam heights, found the latest repotting dates, counted sightings, found birds common to every feeder, and scaled a drawing's area. The drawing was the only mutual success. The ink question took a second generation and still failed. The tile question returned a count grouped by board. The roll tracker required a development date before it could add a pending roll. A fast incorrect result stays in the denominator and the time sample. The model saw only each request and its fixed instruction.
 
 The same processor model can have different available CPU time between sessions. In particular, the full-generation reference here was faster than on the first eight-case run. Compare pairs within each run. A model result reaching a worker is a different endpoint from an editable screen after speech.
@@ -26,3 +28,15 @@ The same processor model can have different available CPU time between sessions.
 ### Interrupted experiments
 
 The collector still refuses to overwrite an existing output. To continue an interrupted study, use the same settings and file with `GENLET_RESUME=1`. It checks settings, model, source hashes, ordered cases, completed arms and trailing newline. It starts at the next pair in the original order and records the restart metadata on that row. An unfinished pair has no saved result. No recorded row is removed or regenerated.
+
+## What happened on the original twenty
+
+The compact-first proposal performed worse on this set. One local 4B run returned **13/20** correct terminal programs with full generation (17.42 seconds median) and **10/20** with inline fields (18.07 seconds). Twelve inline attempts emitted a second, full program. In particular, a language for formulas and records cannot encode arbitrary button actions. Keep the two groups separate. The shorter mode still defaults to off.
+
+## Choosing when to try a short form
+
+The [selector](../../decode-policy.js) sees only a normalized request. It sends explicit controls and custom changes to full generation. It can attempt a short form for one formula, a question about observations or a journal. The model still chooses the actual fields and operations. Unsupported capabilities are rejected, edits always use the full language, and an invalid compact draft can still use a single full retry. The worker checks the prompt type before reusing any prefetched user input.
+
+We designed the selector after reading these development results. It initially sends three of the 20 requests and all eight additional ones to the shorter route. The selection is fallible. The inline reports include a **retrospective calculation** that picks a stored arm for each request. This estimate has no new model invocation or timing. It ignores the selector and its cache behavior.
+
+For a separate measured check, freeze the implementation and run full generation and the adaptive selector as a pair, with identical prompts and order to the earlier experiments. Use the original 20 and the eight additional prompts, keep every error and include all fallbacks. Publish the measured runs separately from the offline replay. Never count these developer-visible examples as a test of unseen speech. Set `GENLET_OUTLINE=adaptive` to enable this experiment on your own GGUF server. See [reproduction](DECODER.md#reproduction).

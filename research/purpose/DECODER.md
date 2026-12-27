@@ -20,3 +20,32 @@ Also try the [eight additional requests](extra.jsonl) below. These are written b
 | x08 | Scale an area of 12 by a linear factor of 2 and 0.5 to get 48 and 3 respectively. A design taking sides 3 and 4 and computing area from the new sides also qualifies. |
 
 For each request, use the same loaded local model, fixed-temperature decoding, grammar and VM validation. A full program and a compact attempt use different instructions and grammars. Alternate which mode goes first within each set. The compact arm goes to the full designer after an invalid outline or an explicit request for a more expressive language. An unsupported response stops. This is the same behavior as the optional server configuration. Include both attempts in the elapsed time. A terminal program must be successfully returned, including the end marker. Also record time to first control separately. Exclude startup, browser rendering, network, speech recognition and the time to run checks. Keep both medians and behavior counts, count missing results and report paired timing on mutually successful cases. Compare against what the browser planner can do on these texts with no model, using only functional outcomes. Do not collapse the two sets into one rate.
+
+## Reproduction
+
+The collector needs Node 22 or newer and [a local inference environment](../../docs/model.md). Use your own local GGUF file matching the filename and digest in the raw header. The replay checks work without a model.
+
+```sh
+export GENLET_PYTHON=/path/to/venv/bin/python
+export GENLET_THREADS=3 GENLET_GREEDY_CHECK=1
+export OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=1
+unset GENLET_GPU_LAYERS GENLET_PREFIX_CACHE
+# For full-attention Qwen3 CPU only, optionally prime a private prefix cache.
+# export GENLET_PREFIX_CACHE="$HOME/.cache/daero-benchmark"
+export GENLET_OUTLINE=implicit
+out=$(mktemp -d)
+for group in classic extra; do
+  node research/purpose/decoder.js "$MODEL" "$out/study-$group.jsonl" "$group"
+done
+node research/purpose/decoder-report.js "$out/study"
+```
+
+Use `GENLET_OUTLINE=1` for the initial declared-field outline, `implicit` for fields declared at their first use, or `adaptive` for an actual run of the optional selector. Older arms used the generation sources from the revisions documented with the results. Use a separate output prefix for each combination of model and mode. A new run at the current revision can differ. After an interruption keep the same output and set `GENLET_RESUME=1` to continue with the first unrecorded pair. Reuse requires identical collector settings and complete paired rows.
+
+The first JSONL record contains the model hash, request hash, source hashes, environment, inference settings and startup measurements. Each subsequent record preserves both raw streams and their terminal outcomes. A restart is attached to the first pair of the new session. The auditor regenerates each prefix from the recorded output, compares its digest, instantiates the final program and runs the original interaction test. The browser-planner column uses the spec saved at experiment time.
+
+To audit an already published pair without a GGUF, use e.g.
+
+```sh
+node research/purpose/decoder-report.js research/results/purpose/bind4 --check
+```

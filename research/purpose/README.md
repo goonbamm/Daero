@@ -2,7 +2,7 @@
 
 [실험 계획](PROTOCOL.md) · [본평가와 별도 검증](RESULTS.md) · [자유 요청의 한계](OPEN.md) · [공책 실험](NOTEBOOK.md) · [검색 및 음성 실험](RESEARCH.md) · [실행 명세](../../docs/outline.md) · [모델의 직접 생성](DECODER.md) · [5개 형식 비교](../comparison/FIVE.md)
 
-[Third wording set](TRANSFER.md) · [Composed operations](CROSSED.md) · [Compact decoder](IMPLICIT.md)
+[Third wording set](TRANSFER.md) · [Composed operations](CROSSED.md) · [Compact decoder](IMPLICIT.md) · [4B measured pairs](BIND4.md) · [Alternate phrasings](WORDING.md) · [Early generation](AHEAD.md)
 
 ## What was timed
 

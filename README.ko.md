@@ -25,6 +25,8 @@ Daero는 ‘말하는 대로’에서 따온 이름입니다. 이전 이름은 G
 
 [브라우저 모델](scripts/signals.txt)이 한국어 구절에서 의도와 수치의 역할을 찾습니다. [설계기](public/purpose.js)가 이름을 가져와 입력 항목, 계산, 조건, 순서를 고르고 [컴파일러](docs/outline.md)가 이를 실행할 수 있는 프로그램으로 바꿉니다. 이름과 수식을 새로 만들 수 있지만 이해하는 표현과 실행할 수 있는 연산에는 한계가 있습니다. 직접 입력이 필요한 정보, 시간 단위와 가정을 점검하세요.
 
+**기기 AI로 보완** · 기본 데모에서 이 옵션을 켜면 빠른 해석기가 풀지 못한 요청을 브라우저에 설치된 모델로 처리합니다. 한국어에는 로컬 번역 모델도 필요합니다. 사용자가 입력한 값과 이전 대화를 보내지 않습니다. 지원 여부와 [실행 방법](docs/model.md), [같은 목적을 다르게 말한 예시](research/purpose/WORDING.md)를 확인하세요. 아래 음성 검사는 이 선택 기능을 끄고 측정했습니다.
+
 **기기 AI 실험** · [실험용 ZIP](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/experiments/open-fields/demo/Daero-Hybrid.zip)의 HTML 한 파일을 열어 보세요. 별도의 작은 한국어 규칙 엔진으로 시작하며, 지원되는 기기에서는 언어 모델이 앱을 직접 설계하도록 켤 수 있습니다. 한국어 요청에는 한영 번역 모델도 필요합니다. 입력하던 앱을 유지하면서 새 제안을 비교할 수 있습니다. [연동 코드와 조건](https://github.com/goonbamm/realtime-genapp/tree/experiments/open-fields/examples/open-fields)을 공개했습니다. 아래 음성 평가에는 이 선택 모델이 들어가지 않습니다.
 
 ### 말끝에서 실제로 몇 개를 쓸 수 있었나

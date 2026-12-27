@@ -25,6 +25,8 @@ Unzip [the demo](demo/Daero.zip?raw=true), open **Daero.html** and select **예�
 
 The new [phrase model](scripts/signals.txt) identifies properties of a Korean request. A [planner](public/purpose.js) binds names, fields, conditions, formulas and ordering. A [compiler](docs/outline.md) writes controls and state transitions for the bounded interpreter. There is no need to register each combination. The recognizer covers a limited set of relationships. Check the units, inferred assumptions and output before relying on the result.
 
+**On-device generation** · When the browser exposes a resident language model, enable **기기 AI로 보완** in the main demo. Goals the planner misses can then generate new rules in the browser. Korean requires an installed Korean-to-English translator. This option is off in the speech study. [Setup and scope](docs/model.md) · [Alternate phrasings to try](research/purpose/WORDING.md)
+
 **Local AI experiment** · Try the [single-file hybrid lab](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/experiments/open-fields/demo/Daero-Hybrid.zip) or review the [browser integration](https://github.com/goonbamm/realtime-genapp/tree/experiments/open-fields/examples/open-fields). It starts from a smaller rules engine. On a supported device you can enable local language-model generation with cancellation and reversible proposals. Korean needs a resident Korean-to-English translation pack. The speech results below do not use that optional model.
 
 ### Working interactions after speech
