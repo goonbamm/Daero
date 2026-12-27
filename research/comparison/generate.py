@@ -20,7 +20,9 @@ def elapsed(start):
 
 def main():
     weights = Path(sys.argv[1])
-    data = (HERE / "pilot.json").read_bytes()
+    if sys.argv[2:] not in ([], ["--v7"]):
+        raise ValueError("usage: generate.py MODEL_PATH [--v7]")
+    data = (HERE / ("pilot7.json" if "--v7" in sys.argv[2:] else "pilot.json")).read_bytes()
     pilot = json.loads(data)
     with weights.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()

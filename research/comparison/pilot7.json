@@ -1,0 +1,121 @@
+{
+  "goals": [
+    {
+      "id": "stamps",
+      "text": "우표 한 장 가격과 보낼 편지 수로 총 우편 요금을 알고 싶어.",
+      "roles": [
+        "가격|값|단가|장당|price|cost",
+        "편지|수량|통수|장수|건수|개수|count|qty|letters"
+      ],
+      "out": "요금|우편|합계|총|비용|금액|total|cost",
+      "expected": [
+        36,
+        108,
+        60,
+        144
+      ]
+    },
+    {
+      "id": "room",
+      "text": "공연장 정원에서 이미 예약한 인원을 빼면 자리가 얼마나 남을까?",
+      "roles": [
+        "정원|최대|수용|전체|총|capacity|total",
+        "예약|예매|인원|book|reserv"
+      ],
+      "out": "여유|남|잔여|자리|빈|left|remaining|available|free",
+      "expected": [
+        5,
+        3,
+        7,
+        10
+      ]
+    },
+    {
+      "id": "canoe",
+      "text": "카누로 간 거리와 걸린 시간으로 평균 속도를 알고 싶어.",
+      "roles": [
+        "거리|distance",
+        "시간|time|hours"
+      ],
+      "out": "속도|시속|속력|speed|velocity",
+      "expected": [
+        2.25,
+        1.3333333333333333,
+        2.4,
+        2.25
+      ]
+    },
+    {
+      "id": "frame",
+      "text": "직사각형 사진의 가로와 세로를 알면 테두리 전체 길이가 얼마야?",
+      "roles": [
+        "가로|너비|폭|width",
+        "세로|높이|height"
+      ],
+      "out": "길이|둘레|테두리|perimeter|length",
+      "expected": [
+        26,
+        42,
+        34,
+        52
+      ]
+    },
+    {
+      "id": "swim",
+      "text": "첫 번째 수영 기록과 두 번째 수영 기록으로 두 번의 평균 시간이 궁금해.",
+      "roles": [
+        "첫|처음|1|하나|first",
+        "두|다음|2|둘|second"
+      ],
+      "out": "평균|average|mean|avg",
+      "expected": [
+        6.5,
+        10.5,
+        8.5,
+        13
+      ]
+    }
+  ],
+  "vectors": [
+    [
+      9,
+      4
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      18,
+      8
+    ]
+  ],
+  "instruction": "Generate one small live calculator from the Korean goal. Output the raw program only, no prose, code fence or comments. Exactly two editable numeric inputs in the order mentioned by the user and one numeric output that updates when either changes. Use short descriptive Korean labels. Start both inputs at 1. Infer the formula. Use only + - * / and parentheses, and numeric constants if needed. Do not use actions, networks, other components or external data.",
+  "example": "오전과 오후에 모은 우유의 총량이 궁금해.",
+  "formats": {
+    "genlet": [
+      "Genlet. First line app followed by a short title. Then one declaration per line: num variable = 1, then show label = expression. Use each Korean input label as its variable. No spaces in names.",
+      "app 우유\nnum 오전 = 1\nnum 오후 = 1\nshow 총량 = 오전 + 오후"
+    ],
+    "openui": [
+      "OpenUI Lang. root = Stack([...]) contains Field(label,$a), Field(label,$b), Result(label,expression). Variables $a and $b. Arithmetic directly in expression. Declare initial values on separate lines as shown.",
+      "root = Stack([Field(\"오전\",$a),Field(\"오후\",$b),Result(\"총량\",$a + $b)])\n$a = 1\n$b = 1"
+    ],
+    "jsonRender": [
+      "json-render. Flat JSON spec. Root Stack with Field, Field, Result. State keys a and b, $bindState for inputs, $state for values. For each operation use $computed with name add, sub, mul or div and args a and b. Nest for composite math. Follow the exact JSON structure below.",
+      "{\"root\":\"r\",\"state\":{\"a\":1,\"b\":1},\"elements\":{\"r\":{\"type\":\"Stack\",\"props\":{},\"children\":[\"a\",\"b\",\"v\"]},\"a\":{\"type\":\"Field\",\"props\":{\"label\":\"오전\",\"value\":{\"$bindState\":\"/a\"}}},\"b\":{\"type\":\"Field\",\"props\":{\"label\":\"오후\",\"value\":{\"$bindState\":\"/b\"}}},\"v\":{\"type\":\"Result\",\"props\":{\"label\":\"총량\",\"value\":{\"$computed\":\"add\",\"args\":{\"a\":{\"$state\":\"/a\"},\"b\":{\"$state\":\"/b\"}}}}}}}"
+    ],
+    "a2ui": [
+      "A2UI v1.0 createSurface JSON. Copy the structure below including ids, version, catalogId, data strings, paths and variants. Only change the labels and calculation. Use @call with add, sub, mul or div and args x and y. Nest for composite math. Numbers are strings.",
+      "{\"version\":\"1.0\",\"createSurface\":{\"surfaceId\":\"main\",\"catalogId\":\"https://example.org/math.json\",\"dataModel\":{\"a\":\"1\",\"b\":\"1\"},\"components\":[{\"id\":\"root\",\"component\":\"Column\",\"children\":[\"a\",\"b\",\"label\",\"result\"]},{\"id\":\"a\",\"component\":\"TextField\",\"label\":\"오전\",\"variant\":\"number\",\"value\":{\"@path\":\"/a\"}},{\"id\":\"b\",\"component\":\"TextField\",\"label\":\"오후\",\"variant\":\"number\",\"value\":{\"@path\":\"/b\"}},{\"id\":\"label\",\"component\":\"Text\",\"variant\":\"caption\",\"text\":\"총량\"},{\"id\":\"result\",\"component\":\"Text\",\"variant\":\"caption\",\"text\":{\"@call\":\"add\",\"args\":{\"x\":{\"@path\":\"/a\"},\"y\":{\"@path\":\"/b\"}}}}]}}"
+    ],
+    "outline": [
+      "Daero outline. One line. Two field names with #1 for their initial values, a vertical bar, then show label=expression. Use each Korean input label as its variable. No spaces in names.",
+      "오전#1 오후#1 | show 총량=오전+오후"
+    ]
+  }
+}

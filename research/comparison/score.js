@@ -1,6 +1,7 @@
 // Reference readers share these checks. Only declarative numeric controls
 // and elementary arithmetic are admitted to the offline model replay.
 import { isProgram } from '../../public/program.js'
+import { compileOutline } from '../../public/outline.js'
 import { operations } from './operators.js'
 
 export const arms = ['genlet', 'openui', 'jsonRender', 'a2ui']
@@ -134,6 +135,27 @@ export function admit(arm, raw) {
   else throw Error('Unknown renderer')
 }
 
+// A passive outline must explicitly ask for exactly two numeric fields
+// and one live result. Use the release compiler, without grammar-guided
+// decoding, role hints, repair or any local natural-language inference.
+export function mountable(arm, raw) {
+  if (arm !== 'outline') {
+    admit(arm, raw)
+    return { arm, source: raw }
+  }
+  valid(typeof raw === 'string' && raw.length <= 2048)
+  const source = compileOutline(raw.trim())
+  valid(source && source.split('\n').length === 5)
+  const [, a, b, ready, output] = source.split('\n')
+  valid(
+    a.startsWith('num ') &&
+      b.startsWith('num ') &&
+      ready === 'let _ready = true' &&
+      output.startsWith('show ')
+  )
+  return { arm: 'genlet', source }
+}
+
 export function reversed(goal, labels) {
   if (!labels || labels.length !== 3) return false
   const match = (pattern, i) => new RegExp(pattern, 'i').test(labels[i])
@@ -169,7 +191,7 @@ export function supplementary(goal, row) {
     )
   const { initial, singles } = other ?? row
   const expected = [
-    { stamps: 96, room: 4, canoe: 1.5, frame: 40, example: 20 }[goal.id],
+    { stamps: 96, room: 4, canoe: 1.5, frame: 40, swim: 10, example: 20 }[goal.id],
     goal.expected[2],
   ]
   const independent =

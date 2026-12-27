@@ -76,3 +76,32 @@ test('slow successes and failures still count toward the deadline denominator', 
     assert.equal(times.filter((v) => v <= 250).length, count)
   }
 })
+
+test('new representation uses the same two fields and calculator gate', async () => {
+  const { mountable } = await import('../research/comparison/score.js')
+  const { readFileSync } = await import('node:fs')
+  const read = (file) =>
+    JSON.parse(readFileSync(new URL('../research/comparison/' + file, import.meta.url)))
+  const base = read('pilot.json')
+  const next = read('pilot7.json')
+  assert.deepEqual(
+    next.goals.pop().expected,
+    next.vectors.map(([a, b]) => (a + b) / 2)
+  )
+  const [, example] = next.formats.outline
+  delete next.formats.outline
+  assert.deepEqual(next, base)
+  assert.equal(mountable('outline', example).arm, 'genlet')
+  for (const [key, [, raw]] of Object.entries(base.formats))
+    assert.deepEqual(mountable(key, raw), { arm: key, source: raw })
+  for (const unsafe of [
+    'date@ code | done',
+    'x#1 y#1 | sum x',
+    'x#1 y#1 | show total=x+y | show taxes=x*0.1',
+    'x#1 y#1 | require x>0 | show total=x+y',
+    'x#1 y#1 z#0 | show value=x+y',
+    'x#1 y#1 | show value=network(x)',
+    'x#1 y#1 | show value=x+y\nbutton change => x+=100',
+  ])
+    assert.throws(() => mountable('outline', unsafe))
+})

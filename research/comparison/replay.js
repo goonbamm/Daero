@@ -1,9 +1,9 @@
 import { readFile } from 'node:fs/promises'
 import { withPage, write, json, file, digest } from './harness.js'
-import { admit, verdict, reversed, supplementary } from './score.js'
+import { mountable, verdict, reversed, supplementary } from './score.js'
 import assert from 'node:assert/strict'
 
-const pilot = await json('pilot.json')
+const pilot = await json(process.argv.includes('--v7') ? 'pilot7.json' : 'pilot.json')
 const examples = process.argv[2] === '--examples'
 const rows = examples
   ? Object.entries(pilot.formats).map(([arm, [, raw]]) => ({
@@ -33,10 +33,9 @@ await withPage(async (page, errors, environment) => {
     if (finish !== 'stop') record = { error: finish ?? 'Incomplete' }
     else {
       try {
-        admit(arm, raw)
+        const checked = mountable(arm, raw)
         record = await page.evaluate((args) => window.bench.replay(args), {
-          arm,
-          source: raw,
+          ...checked,
           vectors: pilot.vectors,
         })
       } catch (error) {
@@ -48,8 +47,7 @@ await withPage(async (page, errors, environment) => {
     if (!record.error && reversed(goal, record.labels)) {
       try {
         record.swapped = await page.evaluate((args) => window.bench.replay(args), {
-          arm,
-          source: raw,
+          ...mountable(arm, raw),
           reverse: true,
           vectors: pilot.vectors.map(([a, b]) => [b, a]),
         })
