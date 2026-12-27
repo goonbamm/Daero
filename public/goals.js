@@ -1,3 +1,4 @@
+import { missingCapability } from './capabilities.js'
 import { predict, stems } from './intent.js'
 import { quantities, titleOf } from './ground.js'
 import { capacities, equationsFor, connect } from './equations.js'
@@ -388,6 +389,7 @@ export function proposeGoal(request, interim) {
   const text = request.normalize().trim()
   if (
     text.length < 2 ||
+    missingCapability(text) ||
     exclude.test(text) ||
     /[\d영일이삼사오육칠팔구십백천만]{20}|(?:^|\s)-\s*[\d₩$]|반전|\b(?:minus|negative)\b/i.test(
       text

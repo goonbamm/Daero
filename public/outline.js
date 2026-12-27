@@ -6,6 +6,7 @@ import { isProgram } from './program.js'
 const metricNames = new Map(
   Object.entries({
     count: '횟수',
+    cover: '서로 다른',
     sum: '합계',
     mean: '평균',
     min: '최소',
@@ -125,7 +126,12 @@ function parse(text) {
       ensure(args.every((k) => column.has(k)))
       once(op, args)
     } else if (metricNames.has(op)) {
-      ensure(op === 'count' ? args.length === 0 : args.length === 1 && number(key))
+      if (op === 'cover')
+        ensure(
+          args.length === 1 &&
+            inputs.some((f) => f.name === key && !f.optional && f.kind === 'text')
+        )
+      else ensure(op === 'count' ? args.length === 0 : args.length === 1 && number(key))
       ensure(!metrics.some((m) => m.op === op && m.key === key))
       metrics.push({ op, key, label: metricNames.get(op) + (key ? ' ' + nameOf(key) : '') })
     } else if (op === 'asc' || op === 'desc') {
@@ -160,7 +166,9 @@ function parse(text) {
   ensure(!shows.length || (!flags.size && !metrics.length && !filters.length))
   ensure(!grouped || metrics.length > 0)
   ensure(!metrics.some((m) => by.includes(m.key)))
-  ensure(metrics.length + by.length <= 12)
+  const coverage = metrics.find((m) => m.op === 'cover')
+  if (coverage) ensure(grouped && metrics.length === 1)
+  ensure(metrics.length + by.length + (coverage ? 1 : 0) <= 12)
   ensure(!done || !metrics.length)
   ensure(!remain || (!grouped && metrics.length === 1 && metrics[0].op === 'sum'))
   if (signed)
@@ -346,6 +354,7 @@ function lower(p, title) {
     if (m.op === 'count') return 'len(' + rows + ')'
     const vals = 'map(' + rows + ',' + expr + ')'
     if (m.op === 'delta') return 'len(' + rows + ')<2?"—":' + vals + '[-1]-' + vals + '[-2]'
+    if (m.op === 'cover') return 'len(unique(' + vals + '))'
     const result = m.op + '(' + vals + ')'
     return ['min', 'max'].includes(m.op) ? 'len(' + rows + ')?' + result + ':"—"' : result
   }
@@ -360,6 +369,21 @@ function lower(p, title) {
     const stats = metrics.map((m, i) => aggregate(m, 'it', 'it[' + (width + i) + ']'))
     relation = def('_summary', 'map(_groups,' + list([...keys, ...stats]) + ')')
     headers = [...by.map(nameOf), ...metrics.map((m) => m.label)]
+    // Relational division. A row belongs to the intersection exactly
+    // when all distinct keys have been observed in this group. Repeated
+    // samples from a single key never count twice.
+    const cover = metrics.find((m) => m.op === 'cover')
+    if (cover) {
+      def('_population', 'len(unique(map(_rows,' + cell(cover.key) + ')))')
+      emit('show 등록된 ' + nameOf(cover.key) + ' 수 = _population')
+      headers.push('공통 여부')
+      relation = def(
+        '_coverage',
+        'map(_summary,concat(it,[_population<2?"비교 대기":it[' +
+          width +
+          ']==_population?"모두 해당":"일부"]))'
+      )
+    }
   } else if (metrics.length) {
     for (const m of metrics)
       emit('show ' + m.label + ' = ' + aggregate(m, '_rows', m.key && cell(m.key)))

@@ -129,6 +129,12 @@ function add(name, fn, min = fn.length, max = min) {
 }
 add('dayNumber', dayNumber)
 add('minuteNumber', minuteNumber)
+add('clockText', (n) => {
+  // The caller can show floor(n / 1440) separately for a day offset.
+  const minute = ((integer(numeric(n)) % 1440) + 1440) % 1440
+  const pad = (x) => String(x).padStart(2, '0')
+  return pad(Math.floor(minute / 60)) + ':' + pad(minute % 60)
+})
 for (const name of ['floor', 'ceil', 'abs', 'sqrt', 'sin', 'cos', 'tan', 'log', 'exp'])
   add(name, (x) => Math[name](numeric(x)))
 add('pow', (x, y) => numeric(x) ** numeric(y))

@@ -1,3 +1,4 @@
+import { missingCapability } from './capabilities.js'
 import { reviseQuery } from './query.js'
 import { synthesize } from './synthesis.js'
 import { proposeGoal } from './goals.js'
@@ -96,6 +97,10 @@ function listItems(text, match, standalone) {
   )
     return []
   if (/^,\s*please$/i.test(tail)) return []
+  // A relative clause describes the reason for a checklist. A literal
+  // item list can still use a colon or commas, including sentence items.
+  if (!/[:：,，;\n]/.test(tail) && /^(?:할\s*때|하다\s*보|중에|하는데|하는\s*동안|도중)/.test(tail))
+    return []
   const colon = tail.search(/[:：]/)
   let labels = (colon === -1 ? tail : tail.slice(colon + 1))
     .replace(
@@ -254,6 +259,8 @@ export function ready(input, next, previous = [], recipes = presets) {
 export function plan(input, previous = [], recipes = presets, interim = false) {
   if (typeof input !== 'string' || input.length > 2000) return null
   if (!valid(previous)) return null
+  if (!recipes.has(normalizeAlias(input)) && !/[:：]/.test(input) && missingCapability(input))
+    return null
   if (
     /(?:송금|전송|연동|문자\s*보내|알림\s*보내|카메라를?\s*(?:켜|사용)|자동\s*인식)/.test(input) &&
     !recipes.has(normalizeAlias(input)) &&

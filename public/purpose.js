@@ -163,6 +163,76 @@ function keyLabel(c) {
   return '항목'
 }
 
+// Candidates in common are a division of one relation by its distinct
+// participants. Dates and arbitrary categories use the same operation.
+function intersection(c) {
+  const { has, raw, text } = c
+  if (
+    !has('align') ||
+    has('speed', 'length', 'mean', 'cut', 'charge', 'score') ||
+    /피하|없도록|빼고|제외|중복|충돌|서로다른|겹치지|미포함|없는항목/.test(raw)
+  )
+    return null
+  const calendar =
+    has('calendar', 'event', 'date', 'clock', 'book') || /일정|요일|가능한날|되는날|모임/.test(raw)
+  const atTime = /시간대|시각|몇시|가능한시간/.test(raw)
+  const dims = calendar
+    ? null
+    : text.match(
+        /(?:모든|각|여러)\s+([가-힣a-zA-Z0-9]{1,14}?)(?:에서|에|마다|의|들에|들이|이|가)?\s+(?:모두\s+|전부\s+|공통(?:으로|인)?\s+|가지고\s+|있는\s+|하는\s+|담긴\s+|보유한\s+|갖춘\s+)*([가-힣a-zA-Z0-9]{2,14}?)(?:을|를|이|가|은|는|들)?(?:\s|[.?]|$)/
+      )
+  if (!calendar && (!dims || !/공통|교집합|모두|전부/.test(raw))) return null
+  const r = new Relation(calendar ? '함께 가능한 일정' : '공통 항목')
+  const who = r.field(calendar ? '참여자' : dims[1])
+  const keys = calendar
+    ? [r.field('가능한_날짜', '@'), ...(atTime ? [r.field('가능한_시각', '~')] : [])]
+    : [r.field(dims[2])]
+  r.step('unique', who, ...keys)
+    .step('by', ...keys)
+    .step('cover', who)
+    .step('desc', who)
+  return r.step(
+    'note',
+    calendar
+      ? '가능한 일정을 하나씩 기록하세요. 기록이 없는 사람은 비교에 포함되지 않아요.'
+      : '입력한 값만 비교해요. 적지 않은 대상은 결과에 포함되지 않아요.'
+  )
+}
+function clockShift(c) {
+  const { has, raw, facts } = c
+  if (
+    has('beginPoint') === has('endPoint') ||
+    (has('priority', 'once', 'mean', 'rank', 'log', 'expiry', 'order') &&
+      !/끝나|출발|도착/.test(raw))
+  )
+    return null
+  if (
+    has('deadline', 'moneyUnit', 'score', 'speed', 'length', 'days', 'date') ||
+    /몇시간동안|지각|막차|교통상황|노선|운행정보|첫차|도착정보/.test(raw)
+  )
+    return null
+  if (
+    facts.length > 1 ||
+    facts.some((n) => n.kind !== 'duration' || n.unit === '초') ||
+    /[0-9한두세네다섯여섯일]{1,2}시(?!간)/.test(raw)
+  )
+    return null
+  const backward = has('beginPoint')
+  const r = new Relation(backward ? '시작 시각 계산' : '종료 시각 계산')
+  const clock = r.field(backward ? '종료_시각' : '시작_시각', '~')
+  const duration = facts[0]
+  const mins = duration ? duration.value * (duration.unit === '시간' ? 60 : 1) : 45
+  if (!Number.isInteger(mins) || mins <= 0) return null
+  const value = r.field('소요_분', '#' + mins)
+  if (duration) r.given.add(value)
+  const result = 'minuteNumber(' + clock + ')' + (backward ? '-' : '+') + value
+  return r
+    .step('require', value + '>=0&&floor(' + value + ')==' + value)
+    .step('show', (backward ? '시작_시각' : '종료_시각') + '=clockText(' + result + ')')
+    .step('show', '날짜_차이_일=floor((' + result + ')/1440)')
+    .step('note', '자정을 넘기면 날짜 차이가 바뀝니다. 입력한 시간만으로 계산합니다.')
+}
+
 function schedule(c) {
   const { raw, has, paired, dated, logged, unique } = c
   const expiry =
@@ -218,6 +288,9 @@ function schedule(c) {
     return r
   }
   if (
+    (has('forward') &&
+      !has('fee', 'wage', 'goal', 'stock', 'purchase', 'speed', 'page', 'score', 'cost') &&
+      !/공부량|하루에몇|저축|갚|지출액|용돈|비율/.test(raw)) ||
     booking ||
     (timetable && !has('mean', 'sum', 'delta', 'score', 'freq')) ||
     (expiry && !has('cutLow')) ||
@@ -936,7 +1009,7 @@ export function purpose(text, interim, prior) {
     return null
   const c = analyze(text, interim, prior)
   if (!c.keys.length) return null
-  const open = projection(c, Relation)
+  const open = projection(c, Relation) ?? intersection(c) ?? clockShift(c)
   const batch = open ? null : capacity(c)
   if (!open && !batch?.given.size && compatible(c)) return null
   if (

@@ -13,6 +13,7 @@ const text = read('purpose/corpus/open.jsonl')
 assert.equal(sha(text), JSON.parse(read('purpose/commitments.json'))['open.jsonl'])
 const goals = lines(text)
 const hashes = {
+  retest: '53f73833e76ca7e2c46365c75baa95129be929569bc045ecbed08540f94ff5d4',
   before: '855de48664a219252ce706afab72e8ab0db66096f2466117e57fea534dbf24eb',
   after: 'c5e9307c9d07ef9cf41c966d4699030b42c9c7fe27f2788b2390b5dc01017bd2',
 }
@@ -56,6 +57,65 @@ try {
       const fields = await page
         .locator('input')
         .evaluateAll((boxes) => boxes.map((v) => [v.type, v.ariaLabel]))
+      if (key === 'retest' && id !== 'o12') {
+        const root = page.locator('#container')
+        const fill = (name, value) => root.getByLabel(name, { exact: true }).fill(value)
+        const add = () => root.getByRole('button', { name: '추가', exact: true }).click()
+        const rows = () =>
+          root
+            .locator('tbody tr')
+            .evaluateAll((trs) => trs.map((tr) => [...tr.cells].map((c) => c.textContent)))
+        if (id === 'o01') {
+          await fill('시작 시각', '09:50')
+          for (const [length, end] of [
+            ['45', '10:35'],
+            ['80', '11:10'],
+          ]) {
+            await fill('소요 분', length)
+            assert.equal(await root.locator('output').first().textContent(), end)
+          }
+        } else if (id === 'o06') {
+          const day = '2031-07-10',
+            other = '2031-07-12'
+          for (const [name, date] of [
+            ['A', day],
+            ['A', other],
+            ['B', day],
+          ]) {
+            await fill('참여자', name)
+            await fill('가능한 날짜', date)
+            await add()
+          }
+          assert.deepEqual(await rows(), [
+            [day, '2', '모두 해당'],
+            [other, '1', '일부'],
+          ])
+          await root.locator('.pg-list button').last().click()
+          assert.ok((await rows()).every((r) => r[2] === '비교 대기'))
+          await fill('참여자', 'B')
+          await fill('가능한 날짜', other)
+          await add()
+          assert.deepEqual(await rows(), [
+            [other, '2', '모두 해당'],
+            [day, '1', '일부'],
+          ])
+        } else if (id === 'o09') {
+          for (const [name, date] of [
+            ['캠핑', '2031-05-09'],
+            ['영화', '2031-05-07'],
+          ]) {
+            await fill('일정', name)
+            await fill('날짜', date)
+            await add()
+          }
+          const items = await root.locator('.pg-list button').allTextContents()
+          assert.equal(items.length, 2)
+          assert.match(items[0], /영화.*2031-05-07/)
+          assert.match(items[1], /캠핑.*2031-05-09/)
+        } else assert.fail('No local data could support ' + id)
+        successes.push(id)
+        continue
+      }
       if (id === 'o01' || id === 'o09') {
         // Confirm the missing prerequisite for an end-time calculator or
         // a dated family plan. Do not credit a duration counter as a clock.
@@ -69,7 +129,7 @@ try {
       if (id !== 'o12') continue
       const rows = page.locator('.entry')
       const box = page.locator('.checklist input[placeholder]')
-      assert.equal(await rows.count(), 1) // Includes the unwanted fragment.
+      assert.equal(await rows.count(), key === 'retest' ? 0 : 1) // Old outputs include an unwanted fragment.
       for (const food of ['두부', '청경채']) {
         await box.fill(food)
         await page.click('.checklist .primary')
@@ -87,12 +147,14 @@ try {
       ])
       successes.push(id)
     }
-    assert.deepEqual(successes, ['o12'])
+    assert.deepEqual(successes, key === 'retest' ? ['o01', 'o06', 'o09', 'o12'] : ['o12'])
     assert.deepEqual(
       empty,
-      key === 'before'
-        ? ['o02', 'o03', 'o05', 'o06', 'o07', 'o10']
-        : ['o03', 'o05', 'o06', 'o07', 'o10']
+      key === 'retest'
+        ? ['o02', 'o03', 'o04', 'o05', 'o07', 'o08', 'o10', 'o11']
+        : key === 'before'
+          ? ['o02', 'o03', 'o05', 'o06', 'o07', 'o10']
+          : ['o03', 'o05', 'o06', 'o07', 'o10']
     )
     console.log(
       'Open',

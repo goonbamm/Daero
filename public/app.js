@@ -1,3 +1,4 @@
+import { missingCapability } from './capabilities.js'
 import { portable, downloadHTML } from './portable.js'
 import { createSession } from './session.js'
 import { encodeLine } from './lines.js'
@@ -447,7 +448,8 @@ function update(commit = false, prefetched = false, meter) {
   else paint(result.visible, start, result.phase === 'committed' || result.phase === 'preview')
   meter?.show(pending ? null : result.visible, commit)
   if (prompt && !commit && !speech && !extended) message(prompt)
-  if (pending && !$('#ai').hidden && !$('#context').checked) early.offer(text)
+  const unavailable = pending && missingCapability(text)
+  if (pending && !unavailable && !$('#ai').hidden && !$('#context').checked) early.offer(text)
   else if (!pending && result.visible.some((s) => s.type === 'program'))
     early.transfer($('#surface'), commit)
   else early.clear()
@@ -457,6 +459,10 @@ function update(commit = false, prefetched = false, meter) {
     message('같은 요청으로 만든 앱을 바로 열었습니다. AI로 생성을 누르면 새로 만듭니다.')
   }
   if (result.phase === 'unrecognized') {
+    if (unavailable) {
+      message(unavailable + (result.visible.length ? ' 이전 화면을 유지했어요.' : ''))
+      return
+    }
     const rejected = synthesize(text, saved.specs.find((v) => v.type === 'program')?.source)
     if (rejected?.needsExamples && !$('#context').checked) {
       if (rejected.question) {
@@ -668,7 +674,7 @@ $('#mic').onclick = () => {
       // Wait for the next replacement, preserving the complete preview.
       // Apply every correction and final transcript without this shortcut.
       if (
-        localVoice &&
+        (localVoice || hosted) &&
         !rec.continuous &&
         !followUp &&
         session.state.phase === 'preview' &&

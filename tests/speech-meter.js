@@ -177,6 +177,20 @@ try {
     await panel.locator('.pg-back').first().click()
     assert.equal(await count(), 2)
   }
+  // A recognition restart that repeats the suffix of a math question
+  // must not discard the preview or the numbers the user changed.
+  await page.click('#mic')
+  await page.evaluate(() => mic.say('가로 세로로 직사각형의 넓이가 얼'))
+  const width = page.locator('#surface input[type=number]').first()
+  await width.fill('37')
+  await page.evaluate(() => mic.say('넓이가 얼마야'))
+  assert.equal(await width.inputValue(), '37')
+  await page.evaluate(() => mic.say('가로 세로로 직사각형의 넓이가 얼마야', true))
+  assert.equal(await width.inputValue(), '37')
+  await page.click('#mic')
+  await page.evaluate(() => mic.say('스마트워치가 실시간으로 심박수를 측정하면 좋겠어', true))
+  assert.match(await page.textContent('#message'), /기기 센서.*이전 화면/)
+  assert.equal(await width.inputValue(), '37')
   assert.deepEqual(errors, [])
   console.log('Verified the live speech timing panel for early, model and silent turns')
 } finally {

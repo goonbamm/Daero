@@ -1,0 +1,70 @@
+[
+  {
+    "id": "o01",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 학교에서 수업 시간이 끝나는 시간을 알려줘서 빠르게 출근할 수 있도록 도와줘요\nsection 자정을 넘기면 날짜 차이가 바뀝니다. 입력한 시간만으로 계산합니다.\ntime 시작_시각 = \"\"\nnum 소요_분 = 45\nlet _ready = 시작_시각!=\"\"&&(소요_분>=0&&floor(소요_분)==소요_분)\nshow 종료_시각 = _ready?(clockText(minuteNumber(시작_시각)+소요_분)):\"—\"\nshow 날짜_차이_일 = _ready?(floor((minuteNumber(시작_시각)+소요_분)/1440)):\"—\""
+      }
+    ]
+  },
+  {
+    "id": "o02",
+    "result": null
+  },
+  {
+    "id": "o03",
+    "result": null
+  },
+  {
+    "id": "o04",
+    "result": null
+  },
+  {
+    "id": "o05",
+    "result": null
+  },
+  {
+    "id": "o06",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 동아리 친구들하고 봉사 활동 일정 맞추기 어려워서 우리끼리 바로 약속…\nsection 가능한 일정을 하나씩 기록하세요. 기록이 없는 사람은 비교에 포함되지 않아요.\ntext 참여자 = \"\"\ndate 가능한_날짜 = \"\"\nlet _ready = trim(참여자)!=\"\"&&가능한_날짜!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"가능한_날짜\\\",\\\"date\\\",0]],[],[],[\\\"참여자\\\",\\\"가능한_날짜\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(참여자)&&it[1]==가능한_날짜)>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(참여자),가능한_날짜])\nalert _exists => \"이미 기록된 참여자 · 가능한 날짜 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[1],it[0]]),1)\nlet _summary = map(_groups,[it[0][0],len(unique(map(it,it[1])))])\nlet _population = len(unique(map(_rows,it[0])))\nshow 등록된 참여자 수 = _population\nlet _coverage = map(_summary,concat(it,[_population<2?\"비교 대기\":it[1]==_population?\"모두 해당\":\"일부\"]))\nlet _sorted0 = orderBy(_coverage,1,true)\ntable 비교 순위 · 서로 다른 참여자 내림차순 = [\"가능한 날짜\",\"서로 다른 참여자\",\"공통 여부\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+      }
+    ]
+  },
+  {
+    "id": "o07",
+    "result": null
+  },
+  {
+    "id": "o08",
+    "result": null
+  },
+  {
+    "id": "o09",
+    "result": [
+      {
+        "type": "program",
+        "source": "app 가족이랑 함께하는 시간을 더 많이 갖고 싶어서 간단한 계획을 세우는 앱이…\ntext 일정 = \"\"\ndate 날짜 = \"\"\nlet _ready = trim(일정)!=\"\"&&날짜!=\"\"\nstate _rows = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = []\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(일정),날짜]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[dayNumber(_rows[it][1]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _queue = _sorted0\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+      }
+    ]
+  },
+  {
+    "id": "o10",
+    "result": null
+  },
+  {
+    "id": "o11",
+    "result": null
+  },
+  {
+    "id": "o12",
+    "result": [
+      {
+        "type": "checklist",
+        "items": []
+      }
+    ]
+  }
+]

@@ -81,6 +81,8 @@ export function describeQuery(design) {
     if (op === 'unique') descriptions.push(label + ' 값이 모두 같으면 중복 등록을 막아요.')
     if (op === 'signed') descriptions.push(label + ' 항목은 남은 양까지만 사용할 수 있어요.')
     if (op === 'count') descriptions.push('등록된 횟수를 셉니다.')
+    if (op === 'cover')
+      descriptions.push(label + ' 값의 종류를 세고, 등록된 모든 값이 있는 그룹을 표시합니다.')
     if (op === 'center')
       descriptions.push(
         '결제한 금액에서 본인 분담금을 빼요. 양수는 받을 돈, 음수는 더 낼 돈입니다.'
