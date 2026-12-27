@@ -7,7 +7,7 @@ from unittest.mock import patch
 from aiohttp import WSServerHandshakeError, WSMsgType
 from aiohttp.test_utils import AioHTTPTestCase
 
-from server import BLOCK, create_app
+from server import BLOCK, create_app, preview_due
 from zipformer import Endpoint, Stream, files
 
 
@@ -224,6 +224,33 @@ class ModelFilesTest(TestCase):
         for _ in range(15):
             self.assertFalse(gate.confirm(True, True))
         self.assertTrue(gate.confirm(True, True))
+
+    def test_stalled_transducer_defers_to_varying_acoustic_energy(self):
+        gate = Endpoint(min_silence=10, cap=16, active_cap=96)
+        for _ in range(6):
+            for peak in (.017, .15, .12, .04, .22, .02, .008, .26):
+                self.assertFalse(gate.confirm(True, peak > .01, peak))
+        for _ in range(11):
+            self.assertFalse(gate.confirm(True, False, 0))
+        self.assertTrue(gate.confirm(True, False, 0))
+        # A steady background and isolated transient use the ordinary cap.
+        for levels in ([.25] * 16, [.02] * 15 + [.4]):
+            for i, v in enumerate(levels):
+                self.assertEqual(gate.confirm(True, True, v), i == 15)
+        # Even a varying background cannot hold this gate indefinitely.
+        for i, v in enumerate([.09, .012] * 48):
+            self.assertEqual(gate.confirm(True, True, v), i == 95)
+
+    def test_preview_budget_includes_long_clauses(self):
+        slots = []
+        for i in range(1, 251):
+            if preview_due(i, len(slots)):
+                slots.append(i)
+        self.assertEqual(slots[:12], list(range(14, 59, 4)))
+        self.assertEqual(len(slots), 22)
+        self.assertGreaterEqual(slots[-1], 112)
+        self.assertTrue(preview_due(134, 4))
+        self.assertFalse(preview_due(140, 4))
 
     def test_early_mode_requires_two_models(self):
         with self.assertRaises(ValueError):

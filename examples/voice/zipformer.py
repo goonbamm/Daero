@@ -1,4 +1,5 @@
 """Optional streaming transducer. A fresh hypothesis replaces its predecessor."""
+from collections import deque
 from pathlib import Path
 
 RATE = 16000
@@ -51,17 +52,35 @@ class Endpoint:
     background noise alone from indefinitely keeping the mic on.
     Units are 80 ms microphone blocks."""
 
-    def __init__(self, min_silence=4, cap=9):
+    def __init__(self, min_silence=4, cap=9, active_cap=None):
         self.min_silence, self.cap = min_silence, cap
-        self.quiet = self.wait = 0
+        self.active_cap = cap if active_cap is None else active_cap
+        self.levels = deque(maxlen=cap)
+        self.quiet = self.wait = self.grace = 0
 
-    def confirm(self, boundary, speech):
+    def confirm(self, boundary, speech, rms=0.):
+        self.levels.append(rms)
         self.quiet = 0 if speech else self.quiet + 1
         self.wait = self.wait + 1 if boundary else 0
-        if boundary and (self.quiet >= self.min_silence or self.wait >= self.cap):
-            self.quiet = self.wait = 0
-            return True
-        return False
+        if not boundary:
+            self.grace = 0
+            return False
+        if self.wait < self.cap and self.quiet < self.min_silence:
+            return False
+        # A stalled transducer can flag an endpoint for seconds while
+        # syllables are arriving. Allow a longer grace only for a changing
+        # envelope. A steady hum or a single impulse is insufficient.
+        if self.cap <= self.wait < self.active_cap and self.quiet < self.min_silence + 2:
+            high = max(self.levels)
+            if (high >= .012 and high > 2.5 * min(self.levels) and
+                    sum(v >= high / 3 for v in self.levels) >= 3):
+                self.grace = 4
+            if self.grace:
+                self.grace -= 1
+                return False
+        self.quiet = self.wait = self.grace = 0
+        self.levels.clear()
+        return True
 
 
 class Stream:
@@ -70,7 +89,7 @@ class Stream:
         self.stream = model.create_stream()
         # A short pause can align with a stale boundary. An ordinary end
         # already contains enough silence to pass on the first flag.
-        self.endpoint = Endpoint(min_silence=10, cap=16)
+        self.endpoint = Endpoint(min_silence=10, cap=16, active_cap=96)
 
     def decode(self, block):
         import numpy as np
@@ -86,8 +105,10 @@ class Stream:
         while self.model.is_ready(self.stream):
             self.model.decode_stream(self.stream)
         text = self.model.get_result(self.stream).strip()
+        peak = float(np.max(np.abs(samples)))
+        rms = float(np.sqrt(np.mean(samples ** 2)))
         end = block is None or self.endpoint.confirm(
-            self.model.is_endpoint(self.stream), np.max(np.abs(samples)) > .01)
+            self.model.is_endpoint(self.stream), peak > .01, rms)
         if end and block is not None:
             self.model.reset(self.stream)
         return end, text

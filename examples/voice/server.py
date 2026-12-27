@@ -31,6 +31,13 @@ def voiced(data):
     return any(abs(x) > 327 for x in pcm)
 
 
+def preview_due(blocks, attempts):
+    # Keep capacity for a long second clause. At most one decoder runs
+    # and there is no backlog if it misses a scheduled opportunity.
+    interval = 4 if blocks <= 58 else 6
+    return 14 <= blocks <= 134 and attempts < 22 and (blocks - 14) % interval == 0
+
+
 def decode(recognizer, data):
     if data is None:
         return True, json.loads(recognizer.FinalResult())["text"]
@@ -192,9 +199,9 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
                             return socket
                         if refine or review or (probe and block <= 80):
                             audio.extend(message.data)
-                        projecting = probe and re.search(r"어느|어떤|누가|누구", previous)
-                        if (projecting and branches < 32 and 14 <= block <= 80 and
-                                (not pending or pending.done())):
+                        projecting = (probe and branches < 32 and 14 <= block <= 80 and
+                                      re.search(r"어느|어떤|누가|누구", previous))
+                        if projecting and (not pending or pending.done()):
                             branches += 1
                             pending = asyncio.create_task(project(bytes(audio)))
                         if review or (not continuous and not transducer):
@@ -203,8 +210,9 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
                             if not quiet:
                                 last_sound = len(audio)
                                 blocks = last_sound // (BLOCK * 2)
-                                if (early and not projecting and not continuous and previews < 12 and
-                                        blocks >= 14 and (blocks - 14) % 4 == 0 and
+                                if (early and not projecting and not continuous and
+                                        preview_due(blocks, previews) and
+                                        (not pending or pending.done()) and
                                         (not preview or preview.done()) and
                                         (not attempt or attempt[1].done())):
                                     previews += 1
