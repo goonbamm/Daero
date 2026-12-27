@@ -3,6 +3,7 @@
 import { calculation, journal, comparison } from './measures.js'
 import { schedule, management, decision } from './changes.js'
 import { unframed } from './unframed.js'
+import { ratios } from './ratio-check.js'
 
 const tests = {
   arithmetic: calculation,
@@ -12,6 +13,7 @@ const tests = {
   management,
   decision,
   unframed,
+  ratios,
 }
 export const clean = (s) =>
   String(s)
