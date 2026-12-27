@@ -85,3 +85,7 @@ The [open capture](open-plans.js) was run on production code identical to v0.6 b
 ## Controlled recombination check
 
 The public developer probe [combinations.js](combinations.js) crosses four observed quantities with sum or mean and the lowest or highest rank. All 16 requests also require that the same key on the same day cannot count twice. Repeated visits on different dates and other keys on the same day must still be accepted. The test uses 10 and 8 for one participant or place and 14 for another so changing the aggregate reverses the correct rank. v0.6 passed 0/16 in the headless interpreter. These are intentionally constructed tests available during development. They do not change the primary outcome or establish generalization to arbitrary prompts.
+
+### Replication corpus sealed
+
+The second 40 utterances have SHA-256 `1f952a464782ad85734978bfbe28fb83e7fc892bd58ac291107a193a44b36f7c`. The raw `second.attempts` file has SHA-256 `ba9213a249bbe90a9f3d5a1dea2e25e403497682d4c2643a2a149573e9318f56`. Before changing the planner, training or virtual machine, [verification](verify_seal.py) confirmed 57 and 54 completions respectively and both frozen draws. The automatic [auditor](audit.js) confirmed 80 distinct normalized wordings and 80 different brief variants. The sentences remain unopened. The [complete commitments](commitments.json) also include the independent open requests.
