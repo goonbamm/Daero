@@ -6,6 +6,19 @@
 
 Daero comes from the Korean phrase *말하는 대로*, “as you say it.” Previously called Genlet, it still uses the [`realtime-genapp` package and imports](docs/sdk.md).
 
+### v0.6 · A working interaction by 250 ms after speech
+
+Chromium received real-time synthetic Korean speech. Automated edits had to work by the deadline and survive final recognition.
+
+| Speech set | Matched baseline | v0.6 | Applied | New formulas |
+| --- | ---: | ---: | ---: | ---: |
+| Everyday development | 4/16 | **15/16** | 4/4 | 3/4 |
+| Independent spatial measurement study | 0/8 | **5/8** | 2/4 | 3/4 |
+
+The candidate kept all six historical successes. The last study tested transfer within everyday geometry and unit rates. Across 12 first attempts with evolving builds and new questions, the automated score was **13/96**, or **12/96** after excluding a result with unclear units. Both builds ran without external generation. These figures do not estimate performance on arbitrary app requests or the speed of a generative model.
+
+[Offline comparison](demo/Daero-sprint.zip?raw=true) · [All runs and misses](research/sprint/RESULTS.md) · [Protocol](research/sprint/PROTOCOL.md) · [Reproduction](research/sprint/REPRODUCE.md)
+
 **[Watch the 14-second demo](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/docs/media/voice.mp4)** · “I want to talk to a different partner each time our book club meets.” A first name is entered while the synthetic Korean voice is still speaking. The browser pairs four readers over three rounds, covering all six pairs exactly once. [Recording details and automated actions](research/goals/README.md#record-the-reading-group-demo)
 
 > I want to finish a 360 page novel in 12 days.

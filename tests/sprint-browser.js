@@ -27,6 +27,8 @@ try {
       await page.click('[data-set=' + set + ']')
       assert.equal(await page.getAttribute('[aria-pressed=true]', 'data-set'), set)
       assert.equal(await page.locator('details').count(), n)
+      assert.equal(await page.locator('#history').isVisible(), set === 'blind')
+      if (set === 'blind') assert.match(await page.textContent('#history'), /\d+차 \d+\/8/)
       for (const [i, run] of pair.entries()) {
         const article = page.locator('article').nth(i)
         const timely = run.rows.filter((r) => r.timely).length
@@ -36,7 +38,7 @@ try {
           eventual + ' / ' + n,
           String(n - eventual),
         ])
-        assert.equal(await article.textContent('.badge'), run.met ? '목표 달성' : '목표 미달')
+        assert.equal(await article.locator('.badge').textContent(), run.met ? '목표 달성' : '목표 미달')
         const badges = page.locator('summary .badge:nth-child(' + (i + 2) + ')')
         assert.equal(await badges.and(page.locator('.good')).count(), timely)
         assert.equal(await badges.and(page.locator('.late')).count(), eventual - timely)
@@ -49,11 +51,11 @@ try {
       const entry = page.locator('details').nth(index)
       await entry.locator('summary').click()
       assert.ok(await entry.locator('.detail').isVisible())
-      assert.ok((await entry.textContent('summary')).includes(pair[0].rows[index].request))
+      assert.ok((await entry.locator('summary').textContent()).includes(pair[0].rows[index].request))
       for (const [i, run] of pair.entries()) {
         const row = run.rows[index]
         const part = entry.locator('section').nth(i)
-        assert.equal(await part.textContent('.transcript'), row.transcript || '기록 없음')
+        assert.equal(await part.locator('.transcript').textContent(), row.transcript || '기록 없음')
         const times = await part.locator('.time dd').allTextContents()
         const expected = [row.firstLag, row.lag, row.finalLag]
         assert.deepEqual(
