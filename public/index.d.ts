@@ -94,6 +94,8 @@ export function answerExample(
   answer: string
 ): string | null
 export function synthesize(input: string, previousSource?: string): Synthesis | null
+/** A bounded column and operator language. Invalid combinations return null. */
+export function compileOutline(text: string, title?: string): string | null
 export function isProgram(source: unknown): source is string
 export function createMachine(source: string): Machine
 export type Spec = Program | Timer | Checklist | Notes | Split | Counter | Tracker | Calculator
@@ -159,6 +161,7 @@ export function createPlanner(markdown?: string): {
 }
 export function parseFormula(source: string): Formula | null
 export interface GoalDesign {
+  readonly outline?: string
   readonly source: string
   readonly score: number
   readonly features: readonly string[]

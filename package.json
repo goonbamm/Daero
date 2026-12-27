@@ -1,6 +1,6 @@
 {
   "name": "realtime-genapp",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Daero turns spoken and written goals into interactive browser apps with a local planner and a bounded interpreter.",
   "license": "MIT",
   "author": "goonbamm",
@@ -37,6 +37,7 @@
     "public/index.js",
     "public/expr.js",
     "public/program.js",
+    "public/outline.js",
     "public/program-view.js",
     "public/synthesis.js",
     "public/induce.js",
@@ -90,6 +91,7 @@
     "docs/daero.md",
     "docs/comparison.md",
     "docs/program.md",
+    "docs/outline.md",
     "docs/generation.md",
     "docs/model.md",
     "docs/goals.md",

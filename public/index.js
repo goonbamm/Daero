@@ -1,3 +1,4 @@
+export { compileOutline } from './outline.js'
 export { createMachine, isProgram } from './program.js'
 export { synthesize } from './synthesis.js'
 export { designGoal } from './goals.js'
