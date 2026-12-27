@@ -56,3 +56,18 @@ To probe the limitation of knowing the strata, [open.py](open.py) supplies just 
 - [Structure comparison](structure.js) strips labels, variable spellings, titles and scalar literals. Preserve data types, index positions, control flow, expression functions and operator order. Compare terminal programs that passed the behavior test to the same candidate's outputs on all [development utterances](development.jsonl). This is a conservative wording check in some cases and can count implementation differences as different structures in others. It is not a measure of semantic originality.
 - [Package comparison](compatibility.js) packs the checkout, extracts it into a temporary consumer and checks that the old TypeScript client still compiles. Both current module declarations must be assignable to the previous entry points. Check legacy records from the v0.6 Git tree and compare execution outcomes including undo, reset and rejected operations. For programs calling random functions only check their initial views. A passing finite suite does not cover all possible consumers.
 - The first baseline self-comparison returned 3 export paths, 19 JavaScript exports, 1,032 distinct serialized records, 1,014 prior programs and 7,518 machine observations. Direct language recognition is deliberately allowed to improve. No guarantee that every old natural-language sentence generates identical source.
+
+## Development diagnostics
+
+Before implementation, v0.6 produced a passing headless program on 22/81 developer-authored texts. On the corresponding [simulated development streams](../results/purpose/development.jsonl), 20/81 passed with the final streaming transcript and 19/81 with batch recognition. Even choosing the better of those transcripts with knowledge of the correct answer would only yield 21/81. A measured speech latency cannot be derived from these files. They use a tight CPU loop, no real-time playback, no browser, no edit migration and no recognition arbitration. Development used separate voices F1, M1, F4 and M4.
+
+| Domain | Requests | Written | Stream final | Batch final | Either final |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Arithmetic | 13 | 8 | 6 | 7 | 7 |
+| Journal | 14 | 1 | 1 | 1 | 1 |
+| Schedule | 14 | 0 | 0 | 0 | 0 |
+| Management | 14 | 5 | 5 | 5 | 5 |
+| Comparison | 14 | 1 | 1 | 1 | 1 |
+| Decision | 12 | 7 | 7 | 5 | 7 |
+
+The command at commit `b268ace` is `node research/purpose/replay.js <path-to-development-transcripts>`. The command with the candidate implementation uses the same observations.
