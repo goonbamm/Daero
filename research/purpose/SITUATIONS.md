@@ -17,3 +17,12 @@ work=$(mktemp -d)
 python3 research/purpose/situations.py --dir "$work" --model "$WRITER"
 python3 research/purpose/situations.py --dir "$work"
 ```
+
+## Writer output before reading the questions
+
+The independent writer completed one question per setting. The primary planner and model code had already been frozen in [the initial plan](https://github.com/goonbamm/realtime-genapp/commit/36a2e175083b7548be51142410f31af73e430983). At this point only the completion count and these SHA-256 values were inspected.
+
+| File | SHA-256 |
+| --- | --- |
+| situations.attempts | `94d8d070530ab12cfa828fe032f6f665b665dd8ee774357f73d5300bc7f8db19` |
+| situations.jsonl | `60ba2eefeaf29e06652664a9c36339226f855e21bd70259aaeed2402d90d25fb` |
