@@ -15,3 +15,7 @@ A second independent author has sealed a reserve set (SHA-256 `e3f5f7a2874e450ba
 ## Further validation
 
 The candidate for the reserve set is `eac8893`. If that set is inspected and further changes are necessary, retire the entire set and report it. A third independent author has prepared an additional unseen set (SHA-256 `13116ef6adf171d026e50c199e4769accc452686430d6c12aa51d47bfa43612b`) in that event. The thresholds, vectors per calculation, denominator and audio procedure stay fixed. Do not use it for a reroll of an unchanged candidate.
+
+## Next independent set
+
+The third validation attempt on `f676c8c` scored 2/4 applied and 1/4 novel. A separate evaluator authored a fourth set while that test was running, with access to past questions to avoid identical prompts. Final SHA-256 `7899fdfec2c88aeafeef3b8487d9208000b822e08de1ada3beaba94ae198579a`. Lock the fourth set before opening the third for development. Since generalization was the remaining hurdle, from attempt three on we run independent speech first, then the everyday regression gate on the identical code if it passes. Failed attempts remain visible.
