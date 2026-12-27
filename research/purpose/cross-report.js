@@ -15,12 +15,13 @@ const seals = {
   'crossed.seed': 'a36acc6cfe131036340ce8cfcc04ce6b2b8745366d4d623424547611d3f9dbc9',
   'crossed.jsonl': 'fceab480d2fb6f10b945b05799303d5d3f6ab517373b581f86fed98d9d33b92d',
   'cross-before.json': '57273c388d9d7f4295a8f05ca2802667fb5239d52399af05d12810fcff019333',
+  'cross-retest.json': 'a697cbf64e77344dcf7b0d74c8f4ed725abd617cae73f81d866417f4f654deb8',
   'cross-after.json': '2718023761448baa3f77d85be19e46a6902f37e4afbedf5ae0ddbfca6649b4c7',
 }
 export function results(
   folder = 'research/purpose/corpus',
   dir = 'research/results/purpose',
-  extra = []
+  extra = ['retest']
 ) {
   for (const [name, hash] of Object.entries(seals))
     assert.equal(sha(read(join(name.startsWith('cross-') ? dir : folder, name))), hash, name)

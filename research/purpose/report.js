@@ -8,7 +8,7 @@ import { corpus, distinct, paired, score, sha } from './audit.js'
 import { structures } from './structure.js'
 import { check } from './diagnose.js'
 import { misplacedTime } from './inspection.js'
-import { details } from './viewer.js'
+import { details } from './details.js'
 import { score as scoreLegacy, corpus as readLegacy } from '../sprint/report.js'
 import { auditEveryday } from '../sprint/audit.js'
 

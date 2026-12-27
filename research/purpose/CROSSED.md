@@ -36,6 +36,7 @@ node tests/cross-browser.js
 OUT=$(mktemp -d)
 node research/purpose/cross-capture.js 902e46a research/purpose/corpus "$OUT/cross-before.json"
 node research/purpose/cross-capture.js ebe850a research/purpose/corpus "$OUT/cross-after.json"
+node research/purpose/cross-capture.js 5226c1b research/purpose/corpus "$OUT/cross-retest.json"
 node research/purpose/cross-report.js research/purpose/corpus "$OUT"
 ```
 
@@ -46,3 +47,8 @@ node research/purpose/cross-report.js research/purpose/corpus "$OUT"
 `node research/purpose/attributes.js`는 생성 문장 3,000건의 항목과 자료형, 입력 두 번과 되돌리기를 검사한다. 소스는 1,000종이고 이름과 수치를 지우면 자료형 구조는 4종이다. 합성 문장을 많이 통과한 것만으로 그 수만큼 독립적인 앱을 만들었다고 볼 수 없다.
 
 [다중 조건 비교](../../public/objectives.js)는 우선순위나 가중치를 모를 때 가능한 후보를 남긴다. 다른 후보가 모든 사용 조건에서 같거나 앞서고, 한 조건이라도 더 좋을 경우에만 제외한다. 높고 낮음의 방향 28개 조합에 동점, 체크 해제, 삭제와 복구를 포함한 672개 결과표를 [별도의 직접 계산](../../tests/objectives.test.js)과 대조한다. 수치 조건 두 개에서 네 개, 후보 열 개까지다.
+
+
+## 같은 40건 재시험
+
+첫 결과 공개 후 `5226c1b`에서 예측 자체를 요청한 경우와 이미 주어진 예측값을 기록하는 경우를 구분했다. 예측치라는 열을 입력값으로 받아 관측치와의 절대 차이를 계산하고, 그룹별 평균에 기준값을 적용할 수 있다. 같은 40건에서 [다시 생성한 결과](../results/purpose/cross-retest.json)는 모두 통과했다. 처음 보는 조합의 성적으로는 39/40을 유지한다.

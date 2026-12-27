@@ -21,8 +21,11 @@ Unzip [the demo](demo/Daero.zip?raw=true), open **Daero.html** and select **예�
 | 냉장고에 있는 음식들이 자꾸 상해서 버리게 돼. | Enter groceries with dates out of order. The earliest expiry comes first. Mark one item used, then restore it. |
 | 우리 강아지가 약을 먹었는지 가족끼리 자꾸 헷갈려. | Another carer cannot record the same pet, medication, date and dose slot twice. It compares manual entries in this tab. It gives no dosing advice. |
 | 각 농장에 공통으로 있는 작물을 비교하고 싶어. | Record crops at two farms, then add a third. The intersection changes. Only farms present in the records count. |
+| 집을 고르는데 월세는 낮고 면적은 넓었으면 좋겠어. | Add rents and areas for several homes. The table keeps the trade-offs. Uncheck rent to compare by area alone. Supports 2–4 directions and up to 10 candidates. |
 
 The new [phrase model](scripts/signals.txt) identifies properties of a Korean request. A [planner](public/purpose.js) binds names, fields, conditions, formulas and ordering. A [compiler](docs/outline.md) writes controls and state transitions for the bounded interpreter. There is no need to register each combination. The recognizer covers a limited set of relationships. Check the units, inferred assumptions and output before relying on the result.
+
+**Local AI experiment** · Try the [single-file hybrid lab](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/experiments/open-fields/demo/Daero-Hybrid.zip) or review the [browser integration](https://github.com/goonbamm/realtime-genapp/tree/experiments/open-fields/examples/open-fields). It starts from a smaller rules engine. On a supported device you can enable local language-model generation with cancellation and reversible proposals. Korean needs a resident Korean-to-English translation pack. The speech results below do not use that optional model.
 
 ### Working interactions after speech
 
