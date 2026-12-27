@@ -8,6 +8,7 @@ import { corpus, distinct, paired, score, sha, wordingCollisions } from './audit
 import { structures } from './structure.js'
 import { check } from './diagnose.js'
 import { misplacedTime } from './inspection.js'
+import { evidenceIssue } from './evidence.js'
 import { details } from './details.js'
 import { score as scoreLegacy, corpus as readLegacy } from '../sprint/report.js'
 import { auditEveryday } from '../sprint/audit.js'
@@ -93,19 +94,16 @@ export function trials(dir = stored) {
       const text = record(files[tag] + '-typed')
       assert.equal(voice.version, old.version)
       assert.equal(text.version, old.version)
-      // The released study includes the actual manual review. New runs
-      // get a negative-only check and remain explicitly unreviewed.
+      // Apply the same negative-only review to recordings and typed inputs.
+      // Retain the specific manual explanation where one was published.
       function exclusions(raw, tag) {
-        if (dir === stored) return { ...review[tag], ...set.collisions }
         const rejected = Object.fromEntries(
-          raw.logs.flatMap((log) => {
-            const issue = log.passed && misplacedTime(log)
-            return issue
-              ? [[log.id, '자동 추가 검사에서 ' + issue.label + ' 칸에 날짜나 시각을 적었다.']]
-              : []
+          raw.logs.flatMap((log, i) => {
+            const issue = evidenceIssue(set.goals[i], log)
+            return issue ? [[log.id, issue]] : []
           })
         )
-        return { ...rejected, ...set.collisions }
+        return { ...rejected, ...review[tag], ...set.collisions }
       }
       const measured = score(set, voice, { exclude: exclusions(voice, tag) })
       const typed = score(set, text, { speech: false, exclude: exclusions(text, tag + 'Typed') })

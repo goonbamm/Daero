@@ -9,6 +9,7 @@ import { projection } from './columns.js'
 import { readObjectives, objectiveProgram } from './objectives.js'
 import { attributes } from './attributes.js'
 import { bindAmounts } from './amounts.js'
+import { observedRate } from './observed-rates.js'
 import { activity, calendarWindow, ungroundedTarget } from './activities.js'
 
 // A relation is a proposed data model, not a chosen application. Every axis
@@ -117,15 +118,51 @@ function analyze(text, interim, prior) {
   )
     tags.delete('shared')
   if (
-    /각사람|사람들|한명씩|개개인|사람(?:이|을|마다|의)(?:제일|누|궁금|어|알고)/.test(uninterrupted)
+    /각사람|사람들|한명씩|개개인|사람(?:이|을|마다|의)?(?:제일|누|궁금|어|알고|찾|보여)/.test(
+      uninterrupted
+    )
   )
     tags.add('person')
+  const assigned = /담당|주최|진행자|인솔|주관|맡[아을기았]|배정/.test(uninterrupted)
   if (
-    tags.has('person') &&
-    tags.has('event') &&
-    /올지|올건|올까|참가|참석|오는지|오는사람|올사람|오기로|함께할/.test(uninterrupted)
-  )
+    (tags.has('person') || tags.has('owner') || /누구|누가/.test(uninterrupted)) &&
+    (tags.has('event') || tags.has('date')) &&
+    /올지|올건|올까|참가|참석|오는지|오는사람|올사람|오기로|함께할|에(?:가[는나]|갈[지까사]|갔[는나])|다녀왔/.test(
+      uninterrupted
+    ) &&
+    !assigned
+  ) {
     tags.add('guest')
+    tags.add('event')
+  }
+  if (assigned && tags.has('date') && /누가|누구|담당자|맡은사람/.test(uninterrupted)) {
+    tags.add('owner')
+    tags.add('work')
+    tags.delete('guest')
+  }
+  // Words in the object can suggest a different operation. Buying a book
+  // does not imply a reading plan, and stocking items is not assigning work.
+  if (
+    tags.has('cost') &&
+    tags.has('rank') &&
+    /가격|값이|값을|가장싸|제일싸|최저가|비싼/.test(uninterrupted) &&
+    !/쪽당|장당|페이지|읽|완독|한장에|몇장/.test(uninterrupted)
+  )
+    tags.delete('page')
+  if (
+    tags.has('stock') &&
+    tags.has('gap') &&
+    /각각|품목|종류|물품|별로|각자/.test(uninterrupted) &&
+    /남은(?:양|수량|개수)|남았|잔량|재고/.test(uninterrupted) &&
+    !/할일|업무|과제|작업|완료|끝[내낸]|시간|맡[기은아]/.test(uninterrupted)
+  )
+    tags.delete('work')
+  if (
+    tags.has('rotation') &&
+    /당번|맡[아은기을는]|담당|교대|번갈/.test(uninterrupted) &&
+    !/운행|왕복|자동차|주행|여행|도착|거리|타고|타는|탑승|몇분/.test(uninterrupted)
+  )
+    tags.delete('journey')
   if (
     tags.has('income') &&
     /(?:매|저|여러|한|두|[0-9])번돈|돈이나[가갔]|돈을쓰|돈을썼|얼마를썼/.test(uninterrupted) &&
@@ -236,6 +273,17 @@ function analyze(text, interim, prior) {
     /썼|쓴돈|쓰는|사용했|지출|지불|나간|결제/.test(uninterrupted)
   )
     tags.add('cost')
+  // A question about past spending by category implies repeated entries.
+  // A word like 생활비 can also denote a future budget.
+  if (
+    tags.has('cost') &&
+    /(?:어느|어떤|무슨)(?:항목|종류|분류|부분|부문|카테고리)/.test(uninterrupted) &&
+    /썼|쓴돈|나갔|지출했|사용했|결제했/.test(uninterrupted) &&
+    !/예산|한도|이하|미만|가장비싼|한번에/.test(uninterrupted)
+  ) {
+    tags.add('group')
+    if (!tags.has('mean')) tags.add('sum')
+  }
   if (
     values.get('low')?.phrase === '적어' &&
     /적어(?:두|둘|놓|볼|봐|줘|야|왔|뒀)/.test(uninterrupted)
@@ -323,7 +371,9 @@ function analyze(text, interim, prior) {
   function param(r, name, amount, kind = 'money') {
     const match = facts.filter((n) => n.kind === kind)
     if (match.length === 1 && match[0].value > 0) {
-      r.given.add(name)
+      if (kind === 'money' && /(?:^|\s)(?:한|약|대략)\s*$/.test(match[0].before)) {
+        r.step('note', '대략적인 금액으로 이해했어요. 금액을 확인하고 조정해 주세요.')
+      } else r.given.add(name)
       amount = match[0].value
     }
     return name + '=' + amount
@@ -373,6 +423,7 @@ function keyLabel(c) {
     if (!/날짜|일자|시간|요일|기록|매일|분류/.test(label) && isName(label)) return label + '_이름'
   }
   if (/(?:어떤|어느|무슨)활동|활동(?:마다|중에)/.test(c.raw)) return '활동_항목'
+  if (/(?:어떤|어느|무슨)(?:항목|종류|분류|부분|부문|카테고리)/.test(c.raw)) return '항목'
   if (c.has('person', 'owner')) return '사람'
   if (c.has('place')) return '장소'
   return '항목'
@@ -384,6 +435,7 @@ function intersection(c) {
   const { has, raw, text } = c
   if (
     !has('align') ||
+    (has('days') && has('gap') && /까지|남[았은나]|며칠뒤/.test(raw)) ||
     has('speed', 'length', 'mean', 'cut', 'charge', 'score', 'expiry', 'back', 'due') ||
     /피하|없도록|빼고|제외|중복|충돌|서로다른|겹치지|미포함|없는항목/.test(raw)
   )
@@ -898,10 +950,16 @@ function observations(c) {
   const { has, raw, ranked, unique, logged, lower, dated, param } = c
   const key = keyLabel(c)
   const duration = has('duration') || /빨리|빠른|빠르|짧은|걸리/.test(raw)
-  const limit = has('budget', 'cutHigh') && (!has('goal') || has('extreme', 'rank'))
+  const priceLimit =
+    /원(?:은|을|이|인)?(?:이하|미만|까지|이내|아래|안쪽)/.test(raw) && has('score', 'duration')
+  const limit = (has('budget', 'cutHigh') || priceLimit) && (!has('goal') || has('extreme', 'rank'))
   // A constraint on a different measure is independent of the objective.
   const target = metric(c)
-  const constrained = target && !/원$/.test(target) && limit && ranked
+  const constrained =
+    target &&
+    !/원$/.test(target) &&
+    limit &&
+    (ranked || (priceLimit && has('high', 'low') && /가장|제일|최고|최저/.test(raw)))
   const unit =
     has('moneyUnit') || (has('cost') && has('weight', 'quantity') && has('low') && ranked)
   const priority = has('priority') && has('work', 'complete', 'order', 'item', 'score')
@@ -1018,7 +1076,11 @@ function observations(c) {
   if (constrained) {
     const cost = r.field('비용_원', '#')
     r.step('require', cost + '>=0')
-    r.step('le', cost, param(r, '예산_원', 50000))
+    r.step(
+      /원(?:은|을|이|인)?(?:미만|보다(?:싸|저렴|낮|적))/.test(raw) ? 'lt' : 'le',
+      cost,
+      param(r, '예산_원', 50000)
+    )
   }
   if (!traffic) r.field(target, '#')
   if (!multi) r.field('내용', '?')
@@ -1561,7 +1623,8 @@ function discrete(c) {
   if (has('pair') && /짝|파트너|상대|매칭|한조|팀|같이|바꿔|교대|이인/.test(raw)) return 'pair'
   if (
     has('draw') &&
-    !has('rank', 'score', 'cost', 'sum', 'mean', 'purchase') &&
+    (!has('rank') || /제비|추첨|무작위|랜덤/.test(raw)) &&
+    !has('score', 'cost', 'sum', 'mean', 'purchase') &&
     /사람|누구|누가|한명|제비|추첨|당첨|랜덤|명단|참여자|직원|대표/.test(raw)
   )
     return 'draw'
@@ -1579,6 +1642,25 @@ function discrete(c) {
 function compatible(c) {
   const { legacy, prior, raw, has } = c
   if (!prior?.lines?.length) return false
+  if (has('votes') && /투표|득표|다수결|지지[되받]/.test(raw) && !legacy.includes('votes'))
+    return false
+  if (
+    has('rotation') &&
+    !has('journey') &&
+    /당번|맡[아은기]|담당|교대|번갈/.test(raw) &&
+    legacy.includes('batches:share')
+  )
+    return false
+  if (
+    has('cost') &&
+    has('rank') &&
+    !has('page') &&
+    /가격|최저가/.test(raw) &&
+    !has('moneyUnit', 'cut', 'fee', 'wage', 'purchase', 'budget') &&
+    !c.facts.length &&
+    /싼|싸[지게고]|저렴|비[싼싸]|최저가/.test(raw)
+  )
+    return false
   if ((has('book') && c.unique) || (has('dues') && !has('shared') && c.paired)) return false
   if (has('owner') && has('work') && has('complete') && !c.facts.length) return false
   if (
@@ -1687,8 +1769,12 @@ export function purpose(text, interim, prior) {
         }
     }
   }
-  if (!c.keys.length) return null
+  // A measured rate can identify both inputs and the requested output
+  // even when the phrase model has never seen the unit.
+  const observed = observedRate(c, Relation)
+  if (!observed && !c.keys.length) return null
   const open =
+    observed ??
     distribute(c) ??
     history(c) ??
     attributes(c, Relation) ??
@@ -1771,6 +1857,6 @@ export function purpose(text, interim, prior) {
     ...labels,
   ])
   options.bindings = r.given
-  const { confidence } = c
+  const confidence = observed ? 0.9 : c.confidence
   return { outline, title: r.title, lines: source.split('\n').slice(1), confidence, options }
 }

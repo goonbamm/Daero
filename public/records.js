@@ -234,9 +234,15 @@ export function collection({ flags, numbers, ko, text, bindings }) {
         : ''
   const count = tr('그룹수', 'Groups')
   const prefilled = second ? [] : seeds(text)
+  const counted =
+    has('rotate') &&
+    !second &&
+    /몇\s*(?:번|회)|횟수|몇\s*차례|공평|각자\s*얼마나|\b(?:how many times|turn counts|tally)\b/i.test(
+      text
+    )
   const ballot = has('votes'),
     share = has('share'),
-    paired = Boolean(second) || ballot
+    paired = Boolean(second) || ballot || counted
   const groups = has('groups'),
     ordered = has('front') || has('rotate'),
     pairs = has('pair')
@@ -268,7 +274,7 @@ export function collection({ flags, numbers, ko, text, bindings }) {
     line(
       share || allocate ? 'num ' + second + ' = ' + (allocate ? 1 : 0) : 'text ' + second + ' = ""'
     )
-  const records = ballot ? prefilled.map((label) => [label, 0]) : prefilled
+  const records = ballot || counted ? prefilled.map((label) => [label, 0]) : prefilled
   line('state entries = ' + quote(records))
   if (pairs) line('state turns = -1')
   line('let names = ' + (paired ? 'map(entries,it[0])' : 'entries'))
@@ -281,7 +287,11 @@ export function collection({ flags, numbers, ko, text, bindings }) {
   if (allocate) checks.push(second + '>0', 'len(entries)<64')
   else if (second) checks.push(share ? second + '>=0' : 'trim(' + second + ')!=""')
   const cell = paired
-    ? '[' + value + ',' + (ballot ? '0' : share || allocate ? second : 'trim(' + second + ')') + ']'
+    ? '[' +
+      value +
+      ',' +
+      (ballot || counted ? '0' : share || allocate ? second : 'trim(' + second + ')') +
+      ']'
     : value
   const reset =
     name + ' = ""' + (second ? '; ' + second + ' = ' + (allocate ? '1' : share ? '0' : '""') : '')
@@ -305,12 +315,34 @@ export function collection({ flags, numbers, ko, text, bindings }) {
         ' if len(entries)>0 => current = names[0]; entries = remove(entries,0)'
     )
   }
-  if (has('rotate'))
+  if (has('rotate')) {
+    // Carry the count with the participant. Insertions, removals and undo
+    // must not transfer someone's earlier turns to their new neighbour.
+    const completed = counted ? '[entries[0][0],entries[0][1]+1]' : 'entries[0]'
     line(
       'button ' +
         tr('다음 차례', 'Next turn') +
-        ' if len(entries)>1 => entries = append(remove(entries,0),entries[0])'
+        ' if len(entries)>1 => entries = append(remove(entries,0),' +
+        completed +
+        ')'
     )
+    if (counted) {
+      line(
+        'section ' +
+          tr(
+            '다음 차례로 넘기면 지금 담당한 사람의 횟수가 늘어요.',
+            'Advance to count the current turn.'
+          )
+      )
+      line(
+        'table ' +
+          tr('완료한 차례', 'Completed turns') +
+          ' = ' +
+          quote([name, tr('횟수', 'Count')]) +
+          ',entries'
+      )
+    }
+  }
   if (has('shuffle') || groups)
     line('button ' + tr('섞기', 'Shuffle') + ' if len(entries)>1 => entries = shuffle(entries)')
   if (has('draw')) {
@@ -409,7 +441,8 @@ export function collection({ flags, numbers, ko, text, bindings }) {
         (has('open')
           ? tr('누르면 완료', 'Tap to complete')
           : tr('목록 · 눌러서 삭제', 'List · tap to remove')) +
-        ' = entries => entries = remove(entries,i)' +
+        (counted ? ' = names' : ' = entries') +
+        ' => entries = remove(entries,i)' +
         restart
     )
   }

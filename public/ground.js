@@ -9,7 +9,17 @@ const numeric = new RegExp(
   'ig'
 )
 const units =
-  /^(?:\s*)(시간|개월|퍼센트|킬로미터|킬로그램|밀리리터|리터|페이지|킬로|그램|달러|분|초|주|일|달|원|명|인분|인|잔|컵|권|쪽|장|개|회|칸|행|열|줄|석|자리|번|점|대|팀|조|마리|걸음|세트|일간|%|(?:percent|dollars?|bucks|won|people|persons?|teams?|groups?|days?|weeks?|months?|minutes?|hours?|seconds?|km|miles?|lit(?:re|er)s?|ml|l|kg|g|pages?|books?|cups?|glasses|mugs?|reps?|times?|steps?|laps?|rows?|seats?|columns?|cells?|m|cm)\b)/i
+  /^(?:\s*)(시간|개월|퍼센트|킬로미터|키로미터|킬로그램|키로그램|밀리리터|리터|페이지|킬로|키로|미터|그램|달러|봉지|병|캔|팩|분|초|주|일|달|원|명|인분|인|잔|컵|권|쪽|장|개|회|칸|행|열|줄|석|자리|번|점|대|팀|조|마리|걸음|세트|일간|%|(?:percent|dollars?|bucks|won|people|persons?|teams?|groups?|days?|weeks?|months?|minutes?|hours?|seconds?|km|miles?|lit(?:re|er)s?|ml|l|kg|g|pages?|books?|cups?|glasses|mugs?|reps?|times?|steps?|laps?|rows?|seats?|columns?|cells?|m|cm)\b)/i
+
+// Korean numbers can span words. Only join a scale to a numeric word.
+// In "가격이 만 원", 이 belongs to the noun. In "이 만 원" it is two.
+// Preserve "한" before round monetary units as an approximation marker.
+function joinScales(gap, at, text) {
+  const word = text.slice(Math.max(0, at - 40), at).match(/[\d가-힣.]+$/)?.[0] ?? ''
+  return /^(?:[\d.영일이삼사오육칠팔구십백천만]+)$/.test(word) || /\d[십백천만]*$/.test(word)
+    ? ''
+    : gap
+}
 
 const kind = (unit, currency) => {
   if (currency || /^(?:원|달러|dollars?|won|bucks)$/i.test(unit)) return 'money'
@@ -25,9 +35,10 @@ export function quantities(raw) {
     .replace(/\[(\d{1,9})\]/g, '$1')
     .replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, '')
     .replace(/\b(hundred|thousand|million)\s+and\s+(?=[a-z])/gi, '$1 ')
-    .replace(/(?<=[십백천만])\s+(?=[일이삼사오육칠팔구](?:십|백|천|만))/g, '')
-    .replace(/(?<=[십백천만])\s+(?=\d)/g, '')
-    .replace(/(?<=[\d영일이삼사오육칠팔구십백천만])\s+(?=[십백천만])/g, '')
+    .replace(/(?<![가-힣])한(?=[십백천만]\s*원(?:\s|[으이은을에쯤정씩]|$))/g, '한 ')
+    .replace(/(?<=[십백천만])\s+(?=[일이삼사오육칠팔구](?:십|백|천|만))/g, joinScales)
+    .replace(/(?<=[십백천만])\s+(?=\d)/g, joinScales)
+    .replace(/(?<=[\d영일이삼사오육칠팔구십백천만])\s+(?=[십백천만])/g, joinScales)
     .replace(/(?<=[십백천만])일(?=간|에|째|내|까지|은|동안|\s|$)/g, ' 일')
     .replace(/(\d)일/g, '$1 일')
   const result = []
@@ -45,6 +56,9 @@ export function quantities(raw) {
       // 이달 is the current month. Two months is 두 달 or 이 개월.
       if (literal === '이' && unit === '달' && right.startsWith('달')) continue
       if (literal === '이' && /^번(?:에|은|의|$|\s)/.test(right)) continue
+      // 백팩 is also the ordinary noun for a backpack. Require a space
+      // or digits before reading it as a hundred packs.
+      if (literal === '백' && right.startsWith('팩')) continue
       const trailing = right.trim().slice(unit.length)
       if (
         /^[가-힣]/.test(trailing) &&
