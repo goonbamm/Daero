@@ -71,3 +71,7 @@ Before implementation, v0.6 produced a passing headless program on 22/81 develop
 | Decision | 12 | 7 | 7 | 5 | 7 |
 
 The command at commit `b268ace` is `node research/purpose/replay.js <path-to-development-transcripts>`. The command with the candidate implementation uses the same observations.
+
+### Primary corpus sealed
+
+The first 40 utterances were completed by the local model without access to development or scoring output. The SHA-256 of `first.jsonl` is `bf6bd328072dcddd1c2c8f1b73ebeca82f9cbd142e77b856ab0b7bdd49f4bd55`. The unedited model output trail `first.attempts` has SHA-256 `8c20455ae071799fc7d06c2f3c5b4c7242b17164577c08e3f9842e1487900c8d`. Neither set of sentences was inspected at this point. Reveal the literal files only after testing the frozen candidate.
