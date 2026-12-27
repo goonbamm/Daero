@@ -15,7 +15,16 @@ async function loadSource() {
     // A file:// build already has the renderer and the inlined artwork.
     return { module: url(GENLET_VIEWER), css: document.getElementById('widget-css').textContent }
   }
-  const names = ['expr', 'program', 'program-view', 'formula', 'schema', 'icons', 'widgets']
+  const names = [
+    'expr',
+    'program',
+    'program-view',
+    'formula',
+    'schema',
+    'icons',
+    'question-review',
+    'widgets',
+  ]
   const paths = [...names.map((n) => './' + n + '.js'), './widgets.css', './valley.webp']
   const bodies = await Promise.all(
     paths.map(async (path) => {

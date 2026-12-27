@@ -109,6 +109,9 @@ const questionSets = [
   ['questions-more-zipformer-ko-review-early-refine', '새 음성 8건'],
   ['before-questions-order-zipformer-ko-review-early-refine', '정렬 방향을 기다림'],
   ['questions-order-zipformer-ko-review-early-refine', '먼저 기록하기'],
+  ['tail-questions-order-zipformer-ko-review-early-refine', '끝소리 미리 읽기'],
+  ['questions-ending-zipformer-ko-review-early-refine', '새 질문 · 기본'],
+  ['tail-questions-ending-zipformer-ko-review-early-refine', '새 질문 · 미리 읽기'],
 ]
 for (const [suite, name] of questionSets) {
   const root = 'research/results/questions/' + suite
@@ -124,7 +127,7 @@ for (const [suite, name] of questionSets) {
         within250: passes.filter((r) => r.finished <= 250).length,
         verified: distribution(passes.map((r) => r.finished)),
       }
-  if (questions === 'order') summary.entries = entries(logs)
+  if (questions === 'order' || questions === 'ending') summary.entries = entries(logs)
   const cases = logs.map((row, i) => {
     const { id, passed, finished, source } = row
     const task = tasks.find((t) => t.id === id && (!t.speaker || t.speaker === row.speaker))
@@ -132,7 +135,9 @@ for (const [suite, name] of questionSets) {
     if (!synthetic) return { ...info, stage: source ? 'local' : 'other', source, first: row.ready }
     return {
       ...info,
-      ...(questions === 'order' ? { entry: row.entry ?? null, entered: entryTime(row) } : {}),
+      ...(summary.entries
+        ? { entry: row.entry ?? null, entered: entryTime(row), tails: row.tails ?? 0 }
+        : {}),
       speaker: row.speaker,
       frames: replayFrames(row, i, frozen),
       end: end(row),

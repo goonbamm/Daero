@@ -73,6 +73,25 @@ The [probe](entry.js) records A 12, B 15 and A 20 as soon as the requested input
 
 In the reader choose **기록 시작 시점**, **먼저 기록하기**, case **01** and **기록 시점**. Enter a cafe and a sample, press **기록**, then **최종 보기**. Your own row should still be present when the ranking appears. Moving backward resets edits.
 
+## Can we hear the order sooner?
+
+[Tail previews](../../examples/voice/tail.py) reuse a second copy of the Korean streaming transducer. It caches encoder state only for complete windows of real speech. Each proposal forks the state, covers the most recent partial window and seven overlapping frames, then pads with log silence. It discards both tentative states. No future samples, end time, reference words or synthesized silence enter the primary recognizer. It uses a second ONNX inference session for each graph. The extra computation can compete with recognition on a slower machine.
+
+While a comparison is likely, this replaces the repeating offline prefix review. The primary recognizer and the full offline review still run. [Browser acceptance](../../public/app.js) requires an extension of the primary text and a guarded comparison already open with both extremes. [Exact write and reduction definitions](../../public/question-review.js) must match. Only the provisional direction changes. The primary stream can still correct a word or supersede the preview. No words are spliced. In an earlier pilot that could also open the form, spacing in a measurement name changed and lost a set of user entries. That pilot verified one of 12 ranks by speech end and two clips lost work. We narrowed the proposal to direction only.
+
+| Speech run | Entries by end | Rank by end | Rank within 250 ms | Final rank | Lost work | Verified rank, passing median |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Earlier 12, allow early entry | 8 | 0 | 0 | 7 | 1 | +443 ms |
+| [Earlier 12, add tail preview](../results/questions/tail-questions-order-zipformer-ko-review-early-refine.json) | 9 | 6 | 8 | 8 | 1 | −61 ms |
+| [New 12, allow early entry](../results/questions/questions-ending-zipformer-ko-review-early-refine.json) | 2 | 1 | 1 | 2 | 2 | +97 ms |
+| [New 12, add tail preview](../results/questions/tail-questions-ending-zipformer-ko-review-early-refine.json) | 2 | 1 | 2 | 2 | 2 | −92 ms |
+
+We saw the first 12 during development. Among the seven common passes the median change was 499 ms earlier. The difference in final passes also reflects changed recognition. The utterance that had been heard as 수박량 was now 수확량. Trial 12, which lost the final adjective, retained its records without a valid rank. The browser received a usable direction in nine trials, including a failure where a field was misheard. In this run the final text arrived a median 1.70 s after the speech ended. Early utility and completed speech recognition have different clocks.
+
+The [new questions](ending.jsonl) and voices F3, M3, F5 and M5 came **after** that change. We ran the preview condition first this time, then the early-entry condition. Both used the same WAVs and warm loopback setup, with one trial per clip per condition. Voices and questions changed together. Only two passed in both conditions. The room trial went from +519 ms to +78 ms, the lodging trial finished later and still before speech end. Neither result is a reliable estimate of how often the technique helps. The unmodified text passed 9/12 on this planner. The slot model mistook part of an adjective for a measurement in three cases. The speech path also confused 책값 with 채값 and 수온 with 수원. A full alternate transcript can sometimes contain the right word although an executable first guess wins.
+
+In the viewer select **끝소리 미리 읽기** and case **01**. Enter a value at **기록 시점** and jump to **말끝 보기** to see the preserved row and ranking. Compare **새 질문 · 기본** with **새 질문 · 미리 읽기**, including the missed cases.
+
 ## Reproduce
 
 Use Node 22+ and follow the [machine and dependency notes](../goals/README.md#reproduction). The archived traces and browser viewer need no model downloads.
@@ -86,7 +105,7 @@ npx playwright install chromium
 node tests/goal-study.js
 ```
 
-`npm run train` regenerates the four browser models. The [report](report.js) checks fingerprints of the latest question model and planner, matches each log to its corpus, checks frame and timeline consistency, runs the saved terminal programs in the VM and compares their outcomes with the recorded browser judgments. It verifies records without remeasuring latency. The reader contains 106 comparison runs, 24 early-entry runs and 216 earlier trials. Choose **그룹별 비교 질문** to inspect the new trials. Replay uses captured timestamps and planner states reconstructed at collection time. No audio or third-party weights are in the reader.
+`npm run train` regenerates the four browser models. The [report](report.js) checks fingerprints of the question model and planner, matches each log to its corpus, checks frame and timeline consistency, runs the saved terminal programs in the VM and compares their outcomes with the recorded browser judgments. It verifies records without remeasuring latency. The reader contains 106 comparison runs, 60 entry and ranking runs and 216 earlier trials. Choose **그룹별 비교 질문** or **기록 시작 시점** to inspect them. Replay uses captured timestamps and planner states reconstructed at collection time. No audio or third-party weights are in the reader.
 
 To collect live runs, set `CHROMIUM_PATH` for a system Chromium if needed. Use the [CPU model](../generation/README.md#collect-fresh-cpu-runs), [synthesis](../README.md#regenerate-the-synthetic-traces) and [speech setup](../goals/README.md#measure-synthetic-speech) from the earlier studies. Set `PYTHON` and `GENLET_PYTHON` to the recognition and model interpreters. Synthesis can run in a separate environment. Adjust the model paths. The local text runs need only Chromium and npm dependencies.
 
@@ -130,3 +149,22 @@ node research/goals/browser.js ko "$models/zip-stream" "$out/audio" "$models/fas
 ```
 
 For new recordings, run `node research/goals/freeze.js before-questions-order-zipformer-ko-review-early-refine` in the previous checkout and `node research/goals/freeze.js questions-order-zipformer-ko-review-early-refine` in the new one, after the corresponding `--write` run. Keep the before and after JSON records and frame snapshots together to run the comparison. No test prompt, expected value or evaluation transcript is imported by the production planner.
+
+### Preview the ending
+
+Use the same paths, synthesis environment and models as above. Install the additional [CPU runtime](../../examples/voice/requirements-tail.txt) in the recognition environment. Set `PYTHON` to that interpreter. The test suite with no weights uses dummy audio and frozen state checks.
+
+```sh
+"$PYTHON" -m pip install -r examples/voice/requirements-tail.txt
+"$PYTHON" examples/voice/test_tail.py
+python research/generation/speech.py --order --ending --models "$models" --audio "$out/audio"
+run_speech_test() {
+  node research/goals/browser.js ko "$models/zip-stream" "$out/audio" \
+    "$models/faster-whisper-small" --zipformer --review="$models/zip-batch" --early "$@"
+}
+run_speech_test --questions=order --tail
+run_speech_test --questions=ending --tail
+run_speech_test --questions=ending
+```
+
+For a new set of records follow the same `--write` and freeze procedure. The `--tail` flag switches on the extra recognition path and prepends `tail-` to the suite name. The archived figures measure the exact recorded revisions.

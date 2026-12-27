@@ -56,6 +56,7 @@ export function createApp({
           language: voice.language,
           refine: voice.refine,
           ...(voice.review ? { review: true } : {}),
+          ...(voice.tail ? { tail: true } : {}),
         }
       return send(200, JSON.stringify(config))
     }
@@ -189,6 +190,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         refine: process.env.GENLET_REFINE_PATH,
         review: process.env.GENLET_REVIEW_PATH,
         early: process.env.GENLET_EARLY === '1',
+        tail: process.env.GENLET_TAIL_PREVIEW === '1',
         language: process.env.GENLET_LANGUAGE,
         python: process.env.GENLET_PYTHON,
       })

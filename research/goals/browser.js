@@ -14,8 +14,9 @@ import { jsonl, hash } from '../generation/score.js'
 import { verifies, live } from './probe.js'
 const args = process.argv.slice(2)
 const questions = args.find((x) => x.startsWith('--questions='))?.slice(12)
-if (questions != null && !['pilot', 'challenge', 'more', 'order'].includes(questions))
-  throw Error('Expected a question set (pilot, challenge, more, order)')
+if (questions != null && !['pilot', 'challenge', 'more', 'order', 'ending'].includes(questions))
+  throw Error('Expected a question set (pilot, challenge, more, order, ending)')
+const ranking = questions === 'order' || questions === 'ending'
 const field = args.includes('--field') || !!questions
 const speakers = args.includes('--speakers')
 if (speakers && !field) throw Error('--speakers needs --field')
@@ -47,6 +48,7 @@ const suite =
   (args.includes('--retest') ? 'retest-' : '') +
   (args.includes('--guarded') ? 'guarded-' : '') +
   (args.includes('--before') ? 'before-' : '') +
+  (args.includes('--tail') ? 'tail-' : '') +
   (questions ? 'questions-' + questions + '-' : field ? 'field-' : '') +
   (speech
     ? (zipformer ? 'zipformer' : 'vosk') +
@@ -56,9 +58,13 @@ const suite =
       (early ? '-early' : '') +
       (refine ? '-refine' : '')
     : 'text')
-if (speech && questions && (!['challenge', 'more', 'order'].includes(questions) || lang !== 'ko'))
-  throw Error('Question audio uses the Korean rows of challenge, more or order')
-if (questions === 'order' && (!speech || workerPath))
+if (
+  speech &&
+  questions &&
+  (!['challenge', 'more', 'order', 'ending'].includes(questions) || lang !== 'ko')
+)
+  throw Error('Question audio uses the Korean rows of challenge, more, order or ending')
+if (ranking && (!speech || workerPath))
   throw Error('Order probes use speech without a generation worker')
 if (speech && (!model || !audio || !['ko', 'en'].includes(lang)))
   throw Error('Expected language, model and synthetic WAV directory')
@@ -219,6 +225,12 @@ function setup(goal) {
     window.GenletLocalSpeech = class extends window.GenletLocalSpeech {
       start() {
         const { onstart, onresult, onerror, onrefine, accept, review, suggest } = this
+        const tail = this.tail
+        this.tail = (partial, primary) => {
+          const accepted = tail(partial, primary)
+          if (accepted) log.tails = (log.tails ?? 0) + 1
+          return accepted
+        }
         this.suggest = (partial, primary) => {
           const accepted = suggest(partial, primary)
           if (accepted) log.suggestions = (log.suggestions ?? 0) + 1
@@ -361,6 +373,7 @@ try {
       language: lang,
       zipformer,
       early,
+      tail: args.includes('--tail'),
       python: process.env.PYTHON,
     })
   server = createApp({ voice, worker, ai: false }).listen(0, '127.0.0.1')
@@ -386,7 +399,7 @@ try {
         speaker ?? '',
         row.passed ? Math.round(row.finished - (row.ended ?? 0)) + 'ms' : 'miss',
         row.lost,
-        ...(questions === 'order'
+        ...(ranking
           ? [
               row.entry == null
                 ? 'no entry'

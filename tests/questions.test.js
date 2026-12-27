@@ -2,12 +2,37 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createMachine, createSession, designGoal, isProgram, plan } from '../public/index.js'
 import { question, questionReady } from '../public/questions.js'
-import { fieldNames, preferReview } from '../public/question-review.js'
+import { directionOnly, fieldNames, preferReview } from '../public/question-review.js'
 import { jsonl } from '../research/generation/score.js'
 import { verify, fromVM } from '../research/questions/probe.js'
 
 const table = (m) => m.view.find((v) => v.kind === 'table')
 const open = (s) => createMachine(plan(s)[0].source)
+
+test('a speculative ending may choose a direction but cannot change a write schema', () => {
+  const question = '어느 카페의 평균 대기 시간이 가장'
+  const before = designGoal(question)
+  const low = designGoal(question + ' 짧을까?')
+  const high = designGoal(question + ' 길까?')
+  assert.equal(directionOnly(before, low), true)
+  assert.equal(directionOnly(before, high), true)
+  assert.equal(directionOnly(before, before), false)
+  assert.equal(directionOnly(low, high), false)
+  assert.equal(directionOnly(null, low), false)
+  assert.equal(directionOnly(before, null), false)
+  for (const next of [
+    '어느 카페의 평균 대기시간이 가장 짧을까?',
+    '어느 카페의 평균 배달 시간이 가장 짧을까?',
+    '어느 카페의 합계 대기 시간이 가장 짧을까?',
+    '어느 지점의 평균 대기 시간이 가장 짧을까?',
+  ]) {
+    const other = designGoal(next)
+    assert.ok(other)
+    assert.equal(directionOnly(before, other), false)
+  }
+  const altered = { ...low, source: low.source.replace('len(_records)<100', 'len(_records)<10') }
+  assert.equal(directionOnly(before, altered), false)
+})
 
 test('a directional question can collect data before its last adjective', () => {
   const turn = createSession().begin()

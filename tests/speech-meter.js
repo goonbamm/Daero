@@ -127,6 +127,8 @@ try {
   ]) {
     const start = '어느 ' + key + '의 평균 온도가'
     await page.click('#mic')
+    const guess = (q) => page.evaluate(([q, start]) => mic.tail(q, start), [q, start])
+    assert.equal(await guess(start + ' 가장 낮을까'), false)
     await page.evaluate((q) => mic.say(q), start)
     const panel = page.locator('#surface')
     for (const [name, n] of [
@@ -139,7 +141,12 @@ try {
       await panel.locator('.pg-actions button').first().click()
     }
     assert.deepEqual(await panel.locator('output').allTextContents(), ['B', 'A'])
+    assert.equal(await guess('어느 카페의 평균 온도가 가장 낮을까'), false)
+    assert.equal(await guess(start + ' 가장'), false)
+    assert.equal(await guess(start + ' 가장 낮을까'), true)
     await page.evaluate((q) => mic.say(q), start + ' 가장 낮을까')
+    assert.equal(await guess(start + ' 가장 높을까'), false)
+    assert.equal(await panel.locator('output').first().textContent(), 'B')
     await panel.getByLabel('온도', { exact: true }).fill('29')
     await page.evaluate((q) => mic.say(q), start + ' 가장')
     assert.equal(await panel.getByLabel('온도', { exact: true }).inputValue(), '29')

@@ -44,6 +44,8 @@ In the [comparison study](research/questions/README.md) the 11 passing cases on 
 
 **Can you start before the last adjective?** Some Korean questions identify the fields before saying “highest” or “lowest.” Genlet accepts entries and shows both extremes while waiting for the direction. In a [separate 12-clip test](research/questions/README.md#can-a-person-do-useful-work-before-the-last-word), three recorded values survived from speech end through the final revision in 8/12 cases, up from 1/12. Final rankings passed in 7/12, down from 8/12. The revised run verified those seven rankings a median 443 ms after speech ended.
 
+An [optional Korean speech experiment](research/questions/README.md#can-we-hear-the-order-sooner) checked the most recent syllables while the primary recognizer waited for more sound. It verified six rankings by speech end and eight within 250 ms on those clips. With **12 new questions and four other synthetic voices**, both settings verified only one by speech end and two in total. Recognizing the wrong noun can defeat a fast planner.
+
 ## Run it
 
 [Download Genlet.zip](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet.zip), extract it and open `Genlet.html`. The compiler, interpreter, exporter and speech replay lab work offline. To use the microphone, your browser may require a local web server. For source checkout use Node.js 22 or newer. The default demo needs no npm install or API key.

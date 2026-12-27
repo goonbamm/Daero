@@ -14,7 +14,7 @@ import { synthesize } from './synthesis.js'
 import { answerExample } from './induce.js'
 import { createPrefill } from './prefill.js'
 import { speechClock } from './speech-clock.js'
-import { fieldNames, preferReview } from './question-review.js'
+import { directionOnly, fieldNames, preferReview } from './question-review.js'
 import { icon } from './icons.js'
 
 const $ = (s) => document.querySelector(s)
@@ -680,6 +680,24 @@ $('#mic').onclick = () => {
     message(hosted ? '서버 음성 인식을 준비 중이에요.' : '기기 내 음성 인식을 준비 중이에요.')
     rec.accept = (text) => Boolean(reply(text) || planner(text, saved.specs))
     rec.hold = (draft, primary) => trailingHypothesis(draft, primary) && !rec.accept(primary)
+    rec.tail = (partial, primary) => {
+      if (
+        followUp ||
+        rec.continuous ||
+        !primary ||
+        !partial ||
+        session.state.phase !== 'preview' ||
+        !session.state.design?.features.includes('both')
+      )
+        return false
+      const key = (text) => text.replace(/[\s.,!?。]/g, '')
+      if (!key(partial).startsWith(key(primary)) || key(partial) === key(primary)) return false
+      const candidate = interimPlanner(partial, saved.specs)
+      return (
+        directionOnly(session.state.design, proposalFor(candidate)) &&
+        book.guard(partial, candidate, saved.specs)
+      )
+    }
     const earlyFields = new Set()
     rec.suggest = (partial, primary) => {
       if (followUp || rec.continuous || !partial || rec.accept(primary)) return false

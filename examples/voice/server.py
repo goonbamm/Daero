@@ -39,7 +39,9 @@ def decode(recognizer, data):
     return False, json.loads(recognizer.PartialResult())["partial"]
 
 
-def create_app(model, refine=None, transducer=False, review=None, early=False):
+def create_app(model, refine=None, transducer=False, review=None, early=False, tail=None):
+    if tail and not transducer:
+        raise ValueError("Tail previews require a streaming Zipformer")
     if early and not (review and transducer):
         raise ValueError("Early hypotheses require streaming and offline Zipformer models")
     active = asyncio.Lock()
@@ -68,7 +70,7 @@ def create_app(model, refine=None, transducer=False, review=None, early=False):
         async with active:
             socket = web.WebSocketResponse(max_msg_size=4096, compress=False)
             await socket.prepare(request)
-            preview = None
+            preview = pending = None
             try:
                 async with asyncio.timeout(60 if refine else 30):
                     recognize = await asyncio.to_thread(start)
@@ -83,6 +85,32 @@ def create_app(model, refine=None, transducer=False, review=None, early=False):
                     attempt = None
                     reviews = 0
                     previews = 0
+                    probe = tail() if tail and not continuous else None
+                    latest = ""
+                    branches = 0
+
+                    async def project(pcm):
+                        nonlocal probe, latest
+                        try:
+                            guess = await asyncio.to_thread(probe, pcm)
+                        except Exception:
+                            # The optional decoder cannot end the recording.
+                            probe = None
+                            return
+                        age = (len(audio) - len(pcm)) // (BLOCK * 2)
+                        if (not guess or guess == latest or len(guess) > 2000 or
+                                age > 4 or socket.closed):
+                            return
+                        latest = guess
+                        try:
+                            await socket.send_json({"tail": guess})
+                        except ConnectionError:
+                            pass
+
+                    def stop_previews():
+                        for task in (preview, pending):
+                            if task and not task.done():
+                                task.cancel()
 
                     async def second_pass(pcm):
                         try:
@@ -102,8 +130,7 @@ def create_app(model, refine=None, transducer=False, review=None, early=False):
                                 pass
 
                     async def finish(text):
-                        if preview and not preview.done():
-                            preview.cancel()
+                        stop_previews()
                         alternative = {}
                         if review and audio:
                             # A short pause can be inside the utterance. Never
@@ -146,22 +173,27 @@ def create_app(model, refine=None, transducer=False, review=None, early=False):
                         joiner = ". " if continuous else " "
                         return joiner.join(s for s in confirmed + [tail.strip()] if s)
 
-                    for _ in range(MAX_BLOCKS):
+                    for block in range(1, MAX_BLOCKS + 1):
                         message = await socket.receive(timeout=6)
                         if message.type == WSMsgType.TEXT and message.data == "finish":
                             break
                         if message.type != WSMsgType.BINARY or len(message.data) != BLOCK * 2:
                             await socket.close(code=1008)
                             return socket
-                        if refine or review:
+                        if refine or review or (probe and block <= 80):
                             audio.extend(message.data)
+                        projecting = probe and re.search(r"어느|어떤|누가|누구", previous)
+                        if (projecting and branches < 32 and 14 <= block <= 80 and
+                                (not pending or pending.done())):
+                            branches += 1
+                            pending = asyncio.create_task(project(bytes(audio)))
                         if review or (not continuous and not transducer):
                             quiet = quiet + 1 if not voiced(message.data) else 0
                         if review:
                             if not quiet:
                                 last_sound = len(audio)
                                 blocks = last_sound // (BLOCK * 2)
-                                if (early and not continuous and previews < 12 and
+                                if (early and not projecting and not continuous and previews < 12 and
                                         blocks >= 14 and (blocks - 14) % 4 == 0 and
                                         (not preview or preview.done()) and
                                         (not attempt or attempt[1].done())):
@@ -205,8 +237,9 @@ def create_app(model, refine=None, transducer=False, review=None, early=False):
             except (TimeoutError, ConnectionError):
                 await socket.close(code=1011)
             finally:
-                if preview and not preview.done():
-                    preview.cancel()
+                for task in (preview, pending):
+                    if task and not task.done():
+                        task.cancel()
                 await socket.close()
             return socket
 
@@ -243,7 +276,9 @@ def create_app(model, refine=None, transducer=False, review=None, early=False):
 
 
 async def run(model_path, port, second_pass=None, language="ko", transducer=False, review_path=None,
-              early=False):
+              early=False, tail=False):
+    if tail and (not transducer or language != "ko"):
+        raise ValueError("Tail previews require the streaming Korean Zipformer")
     if transducer:
         from zipformer import load
         model = load(model_path)
@@ -259,7 +294,11 @@ async def run(model_path, port, second_pass=None, language="ko", transducer=Fals
     if review_path:
         from zipformer import reviewer
         review = reviewer(review_path)
-    runner = web.AppRunner(create_app(model, refine, transducer, review, early),
+    projector = None
+    if tail:
+        from tail import projections
+        projector = projections(model_path, model)
+    runner = web.AppRunner(create_app(model, refine, transducer, review, early, projector),
                            access_log=None, shutdown_timeout=2)
     await runner.setup()
     try:
@@ -278,12 +317,13 @@ if __name__ == "__main__":
     parser.add_argument("--refine", type=Path, help="Optional local faster-whisper model directory")
     parser.add_argument("--review", type=Path, help="Optional local offline Zipformer model directory")
     parser.add_argument("--early", action="store_true", help="Also propose bounded interim offline hypotheses")
+    parser.add_argument("--tail", action="store_true", help="Preview the ending of Korean comparisons")
     parser.add_argument("--language", choices=("ko", "en"), default="ko")
     args = parser.parse_args()
     if not args.model.is_dir():
         parser.error("Pass an extracted speech model directory")
     try:
         asyncio.run(run(args.model, args.port, args.refine, args.language,
-                        args.zipformer, args.review, args.early))
+                        args.zipformer, args.review, args.early, args.tail))
     except KeyboardInterrupt:
         pass

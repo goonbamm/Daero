@@ -50,6 +50,16 @@ window.GenletLocalSpeech = class {
             this.onstart?.()
             return
           }
+          if (typeof packet.tail === 'string') {
+            const draft = packet.tail
+            if (!this.finishing && draft.length <= 160 && this.tail?.(draft, this.latest ?? '')) {
+              this.early = { draft, until: performance.now() + 720, tail: true }
+              this.onresult?.({
+                results: [Object.assign([{ transcript: draft }], { isFinal: false })],
+              })
+            }
+            return
+          }
           if (typeof packet.suggestion === 'string') {
             const draft = packet.suggestion
             if (
@@ -97,7 +107,7 @@ window.GenletLocalSpeech = class {
               !final &&
               performance.now() < until &&
               key(text) &&
-              (key(draft).startsWith(key(text)) || this.hold?.(draft, text))
+              (key(draft).startsWith(key(text)) || (!this.early.tail && this.hold?.(draft, text)))
             )
               return
             this.early = null

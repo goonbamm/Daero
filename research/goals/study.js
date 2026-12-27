@@ -3,7 +3,7 @@ import { icon } from '../../public/icons.js'
 import { markProposal } from '../../public/schema.js'
 const $ = (id) => document.getElementById(id)
 const sets = JSON.parse($('data').textContent)
-const category = (g) => (g.questions === 'order' ? 3 : g.questions ? 2 : g.speech ? 0 : 1)
+const category = (g) => (g.summary.entries ? 3 : g.questions ? 2 : g.speech ? 0 : 1)
 const duration = (ms) =>
   ms == null ? '—' : ms < 1000 ? Number(ms.toFixed(1)) + 'ms' : (ms / 1000).toFixed(2) + '초'
 const delta = (n) =>
@@ -122,7 +122,7 @@ function select(index) {
       g.cases[index].request === request
   )
   const match =
-    group.speakers || group.suite === 'fresh-full' || group.suite?.startsWith('guarded-')
+    group.speakers || group.suite === 'fresh-full' || /^(?:guarded|tail)-/.test(group.suite)
       ? alternatives.at(-1)
       : alternatives[0]
   const compare = $('compare')
@@ -132,8 +132,10 @@ function select(index) {
     compare.textContent =
       match.name +
       ' 보기 · ' +
-      (match.questions === 'order'
-        ? '기록 ' + delta(v.entered)
+      (match.summary.entries
+        ? group.questions === 'ending' || group.suite.startsWith('tail-')
+          ? '순위 ' + delta(v.lead)
+          : '기록 ' + delta(v.entered)
         : match.speech
           ? delta(v.lead)
           : v.passed
@@ -151,7 +153,7 @@ function select(index) {
   $('raw').textContent = trial.raw ?? ''
   const stats = group.speech
     ? [
-        ...(group.questions === 'order'
+        ...(group.summary.entries
           ? [
               ['세 건 기록 완료', delta(trial.entered)],
               ['요청한 순위 확인', delta(lead)],
@@ -159,7 +161,8 @@ function select(index) {
           : [['말끝 기준 동작 확인', delta(lead)]]),
         ['인식 확정 시점', delta(trial.asrEnd - trial.end)],
         ...(trial.model ? [['서버 모델 대기', duration(trial.final - trial.asrEnd)]] : []),
-        ...(group.questions === 'order' ? [] : [['중간 동작 검사 실패', trial.wrong + '회']]),
+        ...(group.summary.entries ? [] : [['중간 동작 검사 실패', trial.wrong + '회']]),
+        ...(group.suite?.startsWith('tail-') ? [['끝소리 후보 채택', trial.tails + '회']] : []),
         ['조작 상태가 바뀐 횟수', trial.lost + '회'],
       ]
     : [
@@ -276,7 +279,10 @@ function choose(index, selected = 0) {
   )
   if (s.entries) {
     $('method').textContent =
-      '처음 4건은 카페 질문을 합성 화자 네 명이 읽었고 다음 8건은 새 질문입니다. 같은 음성 12건으로 두 버전을 재생했습니다. 먼저 기록하기에서는 정렬 방향이 들리기 전에 높은 쪽과 낮은 쪽을 함께 보여 줍니다. 세 건을 입력해 표가 끝까지 맞는지 확인한 시각과 요청한 방향으로 순위가 맞은 시각을 따로 쟀습니다. 기록 시점 중앙값은 세 건이 유지된 경우만 포함합니다. 여기서는 앱을 직접 조작할 수 있도록 빈 표로 엽니다.'
+      (group.questions === 'ending'
+        ? '구현을 마친 뒤에 쓴 새 질문 12개를 다른 합성 화자 네 명이 읽었습니다. 같은 녹음을 기본 설정과 끝소리 미리 읽기로 한 번씩 검사했습니다. '
+        : '처음 4건은 카페 질문을 합성 화자 네 명이 읽었고 다음 8건은 다른 질문입니다. 같은 음성 12건으로 세 가지 설정을 비교했습니다. ') +
+      '먼저 기록하기는 정렬 방향을 듣는 동안 양쪽 결과를 함께 보여 줍니다. 끝소리 미리 읽기는 현재까지의 소리로 방향을 한 번 더 확인합니다. 이미 열린 표의 입력과 계산이 일치해야 임시 순위를 표시합니다. 세 건을 입력해 표가 끝까지 맞는지 확인한 시각과 요청한 방향으로 순위가 맞은 시각을 따로 쟀습니다. 기록 시점 중앙값은 세 건이 유지된 경우만 포함합니다. 여기서는 빈 표를 직접 조작할 수 있습니다.'
     select(selected)
     return
   }

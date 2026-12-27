@@ -83,6 +83,21 @@ python examples/voice/test_server.py
 
 The low-latency Korean configuration uses two separate transducers from k2-fsa. Only the streaming one is required. `--review` adds full-utterance verification. `--early` allows bounded, speculative prefixes for single utterances. Audio stays in memory on the selected server for the turn. See [measurements and limitations](../../research/goals/README.md).
 
+### 한국어 끝소리 미리 읽기
+
+“어느 교실의 평균 습도가 가장 낮아?”에서 ‘낮’을 일찍 알아보려는 선택 기능입니다. 위에 명시한 스트리밍 Zipformer의 39프레임 입력과 32프레임 이동에 맞췄습니다. 메모리에 ONNX 세션을 추가해 CPU 사용량이 늘어납니다.
+
+```sh
+python -m pip install -r examples/voice/requirements-tail.txt
+python examples/voice/test_tail.py
+python examples/voice/server.py --model ../models/zip-stream --zipformer \
+  --review ../models/zip-batch --early --tail --port 3001
+```
+
+한 문장을 듣다가 비교 질문 단서가 나오면 1.12초부터 6.4초까지 최대 32회, 별도 인식기에서 끝부분에 임시 무음을 붙입니다. 이때 전체 문장을 매번 다시 계산하지 않도록 실제 소리로 채워진 구간까지만 인식 상태를 보관합니다. 무음을 붙인 분기의 상태는 폐기합니다. 동시에 `--early`의 앞부분 재인식은 쉽니다. 원래 음성, 실제 말끝 시각과 마지막 문장 검토는 그대로입니다.
+
+이미 양쪽 결과가 나온 표에서 항목 이름, 연산, 기록 조건이 모두 그대로일 때만 임시 순위를 붙입니다. 틀릴 수 있고 최종 문장에 따라 정정될 수 있습니다. 원본 인식기가 내용을 바꾸면 조작한 기록을 잃을 수도 있습니다. [두 가지 음성 실험](../../research/questions/README.md#can-we-hear-the-order-sooner)을 참고하세요.
+
 ## 실제 말끝 추정
 
 서버 인식이나 기기 내 음성으로 입력한 뒤 **실행 화면 옆 ms 표시**를 누르면 최근 측정 결과를 볼 수 있습니다. 소리가 감지되고 입력란이나 버튼이 있는 단일 프로그램을 완성했을 때 표시합니다. 처음 화면을 조작할 수 있던 시점, 최종 규칙이 유지되기 시작한 시점, 음성 인식을 확정한 시점을 비교합니다. 마지막으로 큰 소리가 감지된 시점이 기준입니다. 소음과 기기 지연에 영향을 받으며, 동작이 맞는지는 직접 확인하세요. [자세한 측정 방법](../../docs/goals.md#내-목소리로-확인하기)

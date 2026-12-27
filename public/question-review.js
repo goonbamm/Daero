@@ -4,6 +4,26 @@
 export function fieldNames(proposal) {
   return proposal.features.join('|').replaceAll('_', '').toLowerCase()
 }
+
+// In a generated comparison the sort and readouts can change independently
+// of the fields, writes, action guards and reduction. Keep identifier
+// spelling exact, including spaces represented by underscores.
+export function observationBody(source) {
+  return source
+    .slice(source.indexOf('\n'))
+    .split('\n')
+    .filter((s) => !/^(?:let _(?:ranked|sorted) |show |table )/.test(s))
+    .join('\n')
+}
+
+export function directionOnly(before, after) {
+  if (!before?.features.includes('groupBy') || !after?.features.includes('groupBy')) return false
+  return (
+    before.features.at(-1) === 'both' &&
+    ['low', 'high'].includes(after.features.at(-1)) &&
+    observationBody(before.source) === observationBody(after.source)
+  )
+}
 export function preferReview(a, b, observed) {
   if (!a?.features.includes('groupBy') || !b?.features.includes('groupBy')) return false
   const first = fieldNames(a)

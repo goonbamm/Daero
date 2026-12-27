@@ -59,6 +59,9 @@ export GENLET_PYTHON="$(command -v python)"
 export GENLET_ZIPFORMER_PATH="$(cd ../models/zip-stream && pwd)"
 export GENLET_REVIEW_PATH="$(cd ../models/zip-batch && pwd)"
 export GENLET_EARLY=1
+# 한국어 비교 질문에서 끝소리 미리 읽기를 실험할 때만 추가
+python -m pip install -r examples/voice/requirements-tail.txt
+export GENLET_TAIL_PREVIEW=1
 export GENLET_LANGUAGE=ko
 # 마지막 음성 재검사에서는 아래 두 줄도 사용했습니다.
 python -m pip install -r examples/voice/requirements-refine.txt
@@ -67,6 +70,8 @@ npm start
 ```
 
 **서버 한국어 · 음성 전송**을 직접 선택한 뒤에 마이크를 누르세요. 브라우저 기본 음성은 브라우저의 서비스로 전송될 수 있습니다. 두 번째 인식기의 임시 후보는 미리보기에만 사용합니다. `GENLET_REVIEW_PATH`는 문장 단위 검토를 켭니다. 앞부분 재인식은 두 인식기가 모두 있을 때만 켤 수 있습니다.
+
+`GENLET_TAIL_PREVIEW=1`은 [지정한 한국어 Zipformer](../examples/voice/README.md#한국어-끝소리-미리-읽기)의 마지막 음절을 임시로 확인합니다. 표의 항목이 정해지면 발화가 끝나기 전에도 순위를 제안할 수 있습니다. 별도 CPU와 메모리가 필요하며 기본값은 꺼짐입니다.
 
 아래는 별도 환경에서 실행하는 Vosk와 Whisper 설정입니다. 앞에서 설정한 세 변수를 해제하세요.
 

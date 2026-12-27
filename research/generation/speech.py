@@ -17,10 +17,13 @@ def main():
     parser.add_argument("--wishes", action="store_true", help="speak the goal-only corpus")
     parser.add_argument("--more", action="store_true", help="use the later set with --questions")
     parser.add_argument("--order", action="store_true", help="compare entry and ranking time")
+    parser.add_argument("--ending", action="store_true", help="use new questions with --order")
     parser.add_argument("--questions", action="store_true", help="new grouped questions in Korean")
     parser.add_argument("--field", action="store_true", help="new Korean goals, alternate F1/M1")
     parser.add_argument("--speakers", action="store_true", help="same field goals, alternate F4/M4")
     args = parser.parse_args()
+    if args.ending and not args.order:
+        parser.error("--ending needs --order")
     if args.order and (not args.audio or any((args.field, args.wishes, args.speakers,
                                               args.more, args.questions))):
         parser.error("--order is a separate experiment and needs --audio")
@@ -41,7 +44,7 @@ def main():
         if not args.audio or args.wishes:
             parser.error("This run needs --audio and is separate from --wishes")
         if args.order:
-            corpus = ("questions", "order.jsonl")
+            corpus = ("questions", "ending.jsonl" if args.ending else "order.jsonl")
         elif args.questions:
             corpus = ("questions", "more.jsonl" if args.more else "challenge.jsonl")
         else:

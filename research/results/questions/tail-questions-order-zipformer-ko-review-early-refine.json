@@ -1,0 +1,1556 @@
+{
+  "suite": "tail-questions-order-zipformer-ko-review-early-refine",
+  "version": "156.0.8078.79",
+  "synthetic": true,
+  "measures": "e4ac2d5f2400a1f3712be4bccd6e78a4add49b4a2c95f1148997c062303e96ca",
+  "questions": "order",
+  "slots": "8744739368f17ee40e3826519cde734da524392713475116c4abd2f20fdece4f",
+  "planner": "27f03928a70a4d40a56c3e31bbb2b298f8f1fd13b3722bfcfa5891e05deb384d",
+  "logs": [
+    {
+      "id": "ko-cafe",
+      "speaker": "F1",
+      "events": [
+        [
+          1184,
+          "어느"
+        ],
+        [
+          1500.7,
+          "어느 카페"
+        ],
+        [
+          1838.3,
+          "어느 카페에"
+        ],
+        [
+          2144.4,
+          "어느 카페에 평균"
+        ],
+        [
+          2467.9,
+          "어느 카페에 평균 대기"
+        ],
+        [
+          2832.4,
+          "어느 카페에 평균 대기시간"
+        ],
+        [
+          3143.9,
+          "어느 카페에 평균 대기시간이 가장"
+        ],
+        [
+          3272.4,
+          "어느 카페에 평균 대기시간이 가장 짧"
+        ],
+        [
+          3776.9,
+          "어느 카페에 평균 대기시간이 가장 짧을"
+        ],
+        [
+          4066.8,
+          "어느 카페에 평균 대기시간이 가장 짧을까?"
+        ],
+        [
+          5361.9,
+          "어느 카페에 평균 대기시간이 가장 짧을까?"
+        ]
+      ],
+      "ready": 3288.9,
+      "finished": 3289.2,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 3416,
+      "actions": [
+        [
+          0,
+          1203.9,
+          false,
+          false,
+          false
+        ],
+        [
+          1,
+          1520,
+          false,
+          false,
+          false
+        ],
+        [
+          2,
+          1854.1,
+          false,
+          false,
+          false
+        ],
+        [
+          3,
+          2169.6,
+          false,
+          false,
+          false
+        ],
+        [
+          4,
+          2486.2,
+          false,
+          false,
+          false
+        ],
+        [
+          5,
+          2854.5,
+          false,
+          false,
+          false
+        ],
+        [
+          6,
+          3191.2,
+          true,
+          true,
+          false
+        ],
+        [
+          7,
+          3289.2,
+          true,
+          false,
+          true
+        ],
+        [
+          8,
+          3804.9,
+          true,
+          false,
+          true
+        ],
+        [
+          9,
+          4088.5,
+          true,
+          false,
+          true
+        ],
+        [
+          10,
+          5393.9,
+          true,
+          false,
+          true
+        ]
+      ],
+      "entry": 3191.2,
+      "tails": 1,
+      "ended": 3417,
+      "review": [
+        5343.2,
+        "어느 카페에 평균 대기시간이 가장 짧을까?",
+        "어느 카페에 평균 되기 시간이 가장 짧을까?",
+        false,
+        false
+      ],
+      "candidate": [
+        5347.9,
+        "어느 카페에 평균 대기시간이 가장 짧을까?"
+      ],
+      "final": 5361.9,
+      "passed": true,
+      "checked": 5393.9,
+      "source": "app 어느 카페에 평균 대기시간이 가장 짧을까\ntext 카페 = \"\"\nnum 대기시간 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(카페))>0 && len(trim(카페))<=40 && abs(대기시간)<=1000000000 => _records = append(_records,[trim(카페),대기시간])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"카페\",\"기록 수\",\"대기시간 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(카페))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-cafe",
+      "speaker": "M1",
+      "events": [
+        [
+          1187,
+          "어느"
+        ],
+        [
+          1518.9,
+          "어느 카페"
+        ],
+        [
+          1812.6,
+          "어느 카페에 평균"
+        ],
+        [
+          2462.5,
+          "어느 카페에 평균 되기"
+        ],
+        [
+          2797,
+          "어느 카페에 평균 되기 시간이"
+        ],
+        [
+          3106.6,
+          "어느 카페에 평균 되기 시간이 가장"
+        ],
+        [
+          3222.5,
+          "어느 카페에 평균 되기 시간이 가장 짧"
+        ],
+        [
+          3786.7,
+          "어느 카페에 평균 되기 시간이 가장 짧을"
+        ],
+        [
+          4084,
+          "어느 카페에 평균 되기 시간이 가장 짧을까?"
+        ],
+        [
+          5356.7,
+          "어느 카페에 평균 되기 시간이 가장 짧을까?"
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 3467,
+      "actions": [
+        [
+          0,
+          1201.8,
+          false,
+          false,
+          false
+        ],
+        [
+          1,
+          1537.6,
+          false,
+          false,
+          false
+        ],
+        [
+          2,
+          1834.7,
+          false,
+          false,
+          false
+        ],
+        [
+          3,
+          2485,
+          false,
+          false,
+          false
+        ],
+        [
+          4,
+          2823,
+          false,
+          false,
+          false
+        ],
+        [
+          5,
+          3137.6,
+          false,
+          false,
+          false
+        ],
+        [
+          6,
+          3235.3,
+          false,
+          false,
+          false
+        ],
+        [
+          7,
+          3801.8,
+          false,
+          false,
+          false
+        ],
+        [
+          8,
+          4101.6,
+          false,
+          false,
+          false
+        ],
+        [
+          9,
+          5371,
+          false,
+          false,
+          false
+        ]
+      ],
+      "entry": null,
+      "tails": 1,
+      "ended": 3472.3,
+      "review": [
+        5337.8,
+        "어느 카페에 평균 되기 시간이 가장 짧을까?",
+        "어느 카페 평균 되기 시간이 가장 짧을까?",
+        false,
+        false
+      ],
+      "candidate": [
+        5346.7,
+        "어느 카페에 평균 되기 시간이 가장 짧을까?"
+      ],
+      "final": 5356.7,
+      "passed": false,
+      "checked": 5371,
+      "source": "app 어느 카페에 평균 되기 시간이 가장 짧을까\ntext 카페 = \"\"\nnum 되기_시간 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(카페))>0 && len(trim(카페))<=40 && abs(되기_시간)<=1000000000 => _records = append(_records,[trim(카페),되기_시간])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"카페\",\"기록 수\",\"되기 시간 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(카페))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-cafe",
+      "speaker": "F4",
+      "events": [
+        [
+          1208.7,
+          "어느 카페"
+        ],
+        [
+          1537.8,
+          "어느 카페에"
+        ],
+        [
+          1903.3,
+          "어느 카페에 평균"
+        ],
+        [
+          2199.3,
+          "어느 카페에 평균 대기"
+        ],
+        [
+          2533.4,
+          "어느 카페에 평균 대기 시간이"
+        ],
+        [
+          3018.3,
+          "어느 카페에 평균 대기 시간이 가장 짧"
+        ],
+        [
+          3508.6,
+          "어느 카페에 평균 대기 시간이 가장 짧을"
+        ],
+        [
+          3784.6,
+          "어느 카페에 평균 대기 시간이 가장 짧을까"
+        ],
+        [
+          5055.1,
+          "어느 카페에 평균 대기 시간이 가장 짧을까"
+        ]
+      ],
+      "ready": 3043.4,
+      "finished": 3046.6,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 3092,
+      "actions": [
+        [
+          0,
+          1223.5,
+          false,
+          false,
+          false
+        ],
+        [
+          1,
+          1553.3,
+          false,
+          false,
+          false
+        ],
+        [
+          2,
+          1919.8,
+          false,
+          false,
+          false
+        ],
+        [
+          3,
+          2211,
+          false,
+          false,
+          false
+        ],
+        [
+          4,
+          2583.6,
+          true,
+          true,
+          false
+        ],
+        [
+          5,
+          3046.6,
+          true,
+          false,
+          true
+        ],
+        [
+          6,
+          3539.4,
+          true,
+          false,
+          true
+        ],
+        [
+          7,
+          3810,
+          true,
+          false,
+          true
+        ],
+        [
+          8,
+          5075.3,
+          true,
+          false,
+          true
+        ]
+      ],
+      "entry": 2583.6,
+      "tails": 1,
+      "ended": 3113.2,
+      "candidate": [
+        5045.9,
+        "어느 카페에 평균 대기 시간이 가장 짧을까"
+      ],
+      "final": 5055.1,
+      "passed": true,
+      "checked": 5075.3,
+      "source": "app 어느 카페에 평균 대기 시간이 가장 짧을까\ntext 카페 = \"\"\nnum 대기_시간 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(카페))>0 && len(trim(카페))<=40 && abs(대기_시간)<=1000000000 => _records = append(_records,[trim(카페),대기_시간])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"카페\",\"기록 수\",\"대기 시간 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(카페))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-cafe",
+      "speaker": "M4",
+      "events": [
+        [
+          1184.7,
+          "어느"
+        ],
+        [
+          1504.5,
+          "어느 카페에"
+        ],
+        [
+          1818.1,
+          "어느 카페에 평균"
+        ],
+        [
+          2467.8,
+          "어느 카페에 평균 대기"
+        ],
+        [
+          2794,
+          "어느 카페에 평균 대기시간이"
+        ],
+        [
+          3420.2,
+          "어느 카페에 평균 대기시간이 가장 짧"
+        ],
+        [
+          4224,
+          "어느 카페에 평균 대기시간이 가장 짧"
+        ],
+        [
+          5044.8,
+          "어느 카페에 평균 대기시간이 가장 짧"
+        ]
+      ],
+      "ready": 3460.7,
+      "finished": 3461.3,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 3553,
+      "actions": [
+        [
+          0,
+          1202.9,
+          false,
+          false,
+          false
+        ],
+        [
+          1,
+          1517.2,
+          false,
+          false,
+          false
+        ],
+        [
+          2,
+          1834,
+          false,
+          false,
+          false
+        ],
+        [
+          3,
+          2485.5,
+          false,
+          false,
+          false
+        ],
+        [
+          4,
+          2840.7,
+          true,
+          true,
+          false
+        ],
+        [
+          5,
+          3461.3,
+          true,
+          false,
+          true
+        ],
+        [
+          6,
+          4240.8,
+          true,
+          false,
+          true
+        ],
+        [
+          7,
+          5071.6,
+          true,
+          false,
+          true
+        ]
+      ],
+      "entry": 2840.7,
+      "tails": 1,
+      "ended": 3553.7,
+      "review": [
+        5031.3,
+        "어느 카페에 평균 대기시간이 가장 짧",
+        "어느 카페 평균 되기 시간이 가장 짧을까",
+        false,
+        false
+      ],
+      "candidate": [
+        5032.3,
+        "어느 카페에 평균 대기시간이 가장 짧"
+      ],
+      "final": 5044.8,
+      "passed": true,
+      "checked": 5071.6,
+      "source": "app 어느 카페에 평균 대기시간이 가장 짧\ntext 카페 = \"\"\nnum 대기시간 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(카페))>0 && len(trim(카페))<=40 && abs(대기시간)<=1000000000 => _records = append(_records,[trim(카페),대기시간])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"카페\",\"기록 수\",\"대기시간 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(카페))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-place",
+      "speaker": "F1",
+      "events": [
+        [
+          1190.2,
+          "어느"
+        ],
+        [
+          1496.8,
+          "어느 동네에"
+        ],
+        [
+          1825.9,
+          "어느 동네에 평균"
+        ],
+        [
+          2151.9,
+          "어느 동네에 평균 월"
+        ],
+        [
+          2478.7,
+          "어느 동네에 평균 월세가"
+        ],
+        [
+          2807.4,
+          "어느 동네에 평균 월세가 가장"
+        ],
+        [
+          2982.4,
+          "어느 동네에 평균 월세가 가장 높을"
+        ],
+        [
+          3445.1,
+          "어느 동네에 평균 월세가 가장 높을까?"
+        ],
+        [
+          4707.6,
+          "어느 동네에 평균 월세가 가장 높을까?"
+        ]
+      ],
+      "ready": 3001.4,
+      "finished": 3001.8,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 3063,
+      "actions": [
+        [
+          0,
+          1205.7,
+          false,
+          false,
+          false
+        ],
+        [
+          1,
+          1518.5,
+          false,
+          false,
+          false
+        ],
+        [
+          2,
+          1852.2,
+          false,
+          false,
+          false
+        ],
+        [
+          3,
+          2168.2,
+          false,
+          false,
+          false
+        ],
+        [
+          4,
+          2531.5,
+          true,
+          true,
+          false
+        ],
+        [
+          5,
+          2820.5,
+          true,
+          false,
+          false
+        ],
+        [
+          6,
+          3001.8,
+          true,
+          false,
+          true
+        ],
+        [
+          7,
+          3469.4,
+          true,
+          false,
+          true
+        ],
+        [
+          8,
+          4721.8,
+          true,
+          false,
+          true
+        ]
+      ],
+      "entry": 2531.5,
+      "tails": 1,
+      "ended": 3075.9,
+      "review": [
+        4696.5,
+        "어느 동네에 평균 월세가 가장 높을까?",
+        "어느 동네 평균 월세가 가장 높을까?",
+        false,
+        false
+      ],
+      "candidate": [
+        4699,
+        "어느 동네에 평균 월세가 가장 높을까?"
+      ],
+      "final": 4707.6,
+      "passed": true,
+      "checked": 4721.8,
+      "source": "app 어느 동네에 평균 월세가 가장 높을까\ntext 동네 = \"\"\nnum 월세 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(동네))>0 && len(trim(동네))<=40 && abs(월세)<=1000000000 => _records = append(_records,[trim(동네),월세])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,true)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"동네\",\"기록 수\",\"월세 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(동네))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-stars",
+      "speaker": "M1",
+      "events": [
+        [
+          1201.7,
+          "어떤"
+        ],
+        [
+          1506.3,
+          "어떤 식당"
+        ],
+        [
+          1850.9,
+          "어떤 식당에"
+        ],
+        [
+          2159.9,
+          "어떤 식당에 평균"
+        ],
+        [
+          2464.9,
+          "어떤 식당에 평균 평"
+        ],
+        [
+          2799.2,
+          "어떤 식당에 평균 평점이"
+        ],
+        [
+          3031.4,
+          "어떤 식당에 평균 평점이 제일 낮"
+        ],
+        [
+          3444.7,
+          "어떤 식당에 평균 평점이 제일 낮아?"
+        ],
+        [
+          4716.4,
+          "어떤 식당에 평균 평점이 제일 낮아?"
+        ]
+      ],
+      "ready": 3058.1,
+      "finished": 3058.3,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 2947,
+      "actions": [
+        [
+          0,
+          1226.2,
+          false,
+          false,
+          false
+        ],
+        [
+          1,
+          1522.4,
+          false,
+          false,
+          false
+        ],
+        [
+          2,
+          1872.6,
+          false,
+          false,
+          false
+        ],
+        [
+          3,
+          2175.1,
+          false,
+          false,
+          false
+        ],
+        [
+          4,
+          2488.6,
+          false,
+          false,
+          false
+        ],
+        [
+          5,
+          2832,
+          true,
+          true,
+          false
+        ],
+        [
+          6,
+          3058.3,
+          true,
+          false,
+          true
+        ],
+        [
+          7,
+          3457.1,
+          true,
+          false,
+          true
+        ],
+        [
+          8,
+          4744.1,
+          true,
+          false,
+          true
+        ]
+      ],
+      "entry": 2832,
+      "ended": 2959.1,
+      "tails": 1,
+      "candidate": [
+        4700.5,
+        "어떤 식당에 평균 평점이 제일 낮아?"
+      ],
+      "final": 4716.4,
+      "passed": true,
+      "checked": 4744.1,
+      "source": "app 어떤 식당에 평균 평점이 제일 낮아\ntext 식당 = \"\"\nnum 평점 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(식당))>0 && len(trim(식당))<=40 && abs(평점)<=1000000000 => _records = append(_records,[trim(식당),평점])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"식당\",\"기록 수\",\"평점 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(식당))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-sound",
+      "speaker": "F4",
+      "events": [
+        [
+          1193.8,
+          "어느 기계"
+        ],
+        [
+          1513.7,
+          "어느 기계 평"
+        ],
+        [
+          1824.3,
+          "어느 기계 평균소"
+        ],
+        [
+          2174.8,
+          "어느 기계 평균소음이"
+        ],
+        [
+          3104.7,
+          "어느 기계 평균소음이 알고"
+        ],
+        [
+          3746.7,
+          "어느 기계 평균소음이 알고 싶어"
+        ],
+        [
+          4747.5,
+          "어느 기계 평균 소음이 알고 싶어."
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 1,
+      "wrong": 0,
+      "refined": false,
+      "duration": 3188,
+      "actions": [
+        [
+          0,
+          1205.3,
+          false,
+          false,
+          false
+        ],
+        [
+          1,
+          1537.2,
+          false,
+          false,
+          false
+        ],
+        [
+          2,
+          1840.3,
+          false,
+          false,
+          false
+        ],
+        [
+          3,
+          2210.9,
+          true,
+          true,
+          false
+        ],
+        [
+          4,
+          3122.1,
+          false,
+          false,
+          false
+        ],
+        [
+          5,
+          3770.6,
+          false,
+          false,
+          false
+        ],
+        [
+          6,
+          4771.9,
+          false,
+          false,
+          false
+        ]
+      ],
+      "entry": null,
+      "ended": 3196.5,
+      "review": [
+        4729.7,
+        "어느 기계 평균소음이 알고 싶어",
+        "어느 기계 평균 소음이 알고 싶어.",
+        true,
+        false
+      ],
+      "final": 4747.5,
+      "passed": false,
+      "checked": 4771.9,
+      "source": "app 어느 기계 평균 소음이 알고 싶어\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+    },
+    {
+      "id": "ko-harvest",
+      "speaker": "M4",
+      "events": [
+        [
+          1196.3,
+          "어떤"
+        ],
+        [
+          1506.9,
+          "어떤 농장"
+        ],
+        [
+          1832,
+          "어떤 농장에"
+        ],
+        [
+          2135.2,
+          "어떤 농장에 평균"
+        ],
+        [
+          2470.1,
+          "어떤 농장에 평균 수확"
+        ],
+        [
+          2798.5,
+          "어떤 농장에 평균 수확량이"
+        ],
+        [
+          3398.9,
+          "어떤 농장에 평균 수확량이 가장 높은"
+        ],
+        [
+          4057.7,
+          "어떤 농장에 평균 수확량이 가장 높은지"
+        ],
+        [
+          4392.2,
+          "어떤 농장에 평균 수확량이 가장 높은지 궁금해."
+        ],
+        [
+          5680.6,
+          "어떤 농장에 평균 수확량이 가장 높은지 궁금해."
+        ]
+      ],
+      "ready": 3422.2,
+      "finished": 3422.6,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 3999,
+      "actions": [
+        [
+          0,
+          1216.4,
+          false,
+          false,
+          false
+        ],
+        [
+          1,
+          1533,
+          false,
+          false,
+          false
+        ],
+        [
+          2,
+          1849.9,
+          false,
+          false,
+          false
+        ],
+        [
+          3,
+          2149.7,
+          false,
+          false,
+          false
+        ],
+        [
+          4,
+          2486.4,
+          false,
+          false,
+          false
+        ],
+        [
+          5,
+          2850.5,
+          true,
+          true,
+          false
+        ],
+        [
+          6,
+          3422.6,
+          true,
+          false,
+          true
+        ],
+        [
+          7,
+          4090.7,
+          true,
+          false,
+          true
+        ],
+        [
+          8,
+          4425.2,
+          true,
+          false,
+          true
+        ],
+        [
+          9,
+          5715.2,
+          true,
+          false,
+          true
+        ]
+      ],
+      "entry": 2850.5,
+      "tails": 1,
+      "ended": 3999.1,
+      "review": [
+        5667.2,
+        "어떤 농장에 평균 수확량이 가장 높은지 궁금해.",
+        "어떤 농장에 평균 수학량이 가장 높은지 궁금해.",
+        false,
+        false
+      ],
+      "candidate": [
+        5668.9,
+        "어떤 농장에 평균 수확량이 가장 높은지 궁금해."
+      ],
+      "final": 5680.6,
+      "passed": true,
+      "checked": 5715.2,
+      "source": "app 어떤 농장에 평균 수확량이 가장 높은지 궁금해\ntext 농장 = \"\"\nnum 수확량 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(농장))>0 && len(trim(농장))<=40 && abs(수확량)<=1000000000 => _records = append(_records,[trim(농장),수확량])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,true)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"농장\",\"기록 수\",\"수확량 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(농장))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-road",
+      "speaker": "F1",
+      "events": [
+        [
+          1189.3,
+          "어느 구"
+        ],
+        [
+          1506.3,
+          "어느 구간에"
+        ],
+        [
+          1829,
+          "어느 구간에 평균"
+        ],
+        [
+          2157.4,
+          "어느 구간에 평균통"
+        ],
+        [
+          2468.6,
+          "어느 구간에 평균통과"
+        ],
+        [
+          2782.2,
+          "어느 구간에 평균통과 시간이"
+        ],
+        [
+          3419.5,
+          "어느 구간에 평균통과 시간이 제일"
+        ],
+        [
+          3781,
+          "어느 구간에 평균통과 시간이 제일 짧아?"
+        ],
+        [
+          5054,
+          "어느 구간에 평균통과 시간이 제일 짧아?"
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 3220,
+      "actions": [
+        [
+          0,
+          1207.3,
+          false,
+          false,
+          false
+        ],
+        [
+          1,
+          1527.3,
+          false,
+          false,
+          false
+        ],
+        [
+          2,
+          1843.4,
+          false,
+          false,
+          false
+        ],
+        [
+          3,
+          2172.7,
+          false,
+          false,
+          false
+        ],
+        [
+          4,
+          2495.3,
+          false,
+          false,
+          false
+        ],
+        [
+          5,
+          2806.2,
+          false,
+          false,
+          false
+        ],
+        [
+          6,
+          3439.4,
+          false,
+          false,
+          false
+        ],
+        [
+          7,
+          3809,
+          false,
+          false,
+          false
+        ],
+        [
+          8,
+          5076,
+          false,
+          false,
+          false
+        ]
+      ],
+      "entry": null,
+      "ended": 3238.1,
+      "review": [
+        5029.1,
+        "어느 구간에 평균통과 시간이 제일 짧아?",
+        "어느 구간의 평균 통과 시간이 제일 짧아?",
+        false,
+        false
+      ],
+      "candidate": [
+        5033.3,
+        "어느 구간에 평균통과 시간이 제일 짧아?"
+      ],
+      "final": 5054,
+      "passed": false,
+      "checked": 5076,
+      "source": "app 어느 구간에 평균통과 시간이 제일 짧아\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+    },
+    {
+      "id": "ko-sales",
+      "speaker": "M1",
+      "events": [
+        [
+          1194.6,
+          "어느 매"
+        ],
+        [
+          1504.6,
+          "어느 매장에"
+        ],
+        [
+          1821.7,
+          "어느 매장에 평균"
+        ],
+        [
+          2219.2,
+          "어느 매장에 평균 판매"
+        ],
+        [
+          2537.2,
+          "어느 매장에 평균 판매량"
+        ],
+        [
+          2881.8,
+          "어느 매장에 평균 판매량이"
+        ],
+        [
+          3003.5,
+          "어느 매장에 평균 판매량이 제일 많아"
+        ],
+        [
+          3522.6,
+          "어느 매장에 평균 판매량이 제일 많을까?"
+        ],
+        [
+          4797.3,
+          "어느 매장에 평균 판매량이 제일 많을까?"
+        ]
+      ],
+      "ready": 3017.3,
+      "finished": 3017.5,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 3079,
+      "actions": [
+        [
+          0,
+          1208.9,
+          false,
+          false,
+          false
+        ],
+        [
+          1,
+          1526.6,
+          false,
+          false,
+          false
+        ],
+        [
+          2,
+          1844,
+          false,
+          false,
+          false
+        ],
+        [
+          3,
+          2242.3,
+          false,
+          false,
+          false
+        ],
+        [
+          4,
+          2559.7,
+          false,
+          false,
+          false
+        ],
+        [
+          5,
+          2904.1,
+          true,
+          true,
+          false
+        ],
+        [
+          6,
+          3017.5,
+          true,
+          false,
+          true
+        ],
+        [
+          7,
+          3544.2,
+          true,
+          false,
+          true
+        ],
+        [
+          8,
+          4818.3,
+          true,
+          false,
+          true
+        ]
+      ],
+      "entry": 2904.1,
+      "tails": 1,
+      "ended": 3134.3,
+      "candidate": [
+        4779.5,
+        "어느 매장에 평균 판매량이 제일 많을까?"
+      ],
+      "final": 4797.3,
+      "passed": true,
+      "checked": 4818.3,
+      "source": "app 어느 매장에 평균 판매량이 제일 많을까\ntext 매장 = \"\"\nnum 판매량 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(매장))>0 && len(trim(매장))<=40 && abs(판매량)<=1000000000 => _records = append(_records,[trim(매장),판매량])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,true)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"매장\",\"기록 수\",\"판매량 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(매장))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-school",
+      "speaker": "F4",
+      "events": [
+        [
+          855.4,
+          "어느"
+        ],
+        [
+          1193.7,
+          "어느 학교에"
+        ],
+        [
+          1494.3,
+          "어느 학교에 평"
+        ],
+        [
+          1833.5,
+          "어느 학교에 평균"
+        ],
+        [
+          2141.5,
+          "어느 학교에 평균 통학 거"
+        ],
+        [
+          2464.3,
+          "어느 학교에 평균 통학 거리가"
+        ],
+        [
+          2819.5,
+          "어느 학교에 평균 통학 거리가 가장"
+        ],
+        [
+          2982.5,
+          "어느 학교에 평균 통학 거리가 가장 길어"
+        ],
+        [
+          4393.9,
+          "어느 학교에 평균 통학 거리가 가장 길어"
+        ]
+      ],
+      "ready": 3007.6,
+      "finished": 3007.9,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 2758,
+      "actions": [
+        [
+          0,
+          873.4,
+          false,
+          false,
+          false
+        ],
+        [
+          1,
+          1206.4,
+          false,
+          false,
+          false
+        ],
+        [
+          2,
+          1506.5,
+          false,
+          false,
+          false
+        ],
+        [
+          3,
+          1856.4,
+          false,
+          false,
+          false
+        ],
+        [
+          4,
+          2157.4,
+          false,
+          false,
+          false
+        ],
+        [
+          5,
+          2489.9,
+          true,
+          true,
+          false
+        ],
+        [
+          6,
+          2842.4,
+          true,
+          false,
+          false
+        ],
+        [
+          7,
+          3007.9,
+          true,
+          false,
+          true
+        ],
+        [
+          8,
+          4410.4,
+          true,
+          false,
+          true
+        ]
+      ],
+      "entry": 2489.9,
+      "ended": 2762.5,
+      "tails": 1,
+      "review": [
+        4377.8,
+        "어느 학교에 평균 통학 거리가 가장 길어",
+        "어느 학교에 평균 통합걸이가 가장 길어?",
+        false,
+        false
+      ],
+      "candidate": [
+        4380.5,
+        "어느 학교에 평균 통학 거리가 가장 길어"
+      ],
+      "final": 4393.9,
+      "passed": true,
+      "checked": 4410.4,
+      "source": "app 어느 학교에 평균 통학 거리가 가장 길어\ntext 학교 = \"\"\nnum 통학_거리 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(학교))>0 && len(trim(학교))<=40 && abs(통학_거리)<=1000000000 => _records = append(_records,[trim(학교),통학_거리])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,true)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"학교\",\"기록 수\",\"통학 거리 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(학교))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    },
+    {
+      "id": "ko-points",
+      "speaker": "M4",
+      "events": [
+        [
+          942.2,
+          "어느"
+        ],
+        [
+          1263.9,
+          "어느 팀"
+        ],
+        [
+          1590.9,
+          "어느 팀에 평균"
+        ],
+        [
+          1898.4,
+          "어느 팀에 평균 실"
+        ],
+        [
+          2237.8,
+          "어느 팀에 평균 실점이"
+        ],
+        [
+          2576.8,
+          "어느 팀에 평균 실점이 가장"
+        ],
+        [
+          4143.3,
+          "어느 팀에 평균 실점이 가장"
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 3447,
+      "actions": [
+        [
+          0,
+          954.5,
+          false,
+          false,
+          false
+        ],
+        [
+          1,
+          1287.6,
+          false,
+          false,
+          false
+        ],
+        [
+          2,
+          1604.5,
+          false,
+          false,
+          false
+        ],
+        [
+          3,
+          1922.5,
+          false,
+          false,
+          false
+        ],
+        [
+          4,
+          2263.5,
+          true,
+          true,
+          false
+        ],
+        [
+          5,
+          2607.3,
+          true,
+          false,
+          false
+        ],
+        [
+          6,
+          4159.1,
+          true,
+          false,
+          false
+        ]
+      ],
+      "entry": 2263.5,
+      "ended": 3517.5,
+      "review": [
+        4124.3,
+        "어느 팀에 평균 실점이 가장",
+        "어느 팀에 평균 실점이 가장 찌 알려줘.",
+        false,
+        false
+      ],
+      "candidate": [
+        4125.5,
+        "어느 팀에 평균 실점이 가장"
+      ],
+      "final": 4143.3,
+      "passed": false,
+      "checked": 4159.1,
+      "source": "app 어느 팀에 평균 실점이 가장\ntext 팀 = \"\"\nnum 실점 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(팀))>0 && len(trim(팀))<=40 && abs(실점)<=1000000000 => _records = append(_records,[trim(팀),실점])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"팀\",\"기록 수\",\"실점 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(팀))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+    }
+  ]
+}

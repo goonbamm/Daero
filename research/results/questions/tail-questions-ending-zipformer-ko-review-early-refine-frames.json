@@ -1,0 +1,567 @@
+{
+  "input": "14819692aa7d62fcc1ae792ce5c9f86d2b91331da70134f5adde1b41abd6e2e4",
+  "states": [
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 시대에 평균이 제일 높아\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "수량"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 서점에 평균 채값이\ntext 서점 = \"\"\nnum 채값 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(서점))>0 && len(trim(서점))<=40 && abs(채값)<=1000000000 => _records = append(_records,[trim(서점),채값])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"서점\",\"기록 수\",\"채값 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(서점))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "채값"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 서점에 평균 채값이 가장 낮\ntext 서점 = \"\"\nnum 채값 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(서점))>0 && len(trim(서점))<=40 && abs(채값)<=1000000000 => _records = append(_records,[trim(서점),채값])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"서점\",\"기록 수\",\"채값 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(서점))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "채값"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 서점에 평균 채값이 가장 낮을\ntext 서점 = \"\"\nnum 채값 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(서점))>0 && len(trim(서점))<=40 && abs(채값)<=1000000000 => _records = append(_records,[trim(서점),채값])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"서점\",\"기록 수\",\"채값 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(서점))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "채값"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 서점에 평균 채값이 가장 낮을까\ntext 서점 = \"\"\nnum 채값 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(서점))>0 && len(trim(서점))<=40 && abs(채값)<=1000000000 => _records = append(_records,[trim(서점),채값])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"서점\",\"기록 수\",\"채값 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(서점))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "채값"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어떤 선수에 평균 비 거리가\ntext 선수 = \"\"\nnum 비_거리 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(선수))>0 && len(trim(선수))<=40 && abs(비_거리)<=1000000000 => _records = append(_records,[trim(선수),비_거리])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"선수\",\"기록 수\",\"비 거리 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(선수))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "비_거리"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어떤 선수에 평균 비 거리가 가장\ntext 선수 = \"\"\nnum 비_거리 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(선수))>0 && len(trim(선수))<=40 && abs(비_거리)<=1000000000 => _records = append(_records,[trim(선수),비_거리])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"선수\",\"기록 수\",\"비 거리 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(선수))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "비_거리"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어떤 선수에 평균 비 거리가 가장 긴 진지 궁금해\nnum 측정값 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 => entries = append(entries,측정값)\nshow 최근 = len(samples)>0 ? samples[-1] : \"—\"\nshow 처음과 차이 = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow 최소 = len(samples)>0 ? min(samples) : \"—\"\nshow 최대 = len(samples)>0 ? max(samples) : \"—\"\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "측정값"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 빵집에 평균 주문 금액이\ntext 빵집 = \"\"\nnum 주문_금액 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(빵집))>0 && len(trim(빵집))<=40 && abs(주문_금액)<=1000000000 => _records = append(_records,[trim(빵집),주문_금액])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"빵집\",\"기록 수\",\"주문 금액 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(빵집))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "주문_금액"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 빵집에 평균 주문 금액이 제일\ntext 빵집 = \"\"\nnum 주문_금액 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(빵집))>0 && len(trim(빵집))<=40 && abs(주문_금액)<=1000000000 => _records = append(_records,[trim(빵집),주문_금액])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"빵집\",\"기록 수\",\"주문 금액 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(빵집))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "주문_금액"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 빵집에 평균 주문 금액이 제일 클까\nnum 금액_원 = 1000\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 금액_원>0 => entries = append(entries,금액_원)\nshow 합계 · 원 = total\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "금액_원"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 교실에 평균습도가\ntext 교실 = \"\"\nnum 습도 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(교실))>0 && len(trim(교실))<=40 && abs(습도)<=1000000000 => _records = append(_records,[trim(교실),습도])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"교실\",\"기록 수\",\"습도 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(교실))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "습도"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 교실에 평균습도가 가장 낮\ntext 교실 = \"\"\nnum 습도 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(교실))>0 && len(trim(교실))<=40 && abs(습도)<=1000000000 => _records = append(_records,[trim(교실),습도])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"교실\",\"기록 수\",\"습도 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(교실))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "습도"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 교실에 평균습도가 가장 낮아\ntext 교실 = \"\"\nnum 습도 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(교실))>0 && len(trim(교실))<=40 && abs(습도)<=1000000000 => _records = append(_records,[trim(교실),습도])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"교실\",\"기록 수\",\"습도 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(교실))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "습도"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 조의 평균 제관이\ntext 조 = \"\"\nnum 제관 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(조))>0 && len(trim(조))<=40 && abs(제관)<=1000000000 => _records = append(_records,[trim(조),제관])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"조\",\"기록 수\",\"제관 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(조))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "제관"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 조의 평균 제관이 제일 짧\ntext 조 = \"\"\nnum 제관 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(조))>0 && len(trim(조))<=40 && abs(제관)<=1000000000 => _records = append(_records,[trim(조),제관])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"조\",\"기록 수\",\"제관 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(조))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "제관"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 조의 평균 제관이 제일 짧을\ntext 조 = \"\"\nnum 제관 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(조))>0 && len(trim(조))<=40 && abs(제관)<=1000000000 => _records = append(_records,[trim(조),제관])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"조\",\"기록 수\",\"제관 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(조))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "제관"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 조의 평균 제관이 제일 짧을까\ntext 조 = \"\"\nnum 제관 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(조))>0 && len(trim(조))<=40 && abs(제관)<=1000000000 => _records = append(_records,[trim(조),제관])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"조\",\"기록 수\",\"제관 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(조))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "제관"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 숙소에 평균만족도가\ntext 숙소 = \"\"\nnum 만족도 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(숙소))>0 && len(trim(숙소))<=40 && abs(만족도)<=1000000000 => _records = append(_records,[trim(숙소),만족도])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"숙소\",\"기록 수\",\"만족도 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(숙소))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "만족도"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 숙소에 평균만족도가 가장\ntext 숙소 = \"\"\nnum 만족도 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(숙소))>0 && len(trim(숙소))<=40 && abs(만족도)<=1000000000 => _records = append(_records,[trim(숙소),만족도])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"숙소\",\"기록 수\",\"만족도 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(숙소))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "만족도"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 숙소에 평균만족도가 가장 높은지\ntext 숙소 = \"\"\nnum 만족도 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(숙소))>0 && len(trim(숙소))<=40 && abs(만족도)<=1000000000 => _records = append(_records,[trim(숙소),만족도])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,true)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"숙소\",\"기록 수\",\"만족도 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(숙소))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "만족도"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 숙소에 평균만족도가 가장 높은지 알고\ntext 숙소 = \"\"\nnum 만족도 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(숙소))>0 && len(trim(숙소))<=40 && abs(만족도)<=1000000000 => _records = append(_records,[trim(숙소),만족도])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,true)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"숙소\",\"기록 수\",\"만족도 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(숙소))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "만족도"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 숙소에 평균만족도가 가장 높은지 알고 싶어\ntext 숙소 = \"\"\nnum 만족도 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(숙소))>0 && len(trim(숙소))<=40 && abs(만족도)<=1000000000 => _records = append(_records,[trim(숙소),만족도])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,true)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"숙소\",\"기록 수\",\"만족도 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(숙소))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "만족도"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어떤 숲에 평균 남은 높이 제일 높아\ntext 숲 = \"\"\nnum 남은_높 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(숲))>0 && len(trim(숲))<=40 && abs(남은_높)<=1000000000 => _records = append(_records,[trim(숲),남은_높])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,true)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"숲\",\"기록 수\",\"남은 높 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(숲))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "남은_높"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 우선의 평균 지연시간이\ntext 우선 = \"\"\nnum 지연시간 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(우선))>0 && len(trim(우선))<=40 && abs(지연시간)<=1000000000 => _records = append(_records,[trim(우선),지연시간])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"우선\",\"기록 수\",\"지연시간 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(우선))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "지연시간"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 가장\nnum 측정값 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 => entries = append(entries,측정값)\nshow 최근 = len(samples)>0 ? samples[-1] : \"—\"\nshow 처음과 차이 = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow 최소 = len(samples)>0 ? min(samples) : \"—\"\nshow 최대 = len(samples)>0 ? max(samples) : \"—\"\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "측정값"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 가장 짧아\nnum 측정값 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 => entries = append(entries,측정값)\nshow 최근 = len(samples)>0 ? samples[-1] : \"—\"\nshow 처음과 차이 = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow 최소 = len(samples)>0 ? min(samples) : \"—\"\nshow 최대 = len(samples)>0 ? max(samples) : \"—\"\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "측정값"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 수영장에 평균\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "수량"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 수영장에 평균 수\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "수량"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 수영장에 평균 수원이\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "수량"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 수영장에 평균 수원이 제일\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "수량"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 수영장에 평균 수원이 제일 낮을\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "수량"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 수영장에 평균 수원이 제일 낮을까\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "수량"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어떤 보호소에 평균 재료 기간이\ntext 보호소 = \"\"\nnum 재료_기간 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(보호소))>0 && len(trim(보호소))<=40 && abs(재료_기간)<=1000000000 => _records = append(_records,[trim(보호소),재료_기간])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"보호소\",\"기록 수\",\"재료 기간 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(보호소))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "재료_기간"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어떤 보호소에 평균 재료 기간이 제일\ntext 보호소 = \"\"\nnum 재료_기간 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(보호소))>0 && len(trim(보호소))<=40 && abs(재료_기간)<=1000000000 => _records = append(_records,[trim(보호소),재료_기간])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"보호소\",\"기록 수\",\"재료 기간 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(보호소))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "재료_기간"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어떤 보호소에 평균 재료 기간이 제일 긴지 알려줘\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "수량"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 창고의 평균적음이\ntext 창고 = \"\"\nnum 적음 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(창고))>0 && len(trim(창고))<=40 && abs(적음)<=1000000000 => _records = append(_records,[trim(창고),적음])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _sorted = orderBy(_stats,2,false)\nshow 가장 낮은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 높은 그룹 = len(_sorted)>0 ? map(filter(_sorted,it[2]==_sorted[-1][2]),join(slice(it,0,1),\" / \")) : \"—\"\ntable 그룹별 결과 = [\"창고\",\"기록 수\",\"적음 평균\"], _stats\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(창고))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "적음"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 창고의 평균적음이 가장 적\ntext 창고 = \"\"\nnum 적음 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(창고))>0 && len(trim(창고))<=40 && abs(적음)<=1000000000 => _records = append(_records,[trim(창고),적음])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"창고\",\"기록 수\",\"적음 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(창고))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "적음"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어느 창고의 평균적음이 가장 적을까\ntext 창고 = \"\"\nnum 적음 = 1\nstate _records = []\nbutton 기록 if len(_records)<100 && len(trim(창고))>0 && len(trim(창고))<=40 && abs(적음)<=1000000000 => _records = append(_records,[trim(창고),적음])\nlet _groups = groupBy(_records,1)\nlet _stats = map(_groups,[it[0][0],len(it),mean(map(it,it[1]))])\nlet _ranked = orderBy(_stats,2,false)\nshow 해당 그룹 = len(_ranked)>0 ? map(filter(_ranked,it[2]==_ranked[0][2]),join(slice(it,0,1),\" / \")) : \"—\"\nshow 가장 낮은 값 = len(_ranked)>0 ? _ranked[0][2] : \"—\"\ntable 그룹별 결과 = [\"창고\",\"기록 수\",\"적음 평균\"], _ranked\nalert len(_records)>=100 => \"기록이 100개입니다. 하나를 지우고 추가하세요.\"\nalert len(trim(창고))>40 => \"이름은 40자까지 입력하세요.\"\nlist 기록 · 누르면 삭제 = _records => _records = remove(_records,i)"
+        }
+      ],
+      "examples": [
+        "적음"
+      ]
+    }
+  ],
+  "rows": [
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      0
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      1,
+      2,
+      3,
+      4,
+      4
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      5,
+      6,
+      -1,
+      -1,
+      -1,
+      7
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      8,
+      9,
+      -1,
+      -1,
+      10
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      11,
+      12,
+      13,
+      13
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      14,
+      15,
+      16,
+      17,
+      -1,
+      17
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      18,
+      19,
+      20,
+      21,
+      22,
+      22,
+      22
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      23
+    ],
+    [
+      24,
+      25,
+      26,
+      26
+    ],
+    [
+      -1,
+      -1,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      32
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      33,
+      34,
+      -1,
+      -1,
+      -1,
+      35
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      36,
+      37,
+      38,
+      38
+    ]
+  ]
+}

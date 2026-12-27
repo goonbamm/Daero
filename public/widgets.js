@@ -1,4 +1,5 @@
 import { programView } from './program-view.js'
+import { observationBody } from './question-review.js'
 import { icon } from './icons.js'
 import { valid, proposalFor } from './schema.js'
 import { parseFormula } from './formula.js'
@@ -463,12 +464,8 @@ export function createRenderer(surface, { language } = {}) {
   // the two projections of the exact same observations share one draft.
   // A change in the key, data, action or aggregation must never share it.
   function draftKey(program, proposal) {
-    const body = program.source.slice(program.source.indexOf('\n'))
-    if (!proposal.features?.includes('groupBy')) return body
-    return body
-      .split('\n')
-      .filter((s) => !/^(?:let _(?:ranked|sorted) |show |table )/.test(s))
-      .join('\n')
+    if (proposal.features?.includes('groupBy')) return observationBody(program.source)
+    return program.source.slice(program.source.indexOf('\n'))
   }
   const branches = new Map()
   let activeTurn

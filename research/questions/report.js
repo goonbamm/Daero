@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { jsonl, hash } from '../generation/score.js'
 import { programStream } from '../../program-model.js'
-import { createMachine } from '../../public/index.js'
+import { createMachine, plan } from '../../public/index.js'
 import { verify, fromVM } from './probe.js'
 import { observeVM } from './entry.js'
 import { distribution, spoken, entries, end, entryTime } from '../goals/statistics.js'
@@ -18,6 +18,7 @@ const pilot = await jsonl(file('pilot.jsonl'))
 const challenge = await jsonl(file('challenge.jsonl'))
 const more = await jsonl(file('more.jsonl'))
 const order = await jsonl(file('order.jsonl'))
+const ending = await jsonl(file('ending.jsonl'))
 const oldPlanner = '3422dd1c94727d5051cf669826c4ad5b71dbb82a611c9caaacb29c0358e2237c'
 const check = (task, source) => !!source && verify(task, fromVM(createMachine(source)))
 const [meta, ...full] = await jsonl(file(data('pilot-model.jsonl')))
@@ -162,19 +163,28 @@ function opportunity(task, row, frames) {
 }
 
 const paired = []
-for (const before of [true, false]) {
-  const name = (before ? 'before-' : '') + voice.replace('challenge', 'order')
+const orderRuns = [
+  ['before-', 'order'],
+  ['', 'order'],
+  ['tail-', 'order'],
+  ['', 'ending'],
+  ['tail-', 'ending'],
+]
+for (const [prefix, cohort] of orderRuns) {
+  const tasks = cohort === 'order' ? order : ending
+  const before = prefix === 'before-'
+  const name = prefix + voice.replace('challenge', cohort)
   const raw = await input(data(name + '.json'))
   const { suite, questions, slots, planner, logs } = JSON.parse(raw)
   assert.equal(suite, name)
-  assert.equal(questions, 'order')
+  assert.equal(questions, cohort)
   assert.equal(slots, await digest('../../public/slot-weights.js'))
   assert.equal(planner, before ? oldPlanner : await digest('../../public/questions.js'))
   const frozen = JSON.parse(await input(data(name + '-frames.json')))
   assert.equal(frozen.input, hash(raw))
   assert.deepEqual(
     logs.map((r) => [r.id, r.speaker]),
-    order.map((r) => [r.id, r.speaker])
+    tasks.map((r) => [r.id, r.speaker])
   )
   let archived = 0,
     current = 0
@@ -182,9 +192,13 @@ for (const before of [true, false]) {
     const frames = replayFrames(r, i, frozen)
     assert.ok(r.ended > 0 && r.duration > 0 && r.final === r.events.at(-1)[0])
     assert.equal(frames.length, r.events.length)
-    checkOrder(order[i], r, frames)
-    if (opportunity(order[i], r, frames)) archived++
-    if (opportunity(order[i], r, timeline(r))) current++
+    checkOrder(tasks[i], r, frames)
+    if (opportunity(tasks[i], r, frames)) archived++
+    if (opportunity(tasks[i], r, timeline(r))) current++
+    if (r.tails != null) {
+      assert.equal(prefix, 'tail-')
+      assert.ok(Number.isInteger(r.tails) && r.tails >= 1 && r.tails <= 32)
+    }
   }
   const passed = logs.filter((r) => r.passed)
   const event = (r) => r.events[r.actions.find(([, time]) => time === r.finished)[0]][0]
@@ -195,8 +209,13 @@ for (const before of [true, false]) {
     JSON.stringify({
       entry: entries(logs),
       rank: spoken(logs),
-      cafe: entries(logs.slice(0, 4)),
-      other: entries(logs.slice(4)),
+      ...(cohort === 'order'
+        ? {
+            cafe: entries(logs.slice(0, 4)),
+            other: entries(logs.slice(4)),
+          }
+        : {}),
+      proposed: logs.filter((r) => r.tails).length,
       opportunities: { archived, current },
       rankEvent: lead,
       afterEvent: apply,
@@ -212,3 +231,25 @@ for (const [index, a] of paired[0].entries()) {
     diffs.push(entryTime(a) - entryTime(b))
 }
 console.log('entry gain on paired rank passes', JSON.stringify(distribution(diffs)))
+for (const [index, tasks] of [
+  [1, order],
+  [3, ending],
+]) {
+  const matched = []
+  let text = 0
+  for (const [i, task] of tasks.entries()) {
+    const a = paired[index][i]
+    const b = paired[index + 1][i]
+    assert.equal(a.duration, b.duration)
+    if (a.passed && b.passed) matched.push(a.finished - end(a) - (b.finished - end(b)))
+    const source = plan(task.request)?.[0]?.source
+    if (observeVM(task, source && createMachine(source)).ranked) text++
+  }
+  console.log(
+    orderRuns[index][1],
+    'text passes with current planner',
+    text,
+    'paired rank gain',
+    JSON.stringify(distribution(matched))
+  )
+}

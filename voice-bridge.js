@@ -12,11 +12,13 @@ export async function startSpeech({
   refine,
   review,
   early = false,
+  tail = false,
   language = 'ko',
   python = 'python3',
   zipformer = false,
 }) {
   if (early && (!review || !zipformer)) throw new TypeError('Expected both Zipformer models')
+  if (tail && (!zipformer || language !== 'ko')) throw new TypeError('Expected Korean Zipformer')
   if (!model || !['ko', 'en'].includes(language))
     throw new TypeError('Expected a speech model and language')
   const script = fileURLToPath(new URL('./examples/voice/server.py', import.meta.url))
@@ -35,6 +37,7 @@ export async function startSpeech({
       ...(refine ? ['--refine', refine] : []),
       ...(review ? ['--review', review] : []),
       ...(early ? ['--early'] : []),
+      ...(tail ? ['--tail'] : []),
     ],
     {
       stdio: ['ignore', 'pipe', 'inherit'],
@@ -46,7 +49,7 @@ export async function startSpeech({
     output.close()
     child.kill()
   }
-  const voice = { language, refine: Boolean(refine), review: Boolean(review), close, port: 0 }
+  const voice = { language, refine: Boolean(refine), review: Boolean(review), tail, close, port: 0 }
   const abort = new AbortController()
   const timeout = setTimeout(() => abort.abort(), 90_000)
   try {

@@ -19,14 +19,14 @@ try {
   const sets = await page.evaluate(() => JSON.parse(document.querySelector('#data').textContent))
   assert.deepEqual(
     sets.map((s) => s.cases.length),
-    [24, 16, 16, 16, 16, 20, 24, 24, 20, 20, 20, 12, 20, 20, 10, 10, 10, 16, 8, 12, 12]
+    [24, 16, 16, 16, 16, 20, 24, 24, 20, 20, 20, 12, 20, 20, 10, 10, 10, 16, 8, 12, 12, 12, 12, 12]
   )
   async function chooseSet(i) {
     const button = page.locator('#sets button').nth(i)
     if (!(await button.isVisible()))
       await page
         .locator('#families button')
-        .nth(sets[i].questions === 'order' ? 3 : sets[i].questions ? 2 : sets[i].speech ? 0 : 1)
+        .nth(sets[i].summary.entries ? 3 : sets[i].questions ? 2 : sets[i].speech ? 0 : 1)
         .click()
     await button.click()
   }
@@ -120,6 +120,23 @@ try {
   assert.match(await page.locator('#view table').textContent(), /First.*24/)
   await page.click('#compare')
   assert.equal(await page.locator('#sets button').nth(19).getAttribute('aria-pressed'), 'true')
+  await chooseSet(21)
+  await page.locator('#cases button').first().click()
+  await page.click('#entry')
+  await page.locator('#view input').nth(0).fill('Pine')
+  await page.locator('#view input').nth(1).fill('19')
+  await page.locator('#view .pg-actions button').first().click()
+  await page.click('#end')
+  assert.equal(await page.textContent('#badge'), '동작 검사 통과')
+  assert.match(await page.locator('#view table').textContent(), /Pine.*19/)
+  await page.click('#final')
+  assert.match(await page.locator('#view table').textContent(), /Pine.*19/)
+  await page.click('#compare')
+  assert.equal(await page.locator('#sets button').nth(20).getAttribute('aria-pressed'), 'true')
+  await chooseSet(23)
+  assert.match(await page.textContent('#stats'), /끝소리 후보/)
+  await page.click('#compare')
+  assert.equal(await page.locator('#sets button').nth(22).getAttribute('aria-pressed'), 'true')
   for (const width of [320, 390, 768, 890, 1366]) {
     await page.setViewportSize({ width, height: 870 })
     for (const i of sets.keys()) {
