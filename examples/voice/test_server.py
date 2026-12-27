@@ -8,7 +8,7 @@ from aiohttp import WSServerHandshakeError, WSMsgType
 from aiohttp.test_utils import AioHTTPTestCase
 
 from server import BLOCK, create_app
-from zipformer import Endpoint, files
+from zipformer import Endpoint, Stream, files
 
 
 class Fake:
@@ -204,6 +204,24 @@ class ModelFilesTest(TestCase):
     def test_ambient_noise_grace_is_bounded(self):
         gate = Endpoint()
         for _ in range(8):
+            self.assertFalse(gate.confirm(True, True))
+        self.assertTrue(gate.confirm(True, True))
+
+    def test_stream_waits_through_short_pause_and_releases_at_a_true_end(self):
+        class Model:
+            def create_stream(self):
+                return None
+        gate = Stream(Model()).endpoint
+        for _ in range(4):
+            self.assertFalse(gate.confirm(True, False))
+        for _ in range(8):
+            self.assertFalse(gate.confirm(True, True))
+        self.assertFalse(gate.confirm(False, True))
+        for _ in range(9):
+            self.assertFalse(gate.confirm(False, False))
+        self.assertTrue(gate.confirm(True, False))
+        # The gate resets, and cannot keep the microphone on indefinitely.
+        for _ in range(15):
             self.assertFalse(gate.confirm(True, True))
         self.assertTrue(gate.confirm(True, True))
 

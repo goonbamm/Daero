@@ -47,16 +47,18 @@ def reviewer(directory: Path):
 
 class Endpoint:
     """The model's boundary can lag behind the latest audio. Hold a
-    boundary that coincides with renewed speech for up to 640 ms. The cap
-    prevents background noise alone from indefinitely keeping the mic on."""
+    boundary that coincides with renewed speech. The cap prevents
+    background noise alone from indefinitely keeping the mic on.
+    Units are 80 ms microphone blocks."""
 
-    def __init__(self):
+    def __init__(self, min_silence=4, cap=9):
+        self.min_silence, self.cap = min_silence, cap
         self.quiet = self.wait = 0
 
     def confirm(self, boundary, speech):
         self.quiet = 0 if speech else self.quiet + 1
         self.wait = self.wait + 1 if boundary else 0
-        if boundary and (self.quiet >= 4 or self.wait >= 9):
+        if boundary and (self.quiet >= self.min_silence or self.wait >= self.cap):
             self.quiet = self.wait = 0
             return True
         return False
@@ -66,7 +68,9 @@ class Stream:
     def __init__(self, model):
         self.model = model
         self.stream = model.create_stream()
-        self.endpoint = Endpoint()
+        # A short pause can align with a stale boundary. An ordinary end
+        # already contains enough silence to pass on the first flag.
+        self.endpoint = Endpoint(min_silence=10, cap=16)
 
     def decode(self, block):
         import numpy as np

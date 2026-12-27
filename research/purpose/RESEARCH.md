@@ -34,3 +34,20 @@ python research/purpose/retrieval.py --mini /models/mini --e5 /models/e5
 - Jung 외, [Hiding Tool Latency in On-Device Cascaded Voice Agent through Speculative Execution](https://arxiv.org/abs/2610.07641). 부분 음성 인식에서 미리 시작한 작업과 확인 단계의 역할을 다룬다. Daero가 미리 실행하는 범위는 사용자가 브라우저 안에서 되돌릴 수 있는 앱이다. 별도 도구 호출이나 외부 쓰기를 포함하지 않는다.
 
 세 논문의 다른 장비, 모델, 평가 과제에서 나온 수치를 이 저장소의 지연 시간에 대입하지 않았다.
+
+## A pause inside a sentence
+
+The [initial development run](../results/purpose/dev-a.json) at `a0c3a46` finished the scripted actions in time for 70/81 at 250 ms and 77/81 at two seconds. In d16 a 5.385 s utterance was cut at about 2.14 s. To separate decoder boundaries from browser scheduling, [segments.py](segments.py) varies the leading silence before the same waveform in a tight loop. It holds the Zipformer predictions fixed for each placement. Count a cut even one sample before the trimmed waveform end. There is no browser or wall-clock inference measurement here.
+
+| Minimum quiet blocks | Consecutive flags to force a stop | Early cuts on [81 × 5 placements](../results/purpose/segments.json) | Early cuts on [d16 × 81 placements](../results/purpose/sweep.json) |
+| ---: | ---: | ---: | ---: |
+| 4 | 9 | 1 | 4 |
+| 6 | 9 | 1 | 2 |
+| 8 | 9 | 1 | 2 |
+| 8 | 12 | 0 | 2 |
+| 10 | 16 | 0 | 0 |
+| 12 | 24 | 0 | 0 |
+
+The first probe added 0, 16, 32, 48 and 64 ms to each file. Its one cut was 35.9 ms early on d12. A finer sweep of d16 with 0 through 640 ms in steps of 8 ms revealed cuts 3.33–3.39 seconds early at 24, 40, 80 and 120 ms. The d16 rows overlap the first probe, so keep the counts separate. The smallest tested setting with no early cut across both probes was ten recent quiet blocks or sixteen consecutive endpoint flags. The live stream now uses it. An explicit stop still flushes immediately. With steady noise the cap can add up to 560 ms compared to the former cap.
+
+On the 405 placements this changed ten boundaries. Median and nearest-rank p95 boundary times from speech end remained 1,655.6 and 1,876.7 ms. Those times describe when capture stops. A user can edit the speculative program much earlier. Repeat the first probe with `python3 research/purpose/segments.py --stream "$MODELS/zip-stream" --audio "$DEV_AUDIO"` and the second with the same command plus `--sweep d16`.
