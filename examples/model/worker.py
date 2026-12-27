@@ -1,8 +1,11 @@
 """Private, single-model worker. Only its parent process speaks this protocol."""
 import json
 import os
+from queue import SimpleQueue
+import re
 import sys
 from pathlib import Path
+from threading import Event, Thread
 import time
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
@@ -23,17 +26,91 @@ def grammar_text(brief=False):
     return rules
 
 
-def engine(path, threads, system, guided=False, brief=False):
-    llm = Llama(model_path=path, n_threads=threads, n_threads_batch=threads,
-                n_ctx=2048 if guided else 4096, n_gpu_layers=0, verbose=False, seed=23)
+def prompt_tokens(llm, system):
     prefix = ("<|im_start|>system\n" + system +
               "<|im_end|>\n<|im_start|>user\n")
-    tokens = llm.tokenize(prefix.encode(), special=True)
-    llm.eval(tokens)
+    return llm.tokenize(prefix.encode(), special=True)
+
+
+def engine(path, threads, system, guided=False, brief=False, fast=False, *,
+           cache=None, dual=False, gpu_layers=0):
+    if gpu_layers < -1 or gpu_layers > 1024:
+        raise ValueError("Invalid GPU layer count")
+    if gpu_layers:
+        from llama_cpp import llama_supports_gpu_offload
+        if not llama_supports_gpu_offload():
+            raise ValueError("Install a GPU-enabled build of llama-cpp-python")
+    llm = Llama(model_path=path, n_threads=threads, n_threads_batch=threads,
+                n_ctx=2048 if guided else 4096, n_gpu_layers=gpu_layers, verbose=False, seed=23)
+    tokens = prompt_tokens(llm, system)
+    rewind = fast and llm.metadata.get("general.architecture") == "qwen3"
+    if cache:
+        from prefix import Prefix
+        if not rewind or gpu_layers:
+            raise ValueError("The optional prefix cache supports CPU Qwen3 only")
+        cache.primary = Prefix.build(llm, tokens, cache, keep=dual)
+    else:
+        llm.eval(tokens)
     grammar = None
     if guided:
         grammar = LlamaGrammar.from_string(grammar_text(brief), verbose=False)
-    return llm, tokens, llm.save_state(), grammar
+    # A full-attention Qwen3 can discard a suffix directly on its next
+    # eval. Keep a snapshot for recurrent KV implementations and legacy runs.
+    return llm, tokens, None if rewind else llm.save_state(), grammar
+
+
+class Prompts:
+    """One model, two fixed prefixes. Never snapshot user tokens."""
+
+    def __init__(self, model, formulas, cache=None):
+        self.active = False
+        self.runners = {False: model}
+        self.snapshots = {}
+        if not formulas:
+            return
+        llm, _, saved, _ = model
+        self.snapshots[False] = cache.primary if cache else (
+            saved if saved is not None else llm.save_state())
+        secondary = prompt_tokens(llm, (HERE / "expression.txt").read_text().strip())
+        rule = LlamaGrammar.from_string((HERE / "expression.gbnf").read_text(), verbose=False)
+        llm.reset()
+        if cache:
+            from prefix import Prefix
+            self.snapshots[True] = Prefix.build(llm, secondary, cache, keep=True)
+        else:
+            llm.eval(secondary)
+            self.snapshots[True] = llm.save_state()
+        self.active = True
+        self.runners[True] = (llm, secondary, None if saved is None else self.snapshots[True], rule)
+
+    def select(self, formula):
+        runner = self.runners[formula]
+        if self.active != formula:
+            # Other architectures always restore in prepare/decode. Only a
+            # fast-rewind model needs an explicit restore on a mode switch.
+            if runner[2] is None:
+                snapshot = self.snapshots[formula]
+                if hasattr(snapshot, "install"):
+                    if not snapshot.install(runner[0]):
+                        runner[0].reset()
+                        runner[0].eval(runner[1])
+                else:
+                    runner[0].load_state(snapshot)
+            self.active = formula
+        return runner
+
+
+def restore(model):
+    llm, prefix, state, _ = model
+    if state is not None:
+        llm.load_state(state)
+    else:
+        # Only retain the constant prefix. create_completion's suffix
+        # evaluation trims the KV memory and refreshes the logits.
+        if llm.n_tokens < len(prefix):
+            llm.reset()
+            llm.eval(prefix)
+        llm.n_tokens = len(prefix)
 
 
 def prepare(model, partial):
@@ -42,35 +119,54 @@ def prepare(model, partial):
     tokens = llm.tokenize(partial.encode(), add_bos=False, special=False)
     if not tokens or len(tokens) > 80:
         return None
-    llm.load_state(state)
+    restore(model)
     llm.eval(tokens)
     return tokens
 
 
-def decode(model, request, prepared=None):
+def over_limit(line):
+    # More than sixteen assignments cannot be accepted by the VM. Look only
+    # at unquoted action separators, even in an unfinished string.
+    if "=>" not in line or line.count(";") < 16:
+        return False
+    unquoted = re.sub(r'"(?:\\.|[^"\\])*(?:"|$)', '""', line)
+    return len(unquoted.partition("=>")[2].rstrip().rstrip(";").split(";")) > 16
+
+
+def decode(model, request, prepared=None, cancelled=None, *, formula=False, primer=b""):
     llm, prefix, state, grammar = model
     # User text cannot inject chat control tokens.
     text = llm.tokenize(request.encode(), add_bos=False, special=False)
     if not prepared or text[:len(prepared)] != prepared:
-        llm.load_state(state)
+        restore(model)
     # create_completion also checks the full token prefix. The suffix
     # below refreshes logits, even on a perfect transcript match.
     template = llm.metadata.get("tokenizer.chat_template", "")
     ending = b"<|im_end|>\n<|im_start|>assistant\n"
     if "enable_thinking" in template:
         ending += b"<think>\n\n</think>\n\n"
-    suffix = llm.tokenize(ending, add_bos=False, special=True)
-    if len(prefix) + len(text) + len(suffix) + 320 > llm.n_ctx():
+    suffix = llm.tokenize(ending + primer, add_bos=False, special=True)
+    limit = 48 if formula else 320
+    if len(prefix) + len(text) + len(suffix) + limit > llm.n_ctx():
         raise ValueError("Request too long")
     segments = []
+    line = ""
     for event in llm.create_completion(
-        prompt=prefix + text + suffix, stream=True, max_tokens=320,
+        prompt=prefix + text + suffix, stream=True, max_tokens=limit,
         temperature=0, repeat_penalty=1.04, seed=23, grammar=grammar, stop=["<|im_end|>"],
     ):
+        if cancelled is not None and cancelled.is_set():
+            raise ValueError("Cancelled")
         choice = event["choices"][0]
         if choice["text"]:
             segments.append(choice["text"])
+            parts = (line + choice["text"]).split("\n")
+            line = parts[-1]
+            if any(over_limit(part) for part in parts):
+                raise ValueError("Too many actions")
             yield choice["text"]
+            if formula and "\n" in choice["text"]:
+                return
             if len(segments) >= 28:
                 tail = "".join(segments[-28:])
                 if len(tail) >= 24 and tail[-12:] == tail[-24:-12]:
@@ -87,24 +183,67 @@ def decode(model, request, prepared=None):
     raise ValueError("Missing stop")
 
 
+def commands(jobs):
+    """Read cancellation even while the inference loop is decoding.
+
+    Only the private parent process can send jobs. Bytes on stdout always
+    belong to the oldest job until its terminal message has been emitted.
+    """
+    last, flag = None, None
+    try:
+        for row in sys.stdin:
+            job = json.loads(row)
+            if "cancel" in job:
+                if flag is not None and last == job["cancel"]:
+                    flag.set()
+                continue
+            last, flag = job.get("id"), Event()
+            jobs.put((job, flag))
+    finally:
+        jobs.put(None)
+
+
 def main():
     start = time.monotonic()
     init = json.loads(sys.stdin.readline())
     guided = init.get("guided", False)
     brief = init.get("brief", False)
-    system = (HERE / ("brief.txt" if brief else "compact.txt")).read_text().strip() if guided else init["system"]
-    model = engine(sys.argv[1], int(sys.argv[2]), system, guided, brief)
-    send(ready=True, cached=len(model[1]), setupMs=round((time.monotonic() - start) * 1000))
+    name = "brief" if brief else "designer" if init.get("designer") else "compact"
+    formulas = guided and not brief and init.get("formulas", False)
+    system = (HERE / (name + ".txt")).read_text().strip() if guided else init["system"]
+    cache_dir = os.environ.get("GENLET_PREFIX_CACHE")
+    cache = None
+    if cache_dir:
+        from prefix import Cache
+        from llama_cpp import __version__
+        cache = Cache(cache_dir, sys.argv[1], int(sys.argv[2]), __version__)
+    layers = int(os.environ.get("GENLET_GPU_LAYERS", "0"))
+    model = engine(sys.argv[1], int(sys.argv[2]), system, guided, brief, fast=True,
+                   cache=cache, dual=formulas, gpu_layers=layers)
+    prompts = Prompts(model, formulas, cache)
+    send(ready=True, cached=len(model[1]), formulaCached=len(prompts.runners[True][1]) if formulas else 0,
+         restored=cache.hits if cache else 0, reusedModelId=bool(cache and cache.reused_id),
+         gpuLayers=layers,
+         setupMs=round((time.monotonic() - start) * 1000))
+    jobs = SimpleQueue()
+    Thread(target=commands, args=(jobs,)).start()
     staged = None
-    for row in sys.stdin:
+    while (item := jobs.get()) is not None:
+        job, cancelled = item
         previous, staged = staged, None
         try:
-            job = json.loads(row)
+            if cancelled.is_set():
+                raise ValueError("Cancelled")
+            formula = bool(formulas and job.get("formula"))
+            runner = prompts.select(formula)
             if "prepare" in job:
-                staged = prepare(model, job["prepare"])
-                send(prepared=bool(staged))
+                tokens = prepare(runner, job["prepare"])
+                staged = (formula, tokens) if tokens else None
+                send(prepared=bool(tokens))
                 continue
-            for token in decode(model, job["text"], previous if job.get("reuse") else None):
+            reuse = previous and previous[0] == formula and job.get("reuse")
+            for token in decode(runner, job["text"], previous[1] if reuse else None,
+                                cancelled, formula=formula):
                 send(token=token)
             send(done=True)
         except (RuntimeError, ValueError, TypeError, KeyError):

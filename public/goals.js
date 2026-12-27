@@ -1,0 +1,232 @@
+import { predict } from './intent.js'
+import { quantities, titleOf } from './ground.js'
+import { capacities, equationsFor, connect } from './equations.js'
+import { series, collection, cells, binaryLog } from './records.js'
+import { effects } from './effects.js'
+import { roles, measure } from './measures.js'
+import { unitFacts } from './units.js'
+import { isProgram } from './program.js'
+
+// Leave code, explicit unsupported instructions and effects out of the
+// statistical path. The VM itself never has device or network capabilities.
+const exclude =
+  /[=<>{}\x00-\x1f]|https?:|(?:앱|버튼|메뉴|기록|항목)을?\s*(?:지워|삭제)|슬라이더|필요\s*없|하지\s*마|알림|알람|메시지|문자\s*보내|전송|전화|송금|계좌|연동|날씨|실시간|자동으로\s*(?:가져|찾아|받아|보내)|\b(?:gps|alarm|remind|notify|send (?:a |an )?(?:text|message|email|payment|money)|transfer (?:money|cash)|checking account|savings account|credit score|weather|email|online|fetch|connect|live data|integrate|upload|download|text me|do not create|don't make|javascript|html|slider)\b/i
+
+// Keep confident local features from different clauses. Scores are margins,
+// never presented as calibrated probabilities.
+function infer(text) {
+  if (/당\s*|\b(?:per|for each|to the)\b/i.test(text)) {
+    const ko = /[가-힣]/.test(text)
+    const bindings = new Set()
+    const facts = unitFacts(text, ko, bindings)
+    if (facts)
+      return {
+        lines: facts.lines,
+        confidence: 1,
+        options: { bindings, flags: new Set(facts.cues), equations: new Map() },
+      }
+  }
+  const ranking = predict(text)
+  const scores = new Map(ranking)
+  const weight = (k) => scores.get(k) ?? 0
+  const expressions = ranking.filter(([s]) => s.includes('='))
+  const strongest = expressions[0]?.[1] ?? 0
+  const equations = new Map()
+  const flags = new Set()
+  for (const [k, v] of ranking) {
+    if (k.includes('=')) {
+      if (v < Math.max(0.67, strongest * 0.94)) continue
+      const [name, expr] = k.split('=')
+      if (equations.has(name)) return null
+      equations.set(name, expr)
+    } else if (v >= 0.645) flags.add(k)
+  }
+  const numbers = quantities(text)
+  const ko = /[가-힣]/.test(text)
+  const options = { text, ko, numbers, flags, equations, bindings: new Set() }
+  const measures = roles(text)
+  // A specific target with physical evidence outranks generic "area" or
+  // "record the time". Strong named equations (e.g. break-even) keep priority.
+  if (
+    !equations.size ||
+    equations.has('area') ||
+    equations.has('litres') ||
+    (equations.has('unitPrice') && !flags.has('compare'))
+  ) {
+    const solution = measure(options, measures)
+    if (solution && solution.confidence >= 0.675) {
+      return {
+        ...solution,
+        options: { ...options, flags: new Set(solution.cues), equations: new Map() },
+      }
+    }
+    if (
+      equations.has('area') &&
+      [...measures].some(([k, v]) => v > 0.65 && k.startsWith('shape:') && k !== 'shape:rect')
+    )
+      return null
+  }
+  if (
+    measures.get('stock') >= 0.76 &&
+    !flags.has('balance') &&
+    !flags.has('debt') &&
+    !flags.has('open') &&
+    !flags.has('money')
+  ) {
+    const stock = {
+      ...options,
+      flags: new Set(['write', 'amount', 'balance', 'debit', 'floor']),
+      equations: new Map(),
+    }
+    return { options: stock, confidence: measures.get('stock'), lines: series(stock) }
+  }
+  if (measures.get('pair') >= 0.75 && !flags.has('pair')) {
+    const pairs = { ...options, flags: new Set(['write', 'name', 'pair']), equations: new Map() }
+    return { options: pairs, confidence: measures.get('pair'), lines: collection(pairs) }
+  }
+  // A time budget by itself is not a goal. Require a separate amount,
+  // a deadline and independent evidence of intent to complete something.
+  const pace = measures.get('complete')
+  const cap = measures.get('cap')
+  if (
+    !flags.has('target') &&
+    pace >= 0.75 &&
+    numbers.some((n) => n.kind === 'period') &&
+    numbers.some((n) => n.kind === 'quantity')
+  ) {
+    const deadline = {
+      ...options,
+      flags: new Set(['write', 'amount', 'target', 'timeBound']),
+      equations: new Map(),
+    }
+    return { options: deadline, confidence: pace, lines: series(deadline) }
+  }
+  if (
+    !flags.has('upper') &&
+    cap >= 0.75 &&
+    numbers.some((n) => /^(?:잔|회|컵|개|번)$/.test(n.unit))
+  ) {
+    const limit = { ...options, flags: new Set(['write', 'amount', 'upper']), equations: new Map() }
+    return { options: limit, confidence: cap, lines: series(limit) }
+  }
+  if (!flags.has('upper') && cap >= 0.75 && numbers.some((n) => n.kind === 'money')) {
+    const budget = {
+      ...options,
+      flags: new Set(['write', 'amount', 'money', 'upper', 'note']),
+      equations: new Map(),
+    }
+    return { options: budget, confidence: cap, lines: series(budget) }
+  }
+  if (flags.has('capacity')) {
+    const lines = capacities(options)
+    if (lines) return { options, confidence: weight('capacity'), lines }
+    if (/\b(?:how many|limited by)\b|얼마나 만들|몇 개/i.test(text)) return null
+  }
+  if (equations.size && strongest >= Math.max(weight('name'), weight('amount')) * 0.88) {
+    connect(equations, expressions)
+    // A comparison belongs to its operand, not to a nearby unrelated word.
+    if (weight('compare') < strongest * 0.9) flags.delete('compare')
+    return { options, confidence: strongest, lines: equationsFor(options) }
+  }
+  if (!flags.has('write')) return null
+  if (flags.has('duration')) {
+    flags.delete('money')
+    if (!numbers.length) flags.delete('upper')
+  }
+  if (flags.has('binary'))
+    return { options, confidence: weight('binary'), lines: binaryLog(options) }
+  if (flags.has('debt')) return { options, confidence: weight('debt'), lines: series(options) }
+  if (flags.has('cells') && weight('cells') >= weight('balance'))
+    return { options, confidence: weight('cells'), lines: cells(options) }
+  if (/눌러|클릭|좌석표|격자/.test(text)) return null
+  const named = Math.max(
+    ...['open', 'detail', 'draw', 'front', 'votes', 'rotate', 'shuffle', 'share', 'pair'].map(
+      weight
+    )
+  )
+  if (flags.has('name') && named >= 0.675) {
+    if (flags.has('front') || flags.has('rotate')) flags.delete('shuffle')
+    if (flags.has('rotate')) flags.delete('front')
+    if (flags.has('votes')) {
+      flags.delete('share')
+      flags.delete('draw')
+    }
+    if (flags.has('pair'))
+      for (const k of ['rotate', 'shuffle', 'front', 'draw', 'groups']) flags.delete(k)
+    return { options, confidence: Math.min(named, weight('name')), lines: collection(options) }
+  }
+  const numeric = Math.max(weight('amount'), weight('unit'))
+  const explicitBound =
+    (flags.has('target') || flags.has('upper')) &&
+    numbers.some((n) => n.kind !== 'period' && n.value > 0)
+  if (numeric < (explicitBound ? 0.65 : 0.71)) return null
+  if (flags.has('target') && flags.has('upper'))
+    flags.delete(weight('upper') > weight('target') ? 'target' : 'upper')
+  if (flags.has('trend') && weight('target') < weight('trend') * 0.8) flags.delete('target')
+  if (flags.has('trend') && weight('money') < weight('trend') * 0.8) flags.delete('money')
+  return { options, confidence: Math.min(numeric, weight('write')), lines: series(options) }
+}
+
+export function designGoal(request) {
+  if (typeof request !== 'string' || request.length > 320) return null
+  const text = request.normalize().trim()
+  if (
+    text.length < 2 ||
+    exclude.test(text) ||
+    /[\d영일이삼사오육칠팔구십백천만]{20}|(?:^|\s)-\s*[\d₩$]|반전|\b(?:minus|negative)\b/i.test(
+      text
+    )
+  )
+    return null
+  try {
+    // A device name can also denote an object being lent or counted.
+    const camera = /카메라|\bcameras?\b/i.test(text)
+    if (
+      camera &&
+      /사진|촬영|켜|찍어|찍고|접근|인식|\b(?:access|capture|record|photograph|start|turn on|open|using|use)\b/i.test(
+        text
+      )
+    )
+      return null
+    const literal = /버튼을?\s*누|누를 때|누르면|\b(?:press|toggle|push|click|pushing)\b/i.test(
+      text
+    )
+    let result = literal ? null : infer(text)
+    if (camera && !result?.options.flags.has('open') && !result?.options.flags.has('balance'))
+      return null
+    // Generic "save" and "collect" evidence also appears in rewards.
+    // Specific point or redemption semantics take priority over money.
+    if (
+      !result?.lines?.length ||
+      (result.options.flags.has('target') &&
+        /마일리지|적립|포인트|도장|\b(?:stamps?|loyalty|points?|redeem)\b/i.test(text))
+    ) {
+      const options = {
+        text,
+        ko: /[가-힣]/.test(text),
+        numbers: quantities(text),
+        bindings: new Set(),
+        flags: new Set(),
+        equations: new Map(),
+      }
+      const candidate = effects(options)
+      if (candidate) result = { ...candidate, options }
+    }
+    if (!result?.lines?.length || result.confidence < 0.675) return null
+    const { flags, equations, bindings } = result.options
+    const source = ['app ' + titleOf(text), ...result.lines].join('\n')
+    if (!isProgram(source)) return null
+    const examples = [...source.matchAll(/^num (\S+) = /gm)]
+      .map((m) => m[1])
+      .filter((k) => !bindings.has(k))
+    const features = [...flags, ...[...equations].map(([k, v]) => k + '=' + v)]
+    return Object.freeze({
+      source,
+      score: Math.round(result.confidence * 1000) / 1000,
+      features: Object.freeze(features),
+      examples: Object.freeze(examples),
+    })
+  } catch {
+    return null
+  }
+}

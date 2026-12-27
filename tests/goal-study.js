@@ -1,0 +1,93 @@
+// Exercise every trial in the separate, offline evidence viewer.
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { pathToFileURL } from 'node:url'
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
+try {
+  const page = await browser.newPage({ offline: true, locale: 'ko-KR' })
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('request', (r) => {
+    if (/^https?:/.test(r.url())) errors.push(r.url())
+  })
+  const path = 'dist/Genlet-goals.html'
+  if (process.env.TEST_FILE_URLS) await page.goto(pathToFileURL(path).href)
+  else await page.setContent(await readFile(path, 'utf8'))
+  await page.waitForSelector('#view .program')
+  const sets = await page.evaluate(() => JSON.parse(document.querySelector('#data').textContent))
+  assert.deepEqual(
+    sets.map((s) => s.cases.length),
+    [24, 16, 16, 16, 20, 24, 24, 20]
+  )
+
+  const scrub = (ms) =>
+    page.locator('#time').evaluate((r, ms) => {
+      r.value = ms
+      r.dispatchEvent(new Event('input'))
+    }, String(ms))
+  await scrub(0)
+  assert.equal(await page.isVisible('#view .program'), false)
+  assert.equal(await page.isVisible('#blank'), true)
+  await page.click('#play')
+  await page.waitForFunction(() => Number(document.querySelector('#time').value) > 50)
+  await page.click('#play')
+  await page.click('#end')
+  assert.ok(Math.abs(+(await page.inputValue('#time')) - sets[0].cases[0].end) < 0.1)
+  await page.click('#final')
+  await page.locator('#view input').nth(1).fill('3000')
+  await page.locator('#view .pg-actions button').first().click()
+  assert.ok(
+    (await page.locator('#view output').allTextContents()).some(
+      (v) => v.replaceAll(',', '') === '1197000'
+    )
+  )
+
+  const results = await page.evaluate(() => {
+    const get = (s) => document.querySelector(s)
+    const choose = (s, n) => get(s).children[n].click()
+    const seen = []
+    for (const [i, group] of JSON.parse(get('#data').textContent).entries()) {
+      choose('#sets', i)
+      for (const [j, r] of group.cases.entries()) {
+        choose('#cases', j)
+        const completed = get('#badge').textContent === '동작 검사 통과'
+        const same = get('#request').textContent === r.request
+        const match = () => {
+          if (group.speech) {
+            if (get('#heard').textContent !== r.frames.at(-1).text) return false
+            get('#end').click()
+            get('#final').click()
+            return get('#heard').textContent === r.frames.at(-1).text
+          }
+          return get('#code').textContent === (r.source ?? '—')
+        }
+        seen.push(completed === r.passed && same && match())
+      }
+    }
+    return seen
+  })
+  assert.ok(results.every(Boolean), JSON.stringify(results))
+  await page.locator('#sets button').nth(2).click()
+  await page.locator('#cases button').nth(4).click()
+  await page.click('#compare')
+  assert.equal(await page.locator('#request').textContent(), sets[2].cases[4].request)
+  assert.equal(await page.locator('#sets button').nth(3).getAttribute('aria-pressed'), 'true')
+  await page.click('#compare')
+  assert.equal(await page.locator('#cases button').nth(4).getAttribute('aria-pressed'), 'true')
+  for (const width of [320, 390, 768, 890, 1366]) {
+    await page.setViewportSize({ width, height: 870 })
+    for (const i of sets.keys()) {
+      await page.locator('#sets button').nth(i).click()
+      assert.ok(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        width + 'px group ' + i
+      )
+    }
+  }
+  assert.deepEqual(errors, [])
+  console.log('Verified offline interactions, timeline and ' + results.length + ' goal trials')
+} finally {
+  await browser.close()
+}

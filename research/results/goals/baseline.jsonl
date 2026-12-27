@@ -1,0 +1,21 @@
+{"model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf", "grammarHash": "8e84fe9f5f916fcb683bae609f7636d4e645c96c4bbd4b408f550244aa861a46", "instructionHash": "d1261c8a39953ed6616e18ad5950151d2119f0c7bdfaa97360899c3058077ffd", "threads": 2, "cached": 504, "loadMs": 55862.3}
+{"id": "ko-trip", "status": "ok", "firstMs": 7268.7, "doneMs": 33067.1, "linesMs": [9102.7, 16451.0, 20025.0, 24970.8, 33067.1], "text": "app Savings\nnum target = 1200000\nnum saved = 0\nshow Remaining = target - saved\nbutton Save => saved += 100000"}
+{"id": "ko-food", "status": "ok", "firstMs": 4525.6, "doneMs": 5689.3, "linesMs": [5689.3], "text": "UNSUPPORTED"}
+{"id": "ko-duty", "status": "ok", "firstMs": 3750.0, "doneMs": 34874.9, "linesMs": [7980.1, 11502.2, 22415.0, 34874.9], "text": "app 설거지 당번\nnum people = 5\nstate names = [\"가\", \"나\", \"다\", \"라\", \"마\"]\nbutton 랜덤 선택 if people > 0 => names = pick(names)"}
+{"id": "ko-fair", "status": "ok", "firstMs": 3987.2, "doneMs": 37511.0, "linesMs": [6259.0, 12015.4, 16843.9, 20589.9, 37511.0], "text": "app 와플\nnum 판매가 = 500\nnum 비용 = 300\nnum 개수 = 0\nshow 본전 = 판매가 > 비용 ? (비용 / (판매가 - 비용)) : 0"}
+{"id": "ko-height", "status": "ok", "firstMs": 3343.5, "doneMs": 4403.7, "linesMs": [4403.7], "text": "UNSUPPORTED"}
+{"id": "ko-whose", "status": "ok", "firstMs": 3017.3, "doneMs": 4067.1, "linesMs": [4067.1], "text": "UNSUPPORTED"}
+{"id": "ko-bulk", "status": "ok", "firstMs": 2738.9, "doneMs": 3871.8, "linesMs": [3871.8], "text": "UNSUPPORTED"}
+{"id": "ko-vote", "status": "ok", "firstMs": 3037.3, "doneMs": 33509.7, "linesMs": [4197.4, 6453.3, 8922.1, 21246.7, 33509.7], "text": "app Vote\ntext place = \"\"\nstate votes = []\nbutton Vote if place != \"\" => votes = append(votes,place); place = \"\"\nshow Winner = len(votes) > 0 ? pick(votes) : \"\""}
+{"id": "ko-regular", "status": "ok", "firstMs": 3239.1, "doneMs": 15486.9, "linesMs": [5539.9, 10787.7, 15486.9], "text": "app Water\nnum liters = 1\nshow Daily = liters"}
+{"id": "ko-line", "status": "ok", "firstMs": 8942.8, "doneMs": 11807.8, "linesMs": [11807.8], "text": "UNSUPPORTED"}
+{"id": "ko-seat", "status": "ok", "firstMs": 3507.2, "doneMs": 26666.4, "linesMs": [4787.1, 9198.2, 14933.8, 26666.4], "text": "app Theater\nnum attendees = 30\nshow MaxAttendees = 30\nbutton Limit if attendees > 30 => attendees = 30"}
+{"id": "ko-bike", "status": "ok", "firstMs": 3928.7, "doneMs": 5085.2, "linesMs": [5085.2], "text": "UNSUPPORTED"}
+{"id": "en-raise", "status": "ok", "firstMs": 3797.1, "doneMs": 5739.9, "linesMs": [5739.9], "text": "UNSUPPORTED"}
+{"id": "en-limit", "status": "ok", "firstMs": 3119.7, "doneMs": 4388.0, "linesMs": [4388.0], "text": "UNSUPPORTED"}
+{"id": "en-raffle", "status": "ok", "firstMs": 2219.8, "doneMs": 3336.7, "linesMs": [3336.7], "text": "UNSUPPORTED"}
+{"id": "en-rate", "status": "ok", "firstMs": 2942.1, "doneMs": 4188.2, "linesMs": [4188.2], "text": "UNSUPPORTED"}
+{"id": "en-running", "status": "ok", "firstMs": 4092.0, "doneMs": 5805.9, "linesMs": [5805.9], "text": "UNSUPPORTED"}
+{"id": "en-lot", "status": "ok", "firstMs": 3432.2, "doneMs": 5097.1, "linesMs": [5097.1], "text": "UNSUPPORTED"}
+{"id": "en-deadline", "status": "ok", "firstMs": 5118.4, "doneMs": 6630.5, "linesMs": [6630.5], "text": "UNSUPPORTED"}
+{"id": "en-compost", "status": "ok", "firstMs": 3365.0, "doneMs": 4772.4, "linesMs": [4772.4], "text": "UNSUPPORTED"}

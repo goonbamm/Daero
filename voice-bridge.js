@@ -7,9 +7,18 @@ import { request } from 'node:http'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 
-export async function startSpeech({ model, refine, language = 'ko', python = 'python3' }) {
+export async function startSpeech({
+  model,
+  refine,
+  review,
+  early = false,
+  language = 'ko',
+  python = 'python3',
+  zipformer = false,
+}) {
+  if (early && (!review || !zipformer)) throw new TypeError('Expected both Zipformer models')
   if (!model || !['ko', 'en'].includes(language))
-    throw new TypeError('Expected a Vosk model and language')
+    throw new TypeError('Expected a speech model and language')
   const script = fileURLToPath(new URL('./examples/voice/server.py', import.meta.url))
   const child = spawn(
     python,
@@ -22,7 +31,10 @@ export async function startSpeech({ model, refine, language = 'ko', python = 'py
       '0',
       '--language',
       language,
+      ...(zipformer ? ['--zipformer'] : []),
       ...(refine ? ['--refine', refine] : []),
+      ...(review ? ['--review', review] : []),
+      ...(early ? ['--early'] : []),
     ],
     {
       stdio: ['ignore', 'pipe', 'inherit'],
@@ -34,7 +46,7 @@ export async function startSpeech({ model, refine, language = 'ko', python = 'py
     output.close()
     child.kill()
   }
-  const voice = { language, refine: Boolean(refine), close, port: 0 }
+  const voice = { language, refine: Boolean(refine), review: Boolean(review), close, port: 0 }
   const abort = new AbortController()
   const timeout = setTimeout(() => abort.abort(), 90_000)
   try {

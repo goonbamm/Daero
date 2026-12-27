@@ -2,24 +2,32 @@ import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { instructions, programMessages, programStream } from './program-model.js'
+import { equationProgram, wantsEquation } from './equation-model.js'
 
 const script = fileURLToPath(new URL('./examples/model/worker.py', import.meta.url))
 
 // One resident worker. Only the fixed instructions persist across requests.
 // A user can opt in to prefill a single short partial for the next request.
 // Abort a stale generation rather than making the next request wait for it.
-export function localModel({
-  path,
-  python = 'python3',
-  threads = 2,
-  guided = true,
-  brief = false,
-  onEvent = () => {},
-}) {
+export function localModel(
+  {
+    path,
+    python = 'python3',
+    threads = 2,
+    guided = true,
+    designer = true,
+    brief = false,
+    formulas = true,
+    onEvent = () => {},
+  },
+  launch = spawn
+) {
   if (!path || !Number.isInteger(threads) || threads < 1 || threads > 64)
     throw new TypeError('Check model settings')
+  const math = guided && designer && formulas && !brief
   let worker,
-    busy = false,
+    active,
+    serial = 0,
     preparing
   function close() {
     const old = worker
@@ -31,7 +39,7 @@ export function localModel({
   }
   function start() {
     if (worker) return worker
-    const child = spawn(python, ['-u', script, path, String(threads)], {
+    const child = launch(python, ['-u', script, path, String(threads)], {
       stdio: ['pipe', 'pipe', 'inherit'],
       env: {
         ...process.env,
@@ -62,18 +70,26 @@ export function localModel({
     ready.catch(failed)
     worker = { child, lines, next, ready }
     child.stdin.write(
-      JSON.stringify(guided || brief ? { guided: true, brief } : { system: instructions }) + '\n'
+      JSON.stringify(
+        guided || brief
+          ? { guided: true, brief, designer, formulas: math }
+          : { system: instructions }
+      ) + '\n'
     )
     return worker
   }
   async function prepare(text) {
-    if (busy || preparing || !text || text.length > 256) return false
+    if (active || preparing || !text || text.length > 256) return false
     const handle = start()
     preparing = (async () => {
       try {
         await handle.ready
+        await handle.idle
+        if (handle !== worker) return false
         handle.preparedUntil = 0
-        handle.child.stdin.write(JSON.stringify({ prepare: text }) + '\n')
+        handle.child.stdin.write(
+          JSON.stringify({ prepare: text, formula: math && wantsEquation(text) }) + '\n'
+        )
         const packet = await handle.next()
         if (!packet.prepared) return false
         handle.preparedUntil = performance.now() + 20_000
@@ -89,56 +105,99 @@ export function localModel({
       preparing = undefined
     }
   }
-  async function* tokens(text, signal, allowReuse) {
-    if (busy) throw new Error('Model is busy')
-    signal.throwIfAborted()
-    busy = true
-    const handle = start()
-    let drained = false
-    const stop = () => {
+  // Do not discard a minute of prompt evaluation when a speaker changes
+  // their mind. Drop all packets through the old terminal marker before
+  // the next request. A dead or unresponsive process is still replaced.
+  async function discard(handle, pending) {
+    const timeout = setTimeout(() => {
       if (handle === worker) close()
+    }, 10_000)
+    try {
+      let packet = await (pending ?? handle.next())
+      while (!packet.done && !packet.error) packet = await handle.next()
+    } catch {
+      if (handle === worker) close()
+    } finally {
+      clearTimeout(timeout)
+    }
+  }
+  async function* tokens(text, signal, allowReuse, formula = false) {
+    if (active) throw new Error('Model is busy')
+    signal.throwIfAborted()
+    const handle = start()
+    const id = (active = ++serial)
+    const cancelled = Promise.withResolvers()
+    let sent = false,
+      drained = false,
+      pending
+    const stop = () => {
+      if (active !== id) return
+      active = undefined
+      cancelled.resolve()
+      if (sent && !drained && handle === worker) {
+        handle.child.stdin.write(JSON.stringify({ cancel: id }) + '\n')
+        handle.idle = discard(handle, pending)
+      }
     }
     signal.addEventListener('abort', stop, { once: true })
     try {
-      await handle.ready
-      if (preparing) await preparing
+      await Promise.race([Promise.all([handle.ready, preparing, handle.idle]), cancelled.promise])
       signal.throwIfAborted()
+      if (handle !== worker) throw new Error('Model worker closed')
       const reuse = allowReuse && performance.now() < handle.preparedUntil
       handle.preparedUntil = 0
-      handle.child.stdin.write(JSON.stringify({ text, reuse }) + '\n')
+      sent = true
+      handle.child.stdin.write(JSON.stringify({ id, text, reuse, formula }) + '\n')
       while (true) {
-        const packet = await handle.next()
         signal.throwIfAborted()
+        pending = handle.next()
+        const packet = await Promise.race([pending, cancelled.promise])
+        signal.throwIfAborted()
+        pending = undefined
         if (packet.done || packet.error) {
           drained = true
           if (packet.error) throw new Error('Incomplete response')
           return
         }
         if (typeof packet.token !== 'string') throw new Error('Broken response')
-        onEvent(packet)
+        onEvent({ ...packet, formula })
         yield packet.token
       }
     } finally {
       signal.removeEventListener('abort', stop)
-      if (!drained) stop()
-      busy = false
+      stop()
     }
   }
   return {
     close,
     prepare,
     warm: () => start().ready,
-    generate({ text, previous = [], signal, reuse = false }) {
+    async *generate({ text, previous = [], signal, reuse = false, full = false }) {
       const timeout = AbortSignal.timeout(180_000)
       const user = programMessages(text, previous, true)[1].content
-      return programStream(
-        tokens(
-          user,
-          signal ? AbortSignal.any([signal, timeout]) : timeout,
-          reuse && !previous.length
-        ),
-        { brief }
-      )
+      const stop = signal ? AbortSignal.any([signal, timeout]) : timeout
+      if (math && !full && !previous.length && wantsEquation(user)) {
+        let raw = ''
+        try {
+          for await (const part of tokens(user, stop, reuse, true)) raw += part
+        } catch (error) {
+          if (stop.aborted || error.message !== 'Incomplete response') throw error
+          raw = ''
+        }
+        stop.throwIfAborted()
+        const app = equationProgram(user, raw)
+        if (app) {
+          yield app
+          return
+        }
+        // Reject the sketch atomically before showing anything. A longer
+        // design may handle a goal that doesn't fit one expression.
+        reuse = false
+      }
+      yield* programStream(tokens(user, stop, reuse && !previous.length), {
+        brief,
+        assist: guided && designer && !brief,
+      })
     },
   }
 }

@@ -1,4 +1,4 @@
-"""Package or verify the two single-file offline downloads."""
+"""Package or verify the single-file offline downloads."""
 import argparse
 from pathlib import Path
 import zipfile
@@ -30,3 +30,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     package("index.html", "Genlet", args.check)
     package("Genlet-study.html", "Genlet-study", args.check)
+    package("Genlet-goals.html", "Genlet-goals", args.check)

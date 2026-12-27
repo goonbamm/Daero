@@ -10,9 +10,9 @@ const numbers = (value) =>
       ? (value.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number)
       : []
 
-export function passes(id, source) {
+export function passes(id, source, build = createMachine) {
   try {
-    const m = createMachine(source)
+    const m = build(source)
     if (id.startsWith('story-')) return solvesStory(id, m)
     const items = (kind) => m.view.filter((v) => v.kind === kind)
     const controls = m.view.filter((v) => ['num', 'slider'].includes(v.kind))

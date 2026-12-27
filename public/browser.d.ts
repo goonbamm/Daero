@@ -3,7 +3,7 @@ export interface RenderOptions {
   language?: 'en' | 'ko'
 }
 export interface Renderer {
-  render(specs: App, committed?: App): void
+  render(specs: App, committed?: App, options?: { sameTurn?: boolean }): void
   destroy(): void
 }
 export function createRenderer(surface: HTMLElement, options?: RenderOptions): Renderer

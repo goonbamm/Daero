@@ -1,5 +1,6 @@
 import {
   createSession,
+  designGoal,
   createPlanner,
   plan,
   valid,
@@ -15,6 +16,14 @@ const policies: Policy[] = ['guarded', 'eager', 'confirmed', 'final']
 const initial: App = [{ type: 'timer', seconds: 300, rest: 60 }]
 const update = (s: Snapshot) => console.log(s.id, s.phase, s.visible, s.changed)
 const session = createSession({ initial, onChange: update })
+const design = designGoal('How many does it take to break even?')
+if (design) {
+  design.examples.map((name) => name)
+  const turn = session.begin()
+  const r = turn.preview('I want to save money')
+  if (r?.design) createMachine(r.design.source).fork(design.source, { sameTurn: true })
+  turn.cancel()
+}
 for (const policy of policies) {
   const turn = session.begin({ policy })
   turn.preview('10 minutes')

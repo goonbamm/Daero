@@ -1,0 +1,2 @@
+root ::= "UNSUPPORTED" | line ("\n" line)* "\n"?
+line ::= name space "=" space expr | name (" if " expr)? ":" space actions | grid | list | alert | ("chart " | "meter ") label assign expr

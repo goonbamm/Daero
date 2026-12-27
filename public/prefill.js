@@ -79,7 +79,9 @@ export function createPrefill(root) {
       ['number', 'text'].includes(v.type)
     )
     entries = entries.filter(({ name, box, label }) => {
-      const targets = boxes.filter((t) => key(t.getAttribute('aria-label')) === key(name))
+      const targets = boxes.filter(
+        (t) => key(t.dataset?.variable ?? t.getAttribute('aria-label')) === key(name)
+      )
       const value = box.value
       if (!value && !final && !targets.length) return true
       if (value) {

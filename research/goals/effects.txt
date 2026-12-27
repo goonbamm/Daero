@@ -1,0 +1,42 @@
+# Semantic roles, independent of the item being counted. @ stands for
+# the number under consideration. Lines without @ classify the purpose.
+
+# Initial or terminal values
+start | start with @ | starting with @ | start at @ | starts at @ | started at @ | initially @ | I have @ | we have @ | I own @ | opening balance of @ | initial value @ | there are @ | now have @ | begin with @ | on hand @ | sitting at @ | currently @ | have got @ | set to @
+start | @ to start | @ initially | @ at first | @ to begin | @ on hand | @ right now | @ in stock
+start | 현재 @ | 지금 @ | 처음에 @ | 처음 @ | 초기값 @ | 가진 돈이 @ | 잔액이 @ | 재고가 @ | @ 있어 | @ 있는데 | @ 남았 | @ 남아 | @부터 시작 | @에서 시작 | @로 시작 | @으로 시작 | @도로 시작 | @ 가지고 | @ 들고 | @ 보유 | @ 있다
+minimum | floor of @ | not below @ | never below @ | never goes below @ | can't go below @ | cannot go under @ | a minimum of @ | lower limit of @ | minimum @ | at least @ must remain | 최소 @ | 최저 @ | 하한 @ | @ 아래로 | @도 아래 | @ 밑으로 | @ 밑은 | @ 미만으로
+maximum | ceiling of @ | maximum of @ | upper limit of @ | never above @ | cannot exceed @ | cap at @ | capped at @ | cap it at @ | maximum @ | holds up to @ | up to @ | limit is @ | 최대 @ | 정원은 @ | 상한 @ | 최고 @ | @ 이상으로 | @ 위로 | @ 넘으면 안 | @ 넘을 수 없
+require | fewer than @ | less than @ | below @ remaining | need at least @ | at least @ before | @ 미만이면 | @ 모자라 | @보다 적 | @ 없으면
+
+# State changes. A cost requires sufficient stock, a negative change may
+# instead saturate at a specified bound. Separate roles from labels.
+gain | earn @ | earns @ | gain @ | get @ | get awarded @ | receive @ | add @ | award @ | collect @ | make @ per | gives me @ | each visit @ | increase by @ | increases by @ | raise by @ | go up @ | rises by @ | grow by @ | adds @
+gain | @ per visit | @ each time | @ more each | @ each day | @ for each | @ at a time added | @ on every | @ per day | @ a week
+gain | @ 올라 | @ 오르 | @도 오르 | @도씩 오 | @ 늘어 | @씩 늘 | @씩 오르 | @ 증가 | @ 상승 | @ 받아 | @ 받는 | @ 받고 | @ 적립 | @ 벌고 | @ 모으 | @ 모이 | @ 쌓 | @ 더하 | @씩 더 | @씩 적립 | @씩 받 | @ 추가 | @씩 벌 | @ 얻어 | @ 얻고 | @ 충전
+loss | lose @ | take away @ | subtract @ | go down @ | drop by @ | decreases by @ | drops by @ | decrease by @ | falls by @ | remove @ | reduce by @ | down by @ | release @ | shrinks by @
+loss | @ 내려 | @도 내려 | @씩 내리 | @ 줄어 | @도씩 내려 | @씩 줄어 | @ 감소 | @ 낮아 | @ 깎여 | @ 내려가 | @ 빠져 | @ 차감 | @ 떨어져 | @ 하락 | @ 빼고 | @ 나가
+cost | spend @ | spends @ | pay @ | need @ for | costs @ | requires @ | uses @ | use @ | cash in @ | redeem @ | redeem exactly @ | redeem for @ | need to spend @ | consume @ | use up @ | take @ out | withdraw @
+cost | @ to claim | @ per reward | @ for a reward | @ for a prize | @ to get one | @ to redeem | @ needed for | @ required for
+cost | @ 필요해 | @ 필요하고 | @ 필요하 | @ 들어가 | @ 들어 | @씩 써 | @ 쓴 | @ 쓰면 | @ 사용 | @ 소모 | @ 소진 | @마다 무료 | @ 모으면 | @ 모을 때 | @ 있어야 | @에 하나 | @ 내면
+
+# Exchange rates and conserved flows
+move | move @ | moves @ | transfer @ | transfers @ | send @ | shift @ | swap over @ | carry @ | move over @ | @ from | @ to the other | @씩 옮겨 | @ 옮겨 | @ 이동 | @ 보내 | @ 건네 | @ 운반
+convert | trade @ | trading @ | convert @ | exchange @ | turn @ into | exchange every @ | batch of @ | every @ of | @ in exchange | @ for one | @ 단위로 교환 | @마다 교환
+yield | in return for @ | receive back @ | in exchange for @ | converts to @ | produces @ | yields @ | turned into @ | turn into @ | for @ in return | get back @ | traded for @ | makes @ | @로 바뀌 | @로 바꿔 | @로 교환 | @로 변 | @가 돼 | @가 되 | @ 나온 | @ 만들 | @ 생산 | @씩 만들 | @씩 나오
+
+# Purpose-only evidence. Missing amounts will be editable assumptions.
+redemption | redeem points | reward points | my loyalty points | loyalty card | loyalty rewards | stamp card | reward card | claim my reward | cash in my points | next reward | earn rewards | free drink | collect stamps | redeem | free after | bonus points | earn points
+redemption | 적립금 | 포인트 모으 | 포인트 적립 | 쿠폰 모으 | 무료 쿠폰 | 무료 음료 | 마일리지 | 도장 모으 | 도장을 모 | 적립 쿠폰 | 리워드 | 보상 받 | 보상을 받 | 포인트로 | 쿠폰 적립 | 스탬프 | 적립하고
+conversion | exchange for | convert into | trade in | trade for | trading for | barter | in exchange for | exchange rate | exchange one | trade my | how many can I get | exchange | 교환 | 바꿔 받을 | 바꾸면 몇 | 바꾸고 싶 | 바뀌어 | 바꿀 수 있 | 물물교환
+movement | transfer between | moving between | shift between | move from | moves from | transfers from | move items | transfer from | to the other side | move supplies | move stock | move over | 옮기 | 이동시키 | 한쪽에서 | 다른 쪽으로 | 이동하고 | 옮길 | 옮겨 | 이동량
+- | make @ | get @ | the price is @ | this year @ | find @ | find the @ | plus @ | needs @ | @ per item | @ each | @ from now | @ a day | @ a month | @ inches | @ later | with @ | up @ | down @ | @ more | is @ | at @ | by @ | @ please | @ in total
+- | 모두 @ | 총 @ | @마다 | @씩 | @ 사용하고 싶 | @ 오면 | @ 이상 | @ 이하 | @ 까지 | @ 시간 | @ 동안 | @ 전에 | @ 기준 | @인지 | @ 안에 | @ 어치 | @ 단위로 | @ 먹 | 하루 @ | 매일 @
+- | 교환학생 | 환율 | change | free | rewards | amount | earn | move | how many | how much | current | points | currency exchange | foreign exchange | share price | stocks | exchange money | 충전기 | 이자율 | 영화 | 달러 환전 | 날씨 | 현재 시세
+
+# Text-valued state changes. Items and their order come from the request.
+permutation | cycle through | cycling through | switch between | swap places | rotate labels | rotate names | change places | swap | interchange | reverse the order | swap the two | swap text | swap sides | trade places | switch places | swap positions | exchange positions | exchange text
+permutation | 교체 | 맞바꾸 | 맞교환 | 서로 바꾸 | 서로 바뀌 | 양쪽을 바꿔 | 위치를 바꾸 | 순서를 바꾸 | 자리 바꾸 | 위치 교환 | 자리를 교환 | 한 칸씩 돌 | 한 칸씩 밀 | 순환 | 뒤바뀌
+cycle | switch between | alternates between | toggle | switches from | changes from | changes between | on the sign | display whichever | initially reads | current status | change status | alternate between | display status | availability sign | status board | display a sign | rotate through | cycle through | rotate between | cycle the
+cycle | 상태 표시 | 상태판 | 현재 상태 | 상태로 표시 | 상태를 알려 | 상태를 바꾸 | 번갈아 보여 | 번갈아 표시 | 번갈아 가면서 표시 | 순서대로 표시 | 반복해서 표시 | 번갈아서 보 | 전환하고 싶
+- | reads | changes | current | moving | sign a document | 가게 | 택배 | 일기 | 표지 | 이름표 | 따로 | 누르면 | 바람 | 위치 정보 | 이름 | 전환율

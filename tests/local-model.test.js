@@ -1,0 +1,169 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { PassThrough } from 'node:stream'
+import { EventEmitter, once } from 'node:events'
+import { localModel } from '../local-model.js'
+
+function setup() {
+  const log = []
+  const events = new EventEmitter()
+  let child,
+    starts = 0,
+    closes = 0
+  const send = (packet) => child.stdout.write(JSON.stringify(packet) + '\n')
+  function launch() {
+    starts++
+    const process = (child = Object.assign(new EventEmitter(), {
+      stdin: new PassThrough(),
+      stdout: new PassThrough(),
+      kill() {
+        closes++
+        process.stdout.end()
+        process.emit('exit')
+      },
+    }))
+    process.stdin.on('data', (buffer) => {
+      const job = JSON.parse(buffer.toString())
+      log.push(job)
+      if (job.guided) send({ ready: true, cached: 123 })
+      if (job.prepare) send({ prepared: true })
+      if (job.text === 'quick') {
+        send({ token: 'app Fresh\nnum y = 3' })
+        send({ done: true })
+      }
+      if (job.text === 'slow') send({ token: 'app Old\nnum stale = 1\n' })
+      events.emit('job', job)
+    })
+    return process
+  }
+  const worker = localModel({ path: 'fake' }, launch)
+  return { worker, send, events, log, starts: () => starts, closes: () => closes }
+}
+
+test('cancel a blocked request without passing stale packets into the next one', async (t) => {
+  const { worker, send, events, log, starts, closes } = setup()
+  t.after(worker.close)
+  await worker.warm()
+  const controller = new AbortController()
+  const old = worker.generate({ text: 'slow', signal: controller.signal })
+  assert.match((await old.next()).value.source, /Old/)
+  const waiting = old.next()
+  await assert.rejects(Array.fromAsync(worker.generate({ text: 'quick' })), /busy/)
+  assert.equal(await worker.prepare('ignored'), false)
+  controller.abort()
+  await assert.rejects(waiting, { name: 'AbortError' })
+  assert.deepEqual(log.at(-1), { cancel: log.at(-2).id })
+  const next = Array.fromAsync(worker.generate({ text: 'quick' }))
+  const received = once(events, 'job')
+  send({ token: 'show ShouldNotSurvive = stale' })
+  send({ error: true })
+  await received
+  assert.deepEqual(await next, [{ type: 'program', source: 'app Fresh\nnum y = 3' }])
+  assert.equal(starts(), 1)
+  assert.equal(closes(), 0)
+})
+
+test('early iterator return, preparation and one-use prefix reuse share the same process', async (t) => {
+  const { worker, log, send, starts } = setup()
+  t.after(worker.close)
+  for await (const first of worker.generate({ text: 'slow' })) {
+    assert.match(first.source, /Old/)
+    break
+  }
+  assert.ok(log.at(-1).cancel)
+  send({ done: true })
+  assert.equal(await worker.prepare('qui'), true)
+  for (let i = 0; i < 2; i++) {
+    await Array.fromAsync(worker.generate({ text: 'quick', reuse: true }))
+    assert.equal(log.at(-1).reuse, i === 0)
+  }
+  assert.equal(starts(), 1)
+})
+
+test('interrupted or malformed worker output cannot count as a finished proposal', async (t) => {
+  const { worker, log, send } = setup()
+  t.after(worker.close)
+  const old = worker.generate({ text: 'slow' })
+  await old.next()
+  send({ token: 'bogus\n' })
+  await assert.rejects(old.next(), /Invalid program prefix/)
+  assert.ok(log.at(-1).cancel)
+  send({ error: true })
+  const fresh = await Array.fromAsync(worker.generate({ text: 'quick' }))
+  assert.equal(fresh.length, 1)
+  await assert.rejects(
+    Array.fromAsync(worker.generate({ text: 'quick', signal: AbortSignal.abort() })),
+    { name: 'AbortError' }
+  )
+})
+
+// Relay actual token boundaries to the resident worker client. No model or
+// network access is needed for the mode and cancellation checks.
+const goal = 'How much soil do I need to fill a cylindrical planter?'
+
+test('a checked sketch is atomic and can be superseded by a full design', async (t) => {
+  const { worker, send, events, log } = setup()
+  t.after(worker.close)
+  for (const full of [false, true]) {
+    const next = once(events, 'job')
+    const collect = Array.fromAsync(worker.generate({ text: goal, full }))
+    const [job] = await next
+    if (job.guided) await once(events, 'job')
+    assert.equal(log.at(-1).formula, !full)
+    if (full) send({ token: 'app Custom\nnum depth = 2' })
+    else {
+      send({ token: 'pi * radius' })
+      send({ token: '**2 * height\n' })
+    }
+    send({ done: true })
+    const results = await collect
+    assert.equal(results.length, 1)
+    assert.match(results[0].source, full ? /^app Custom/ : /num radius = 1\nnum height = 1/)
+  }
+})
+
+test('refusal, interrupted decoding and an invalid expression retry the full language once', async (t) => {
+  const { worker, send, events, starts } = setup()
+  t.after(worker.close)
+  await worker.warm()
+  for (const outcome of [{ token: '?' }, { token: 'a + document.cookie' }, { error: true }]) {
+    const first = once(events, 'job')
+    const collect = Array.fromAsync(worker.generate({ text: goal }))
+    assert.equal((await first)[0].formula, true)
+    const next = once(events, 'job')
+    send(outcome)
+    if (!outcome.error) send({ done: true })
+    const [job] = await next
+    assert.equal(job.formula, false)
+    assert.equal(job.reuse, false)
+    assert.equal(job.text, goal)
+    send({ token: 'app Second\nnum liters = 2' })
+    send({ done: true })
+    assert.deepEqual(await collect, [{ type: 'program', source: 'app Second\nnum liters = 2' }])
+  }
+  assert.equal(starts(), 1)
+})
+
+test('a cancelled sketch cannot retry and an edit never takes the formula shortcut', async (t) => {
+  const { worker, send, log, events } = setup()
+  t.after(worker.close)
+  await worker.warm()
+  const controller = new AbortController()
+  const first = once(events, 'job')
+  const collect = Array.fromAsync(worker.generate({ text: goal, signal: controller.signal }))
+  assert.ok((await first)[0].formula)
+  send({ token: 'x*' })
+  controller.abort()
+  send({ error: true })
+  await assert.rejects(collect, { name: 'AbortError' })
+  const next = once(events, 'job')
+  const previous = [{ type: 'program', source: 'app Already\nnum x = 1' }]
+  const edited = Array.fromAsync(worker.generate({ text: goal, previous }))
+  const [job] = await next
+  assert.equal(job.formula, false)
+  assert.match(job.text, /Previous program\napp Already/)
+  send({ token: 'app Already\nnum x = 5' })
+  send({ done: true })
+  assert.equal((await edited).at(-1).source, 'app Already\nnum x = 5')
+  assert.equal(log.filter((r) => r.text).length, 2)
+})

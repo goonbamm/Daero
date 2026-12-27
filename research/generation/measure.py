@@ -18,6 +18,9 @@ def main():
     parser.add_argument("model", type=Path)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--ids", nargs="+")
+    parser.add_argument("--wishes", action="store_true", help="use the goal-only corpus")
+    parser.add_argument("--designer", action="store_true", help="use goal-first instructions and fast rewind")
+    parser.add_argument("--transfer", action="store_true", help="use the transfer corpus")
     parser.add_argument("--guided", action="store_true")
     parser.add_argument("--brief", action="store_true")
     parser.add_argument("--holdout", action="store_true")
@@ -27,18 +30,23 @@ def main():
         "node", "--input-type=module", "-e",
         "import {instructions} from './program-model.js';process.stdout.write(instructions)"
     ], cwd=ROOT).decode()
-    script = (HERE / "prompts.jsonl").read_text().splitlines()
+    sample = HERE.parent / "goals" / "wishes.jsonl" if args.wishes else HERE / "prompts.jsonl"
+    if args.transfer:
+        sample = HERE.parent / "goals" / "transfer.jsonl"
+    script = sample.read_text().splitlines()
     if args.holdout:
         script.extend((HERE / "holdout.jsonl").read_text().splitlines())
     if args.stories:
         script.extend((HERE / "stories.jsonl").read_text().splitlines())
     extra = {}
-    if args.guided or args.brief:
+    if args.guided or args.brief or args.designer:
         directory = ROOT / "examples" / "model"
-        text = (directory / ("brief.txt" if args.brief else "compact.txt")).read_text().strip()
+        name = "designer.txt" if args.designer else "brief.txt" if args.brief else "compact.txt"
+        text = (directory / name).read_text().strip()
         extra = {"grammarHash": hashlib.sha256(grammar_text(args.brief).encode()).hexdigest()}
     start = time.monotonic()
-    runner = engine(str(args.model), args.threads, text, args.guided or args.brief, args.brief)
+    runner = engine(str(args.model), args.threads, text, args.guided or args.brief or args.designer,
+                    args.brief, fast=args.designer)
     print(json.dumps({"model": args.model.name, **extra,
                       "instructionHash": hashlib.sha256(text.encode()).hexdigest(),
                       "threads": args.threads, "cached": len(runner[1]),

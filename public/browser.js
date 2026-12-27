@@ -3,12 +3,18 @@ import { createSession } from './session.js'
 export { createRenderer }
 
 export function mount(surface, options = {}) {
-  let view
+  let view, preview
   const session = createSession({
     ...options,
     onChange(event) {
       if (!view) return
-      if (event.changed || event.phase === 'committed') view.render(event.visible, event.committed)
+      const sameTurn =
+        !!event.design &&
+        preview === event.id &&
+        (event.phase === 'preview' || event.phase === 'committed')
+      if (event.changed || event.phase === 'committed')
+        view.render(event.visible, event.committed, { sameTurn })
+      preview = event.design && event.phase === 'preview' ? event.id : null
       options.onChange?.(event)
     },
   })

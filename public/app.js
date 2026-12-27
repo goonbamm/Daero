@@ -3,8 +3,10 @@ import { createSession } from './session.js'
 import { encodeLine } from './lines.js'
 import { createLab } from './lab.js'
 import { plan } from './plan.js'
+import { designGoal } from './goals.js'
+import { readable } from './program-view.js'
 import { createBook } from './book.js'
-import { valid } from './schema.js'
+import { valid, proposalFor } from './schema.js'
 import { button, el, createRenderer } from './widgets.js'
 import { createMachine, programLimit } from './program.js'
 import { synthesize } from './synthesis.js'
@@ -48,6 +50,13 @@ const examples = [
   ['counter', '물 마시기', '물 8잔 마시기 카운터'],
   ['tracker', '지출 기록', '지출 기록 만들어 줘'],
   ['calculator', '계산기', '주문 계산기: 단가 4500원 × 수량 12개 - 쿠폰 500원'],
+]
+const goals = [
+  ['coins', '자전거 자금', '90일 안에 자전거 살 돈 45만 원을 모으고 싶어'],
+  ['history', '설거지 당번', '식구들이 설거지 당번을 공평하게 맡았으면 좋겠어'],
+  ['calculator', '축제 장사', '축제 때 레모네이드를 몇 잔 팔아야 본전일까?'],
+  ['checklist', '빌려준 물건', '친구들에게 빌려준 물건을 자꾸 까먹어'],
+  ['wave', '성장 관찰', '창가의 바질이 얼마나 자라는지 궁금해'],
 ]
 const ideas = [
   [
@@ -249,19 +258,26 @@ function stop() {
   $('#mic').setAttribute('aria-pressed', false)
   message()
 }
+let lastGoal
 function paint(specs, start = performance.now(), measure = true) {
-  render(specs, session.state.committed)
+  const pg = specs.find((s) => s.type === 'program')
+  const design = proposalFor(specs)
+  const inferred = !!design
+  const sameTurn = !!inferred && lastGoal === session.state.id
+  render(specs, session.state.committed, { sameTurn })
+  lastGoal = inferred && session.state.phase === 'preview' ? session.state.id : null
   current = specs
   $('#empty').hidden = specs.length !== 0
-  const pg = specs.find((s) => s.type === 'program')
   $('#context-option').hidden = $('#ai').hidden || !saved.specs.some((s) => s.type === 'program')
   $('#route').hidden = !pg
   if (pg)
-    $('#route').textContent = /^section (?:예시에서 추정한 식|Inferred from examples)/m.test(
-      pg.source
-    )
-      ? '예시에서 추정 · 다른 값도 확인하세요'
-      : '내 규칙'
+    $('#route').textContent = inferred
+      ? session.state.phase === 'preview'
+        ? '목적을 읽는 중 · 사용 가능'
+        : '목적에서 설계'
+      : /^section (?:예시에서 추정한 식|Inferred from examples)/m.test(pg.source)
+        ? '예시에서 추정 · 다른 값도 확인하세요'
+        : '내 규칙'
   const ledger = specs.find((s) => s.type === 'tracker')
   const canLink = ledger?.fields.some(
     (f) => f.label === '금액' && f.kind === 'number' && (!f.unit || f.unit === '원')
@@ -289,8 +305,16 @@ function paint(specs, start = performance.now(), measure = true) {
         : add
   $('#follow').replaceChildren('“' + suggestion + '”', icon('enter'))
   $('#follow').onclick = () => execute(suggestion, plan(suggestion, current))
-  for (const [i, b] of [...document.querySelectorAll('#ideas button[data-idea]')].entries()) {
-    b.setAttribute('aria-pressed', input.value === ideas[i][2])
+  $('#hint').textContent = '이어서 요청해 보세요'
+  if (inferred) {
+    $('#hint').textContent = design.examples.length
+      ? '예시 값은 직접 바꿀 수 있어요'
+      : '목적에 맞춰 화면과 동작을 만들었어요'
+    $('#follow').replaceChildren('설계 보기', icon('expand'))
+    $('#follow').onclick = () => explainGoal(design)
+  }
+  for (const b of document.querySelectorAll('[data-idea]')) {
+    b.setAttribute('aria-pressed', String(input.value === b.dataset.idea))
   }
   $('#tip').hidden = !specs.length
   for (const [i, b] of [...$('#examples').children].entries()) {
@@ -327,7 +351,7 @@ function execute(text, specs) {
   if (!next) {
     session.cancel()
     draft = true
-    message('아직 이 문장을 해석하지 못했어요. 동작 규칙을 확인해 주세요.')
+    message('이 요청은 아직 이해하지 못했어요. 다른 표현으로 목적을 알려 주세요.')
     return
   }
   paint(session.replace(next).visible, start)
@@ -418,18 +442,20 @@ function update(commit = false, prefetched = false) {
     message(
       detail +
         ($('#ai').hidden
-          ? '어떤 값을 언제 바꿀지 알려 주거나 규칙을 편집해 보세요.'
+          ? '다른 표현으로 목적을 말해 보세요. 서버 모델을 연결하면 더 다양한 요청을 시도할 수 있어요.'
           : 'AI로 생성을 눌러 더 자유로운 표현을 시도하세요.')
     )
   } else if (commit) remember(text, result.visible)
 }
-for (const [name, label, example] of ideas) {
+for (const [name, label, example] of [...goals, ...ideas]) {
   const chip = button(name, label, () => execute(example), 'secondary')
-  chip.dataset.idea = label
-  $('#other').before(chip)
+  chip.dataset.idea = example
+  if (goals.some((x) => x[2] === example)) $('#other').before(chip)
+  else $('#rules').append(chip)
 }
 $('#other').onclick = () => {
   $('#examples').hidden = !$('#examples').hidden
+  $('#rules').hidden = $('#examples').hidden
   $('#other').setAttribute('aria-expanded', String(!$('#examples').hidden))
 }
 input.onkeydown = (e) => {
@@ -580,6 +606,7 @@ $('#mic').onclick = () => {
     if (!rec.continuous && results.length && results.every((r) => r.isFinal)) {
       stop()
       update(true, rec.prefetched)
+      if (rec.quantityChanged) warnAboutNumbers()
     } else {
       update()
       maybePrepare(rec, input.value)
@@ -600,6 +627,7 @@ $('#mic').onclick = () => {
       input.value = finalText
       stop()
       update(true, rec.prefetched)
+      if (rec.quantityChanged) warnAboutNumbers()
     } else restore()
   }
   $('#prompt').classList.add('listening')
@@ -607,6 +635,35 @@ $('#mic').onclick = () => {
   if (localVoice || hosted) {
     message(hosted ? '서버 음성 인식을 준비 중이에요.' : '기기 내 음성 인식을 준비 중이에요.')
     rec.accept = (text) => Boolean(reply(text) || planner(text, saved.specs))
+    rec.suggest = (partial, primary) => {
+      if (followUp || rec.continuous || !partial || rec.accept(primary)) return false
+      const candidate = interimPlanner(partial, saved.specs)
+      return (
+        (proposalFor(candidate)?.score ?? 0) >= 0.75 && book.guard(partial, candidate, saved.specs)
+      )
+    }
+    rec.review = (first, second) => {
+      // Prefer a working full-utterance interpretation only when the
+      // stream failed, or when the recognized quantities disagree.
+      if (!rec.accept(second)) return false
+      const numbers = (text) => {
+        const proposal = designGoal(text)
+        if (!proposal) return null
+        // Compare grounded facts only. Alternative labels and guessed
+        // default values are not evidence of a changed spoken quantity.
+        return [...proposal.source.matchAll(/^num (\S+) = (.+)$/gm)]
+          .filter((m) => !proposal.examples.includes(m[1]))
+          .map((m) => m[2])
+      }
+      const before = numbers(first),
+        after = numbers(second)
+      rec.quantityChanged = !!(
+        after?.length &&
+        before &&
+        JSON.stringify(before) !== JSON.stringify(after)
+      )
+      return rec.quantityChanged || !rec.accept(first)
+    }
     rec.onrefine = () => {
       if (speech === rec)
         message(
@@ -622,6 +679,13 @@ $('#mic').onclick = () => {
     restore()
     message('음성 인식을 시작할 수 없어요.')
   }
+}
+
+function warnAboutNumbers() {
+  if (!request)
+    message(
+      '두 음성 인식 결과에서 숫자가 달랐어요. 전체 발화를 다시 인식한 값을 적용했으니 확인해 주세요.'
+    )
 }
 
 if (location.protocol !== 'file:' && !document.querySelector('[data-static]'))
@@ -640,8 +704,8 @@ if (location.protocol !== 'file:' && !document.querySelector('[data-static]'))
       }
     })
     .catch(() => {})
-$('#ai').onclick = () => startModel()
-async function startModel(prefetched = false) {
+$('#ai').onclick = () => startModel(false, true)
+async function startModel(prefetched = false, full = false) {
   followUp = null
   if (request) return restore()
   const text = input.value.trim()
@@ -675,6 +739,7 @@ async function startModel(prefetched = false) {
         previous: editing ? saved.specs.filter((s) => s.type === 'program') : [],
         mode: 'program',
         ...(worker && prefetched && !editing ? { reuse: true } : {}),
+        ...(worker && full ? { full: true } : {}),
       }),
       signal: controller.signal,
     })
@@ -724,11 +789,14 @@ async function startModel(prefetched = false) {
         generated.set(key, saved.specs)
         if (generated.size > 20) generated.delete(generated.keys().next().value)
       }
-      $('#route').textContent = 'AI 생성'
+      const formula = /^section (?:추정한 계산식|Estimated formula) ·/m.test(specs[0].source)
+      $('#route').textContent = formula ? 'AI · 수식 추정' : 'AI 생성'
       message(
         '전체 생성 ' +
           ((performance.now() - start) / 1000).toFixed(1) +
-          '초 · 사용 전에 규칙과 계산 결과를 확인하세요.'
+          (formula
+            ? '초 · 계산식을 확인하세요. 다른 동작도 필요하면 AI로 생성을 누르세요.'
+            : '초 · 사용 전에 규칙과 계산 결과를 확인하세요.')
       )
     } else early.clear()
   } catch {
@@ -738,7 +806,7 @@ async function startModel(prefetched = false) {
     draft = true
     paint(saved.specs)
     message(
-      '완전한 프로그램을 받지 못해 이전 화면으로 돌아왔어요. 값과 동작을 나눠서 다시 설명해 보세요.'
+      '완전한 프로그램을 받지 못해 이전 화면으로 돌아왔어요. 같은 목적을 다른 말로 시도해 보세요.'
     )
     if (checkedPrefix) {
       const open = button('code', '미완성 초안 검토', () => editRule(checkedPrefix), 'secondary')
@@ -781,7 +849,7 @@ function boot() {
       return
     }
   }
-  execute(ideas[0][2])
+  execute(goals[0][2])
   if (location.hash === '#lab') navigate()
 }
 boot()
@@ -916,4 +984,52 @@ function editRule(recovered) {
   modal(recovered ? '미완성 초안 검토' : '동작 규칙 편집', explain, box, details)
   check()
   editor.focus()
+}
+
+// Describe the proposed defaults without reading live fields or history.
+function explainGoal(design) {
+  const machine = createMachine(design.source)
+  const groups = []
+  const list = (title, kinds, values = false) => {
+    const items = machine.view
+      .filter((v) => kinds.includes(v.kind))
+      .map(
+        (v) =>
+          readable(v.label) +
+          (values && v.kind === 'num'
+            ? ' ' +
+              v.value.toLocaleString('ko-KR') +
+              (design.examples.includes(v.label) ? ' (예시)' : '')
+            : '')
+      )
+    if (items.length) groups.push(el('h3', null, title), el('p', null, items.join(', ')))
+  }
+  list('입력과 초기값', ['num', 'text', 'choice', 'check'], true)
+  list('할 수 있는 일', ['button', 'list', 'grid'])
+  list('자동으로 계산하는 값', ['show', 'meter', 'chart'])
+  modal(
+    'AI가 제안한 설계',
+    el(
+      'p',
+      null,
+      '목적을 짧은 단서로 나누고 화면과 동작을 추정했어요. 말하지 않은 수치는 예시이므로 확인해 주세요.'
+    ),
+    ...groups,
+    el(
+      'p',
+      null,
+      (/^num (?:남은|DaysLeft|WeeksLeft|MonthsLeft)/m.test(design.source)
+        ? '남은 기간은 직접 바꿔 주세요. '
+        : '') + '입력한 값과 기록은 현재 화면에서만 쓰이며 새로고침하면 사라집니다.'
+    ),
+    button(
+      'code',
+      '계산식과 규칙 보기',
+      () => {
+        dialog.close()
+        editRule()
+      },
+      'secondary'
+    )
+  )
 }

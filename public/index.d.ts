@@ -58,7 +58,7 @@ export interface Machine {
   press(control: number | string, indexOrX?: number, y?: number): boolean
   undo(): boolean
   reset(): boolean
-  fork(source: string): Machine
+  fork(source: string, options?: { sameTurn?: boolean }): Machine
 }
 export type ExampleQuestion = Readonly<{
   action: string
@@ -102,6 +102,7 @@ export interface Snapshot {
   readonly visible: App
   readonly committed: App
   readonly changed: boolean
+  readonly design: GoalDesign | null
 }
 export interface Turn {
   readonly id: number
@@ -153,6 +154,13 @@ export function createPlanner(markdown?: string): {
   readonly guard: (text: string, next: App, previous?: App) => boolean
 }
 export function parseFormula(source: string): Formula | null
+export interface GoalDesign {
+  readonly source: string
+  readonly score: number
+  readonly features: readonly string[]
+  readonly examples: readonly string[]
+}
+export function designGoal(request: string): GoalDesign | null
 export function decodeLine(line: string): Spec
 export function encodeLine(spec: Spec): string
 export function compileRecipes(markdown: string): Map<string, App>

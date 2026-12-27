@@ -1,5 +1,6 @@
 export { createMachine, isProgram } from './program.js'
 export { synthesize } from './synthesis.js'
+export { designGoal } from './goals.js'
 export { inferRule, inferEvolution, answerExample } from './induce.js'
 export { anticipate } from './prefill.js'
 export { createSession } from './session.js'

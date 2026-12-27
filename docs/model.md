@@ -1,6 +1,6 @@
 # 선택 기능 · 자연어로 프로그램 생성하기
 
-기본 데모에서 브라우저는 입력 규칙이나 예시를 프로그램으로 컴파일합니다. “자전거 수리점에서 온 순서대로 이름을 기록하고 다음 손님을 부르는 화면”처럼 동작을 일상어로만 설명하려면 서버에 모델을 연결할 수 있습니다. 조건, 순서, 숫자가 틀릴 수 있습니다. [실제 모델 평가](../research/generation/README.md)를 참고하세요.
+브라우저는 한국어와 영어로 말한 목적을 읽고 입력칸과 동작을 함께 설계합니다. 순서를 정하거나 변화를 보고 싶은 경우처럼 바로 처리하는 예는 [목적만 말하기](goals.md)를 참고하세요. 이 문서는 브라우저가 해석하지 못한 요청을 위해 서버에 생성 모델을 붙이는 방법을 설명합니다. 오해와 계산 오류가 생길 수 있으므로 [실제 실험 기록](../research/goals/README.md)도 함께 확인하세요.
 
 ## 내 컴퓨터에서 GGUF 실행
 
@@ -18,9 +18,27 @@ npm start
 
 서버에 `Local model ready`가 뜨면 [데모](http://127.0.0.1:3000)를 엽니다. 브라우저가 자체 처리하지 못한 문장을 제출하거나 음성 입력을 확정하면 현재 서버의 모델이 시도합니다. **AI로 생성**으로 다시 요청할 수도 있습니다. 입력 중인 문장은 매번 전송하지 않습니다. CPU에서는 첫 로딩과 첫 생성에 수십 초 이상 걸릴 수 있습니다. **생성 취소**나 Esc로 돌아갈 수 있습니다.
 
-서버 한 개당 워커 한 개를 사용합니다. 요청마다 공통 지시문을 처리한 상태를 복원합니다. 동시에 한 요청만 처리하며 중단 시 이전 요청이 계속 자원을 쓰지 않도록 워커를 종료할 수 있습니다. 다음 요청은 다시 초기화해야 할 수 있습니다. 모델 파일, 파이썬 패키지, API 키는 독립 HTML에 포함되지 않습니다.
+서버 한 개당 워커 한 개를 사용합니다. 한 번에 한 요청만 처리합니다. 취소하면 워커가 가능한 다음 토큰에서 멈추고, 서버가 남은 응답을 버린 뒤 같은 모델을 재사용합니다. 10초 안에 멈추지 못한 워커는 종료할 수 있습니다. 모델 파일, Python 패키지, API 키는 독립 HTML에 포함되지 않습니다.
 
-기본 설정은 [짧은 지시문](../examples/model/compact.txt)과 [GBNF 문법](../examples/model/program.gbnf)으로 출력 형식을 제한합니다. 2,048 토큰 문맥에 지시문, 요청, 이전 정의와 출력용 320토큰이 모두 들어가야 합니다. `GENLET_GUIDED=0`을 사용하면 4,096 토큰 문맥과 원래 지시문으로 비교합니다. 실험용 `GENLET_BRIEF=1`은 형식을 더 줄여 `hours = 4`만 적어도 입력칸이 생깁니다. 이 설정은 문법 제한을 켜며, 초기 배열도 목록으로 노출합니다. 짧은 출력도 틀릴 수 있으니 [실험 기록](../research/generation/README.md)을 확인하세요.
+### 길이가 다른 두 생성 경로
+
+- 단일 계산으로 보이면 [수식 지시문](../examples/model/expression.txt)과 [수식 문법](../examples/model/expression.gbnf)으로 최대 48토큰을 요청합니다. 변수 이름에서 입력칸을 만들고, 단위와 계산을 확인할 수 있도록 식을 노출합니다. 숫자가 사라지거나 형식 검사를 통과하지 못하면 전체 프로그램을 다시 생성합니다. 이 경우 대기 시간이 길어집니다.
+- 다른 요청과 **AI로 생성**은 [설계 지시문](../examples/model/designer.txt)과 [GBNF 문법](../examples/model/program.gbnf)을 사용합니다. 입력한 값이 없는 변수나 관찰할 수 없는 버튼 등을 일부 보완한 뒤 VM에서 검사합니다. 2,048토큰 문맥에 지시문과 요청, 이전 정의, 출력용 320토큰이 모두 들어가야 합니다. 생성 경로에서 검사를 통과해도 수식이나 의도는 틀릴 수 있습니다.
+- `GENLET_FORMULAS=0`은 전체 프로그램 경로만 사용합니다. `GENLET_DESIGNER=0`은 v0.3의 [짧은 지시문](../examples/model/compact.txt)을 사용합니다. `GENLET_BRIEF=1`은 선언을 줄여 입력과 목록을 추론하는 별도 실험입니다. `GENLET_GUIDED=0`과 기본 brief 설정은 문법 제한 없이 4,096토큰 문맥을 사용합니다.
+- GPU를 지원하는 llama-cpp-python 빌드에서는 `GENLET_GPU_LAYERS=-1`로 모든 층의 GPU 배치를 요청할 수 있습니다. GPU 속도는 측정하지 않았습니다. 장치 메모리와 빌드를 확인하세요.
+
+### 공통 지시문 저장
+
+기본값은 프로세스 메모리 안에서만 지시문을 재사용합니다. POSIX의 CPU Qwen3 환경에서는 아래처럼 **신뢰하는 전용 폴더**를 지정할 수 있습니다. 선택 기능입니다.
+
+```sh
+export GENLET_PREFIX_CACHE="$HOME/.cache/genlet/prefix-v1"
+mkdir -p -m 700 "$GENLET_PREFIX_CACHE"
+npm start
+```
+
+최초 실행에서 GGUF 내용을 해시하고 고정된 지시문의 KV 상태만 저장합니다. 요청, 녹음, 사용자 토큰, 출력은 쓰지 않습니다. 재실행 시 파일 식별자·크기·수정 시각과 상태 변경 시각이 모두 일치하면 이전 모델 해시를 재사용합니다. 토큰, 문맥 크기, 스레드 수, 엔진 버전 등에 따라 저장 항목이 달라집니다. 같은 CPU 환경과 신뢰하는 불변 모델 파일에서만 재사용하세요. 빌드나 하드웨어를 바꾸면 새 디렉터리를 사용하세요. 체크섬은 우발적 손상을 감지하며 외부 파일의 신뢰성을 보증하지 않습니다. 캐시를 공유하거나 내려받지 마세요. GPU 모드와 함께 사용할 수 없습니다.
+
 
 ### 음성 입력을 먼저 계산하기
 
@@ -32,7 +50,24 @@ GGUF 서버에 연결한 뒤 **음성 앞부분 미리 보내기**를 직접 선
 
 선택 사항입니다. 음성을 개인 서버로 보내려면 [음성 모델 준비](../examples/voice/README.md)를 먼저 마치세요. 위 모델과 함께 쓰려면 같은 Python 환경을 사용합니다. `GENLET_MODEL_PATH` 없이 음성만 연결해도 됩니다.
 
+실험에 쓴 한국어 설정입니다. [음성 모델 다운로드](../examples/voice/README.md#한국어-저지연-실험)를 먼저 진행하세요.
+
 ```sh
+python -m pip install -r examples/voice/requirements-zipformer.txt
+export GENLET_PYTHON="$(command -v python)"
+export GENLET_ZIPFORMER_PATH="$(cd ../models/zip-stream && pwd)"
+export GENLET_REVIEW_PATH="$(cd ../models/zip-batch && pwd)"
+export GENLET_EARLY=1
+export GENLET_LANGUAGE=ko
+npm start
+```
+
+**서버 한국어 · 음성 전송**을 직접 선택한 뒤에 마이크를 누르세요. 브라우저 기본 음성은 브라우저의 서비스로 전송될 수 있습니다. 두 번째 인식기의 임시 후보는 미리보기에만 사용합니다. `GENLET_REVIEW_PATH`는 문장 단위 검토를 켭니다. 앞부분 재인식은 두 인식기가 모두 있을 때만 켤 수 있습니다.
+
+아래는 별도 환경에서 실행하는 Vosk와 Whisper 설정입니다. 앞에서 설정한 세 변수를 해제하세요.
+
+```sh
+unset GENLET_ZIPFORMER_PATH GENLET_REVIEW_PATH GENLET_EARLY
 python -m pip install -r examples/voice/requirements-refine.txt
 export GENLET_PYTHON="$(command -v python)"
 export GENLET_VOSK_PATH=/absolute/path/vosk-model-small-ko-0.22
@@ -88,7 +123,9 @@ npm start
 ## 키 없이 확인하기
 
 ```sh
-node --test tests/model.test.js tests/program.test.js tests/server.test.js
+node --test tests/model.test.js tests/program.test.js tests/server.test.js tests/local-model.test.js tests/equation-model.test.js
+python3 examples/model/test_prefix.py
+npm run report:goals
 npm run report:program -- --detail
 ```
 

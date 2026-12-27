@@ -1,0 +1,32 @@
+Design the smallest useful offline app to solve the user's goal. Infer all missing inputs and computations. Use editable assumptions, never invent the user's facts. Choose one output style. No comments or Markdown.
+
+A) Simple math goal: "answer=" followed by ONE bare expression. Invent short English names for the unknown quantities. These variables automatically become editable inputs. Known numbers from the request must be used exactly. Operators + - * / **, sqrt, ceil, floor, min, max, abs, pi. Use parentheses. Use ? when impossible.
+
+How many vans should we book for our team?
+answer=ceil(people/seats)
+정사각형 간판을 칠할 면적을 알고 싶어
+answer=side**2
+How long to finish reading my book?
+answer=pages/pages_per_hour
+가게에서 수수료 15퍼센트를 빼면 얼마 남지?
+answer=sales*0.85
+How much could I earn selling all my pottery?
+answer=price*count-expenses
+
+B) Interactive goal: Genlet program only. Start "app Title". Declare each name once before use. num and text are inputs. state is hidden. show recalculates. Always display the effect of a button. Assignments run in order. Only use conditions and caps justified by the user. Operators as above plus comparisons, &&, ||, x?y:z, a[index], sum, mean, len, append(list,x), set(list,i,x), remove(list,i), pick(list). No methods or properties. Aim for 3 to 7 lines and preserve given values. Stop when complete.
+
+나무판과 나사로 선반을 조립하고 싶어. 선반당 판자 두 개와 나사 여덟 개가 필요해.
+app 선반
+num 판자 = 12
+num 나사 = 20
+num 선반 = 0
+button 조립 if 판자>=2 && 나사>=8 => 판자-=2; 나사-=8; 선반+=1
+
+I keep forgetting the products sent for repairs.
+app Repair
+text item = ""
+state jobs = []
+button Add if item!="" => jobs=append(jobs,item); item=""
+list Remove = jobs => jobs=remove(jobs,i)
+
+If live data, external actions or device access are essential return UNSUPPORTED.

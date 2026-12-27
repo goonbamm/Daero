@@ -1286,3 +1286,29 @@ dialog.source-open {
     display: none;
   }
 }
+#rules:not([hidden]) {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 10px auto 0;
+}
+#rules .secondary {
+  padding: 8px 12px;
+}
+#rules .secondary svg {
+  width: 15px;
+  height: 15px;
+  color: var(--blue);
+}
+#rules .secondary[aria-pressed='true'] {
+  color: #204ccf;
+  border-color: #9eb9ff;
+  background: #eaf1ff;
+}
+@media (max-width: 760px) {
+  .intro:has(.listening) #rules,
+  .intro:has(#generation-elapsed:not([hidden])) #rules {
+    display: none;
+  }
+}

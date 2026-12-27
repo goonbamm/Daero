@@ -42,11 +42,52 @@ function draw(svg, shapes) {
 }
 
 const formats = new Map()
-export function programView(node, spec, ko, previous) {
+// Preserve identifiers in the program, show readable names on the surface.
+// Spoken and visible labels are identical, including for assistive technology.
+const labels = new Map([
+  ['남은일수', '남은 일수'],
+  ['남은주', '남은 주 수'],
+  ['남은개월', '남은 개월 수'],
+  ['최소보유량', '최소 보유량'],
+  ['그룹수', '그룹 수'],
+  ['최소판매수량', '최소 판매 수량'],
+  ['개당이익', '개당 이익'],
+  ['기존비용', '기존 비용'],
+  ['변경비용', '변경 후 비용'],
+  ['단위가격', '단위 가격'],
+  ['기존재료량', '기존 재료량'],
+  ['기존인분', '기존 인분'],
+  ['목표인분', '목표 인분'],
+  ['한명당', '한 명당'],
+  ['필요한양', '필요한 양'],
+  ['필요수량', '필요 수량'],
+  ['할인후금액', '할인 후 금액'],
+  ['연료단가', '연료 단가'],
+  ['소비전력W', '소비 전력 (W)'],
+  ['높이차', '높이 차'],
+])
+export function readable(label) {
+  return label
+    .split('_')
+    .map((t) => labels.get(t) ?? t.replace(/([a-z])([A-Z])/g, '$1 $2'))
+    .join(' ')
+}
+
+function headline(title) {
+  return title
+    .replace(/^\d+(?:일|주|개월) (?:안에|동안) /, '')
+    .replace(
+      /(?:살|구할) 돈 \d+(?:[,.]\d+)?[십백천만]*\s*원[을를]? (?:모으고 싶어|저축할래)요?$/,
+      '구입 자금'
+    )
+    .replace(/(?<=.{6}) (?:하고 싶어|궁금해|하고 싶다|알고 싶어|보고 싶어)요?$/u, '')
+    .replaceAll('_', ' ')
+}
+export function programView(node, spec, ko, previous, sameTurn = false, proposal) {
   let machine,
     resetForEdit = false
   try {
-    machine = previous?.fork(spec.source) ?? createMachine(spec.source)
+    machine = previous?.fork(spec.source, { sameTurn }) ?? createMachine(spec.source)
   } catch {
     machine = createMachine(spec.source)
     resetForEdit = true
@@ -72,7 +113,7 @@ export function programView(node, spec, ko, previous) {
   issue.setAttribute('role', 'status')
   issue.hidden = true
   const head = el('div', 'pg-heading')
-  const heading = el('h2', '', machine.title)
+  const heading = el('h2', '', proposal ? headline(machine.title) : machine.title)
   const undo = el('button', 'pg-back', ko ? '실행 취소' : 'Undo')
   const reset = el('button', 'pg-back', ko ? '초기화' : 'Reset')
   head.append(heading, undo, reset)
@@ -98,9 +139,14 @@ export function programView(node, spec, ko, previous) {
 
   function field(v, container) {
     const label = el('label', 'pg-input')
-    const title = el('span', '', v.label)
+    const caption = readable(v.label)
+    const title = el('span', '', caption)
+    const badge = proposal?.examples.includes(v.label)
+      ? el('small', 'pg-example', ko ? '예시' : 'Example')
+      : null
     const box = el(v.kind === 'choice' ? 'select' : 'input')
-    box.setAttribute('aria-label', v.label)
+    box.setAttribute('aria-label', caption)
+    box.dataset.variable = v.label
     if (v.kind === 'choice') {
       for (const value of v.options) box.append(el('option', '', value))
     } else {
@@ -111,7 +157,8 @@ export function programView(node, spec, ko, previous) {
     }
     const update = (focused) => {
       const value = machine.view[v.id].value
-      if (v.kind === 'slider') title.textContent = v.label + ' · ' + display(value)
+      if (v.kind === 'slider') title.textContent = caption + ' · ' + display(value)
+      if (badge) badge.hidden = value !== v.value
       if (box === focused) return
       if (v.kind === 'check') box.checked = value
       else if (box.value !== String(value)) box.value = value
@@ -129,6 +176,7 @@ export function programView(node, spec, ko, previous) {
     box.onblur = () => {
       if (box.hasAttribute('aria-invalid')) update()
     }
+    if (badge) title.append(badge)
     label.append(title, box)
     container.append(label)
     return update
@@ -165,12 +213,13 @@ export function programView(node, spec, ko, previous) {
     } else if (kind === 'show' || kind === 'meter') {
       const card = el('div', 'pg-value')
       const out = el('output')
-      out.setAttribute('aria-label', label)
-      card.append(el('span', '', label), out)
+      const caption = readable(label)
+      out.setAttribute('aria-label', caption)
+      card.append(el('span', '', caption), out)
       const bar = el('progress')
       if (kind === 'meter') {
         bar.max = 1
-        bar.setAttribute('aria-label', label)
+        bar.setAttribute('aria-label', caption)
         card.append(bar)
       }
       group.append(card)

@@ -1,0 +1,154 @@
+# Semantic supervision. Each line is an unordered set of predictions and
+# short phrases (separated by |) that support them. Never include full programs,
+# benchmark questions, sample answers, required titles or subject names.
+# Each tag is a column in the training target matrix. Order is irrelevant.
+
+# Collections and effects
+write amount | keep a running total | tally up | how much in total | how much altogether | how many in all | keep track of how much | keep a log of amounts | 얼마나 썼나 | 얼마나 썼는지 | 모두 얼마나 | 얼마나 모였지 | 총량 | 총합이 궁금해 | 얼마나 되는지 기록 | 누적량 | 매번 더해 | 매번 기록 | 합해서 얼마 | 얼마나 나오는지
+write amount target | reach a goal of | get up to | my target | want to reach | hit my target | get closer to my goal | aim for | trying to complete | get through | 목표를 달성 | 목표로 | 채우고 싶다 | 달성하고 싶어 | 완주하고 | 해내고 싶어 | 다 읽고 싶어 | 다 보고 싶어 | 끝내고 싶다 | 채워야 | 꽉 채우기
+write amount target money | save up | saving for | want to save | savings goal | fundraise | raise funds | need to raise | put aside | collect donations | money raised | fundraising | savings for | 적금 | 모으고 | 모으려 | 모아야 | 모아 볼까 | 돈을 모아 | 저금 | 저축 | 모금 | 기부금 | 적립 | 여행 자금 | 비상금
+write amount upper | keep it under | keep below | stay within | no more than | not go over | avoid exceeding | daily limit | a ceiling of | keep a lid on | manage my intake | limit my | cut back on | cut down on | cut my | reduce how much | reduce my | 안 넘게 | 넘지 않게 | 넘기지 않 | 넘게 쓰지 | 상한 | 이하로 | 제한하고 | 줄이고 | 줄여야 | 줄여보고 | 적게 먹 | 조절하고 싶어 | 안에서 쓰 | 이내로 | 넘기기 싫어
+write amount upper money note | watch my spending | budget | overspending | spending cap | eating into my savings | spend less | curb my expenses | track what I spend | don't want to spend | stop splurging | not spend more | 예산 | 과소비 | 돈을 아끼 | 안 쓰고 | 지출을 줄 | 돈이 어디로 | 얼마나 썼 | 지출 내역 | 한도 | 씀씀이 | 용돈 관리 | 낭비하지 | 지출 관리 | 돈 관리 | 돈을 쓴 | 남은 생활비
+write amount money | sales so far | total expenses | what I've spent | how much I spent | income so far | total revenue | 매출이 얼마나 | 매출 합계 | 얼마 벌 | 얼마나 벌었 | 벌었는지 | 수입 기록 | 지출 합계 | 총 지출 | 얼마나 들었
+write amount target | hydrate | drink enough | drink more | water intake | meet my daily | read more | finish reading | finish a book | finish a novel | want to finish | training mileage | walk more | stay hydrated | drink water | get more steps | 물 마시는 | 수분 섭취 | 마시려고 | 마시고 싶 | 마셔야 | 마시기 목표 | 걷고 싶어 | 뛰고 싶어 | 걷기가 목표 | 걸음 수 | 더 걷 | 독서량 | 읽으려고 | 읽어야 | 읽고 싶어 | 운동량
+write unit target | keep up a daily habit | keep doing | stay consistent | build a habit | make a habit | remember to practice | how many times I | keep a streak | 습관 들 | 습관으로 | 습관을 만들 | 매일 빠짐없이 | 몇 번 했 | 빼먹지 | 꾸준히 하 | 하루도 빠짐없이 | 매일 하고
+write amount debit balance floor | running low | how much is left in stock | run out of | keep enough | track stock | inventory | restock | running out | stock level | supplies on hand | stock of | keep tabs on stock | 재고가 | 재고를 | 재고 관리 | 재고 파악 | 다 떨어지 | 떨어지기 전에 | 떨어지지 않 | 떨어질까 | 바닥나기 | 품절 | 남은 수량 | 재료가 부족 | 보충할 때 | 남은 재료
+write unit debit balance upper hard | occupancy | fire code | do not overcrowd | not get too crowded | capacity limit | can only fit | capacity of | only let in | limit admission | only admit | how many spots are left | seats remaining | room for only | 정원을 | 정원은 | 정원 초과 | 입장 인원 | 까지만 입장 | 까지만 받 | 까지만 들 | 만 입장 | 초과 입장 | 수용 인원 | 몇 명까지 | 빈자리가 얼마나 | 만 받고 | 꽉 차지 않
+write amount debit balance | coming in and out | deposits and withdrawals | stock in and out | movements in and out | 입출금 | 입금과 출금 | 수입과 지출 | 들어오고 나가는 | 입고 출고 | 입출고 | 잔고가 | 잔액을
+write amount upper hard | never allow more | cannot exceed | must not exceed | maximum allowed | can't go over | 절대 넘 | 초과하면 안 | 넘을 수 없 | 초과할 수 없 | 이상은 금지
+write amount trend | see how it changes | changes over time | over time | what's the trend | keep a record of | measure progress | getting better | see my progress | improving | am I improving | how fast is it growing | progress over time | how much it grew | getting faster | getting stronger | track my measurements | personal best | watch it grow | how much it's grown | 변화를 보고 | 늘고 있는지 | 향상 | 얼마나 늘 | 줄어드는지 | 나아지는지 | 점점 느는지 | 잘하고 있는지 | 실력이 늘 | 기록이 단축 | 얼마나 빨라 | 얼마나 자라 | 얼마나 컸 | 얼마나 컸는지 | 자라고 | 성장 | 변하는지 | 추이 | 추세 | 매일 재 | 얼마나 변했 | 어떻게 달라
+write amount trend range | extremes | best and worst | highest and lowest | personal record | lightest and heaviest | spread of my | range of the | 최소와 최대 | 최고 최저 | 가장 높은 | 가장 낮은 | 최고 기록 | 최솟값 | 최대와 최소 | 제일 가벼운 | 가장 무거운
+write amount mean | on average | my average | typical amount | usual amount | find my mean | average per | 평균 | 평소 얼마나 | 평균적으로 | 보통 얼마
+write amount trend lower | getting quicker | race times | lap time | lap times | weight loss | losing weight | 체중 감량 | 몸무게가 줄 | 걸리는 시간이 줄 | 랩타임 | 랩 타임 | 얼마나 빨라졌 | 소요 시간 단축
+write amount | keeping out of | diverting from | keep track of waste | recycling totals | waste saved | waste avoided | how much have we | usage so far | 재활용한 양 | 아낀 양 | 얼마나 절약했 | 음식물 쓰레기 양
+
+# Text records, ordering, assignment and selection
+write name | remember which | keep a list of | keep tabs on who | keep track of names | remember what | keep forgetting what | 자꾸 깜빡해 | 자꾸 까먹 | 자꾸 잊어 | 기억하고 싶 | 명단을 관리 | 목록으로 남 | 잊어버려 | 누구였지 | 기억해 두
+write name detail open | borrowed from | who's borrowed | who has my | who still has | lent out | I lent | loans to friends | owes me | keep track of loans | lent my | lending out | 빌려준 | 빌려 준 | 빌려줬 | 대여한 | 빌려 간 | 빌려간 | 누구한테 빌려 | 대여 관리 | 돌려받 | 돌려줬 | 반납 | 맡긴 물건 | 외상
+write name open | who's missing | who's left | outstanding tasks | who's still waiting | pending orders | keep track of unfinished | things to complete | who's not here | stuff to pack | 준비물 빠뜨리 | 빠진 사람 | 안 낸 사람 | 덜 끝난 | 챙길 것 | 뭘 챙겨 | 남은 일 | 안 온 사람 | 아직 안 한 사람 | 할 게 남
+write name front | arrival order | first come first served | first in line | first in first out | queue | in order of arrival | waiting list | who's next in line | who came first | waitlist | in the order they came | 줄 서는 | 순서대로 불러 | 온 순서 | 도착 순 | 도착한 순 | 먼저 오는 | 먼저 들어온 | 먼저 온 | 온 사람부터 | 대기 순 | 대기 명단 | 대기열 | 대기자 | 웨이팅 | 선착순 | 접수 순
+write name rotate | rotate duties | alternate turns | take turns | whose turn | fair rotation | take it in turns | who's up next | go round the group | rotate through | everyone gets a turn | rotate chores | 돌아가면서 | 당번 | 번갈아 | 돌아가며 | 로테이션 | 돌아가야 | 차례로 맡 | 누구 차례 | 차례인지 | 매번 바꿔 | 순번을
+write name shuffle | random order | order of presentations | set the order | in what order | mix up the order | scramble the order | fair order | randomized order | without repeats | shuffle the order | randomly order | 순서 정하기 | 순서를 정 | 발표 순서 | 순서를 공평 | 무작위 순서 | 순서 좀 섞 | 순서가 필요 | 순서를 무작위 | 순서 추첨 | 순서를 뽑
+write name draw | pick one | pick someone | choose one | raffle | draw a name | draw a winner | lucky draw | lucky winner | random winner | decide at random | choose randomly | lottery | pull a name | leaves it to chance | can't decide | 골라줘 | 골라 줘 | 한 명 뽑 | 제비뽑 | 당첨자 | 뽑고 싶어 | 추첨 | 랜덤 | 무작위로 뽑 | 무작위로 고 | 결정 장애 | 뭐 먹지 | 뽑아줘 | 뽑아 줘
+write name votes | majority vote | vote on | voting for | vote for | poll | most popular | fan favorite | what everyone wants | which do people prefer | people's choice | opinion vote | vote to decide | vote between | 투표 | 다수결 | 가장 인기 | 제일 인기 | 선호도 | 득표 | 인기 순위 | 표가 많은 | 의견을 모아
+write name votes points | who's ahead | keep score | leading the game | league standings | which team is winning | points per team | scoreboard | 누가 이기는 | 누가 앞서 | 점수 경쟁 | 점수판 | 팀별 점수 | 득점 | 시합 점수 | 경기 점수 | 점수 차
+write name shuffle groups | divide into teams | form teams | make teams | random groups | split into groups | teams at random | pair everyone up | group people | 팀 나누 | 팀을 나누 | 팀을 짜 | 조 편성 | 조를 짜 | 조 나누 | 모둠을 | 조를 나누 | 짝을 지어
+write name amount share | settle up with | who owes what | balance expenses | split expenses | shared expenses | split the costs fairly | settle our costs | paid for the group | fair share of expenses | 같이 쓴 돈 | 각자 얼마씩 | 비용 분담 | 경비를 나누 | 정산하고 싶 | 경비 정산 | 누가 얼마를 내 | 비용을 공평
+
+# Modifiers learned independently from actions and calculations
+money | dollars | won | cash | money | euros | bucks | spending | expenses | rent | fund | 저축액 | 원씩 | 만원 | 만 원 | 원을 | 원 안 | 금액 | 경비 | 생활비 | 용돈 | 식비 | 비용 | 지출 | 교통비 | 돈을
+period | per day | each day | every day | per week | each week | daily | weekly | a day | this month | monthly | a month | this week | every week | 하루 | 하루에 | 하루 동안 | 매일 | 매주 | 이번 달 | 이번달 | 일주일 | 매달 | 한 달 | 한달 | 매월 | 주마다 | 이번 주 | 오늘
+pace | by the end of | days to go | days left | weeks to go | by my deadline | before my deadline | days remaining | 며칠 남 | 남은 기간 | 기한 내 | 마감까지 | 기한까지 | 언제까지 | 하루에 얼마나 | 하루에 몇 | 하루에 얼마
+compare | compared to | versus | compare | which one | which of | difference between | different options | side by side | 비교 | 두 곳 중 | 서로 얼마나 | 어느 쪽 | 둘 중 | 두 개 중 | 차이가 궁금
+note | by category | by item | by reason | every purchase | spending by | where it goes | 항목별 | 내용도 | 어떤 걸 | 용도별 | 어디에 | 내역까지 | 사유도
+
+# Dependencies. A column can itself be a labeled expression. Dependencies are
+# inferred from its free names. Slashes are ordinary division. No app registry.
+unitPrice=cost/size compare minimize | cheaper per | best deal | better value | better buy | best value | more economical | cost effective | which is cheaper | price per unit | unit price comparison | bang for my buck | best price by weight | 가성비 | 뭐가 더 싸 | 뭐가 싼 | 어느 게 더 싸 | 더 저렴 | 단가 비교 | 저렴한지 | 더 경제적 | 어떤 게 이득 | 어떤 게 이득인지 | 어느 게 나은지
+unitPrice=cost/size | cost per unit | per item cost | cost per gram | price per gram | how much each | 단위 가격 | 한 개당 얼마 | 개당 가격 | 개당 얼마 | 그램당 | 한 장에 얼마
+breakEven=ceil(fixedCost/(price-cost)) margin=price-cost | break even | break-even | cover my costs | cover the rent | cover our costs | recoup my costs | get my money back | 본전 | 손익 분기 | 손익분기 | 원금 회수 | 투자금 회수 | 적자를 면 | 비용을 회수
+profit=(price-cost)*quantity-fixedCost | is it profitable | profit | how much would I make selling | turn a profit | how much could we earn | money can I make | 순이익 | 얼마 남을까 | 팔면 얼마나 남 | 팔면 얼마나 벌 | 수익성 | 수익이 | 이익을 | 흑자
+net=pay*(1-fee/100) | hourly pay after | after fees | take home pay | pay after commission | earnings after | invoice after | 수수료 빼면 | 수수료를 빼 | 알바 실수령 | 수수료 제외 | 수수료 떼고
+pay=hours*rate | wages | hours worked | hourly pay | hourly rate | bill for my time | paycheck | 일당 | 시급 | 일하고 받을 돈 | 주급
+fuelEconomy=distance/fuel | fuel economy | mileage per tank | gas mileage | miles per gallon | fuel efficiency | fuel consumption per trip | 연비 | 기름 일 리터로 | 기름 한 번
+savings=(before-after)*days | how much could I save | how much would I save | savings from switching | how much cheaper would | money I could save | 절감액 | 얼마나 아낄 | 얼마나 줄어들 | 얼마나 절약될 | 얼마나 절약할 | 얼마나 아껴 | 이득일까
+cost=distance/fuelEconomy*fuelPrice | how much gas money | gas bill | gas cost | fuel costs | how much will gas | 연료비 | 주유비 | 기름값
+cost=watts*hours*days*price/1000 | electricity cost | electricity bill | electric bill | power bill | cost to run | 전기요금 | 전기세 | 전기료
+speed=distance/hours | average speed | miles per hour | how fast am I going | speed of my ride | 평균 속도 | 평균속력 | 시속
+speed=60/pace | pace converter | pace to speed | km per hour from pace | kilometres per hour | kilometers per hour | 페이스를 속도로 | 페이스가 시속
+pacePerKm=minutes/distance | pace for a run | running pace | how fast per kilometer | minutes per mile | target pace | 평균 페이스 | 킬로당 몇 분 | 달리기 페이스
+slope=rise/run*100 | slope | steepness | how steep | gradient of | grade of a hill | 경사도 | 경사율 | 얼마나 가파
+total=bill+tip tip=bill*percentage/100 | tip should I leave | tip amount | tip calculator | tipping | restaurant tip | how much to tip | plus tip | 팁을 | 팁 비율 | 팁까지 | 팁 얼마
+subtotal=price*(1-discount/100) | sale price | after discount | discounted | percent off | with a discount | 할인하면 | 할인가 | 세일가 | 할인 후 | 할인받으면
+total=subtotal*(1+tax/100) | sales tax | add tax | including tax | after tax is added | with VAT | 부가세 | 세금 포함 | 세금을 더
+portion=total/people | per person | equally among | per guest | equally between | even shares | each person's share | 인당 얼마 | 한 명당 얼마 | 한 사람당 | 똑같이 나누면 | 균등하게 나누
+containers=ceil(quantity/size) | how many bags | how many boxes | number of boxes | how many packs | packs do I need | how many trips | fit into boxes | pack them up | 몇 상자 | 상자가 몇 | 몇 박스 | 박스가 몇 | 몇 봉지 | 몇 묶음 | 몇 대가 필요 | 몇 번에 나눠 | 몇 개를 사야 | 최소 몇 통
+perDay=ceil(quantity/days) | a day to finish | daily quota | daily reading plan | pages a day | per day to finish | 하루에 몇 쪽 | 하루에 몇 장 | 하루 분량
+fahrenheit=celsius*9/5+32 | fahrenheit | celsius to fahrenheit | degrees f | 화씨로 | 화씨 온도 | 화씨가
+celsius=(fahrenheit-32)*5/9 | to celsius | in celsius | metric temperature | 섭씨로 | 섭씨가
+area=width*height | square metres | area of my room | area of a rectangle | 면적 | 직사각형의 넓이 | 넓이가 얼마나 | 몇 제곱미터
+litres=width*height*depth/1000 | volume in liters | tank capacity | how many litres fit | aquarium volume | 수조 용량 | 몇 리터가 들어 | 어항 물
+increase=(after-before)/before*100 | percent change | percent increase | growth rate | how much percent | percentage change | 증가율 | 증감률 | 몇 퍼센트 늘 | 성장률
+needed=servings*ingredient/original | scale the recipe | scale a recipe | adjust the recipe | scale up my recipe | for more servings | 레시피를 늘 | 레시피 분량 | 인분으로 늘 | 인분으로 바꿔 | 인분 분량
+
+# Plain discourse, unrelated requests, timing and other existing controls are
+# zero targets. Negative evidence matters for model fallback.
+- | the | and | is | for | of | an | want | want to | need | can I | I have | how do I | how can I | I would like | how can | what is | who | how | how much | how many | more | my | help me | please | a | will | into | me | am | keep | what | something | don't want to | build | make | me a | app | now | do I need | would | make a | this | that | over | under | in | make me | could | with | up | it | about | on | want a | on a | one | by | enough | so | next | some | time | days | daily weather | percent | leave | thanks | about my | be | price | from | find | get | at | tell me | show me | and show | all | team | meet | to | would like to | is it | get my | drink | from the | difference | expenses for what | switching | current | when | minutes | to get | much | spend | an amount | can we | down | used | this week is
+- | 갖고 싶어 | 하고 싶어 | 싶다 | 하고 싶은데 | 싶어요 | 알고 싶어 | 뭘까 | 궁금해 | 얼마나 | 뭐가 | 바꾸고 | 이번에 | 친구랑 | 친구들 | 친구들이랑 | 어디로 갈까 | 뭔가 | 하려고 | 합시다 | 이제 | 지금 | 조금 | 필요해 | 정하고 싶어 | 만들어 줘 | 만들어줘 | 정해줘 | 도와줘 | 얼마야 | 몇 개 | 해야 | 할까 | 하나 | 하면 | 무엇 | 어떻게 | 맨날 | 이야기 | 찾아줘 | 알려 줘 | 어떤 | 정말 | 만들고 | 없을까 | 이거 | 주세요 | 때문에 | 알려줘 | 생각 | 구해줘 | 오늘 날씨 | 알고 싶은데 | 어떤 게 | 하고 싶다 | 잘하고 싶어 | 가고 싶어 | 정해야 | 하고 | 싶어 | 보고 싶어 | 보여 줘 | 하고싶어 | 대한 | 하는지 | 고민이야 | 누가 | 없는지 | 같이 | 간단한 | 만들 | 생각나 | 단위 | 얼마나 더 | 시간은 | 시작하고 | 싶은데 | 되나 | 있을까 | 모르겠어 | 정도 | 남았어 | 구하고 | 작년에 | 앞으로 | 원래 | 올해 | 하루가 | 되면 | 계속
+- | alarm | timer | notes | to do list | checklist | expense tracker | counter | turn lights on | how is the weather | text my friend | order my food | send message | what time is it | get tomorrow's forecast | order online | book a ticket | 닫아 줘 | 타이머 | 알람 | 카운터 | 체크리스트 | 더치페이 | 메모장 | 휴식 | 집중 | 지출 기록 | 비 오는 날 | 날씨 알려줘 | 연락하고 싶어 | 전화해 줘 | 주문해 | 결제해 줘 | 누르면 | 버튼을 | 클릭 | 화면에 표시
+
+unitPrice=cost/size compare minimize | 저렴 | 더 싸게 | 가격 비교 | 더 싼 | 제일 싼 | 가장 경제적 | 돈이 덜 드 | lowest price | most affordable | cheaper | better price | better bargain
+write amount target | litres of water | glasses of water | pages to read | enough hours of sleep | more sleep | 물 섭취 | 물을 충분히 | 충분히 마시 | 수분을 보충 | 하루 물 | 매일 물 | 독서 습관
+write amount upper | fewer cups | fewer cigarettes | scale back | keep my intake low | 적게 마시 | 안 마시고 | 줄이려고 | 넘기면 안 | 줄일래 | 적게 쓰 | 넘기고 싶지 않 | 줄일 수 있게
+write unit upper | cut down on smoking | stop smoking | 담배 줄 | 금연
+write name draw | 발표할 사람 | 누가 발표 | who presents | who should go first | random choice | 뭘 먹을지 | 랜덤으로 | 하나를 골라
+- | see my friends | see my name | out | in line with | to go | I need | I'd like | do | I want to | I want to see | to see | see my | I don't | family | friends | or | best | what can | looking for | and what | how is | best restaurant | track | find out | on my | like to | track my | over my | want to have | find out my | run | line | day | time to | left | of my | in my | who is | cost | office | money is | cost of | I have to | down to | product | get more | buy a | time I | person | long | to get more | current price | period | dinner | order | water | can you | some time | how can I find | go | do not | weather in | paid | room | stop | no | any | tonight | want to build | compare what | 나의 | 아이가 | 얼마일까 | 언제 | 마시고 | 기르고 | 먹고 | 가끔 | 오늘은 | 어제 | 몇 명 | 항상 | 신청 | 먹을 | 사람 | 추천해줘 | 사람을 | 써줘 | 몇 번 | 일정을 | 뭘 할까 | 작업 | 알려주면 | 만들자 | 생각해 | 만나고 | 해보고 | 가르쳐 | 뭘 입 | 이름은
+
+write unit debit balance upper hard | 만석 | 만원일 때 | 빈자리 | 빈 자리가 | 남은 자리 | 자리가 없을 때 | 자리 남 | 인원 제한 | 좌석이 얼마나 | how many seats are free | how many people can enter | full house | spots left
+- | start with | push | press | tap | toggle | flip | switch | every push | seconds later | play a game | not a limit | on click | cannot tell | need a sign | next meeting | film | how far | both | enter data | add button | add to the | cancel | fly | each button
+
+write unit cells | check off a square | tick each cell | mark the squares | seat by seat | seat map | track each seat | a seating plan | rows of seats | seating chart | seats in each row | 좌석 배치 | 자리 배치 | 자리마다 | 각 좌석 | 각 자리 | 자리를 눌러 | 자리 현황 | 좌석을 체크 | 좌석표 | 한 줄당 | 좌석 별로 | 사물함 별로 | 칸마다 | 칸씩 채워 | 칸 하나씩 | 칸을 채우 | 한 칸씩 | 사용 중인 자리 | 빈 곳을 한눈에
+write amount money upper | 아끼고 싶 | 예산 안 | 아끼기 | 절약하고 | 지출이 많 | 덜 쓰 | 지출을 관리 | spending less
+write amount money target | 돈 모으기 | 모을 거 | 모을거 | 모으자 | 모으기 | 돈 모을 | 저축할 | 모아보자 | save for | put money away
+
+write amount upper | 덜 마시고 | 마시는 양을 줄 | 섭취량을 줄 | 줄이고 싶어 | 줄이기 | 적당히 마시 | 그만 마시 | 조금만 마시 | drinking too much | drink less | drink fewer | less caffeine | limit intake
+write amount target | 충분히 자고 | 더 자고 | 잠을 늘리 | 잠을 더 자 | sleep longer | sleep enough | more hours of sleep
+- | are | were | being | has | have | had | if | there | these | should | whatever | day | here | only | another | some | else | which | is | she | he | can | they | what | whom | very | our | them | myself | yours | need to | looking | turn | food | tell | got | an app | we | why | did | was | everyone | does | many | way | so much | do you | your | where | on the | trying | would like | whether | must | was | the other | until | to a | daily updates | this year | same | one day | my day | how is my | find me | single | practice | create | find out | new | to know | need to see | I think | on the way | on time | idea | I would | with friends | simpler | some more | need this | the rest | ideas | and I want | commute | decided | begin | try | add | want my | in total what | our home | picture | help | to do | stuff | today | most | in the morning
+
+- | 인원 | 인원을 | 몇 명이 | 입장 | 자리 | 빈 | 얼마나 됐나 | 가격 | 싼 | 사용 | 진행 | 목표 | 목록 | 기억 | 날짜 | 오늘은 뭘 | 회의 | 이름 | 주문 | 확인 | 품질 | 좌석 | 화면 | 숫자 | 공평하게 | 잔 | 수거 | changes | play | power | full | money to | margin | lamp | item | fifty | person | that is | thing | more money | surprise | cup | shopping | check | to change | build a game
+
+# Short intent spans and temporal/quantity relations. Nouns and numerals
+# can be copied into independently inferred goals and event schemas.
+write amount target | hit a target | hit our goal | meet a target | get to my goal | reach our target | work towards | make progress on | get done by | complete within | want to finish | finish at | have enough for | need to complete | want to collect | 목표야 | 목표입니다 | 목표로 삼 | 다 마치 | 채우려고 | 목표량 | 끝내려면 | 해내기 | 달성하려면 | 정복하려고 | 끝낼 거 | 모아야지 | 안에 끝내 | 다 풀고 | 끝마치고 | 끝낼 수 | 외우고 싶 | 외워야 | 끝내는 게 | 쌓고 싶
+write amount target money | save money for | put money aside | save enough | start saving | want to afford | afford a new | saving up | reach my savings | funding goal | 목표 금액 | 저축 | 목돈을 | 구입 자금 | 돈을 마련 | 살 돈 | 여행비를 모 | 모으 | 모으기 | 모을래 | 모으는 | 적립금 | 금액을 모아 | 돈 모아 | 비상금을 마련 | 마련하려고 | 모아야 해
+write amount upper | not exceed | can spend up to | at most | under budget | stay under | manage the limit | no more | not go above | over my allowance | go over my limit | 너무 오래 | 너무 많이 | 과하게 | 넘기지 | 넘지 | 이하만 | 넘기면 | 이하만 쓰고 | 넘겨선 | 정도만 쓰 | 넘으면 | 이내에만 | 안 넘기고 | 선에서 | 안으로 줄 | 줄이자 | 안 넘었으면
+write amount upper money note | watch my expenses | curb spending | less on | watch where my money | my weekly spending | stick to a budget | blow more than | 지출을 아끼 | 아껴 쓰 | 용돈을 아껴 | 경비를 아끼 | 돈을 쓰 | 돈 아끼 | 지출 금액 | 예산을 지키 | 씀씀이를 줄 | 만 쓰고 | 밖에 못 써
+write amount target | hydration goal | drink a day | drink more water | litres a day | enough water | water habit | 충분한 수분 | 물 마시 | 하루에 물 | 물을 마 | 리터씩 | 물을 더 | 수분을 더 | 물을 자주 | 물을 잘 | 마신 물
+write amount trend | see the increase | changes daily | growing over time | growth diary | measure my improvement | personal records | getting larger | 성장세 | 키가 크 | 얼마나 크 | 키를 재 | 생장 | 높이 변화 | 성장 기록 | 얼마나 좋아 | 변화량 | 느는지 | 어떻게 늘 | 잘하는지 | 줄어드나
+write amount mean | average of | find an average | typical value | 평균값 | 보통 얼마나
+write name front | first to arrive | ordered by arrival | who was here first | waiting their turn | 차례대로 | 대기 순번 | 기다리는 사람 | 순서로 안내 | 기다린 순서 | 줄을 서 | 들어온 순
+write name rotate | taking turns | whose job | who should take | share the duty | fair division of chores | rotate between | take a turn | covering shifts | 번갈아가며 | 공평하게 맡 | 교대로 | 다음 차례 | 다음 사람은 | 누가 맡 | 누가 할 차례 | 나눠서 맡 | 돌아가 | 분담하고
+write name detail open | loans | on loan | keep track of borrowed | loaned to | things I loan | borrowed things | loaning | lent to | borrowed items | give back | due back | 누가 가져갔 | 못 돌려받 | 대여 물품 | 주인에게 돌려 | 돌려줄 | 나눠 준 물품 | 맡겨 둔 | 빌린 물건 | 반납일
+write name draw | draw straws | choose a winner | pick the winner | at random from | chance to win | win a prize | decide who gets | lottery winner | pick a lucky | 대신 정해 | 결정해 줘 | 랜덤으로 정 | 추첨으로 뽑 | 랜덤 추첨 | 당첨 | 골라주 | 누구 한 명 | 한 명만 | 누가 할지
+write name votes | vote on a | cast a vote | hold a vote | group poll | collect votes | by vote | everyone vote | votes for | 다수의 의견 | 표를 받아 | 의견이 갈 | 제일 좋아하는 | 선호하는지 | 인기 있는 | 선호하는 곳 | 의견을 물어 | 표결
+write name shuffle | randomize order | decide the order | decide presentation order | 순서 좀 정해 | 순서를 결정 | 발표자 순서 | 순서를 섞 | 순서 만들
+write name shuffle groups | random teams | put everyone in groups | divide us into | form groups | split up into | select teams | 조를 구성 | 팀 배정 | 팀 편성 | 짝짓기 | 팀을 구성 | 조 짜기
+write name amount share | share our bills | split the bill fairly | divvy up the costs | settle the tab | what everyone owes | split the check | each of us owes | 나눠 낼 | 나눠야 할 돈 | 돈을 나누 | 회비 정산 | 인당 내야 | 나눠서 내 | 돈 정산 | 돈을 공평 | 비용 정산 | 얼마씩 내
+write amount debit balance floor | stock of | inventory levels | enough supplies | inventory running low | keep from running out | keep a supply | stock left | spare parts left | supplies last | 재고 | 재료가 모자 | 재료가 얼마나 | 보유량 | 소진되는 | 부족하지 | 재료가 몇 | 얼마나 남아 | 보충하기 | 소모품 관리
+unitPrice=cost/size compare minimize | costs less per | cost less per | less per unit | less per | better price per | cheaper by weight | better bargain | deal per | value for money | best deal per | most for my money | 어느 게 비 | 뭐가 더 이득 | 어떤 게 더 | 단가가 | 가격이 싼 | 가격 대비 | 더 알뜰 | 양 대비 | 더 합리적 | 저렴할 | 싸게 사 | 이득인지 | 더 나은지
+breakEven=ceil(fixedCost/(price-cost)) margin=price-cost | costs covered | sell to cover | enough sales | cover our expenses | for it to pay for itself | avoid a loss | 몇 개 팔아야 | 몇 잔 팔아야 | 얼마나 팔아야 | 남는 장사 | 손해 안 보 | 얼마나 팔면 | 손해 보지 | 적자가 안 | 비용은 건지 | 돈은 건지 | 건질 수 | 건져야 | 이익이 나려면
+savings=(before-after)*days | money saved by | save by switching | reduce my bill by | 얼마 아끼 | 절약 | 얼마나 아껴 | 절감될지
+- | improve my credit score | my savings account | debit card | checking account | transfer money | my account | log in | credit rating | my credit | banking | show the news | make changes | can I make | booking a flight | on my calendar | play music | mute | turn up the volume | as soon as | home address | what's the date | log into | enter my account | invest | match the color | live prices | my next | how long does | open the door | close the door | read messages | subscriptions list | 가고 싶 | 앱을 만들고 | 하나만 | 지금 몇 | 상관없어 | 영상으로 | 몇 개 팔 | 스피커 | 메일로 | 매일 알려
+
+# Actions and reductions on binary observations, obligations and capacities
+write binary | pass percentage | percentage of successful | success rate | accuracy rate | winning percentage | win probability | odds of winning | win rate | approval rate | how often we win | how often I succeed | hit rate | chances of winning | pass rate | 성공률 | 성공 확률 | 승률 | 이길 확률 | 이기는 비율 | 통과율 | 합격률 | 정답률 | 적중률 | 맞출 확률 | 성공 비율 | 이겼는지 | 얼마나 자주 이길
+write amount debt balance debit money | owed money | money I lent | debt payments | pay down | paying back | paying off | still owe | installment | how much is owed | loan balance | money back in parts | repay a loan | left to pay | 아직 얼마 | 빚을 갚 | 대출 상환 | 갚을 돈 | 미수금 | 대금을 나눠 | 남은 원금 | 할부금 | 분할 상환 | 돈을 나눠 받 | 돈을 돌려 | 돌려받을 돈 | 받을 돈 | 돈을 빌려 | 빌려준 돈 | 돈을 갚
+write name pair | study partners | pair off | make pairs | no repeat partners | unique pairs | different partners | pair people | practice partners | pair up | shuffle partners | 짝을 바꿔 | 한번씩 만나 | 돌아가면서 짝 | 파트너가 겹치지 | 둘씩 매칭 | 짝꿍 정하기 | 짝을 정하 | 짝을 만들어 | 조합이 겹치지 | 중복 없이 짝
+capacity | limited by | can I make with | how many can we make | how many can I make | can I build | how many could I build | before we run out | before I run out | bottleneck | production limit | materials for | enough materials | 얼마나 만들 수 | 몇 개 만들 수 | 최대 몇 개 | 최대 생산 | 몇 개까지 | 재료로 몇 | 재료가 다 떨어지기 | 몇 명분 | 최대 몇 명
+timeBound | within a week | before the deadline | before the end | by the end | in a week | week goal | weeks from now | days from now | finish in | weeks to finish | deadline in | days to finish | deadline | 일 안에 | 주 안에 | 기간 안에 | 주 동안 | 주 뒤에 | 일 내로 | 일이면 | 주 이내에 | 일 안으로 | 까지는 | 일 동안 | 일까지 | 일이 남 | 개월 내로 | 남은 주
+write name open | checklist of tasks | tasks outstanding | tasks left | need to pack | things for the trip | who didn't come | attendees missing | attendance roll | 할 일을 빼먹 | 해야 할 일을 | 챙겨야 할 | 준비물을 | 준비물 목록 | 출석 체크 | 출결 관리 | 참석 여부 | 빠뜨리지 | 챙기고 싶
+write amount trend | how much it has grown | plant growth | how well it is growing | weigh-ins | check my weight | 무게를 재 | 키가 자라 | 키가 얼마나 | 길이를 재 | 몸무게를 | 몸무게가 어떻게 | 연습 성과 | 점수가 오르
+
+write name pair | every pair | two at a time | change partners | same partner | pair again | twice with the same | doubles partners | partners without repetition | pairs of two | 짝이 | 같은 짝 | 짝이 되지 | 짝지어 | 짝이 안 | 짝을 짓 | 두 명씩 | 짝을 맺 | 짝을 바꾸 | 페어를 | 짝 중복 | 다른 짝 | 서로 다른 짝
+write name rotate | 담당 순서 | 누가 맡아야 | 맡을 차례 | 맡을 사람 | 다음 담당 | 매번 한 명 | 누가 맡아 | 번갈아 가며 | 돌아가야 | 순서를 돌 | rotation | duty roster | shifts in rotation
+write amount target | 있어야 해 | 필요 금액 | 모아 놓 | 언제쯤 모 | 모을 수 | by the deadline | need to have saved | will need to have | how much to set aside | by next month
+- | one more time | how do I make | how do you make | how can I be | transfer funds | name change | need to get to | what kind | I want information | what should I do | i like | you know | save my account | how to make | what type | what should | is there a | make it | tell me how | on my own | what's my | existing card
+
+# Reusable relations and incomplete-word evidence in conversational speech
+pay=hours*rate | invoice my hours | billing by the hour | per hour worked | hourly billing | how much for my time | 시간당 | 근무 시간 | 근무한 시간 | 아르바이트비 | 일한 시간
+net=pay*(1-fee/100) | commission deducted | after a commission | net of fees | after a fee | minus the fee | net pay | after commission | 제하고 받을 | 수수료를 제외 | 수수료까지 떼 | 수수료 차감
+total=bill+tip tip=bill*percentage/100 | with tip | including tip | include the tip | including the tip | leave a tip | 팁까지 합 | 팁 포함 | 팁 더해서
+portion=total/people | split evenly | split equally | split the total | share equally | divide evenly | equal parts | per head | 각자 부담 | 똑같이 낼 | 인당 금액 | 나눠서 내면 | 나누어 낼 | 인당 부담
+subtotal=price*(1-discount/100) | discount applied | with discount | discount price | 할인 전후 | 쿠폰 할인 | 적용되는 할인가
+total=subtotal*(1+tax/100) | plus tax | tax included | tax added | after tax | tax on top | 세금까지 | 부가 가치세 | 세금을 포함
+capacity | can i make using | can we make using | can we make from | can i make from | can we make with | can i craft with | can i craft using | can i produce with | will i be able to make | can i assemble from | can i put together | can be made with | how many units can i get | production capacity | maximum number of | 어떻게 하면 더 많이 만들 | 몇 벌 만들 | 몇 세트 만들 | 몇 개나 만들 | 몇 개를 만들 | 얼마까지 만들 | 몇 명이나 먹 | 남은 재료 | 재료로 최대 | 만들 수 있는 양
+write amount money target | save towards | saving towards | saving up for | set money aside | saving enough | savings target | 돈 모으 | 필요한 목돈 | 살 돈 | 마련할 돈 | 구입 자금 | 자금 마련 | 돈 모을 | 모을래 | 저금하고 | 준비 자금 | 모아야 해 | 모아 두고 | 저축을 | 비용을 모
+write amount upper money note | cap my spending | cut my spending | rein in spending | stay on budget | within budget | 이번 달 예산 | 여행 경비 관리 | 씀씀이를 줄 | 어디에 얼마 | 지출을 줄 | 지출 줄이 | 낭비를 줄 | 소비를 줄
+write amount trend | see how well | how much it grows | see if i am improving | 얼마나 잘하는 | 성장 과정 | 얼마나 늘었 | 늘고 있는지 | 줄고 있는지 | 얼마나 나아 | 나아지는지
+write amount target | finish within | read the whole | complete all | by the time | 끝내려면 | 끝내고 싶 | 다 읽으 | 다 읽고 | 다 풀고 | 모두 끝내 | 해내려면
+write amount upper | 넘게 안 | 넘지 않는 선 | 이하로 | 선을 지키 | 한도 내에 | 좀 줄여 보고 | 적게 먹
+write amount trend range | track my measurements | record highs | record lows | best and worst days | 가장 잘한 | 극단값
+- | 일기 쓰고 | 잘 하는 법 | 전화번호 | 번역해 | 받을 수 있나요 | 컴퓨터 만드는 법 | 구입처 | need to check | math homework | be able to | can i use | how do i build | write a report | how to become | color of
+
+
+write amount duration note | track time on | how much time i spend | time i spend | time spent | time on each | hours i put in | how long i spent | 시간 기록 | 시간 얼마나 썼 | 쏟은 시간 | 공부 시간 관리 | 공부 시간 기록 | 작업 시간 | 걸린 시간

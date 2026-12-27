@@ -1,5 +1,6 @@
 import { synthesize } from './synthesis.js'
-import { valid } from './schema.js'
+import { designGoal } from './goals.js'
+import { valid, markProposal, proposalFor } from './schema.js'
 import { normalizeAlias, indexPatterns, bindPattern, compileRecipes } from './lines.js'
 import { spokenNumbers, numeral, number } from './numbers.js'
 import catalog from './recipes.js'
@@ -175,6 +176,36 @@ export function ready(input, next, previous = [], recipes = presets) {
     .replace(/[.!?。]+$/, '')
     .trim()
   if (recipes.has(normalizeAlias(text))) return true
+  // A partial quantity can acquire a different meaning at the next syllable.
+  // Do not offer editable values for an unfinished unit of measure.
+  if (next.some((s) => s.type === 'program')) {
+    if (/\d\s*(?:리|밀리|밀리리|킬로미|킬로그|퍼센|페이)$/u.test(text)) return false
+    const proposal = proposalFor(next)
+    if (proposal) {
+      // A generic log or an isolated object often becomes a more
+      // specific operation in the next few syllables.
+      const simple = proposal.features.every(
+        (k) => ['amount', 'write'].includes(k) || k.startsWith('containers=')
+      )
+      if (
+        simple &&
+        !/추가|기록해|합계|총량|얼마나 썼|몇 개|필요|log|record|how many|total/i.test(text)
+      )
+        return false
+      if (
+        proposal.features.includes('money') &&
+        proposal.features.includes('target') &&
+        !/원|돈|저축|금액|비용|자금|금전|모금|기부|[0-9a-z$]/i.test(text)
+      )
+        return false
+    }
+    // Ranks and unfinished number words are not usable drink quantities.
+    if (
+      /물[을은]? |마시|음료/.test(text) &&
+      /(?:\s[일이삼사오육칠팔구십한두세네입]$|\d\s*위(?:터|\s|$))/.test(text)
+    )
+      return false
+  }
   if (next.some((v) => v.type === 'program') && !remove.test(text)) return true
   if (remove.test(text) || !next.length) return false
   // An interim mention of a tool already on screen is often the prefix of
@@ -215,6 +246,35 @@ export function ready(input, next, previous = [], recipes = presets) {
 export function plan(input, previous = [], recipes = presets, interim = false) {
   if (typeof input !== 'string' || input.length > 2000) return null
   if (!valid(previous)) return null
+  const known = direct(input, previous, recipes, interim)
+  if (known === false) return null
+  // A bare quantity can make "cut down to two cups" look like a request
+  // for a counter. Keep explicit tools, personal recipes and edits first.
+  const implicitCount =
+    known?.length === 1 &&
+    known[0].type === 'counter' &&
+    !intents.counter.test(input) &&
+    !recipes.has(normalizeAlias(input)) &&
+    /싶|줄이|넘|이내|이하|이상|제한|목표|모아|채우|안 쓰|짝|안에|할래|잔까지|까지만|당\s*.+몇|\b(?:want|limit|cut|reduce|under|save|reach|goal|within|per)\b/i.test(
+      input
+    )
+  const combinedBill =
+    known?.length === 1 &&
+    known[0].type === 'split' &&
+    !recipes.has(normalizeAlias(input)) &&
+    /팁|세금|부가세|세율|할인|\b(?:tip|discount|tax|vat)\b/i.test(input)
+  if (known && !implicitCount && !combinedBill) return known
+  const inferred = designGoal(input)
+  if (
+    combinedBill &&
+    (!inferred?.features.includes('portion=total/people') ||
+      !inferred.features.some((k) => k.startsWith('total=')))
+  )
+    return null
+  return inferred ? markProposal([{ type: 'program', source: inferred.source }], inferred) : known
+}
+
+function direct(input, previous, recipes, interim) {
   const normalized = input
     .normalize()
     .trim()
@@ -238,10 +298,10 @@ export function plan(input, previous = [], recipes = presets, interim = false) {
   const expression = text.match(/^(.{0,28}?(?:계산기|calculator))\s*[:：]\s*(.+)$/i)
   if (expression) {
     const app = [{ type: 'calculator', title: expression[1], formula: expression[2] }]
-    return valid(app) ? app : null
+    return valid(app) ? app : false
   }
   const custom = table(text)
-  if (custom) return valid(custom) ? custom : null
+  if (custom) return valid(custom) ? custom : false
   if (negated.test(text)) return null
   const matches = Object.entries(intents)
     .map(([type, pattern]) => ({ type, match: text.match(pattern) }))
@@ -251,7 +311,8 @@ export function plan(input, previous = [], recipes = presets, interim = false) {
   const numeric = numericText(text)
   if (numeric === null) return null
   const resolved = pattern(numeric, recipes)
-  if (resolved !== undefined) return resolved
+  // A matched recipe with invalid arguments must decline the whole request.
+  if (resolved !== undefined) return resolved ?? false
   const time = durations(numeric)
   const people = number(
     numeric.match(party)?.[1] ?? numeric.match(/(?:between|among)\s+(\d+)\b/i)?.[1]

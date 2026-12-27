@@ -1,0 +1,57 @@
+# Short meaningful phrases, not full applications. A role, a dimension and
+# a physical relation may each be inferred from different parts of a sentence.
+# Rates have direction but the solver is free to traverse either way.
+ask:volume | volume | cubic metres | how much water fits | how much liquid | how much it holds | how much will fit | would fill it | fill it up | how much fits | how much water | holding capacity | 몇 세제곱 | 부피 | 물의 양 | 들어가는 양 | 얼만큼 들어 | 얼마나 들어 | 얼마나 담 | 얼마나 채워 | 용량이 얼마나 | 담을 수 있는 양 | 얼마나 담을 | 물이 얼마나 | 가득 채울 양
+ask:area | surface area | how much land | floor area | find the area | area of | area | square meters | how much fabric | 바닥 면적 | 넓이 | 면적 | 몇 제곱미터 | 넓이가 얼마나
+ask:length | circumference | perimeter | around the edge | border length | fencing | how much fence | length needed | length of wire | how far | what distance | how much cord | how much thread | how many metres | 얼마나 멀리 | 얼마나 갈 | 둘레 | 테두리 | 울타리 | 휀스 | 몇 미터 | 필요한 길이 | 길이가 얼마나 | 갈 수 있는 거리
+ask:hours | how long | run time | how much time | how many hours | how long will | duration of | time required | estimate time | when will it be done | how many minutes | 시간이 얼마나 | 시간이 얼마나 걸 | 얼마나 걸릴 | 얼마나 걸리 | 걸리는 시간 | 소요 시간 | 몇 시간 | 얼마 동안 | 얼마나 오래 | 가동 시간 | 걸릴 시간
+ask:quantity | how many units | how many complete | how many can | how much can i produce | how many items | how much output | how many pieces | 몇 대나 | 몇 개나 | 몇 벌 | 몇 세트 | 만들 수 있을까 | 몇 장이나 | 몇 사람 | 몇 명이나 | 몇 개를 | 생산량 | 최대 수량
+ask:mass | weight of | how heavy | how much will it weigh | what mass | what would it weigh | how many kilograms | how much would it weigh | 무게가 | 무게는 | 무게를 | 총중량 | 중량이 | 몇 킬로그램 | 질량
+ask:money | earnings | revenue | income | how much will it cost | total charge | sales value | how much money | will i make | how much could i earn | how much would i earn | what would it cost | what will it cost | how much can i earn | total cost | 얼마나 벌 | 얼마를 벌 | 얼마 벌 | 얼마나 받을 수 | 매출 | 수입은 | 수익은 | 판매 금액 | 비용은 | 비용이 얼마나 | 비용을 알고 | 얼마나 들까 | 총 비용 | 얼마가 들까 | 총액이
+ask:energy | how much power | energy use | energy consumption | how much energy | energy required | kilowatt hours | 소비 전력량 | 에너지가 얼마나 | 전력 사용량 | 얼마나 많은 전기
+shape:rect | rectangular | rectangle | 직사각형 | 사각형 | 네모난 | 직사각 | 직육면체 | rectangular prism | cuboid
+shape:equal | perfect square | square base | square pyramid | square garden | cube | 정사각형 | 정육면체 | 정사각뿔 | 정사각
+shape:round | circle | circular | cylinder | cylindrical | round base | round tank | round table | round pool | disc | 원통 | 원기둥 | 원형 | 동그란 | 원의 | 원 모양 | 둥근 통 | 원둘레 | 원판
+shape:triangle | triangular | triangle | 삼각형 | 삼각기둥 | 세모난 | 삼각
+shape:sector | sector | pie slice | slice of a circle | circular sector | 부채꼴 | 부채 모양 | 원의 일부
+shape:sphere | spherical | sphere | globe | 구체 | 구의 | 구 모양 | 공 모양 | 구형의
+shape:ellipse | ellipse | oval | elliptical | 타원 | 타원형
+shape:trapezoid | trapezium | trapezoid | 사다리꼴
+shape:taper | pyramid | pyramidal | 뿔 모양 | 피라미드 | 사각뿔 | 각뿔 | 정사각뿔
+shape:round shape:taper | cone | conical | 원뿔 | 원추 | 원추형
+shape:equal shape:taper | square pyramid | 정사각뿔
+rate:flow | tap | flow rate | drain | draining | filling time | pumping | pump | pour out | fill up | water flow | empty the tank | water supply | hose | 유량 | 흘려 | 퍼내 | 빼내 | 비우려 | 채우려 | 급수 | 수도꼭지 | 물 펌프 | 펌프로 | 배수 | 물을 빼 | 물을 채우 | 물이 빠지
+rate:density | density | dense liquid | liquid weigh | how heavy is the liquid | weigh when full | 밀도 | 액체의 무게 | 내용물의 무게 | 물의 무게 | 물 무게
+rate:sales | sell | selling | sold | sales price | ticket sales | admissions | toll | tickets | ticket price | per ticket | fares | 팔면 | 팔아 | 팔아서 | 팔았 | 팔 때 | 판매 | 판매가 | 팔 경우 | 팔아서 얼마 | 입장권 | 통행료 | 관람료 | 입장료 | 요금을 받
+rate:mass | weight per item | item weight | package weight | per piece by weight | 개당 무게 | 한 개 무게 | 단위 중량 | 낱개 무게
+rate:massPrice | by weight | price per kg | cost per kilogram | sold by weight | by the pound | price per gram | 킬로당 | 그램당 | 무게로 | 무게당 가격 | 킬로그램당 | 단가가 킬로
+rate:volumePrice | per litre | per liter | per cubic meter | cost by volume | 리터당 | 부피당 | 세제곱미터당
+rate:areaPrice | price per square | per square meter | cost per square | cost per acre | 면적당 | 제곱미터당 | 평방미터당 | 제곱당
+rate:lengthPrice | price per metre | per meter | per metre | distance based pricing | distance fare | 리본 가격 | 미터당 | 거리당 | 길이당
+rate:speed | travel at | average speed | driving | cruising | walking speed | drive at | travel time | cruising speed | speed of | 평균 속력 | 평균 속도 | 주행 | 시속 | 달려서 | 이동 속도 | 이동 시간 | 걸어서
+rate:power | battery | batteries | power draw | appliances | watts | wattage | electric motor | discharge | 배터리 | 전지 | 소비 전력 | 전기 기기 | 전력량 | 전력 소모 | 소비전력
+rate:energyPrice | cost per kwh | price of power | price of electricity | electricity tariff | 전력 단가 | 전기 단가 | 전력 요금
+rate:output | hourly output | production rate | output per hour | conveyor | assembly line | production line | printing | printer | processing speed | items per hour | prints every | 공정 | 생산 속도 | 시간당 처리 | 시간당 생산 | 인쇄기 | 출력 속도 | 프린터 | 제조 속도
+rate:material | spool | weave | weaving | knitting | knit | from one roll | a roll of | string per | fabric per | yarn | thread per | 옷감 | 실패에 | 실타래 | 뜨개질 | 이어 붙여 | 한 롤 | 소요 길이 | 한 벌에 | 한 개당 길이
+round:floor | whole units | full units | complete pieces | how many complete | how many whole | complete sets | 온전한 | 완성품 | 다 만든 | 완전히 | 내림
+round:ceil | round up | at least | whole packs required | 올림 | 최소 몇
+pair | different opponent | same opponent | same opponents | no rematches | different partners | pair up with someone new | avoid repeats in matches | 상대가 매번 | 다른 상대 | 같은 상대 | 같은 사람과 | 상대가 바뀌 | 중복 대진 | 파트너가 겹 | 짝이 안 겹 | 겹치지 않게 짝 | 상대를 바꿔 | 새 파트너
+complete | want to finish | finish my | finish the | get through my | finish reading | complete my | finish our | finish these | finish a | 읽기를 마치 | 전부 마치 | 마무리하고 싶 | 끝낼 계획 | 다 끝내 | 해치우고
+cap | expenses under | spending under | keep my spending | stay under | under budget | money under | maintain a budget | keep my expenses | costs under | 비용을 넘 | 예산 안에 | 한도에서 | 이내로 쓰 | 선에서 쓰
+- | in | time | the | how | after | would | money | cost | can | much | rate | how are | should I | to my | as soon as | before | printer problem | power on | over time | how many days | one more | 주말 | 주머니 | 필요해 | 알려줘 | 정하고 | 물어 | 얼마나 | 경품 | 돈을 모아 | 인원이 | 걸음 수 | 길이가 늘 | 기록 | 팔십 | 만 원 | 내일 | 매일 | 물을 마시 | 네모 | 계정 | 모양 | 평균 | 채우고 싶 | 시간을 재 | 일하는 시간 | 세 개 | 재고 | 입장 인원
+rate:flow | fill my | fill a tank | refill the | fill our | fill the pool | 채우는 데 | 가득 채우 | 비우려면 | 채우려면 | 채우는 시간 | 빼려면 | 물을 다 빼
+ask:hours | 몇 분 걸 | 시간 걸 | 몇 분이나 | 얼마나 걸 | 얼마나 걸리나
+ask:length | around a | around my | go around | 경계선 | 주위 길이
+ask:volume | how much soil | how much resin | how much sand | how much concrete | 흙이 얼마나 | 흙의 양
+shape:flat | puddle | standing water | rain water | layer of | water on | 고인 물 | 빗물이 고여 | 쌓인 눈
+- | read my book | how much money do i have | what is the weather | what time | spend time | what is | i don't want | help me check | laundry | how many minutes are | 식비 | 수입차 | 원금 | 원두 | 이름 | 복용량 | 친구를 만나 | 하루 종일 | 채우기 | 물을 마시고 | 인상률 | 일이 얼마나 | 얼마나 좋아
+shape:round | 원통형 | 원형의 | 원통 모양 | 원통 속 | 원기둥의 | 원기둥 모양 | 원기둥형 | 동그라미 | 굴뚝 모양
+shape:flat | 고인 물의 | 고여 있는 물 | 고여 있는 빗물 | 고인 빗물
+rate:flow | 비우는 | 비우는 데 | 비워야 | 비워내 | 비울 때 | 물탱크를 비워 | 빼는 데 | 채울 때 | 채우면 | 틀어 놓으 | 양수기 | 수돗물 | 흘러 나오 | 수조가 차 | drain time | to fill | time to empty | empty my
+ask:energy rate:power | how much electricity | how much energy | 전기 사용량 | 전기 소모량 | 전기 얼마나 | 얼마나 많은 전기
+ask:hours | 얼마나 걸려 | 비우는 데 걸리는 | 걸릴까 | 얼만큼 걸리 | 걸리는지 | 걸릴지
+stock | 얼마나 남아있는 | 얼마나 남았 | 얼마 남아 | 재고가 얼마나 | 수량이 얼마나 남 | 남아 있는 수량 | 상자가 얼마나 남 | 재고가 남 | 남은 재고 | 남은 개수 | left in stock | stock remaining | units in stock
+cap | 잔까지만 | 잔까지 | 개까지만 | 번까지만 | 잔 이하 | 잔으로 줄 | 잔만 마 | 캔까지만
+- | remaining days | remaining time | 얼마나 걸었 | 돈이 얼마나 남 | 갚을 돈이 얼마나 남 | 얼마가 남아 | 기억 안 나 | consume | body weight | the time of | taking time off
+rate:power | electricity | 전기 사용 | 전기를 얼마나 | 전기를 쓸 | 전력을 얼마나
+ask:energy | electricity use | energy needs | electricity will | energy will | how much electricity will | how much energy will | 전력을 얼마나 | 전기를 얼마나

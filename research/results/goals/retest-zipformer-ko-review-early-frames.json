@@ -1,0 +1,909 @@
+{
+  "input": "329c129965121ddced46948da70f7063f0aa19b153789866071b4f0d6e38ea8e",
+  "states": [
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 엄마랑 여행 갈 돈 백 이십만 원을 모으고\nnum 목표_원 = 1200000\nnum 금액_원 = 1000\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표_원-total,8)\nbutton 저축 if len(entries)<256 && 금액_원>0 && 목표_원>0 => entries = append(entries,금액_원)\nshow 누적 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 달성률 = 목표_원>0 ? clamp(total/목표_원,0,1) : 0\nalert gap<=0 && 목표_원>0 => \"목표에 도달했어요\"\nalert 목표_원<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "금액_원"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 엄마랑 여행 갈 돈 120만원을 모으\nnum 목표_원 = 1200000\nnum 금액_원 = 1000\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표_원-total,8)\nbutton 저축 if len(entries)<256 && 금액_원>0 && 목표_원>0 => entries = append(entries,금액_원)\nshow 누적 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 달성률 = 목표_원>0 ? clamp(total/목표_원,0,1) : 0\nalert gap<=0 && 목표_원>0 => \"목표에 도달했어요\"\nalert 목표_원<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "금액_원"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 엄마랑 여행 갈 돈 120만원을 모으고 싶어\nnum 목표_원 = 1200000\nnum 금액_원 = 1000\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표_원-total,8)\nbutton 저축 if len(entries)<256 && 금액_원>0 && 목표_원>0 => entries = append(entries,금액_원)\nshow 누적 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 달성률 = 목표_원>0 ? clamp(total/목표_원,0,1) : 0\nalert gap<=0 && 목표_원>0 => \"목표에 도달했어요\"\nalert 목표_원<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "금액_원"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 이번 달 배달 음식에 15만 원 넘게\nnum 한도_원 = 150000\nnum 금액_원 = 1000\ntext 내용 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nlet gap = round(한도_원-total,8)\nbutton 지출 기록 if len(entries)<256 && 금액_원>0 && 한도_원>0 => entries = append(entries,[금액_원,trim(내용)]); 내용 = \"\"\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 사용 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 한도 사용률 = 한도_원>0 ? clamp(total/한도_원,0,1) : 0\nalert gap==0 && 한도_원>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_원<=0 => \"양수를 입력하세요\"\nlist 항목별 합계 · 원 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "금액_원"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 이번 달 배달 음식에 15만 원 넘게 안 쓰고\nnum 한도_원 = 150000\nnum 금액_원 = 1000\ntext 내용 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nlet gap = round(한도_원-total,8)\nbutton 지출 기록 if len(entries)<256 && 금액_원>0 && 한도_원>0 => entries = append(entries,[금액_원,trim(내용)]); 내용 = \"\"\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 사용 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 한도 사용률 = 한도_원>0 ? clamp(total/한도_원,0,1) : 0\nalert gap==0 && 한도_원>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_원<=0 => \"양수를 입력하세요\"\nlist 항목별 합계 · 원 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "금액_원"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 이번 달 배달 음식에 15만 원 넘게 안 쓰고 싶어\nnum 한도_원 = 150000\nnum 금액_원 = 1000\ntext 내용 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nlet gap = round(한도_원-total,8)\nbutton 지출 기록 if len(entries)<256 && 금액_원>0 && 한도_원>0 => entries = append(entries,[금액_원,trim(내용)]); 내용 = \"\"\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 사용 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 한도 사용률 = 한도_원>0 ? clamp(total/한도_원,0,1) : 0\nalert gap==0 && 한도_원>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_원<=0 => \"양수를 입력하세요\"\nlist 항목별 합계 · 원 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "금액_원"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 이번 달 배달 음식에 15만원 넘게\nnum 한도_원 = 150000\nnum 금액_원 = 1000\ntext 내용 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nlet gap = round(한도_원-total,8)\nbutton 지출 기록 if len(entries)<256 && 금액_원>0 && 한도_원>0 => entries = append(entries,[금액_원,trim(내용)]); 내용 = \"\"\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 사용 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 한도 사용률 = 한도_원>0 ? clamp(total/한도_원,0,1) : 0\nalert gap==0 && 한도_원>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_원<=0 => \"양수를 입력하세요\"\nlist 항목별 합계 · 원 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "금액_원"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 이번 달 배달 음식에 15만원 넘게 안\nnum 한도_원 = 150000\nnum 금액_원 = 1000\ntext 내용 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nlet gap = round(한도_원-total,8)\nbutton 지출 기록 if len(entries)<256 && 금액_원>0 && 한도_원>0 => entries = append(entries,[금액_원,trim(내용)]); 내용 = \"\"\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 사용 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 한도 사용률 = 한도_원>0 ? clamp(total/한도_원,0,1) : 0\nalert gap==0 && 한도_원>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_원<=0 => \"양수를 입력하세요\"\nlist 항목별 합계 · 원 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "금액_원"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 이번 달 배달 음식에 15만원 넘게 안 쓰고\nnum 한도_원 = 150000\nnum 금액_원 = 1000\ntext 내용 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nlet gap = round(한도_원-total,8)\nbutton 지출 기록 if len(entries)<256 && 금액_원>0 && 한도_원>0 => entries = append(entries,[금액_원,trim(내용)]); 내용 = \"\"\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 사용 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 한도 사용률 = 한도_원>0 ? clamp(total/한도_원,0,1) : 0\nalert gap==0 && 한도_원>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_원<=0 => \"양수를 입력하세요\"\nlist 항목별 합계 · 원 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "금액_원"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 이번 달 배달 음식에 15만원 넘게 안 쓰고 싶어\nnum 한도_원 = 150000\nnum 금액_원 = 1000\ntext 내용 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nlet gap = round(한도_원-total,8)\nbutton 지출 기록 if len(entries)<256 && 금액_원>0 && 한도_원>0 => entries = append(entries,[금액_원,trim(내용)]); 내용 = \"\"\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 사용 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 한도 사용률 = 한도_원>0 ? clamp(total/한도_원,0,1) : 0\nalert gap==0 && 한도_원>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_원<=0 => \"양수를 입력하세요\"\nlist 항목별 합계 · 원 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "금액_원"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 우리 집 설거지 당번\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && !includes(names,trim(이름)) => entries = append(entries,trim(이름)); 이름 = \"\"\nbutton 다음 차례 if len(entries)>1 => entries = append(remove(entries,0),entries[0])\nshow 이번 차례 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 우리 집 설거지 당번을\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && !includes(names,trim(이름)) => entries = append(entries,trim(이름)); 이름 = \"\"\nbutton 다음 차례 if len(entries)>1 => entries = append(remove(entries,0),entries[0])\nshow 이번 차례 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 우리 집 설거지 당번을 공평\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && !includes(names,trim(이름)) => entries = append(entries,trim(이름)); 이름 = \"\"\nbutton 다음 차례 if len(entries)>1 => entries = append(remove(entries,0),entries[0])\nshow 이번 차례 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 우리 집 설거지 당번을 공평하게\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && !includes(names,trim(이름)) => entries = append(entries,trim(이름)); 이름 = \"\"\nbutton 다음 차례 if len(entries)>1 => entries = append(remove(entries,0),entries[0])\nshow 이번 차례 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 우리 집 설거지 당번을 공평하게 정하고\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && !includes(names,trim(이름)) => entries = append(entries,trim(이름)); 이름 = \"\"\nbutton 다음 차례 if len(entries)>1 => entries = append(remove(entries,0),entries[0])\nshow 이번 차례 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 우리 집 설거지 당번을 공평하게 정하고 싶어\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && !includes(names,trim(이름)) => entries = append(entries,trim(이름)); 이름 = \"\"\nbutton 다음 차례 if len(entries)>1 => entries = append(remove(entries,0),entries[0])\nshow 이번 차례 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 우리 집 설거지 당번을 공\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && !includes(names,trim(이름)) => entries = append(entries,trim(이름)); 이름 = \"\"\nbutton 다음 차례 if len(entries)>1 => entries = append(remove(entries,0),entries[0])\nshow 이번 차례 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 우리 집 설거지 당번을 공평하게 정\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && !includes(names,trim(이름)) => entries = append(entries,trim(이름)); 이름 = \"\"\nbutton 다음 차례 if len(entries)>1 => entries = append(remove(entries,0),entries[0])\nshow 이번 차례 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 학교 축제에서 와프를 몇 개 팔아\nnum 금액 = 1\nnum 개당_가격 = 10\nlet _possible = 금액>=0 && 개당_가격>0\nlet 수량 = _possible ? 금액/개당_가격 : 0\nshow 수량 = _possible ? round(수량,8) : \"—\"\nalert !_possible => \"수량은 0 이상, 단위당 값은 0보다 크게 입력하세요\""
+        }
+      ],
+      "examples": [
+        "금액",
+        "개당_가격"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 학교 축제에서 와프를 몇 개 팔아야 본\nnum 고정비 = 30\nnum 판매가 = 5\nnum 비용 = 2\nlet 최소판매수량 = (판매가-비용) > 0 ? ceil(고정비/(판매가-비용)) : 0\nshow 최소판매수량 = (판매가-비용) > 0 ? 최소판매수량 : \"—\"\nlet 개당이익 = (판매가-비용) > 0 ? 판매가-비용 : 0\nshow 개당이익 = (판매가-비용) > 0 ? 개당이익 : \"—\"\nalert !((판매가-비용) > 0) => \"0보다 커야 합니다 · (판매가-비용) > 0\""
+        }
+      ],
+      "examples": [
+        "고정비",
+        "판매가",
+        "비용"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 학교 축제에서 와프를 몇 개 팔아야 본전일\nnum 고정비 = 30\nnum 판매가 = 5\nnum 비용 = 2\nlet 최소판매수량 = (판매가-비용) > 0 ? ceil(고정비/(판매가-비용)) : 0\nshow 최소판매수량 = (판매가-비용) > 0 ? 최소판매수량 : \"—\"\nlet 개당이익 = (판매가-비용) > 0 ? 판매가-비용 : 0\nshow 개당이익 = (판매가-비용) > 0 ? 개당이익 : \"—\"\nalert !((판매가-비용) > 0) => \"0보다 커야 합니다 · (판매가-비용) > 0\""
+        }
+      ],
+      "examples": [
+        "고정비",
+        "판매가",
+        "비용"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 학교 축제에서 와프를 몇 개 팔아야 본전일까\nnum 고정비 = 30\nnum 판매가 = 5\nnum 비용 = 2\nlet 최소판매수량 = (판매가-비용) > 0 ? ceil(고정비/(판매가-비용)) : 0\nshow 최소판매수량 = (판매가-비용) > 0 ? 최소판매수량 : \"—\"\nlet 개당이익 = (판매가-비용) > 0 ? 판매가-비용 : 0\nshow 개당이익 = (판매가-비용) > 0 ? 개당이익 : \"—\"\nalert !((판매가-비용) > 0) => \"0보다 커야 합니다 · (판매가-비용) > 0\""
+        }
+      ],
+      "examples": [
+        "고정비",
+        "판매가",
+        "비용"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 학교 축제에서 와플을 몇 개 팔아\nnum 금액 = 1\nnum 개당_가격 = 10\nlet _possible = 금액>=0 && 개당_가격>0\nlet 수량 = _possible ? 금액/개당_가격 : 0\nshow 수량 = _possible ? round(수량,8) : \"—\"\nalert !_possible => \"수량은 0 이상, 단위당 값은 0보다 크게 입력하세요\""
+        }
+      ],
+      "examples": [
+        "금액",
+        "개당_가격"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 학교 축제에서 와프를 몇 개 팔아야\nnum 고정비 = 30\nnum 판매가 = 5\nnum 비용 = 2\nlet 최소판매수량 = (판매가-비용) > 0 ? ceil(고정비/(판매가-비용)) : 0\nshow 최소판매수량 = (판매가-비용) > 0 ? 최소판매수량 : \"—\"\nlet 개당이익 = (판매가-비용) > 0 ? 판매가-비용 : 0\nshow 개당이익 = (판매가-비용) > 0 ? 개당이익 : \"—\"\nalert !((판매가-비용) > 0) => \"0보다 커야 합니다 · (판매가-비용) > 0\""
+        }
+      ],
+      "examples": [
+        "고정비",
+        "판매가",
+        "비용"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 베란다 토마토가 얼마나 잘하는지\nnum 측정값 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 => entries = append(entries,측정값)\nshow 최근 = len(samples)>0 ? samples[-1] : \"—\"\nshow 처음과 차이 = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow 최소 = len(samples)>0 ? min(samples) : \"—\"\nshow 최대 = len(samples)>0 ? max(samples) : \"—\"\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "측정값"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 베란다 토마토가 얼마나 잘하는지 궁금해\nnum 측정값 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 => entries = append(entries,측정값)\nshow 최근 = len(samples)>0 ? samples[-1] : \"—\"\nshow 처음과 차이 = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow 최소 = len(samples)>0 ? min(samples) : \"—\"\nshow 최대 = len(samples)>0 ? max(samples) : \"—\"\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "측정값"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 친구들한테 빌려준\ntext 이름 = \"\"\ntext 물건 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && trim(물건)!=\"\" => entries = append(entries,[trim(이름),trim(물건)]); 이름 = \"\"; 물건 = \"\"\nshow 남은 건수 = len(entries)\nlist 누르면 완료 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 친구들한테 빌려준 책을\ntext 이름 = \"\"\ntext 물건 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && trim(물건)!=\"\" => entries = append(entries,[trim(이름),trim(물건)]); 이름 = \"\"; 물건 = \"\"\nshow 남은 건수 = len(entries)\nlist 누르면 완료 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 친구들한테 빌려준 책을 자꾸\ntext 이름 = \"\"\ntext 물건 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && trim(물건)!=\"\" => entries = append(entries,[trim(이름),trim(물건)]); 이름 = \"\"; 물건 = \"\"\nshow 남은 건수 = len(entries)\nlist 누르면 완료 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 친구들한테 빌려준 책을 자꾸 까먹어\ntext 이름 = \"\"\ntext 물건 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && trim(물건)!=\"\" => entries = append(entries,[trim(이름),trim(물건)]); 이름 = \"\"; 물건 = \"\"\nshow 남은 건수 = len(entries)\nlist 누르면 완료 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어떤 포장으로 사야 사료가 더 저렴\nsection 선택지 A\nnum 비용A = 2\nnum 용량A = 10\nlet 단위가격A = 용량A > 0 ? 비용A/용량A : 0\nshow 단위가격A = 용량A > 0 ? 단위가격A : \"—\"\nalert !(용량A > 0) => \"0보다 커야 합니다 · 용량A > 0\"\nsection 선택지 B\nnum 비용B = 2\nnum 용량B = 10\nlet 단위가격B = 용량B > 0 ? 비용B/용량B : 0\nshow 단위가격B = 용량B > 0 ? 단위가격B : \"—\"\nalert !(용량B > 0) => \"0보다 커야 합니다 · 용량B > 0\"\nshow 차이 = 용량A > 0 && 용량B > 0 ? abs(단위가격A-단위가격B) : \"—\"\nshow 낮은 쪽 = 용량A > 0 && 용량B > 0 ? (단위가격A == 단위가격B ? \"같음\" : (단위가격A < 단위가격B ? \"A\" : \"B\")) : \"—\""
+        }
+      ],
+      "examples": [
+        "비용A",
+        "용량A",
+        "비용B",
+        "용량B"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어떤 포장으로 사야 사료가 더 저렴할까\nsection 선택지 A\nnum 비용A = 2\nnum 용량A = 10\nlet 단위가격A = 용량A > 0 ? 비용A/용량A : 0\nshow 단위가격A = 용량A > 0 ? 단위가격A : \"—\"\nalert !(용량A > 0) => \"0보다 커야 합니다 · 용량A > 0\"\nsection 선택지 B\nnum 비용B = 2\nnum 용량B = 10\nlet 단위가격B = 용량B > 0 ? 비용B/용량B : 0\nshow 단위가격B = 용량B > 0 ? 단위가격B : \"—\"\nalert !(용량B > 0) => \"0보다 커야 합니다 · 용량B > 0\"\nshow 차이 = 용량A > 0 && 용량B > 0 ? abs(단위가격A-단위가격B) : \"—\"\nshow 낮은 쪽 = 용량A > 0 && 용량B > 0 ? (단위가격A == 단위가격B ? \"같음\" : (단위가격A < 단위가격B ? \"A\" : \"B\")) : \"—\""
+        }
+      ],
+      "examples": [
+        "비용A",
+        "용량A",
+        "비용B",
+        "용량B"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 어떤 포장으로 사야 사료가 더 저렴할\nsection 선택지 A\nnum 비용A = 2\nnum 용량A = 10\nlet 단위가격A = 용량A > 0 ? 비용A/용량A : 0\nshow 단위가격A = 용량A > 0 ? 단위가격A : \"—\"\nalert !(용량A > 0) => \"0보다 커야 합니다 · 용량A > 0\"\nsection 선택지 B\nnum 비용B = 2\nnum 용량B = 10\nlet 단위가격B = 용량B > 0 ? 비용B/용량B : 0\nshow 단위가격B = 용량B > 0 ? 단위가격B : \"—\"\nalert !(용량B > 0) => \"0보다 커야 합니다 · 용량B > 0\"\nshow 차이 = 용량A > 0 && 용량B > 0 ? abs(단위가격A-단위가격B) : \"—\"\nshow 낮은 쪽 = 용량A > 0 && 용량B > 0 ? (단위가격A == 단위가격B ? \"같음\" : (단위가격A < 단위가격B ? \"A\" : \"B\")) : \"—\""
+        }
+      ],
+      "examples": [
+        "비용A",
+        "용량A",
+        "비용B",
+        "용량B"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 동아리 회식 장소를 투표\ntext 후보 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nlet scores = map(entries,it[1])\nbutton 추가 if len(entries)<256 && trim(후보)!=\"\" && !includes(names,trim(후보)) => entries = append(entries,[trim(후보),0]); 후보 = \"\"\nshow 합계 = sum(scores)\nshow 선두 = sum(scores)>0 ? join(map(filter(entries,it[1]==max(scores)),it[0]),\", \") : \"—\"\nlist 누르면 한 표 = entries => entries = set(entries,i,[names[i],scores[i]+1])\nchart 득표 = scores"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 동아리 회식 장소를 투표로\ntext 후보 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nlet scores = map(entries,it[1])\nbutton 추가 if len(entries)<256 && trim(후보)!=\"\" && !includes(names,trim(후보)) => entries = append(entries,[trim(후보),0]); 후보 = \"\"\nshow 합계 = sum(scores)\nshow 선두 = sum(scores)>0 ? join(map(filter(entries,it[1]==max(scores)),it[0]),\", \") : \"—\"\nlist 누르면 한 표 = entries => entries = set(entries,i,[names[i],scores[i]+1])\nchart 득표 = scores"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 동아리 회식 장소를 투표로 정하고\ntext 후보 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nlet scores = map(entries,it[1])\nbutton 추가 if len(entries)<256 && trim(후보)!=\"\" && !includes(names,trim(후보)) => entries = append(entries,[trim(후보),0]); 후보 = \"\"\nshow 합계 = sum(scores)\nshow 선두 = sum(scores)>0 ? join(map(filter(entries,it[1]==max(scores)),it[0]),\", \") : \"—\"\nlist 누르면 한 표 = entries => entries = set(entries,i,[names[i],scores[i]+1])\nchart 득표 = scores"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 동아리 회식 장소를 투표로 정하고 싶어\ntext 후보 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nlet scores = map(entries,it[1])\nbutton 추가 if len(entries)<256 && trim(후보)!=\"\" && !includes(names,trim(후보)) => entries = append(entries,[trim(후보),0]); 후보 = \"\"\nshow 합계 = sum(scores)\nshow 선두 = sum(scores)>0 ? join(map(filter(entries,it[1]==max(scores)),it[0]),\", \") : \"—\"\nlist 누르면 한 표 = entries => entries = set(entries,i,[names[i],scores[i]+1])\nchart 득표 = scores"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 하루에 물을 이겨\nnum 목표 = 10\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표-total,8)\nbutton 기록 if len(entries)<256 && 수량>0 && 목표>0 => entries = append(entries,수량)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 누적 = total\nshow 남은 양 = max(0,gap)\nmeter 달성률 = 목표>0 ? clamp(total/목표,0,1) : 0\nalert gap<=0 && 목표>0 => \"목표에 도달했어요\"\nalert 목표<=0 => \"양수를 입력하세요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "목표",
+        "수량"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 하루에 물을 2 리터씩\nnum 목표_L = 2\nnum 수량_L = 0.25\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표_L-total,8)\nbutton 기록 if len(entries)<256 && 수량_L>0 && 목표_L>0 => entries = append(entries,수량_L)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 누적 · L = total\nshow 남은 양 · L = max(0,gap)\nmeter 달성률 = 목표_L>0 ? clamp(total/목표_L,0,1) : 0\nalert gap<=0 && 목표_L>0 => \"목표에 도달했어요\"\nalert 목표_L<=0 => \"양수를 입력하세요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "수량_L"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 하루에 물을 2 리터씩 마시고\nnum 목표_L = 2\nnum 수량_L = 0.25\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표_L-total,8)\nbutton 기록 if len(entries)<256 && 수량_L>0 && 목표_L>0 => entries = append(entries,수량_L)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 누적 · L = total\nshow 남은 양 · L = max(0,gap)\nmeter 달성률 = 목표_L>0 ? clamp(total/목표_L,0,1) : 0\nalert gap<=0 && 목표_L>0 => \"목표에 도달했어요\"\nalert 목표_L<=0 => \"양수를 입력하세요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "수량_L"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 하루에 물을 2 리터씩 마시고 싶어\nnum 목표_L = 2\nnum 수량_L = 0.25\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표_L-total,8)\nbutton 기록 if len(entries)<256 && 수량_L>0 && 목표_L>0 => entries = append(entries,수량_L)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 누적 · L = total\nshow 남은 양 · L = max(0,gap)\nmeter 달성률 = 목표_L>0 ? clamp(total/목표_L,0,1) : 0\nalert gap<=0 && 목표_L>0 => \"목표에 도달했어요\"\nalert 목표_L<=0 => \"양수를 입력하세요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "수량_L"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 하루에 물을 이리 터\nnum 목표 = 10\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표-total,8)\nbutton 기록 if len(entries)<256 && 수량>0 && 목표>0 => entries = append(entries,수량)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 누적 = total\nshow 남은 양 = max(0,gap)\nmeter 달성률 = 목표>0 ? clamp(total/목표,0,1) : 0\nalert gap<=0 && 목표>0 => \"목표에 도달했어요\"\nalert 목표<=0 => \"양수를 입력하세요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "목표",
+        "수량"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 하루에 물을씩 마시고\nnum 목표 = 10\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표-total,8)\nbutton 기록 if len(entries)<256 && 수량>0 && 목표>0 => entries = append(entries,수량)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 누적 = total\nshow 남은 양 = max(0,gap)\nmeter 달성률 = 목표>0 ? clamp(total/목표,0,1) : 0\nalert gap<=0 && 목표>0 => \"목표에 도달했어요\"\nalert 목표<=0 => \"양수를 입력하세요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "목표",
+        "수량"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 하루에 물을씩 마시고 싶어\nnum 목표 = 10\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표-total,8)\nbutton 기록 if len(entries)<256 && 수량>0 && 목표>0 => entries = append(entries,수량)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 누적 = total\nshow 남은 양 = max(0,gap)\nmeter 달성률 = 목표>0 ? clamp(total/목표,0,1) : 0\nalert gap<=0 && 목표>0 => \"목표에 도달했어요\"\nalert 목표<=0 => \"양수를 입력하세요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "목표",
+        "수량"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 하루에 물을 이리터씩 마시고 싶어\nnum 목표_L = 2\nnum 수량_L = 0.25\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표_L-total,8)\nbutton 기록 if len(entries)<256 && 수량_L>0 && 목표_L>0 => entries = append(entries,수량_L)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 누적 · L = total\nshow 남은 양 · L = max(0,gap)\nmeter 달성률 = 목표_L>0 ? clamp(total/목표_L,0,1) : 0\nalert gap<=0 && 목표_L>0 => \"목표에 도달했어요\"\nalert 목표_L<=0 => \"양수를 입력하세요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "수량_L"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 가게 먼저 온\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" => entries = append(entries,trim(이름)); 이름 = \"\"\nstate current = \"\"\nbutton 다음 호출 if len(entries)>0 => current = names[0]; entries = remove(entries,0)\nshow 안내 중 = current\nshow 다음 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 가게 먼저 온 손님\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" => entries = append(entries,trim(이름)); 이름 = \"\"\nstate current = \"\"\nbutton 다음 호출 if len(entries)>0 => current = names[0]; entries = remove(entries,0)\nshow 안내 중 = current\nshow 다음 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 가게 먼저 온 손님부터\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" => entries = append(entries,trim(이름)); 이름 = \"\"\nstate current = \"\"\nbutton 다음 호출 if len(entries)>0 => current = names[0]; entries = remove(entries,0)\nshow 안내 중 = current\nshow 다음 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 가게 먼저 온 손님부터 내고\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" => entries = append(entries,trim(이름)); 이름 = \"\"\nstate current = \"\"\nbutton 다음 호출 if len(entries)>0 => current = names[0]; entries = remove(entries,0)\nshow 안내 중 = current\nshow 다음 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 가게 먼저 온 손님부터 내고 싶어\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" => entries = append(entries,trim(이름)); 이름 = \"\"\nstate current = \"\"\nbutton 다음 호출 if len(entries)>0 => current = names[0]; entries = remove(entries,0)\nshow 안내 중 = current\nshow 다음 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 가게 먼저\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" => entries = append(entries,trim(이름)); 이름 = \"\"\nstate current = \"\"\nbutton 다음 호출 if len(entries)>0 => current = names[0]; entries = remove(entries,0)\nshow 안내 중 = current\nshow 다음 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 가게 먼저 온 손님부터 안내하고\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" => entries = append(entries,trim(이름)); 이름 = \"\"\nstate current = \"\"\nbutton 다음 호출 if len(entries)>0 => current = names[0]; entries = remove(entries,0)\nshow 안내 중 = current\nshow 다음 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 가게 먼저 온 손님부터 안내하고 싶어\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" => entries = append(entries,trim(이름)); 이름 = \"\"\nstate current = \"\"\nbutton 다음 호출 if len(entries)>0 => current = names[0]; entries = remove(entries,0)\nshow 안내 중 = current\nshow 다음 = len(names)>0 ? names[0] : \"—\"\nshow 인원 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 작은 공연장에 서른 명까지만\nnum 한도_명 = 30\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(한도_명-total,8)\nbutton 입장 if len(entries)<256 && 한도_명>0 && gap>=1 => entries = append(entries,1)\nbutton 퇴장 if len(entries)<256 && 한도_명>0 && total>=1 => entries = append(entries,-1)\nshow 현재 · 명 = total\nshow 남은 수 · 명 = max(0,gap)\nmeter 한도 사용률 = 한도_명>0 ? clamp(total/한도_명,0,1) : 0\nalert gap==0 && 한도_명>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_명<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 작은 공연장에 30명까지만\nnum 한도_명 = 30\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(한도_명-total,8)\nbutton 입장 if len(entries)<256 && 한도_명>0 && gap>=1 => entries = append(entries,1)\nbutton 퇴장 if len(entries)<256 && 한도_명>0 && total>=1 => entries = append(entries,-1)\nshow 현재 · 명 = total\nshow 남은 수 · 명 = max(0,gap)\nmeter 한도 사용률 = 한도_명>0 ? clamp(total/한도_명,0,1) : 0\nalert gap==0 && 한도_명>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_명<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 작은 공연장에 30명까지만 받고\nnum 한도_명 = 30\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(한도_명-total,8)\nbutton 입장 if len(entries)<256 && 한도_명>0 && gap>=1 => entries = append(entries,1)\nbutton 퇴장 if len(entries)<256 && 한도_명>0 && total>=1 => entries = append(entries,-1)\nshow 현재 · 명 = total\nshow 남은 수 · 명 = max(0,gap)\nmeter 한도 사용률 = 한도_명>0 ? clamp(total/한도_명,0,1) : 0\nalert gap==0 && 한도_명>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_명<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 작은 공연장에 30명까지만 받고 싶어\nnum 한도_명 = 30\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(한도_명-total,8)\nbutton 입장 if len(entries)<256 && 한도_명>0 && gap>=1 => entries = append(entries,1)\nbutton 퇴장 if len(entries)<256 && 한도_명>0 && total>=1 => entries = append(entries,-1)\nshow 현재 · 명 = total\nshow 남은 수 · 명 = max(0,gap)\nmeter 한도 사용률 = 한도_명>0 ? clamp(total/한도_명,0,1) : 0\nalert gap==0 && 한도_명>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_명<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 작은 공연장에 서른 명까지만 받고\nnum 한도_명 = 30\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(한도_명-total,8)\nbutton 입장 if len(entries)<256 && 한도_명>0 && gap>=1 => entries = append(entries,1)\nbutton 퇴장 if len(entries)<256 && 한도_명>0 && total>=1 => entries = append(entries,-1)\nshow 현재 · 명 = total\nshow 남은 수 · 명 = max(0,gap)\nmeter 한도 사용률 = 한도_명>0 ? clamp(total/한도_명,0,1) : 0\nalert gap==0 && 한도_명>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_명<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 작은 공연장에 서른 명까지만 받고 싶어\nnum 한도_명 = 30\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(한도_명-total,8)\nbutton 입장 if len(entries)<256 && 한도_명>0 && gap>=1 => entries = append(entries,1)\nbutton 퇴장 if len(entries)<256 && 한도_명>0 && total>=1 => entries = append(entries,-1)\nshow 현재 · 명 = total\nshow 남은 수 · 명 = max(0,gap)\nmeter 한도 사용률 = 한도_명>0 ? clamp(total/한도_명,0,1) : 0\nalert gap==0 && 한도_명>0 => \"한도에 도달했어요\"\nalert gap<0 => \"초과  \" + str(-gap)\nalert 한도_명<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 매일 자전거로 출근하면 교통비가 얼마나 절약\nnum 기존비용 = 10\nnum 변경비용 = 3\nnum 일수 = 20\nlet 절약액 = (기존비용-변경비용)*일수\nshow 절약액 = 절약액"
+        }
+      ],
+      "examples": [
+        "기존비용",
+        "변경비용",
+        "일수"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app 매일 자전거로 출근하면 교통비가 얼마나 절약될까\nnum 기존비용 = 10\nnum 변경비용 = 3\nnum 일수 = 20\nlet 절약액 = (기존비용-변경비용)*일수\nshow 절약액 = 절약액"
+        }
+      ],
+      "examples": [
+        "기존비용",
+        "변경비용",
+        "일수"
+      ]
+    }
+  ],
+  "rows": [
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      0,
+      1,
+      2,
+      2
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      2,
+      2
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      3,
+      4,
+      5,
+      5
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      6,
+      7,
+      8,
+      9,
+      9
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      15
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      11,
+      16,
+      13,
+      17,
+      14,
+      15,
+      15
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      18,
+      19,
+      20,
+      21,
+      21
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      22,
+      18,
+      23,
+      19,
+      20,
+      21,
+      21
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      24,
+      24,
+      25,
+      25
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      24,
+      25,
+      25
+    ],
+    [
+      -1,
+      26,
+      27,
+      28,
+      29,
+      29,
+      29
+    ],
+    [
+      -1,
+      -1,
+      26,
+      27,
+      28,
+      29,
+      29
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      30,
+      31,
+      31
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      32,
+      31,
+      31
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      33,
+      34,
+      35,
+      36,
+      36
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      34,
+      34,
+      35,
+      36,
+      36
+    ],
+    [
+      -1,
+      37,
+      -1,
+      38,
+      39,
+      40,
+      40
+    ],
+    [
+      -1,
+      41,
+      42,
+      43,
+      44
+    ],
+    [
+      -1,
+      45,
+      46,
+      47,
+      48,
+      49,
+      49
+    ],
+    [
+      50,
+      45,
+      46,
+      47,
+      51,
+      52,
+      52
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      53,
+      54,
+      55,
+      56,
+      56
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      53,
+      57,
+      58,
+      58
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      59,
+      60,
+      60,
+      60
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      59,
+      60,
+      60
+    ]
+  ]
+}

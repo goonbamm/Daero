@@ -1,6 +1,6 @@
 import { programView } from './program-view.js'
 import { icon } from './icons.js'
-import { valid } from './schema.js'
+import { valid, proposalFor } from './schema.js'
 import { parseFormula } from './formula.js'
 
 export function el(tag, cls, text) {
@@ -441,6 +441,7 @@ function identity(spec) {
 // You can also use this view directly without the planner.
 export function createRenderer(surface, { language } = {}) {
   const pool = new Map()
+  const provisional = new Set()
   const ko = (language || surface.closest('[lang]')?.lang || 'en').startsWith('ko')
   const names = ko ? korean : english
   let active = [],
@@ -457,7 +458,7 @@ export function createRenderer(surface, { language } = {}) {
     const source = active.find((w) => w.spec.type === 'tracker')
     recipient.setTotal(source.sums.get(recipient.spec.amount.sum))
   }
-  function render(specs, committed = specs) {
+  function render(specs, committed = specs, { sameTurn = false } = {}) {
     if (destroyed) throw new Error('Renderer disposed')
     if (!valid(specs) || !valid(committed)) throw new TypeError('Invalid app definition')
     // Streaming a new view must not steal the caret from an existing field.
@@ -484,7 +485,7 @@ export function createRenderer(surface, { language } = {}) {
       // A clarification or a revised transcript can temporarily display
       // another title. Resume the last committed machine when its edit
       // arrives. Only the program's own fork can migrate compatible fields.
-      if (t === 'program' && lastCommittedProgram) {
+      if (t === 'program' && lastCommittedProgram && !sameTurn) {
         const base = pool.get(lastCommittedProgram)
         if (
           base &&
@@ -498,10 +499,11 @@ export function createRenderer(surface, { language } = {}) {
         previous &&
         previous !== w &&
         key !== lastCommittedProgram &&
-        previous.machine.title === w.machine.title
+        (sameTurn || previous.machine.title === w.machine.title)
       )
         w = null
       if (!w) {
+        if (t === 'program' && proposalFor(specs) && !pool.has(key)) provisional.add(key)
         const node = el('article', 'widget ' + t)
         if (t !== 'timer' && t !== 'program') {
           const title = el('h2')
@@ -509,7 +511,10 @@ export function createRenderer(surface, { language } = {}) {
           node.append(title)
         }
         if (t === 'program') {
-          w = { node, ...programView(node, spec, ko, previous?.machine) }
+          w = {
+            node,
+            ...programView(node, spec, ko, previous?.machine, sameTurn, proposalFor(specs)),
+          }
         } else w = { node, ...kinds[t](node, spec, ko, refreshBindings) }
       } else if (JSON.stringify(spec) !== JSON.stringify(w.spec)) w.update?.(spec, w.spec)
       w.spec = spec
@@ -519,11 +524,20 @@ export function createRenderer(surface, { language } = {}) {
     })
     const base = committed.find((s) => s.type === 'program')
     lastCommittedProgram = base && identity(base)
+    // A cancelled hypothesis may be the first words of a later request.
+    // Preserve actual commits in the pool, discard transient user edits.
+    if (!specs.some((spec) => spec.type === 'program' && identity(spec) !== lastCommittedProgram)) {
+      for (const key of provisional) if (key !== lastCommittedProgram) pool.delete(key)
+      provisional.clear()
+    }
     if (pool.size > 40) {
       const keep = new Set([...specs, ...committed].map(identity))
       for (const key of pool.keys()) {
         if (pool.size <= 40) break
-        if (!keep.has(key)) pool.delete(key)
+        if (!keep.has(key)) {
+          pool.delete(key)
+          provisional.delete(key)
+        }
       }
     }
     for (const child of [...root.children])
@@ -534,13 +548,11 @@ export function createRenderer(surface, { language } = {}) {
     })
     if (reading && !focus.isConnected) {
       const next = active.find(
-        (w) => w.machine && w.spec.source.startsWith(reading.spec.source + '\n')
+        (w) => w.machine && (sameTurn || w.spec.source.startsWith(reading.spec.source + '\n'))
       )
       if (next) {
         const box = [...next.node.querySelectorAll('.pg-input input,.pg-input select')].find(
-          (v) =>
-            v.type === focus.type &&
-            v.getAttribute('aria-label') === focus.getAttribute('aria-label')
+          (v) => v.type === focus.type && v.dataset.variable === focus.dataset.variable
         )
         box?.focus({ preventScroll: true })
         if (caret && box?.value === focus.value) box.setSelectionRange(...caret)

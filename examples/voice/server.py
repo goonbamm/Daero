@@ -4,14 +4,15 @@ import asyncio
 import json
 import os
 import re
+from array import array
 from pathlib import Path
+import sys
 
 from aiohttp import WSMsgType, web
 
 # Vosk's CPU builds can include OpenBLAS. Keep the small streaming matrix
 # operations on one worker instead of competing with the browser for cores.
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-import vosk
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = HERE.parent.parent / "public"
@@ -22,6 +23,14 @@ TYPES = {"html": "text/html", "js": "text/javascript", "css": "text/css",
          "svg": "image/svg+xml", "webp": "image/webp"}
 
 
+def voiced(data):
+    """Only used for a short grace period after a Vosk boundary."""
+    pcm = array("h", data)
+    if sys.byteorder != "little":
+        pcm.byteswap()
+    return any(abs(x) > 327 for x in pcm)
+
+
 def decode(recognizer, data):
     if data is None:
         return True, json.loads(recognizer.FinalResult())["text"]
@@ -30,8 +39,18 @@ def decode(recognizer, data):
     return False, json.loads(recognizer.PartialResult())["partial"]
 
 
-def create_app(model, refine=None):
+def create_app(model, refine=None, transducer=False, review=None, early=False):
+    if early and not (review and transducer):
+        raise ValueError("Early hypotheses require streaming and offline Zipformer models")
     active = asyncio.Lock()
+
+    def start():
+        if transducer:
+            from zipformer import Stream
+            return Stream(model).decode
+        import vosk
+        engine = vosk.KaldiRecognizer(model, RATE)
+        return lambda block: decode(engine, block)
 
     def local_host(request):
         port = request.transport.get_extra_info("sockname")[1]
@@ -49,20 +68,56 @@ def create_app(model, refine=None):
         async with active:
             socket = web.WebSocketResponse(max_msg_size=4096, compress=False)
             await socket.prepare(request)
+            preview = None
             try:
                 async with asyncio.timeout(60 if refine else 30):
-                    recognizer = await asyncio.to_thread(vosk.KaldiRecognizer, model, RATE)
+                    recognize = await asyncio.to_thread(start)
                     await socket.send_json({"ready": True})
                     previous = ""
                     confirmed = []
                     continuous = request.query.get("continuous") == "1"
                     audio = bytearray()
+                    quiet = MAX_BLOCKS
+                    grace = 0
+                    last_sound = 0
+                    attempt = None
+                    reviews = 0
+                    previews = 0
+
+                    async def second_pass(pcm):
+                        try:
+                            return await asyncio.to_thread(review, pcm)
+                        except (ValueError, RuntimeError):
+                            return ""
+
+                    async def suggest(pcm):
+                        # Never await a prefix on the live path. A draft may
+                        # be shown early but cannot change the final result.
+                        checked = await second_pass(pcm)
+                        age = (len(audio) - len(pcm)) // (BLOCK * 2)
+                        if checked and len(checked) <= 2000 and age <= 5 and not socket.closed:
+                            try:
+                                await socket.send_json({"suggestion": checked})
+                            except ConnectionError:
+                                pass
 
                     async def finish(text):
+                        if preview and not preview.done():
+                            preview.cancel()
+                        alternative = {}
+                        if review and audio:
+                            # A short pause can be inside the utterance. Never
+                            # commit an offline decode of an earlier prefix.
+                            if attempt and attempt[0] == last_sound:
+                                checked = await attempt[1]
+                            else:
+                                checked = await second_pass(bytes(audio))
+                            if checked and len(checked) <= 2000 and checked != text:
+                                alternative["alternative"] = checked
                         if refine and audio:
-                            # Let the same in-browser planner accept Vosk now
+                            # Let the same in-browser planner accept the stream now
                             # or ask for another pass. No reference is sent.
-                            await socket.send_json({"candidate": text})
+                            await socket.send_json({"candidate": text, **alternative})
                             for _ in range(MAX_BLOCKS + 2):
                                 answer = await socket.receive(timeout=5)
                                 if answer.type == WSMsgType.BINARY:
@@ -78,14 +133,18 @@ def create_app(model, refine=None):
                                             text = better
                                     except (ValueError, RuntimeError):
                                         pass
+                                elif answer.data == "alternative" and alternative:
+                                    text = alternative["alternative"]
                                 elif answer.data != "accept":
                                     await socket.close(code=1008)
                                     return
                                 break
-                        await socket.send_json({"text": text, "final": True})
+                            alternative = {}
+                        await socket.send_json({"text": text, "final": True, **alternative})
 
                     def combine(tail):
-                        return ". ".join(s for s in confirmed + [tail.strip()] if s)
+                        joiner = ". " if continuous else " "
+                        return joiner.join(s for s in confirmed + [tail.strip()] if s)
 
                     for _ in range(MAX_BLOCKS):
                         message = await socket.receive(timeout=6)
@@ -94,10 +153,41 @@ def create_app(model, refine=None):
                         if message.type != WSMsgType.BINARY or len(message.data) != BLOCK * 2:
                             await socket.close(code=1008)
                             return socket
-                        if refine:
+                        if refine or review:
                             audio.extend(message.data)
-                        final, text = await asyncio.to_thread(decode, recognizer, message.data)
-                        if continuous:
+                        if review or (not continuous and not transducer):
+                            quiet = quiet + 1 if not voiced(message.data) else 0
+                        if review:
+                            if not quiet:
+                                last_sound = len(audio)
+                                blocks = last_sound // (BLOCK * 2)
+                                if (early and not continuous and previews < 12 and
+                                        blocks >= 14 and (blocks - 14) % 4 == 0 and
+                                        (not preview or preview.done()) and
+                                        (not attempt or attempt[1].done())):
+                                    previews += 1
+                                    preview = asyncio.create_task(suggest(bytes(audio)))
+                            elif (quiet == 3 and last_sound and not continuous and reviews < 2
+                                  and (not attempt or attempt[1].done())):
+                                # Let the offline pass overlap endpointing.
+                                reviews += 1
+                                attempt = last_sound, asyncio.create_task(second_pass(bytes(audio)))
+                        final, text = await asyncio.to_thread(recognize, message.data)
+                        # A recognizer boundary in the middle of a number or
+                        # hesitation can drop the rest of the sentence. Show
+                        # the result now, allow up to 320 ms for more speech,
+                        # and keep explicit stop/continuous mode independent.
+                        if not continuous and not transducer:
+                            if final and quiet < 15:
+                                if text.strip():
+                                    confirmed.append(text.strip())
+                                final, text, grace = False, "", 4
+                            elif grace and not final:
+                                grace = 0 if text.strip() or not quiet else grace - 1
+                                if not grace and quiet and not text.strip():
+                                    final = True
+                            text = combine(text)
+                        elif continuous:
                             if final:
                                 if text.strip():
                                     confirmed.append(text.strip())
@@ -110,11 +200,13 @@ def create_app(model, refine=None):
                         if text != previous:
                             await socket.send_json({"text": text, "final": final})
                             previous = text
-                    _, text = await asyncio.to_thread(decode, recognizer, None)
+                    _, text = await asyncio.to_thread(recognize, None)
                     await finish(combine(text))
             except (TimeoutError, ConnectionError):
                 await socket.close(code=1011)
             finally:
+                if preview and not preview.done():
+                    preview.cancel()
                 await socket.close()
             return socket
 
@@ -150,14 +242,25 @@ def create_app(model, refine=None):
     return app
 
 
-async def run(model_path, port, second_pass=None, language="ko"):
-    vosk.SetLogLevel(-1)
-    model = vosk.Model(str(model_path))
+async def run(model_path, port, second_pass=None, language="ko", transducer=False, review_path=None,
+              early=False):
+    if transducer:
+        from zipformer import load
+        model = load(model_path)
+    else:
+        import vosk
+        vosk.SetLogLevel(-1)
+        model = vosk.Model(str(model_path))
     refine = None
     if second_pass:
         from refine import refiner
         refine = refiner(second_pass, language)
-    runner = web.AppRunner(create_app(model, refine), access_log=None, shutdown_timeout=2)
+    review = None
+    if review_path:
+        from zipformer import reviewer
+        review = reviewer(review_path)
+    runner = web.AppRunner(create_app(model, refine, transducer, review, early),
+                           access_log=None, shutdown_timeout=2)
     await runner.setup()
     try:
         await web.TCPSite(runner, "127.0.0.1", port).start()
@@ -170,13 +273,17 @@ async def run(model_path, port, second_pass=None, language="ko"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
+    parser.add_argument("--zipformer", action="store_true", help="use a streaming int8 Zipformer model")
     parser.add_argument("--port", type=int, default=3000)
     parser.add_argument("--refine", type=Path, help="Optional local faster-whisper model directory")
+    parser.add_argument("--review", type=Path, help="Optional local offline Zipformer model directory")
+    parser.add_argument("--early", action="store_true", help="Also propose bounded interim offline hypotheses")
     parser.add_argument("--language", choices=("ko", "en"), default="ko")
     args = parser.parse_args()
     if not args.model.is_dir():
-        parser.error("Pass an extracted Vosk model directory")
+        parser.error("Pass an extracted speech model directory")
     try:
-        asyncio.run(run(args.model, args.port, args.refine, args.language))
+        asyncio.run(run(args.model, args.port, args.refine, args.language,
+                        args.zipformer, args.review, args.early))
     except KeyboardInterrupt:
         pass

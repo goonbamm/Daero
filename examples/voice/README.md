@@ -2,7 +2,7 @@
 
 [한국어 안내](#한국어-설정) · [Reproduce a browser trial](../../research/README.md) · [Data boundaries](../../SECURITY.md)
 
-The default Node playground uses the browser's built-in speech service when you press the microphone. This optional Python server loads a Vosk model on your computer. The microphone button then sends PCM to a recognizer on **127.0.0.1 only**. This version disables the hosted model button. There is no fallback to a remote voice service. Neither server stores microphone audio.
+The default Node playground uses the browser's built-in speech service when you press the microphone. This optional Python server loads Vosk or [Korean Zipformer](#한국어-저지연-실험) on your computer. The microphone button then sends PCM to a recognizer on **127.0.0.1 only**. This version disables the hosted model button. There is no fallback to a remote voice service. Neither server stores microphone audio.
 
 For the combined Node demo with speech and program generation on a single server, see [server speech](../../docs/model.md#같은-서버에서-음성-인식도-사용하기). That separate configuration adds an explicit choice in the voice menu. Selecting it and pressing the mic sends audio to the app server, which can be remote.
 
@@ -52,3 +52,33 @@ python examples/voice/server.py --model ../models/vosk-model-small-ko-0.22 \
 영어는 영어 Vosk 폴더와 `--language en`을 함께 지정합니다. 재인식 기능을 켜면 이번 발화만 메모리에 담아 둡니다. 첫 전사로 브라우저가 요청을 이해하면 별도 추론을 생략합니다. 실패할 때만 마이크를 끈 뒤 추가로 인식합니다. 인식기가 틀린 단어를 맞는 말처럼 전달한 경우 재시도하지 않을 수 있습니다. [합성 음성 실험](../../research/generation/README.md)에서 실제 오인식 예를 확인할 수 있습니다.
 
 With **여러 문장 듣기** enabled the client keeps intermediate endpoints until you press the mic again or the 20-second budget expires. Optional `--refine` runs a local CPU Whisper model once if the browser planner declines the first candidate. Use a matching Vosk folder and `--language en` for English. This retains the current audio in memory and can add seconds. A valid but incorrect first transcript can still pass. The adapter does not use a remote fallback.
+
+## 한국어 저지연 실험
+
+Python 3.12에서 [스트리밍 모델](https://huggingface.co/k2-fsa/sherpa-onnx-streaming-zipformer-korean-2024-06-16)과 [문장 단위 모델](https://huggingface.co/k2-fsa/sherpa-onnx-zipformer-korean-2024-06-24)을 따로 준비합니다. 각 폴더에는 `tokens.txt`와 encoder, decoder, joiner의 int8 ONNX 파일이 하나씩 필요합니다. 두 모델의 이용 조건과 출처를 확인하세요. 저장소와 독립 HTML에는 음성 가중치가 들어 있지 않습니다.
+
+```sh
+python -m pip install -r examples/voice/requirements-zipformer.txt
+python -m pip install huggingface_hub
+hf download k2-fsa/sherpa-onnx-streaming-zipformer-korean-2024-06-16 \
+  --revision 84fd200583460a3adb7f68b8dd6a740359a775ff \
+  --include '*.int8.onnx' 'tokens.txt' --local-dir ../models/zip-stream
+hf download k2-fsa/sherpa-onnx-zipformer-korean-2024-06-24 \
+  --revision 4eecf29bd7799383116985ee57ec79239dbab8b4 \
+  --include '*.int8.onnx' 'tokens.txt' --local-dir ../models/zip-batch
+python examples/voice/server.py --model ../models/zip-stream --zipformer \
+  --review ../models/zip-batch --early --port 3001
+```
+
+[127.0.0.1:3001](http://127.0.0.1:3001)에서 **기기 내 음성**을 확인합니다. 이 명령은 음성과 브라우저 설계만 실행합니다. 생성 모델까지 연결하려면 위 서버를 끄고 [Node 실행 방법](../../docs/model.md)을 따르세요. 서버로 전송하는 설정에서는 마이크를 누르기 전에 선택한 음성의 위치를 확인하세요.
+
+- `--zipformer` 하나만 쓰면 스트리밍 인식기가 문장을 갱신합니다. 발화 중간에 인식기가 종료 신호를 보내더라도 새 음성이 있으면 최대 640ms 더 확인합니다.
+- `--review`를 더하면 짧은 쉼이나 문장 끝에서 다른 모델로 이번 발화를 다시 읽습니다. 첫 문장으로 앱을 만들지 못했거나 인식한 수치가 다를 때 두 번째 해석을 시도합니다. 쉼 뒤에 음성이 들어오면 처음 시도한 짧은 녹음은 확정에 쓰지 않습니다.
+- `--early`는 앞의 두 옵션이 모두 필요합니다. 한 문장 모드에서 최대 12회, 1.12초부터 320ms 간격으로 앞부분 인식을 시도합니다. 뒤늦게 도착한 후보를 버리고 일부 미리보기만 앞당깁니다. 최종 문장을 결정할 권한은 없습니다. CPU 사용량이 늘고 틀린 화면이 잠시 보일 수 있습니다.
+- **여러 문장 듣기**에서는 앞부분 재인식을 건너뜁니다. 모든 모드에서 입력 수치와 단위를 확인하세요. 무음, 주변 소음, 끊어 말하기에 따라 끝을 놓칠 수 있습니다.
+
+```sh
+python examples/voice/test_server.py
+```
+
+The low-latency Korean configuration uses two separate transducers from k2-fsa. Only the streaming one is required. `--review` adds full-utterance verification. `--early` allows bounded, speculative prefixes for single utterances. Audio stays in memory on the selected server for the turn. See [measurements and limitations](../../research/goals/README.md).

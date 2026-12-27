@@ -1,0 +1,8 @@
+root ::= ("?" | expr) "\n"?
+expr ::= term (space op space term)*
+term ::= "-"? atom
+atom ::= name | number | "(" expr ")" | ("abs"|"floor"|"ceil"|"sqrt") "(" expr ")" | ("max"|"min") "(" expr "," space expr ")"
+name ::= [a-zA-Z] [a-zA-Z_]{0,22}
+number ::= [0-9]+ ("." [0-9]+)?
+op ::= "+" | "-" | "*" | "/" | "**"
+space ::= " "?

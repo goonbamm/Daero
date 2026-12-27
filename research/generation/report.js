@@ -10,6 +10,7 @@ import { task, summary } from './tasks.js'
 import { voiceResults, action, counts, replayProgram } from './voice.js'
 import { median } from '../metrics.js'
 import { anticipate, plan } from '../../public/index.js'
+import { proposalFor } from '../../public/schema.js'
 
 const here = (name) => new URL(name, import.meta.url)
 const data = (name) => here('../results/generation/' + name)
@@ -88,7 +89,10 @@ for (const name of ['live-loaded.json', 'live.json']) {
   for (const row of rows) {
     assert.ok(row.synthetic && !row.error && row.endMs <= row.stopMs && row.stopMs <= row.finalMs)
     assert.equal(row.text, row.events.at(-1)[1])
-    assert.equal(row.refined, !plan(row.candidate, plan('지출 기록 만들어 줘')))
+    // These v0.3 captures predate goal inference. Only an explicit plan
+    // could have suppressed the second recognition pass in that release.
+    const candidate = plan(row.candidate, plan('지출 기록 만들어 줘'))
+    assert.equal(row.refined, !candidate || Boolean(proposalFor(candidate)))
     const goal = goals.find((r) => r.id === row.case)
     assert.equal(row.status, action(row.text, goal), row.id)
     assert.equal(row.actual, row.status === 'match')

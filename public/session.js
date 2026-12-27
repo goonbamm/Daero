@@ -1,5 +1,5 @@
 import { plan, ready } from './plan.js'
-import { valid } from './schema.js'
+import { valid, markProposal, proposalFor } from './schema.js'
 
 function immutable(object) {
   if (object === null || typeof object !== 'object') return object
@@ -9,7 +9,7 @@ function immutable(object) {
 
 function copy(specs) {
   if (!valid(specs)) throw new TypeError('Invalid app definition')
-  return immutable(structuredClone(specs))
+  return markProposal(immutable(structuredClone(specs)), proposalFor(specs))
 }
 
 const policies = ['eager', 'confirmed', 'guarded', 'final']
@@ -34,12 +34,13 @@ export function createSession({
     phase: 'committed',
     visible: committed,
     committed,
+    design: proposalFor(committed),
     changed: false,
   })
 
   function emit(phase, visible) {
     const changed = JSON.stringify(state.visible) !== JSON.stringify(visible)
-    state = Object.freeze({ id, phase, visible, committed, changed })
+    state = Object.freeze({ id, phase, visible, committed, changed, design: proposalFor(visible) })
     const result = state
     onChange(result)
     return result

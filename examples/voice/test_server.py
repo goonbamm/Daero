@@ -1,11 +1,14 @@
 """Loopback transport checks using a synthetic recognizer. No model is needed."""
-from unittest import main
+from unittest import main, TestCase
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from aiohttp import WSServerHandshakeError, WSMsgType
 from aiohttp.test_utils import AioHTTPTestCase
 
 from server import BLOCK, create_app
+from zipformer import Endpoint, files
 
 
 class Fake:
@@ -61,6 +64,20 @@ class VoiceServerTest(AioHTTPTestCase):
             self.assertEqual((await socket.receive()).type, WSMsgType.CLOSE)
 
     @patch("vosk.KaldiRecognizer", Fake)
+    async def test_pause_can_be_revised_or_completed(self):
+        loud = b"\x80\x05" * BLOCK
+        quiet = bytes(BLOCK * 2)
+        async with self.stream() as socket:
+            await socket.receive_json()
+            for frame in [loud, quiet, quiet, loud]:
+                await socket.send_bytes(frame)
+            await socket.receive_json()
+            self.assertEqual(await socket.receive_json(), {"final": False, "text": "timer for five minutes"})
+            self.assertEqual(await socket.receive_json(), {"final": False, "text": "timer for five minutes timer"})
+            await socket.send_str("finish")
+            self.assertEqual(await socket.receive_json(), {"final": True, "text": "timer for five minutes stopped"})
+
+    @patch("vosk.KaldiRecognizer", Fake)
     async def test_user_stop(self):
         async with self.stream() as socket:
             await socket.receive_json()
@@ -89,6 +106,122 @@ class VoiceServerTest(AioHTTPTestCase):
             await socket.receive_json()
             await socket.send_bytes(bytes(50))
             self.assertEqual((await socket.receive()).data, 1008)
+
+
+class TransducerTest(AioHTTPTestCase):
+    async def get_application(self):
+        return create_app(object(), transducer=True)
+
+    @patch("zipformer.Stream")
+    async def test_zipformer_uses_whole_replacement_hypotheses(self, stream):
+        stream.return_value.decode.side_effect = [(False, "십"), (False, "십오만"), (True, "십오만 원")]
+        origin = str(self.server.make_url("/")).rstrip("/")
+        async with self.client.ws_connect("/speech", origin=origin) as socket:
+            self.assertEqual(await socket.receive_json(), {"ready": True})
+            for phrase in ("십", "십오만", "십오만 원"):
+                await socket.send_bytes(bytes(BLOCK * 2))
+                self.assertEqual(await socket.receive_json(), {"final": phrase.endswith("원"), "text": phrase})
+        stream.assert_called_once()
+
+
+class ReviewTest(AioHTTPTestCase):
+    async def get_application(self):
+        def recognize(samples):
+            return str(len(samples)//(BLOCK * 2)) + " blocks"
+        return create_app(object(), transducer=True, review=recognize)
+
+    @patch("zipformer.Stream")
+    async def test_a_review_of_a_pause_is_invalidated_by_more_speech(self, stream):
+        stream.return_value.decode.side_effect = [(False, "one")] * 5 + [(True, "one two")]
+        origin = str(self.server.make_url("/")).rstrip("/")
+        loud = b"\x80\x05" * BLOCK
+        quiet = bytes(BLOCK * 2)
+        async with self.client.ws_connect("/speech", origin=origin) as socket:
+            await socket.receive_json()
+            for frame in [loud, quiet, quiet, quiet, loud, loud]:
+                await socket.send_bytes(frame)
+            self.assertEqual(await socket.receive_json(), {"final": False, "text": "one"})
+            self.assertEqual(await socket.receive_json(),
+                             {"final": True, "text": "one two", "alternative": "6 blocks"})
+
+    @patch("zipformer.Stream")
+    async def test_short_pause_overlaps_the_endpoint(self, stream):
+        stream.return_value.decode.side_effect = [(False, "one")] * 5 + [(True, "one")]
+        origin = str(self.server.make_url("/")).rstrip("/")
+        async with self.client.ws_connect("/speech", origin=origin) as socket:
+            await socket.receive_json()
+            await socket.send_bytes(b"\x00\x12" * BLOCK)
+            for _ in range(5):
+                await socket.send_bytes(bytes(BLOCK*2))
+            self.assertFalse((await socket.receive_json())["final"])
+            self.assertEqual((await socket.receive_json())["alternative"], "4 blocks")
+
+
+class EarlyTest(AioHTTPTestCase):
+    async def get_application(self):
+        return create_app(object(), transducer=True, early=True,
+                          review=lambda pcm: str(len(pcm)//(BLOCK * 2)) + " blocks")
+
+    @patch("zipformer.Stream")
+    async def test_early_prefix_is_optional_and_does_not_replace_the_final_audio(self, stream):
+        stream.return_value.decode.side_effect = [(False, "")] * 14 + [(True, "spoken")]
+        origin = str(self.server.make_url("/")).rstrip("/")
+        async with self.client.ws_connect("/speech", origin=origin) as socket:
+            await socket.receive_json()
+            loud = b"\x80\x05" * BLOCK
+            for _ in range(14):
+                await socket.send_bytes(loud)
+            self.assertEqual(await socket.receive_json(), {"suggestion": "14 blocks"})
+            await socket.send_bytes(loud)
+            self.assertEqual(await socket.receive_json(), {"final": True, "text": "spoken",
+                                                           "alternative": "15 blocks"})
+
+    @patch("zipformer.Stream")
+    async def test_continuous_audio_does_not_speculate(self, stream):
+        stream.return_value.decode.side_effect = [(False, "")] * 20 + [(True, "all")]
+        origin = str(self.server.make_url("/")).rstrip("/")
+        async with self.client.ws_connect("/speech?continuous=1", origin=origin) as socket:
+            await socket.receive_json()
+            for _ in range(20):
+                await socket.send_bytes(b"\x80\x05" * BLOCK)
+            await socket.send_str("finish")
+            self.assertEqual(await socket.receive_json(), {"final": True, "text": "all",
+                                                           "alternative": "20 blocks"})
+
+
+class ModelFilesTest(TestCase):
+    def test_recent_speech_can_revoke_a_delayed_endpoint(self):
+        gate = Endpoint()
+        for _ in range(10):
+            self.assertFalse(gate.confirm(False, False))
+        self.assertFalse(gate.confirm(True, True))
+        self.assertFalse(gate.confirm(True, True))
+        self.assertFalse(gate.confirm(False, True))
+        for _ in range(3):
+            self.assertFalse(gate.confirm(False, False))
+        self.assertTrue(gate.confirm(True, False))
+
+    def test_ambient_noise_grace_is_bounded(self):
+        gate = Endpoint()
+        for _ in range(8):
+            self.assertFalse(gate.confirm(True, True))
+        self.assertTrue(gate.confirm(True, True))
+
+    def test_early_mode_requires_two_models(self):
+        with self.assertRaises(ValueError):
+            create_app(object(), early=True)
+
+    def test_zipformer_artifacts_are_unambiguous(self):
+        with TemporaryDirectory() as path:
+            folder = Path(path)
+            with self.assertRaises(ValueError):
+                files(folder)
+            for name in ("tokens.txt", "encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx"):
+                (folder / name).touch()
+            self.assertEqual(files(folder)["num_threads"], 1)
+            (folder / "encoder-extra.int8.onnx").touch()
+            with self.assertRaises(ValueError):
+                files(folder)
 
 
 class SecondPassTest(AioHTTPTestCase):

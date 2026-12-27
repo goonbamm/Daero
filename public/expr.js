@@ -130,6 +130,17 @@ for (const name of ['min', 'max'])
   )
 add('clamp', (x, lo, hi) => Math.min(numeric(hi), Math.max(numeric(lo), numeric(x))))
 add('sum', (a) => numbers(a).reduce((x, y) => x + y, 0))
+// Stable grouping in one bounded pass, with primitive keys only. Makes it
+// possible to total user-chosen categories without predicting them in advance.
+add('sumBy', (values, keys) => {
+  requireValue(array(values).length === array(keys).length)
+  const totals = new Map()
+  for (const [i, key] of keys.entries()) {
+    const name = string(key)
+    totals.set(name, numeric((totals.get(name) ?? 0) + numeric(values[i])))
+  }
+  return [...totals]
+})
 add('mean', (a) => (array(a).length ? numbers(a).reduce((x, y) => x + y, 0) / a.length : 0))
 add('len', (x) => sequence(x).length)
 add('str', display)

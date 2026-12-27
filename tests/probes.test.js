@@ -55,7 +55,12 @@ test('positive and negative controls for each independent functional probe', asy
     assert.equal(stream.at(-1).source, example)
     assert.equal(passes(id, example), true, id)
     assert.equal(passes(id, 'app Wrong\nnum y = 6\nbutton X => y+=1'), false, id)
-    assert.equal(plan(request), null, 'Avoid substituting a catalog item for ' + id)
+    const inferred = plan(request)
+    if (inferred) {
+      assert.equal(inferred.length, 1)
+      assert.equal(inferred[0].type, 'program', 'Avoid substituting a catalog item for ' + id)
+      assert.ok(passes(id, inferred[0].source), 'Wrong inferred behavior for ' + id)
+    }
   }
 })
 test('a display cannot contradict the underlying count for the stamp prompt', () => {

@@ -22,7 +22,7 @@
     </header>
     <main id="editor">
       <div class="intro">
-        <h1>어떻게 동작할까요?</h1>
+        <h1>무엇을 하고 싶으세요?</h1>
         <form id="prompt">
           <div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <textarea
@@ -32,7 +32,7 @@
             spellcheck="false"
             aria-label="앱 요청"
             maxlength="2000"
-            placeholder="원하는 화면과 동작을 이야기해 보세요"
+            placeholder="하고 싶은 일만 말해 보세요. 화면과 계산은 AI가 설계해요."
           ></textarea>
           <button id="mic" type="button" aria-label="음성으로 입력" title="음성으로 입력">
             <span data-icon="mic"></span>
@@ -42,10 +42,11 @@
           </button>
         </form>
         <div id="ideas">
-          <button id="other" class="secondary" aria-expanded="false" aria-controls="examples">
-            <span data-icon="plus"></span>기본 도구
+          <button id="other" class="secondary" aria-expanded="false" aria-controls="examples rules">
+            <span data-icon="plus"></span>더 보기
           </button>
         </div>
+        <div id="rules" hidden></div>
         <div id="examples" hidden></div>
         <div class="input-options">
           <label id="speech-option"
@@ -103,9 +104,10 @@
           </div>
         </div>
         <div id="surface"></div>
-        <div id="empty" hidden>어떤 값이 어떻게 바뀌는지 입력하거나 위 예시를 선택하세요.</div>
+        <div id="empty" hidden>하고 싶은 일을 이야기하거나 위 예시를 선택하세요.</div>
         <div id="tip">
-          <span data-icon="spark"></span>이어서 요청해 보세요<button id="follow"></button>
+          <span data-icon="spark"></span><span id="hint">이어서 요청해 보세요</span
+          ><button id="follow"></button>
         </div>
       </section>
     </main>
@@ -171,7 +173,17 @@
       <div id="body"></div>
     </dialog>
     <template id="guide">
-      <h3>이름이 없는 앱도 동작부터 설명해 보세요</h3>
+      <h3>하고 싶은 일부터 말해 보세요</h3>
+      <p>
+        “이번 달 외식비를 18만 원 안에서 쓰고 싶어”처럼 목적만 말해 보세요. 브라우저 안의 작은
+        모델이 한도, 기록할 값, 남은 금액 등을 추정합니다. 잘못된 가정은 화면에서 바로 바꿀 수
+        있어요.
+      </p>
+      <p>
+        입력 중에도 조작할 수 있어요. 음성 인식이 수정되면 화면이 바뀔 수 있으니 숫자와 단위를
+        확인하세요. 기간은 수동으로 바꾸며, 새로고침하면 기록이 사라집니다.
+      </p>
+      <h3>세부 규칙도 직접 정할 수 있어요</h3>
       <p>
         시작할 값과 버튼을 누르면 달라질 값을 말합니다. 숫자나 이름을 바꾸거나 새 문장을 덧붙여
         보세요. 음성 인식 중에도 완성된 동작부터 나타납니다.

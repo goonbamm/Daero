@@ -51,7 +51,12 @@ export function createApp({
       const config = localWorker
         ? { ai: true, worker: true, ...(worker.prepare ? { prefill: true } : {}) }
         : { ai: local }
-      if (speech) config.speech = { language: voice.language, refine: voice.refine }
+      if (speech)
+        config.speech = {
+          language: voice.language,
+          refine: voice.refine,
+          ...(voice.review ? { review: true } : {}),
+        }
       return send(200, JSON.stringify(config))
     }
     if ((path === '/generate' || path === '/prepare') && req.method === 'POST') {
@@ -88,6 +93,7 @@ export function createApp({
           !data.text.trim() ||
           data.text.length > 2000 ||
           (data.reuse !== undefined && (!localWorker || typeof data.reuse !== 'boolean')) ||
+          (data.full !== undefined && (!localWorker || typeof data.full !== 'boolean')) ||
           (data.mode !== undefined && !['program', 'catalog'].includes(data.mode)) ||
           !valid(data.previous)
         )
@@ -110,6 +116,7 @@ export function createApp({
           text: data.text,
           previous: data.previous,
           ...(localWorker ? { reuse: data.reuse === true } : {}),
+          ...(data.full === true ? { full: true } : {}),
           signal: controller.signal,
         })) {
           if (spec?.type === 'program' && specs.length === 1 && specs[0].type === 'program') {
@@ -163,10 +170,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         python: process.env.GENLET_PYTHON,
         threads: Number(process.env.GENLET_THREADS || 2),
         guided: process.env.GENLET_GUIDED !== '0',
+        designer: process.env.GENLET_DESIGNER !== '0',
+        formulas: process.env.GENLET_FORMULAS !== '0',
         brief: process.env.GENLET_BRIEF === '1',
       })
     : undefined
-  const voicePath = process.env.GENLET_VOSK_PATH
+  const zipformer = process.env.GENLET_ZIPFORMER_PATH
+  if (zipformer && process.env.GENLET_VOSK_PATH) throw new TypeError('Choose one speech model')
+  const voicePath = zipformer || process.env.GENLET_VOSK_PATH
   const host =
     process.env.GENAPP_API_KEY || ((path || voicePath) && !origin)
       ? '127.0.0.1'
@@ -174,7 +185,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const voice = voicePath
     ? await startSpeech({
         model: voicePath,
+        zipformer: Boolean(zipformer),
         refine: process.env.GENLET_REFINE_PATH,
+        review: process.env.GENLET_REVIEW_PATH,
+        early: process.env.GENLET_EARLY === '1',
         language: process.env.GENLET_LANGUAGE,
         python: process.env.GENLET_PYTHON,
       })

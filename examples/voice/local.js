@@ -49,19 +49,58 @@ window.GenletLocalSpeech = class {
             this.onstart?.()
             return
           }
+          if (typeof packet.suggestion === 'string') {
+            const draft = packet.suggestion
+            if (
+              !this.finishing &&
+              draft.length <= 2000 &&
+              !this.early &&
+              this.suggest?.(draft, this.latest ?? '')
+            ) {
+              this.early = { draft, until: performance.now() + 530 }
+              this.onresult?.({
+                results: [Object.assign([{ transcript: draft }], { isFinal: false })],
+              })
+            }
+            return
+          }
+          const primary = packet.candidate ?? packet.text
+          const reviewed =
+            typeof primary === 'string' &&
+            typeof packet.alternative === 'string' &&
+            packet.alternative.length > 0 &&
+            packet.alternative.length <= 2000 &&
+            this.review?.(primary, packet.alternative)
           if (typeof packet.candidate === 'string') {
             this.finishing = true
             this.release()
-            const accept = !!this.accept?.(packet.candidate)
+            const accept = reviewed || !!this.accept?.(packet.candidate)
             if (!accept) this.onrefine?.()
             clearTimeout(this.timeout)
             this.timeout = setTimeout(() => this.fail(), 40_000)
-            socket.send(accept ? 'accept' : 'refine')
+            socket.send(reviewed ? 'alternative' : accept ? 'accept' : 'refine')
             return
           }
-          const { text, final } = packet
+          const text = reviewed ? packet.alternative : packet.text
+          const { final } = packet
           if (typeof text !== 'string' || text.length > 2000 || typeof final !== 'boolean')
             return this.fail()
+          this.latest = text
+          if (this.early) {
+            // Shorter hypotheses often trail a second recognizer by a
+            // word. Never regress to their strict prefix, or suppress
+            // corrections, changed amounts or the actual final transcript.
+            const key = (s) => s.toLowerCase().replace(/[\s.,!?。]/g, '')
+            const { draft, until } = this.early
+            if (
+              !final &&
+              performance.now() < until &&
+              key(text) &&
+              key(draft).startsWith(key(text))
+            )
+              return
+            this.early = null
+          }
           if (!text && final) return this.fail('no-speech')
           this.onresult?.({ results: [Object.assign([{ transcript: text }], { isFinal: final })] })
           if (final && !this.closed) {

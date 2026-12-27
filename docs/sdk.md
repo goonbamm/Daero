@@ -2,6 +2,37 @@
 
 ES modules, no runtime dependencies. The root entry point is headless. The optional browser entry needs a DOM. TypeScript declarations ship with both. With a checkout use relative paths to `public/index.js`, `public/browser.js` and `public/widgets.css`. In a bundler install `github:goonbamm/realtime-genapp`.
 
+## Design from a goal
+
+```js
+import { designGoal, createMachine, createSession } from 'realtime-genapp'
+
+const goal = designGoal('I want to finish a 360 page novel in 12 days.')
+if (goal) {
+  console.log(goal.features, goal.examples)
+  const app = createMachine(goal.source)
+  console.log(app.view)
+}
+
+const turn = createSession().begin()
+turn.preview('우리 집 설거지 당번을')
+const snapshot = turn.commit('우리 집 설거지 당번을 공평하게 정하고 싶어.')
+console.log(snapshot.design?.source)
+```
+
+`designGoal(text)` is local, synchronous and headless. Supply a complete Korean or English hypothesis of at most 320 UTF-16 code units. The function returns a frozen `GoalDesign` or `null`. It is a proposal. Verify the resulting behavior before relying on it.
+
+| Field | Meaning |
+| --- | --- |
+| `source` | Validated Genlet source that can run in `createMachine` |
+| `features` | Internal semantic evidence used in proposing the app. Names may change between releases. |
+| `examples` | Identifiers of numeric fields filled with editable sample values. Other assumptions can exist in the rules. |
+| `score` | A ranking signal that can exceed one. It has no probability interpretation. |
+
+Use `plan` for normal dispatch, including recipes, the original tools and explicit behavior. It wraps a proposal in an ordinary `program` spec. Its in-memory metadata flows into `snapshot.design` in a session. It is absent after serialization. For user-authored, legacy or external programs that property is `null`. To use a different planner pass `planner`, `interimPlanner` and `guard` to the session.
+
+A renderer or machine can receive `{sameTurn:true}` in the optional last argument of `render(specs, committed, options)` or `machine.fork(source, options)`. Set this only for revisions of the same provisional proposal. It permits a new title and additional numeric fields when existing declarations and event schemas are compatible. Changed proposed defaults, incompatible inputs or schema changes may reset state. Use `mount` to manage this automatically. Never share one renderer across users. See [methods and limits](../research/goals/README.md).
+
 ## Generate behavior
 
 ```js

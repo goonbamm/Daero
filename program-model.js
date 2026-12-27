@@ -52,6 +52,7 @@ grid Lights = 3, bits => bits = set(bits,i,1-it)
 show On = sum(bits)`
 
 const extended = `
+If the user only describes a goal, design the workflow yourself. Infer minimal editable inputs, initial example values, state, safeguards, actions and derived results. Do not require them to design the interface or describe the rules. Keep given quantities exact, flag assumptions in short labels, and make the first useful interaction available as early as possible.
 An optional section Title groups following views. draw Label = shapeArray => assignments gives a 100 by 100 square. px,py are click coordinates 0..100. Shape tuples: ["dot",x,y,r,"blue"], ["box",x,y,width,height,"teal"], ["line",x1,y1,x2,y2,"#123456"], ["text",x,y,"caption","black"]. Only hex six-digit colors and basic named colors. Up to 160 shapes. Use numeric math constants pi, cos, sin, floor, ceil, clamp(x,lo,hi). Additional functions count(a,test), find(a,test), reduce(a,initial,expression with acc,it,i), sort(a), reverse(a), unique(a), slice(a,start,end), split(s,separator), str(x), number(x), trim(s), includes(a,item), fixed(x,decimals). Arrays up to 256 entries. Nesting 4. Grid columns 1..16. 80 lines max. Unquoted labels. Strings in double quotes. Each prefix must work. Never put untrusted text outside string literals. Return just one app.`
 
 export function programMessages(text, previous = [], local = false) {
@@ -85,10 +86,60 @@ function expandBrief(s, first) {
   return start + 'let ' + assign + '\nshow ' + key + ' = ' + key
 }
 
+// A pure permutation needs the values from before the event. Sequential
+// evaluation would overwrite a source. Lower just the closed permutations
+// emitted by the goal decoder, never general assignments or authored code.
+function simultaneous(line, prior, index) {
+  const [head, changes, ...rest] = line.split('=>')
+  if (!line.startsWith('button ') || !changes || rest.length || !changes.includes(';')) return line
+  const pairs = changes
+    .trim()
+    .replace(/;$/, '')
+    .split(';')
+    .map((s) => s.trim().match(/^([\p{L}_][\p{L}_\p{N}]*)\s*=\s*([\p{L}_][\p{L}_\p{N}]*)$/u))
+  if (pairs.length < 2 || pairs.length >= 16 || pairs.includes(null)) return line
+  const names = pairs.map((m) => m[1])
+  const old = '_snapshot' + index
+  if (
+    prior.includes(old) ||
+    new Set(names).size !== pairs.length ||
+    new Set(pairs.map((m) => m[2])).size !== pairs.length
+  )
+    return line
+  if (pairs.some(([, a, b]) => a === b || !names.includes(b))) return line
+  const moves = pairs.map(([, a, b]) => a + '=' + old + '[' + names.indexOf(b) + ']')
+  const code =
+    'state ' +
+    old +
+    ' = []\n' +
+    head +
+    '=> ' +
+    old +
+    '=[' +
+    names.join(',') +
+    ']; ' +
+    moves.join('; ')
+  return isProgram(prior + '\n' + code) ? code : line
+}
+
+// When the model produces only buttons and hidden state, show the actual
+// state that the user will be changing. Avoid guessing at missing rules.
+function reveal(source, view) {
+  if (!view.every((v) => ['button', 'section'].includes(v.kind))) return source
+  const m = createMachine(source)
+  for (const [, key] of source.matchAll(/^state (\S+)\s*=/gm)) {
+    if (key.startsWith('_')) continue
+    const kind = Array.isArray(m.read(key)) ? 'list ' : 'show '
+    const candidate = source + '\n' + kind + key + ' = ' + key
+    if (isProgram(candidate)) source = candidate
+  }
+  return source
+}
+
 // Provider tokens are untrusted. Expose only complete prefixes which pass
 // syntax, scope, evaluation and rendering limits. Never stream raw text to
 // the DOM. End-of-transport and a valid, interactive final program are required.
-export async function* programStream(tokens, { brief = false } = {}) {
+export async function* programStream(tokens, { brief = false, assist = false } = {}) {
   let pending = '',
     source = '',
     published = '',
@@ -98,6 +149,7 @@ export async function* programStream(tokens, { brief = false } = {}) {
     if (!s || /^```(?:genlet|text)?$/i.test(s)) return
     if (++count > 80 || s.length > 1024) throw new SyntaxError('Program too long')
     if (brief) s = expandBrief(s, !source)
+    if (assist) s = simultaneous(s, source, count)
     if (!source && !s.startsWith('app ')) throw new SyntaxError('Expected app')
     source += (source ? '\n' : '') + s
     if (source.length > programLimit) throw new SyntaxError('Program too long')
@@ -131,4 +183,8 @@ export async function* programStream(tokens, { brief = false } = {}) {
     )
   )
     throw new SyntaxError('No interaction')
+  if (assist) {
+    const visible = reveal(source, view)
+    if (visible !== source) yield { type: 'program', source: visible }
+  }
 }

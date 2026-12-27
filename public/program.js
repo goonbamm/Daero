@@ -289,7 +289,7 @@ function build(source, prior) {
     view = result
     return true
   }
-  if (prior?.model.title === model.title) {
+  if (prior?.sameTurn ? prior.continuing : prior?.model.title === model.title) {
     const move = (store) => {
       const next = new Map(model.start)
       for (const [name, field] of model.inputs) {
@@ -377,8 +377,27 @@ function build(source, prior) {
     },
     // Fork a valid program, carrying values only across identical declarations.
     // Never mutate or evict the originating machine while a preview is active.
-    fork(nextSource) {
-      return build(nextSource, { model, data, history })
+    fork(nextSource, { sameTurn = false } = {}) {
+      // Recognizers revise a provisional title while the user is already
+      // typing. Never migrate across different event or record schemas.
+      const body = (s) =>
+        s
+          .split('\n')
+          .filter(
+            (line) =>
+              /^(?:state|text|slider|choice|check|button|list|grid|draw) /.test(line) &&
+              !/ => entries = \[\]$/.test(line)
+          )
+          .join('\n')
+      // An extra numeric input can supply a late deadline. Keep old
+      // declarations only if the entire prior set is still present.
+      const numericNames = (s) => new Set([...s.matchAll(/^num (\S+) = /gm)].map((m) => m[1]))
+      const nextNames = sameTurn && numericNames(nextSource)
+      const continuing =
+        sameTurn &&
+        body(source) === body(nextSource) &&
+        [...numericNames(source)].every((n) => nextNames.has(n))
+      return build(nextSource, { model, data, history, continuing, sameTurn })
     },
   })
 }

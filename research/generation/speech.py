@@ -1,4 +1,4 @@
-"""Generate eight paired synthetic voice trials using the original pipeline."""
+"""Generate synthetic trials using the same speech synthesis and trim pipeline."""
 import argparse
 import json
 import sys
@@ -14,6 +14,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--audio", type=Path)
+    parser.add_argument("--wishes", action="store_true", help="speak the goal-only corpus")
+    parser.add_argument("--field", action="store_true", help="new Korean goals, alternate F1/M1")
     args = parser.parse_args()
     if args.audio:
         args.audio.mkdir(parents=True, exist_ok=True)
@@ -22,6 +24,27 @@ def main():
     tts = TTS(model="supertonic-2", model_dir=args.models / "supertonic-2",
               auto_download=False, intra_op_num_threads=1)
     prompts = [json.loads(s) for s in (HERE / "speech.jsonl").read_text().splitlines()]
+    if args.field:
+        if not args.audio or args.wishes:
+            parser.error("--field needs --audio and is separate from --wishes")
+        rows = (HERE.parent / "goals" / "field.jsonl").read_text().splitlines()
+        for i, row in enumerate(map(json.loads, rows)):
+            voice = ("F1", "M1")[i % 2]
+            pcm = synthesize(tts, dict(text=row["request"], lang="ko"),
+                             tts.get_voice_style(voice), 10891 + i)
+            uid = row["id"] + "-" + voice
+            with wave.open(str(args.audio / (uid + ".wav")), "wb") as out:
+                out.setparams((1, 2, RATE, 0, "NONE", ""))
+                out.writeframes(pcm.tobytes())
+            print(uid, round(len(pcm) * 1000 / RATE), flush=True)
+        return
+    if args.wishes:
+        rows = (HERE.parent / "goals" / "wishes.jsonl").read_text().splitlines()
+        prompts = []
+        for row in map(json.loads, rows):
+            text = (row["request"].replace("120만", "백이십만").replace("$850", "eight hundred fifty dollars")
+                    .replace("360", "three hundred sixty").replace("12 days", "twelve days"))
+            prompts.append({"id": row["id"], "text": text, "lang": row["id"][:2]})
     for lang, name in STT.items():
         recognizer = vosk.Model(str(args.models / name))
         for j, voice in enumerate(["F2", "M2"]):
@@ -29,7 +52,7 @@ def main():
                 if prompt["lang"] != lang:
                     continue
                 uid = prompt["id"] + "-" + voice
-                pcm = synthesize(tts, prompt, tts.get_voice_style(voice), 8101 + i * 2 + j)
+                pcm = synthesize(tts, prompt, tts.get_voice_style(voice), (9401 if args.wishes else 8101) + i * 2 + j)
                 events, end = recognize(recognizer, pcm)
                 if args.audio:
                     with wave.open(str(args.audio / (uid + ".wav")), "wb") as out:

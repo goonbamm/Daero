@@ -1,0 +1,259 @@
+import { createRenderer } from '../../public/widgets.js'
+import { icon } from '../../public/icons.js'
+import { markProposal } from '../../public/schema.js'
+const $ = (id) => document.getElementById(id)
+const sets = JSON.parse($('data').textContent)
+const duration = (ms) =>
+  ms == null ? '—' : ms < 1000 ? Number(ms.toFixed(1)) + 'ms' : (ms / 1000).toFixed(2) + '초'
+const delta = (n) =>
+  n == null ? '미통과' : n === 0 ? '말끝과 동시' : duration(Math.abs(n)) + (n < 0 ? ' 전' : ' 후')
+const seconds = (n) => (n / 1000).toFixed(2) + '초'
+const routes = {
+  other: '기본 도구 또는 미처리',
+  local: '브라우저 설계',
+  formula: '모델 · 식 한 줄',
+  retry: '모델 · 전체 생성 재시도',
+  full: '모델 · 전체 생성',
+}
+const range = $('time')
+const node = (tag, text = '', cls = '') => {
+  const el = document.createElement(tag)
+  el.textContent = text
+  el.className = cls
+  return el
+}
+let group, trial, renderer, shown, frameId, playing, clock, last
+
+function button(text, selected, action) {
+  const b = node('button', text)
+  b.setAttribute('aria-pressed', String(selected))
+  b.onclick = action
+  return b
+}
+function status(label, cls = '') {
+  $('badge').textContent = label
+  $('badge').className = cls
+}
+function stop() {
+  playing = false
+  cancelAnimationFrame(frameId)
+  $('play').replaceChildren(icon('play'), clock >= trial.final ? '다시 재생' : '재생')
+}
+function reset() {
+  renderer?.destroy()
+  renderer = createRenderer($('view'), { language: 'ko' })
+  shown = null
+}
+function show(specs, stable) {
+  const has = specs.length > 0
+  $('blank').hidden = has
+  $('blank').textContent =
+    group.speech && clock < trial.final
+      ? '목적을 알아볼 단서를 기다리고 있어요.'
+      : '실행 가능한 앱이 완성되지 않았습니다.'
+  renderer.render(specs, stable ? specs : [], { sameTurn: !!group.speech })
+  $('code').textContent = has
+    ? specs.map((s) => s.source ?? JSON.stringify(s, null, 2)).join('\n')
+    : '—'
+}
+function paint(ms) {
+  if (ms < clock) reset()
+  clock = ms
+  range.value = ms
+  $('clock').textContent = seconds(ms)
+  range.setAttribute('aria-valuetext', seconds(ms))
+  const frame = trial.frames.findLast((f) => f.time <= ms)
+  const verified = trial.passed && ms >= trial.finished
+  const final = ms >= trial.final
+  const specs = frame?.specs ?? []
+  if (verified || final) {
+    status(trial.passed ? '동작 검사 통과' : '미통과', trial.passed ? '' : 'bad')
+  } else status(ms >= trial.asrEnd ? '모델 생성 중' : specs.length ? '미리보기' : '듣는 중', 'wait')
+  if (frame === shown) return
+  shown = frame
+  $('heard').textContent = frame?.text || '첫 인식 결과를 기다리는 중'
+  $('step').textContent = ms >= trial.asrEnd ? '최종 문장' : '인식 중'
+  show(frame?.design ? markProposal(specs, frame.design) : specs, final)
+}
+function play(now) {
+  if (!playing) return
+  const speed = trial.model && clock >= trial.asrEnd ? 8 : 1
+  paint(Math.min(trial.final, clock + (now - last) * speed))
+  last = now
+  if (clock >= trial.final) stop()
+  else frameId = requestAnimationFrame(play)
+}
+function go(ms) {
+  paint(ms)
+  stop()
+}
+
+function select(index) {
+  trial = group.cases[index]
+  stop()
+  reset()
+  for (const [i, b] of Array.from($('cases').children).entries())
+    b.setAttribute('aria-pressed', String(i === index))
+  const { request, lead, passed, source, speaker } = trial
+  $('counter').textContent = index + 1 + ' / ' + group.cases.length
+  $('request').textContent = request
+  const match = sets.find(
+    (g) => g !== group && g.cases[index]?.id === trial.id && g.cases[index].request === request
+  )
+  const compare = $('compare')
+  compare.hidden = !match
+  if (match) {
+    const v = match.cases[index]
+    compare.textContent =
+      match.name +
+      ' 보기 · ' +
+      (match.speech ? delta(v.lead) : v.passed ? duration(v.finished) : '미통과') +
+      ' ↗'
+    compare.onclick = () => {
+      choose(sets.indexOf(match), index)
+      compare.focus()
+    }
+  }
+  $('player').hidden = !group.speech
+  $('decoded').hidden = !trial.raw
+  $('raw').textContent = trial.raw ?? ''
+  const stats = group.speech
+    ? [
+        ['말끝 기준 동작 확인', delta(lead)],
+        ['인식 확정 시점', delta(trial.asrEnd - trial.end)],
+        ...(trial.model ? [['서버 모델 대기', duration(trial.final - trial.asrEnd)]] : []),
+        ['중간 동작 검사 실패', trial.wrong + '회'],
+        ['조작 상태가 바뀐 횟수', trial.lost + '회'],
+      ]
+    : [
+        ['첫 조작 가능', duration(trial.first)],
+        ['생성 종료', duration(trial.done)],
+        ['동작 확인', passed ? duration(trial.finished) : '미통과'],
+      ]
+  $('stats').replaceChildren(...stats.flatMap(([k, v]) => [node('dt', k), node('dd', v)]))
+  if (group.speech) {
+    $('kind').textContent = '합성 화자 ' + speaker
+    $('duration').textContent = '발화 ' + seconds(trial.end)
+    range.max = trial.final
+    const marks = trial.frames.map((f) => {
+      const tick = node('i')
+      tick.style.left = (f.time / trial.final) * 100 + '%'
+      return tick
+    })
+    const end = node('i', '', 'end')
+    end.style.left = Math.min(100, (trial.end / trial.final) * 100) + '%'
+    end.append(node('span', '말끝'))
+    $('ticks').replaceChildren(...marks, end)
+    $('outcome').textContent =
+      (passed
+        ? '말끝 ' + delta(lead) + '에 동작 확인을 마쳤습니다.'
+        : '최종 결과가 동작 검사를 통과하지 못했습니다. 요청과 인식 문장을 비교해 보세요.') +
+      (trial.review ? ' 두 번째 인식 결과를 채택했습니다.' : '') +
+      (trial.model ? ' 음성 확정 후 모델 대기 구간은 8배속으로 재생하고 최종 앱만 표시합니다.' : '')
+    go(trial.final)
+  } else {
+    $('kind').textContent = routes[trial.stage]
+    $('duration').textContent = '텍스트 입력'
+    status(passed ? '동작 검사 통과' : '미통과', passed ? '' : 'bad')
+    $('outcome').textContent = passed
+      ? '기록된 동작을 통과했습니다. 입력값이나 버튼을 바꿔 직접 확인하세요.'
+      : trial.stage === 'other'
+        ? '기본 도구가 선택됐거나 처리가 보류되어 생성된 프로그램이 없습니다.'
+        : source
+          ? '화면은 생성됐지만 검사에서 기대한 결과와 달랐습니다.'
+          : '생성이 중단됐거나 실행할 수 없는 규칙을 받았습니다.'
+    show(source ? [{ type: 'program', source }] : [], true)
+  }
+}
+
+function choose(index, selected = 0) {
+  group = sets[index]
+  const { speech, summary: s } = group
+  for (const [i, b] of Array.from($('sets').children).entries())
+    b.setAttribute('aria-pressed', String(i === index))
+  const metrics = [
+    ['동작 검사 통과', s.passed + ' / ' + s.n],
+    ...(speech
+      ? [
+          ['말끝까지 통과', s.byEnd + ' / ' + s.n],
+          ['말끝 0.5초 내 누적', s.within500 + ' / ' + s.n],
+          ['통과 시점 중앙값', delta(s.verified.p50)],
+        ]
+      : [
+          ['0.25초 내 통과', s.within250 + ' / ' + s.n],
+          ['생성 종료 중앙값', duration(s.done.p50)],
+          ['생성 종료 95백분위', duration(s.done.p95)],
+        ]),
+  ]
+  $('summary').replaceChildren(
+    ...metrics.map(([k, v]) => {
+      const stat = node('div', '', 'stat')
+      stat.append(node('span', k), node('strong', v))
+      return stat
+    })
+  )
+  $('soon').textContent = speech ? '말끝까지 통과' : '0.25초 내 통과'
+  $('cases').replaceChildren(
+    ...group.cases.map((r, i) => {
+      const b = button(String(i + 1).padStart(2, '0'), false, () => select(i))
+      b.className = !r.passed ? 'miss' : (speech ? r.lead <= 0 : r.finished <= 250) ? 'soon' : ''
+      b.title = (r.speaker ? r.speaker + ' · ' : '') + r.request
+      b.setAttribute(
+        'aria-label',
+        b.textContent +
+          ' ' +
+          b.title +
+          ' · ' +
+          (speech ? delta(r.lead) : r.passed ? duration(r.finished) : '미통과')
+      )
+      return b
+    })
+  )
+  $('method').textContent = speech
+    ? '말끝 기준 통과 시점의 중앙값은 최종 동작이 맞은 경우만 포함합니다. ' +
+      (group.field
+        ? (group.retest
+            ? '첫 실험의 실패를 분석하고 개선한 뒤 동일한 녹음으로 재검사했습니다. '
+            : '설계를 고정한 뒤 새 문장을 다른 합성 화자 두 명이 번갈아 읽었습니다. ') +
+          '브라우저가 해석하지 못한 요청은 서버 모델까지 실행했습니다.'
+        : '같은 개발 문장을 합성 화자 두 명이 한 번씩 읽었습니다. ' +
+          (index === 0
+            ? '한국어는 Zipformer 두 개로 동시에 인식했습니다.'
+            : '영어는 Vosk를 사용했습니다.')) +
+      ' 최종 확정 전에 한 번이라도 동작 검사에 실패한 경우는 ' +
+      s.wrong +
+      '건, 조작한 값이나 화면 구성이 달라진 경우는 ' +
+      s.lost +
+      '건입니다.'
+    : (group.previous
+        ? '같은 20개의 이전 직접 생성 실험에서는 모델 응답 종료 중앙값이 ' +
+          duration(group.previous) +
+          '였습니다. 이번에는 문장들을 보고 개선한 뒤 서버 모델을 끄고 브라우저에서 측정했습니다. '
+        : group.suite === 'fresh'
+          ? '생성기를 고정한 뒤 마지막으로 만든 20문장입니다. 앞 8개는 익숙한 목적, 4개는 새로운 계산 조합, 마지막 8개는 더 어려운 요청입니다. '
+          : group.suite === 'open-retest'
+            ? '첫 결과와 실패 원인을 확인하고 개선한 뒤 같은 문장으로 다시 측정했습니다. '
+            : '모델과 생성 규칙을 고정한 뒤 시도한 문장입니다. 앞 12개는 익숙한 목적의 변형이고 나머지 12개는 새 계산 문제입니다. ') +
+      '생성 종료에는 실패한 시도도 포함합니다.' +
+      (group.slow.n
+        ? ' 서버 모델로 넘어간 ' +
+          group.slow.n +
+          '건의 종료 중앙값은 ' +
+          duration(group.slow.done.p50) +
+          '입니다. 모델을 미리 불러온 상태에서 실행했습니다.'
+        : '')
+  select(selected)
+}
+$('sets').replaceChildren(...sets.map((s, i) => button(s.name, false, () => choose(i))))
+$('play').onclick = () => {
+  if (playing) return stop()
+  if (clock >= trial.final) paint(0)
+  playing = true
+  $('play').replaceChildren(icon('pause'), '일시 정지')
+  last = performance.now()
+  frameId = requestAnimationFrame(play)
+}
+$('end').onclick = () => go(Math.min(trial.end, trial.final))
+$('final').onclick = () => go(trial.final)
+range.oninput = () => go(range.valueAsNumber)
+choose(0)

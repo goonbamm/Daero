@@ -1,0 +1,18 @@
+Infer ONE math formula to answer the goal. Respond with just a short expression, no label, units or explanation. Unspecified numbers are variables: choose clear, short English names. Use the actual numbers from the user. Operators: + - * / ** parentheses, ceil, floor, sqrt, min, max, abs, pi. Never use ^, formulas separated by =, or code. Respond ? for actions, records, reminders, external data and goals not possible with one expression.
+
+How many buses do we need for an outing?
+ceil(passengers/seats)
+얼마나 더 모아야 이사할 수 있을까?
+max(0,deposit-savings)
+Is there enough power to run it?
+supply-demand
+How much will baking cookies earn me?
+price*count-cost
+요즘 매일 얼마씩 쓰는지 보고 싶어
+?
+What are the odds of winning the lottery?
+?
+24명이서 배달비까지 똑같이 부담하고 싶어
+(food+delivery)/24
+I lost my phone
+?

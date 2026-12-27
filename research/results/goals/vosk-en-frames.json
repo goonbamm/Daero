@@ -1,0 +1,890 @@
+{
+  "input": "4cb5b16ff3564a24912e85b40145f87f7f28c194fbf1fd96a9963ee237045673",
+  "states": [
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app raise\nnum Target = 100\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target-total,8)\nbutton Deposit if len(entries)<256 && Amount>0 && Target>0 => entries = append(entries,Amount)\nshow Progress = total\nshow Remaining = max(0,gap)\nmeter Completed = Target>0 ? clamp(total/Target,0,1) : 0\nalert gap<=0 && Target>0 => \"Goal reached\"\nalert Target<=0 => \"Choose a positive limit\"\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Target",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app raise a\nnum Target = 100\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target-total,8)\nbutton Deposit if len(entries)<256 && Amount>0 && Target>0 => entries = append(entries,Amount)\nshow Progress = total\nshow Remaining = max(0,gap)\nmeter Completed = Target>0 ? clamp(total/Target,0,1) : 0\nalert gap<=0 && Target>0 => \"Goal reached\"\nalert Target<=0 => \"Choose a positive limit\"\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Target",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app raise eight\nnum Target = 8\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target-total,8)\nbutton Deposit if len(entries)<256 && Amount>0 && Target>0 => entries = append(entries,Amount)\nshow Progress = total\nshow Remaining = max(0,gap)\nmeter Completed = Target>0 ? clamp(total/Target,0,1) : 0\nalert gap<=0 && Target>0 => \"Goal reached\"\nalert Target<=0 => \"Choose a positive limit\"\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app raise eight hundred\nnum Target = 800\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target-total,8)\nbutton Deposit if len(entries)<256 && Amount>0 && Target>0 => entries = append(entries,Amount)\nshow Progress = total\nshow Remaining = max(0,gap)\nmeter Completed = Target>0 ? clamp(total/Target,0,1) : 0\nalert gap<=0 && Target>0 => \"Goal reached\"\nalert Target<=0 => \"Choose a positive limit\"\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app raise eight hundred fifty dollars\nnum Target_dollars = 850\nnum Amount_dollars = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_dollars-total,8)\nbutton Deposit if len(entries)<256 && Amount_dollars>0 && Target_dollars>0 => entries = append(entries,Amount_dollars)\nshow Progress · dollars = total\nshow Remaining · dollars = max(0,gap)\nmeter Completed = Target_dollars>0 ? clamp(total/Target_dollars,0,1) : 0\nalert gap<=0 && Target_dollars>0 => \"Goal reached\"\nalert Target_dollars<=0 => \"Choose a positive limit\"\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_dollars"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app raise eight hundred fifty dollars for\nnum Target_dollars = 850\nnum Amount_dollars = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_dollars-total,8)\nbutton Deposit if len(entries)<256 && Amount_dollars>0 && Target_dollars>0 => entries = append(entries,Amount_dollars)\nshow Progress · dollars = total\nshow Remaining · dollars = max(0,gap)\nmeter Completed = Target_dollars>0 ? clamp(total/Target_dollars,0,1) : 0\nalert gap<=0 && Target_dollars>0 => \"Goal reached\"\nalert Target_dollars<=0 => \"Choose a positive limit\"\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_dollars"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app raise eight hundred fifty dollars for a\nnum Target_dollars = 850\nnum Amount_dollars = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_dollars-total,8)\nbutton Deposit if len(entries)<256 && Amount_dollars>0 && Target_dollars>0 => entries = append(entries,Amount_dollars)\nshow Progress · dollars = total\nshow Remaining · dollars = max(0,gap)\nmeter Completed = Target_dollars>0 ? clamp(total/Target_dollars,0,1) : 0\nalert gap<=0 && Target_dollars>0 => \"Goal reached\"\nalert Target_dollars<=0 => \"Choose a positive limit\"\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_dollars"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app raise eight hundred fifty dollars for a…\nnum Target_dollars = 850\nnum Amount_dollars = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_dollars-total,8)\nbutton Deposit if len(entries)<256 && Amount_dollars>0 && Target_dollars>0 => entries = append(entries,Amount_dollars)\nshow Progress · dollars = total\nshow Remaining · dollars = max(0,gap)\nmeter Completed = Target_dollars>0 ? clamp(total/Target_dollars,0,1) : 0\nalert gap<=0 && Target_dollars>0 => \"Goal reached\"\nalert Target_dollars<=0 => \"Choose a positive limit\"\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_dollars"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app cut my\nnum Limit = 10\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Limit-total,8)\nbutton Record if len(entries)<256 && Amount>0 && Limit>0 => entries = append(entries,Amount)\nshow Used = total\nshow Remaining = max(0,gap)\nmeter Used = Limit>0 ? clamp(total/Limit,0,1) : 0\nalert gap==0 && Limit>0 => \"Limit reached\"\nalert gap<0 => \"Over by  \" + str(-gap)\nalert Limit<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Limit",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app cut my coffee\nnum Limit = 10\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Limit-total,8)\nbutton Record if len(entries)<256 && Amount>0 && Limit>0 => entries = append(entries,Amount)\nshow Used = total\nshow Remaining = max(0,gap)\nmeter Used = Limit>0 ? clamp(total/Limit,0,1) : 0\nalert gap==0 && Limit>0 => \"Limit reached\"\nalert gap<0 => \"Over by  \" + str(-gap)\nalert Limit<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Limit",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app cut my coffee down\nnum Limit = 10\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Limit-total,8)\nbutton Record if len(entries)<256 && Amount>0 && Limit>0 => entries = append(entries,Amount)\nshow Used = total\nshow Remaining = max(0,gap)\nmeter Used = Limit>0 ? clamp(total/Limit,0,1) : 0\nalert gap==0 && Limit>0 => \"Limit reached\"\nalert gap<0 => \"Over by  \" + str(-gap)\nalert Limit<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Limit",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app cut my coffee down to\nnum Limit = 10\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Limit-total,8)\nbutton Record if len(entries)<256 && Amount>0 && Limit>0 => entries = append(entries,Amount)\nshow Used = total\nshow Remaining = max(0,gap)\nmeter Used = Limit>0 ? clamp(total/Limit,0,1) : 0\nalert gap==0 && Limit>0 => \"Limit reached\"\nalert gap<0 => \"Over by  \" + str(-gap)\nalert Limit<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Limit",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app cut my coffee down to to\nnum Limit = 10\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Limit-total,8)\nbutton Record if len(entries)<256 && Amount>0 && Limit>0 => entries = append(entries,Amount)\nshow Used = total\nshow Remaining = max(0,gap)\nmeter Used = Limit>0 ? clamp(total/Limit,0,1) : 0\nalert gap==0 && Limit>0 => \"Limit reached\"\nalert gap<0 => \"Over by  \" + str(-gap)\nalert Limit<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Limit",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app cut my coffee down to two cups of\nnum Limit_cups = 2\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Limit_cups-total,8)\nbutton Record if len(entries)<256 && Limit_cups>0 => entries = append(entries,1)\nshow Used · cups = total\nshow Remaining · cups = max(0,gap)\nmeter Used = Limit_cups>0 ? clamp(total/Limit_cups,0,1) : 0\nalert gap==0 && Limit_cups>0 => \"Limit reached\"\nalert gap<0 => \"Over by  \" + str(-gap)\nalert Limit_cups<=0 => \"Choose a positive limit\"\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app cut my coffee down to two cups a day\nnum Limit_cups = 2\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Limit_cups-total,8)\nbutton Record if len(entries)<256 && Limit_cups>0 => entries = append(entries,1)\nshow Used · cups = total\nshow Remaining · cups = max(0,gap)\nmeter Used = Limit_cups>0 ? clamp(total/Limit_cups,0,1) : 0\nalert gap==0 && Limit_cups>0 => \"Limit reached\"\nalert gap<0 => \"Over by  \" + str(-gap)\nalert Limit_cups<=0 => \"Choose a positive limit\"\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app cut my coffee to\nnum Limit = 10\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Limit-total,8)\nbutton Record if len(entries)<256 && Amount>0 && Limit>0 => entries = append(entries,Amount)\nshow Used = total\nshow Remaining = max(0,gap)\nmeter Used = Limit>0 ? clamp(total/Limit,0,1) : 0\nalert gap==0 && Limit>0 => \"Limit reached\"\nalert gap<0 => \"Over by  \" + str(-gap)\nalert Limit<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Limit",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app cut my coffee to to\nnum Limit = 10\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Limit-total,8)\nbutton Record if len(entries)<256 && Amount>0 && Limit>0 => entries = append(entries,Amount)\nshow Used = total\nshow Remaining = max(0,gap)\nmeter Used = Limit>0 ? clamp(total/Limit,0,1) : 0\nalert gap==0 && Limit>0 => \"Limit reached\"\nalert gap<0 => \"Over by  \" + str(-gap)\nalert Limit<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Limit",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app cut my coffee to two cups\nnum Limit_cups = 2\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Limit_cups-total,8)\nbutton Record if len(entries)<256 && Limit_cups>0 => entries = append(entries,1)\nshow Used · cups = total\nshow Remaining · cups = max(0,gap)\nmeter Used = Limit_cups>0 ? clamp(total/Limit_cups,0,1) : 0\nalert gap==0 && Limit_cups>0 => \"Limit reached\"\nalert gap<0 => \"Over by  \" + str(-gap)\nalert Limit_cups<=0 => \"Choose a positive limit\"\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app cut my coffee to two cups a day\nnum Limit_cups = 2\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Limit_cups-total,8)\nbutton Record if len(entries)<256 && Limit_cups>0 => entries = append(entries,1)\nshow Used · cups = total\nshow Remaining · cups = max(0,gap)\nmeter Used = Limit_cups>0 ? clamp(total/Limit_cups,0,1) : 0\nalert gap==0 && Limit_cups>0 => \"Limit reached\"\nalert gap<0 => \"Over by  \" + str(-gap)\nalert Limit_cups<=0 => \"Choose a positive limit\"\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app a lucky winner\ntext Name = \"\"\nstate entries = []\nlet names = entries\nbutton Add if len(entries)<256 && trim(Name)!=\"\" && !includes(names,trim(Name)) => entries = append(entries,trim(Name)); Name = \"\"\nstate selected = \"\"\nbutton Draw if len(entries)>0 => selected = pick(names)\nshow Selected = includes(names,selected) ? selected : \"—\"\nshow Count = len(entries)\nlist List · tap to remove = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app a lucky winner for\ntext Name = \"\"\nstate entries = []\nlet names = entries\nbutton Add if len(entries)<256 && trim(Name)!=\"\" && !includes(names,trim(Name)) => entries = append(entries,trim(Name)); Name = \"\"\nstate selected = \"\"\nbutton Draw if len(entries)>0 => selected = pick(names)\nshow Selected = includes(names,selected) ? selected : \"—\"\nshow Count = len(entries)\nlist List · tap to remove = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app a lucky winner for are\ntext Name = \"\"\nstate entries = []\nlet names = entries\nbutton Add if len(entries)<256 && trim(Name)!=\"\" && !includes(names,trim(Name)) => entries = append(entries,trim(Name)); Name = \"\"\nstate selected = \"\"\nbutton Draw if len(entries)>0 => selected = pick(names)\nshow Selected = includes(names,selected) ? selected : \"—\"\nshow Count = len(entries)\nlist List · tap to remove = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app a lucky winner for our office\ntext Name = \"\"\nstate entries = []\nlet names = entries\nbutton Add if len(entries)<256 && trim(Name)!=\"\" && !includes(names,trim(Name)) => entries = append(entries,trim(Name)); Name = \"\"\nstate selected = \"\"\nbutton Draw if len(entries)>0 => selected = pick(names)\nshow Selected = includes(names,selected) ? selected : \"—\"\nshow Count = len(entries)\nlist List · tap to remove = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app a lucky winner for our office raffle\ntext Name = \"\"\nstate entries = []\nlet names = entries\nbutton Add if len(entries)<256 && trim(Name)!=\"\" && !includes(names,trim(Name)) => entries = append(entries,trim(Name)); Name = \"\"\nstate selected = \"\"\nbutton Draw if len(entries)>0 => selected = pick(names)\nshow Selected = includes(names,selected) ? selected : \"—\"\nshow Count = len(entries)\nlist List · tap to remove = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app a lucky winners\ntext Name = \"\"\nstate entries = []\nlet names = entries\nbutton Add if len(entries)<256 && trim(Name)!=\"\" && !includes(names,trim(Name)) => entries = append(entries,trim(Name)); Name = \"\"\nstate selected = \"\"\nbutton Draw if len(entries)>0 => selected = pick(names)\nshow Selected = includes(names,selected) ? selected : \"—\"\nshow Count = len(entries)\nlist List · tap to remove = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app find out the fuel economy\nnum distance = 100\nnum fuel = 5\nlet fuelEconomy = fuel > 0 ? distance/fuel : 0\nshow fuelEconomy = fuel > 0 ? fuelEconomy : \"—\"\nalert !(fuel > 0) => \"Must be positive · fuel > 0\""
+        }
+      ],
+      "examples": [
+        "distance",
+        "fuel"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app find out the fuel economy of\nnum distance = 100\nnum fuel = 5\nlet fuelEconomy = fuel > 0 ? distance/fuel : 0\nshow fuelEconomy = fuel > 0 ? fuelEconomy : \"—\"\nalert !(fuel > 0) => \"Must be positive · fuel > 0\""
+        }
+      ],
+      "examples": [
+        "distance",
+        "fuel"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app find out the fuel economy of my\nnum distance = 100\nnum fuel = 5\nlet fuelEconomy = fuel > 0 ? distance/fuel : 0\nshow fuelEconomy = fuel > 0 ? fuelEconomy : \"—\"\nalert !(fuel > 0) => \"Must be positive · fuel > 0\""
+        }
+      ],
+      "examples": [
+        "distance",
+        "fuel"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app find out the fuel economy of my van\nnum distance = 100\nnum fuel = 5\nlet fuelEconomy = fuel > 0 ? distance/fuel : 0\nshow fuelEconomy = fuel > 0 ? fuelEconomy : \"—\"\nalert !(fuel > 0) => \"Must be positive · fuel > 0\""
+        }
+      ],
+      "examples": [
+        "distance",
+        "fuel"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app see if my lap times\nnum Reading = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton Record if len(entries)<256 => entries = append(entries,Reading)\nshow Latest = len(samples)>0 ? samples[-1] : \"—\"\nshow Change = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow Improvement = len(samples)>1 ? round(samples[0]-samples[-1],8) : \"—\"\nshow Lowest = len(samples)>0 ? min(samples) : \"—\"\nshow Highest = len(samples)>0 ? max(samples) : \"—\"\nshow Mean = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Reading"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app see if my lap times or\nnum Reading = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton Record if len(entries)<256 => entries = append(entries,Reading)\nshow Latest = len(samples)>0 ? samples[-1] : \"—\"\nshow Change = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow Improvement = len(samples)>1 ? round(samples[0]-samples[-1],8) : \"—\"\nshow Lowest = len(samples)>0 ? min(samples) : \"—\"\nshow Highest = len(samples)>0 ? max(samples) : \"—\"\nshow Mean = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Reading"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app see if my lap times are improving\nnum Reading = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton Record if len(entries)<256 => entries = append(entries,Reading)\nshow Latest = len(samples)>0 ? samples[-1] : \"—\"\nshow Change = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow Improvement = len(samples)>1 ? round(samples[0]-samples[-1],8) : \"—\"\nshow Lowest = len(samples)>0 ? min(samples) : \"—\"\nshow Highest = len(samples)>0 ? max(samples) : \"—\"\nshow Mean = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Reading"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app see if if my lap times\nnum Reading = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton Record if len(entries)<256 => entries = append(entries,Reading)\nshow Latest = len(samples)>0 ? samples[-1] : \"—\"\nshow Change = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow Improvement = len(samples)>1 ? round(samples[0]-samples[-1],8) : \"—\"\nshow Lowest = len(samples)>0 ? min(samples) : \"—\"\nshow Highest = len(samples)>0 ? max(samples) : \"—\"\nshow Mean = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Reading"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app see if if my lap times are\nnum Reading = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton Record if len(entries)<256 => entries = append(entries,Reading)\nshow Latest = len(samples)>0 ? samples[-1] : \"—\"\nshow Change = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow Improvement = len(samples)>1 ? round(samples[0]-samples[-1],8) : \"—\"\nshow Lowest = len(samples)>0 ? min(samples) : \"—\"\nshow Highest = len(samples)>0 ? max(samples) : \"—\"\nshow Mean = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Reading"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app see if if my lap times are improving\nnum Reading = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton Record if len(entries)<256 => entries = append(entries,Reading)\nshow Latest = len(samples)>0 ? samples[-1] : \"—\"\nshow Change = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow Improvement = len(samples)>1 ? round(samples[0]-samples[-1],8) : \"—\"\nshow Lowest = len(samples)>0 ? min(samples) : \"—\"\nshow Highest = len(samples)>0 ? max(samples) : \"—\"\nshow Mean = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Reading"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app i don't wanna run out of a\nnum Opening = 0\nnum Minimum = 1\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(Opening+sum(samples),8)\nbutton Add if len(entries)<256 && Amount>0 => entries = append(entries,Amount)\nbutton Use if len(entries)<256 && Amount>0 && total>=Amount => entries = append(entries,-Amount)\nshow Balance = total\nalert total <= Minimum => \"Time to restock\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Opening",
+        "Minimum",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app i don't wanna run out of her up\nnum Opening = 0\nnum Minimum = 1\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(Opening+sum(samples),8)\nbutton Add if len(entries)<256 && Amount>0 => entries = append(entries,Amount)\nbutton Use if len(entries)<256 && Amount>0 && total>=Amount => entries = append(entries,-Amount)\nshow Balance = total\nalert total <= Minimum => \"Time to restock\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Opening",
+        "Minimum",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app i don't wanna run out of her up lax again\nnum Opening = 0\nnum Minimum = 1\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(Opening+sum(samples),8)\nbutton Add if len(entries)<256 && Amount>0 => entries = append(entries,Amount)\nbutton Use if len(entries)<256 && Amount>0 && total>=Amount => entries = append(entries,-Amount)\nshow Balance = total\nalert total <= Minimum => \"Time to restock\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Opening",
+        "Minimum",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app i don't wanna run out of a up lax again\nnum Opening = 0\nnum Minimum = 1\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(Opening+sum(samples),8)\nbutton Add if len(entries)<256 && Amount>0 => entries = append(entries,Amount)\nbutton Use if len(entries)<256 && Amount>0 && total>=Amount => entries = append(entries,-Amount)\nshow Balance = total\nalert total <= Minimum => \"Time to restock\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Opening",
+        "Minimum",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app i don't want run out of\nnum Opening = 0\nnum Minimum = 1\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(Opening+sum(samples),8)\nbutton Add if len(entries)<256 && Amount>0 => entries = append(entries,Amount)\nbutton Use if len(entries)<256 && Amount>0 && total>=Amount => entries = append(entries,-Amount)\nshow Balance = total\nalert total <= Minimum => \"Time to restock\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Opening",
+        "Minimum",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app i don't want run out of candle\nnum Opening = 0\nnum Minimum = 1\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(Opening+sum(samples),8)\nbutton Add if len(entries)<256 && Amount>0 => entries = append(entries,Amount)\nbutton Use if len(entries)<256 && Amount>0 && total>=Amount => entries = append(entries,-Amount)\nshow Balance = total\nalert total <= Minimum => \"Time to restock\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Opening",
+        "Minimum",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app i don't want run out of candle wax\nnum Opening = 0\nnum Minimum = 1\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(Opening+sum(samples),8)\nbutton Add if len(entries)<256 && Amount>0 => entries = append(entries,Amount)\nbutton Use if len(entries)<256 && Amount>0 && total>=Amount => entries = append(entries,-Amount)\nshow Balance = total\nalert total <= Minimum => \"Time to restock\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Opening",
+        "Minimum",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app i don't want run out of candle wax again\nnum Opening = 0\nnum Minimum = 1\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(Opening+sum(samples),8)\nbutton Add if len(entries)<256 && Amount>0 => entries = append(entries,Amount)\nbutton Use if len(entries)<256 && Amount>0 && total>=Amount => entries = append(entries,-Amount)\nshow Balance = total\nalert total <= Minimum => \"Time to restock\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Opening",
+        "Minimum",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish a\nnum Target = 10\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target-total,8)\nbutton Record if len(entries)<256 && Amount>0 && Target>0 => entries = append(entries,Amount)\nshow Progress = total\nshow Remaining = max(0,gap)\nmeter Completed = Target>0 ? clamp(total/Target,0,1) : 0\nalert gap<=0 && Target>0 => \"Goal reached\"\nalert Target<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Target",
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish at three hundred\nnum Target = 300\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target-total,8)\nbutton Record if len(entries)<256 && Amount>0 && Target>0 => entries = append(entries,Amount)\nshow Progress = total\nshow Remaining = max(0,gap)\nmeter Completed = Target>0 ? clamp(total/Target,0,1) : 0\nalert gap<=0 && Target>0 => \"Goal reached\"\nalert Target<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish at three hundred sixty\nnum Target = 360\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target-total,8)\nbutton Record if len(entries)<256 && Amount>0 && Target>0 => entries = append(entries,Amount)\nshow Progress = total\nshow Remaining = max(0,gap)\nmeter Completed = Target>0 ? clamp(total/Target,0,1) : 0\nalert gap<=0 && Target>0 => \"Goal reached\"\nalert Target<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish at three hundred sixty pages\nnum Target_pages = 360\nnum Amount_pages = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_pages-total,8)\nbutton Record if len(entries)<256 && Amount_pages>0 && Target_pages>0 => entries = append(entries,Amount_pages)\nshow Progress · pages = total\nshow Remaining · pages = max(0,gap)\nmeter Completed = Target_pages>0 ? clamp(total/Target_pages,0,1) : 0\nalert gap<=0 && Target_pages>0 => \"Goal reached\"\nalert Target_pages<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_pages"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish at three hundred sixty page\nnum Target_page = 360\nnum Amount_page = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_page-total,8)\nbutton Record if len(entries)<256 && Amount_page>0 && Target_page>0 => entries = append(entries,Amount_page)\nshow Progress · page = total\nshow Remaining · page = max(0,gap)\nmeter Completed = Target_page>0 ? clamp(total/Target_page,0,1) : 0\nalert gap<=0 && Target_page>0 => \"Goal reached\"\nalert Target_page<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_page"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish at three hundred sixty page novel\nnum Target_page = 360\nnum Amount_page = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_page-total,8)\nbutton Record if len(entries)<256 && Amount_page>0 && Target_page>0 => entries = append(entries,Amount_page)\nshow Progress · page = total\nshow Remaining · page = max(0,gap)\nmeter Completed = Target_page>0 ? clamp(total/Target_page,0,1) : 0\nalert gap<=0 && Target_page>0 => \"Goal reached\"\nalert Target_page<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_page"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish at three hundred sixty page novel in\nnum Target_page = 360\nnum Amount_page = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_page-total,8)\nbutton Record if len(entries)<256 && Amount_page>0 && Target_page>0 => entries = append(entries,Amount_page)\nshow Progress · page = total\nshow Remaining · page = max(0,gap)\nmeter Completed = Target_page>0 ? clamp(total/Target_page,0,1) : 0\nalert gap<=0 && Target_page>0 => \"Goal reached\"\nalert Target_page<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_page"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish at three hundred sixty page novel…\nnum Target_page = 360\nnum DaysLeft = 12\nnum Amount_page = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_page-total,8)\nbutton Record if len(entries)<256 && Amount_page>0 && Target_page>0 => entries = append(entries,Amount_page)\nshow Progress · page = total\nshow Remaining · page = max(0,gap)\nshow Per day · page = DaysLeft > 0 ? ceil(max(0,gap)/DaysLeft) : \"—\"\nalert DaysLeft<=0 => \"Check remaining periods\"\nmeter Completed = Target_page>0 ? clamp(total/Target_page,0,1) : 0\nalert gap<=0 && Target_page>0 => \"Goal reached\"\nalert Target_page<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_page"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish a three hundred\nnum Target = 300\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target-total,8)\nbutton Record if len(entries)<256 && Amount>0 && Target>0 => entries = append(entries,Amount)\nshow Progress = total\nshow Remaining = max(0,gap)\nmeter Completed = Target>0 ? clamp(total/Target,0,1) : 0\nalert gap<=0 && Target>0 => \"Goal reached\"\nalert Target<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish a three hundred sixty\nnum Target = 360\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target-total,8)\nbutton Record if len(entries)<256 && Amount>0 && Target>0 => entries = append(entries,Amount)\nshow Progress = total\nshow Remaining = max(0,gap)\nmeter Completed = Target>0 ? clamp(total/Target,0,1) : 0\nalert gap<=0 && Target>0 => \"Goal reached\"\nalert Target<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish a three hundred sixty pages\nnum Target_pages = 360\nnum Amount_pages = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_pages-total,8)\nbutton Record if len(entries)<256 && Amount_pages>0 && Target_pages>0 => entries = append(entries,Amount_pages)\nshow Progress · pages = total\nshow Remaining · pages = max(0,gap)\nmeter Completed = Target_pages>0 ? clamp(total/Target_pages,0,1) : 0\nalert gap<=0 && Target_pages>0 => \"Goal reached\"\nalert Target_pages<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_pages"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish a three hundred sixty page\nnum Target_page = 360\nnum Amount_page = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_page-total,8)\nbutton Record if len(entries)<256 && Amount_page>0 && Target_page>0 => entries = append(entries,Amount_page)\nshow Progress · page = total\nshow Remaining · page = max(0,gap)\nmeter Completed = Target_page>0 ? clamp(total/Target_page,0,1) : 0\nalert gap<=0 && Target_page>0 => \"Goal reached\"\nalert Target_page<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_page"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish a three hundred sixty page novel\nnum Target_page = 360\nnum Amount_page = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_page-total,8)\nbutton Record if len(entries)<256 && Amount_page>0 && Target_page>0 => entries = append(entries,Amount_page)\nshow Progress · page = total\nshow Remaining · page = max(0,gap)\nmeter Completed = Target_page>0 ? clamp(total/Target_page,0,1) : 0\nalert gap<=0 && Target_page>0 => \"Goal reached\"\nalert Target_page<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_page"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish a three hundred sixty page novel in\nnum Target_page = 360\nnum Amount_page = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_page-total,8)\nbutton Record if len(entries)<256 && Amount_page>0 && Target_page>0 => entries = append(entries,Amount_page)\nshow Progress · page = total\nshow Remaining · page = max(0,gap)\nmeter Completed = Target_page>0 ? clamp(total/Target_page,0,1) : 0\nalert gap<=0 && Target_page>0 => \"Goal reached\"\nalert Target_page<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_page"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app finish a three hundred sixty page novel…\nnum Target_page = 360\nnum DaysLeft = 12\nnum Amount_page = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(Target_page-total,8)\nbutton Record if len(entries)<256 && Amount_page>0 && Target_page>0 => entries = append(entries,Amount_page)\nshow Progress · page = total\nshow Remaining · page = max(0,gap)\nshow Per day · page = DaysLeft > 0 ? ceil(max(0,gap)/DaysLeft) : \"—\"\nalert DaysLeft<=0 => \"Check remaining periods\"\nmeter Completed = Target_page>0 ? clamp(total/Target_page,0,1) : 0\nalert gap<=0 && Target_page>0 => \"Goal reached\"\nalert Target_page<=0 => \"Choose a positive limit\"\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount_page"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app how much food waste are we keeping out of\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton Record if len(entries)<256 && Amount>0 => entries = append(entries,Amount)\nshow Total = total\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app how much food waste are we keeping out of…\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton Record if len(entries)<256 && Amount>0 => entries = append(entries,Amount)\nshow Total = total\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount"
+      ]
+    },
+    {
+      "specs": [
+        {
+          "type": "program",
+          "source": "app how much food waste are we keeping out of…\nnum Amount = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton Record if len(entries)<256 && Amount>0 => entries = append(entries,Amount)\nbutton New period if len(entries)>0 => entries = []\nshow Total = total\nchart History = samples\nlist Entries · tap to delete = entries => entries = remove(entries,i)"
+        }
+      ],
+      "examples": [
+        "Amount"
+      ]
+    }
+  ],
+  "rows": [
+    [
+      -1,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      7,
+      7
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      0,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      14
+    ],
+    [
+      -1,
+      -1,
+      8,
+      9,
+      15,
+      16,
+      17,
+      18,
+      18
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      19,
+      20,
+      21,
+      22,
+      23,
+      23
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      24,
+      19,
+      20,
+      21,
+      22,
+      23,
+      23
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      25,
+      26,
+      27,
+      28,
+      28
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      25,
+      26,
+      27,
+      28,
+      28
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      29,
+      30,
+      31,
+      31
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      32,
+      33,
+      34,
+      34
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      35,
+      36,
+      37,
+      38,
+      38
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      39,
+      40,
+      41,
+      42,
+      42
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      -1,
+      50,
+      50
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      43,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      -1,
+      57,
+      57
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      58,
+      59,
+      59,
+      59,
+      60,
+      60
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      58,
+      59,
+      59,
+      59,
+      60,
+      60
+    ]
+  ]
+}

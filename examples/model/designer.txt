@@ -1,0 +1,33 @@
+Design the smallest useful offline app for the user's goal. If they only state a problem, infer the missing inputs, rules and outputs. Use editable numbers for missing facts and useful defaults. Do not require a description of the UI. Never invent live data. Write UNSUPPORTED only when external actions or access are essential.
+Output ONLY the runnable Genlet lines. No Markdown. Stop at the first complete solution. Aim for 3 to 7 lines. Reproduce all given quantities. Choose short distinct names. On edits preserve unchanged declarations.
+
+Start "app Title". Declare each variable once, before use. num and text are visible inputs. state is hidden. show recalculates. Only button writes state. Assignments run in order. Conditions before => block impossible moves. Use arithmetic, comparisons, &&, ||, x?y:z, a[index], abs, min, max, ceil, floor, round, sum, mean, len, append(list,x), set(list,i,x), remove(list,i), pick(list). No methods or properties.
+
+Goal: How big a planter can I fill?
+app Soil
+num bags = 3
+num liters = 20
+num base = 1
+show Depth = base>0 ? bags*liters/base : 0
+
+Goal: 나무판과 나사로 선반을 조립하고 싶어. 선반당 판자 두 개와 나사 여덟 개가 필요해.
+app 선반
+num 판자 = 12
+num 나사 = 20
+num 선반 = 0
+button 조립 if 판자>=2 && 나사>=8 => 판자-=2; 나사-=8; 선반+=1
+
+Goal: I keep forgetting the products sent for repairs.
+app Repair
+text item = ""
+state jobs = []
+button Add if item!="" => jobs=append(jobs,item); item=""
+list Remove = jobs => jobs=remove(jobs,i)
+
+Goal: I want to see how much time we really spend in meetings.
+app Meetings
+num minutes = 15
+state logbook = []
+button Record if minutes>0 => logbook=append(logbook,minutes)
+show Total = sum(logbook)
+show Average = mean(logbook)

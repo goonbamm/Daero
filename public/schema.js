@@ -79,3 +79,15 @@ export function valid(specs) {
   }
   return true
 }
+
+// Metadata follows the in-memory proposal. Wire records keep their strict
+// shape. Neither raw transcripts nor generated apps enter a global cache.
+const proposals = new WeakMap()
+export function proposalFor(specs) {
+  const goal = proposals.get(specs)
+  return goal && specs.length === 1 && specs[0]?.source === goal.source ? goal : null
+}
+export function markProposal(specs, goal) {
+  if (goal) proposals.set(specs, goal)
+  return specs
+}

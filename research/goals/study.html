@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Genlet · 말이 끝날 때</title>
+  <style>
+    /* components */
+    :root {
+      font:
+        16px/1.5 system-ui,
+        'Noto Sans CJK KR',
+        sans-serif;
+      --ink: #15213d;
+      --sub: #52637f;
+      --accent: #244fce;
+      --edge: #dce3f3;
+      --good: #06725f;
+      --rust: #9a4229;
+      color: var(--ink);
+      background: #f5f7fc;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 85% 5%, #e8edff, transparent 40%);
+      min-height: 100vh;
+    }
+    p,
+    h1,
+    h2 {
+      margin: 0;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid var(--edge);
+    }
+    nav,
+    main {
+      width: min(1160px, 92vw);
+      margin: auto;
+    }
+    nav,
+    .row,
+    .brand,
+    .toolbar,
+    .switches,
+    .small,
+    .control,
+    .label {
+      display: flex;
+      align-items: center;
+    }
+    nav {
+      gap: 16px;
+      padding: 16px 0;
+    }
+    .brand {
+      font-weight: 780;
+      font-size: 23px;
+      letter-spacing: -0.06em;
+      gap: 6px;
+    }
+    .brand svg {
+      color: #315ef9;
+      width: 30px;
+      height: 30px;
+    }
+    nav > span {
+      border-left: 1px solid var(--edge);
+      color: var(--sub);
+      padding-left: 16px;
+      font-size: 14px;
+    }
+    .small {
+      margin-left: auto;
+      color: var(--good);
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 640;
+    }
+    .small:before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #05af86;
+    }
+    main {
+      padding: 34px 0 48px;
+    }
+    h1 {
+      font-size: clamp(25px, 3.5vw, 38px);
+      letter-spacing: -0.06em;
+      line-height: 1.32;
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+    .intro {
+      font-size: 15px;
+      color: var(--sub);
+      margin: 9px 0 23px;
+      word-break: keep-all;
+    }
+    .switches {
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: #e5ebf7;
+      width: max-content;
+      border-radius: 13px;
+      max-width: 100%;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button {
+      font-weight: 620;
+      border: none;
+      background: white;
+    }
+    select,
+    button {
+      border-radius: 9px;
+    }
+    .switches button {
+      padding: 10px 12px;
+      color: var(--sub);
+      background: transparent;
+      font-size: 14px;
+      word-break: keep-all;
+    }
+    .switches [aria-pressed='true'] {
+      color: var(--accent);
+      background: white;
+      box-shadow: 0 2px 6px #34427719;
+    }
+    button:hover {
+      color: var(--accent);
+    }
+    :focus-visible {
+      outline: 3px solid #4374ff;
+      outline-offset: 3px;
+    }
+    #compare {
+      display: block;
+      width: 100%;
+      color: var(--accent);
+      background: #edf2ff;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 10px 0 14px;
+      padding: 8px;
+    }
+    #compare:hover {
+      background: #dfe8ff;
+    }
+    .summary {
+      margin: 20px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 1px;
+      background: var(--edge);
+      border: 1px solid var(--edge);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      padding: 15px 20px;
+      background: #ffffffed;
+      gap: 3px;
+    }
+    .stat:first-child strong {
+      color: var(--good);
+    }
+    .stat span {
+      font-size: 13px;
+      font-weight: 560;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+    .stat strong {
+      font-size: clamp(21px, 2.5vw, 29px);
+      line-height: 1.35;
+      letter-spacing: -0.045em;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: minmax(310px, 0.75fr) minmax(0, 1.25fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      min-width: 0;
+      background: white;
+      border: 1px solid var(--edge);
+      border-radius: 20px;
+      box-shadow: 0 8px 26px #151e4010;
+      padding: 22px;
+    }
+    .row,
+    .toolbar,
+    .label {
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .row,
+    .label {
+      font-size: 13px;
+      color: var(--sub);
+      font-weight: 550;
+    }
+    .row b {
+      font-weight: 660;
+    }
+    .panel h2 {
+      font-size: 17px;
+      letter-spacing: -0.035em;
+    }
+    .picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      margin-bottom: 9px;
+    }
+    .picks button {
+      width: calc(100% / 8 - 5.3px);
+      min-height: 34px;
+      background: #eef2ff;
+      font-size: 13px;
+      color: #314eb0;
+      border: 1px solid transparent;
+      border-radius: 7px;
+    }
+    .picks button.soon {
+      color: #056657;
+      background: #def6ee;
+    }
+    .picks button.miss {
+      color: var(--rust);
+      background: #fff0e8;
+    }
+    .picks button[aria-pressed='true'] {
+      border: 2px solid var(--ink);
+      font-weight: 790;
+    }
+    .legend {
+      font-size: 12px;
+      display: flex;
+      gap: 10px;
+      color: var(--sub);
+      flex-wrap: wrap;
+    }
+    .legend span:before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: #788fe8;
+      margin-right: 5px;
+    }
+    .legend span:first-child:before {
+      background: #40bc9f;
+    }
+    .legend span:last-child:before {
+      background: #e08769;
+    }
+    hr {
+      margin: 20px 0;
+      border: 0;
+      border-top: 1px solid var(--edge);
+    }
+    .quote {
+      font-weight: 660;
+      font-size: 19px;
+      line-height: 1.45;
+      margin-top: 8px;
+      letter-spacing: -0.04em;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+    }
+    .transcript {
+      background: #f3f6ff;
+      padding: 12px 14px;
+      border-radius: 11px;
+      margin-top: 15px;
+      min-height: 90px;
+    }
+    .transcript .row {
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    #heard {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-size: 15px;
+    }
+    .scale {
+      position: relative;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      margin: 10px 6px 6px;
+    }
+    #ticks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #ticks i {
+      position: absolute;
+      top: 12px;
+      height: 8px;
+      border-left: 2px solid #869bd8;
+    }
+    #ticks .end {
+      height: 39px;
+      border-left: 1px dashed var(--ink);
+    }
+    .end span {
+      white-space: nowrap;
+      position: absolute;
+      top: 35px;
+      left: 0;
+      transform: translateX(-50%);
+      font-size: 11px;
+      font-weight: 650;
+      font-style: normal;
+    }
+    #time {
+      display: block;
+      cursor: ew-resize;
+      position: relative;
+      width: 100%;
+      height: 26px;
+      accent-color: #315ef9;
+      margin: 0;
+    }
+    .control {
+      gap: 8px;
+    }
+    .control button {
+      color: var(--sub);
+      border: 1px solid var(--edge);
+      padding: 10px 12px;
+      font-size: 14px;
+      min-height: 43px;
+    }
+    .control #play {
+      color: white;
+      background: var(--accent);
+      border-color: var(--accent);
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      justify-content: center;
+      min-width: 105px;
+    }
+    .control #play svg {
+      width: 16px;
+      height: 16px;
+    }
+    .control button:hover {
+      box-shadow: 0 0 0 2px #6280e862;
+    }
+    .list {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 9px 14px;
+      font-size: 14px;
+      margin: 16px 0 0;
+    }
+    dt {
+      color: var(--sub);
+    }
+    dd {
+      text-align: right;
+      font-weight: 670;
+      margin: 0;
+    }
+    .toolbar {
+      margin-bottom: 12px;
+    }
+    #badge {
+      font-size: 13px;
+      border-radius: 7px;
+      font-weight: 680;
+      padding: 4px 9px;
+      color: var(--good);
+      background: #e2f8f0;
+    }
+    #badge.bad {
+      color: var(--rust);
+      background: #ffefe4;
+    }
+    #badge.wait {
+      color: var(--accent);
+      background: #edf2ff;
+    }
+    #outcome {
+      font-size: 14px;
+      color: var(--sub);
+      margin: 0 0 16px;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+    }
+    #view {
+      min-width: 0;
+    }
+    #view .widget {
+      box-shadow: none;
+      border-radius: 14px;
+    }
+    #blank {
+      padding: 70px 22px;
+      text-align: center;
+      word-break: keep-all;
+      color: var(--sub);
+      border-radius: 12px;
+      border: 1px dashed #c4d1ea;
+      background: #f7f9fe;
+    }
+    details {
+      font-size: 14px;
+      margin-top: 18px;
+      color: var(--sub);
+    }
+    summary {
+      font-weight: 660;
+      cursor: pointer;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 380px;
+      overflow: auto;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f3f5fb;
+      font-size: 13px;
+      color: #283762;
+      letter-spacing: 0;
+    }
+    .method {
+      font-size: 14px;
+      max-width: 1000px;
+      color: var(--sub);
+      word-break: keep-all;
+      margin-top: 24px;
+    }
+    @media (max-width: 800px) {
+      .board {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .switches {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .switches button {
+        padding: 9px 4px;
+      }
+      .panel {
+        padding: 17px;
+        border-radius: 16px;
+      }
+      .stat {
+        padding: 13px 14px;
+      }
+      .summary {
+        grid-template-columns: 1fr 1fr;
+        margin: 14px 0;
+      }
+      .picks button {
+        padding: 0;
+      }
+      main {
+        padding-top: 24px;
+      }
+      .quote {
+        font-size: 18px;
+      }
+      .transcript {
+        min-height: 66px;
+      }
+      hr {
+        margin: 15px 0;
+      }
+      .control button {
+        padding: 9px 10px;
+        font-size: 13px;
+      }
+    }
+    @media (max-width: 480px) {
+      nav {
+        gap: 10px;
+      }
+      nav > span {
+        padding-left: 10px;
+        font-size: 13px;
+      }
+      .small {
+        font-size: 12px;
+      }
+      .intro {
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+      .control {
+        gap: 5px;
+      }
+      .control #play {
+        min-width: 94px;
+      }
+      .control button {
+        flex: 1;
+        padding: 8px 3px;
+      }
+      .stat span {
+        font-size: 12px;
+      }
+      #view .widget {
+        padding: 12px;
+      }
+    }
+  </style>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M14 2Q16 2 17 8T25 16Q31 18 24 20T17 27Q15 34 13 27T5 20Q-3 18 5 16T13 6Z"
+            />
+            <circle cx="26" cy="6" r="3" fill="currentColor" /></svg
+          >Genlet
+        </div>
+        <span>실험 기록</span>
+        <div class="small">오프라인</div>
+      </nav>
+    </header>
+    <main>
+      <h1>말이 끝날 때, 앱은 어디까지 왔을까?</h1>
+      <p class="intro">
+        실제 브라우저 실험에서 기록한 문장과 시간을 재생합니다. 음성은 합성했고, 소리 없이 인식
+        과정과 실행 화면을 확인할 수 있습니다.
+      </p>
+      <div class="switches" role="group" aria-label="실험 선택" id="sets"></div>
+      <div class="summary" id="summary"></div>
+      <div class="board">
+        <section class="panel" aria-label="실험 재생">
+          <div class="row">
+            <h2>실험 선택</h2>
+            <b id="counter"></b>
+          </div>
+          <div class="picks" id="cases" role="group" aria-label="요청 문장"></div>
+          <div class="legend"><span id="soon"></span><span>이후 통과</span><span>미통과</span></div>
+          <hr />
+          <div class="row"><b id="kind"></b><span id="duration"></span></div>
+          <p class="quote" id="request"></p>
+          <button id="compare" hidden></button>
+          <div id="player">
+            <div class="transcript">
+              <div class="row"><b id="step">인식한 문장</b><span id="clock"></span></div>
+              <p id="heard"></p>
+            </div>
+            <div class="scale">
+              <div id="ticks" aria-hidden="true"></div>
+              <input type="range" min="0" max="100" step="any" id="time" aria-label="인식 시점" />
+            </div>
+            <div class="control">
+              <button id="play">재생</button>
+              <button id="end">말끝 보기</button>
+              <button id="final">최종 보기</button>
+            </div>
+          </div>
+          <dl class="list" id="stats"></dl>
+        </section>
+        <section class="panel" aria-label="선택한 앱">
+          <div class="toolbar">
+            <h2>직접 조작하기</h2>
+            <span id="badge" role="status"></span>
+          </div>
+          <p id="outcome"></p>
+          <div id="blank"></div>
+          <div id="view"></div>
+          <details>
+            <summary>실행 규칙 보기</summary>
+            <pre id="code"></pre>
+          </details>
+          <details id="decoded">
+            <summary>모델 응답 원문 보기</summary>
+            <pre id="raw"></pre>
+          </details>
+        </section>
+      </div>
+      <p id="method" class="method"></p>
+      <details>
+        <summary>기록을 읽는 방법</summary>
+        <p>
+          음성 실험은 한국어와 영어 합성 음성을 가상 마이크로 보냈습니다. 미리보기마다 브라우저가
+          입력값을 바꾸고 버튼을 누른 뒤 예상 동작을 검사했습니다. 최종 결과까지 조작 상태가 유지된
+          최초의 검사 완료 시간을 씁니다. 말끝은 녹음 길이와 재생 종료 콜백 중 이른 시점입니다.
+        </p>
+        <p>
+          재생기는 기록된 인식 문장마다 규칙을 다시 구성합니다. 검사용 클릭은 재생하지 않습니다.
+          재생을 다시 시작하거나 시간을 뒤로 돌리면 사용자가 바꾼 값이 초기화됩니다. 통과 표시는
+          저장된 실험 결과이며, 재생하는 기기의 속도를 새로 측정하지 않습니다.
+        </p>
+        <p>
+          텍스트에서는 완성된 앱만 표시합니다. 마지막 20개는 결과를 보기 전에 생성기와 검사 기준을
+          정했습니다. 브라우저는 입력 직후부터 세며 두 번의 화면 갱신 대기 후에 동작을 검사했습니다.
+          성공률은 준비한 동작 검사 기준입니다. 같은 목적을 해결하는 다른 설계는 미통과할 수
+          있습니다. 수식의 의미, 단위, 위험한 값은 직접 확인하세요.
+        </p>
+      </details>
+      <details>
+        <summary>오픈소스 라이선스</summary>
+        <!-- license -->
+      </details>
+    </main>
+    <!-- data -->
+    <!-- script -->
+  </body>
+</html>

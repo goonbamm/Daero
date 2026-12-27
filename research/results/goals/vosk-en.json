@@ -1,0 +1,959 @@
+{
+  "suite": "vosk-en",
+  "version": "156.0.8078.79",
+  "synthetic": true,
+  "logs": [
+    {
+      "id": "en-raise",
+      "speaker": "F2",
+      "events": [
+        [
+          2178.4,
+          "we want"
+        ],
+        [
+          2423.9,
+          "we want to"
+        ],
+        [
+          2691.8,
+          "we want to raise"
+        ],
+        [
+          3118.8,
+          "we want to raise a"
+        ],
+        [
+          3388,
+          "we want to raise eight"
+        ],
+        [
+          3911.6,
+          "we want to raise eight hundred"
+        ],
+        [
+          4157,
+          "we want to raise eight hundred fifty dollars"
+        ],
+        [
+          4741.4,
+          "we want to raise eight hundred fifty dollars for"
+        ],
+        [
+          4975.4,
+          "we want to raise eight hundred fifty dollars for a"
+        ],
+        [
+          5511.6,
+          "we want to raise eight hundred fifty dollars for a community"
+        ],
+        [
+          5774.6,
+          "we want to raise eight hundred fifty dollars for a community mural"
+        ],
+        [
+          6019.3,
+          "we want to raise eight hundred fifty dollars for a community mural"
+        ]
+      ],
+      "ready": 4178.1,
+      "finished": 4191.4,
+      "earliest": 4191.4,
+      "lost": 0,
+      "wrong": 4,
+      "refined": false,
+      "duration": 4325,
+      "ended": 4331,
+      "final": 6019.3,
+      "passed": true,
+      "checked": 6046.7
+    },
+    {
+      "id": "en-raise",
+      "speaker": "M2",
+      "events": [
+        [
+          1540.3,
+          "we"
+        ],
+        [
+          1730.5,
+          "we want"
+        ],
+        [
+          2097.6,
+          "we want to"
+        ],
+        [
+          2298.7,
+          "we want to raise"
+        ],
+        [
+          3044.2,
+          "we want to raise hundred"
+        ],
+        [
+          3255.2,
+          "we want to raise hundred fifty dollars"
+        ],
+        [
+          4120.6,
+          "we want to raise hundred fifty dollars for a"
+        ],
+        [
+          4455.2,
+          "we want to raise hundred fifty dollars for a community"
+        ],
+        [
+          4837.7,
+          "we want to raise hundred fifty dollars for a community mural"
+        ],
+        [
+          5846.7,
+          "we want to raise hundred fifty dollars for a community mural"
+        ]
+      ],
+      "ready": null,
+      "finished": null,
+      "earliest": null,
+      "lost": 0,
+      "wrong": 1,
+      "refined": false,
+      "duration": 4385,
+      "ended": 4457.2,
+      "final": 5846.7,
+      "passed": false,
+      "checked": 5873
+    },
+    {
+      "id": "en-limit",
+      "speaker": "F2",
+      "events": [
+        [
+          944.5,
+          "i"
+        ],
+        [
+          1629.6,
+          "i want to"
+        ],
+        [
+          2448.6,
+          "i want to cut my"
+        ],
+        [
+          2992.7,
+          "i want to cut my coffee"
+        ],
+        [
+          3237.3,
+          "i want to cut my coffee down"
+        ],
+        [
+          3449.5,
+          "i want to cut my coffee down to"
+        ],
+        [
+          3562,
+          "i want to cut my coffee down to to"
+        ],
+        [
+          3654.2,
+          "i want to cut my coffee down to two cups of"
+        ],
+        [
+          4138.7,
+          "i want to cut my coffee down to two cups a day"
+        ],
+        [
+          4431.3,
+          "i want to cut my coffee down to two cups a day"
+        ]
+      ],
+      "ready": 3675.4,
+      "finished": 3682,
+      "earliest": 3682,
+      "lost": 0,
+      "wrong": 5,
+      "refined": false,
+      "duration": 2825,
+      "ended": 2839.3,
+      "final": 4431.3,
+      "passed": true,
+      "checked": 4463.8
+    },
+    {
+      "id": "en-limit",
+      "speaker": "M2",
+      "events": [
+        [
+          987.5,
+          "i"
+        ],
+        [
+          1512.5,
+          "i want to"
+        ],
+        [
+          1802.9,
+          "i want to cut my"
+        ],
+        [
+          2557.7,
+          "i want to cut my coffee"
+        ],
+        [
+          3124.4,
+          "i want to cut my coffee to"
+        ],
+        [
+          3173.7,
+          "i want to cut my coffee to to"
+        ],
+        [
+          3271.6,
+          "i want to cut my coffee to two cups"
+        ],
+        [
+          3602,
+          "i want to cut my coffee to two cups a day"
+        ],
+        [
+          4252.1,
+          "i want to cut my coffee to two cups a day"
+        ]
+      ],
+      "ready": 3292.3,
+      "finished": 3299.3,
+      "earliest": 3299.3,
+      "lost": 0,
+      "wrong": 4,
+      "refined": false,
+      "duration": 2890,
+      "ended": 2917.2,
+      "final": 4252.1,
+      "passed": true,
+      "checked": 4280.8
+    },
+    {
+      "id": "en-raffle",
+      "speaker": "F2",
+      "events": [
+        [
+          2295.5,
+          "we need"
+        ],
+        [
+          2480,
+          "we need a"
+        ],
+        [
+          2620.3,
+          "we need a lucky"
+        ],
+        [
+          2892.9,
+          "we need a lucky winner"
+        ],
+        [
+          3379.1,
+          "we need a lucky winner for"
+        ],
+        [
+          3516.6,
+          "we need a lucky winner for are"
+        ],
+        [
+          3840.5,
+          "we need a lucky winner for our office"
+        ],
+        [
+          4088.6,
+          "we need a lucky winner for our office raffle"
+        ],
+        [
+          4270.2,
+          "we need a lucky winner for our office raffle"
+        ]
+      ],
+      "ready": 2913.7,
+      "finished": 2922.8,
+      "earliest": 2922.8,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 2944,
+      "ended": 3044.1,
+      "final": 4270.2,
+      "passed": true,
+      "checked": 4287.9
+    },
+    {
+      "id": "en-raffle",
+      "speaker": "M2",
+      "events": [
+        [
+          1671.5,
+          "we need"
+        ],
+        [
+          1970.2,
+          "we need a"
+        ],
+        [
+          2166.8,
+          "we need a lucky"
+        ],
+        [
+          2349.5,
+          "we need a lucky winners"
+        ],
+        [
+          2465.4,
+          "we need a lucky winner"
+        ],
+        [
+          2658.3,
+          "we need a lucky winner for"
+        ],
+        [
+          3205.9,
+          "we need a lucky winner for are"
+        ],
+        [
+          3391.7,
+          "we need a lucky winner for our office"
+        ],
+        [
+          3942,
+          "we need a lucky winner for our office raffle"
+        ],
+        [
+          4364.7,
+          "we need a lucky winner for our office raffle"
+        ]
+      ],
+      "ready": 2377,
+      "finished": 2396.7,
+      "earliest": 2396.7,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 2968,
+      "ended": 3027.5,
+      "final": 4364.7,
+      "passed": true,
+      "checked": 4395.6
+    },
+    {
+      "id": "en-rate",
+      "speaker": "F2",
+      "events": [
+        [
+          1162.6,
+          "i'd like"
+        ],
+        [
+          1404.7,
+          "i'd like to"
+        ],
+        [
+          1556.3,
+          "i'd like to find"
+        ],
+        [
+          1662.6,
+          "i'd like to find out"
+        ],
+        [
+          1871.4,
+          "i'd like to find out the"
+        ],
+        [
+          2241.7,
+          "i'd like to find out the fuel economy"
+        ],
+        [
+          2733.9,
+          "i'd like to find out the fuel economy of"
+        ],
+        [
+          2972,
+          "i'd like to find out the fuel economy of my"
+        ],
+        [
+          3299.5,
+          "i'd like to find out the fuel economy of my van"
+        ],
+        [
+          4415.2,
+          "i'd like to find out the fuel economy of my van"
+        ]
+      ],
+      "ready": 2263.5,
+      "finished": 2271.3,
+      "earliest": 2271.3,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 2908,
+      "ended": 2997.2,
+      "final": 4415.2,
+      "passed": true,
+      "checked": 4427
+    },
+    {
+      "id": "en-rate",
+      "speaker": "M2",
+      "events": [
+        [
+          943.9,
+          "i'd like"
+        ],
+        [
+          1200,
+          "i'd like to"
+        ],
+        [
+          1505.6,
+          "i'd like to find"
+        ],
+        [
+          1680.4,
+          "i'd like to find out the"
+        ],
+        [
+          1949.5,
+          "i'd like to find out the fuel"
+        ],
+        [
+          2339.6,
+          "i'd like to find out the fuel economy"
+        ],
+        [
+          2724.8,
+          "i'd like to find out the fuel economy of"
+        ],
+        [
+          3000.1,
+          "i'd like to find out the fuel economy of my"
+        ],
+        [
+          3147.2,
+          "i'd like to find out the fuel economy of my van"
+        ],
+        [
+          4327.8,
+          "i'd like to find out the fuel economy of my van"
+        ]
+      ],
+      "ready": 2356.7,
+      "finished": 2368.4,
+      "earliest": 2368.4,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 2889,
+      "ended": 2900.8,
+      "final": 4327.8,
+      "passed": true,
+      "checked": 4349.1
+    },
+    {
+      "id": "en-running",
+      "speaker": "F2",
+      "events": [
+        [
+          936.1,
+          "i"
+        ],
+        [
+          1472.5,
+          "i want"
+        ],
+        [
+          1683.4,
+          "i want to see"
+        ],
+        [
+          2018.8,
+          "i want to see if"
+        ],
+        [
+          2478.4,
+          "i want to see if my"
+        ],
+        [
+          2664.6,
+          "i want to see if my laptop"
+        ],
+        [
+          2804.2,
+          "i want to see if my lap times"
+        ],
+        [
+          2924.6,
+          "i want to see if my lap times or"
+        ],
+        [
+          3138.9,
+          "i want to see if my lap times are improving"
+        ],
+        [
+          4184.9,
+          "i want to see if my lap times are improving"
+        ]
+      ],
+      "ready": 2818.9,
+      "finished": 2838.2,
+      "earliest": 2838.2,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 2746,
+      "ended": 2817.8,
+      "final": 4184.9,
+      "passed": true,
+      "checked": 4224.8
+    },
+    {
+      "id": "en-running",
+      "speaker": "M2",
+      "events": [
+        [
+          1331.2,
+          "i"
+        ],
+        [
+          1664.8,
+          "i want to"
+        ],
+        [
+          2207.6,
+          "i want to see"
+        ],
+        [
+          2340.2,
+          "i want to see if"
+        ],
+        [
+          2437.8,
+          "i want to see if if"
+        ],
+        [
+          2656.1,
+          "i want to see if if my"
+        ],
+        [
+          2804.5,
+          "i want to see if if my laptop"
+        ],
+        [
+          3177.7,
+          "i want to see if if my lap times"
+        ],
+        [
+          3369.6,
+          "i want to see if if my lap times are"
+        ],
+        [
+          3582.2,
+          "i want to see if if my lap times are improving"
+        ],
+        [
+          4456.6,
+          "i want to see if if my lap times are improving"
+        ]
+      ],
+      "ready": 3205.9,
+      "finished": 3231.2,
+      "earliest": 3231.2,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 2815,
+      "ended": 2840.8,
+      "final": 4456.6,
+      "passed": true,
+      "checked": 4499.1
+    },
+    {
+      "id": "en-lot",
+      "speaker": "F2",
+      "events": [
+        [
+          1299.5,
+          "i don't"
+        ],
+        [
+          1558.8,
+          "i don't want to"
+        ],
+        [
+          1741.2,
+          "i don't wanna run"
+        ],
+        [
+          2197.5,
+          "i don't wanna run out"
+        ],
+        [
+          2535.7,
+          "i don't wanna run out of a"
+        ],
+        [
+          3356.6,
+          "i don't wanna run out of her up"
+        ],
+        [
+          3803.5,
+          "i don't wanna run out of her up lax again"
+        ],
+        [
+          3971.5,
+          "i don't wanna run out of a up lax again"
+        ],
+        [
+          4198.1,
+          "i don't wanna run out of a up lax again"
+        ]
+      ],
+      "ready": 2557.7,
+      "finished": 2569.2,
+      "earliest": 2569.2,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 2719,
+      "ended": 2743.3,
+      "final": 4198.1,
+      "passed": true,
+      "checked": 4210.1
+    },
+    {
+      "id": "en-lot",
+      "speaker": "M2",
+      "events": [
+        [
+          1642.2,
+          "i"
+        ],
+        [
+          1991.3,
+          "i don't"
+        ],
+        [
+          2211,
+          "i don't want"
+        ],
+        [
+          2577.2,
+          "i don't want run"
+        ],
+        [
+          2797.3,
+          "i don't want run out of"
+        ],
+        [
+          3627.2,
+          "i don't want run out of candle"
+        ],
+        [
+          3756.5,
+          "i don't want run out of candle wax"
+        ],
+        [
+          3968.3,
+          "i don't want run out of candle wax again"
+        ],
+        [
+          4287.6,
+          "i don't want run out of candle wax again"
+        ]
+      ],
+      "ready": 2878.1,
+      "finished": 2931.8,
+      "earliest": 2931.8,
+      "lost": 0,
+      "wrong": 0,
+      "refined": false,
+      "duration": 2595,
+      "ended": 2605.9,
+      "final": 4287.6,
+      "passed": true,
+      "checked": 4314.7
+    },
+    {
+      "id": "en-deadline",
+      "speaker": "F2",
+      "events": [
+        [
+          911.9,
+          "i"
+        ],
+        [
+          1227.5,
+          "i want to"
+        ],
+        [
+          1496.8,
+          "i want to finish"
+        ],
+        [
+          1951.9,
+          "i want to finish a"
+        ],
+        [
+          2372.3,
+          "i want to finish at three hundred"
+        ],
+        [
+          3109.6,
+          "i want to finish at three hundred sixty"
+        ],
+        [
+          3474,
+          "i want to finish at three hundred sixty pages"
+        ],
+        [
+          3701.3,
+          "i want to finish at three hundred sixty page"
+        ],
+        [
+          3756.2,
+          "i want to finish at three hundred sixty page novel"
+        ],
+        [
+          3993.7,
+          "i want to finish at three hundred sixty page novel in"
+        ],
+        [
+          4327.8,
+          "i want to finish at three hundred sixty page novel in twelve"
+        ],
+        [
+          4495.5,
+          "i want to finish at three hundred sixty page novel in twelve days"
+        ],
+        [
+          5547.9,
+          "i want to finish at three hundred sixty page novel in twelve days"
+        ]
+      ],
+      "ready": 4514.2,
+      "finished": 4524.6,
+      "earliest": 4524.6,
+      "lost": 0,
+      "wrong": 6,
+      "refined": false,
+      "duration": 4188,
+      "ended": 4206.8,
+      "final": 5547.9,
+      "passed": true,
+      "checked": 5591.7
+    },
+    {
+      "id": "en-deadline",
+      "speaker": "M2",
+      "events": [
+        [
+          1231,
+          "i"
+        ],
+        [
+          1463,
+          "i want to"
+        ],
+        [
+          1615.1,
+          "i want to finish"
+        ],
+        [
+          1904.8,
+          "i want to finish it"
+        ],
+        [
+          2082.8,
+          "i want to finish a"
+        ],
+        [
+          2327.6,
+          "i want to finish a three hundred"
+        ],
+        [
+          2894.4,
+          "i want to finish a three hundred sixty"
+        ],
+        [
+          3056,
+          "i want to finish a three hundred sixty pages"
+        ],
+        [
+          3120.6,
+          "i want to finish a three hundred sixty page"
+        ],
+        [
+          3555.8,
+          "i want to finish a three hundred sixty page novel"
+        ],
+        [
+          4143.5,
+          "i want to finish a three hundred sixty page novel in"
+        ],
+        [
+          4332.2,
+          "i want to finish a three hundred sixty page novel in twelve"
+        ],
+        [
+          4699.7,
+          "i want to finish a three hundred sixty page novel in twelve days"
+        ],
+        [
+          5819.8,
+          "i want to finish a three hundred sixty page novel in twelve days"
+        ]
+      ],
+      "ready": 4724.3,
+      "finished": 4763.8,
+      "earliest": 4763.8,
+      "lost": 0,
+      "wrong": 7,
+      "refined": false,
+      "duration": 4249,
+      "ended": 4306.7,
+      "final": 5819.8,
+      "passed": true,
+      "checked": 5843.1
+    },
+    {
+      "id": "en-compost",
+      "speaker": "F2",
+      "events": [
+        [
+          2394.5,
+          "how much"
+        ],
+        [
+          2505.5,
+          "how much food"
+        ],
+        [
+          3066.8,
+          "how much food waste"
+        ],
+        [
+          3304.1,
+          "how much food waste are we"
+        ],
+        [
+          3640.2,
+          "how much food waste are we keeping"
+        ],
+        [
+          3679.4,
+          "how much food waste are we keeping out"
+        ],
+        [
+          4289.2,
+          "how much food waste are we keeping out of"
+        ],
+        [
+          4595.8,
+          "how much food waste are we keeping out of landfills"
+        ],
+        [
+          4772.2,
+          "how much food waste are we keeping out of landfill"
+        ],
+        [
+          5112.2,
+          "how much food waste are we keeping out of landfill each"
+        ],
+        [
+          5179.4,
+          "how much food waste are we keeping out of landfill each week"
+        ],
+        [
+          5381,
+          "how much food waste are we keeping out of landfill each week"
+        ]
+      ],
+      "ready": 5212.9,
+      "finished": 5214.3,
+      "earliest": 5214.3,
+      "lost": 0,
+      "wrong": 4,
+      "refined": false,
+      "duration": 3895,
+      "ended": 3911.7,
+      "final": 5381,
+      "passed": true,
+      "checked": 5433.9
+    },
+    {
+      "id": "en-compost",
+      "speaker": "M2",
+      "events": [
+        [
+          1860,
+          "how much"
+        ],
+        [
+          2022.7,
+          "how much food"
+        ],
+        [
+          2352,
+          "how much food waste"
+        ],
+        [
+          2598.7,
+          "how much food waste are we"
+        ],
+        [
+          2656.9,
+          "how much food waste are we keeping"
+        ],
+        [
+          2875.3,
+          "how much food waste are we keeping out"
+        ],
+        [
+          3142.5,
+          "how much food waste are we keeping out of"
+        ],
+        [
+          3438.5,
+          "how much food waste are we keeping out of landfills"
+        ],
+        [
+          3591.6,
+          "how much food waste are we keeping out of landfill"
+        ],
+        [
+          3814.5,
+          "how much food waste are we keeping out of landfill each"
+        ],
+        [
+          4145.1,
+          "how much food waste are we keeping out of landfill each week"
+        ],
+        [
+          5050.4,
+          "how much food waste are we keeping out of landfill each week"
+        ]
+      ],
+      "ready": 4158.1,
+      "finished": 4159,
+      "earliest": 4159,
+      "lost": 0,
+      "wrong": 4,
+      "refined": false,
+      "duration": 3851,
+      "ended": 3854,
+      "final": 5050.4,
+      "passed": true,
+      "checked": 5074.1
+    }
+  ]
+}
