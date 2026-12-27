@@ -446,7 +446,11 @@ try {
       console.log(
         goal.id,
         speaker ?? '',
-        row.passed ? Math.round(row.finished - (row.ended ?? 0)) + 'ms' : 'miss',
+        row.passed
+          ? Math.round(
+              row.finished - (studyFile ? Math.min(row.ended, row.duration) : (row.ended ?? 0))
+            ) + 'ms'
+          : 'miss',
         row.lost,
         ...(ranking
           ? [

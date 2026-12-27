@@ -24,7 +24,12 @@ function infer(text, evidence = text, interim = false) {
   if (text === evidence) {
     // Direct measurements are independent of the nouns in the request.
     // Prefer a complete, unit-bearing path to a generic intent such as log.
-    if (/[가-힣]/.test(text) && !/별로|어느|정렬|순위|삭제|지워|취소|하지마/.test(text)) {
+    if (
+      /[가-힣]/.test(text) &&
+      !/입력|곱하기|나누기|더하기|빼기|각각\s*보여|별로|어느|정렬|순위|삭제|지워|취소|하지마/.test(
+        text
+      )
+    ) {
       const activity = inferActivity(text)
       if (activity) return activity
       const solution =
@@ -220,6 +225,47 @@ export function designGoal(request) {
   return proposeGoal(request, false)
 }
 
+// When the object and unit are already known, evaluate likely continuations
+// alongside the literal prefix. Only show a reversible partial proposal.
+// A final transcript is always planned on its own, including corrections.
+function anticipate(text) {
+  if (!/[가-힣]/.test(text) || /아니|말고|취소|비교|모두|삭제|바꿔/.test(text)) return null
+  const s = text.replace(/[\s,.!?。]/g, '')
+  const candidates = []
+  if (/(?:사|살|구입하|구매하)려고.+원[을이은]?$/.test(s) && quantities(text).length === 1)
+    candidates.push([text + ' 모으다', 'target'])
+  // The recognizer can split a necessary quantity ("팔아야") into a
+  // question ending ("팔아요."). Keep a candidate up to the next clause.
+  if (
+    /(?:몇(?:개|잔|장|대|권|벌)|얼마나)(?:를|이나)?팔아/.test(s) &&
+    !/이익|수익|매출|순익|팔아서|팔았|팔아도|팔아볼|판매량|기록|\d/.test(s)
+  )
+    candidates.push([text.replace(/팔아[\s\S]*$/, '팔아야'), 'breakEven'])
+  if (
+    /왕복|같은거리|같은길|동일한거리/.test(s) &&
+    /속도|속력|시속/.test(s) &&
+    !/거리차|몇시간|걸리|걸릴|소요/.test(s)
+  )
+    candidates.push([text + ' 평균 속도', 'motion:legs'])
+  if (/마주|서로를?향|양끝에서/.test(s) && /걸어|달려|출발|걷|이동/.test(s) && !/어디|지점/.test(s))
+    candidates.push([text + ' 언제 만날까', 'motion:'])
+  if (/할인[율률]/.test(s) && /세일가|할인가|할인후가격/.test(s) && !/정가|원래/.test(s))
+    candidates.push([text + ' 원래 가격', 'arithmetic:percent'])
+  // Stop before any number in an unfinished second clause. Never use this
+  // as evidence to drop actual measurements, e.g. an additional dimension.
+  const head = text.match(/^(.*(?:빼면|뺀뒤|제외하면))\s*\d+월(?:\s|$)/)
+  if (head) candidates.push([head[1], 'geometry:difference'])
+  for (const [draft, key] of candidates) {
+    const trial = infer(draft, draft, true)
+    if (
+      trial?.lines &&
+      ([...trial.options.flags].some((f) => f.startsWith(key)) || trial.options.equations.has(key))
+    )
+      return trial
+  }
+  return null
+}
+
 export function proposeGoal(request, interim) {
   if (typeof request !== 'string' || request.length > 320) return null
   const text = request.normalize().trim()
@@ -245,6 +291,8 @@ export function proposeGoal(request, interim) {
       text
     )
     let result = literal ? null : infer(text, text, interim)
+    if (interim && !literal && (!result?.lines?.length || result.options.flags.size <= 2))
+      result = anticipate(text) ?? result
     if (!literal && !result?.lines?.length && /[가-힣]/.test(text)) {
       const normalized = stems(text)
       if (normalized !== text) result = infer(text, normalized)

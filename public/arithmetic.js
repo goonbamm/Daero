@@ -37,7 +37,7 @@ function adjustments(s) {
   const tax = /세금|부가세|세율|부가가치세/.test(s)
   const tip = /팁/.test(s)
   const upward = /인상|상승/.test(s)
-  const downward = /하락|인하/.test(s)
+  const downward = /하락|(?<!할)인하(?:율|률|전|후|된|한|하면|했)/.test(s)
   const inverse = /원래|정가|할인전|세전|인상전|인하전|기존가격|처음가격/.test(s)
   const later = /세일가|할인가|할인된|할인후|세후|인상된|인상후|인하후|최종가격|수령액/.test(s)
   if (!(discount || fee || tax || tip || upward || downward)) return null
@@ -100,7 +100,7 @@ function adjustments(s) {
 }
 
 // A recurring cost or saving is a rate. Work backwards to solve for a
-// duration, or forwards to compare the alternatives over a fixed interval.
+// duration, distinguishing a saving from the gross rental cost.
 function recovery(s) {
   const rent = /대여|대여료|렌탈|렌트|임대|빌리|빌려/.test(s)
   const buy = /구매|구입|매입|사버리|사는게|산다면|사면|샀|구입비|초기비|설치비|투자/.test(s)
@@ -173,6 +173,163 @@ function allocation(s) {
   )
 }
 
+// Compose a base charge, variable quantities, adjustments, and the
+// number sharing the final cost. Each feature can occur independently.
+const fixedCharges = [
+  [/배송비|택배비|배달비|운송비/, '배송비'],
+  [/기본료|기본요금|기본비/, '기본요금'],
+  [/대여료|대관료|장소비|대관비/, '대관료'],
+  [/고정비/, '고정비'],
+  [/교통비|차비/, '교통비'],
+  [/설치비|가입비/, '초기비용'],
+]
+const unitCharges = [
+  [/시급|시간당|한시간에|한시간마다/, '시간당_요금', '이용_시간'],
+  [/일당|하루에|하루당|하루요금/, '하루_요금', '일수'],
+  [/인당|명당|사람당|한명에/, '인당_요금', '인원'],
+  [/분당|일분에/, '분당_요금', '이용시간_분'],
+  [/킬로미터당|킬로당|키로당/, '거리당_요금', '거리_km'],
+  [/킬로그램당|키로그램당/, '단가', '무게_kg'],
+  [/박당|하룻밤/, '일박_요금', '숙박_일수'],
+  [/개당|장당|권당|대당|한개에|한장에|한개가격|한장가격|단가|수량/, '개당_가격', '수량'],
+]
+function bill(s) {
+  if (!/금액|비용|요금|가격|단가|얼마|지불|계산|총액|내야|정산|나누|나눠/.test(s)) return null
+  if (
+    /몇개|몇장|몇시간|몇명|매출|남은|이익|이윤|본전|손익|단가가얼마|예산|권당얼마|연비|낮은|어느|대신|농도|할인전|부피|전력|면적|넓이/.test(
+      s
+    )
+  )
+    return null
+  const share = /나누|나눠|각자|더치페이|똑같이|균등|한명당얼마|한사람당얼마/.test(s)
+  const fixed = fixedCharges.filter(([pattern]) => pattern.test(s))
+  const variable = unitCharges.filter(
+    ([pattern, , label]) => pattern.test(s) && !(share && label === '인원')
+  )
+  if (variable.length > 1 || (!variable.length && !fixed.length)) return null
+  if (!/총|합|들까|드나|얼마|계산|청구|지불|내야|나눠|나누|비용|정산|결제/.test(s)) return null
+  if (/인원수|몇명이/.test(s) && !share && !variable.length) return null
+  const { input, fraction, show, guards } = calculation('bill')
+  let cost
+  if (variable.length) {
+    const [, price, amount] = variable[0]
+    const salary = price === '시간당_요금' && s.includes('시급')
+    const count = input(salary ? '근무_시간' : amount, 5)
+    if (/수량|인원|일수/.test(amount)) guards.add('floor(' + count + ')==' + count)
+    cost = input((salary ? '시급' : price) + '_원', 1000) + '*' + count
+  } else {
+    if (!share && !/상품|음식|식사|물건|주문|숙박|음료|식비/.test(s)) return null
+    cost = input(/식사|음식|식비/.test(s) ? '식사비_원' : '상품_금액_원', 25000)
+  }
+  if (/할인율|할인률/.test(s)) {
+    const pct = input('할인율', 10)
+    guards.add(pct + '<=100')
+    cost += '*(1-' + pct + '/100)'
+  } else if (/할인|쿠폰/.test(s)) {
+    if (!/할인액|할인금액|쿠폰/.test(s)) return null
+    const cut = input('할인액_원', 500)
+    guards.add(cost + '>=' + cut)
+    cost += '-' + cut
+  }
+  if (/세금|부가세|팁|수수료/.test(s)) return null
+  for (const [, label] of fixed) cost += '+' + input(label + '_원', 3000)
+  if (share) {
+    const count = input('인원', 4, '>0')
+    guards.add('floor(' + count + ')==' + count)
+    cost = fraction(cost, count)
+  }
+  return show(
+    share ? '한 명당 금액 · 원' : '총 금액 · 원',
+    cost,
+    (share ? '균등 분배 · ' : '') +
+      (fixed.length ? '고정 비용은 한 번만 합산' : '단가가 일정한 경우')
+  )
+}
+
+// The target and observation determine whether to solve a ratio for its
+// numerator, divisor, or number of whole periods. Units remain editable.
+function pace(s) {
+  const reading = /페이지|쪽수|몇쪽|장씩|책을|독서/.test(s)
+  const production = /생산|제작|처리|작업|만들|포장|인쇄|출력/.test(s)
+  const learning = /공부|단어|문제집|학습|진도|외우/.test(s)
+  const saving = /목표금액|저금|저축|모으|모을/.test(s)
+  if (Number(reading) + Number(production) + Number(learning) + Number(saving) !== 1) return null
+  if (
+    /매번|기록|체크|표시|언제까지|달성률|나아|전력|함께|동시|수입|단축|이자|최대|쉬는|주말|이틀|반씩|몇명/.test(
+      s
+    )
+  )
+    return null
+  const periods = [
+    [/일주일|매주|몇주|주당/, '주', '한주'],
+    [/매달|매월|개월|몇달|한달에/, '개월', '한달'],
+    [/매일|하루|며칠|몇일|일수|날마다/, '일', '하루'],
+    [/시간당|한시간|몇시간/, '시간', '시간'],
+    [/분당|몇분/, '분', '분'],
+  ].filter(([p]) => p.test(s))
+  if (periods.length !== 1) return null
+  const [, time, each] = periods[0]
+  const askTime = /며칠|몇일|몇주|몇달|몇개월|몇시간|몇분|얼마나걸|걸리는시간|필요한시간/.test(s)
+  const askRate =
+    /(하루|주|시간|달|분)(?:마다|에|당|씩)?(?:몇|얼마)|씩(?:해야|모아|읽어|공부|풀어|만들어)/.test(
+      s
+    )
+  if (askTime === askRate) return null
+  const { input, fraction, show } = calculation('pace')
+  const unit = reading ? '쪽' : saving ? '원' : learning && /문제/.test(s) ? '문제' : '개'
+  const fullLabel = reading ? '전체_페이지' : saving ? '목표_금액' : '전체_수량'
+  const remaining = /남은|남아/.test(s)
+  let amount = input((remaining ? '남은_분량' : fullLabel) + '_' + unit, saving ? 500000 : 150)
+  if (!remaining && /이미|지금까지|완료한|현재까지/.test(s))
+    amount += '-' + input((saving ? '현재_금액' : '완료한_분량') + '_' + unit, saving ? 10000 : 30)
+  const scale = askTime
+    ? input(each + '당_분량_' + unit, saving ? 50000 : 20)
+    : input('남은_기간_' + time, 7)
+  const discrete = askTime ? !/시간|분/.test(time) : true
+  return show(
+    askTime ? '필요한 기간 · ' + time : each + '당 필요량 · ' + unit,
+    fraction('max(0,' + amount + ')', scale, discrete ? 'ceil' : null),
+    '일정한 속도 기준' + (discrete ? ' · 소수점 올림' : '')
+  )
+}
+
+function comparison(s) {
+  if (/기록|어느|매일|가장|누가|가격차|세금|퍼센트포인트/.test(s)) return null
+  const difference = /증가율|증감률|변화율|성장률|감소율|몇퍼센트(?:늘|줄|오르|증가|감소)/.test(s)
+  const share = /비율|차지|몇퍼센트|퍼센트인지/.test(s)
+  if (!difference && !share) return null
+  const { input, fraction, show } = calculation('ratio')
+  if (difference) {
+    const label = /매출/.test(s) ? '매출액' : /가격/.test(s) ? '가격' : '값'
+    const before = input('이전_' + label, 100, '>0')
+    const now = input('현재_' + label, 120)
+    const down = /감소율|줄었/.test(s)
+    return show(
+      (down ? '감소율' : '증감률') + ' · %',
+      fraction(down ? before + '-' + now : now + '-' + before, before) + '*100',
+      '이전 값 기준'
+    )
+  }
+  const entities = [
+    [/출석|참석|참여/, '전체_인원', '참석_인원', '참석률'],
+    [/정답|맞힌|맞은문제/, '전체_문제_수', '정답_수', '정답률'],
+    [/합격/, '응시자_수', '합격자_수', '합격률'],
+    [/불량/, '전체_수량', '불량_수량', '불량률'],
+    [/성공/, '시도_횟수', '성공_횟수', '성공률'],
+    [/점유율|전체에서|전체중/, '전체', '부분', '비율'],
+  ]
+  const entity = entities.find(([p]) => p.test(s))
+  if (!entity) return null
+  const [, total, part, label] = entity
+  const divisor = input(total, 100, '>0')
+  const numerator = input(part, 80)
+  return show(
+    label + ' · %',
+    fraction(numerator, divisor) + '*100',
+    '전체에서 해당 항목이 차지하는 비중'
+  )
+}
+
 export function inferArithmetic(text) {
   const s = text.replace(/[\s,.?!。]/g, '')
   if (
@@ -181,7 +338,7 @@ export function inferArithmetic(text) {
   )
     return null
   // 세일 denotes a sale here, not the numeral 세 followed by a day unit.
-  if (quantities(text.replace(/세일(?=\s*(?:가|금액|중|하|후|전|상품))/g, '할인')).length)
+  if (quantities(text.replace(/세\s*일(?=\s*(?:가|금액|중|하|후|전|상품))/g, '할인')).length)
     return null
-  return recovery(s) ?? adjustments(s) ?? allocation(s)
+  return recovery(s) ?? allocation(s) ?? bill(s) ?? adjustments(s) ?? comparison(s) ?? pace(s)
 }

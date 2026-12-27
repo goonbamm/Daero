@@ -84,7 +84,7 @@ export function inferGeometry(text) {
   const remove = /제외|빼|뺀|덜어|도려|오려|잘라내/.test(s)
   const combine = remove || /합친|합계|합하|합치|더한|더하면/.test(s)
   if (combine !== (words.length === 2)) return null
-  const perimeter = /테두|둘레|원주|가장자리|울타리/.test(s)
+  const perimeter = /[테태]두|둘레|원주|가장자리|울타리/.test(s)
   const area = /넓이|면적|제곱미터|도배|덮|칠할|페인트|시공/.test(s.replaceAll('세제곱미터', ''))
   const solid = /기둥|원통|원뿔|육면체|부피|세제곱미터|용량/.test(s)
   const pump = /펌프|모터|유량/.test(s)
