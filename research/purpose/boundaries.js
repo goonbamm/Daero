@@ -13,6 +13,7 @@ const lock = JSON.parse(read('research/purpose/commitments.json'))
 lock['paper.jsonl'] = 'cd97e956172d3c60e66522746055cfbc60b69ae379477f175a78d8aaa6d56c56'
 lock['crossed.jsonl'] = 'fceab480d2fb6f10b945b05799303d5d3f6ab517373b581f86fed98d9d33b92d'
 lock['situations.jsonl'] = JSON.parse(read('research/purpose/situations.lock.json')).corpus
+lock['ratios.jsonl'] = JSON.parse(read('research/purpose/ratios.lock.json')).corpus
 const prompts = [
   'first',
   'second',
@@ -22,6 +23,7 @@ const prompts = [
   'paper',
   'crossed',
   'situations',
+  'ratios',
 ].flatMap((name) => {
   const file = name + '.jsonl'
   const text = read('research/purpose/corpus/' + file)
@@ -60,7 +62,7 @@ for (const path of [...scripts, ...modules]) {
   const source = read(path)
   assert.doesNotMatch(
     source,
-    /research\/purpose|(?:first|second|third|validation|crossed|open|paper|situations)\.jsonl|commitments\.json/,
+    /research\/purpose|(?:first|second|third|validation|crossed|open|paper|situations|ratios)\.jsonl|commitments\.json/,
     path
   )
 }

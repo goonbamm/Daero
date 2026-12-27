@@ -17,3 +17,20 @@
 - 검사기는 보이는 항목 이름과 자료형을 통해 역할을 구별한다. 수치 오차는 0.0051 미만이다. 올바른 앱도 다른 동의어나 표현을 쓰면 통과하지 못할 수 있다. [검사기 자체 테스트](../../tests/ratio-check.test.js)는 잘못된 단위, 역할, 순위, 수치, 평균, 누락된 동작을 거부해야 한다.
 - 두 판본에 동일한 합성 음성을 주고, 같은 문장을 글로도 따로 준다. 판정 정보와 음원 길이는 설계기에 전달하지 않는다. 음성 입력 중에 모두 조작한 최초 시점부터 끝까지 결과가 유지돼야 한다. [본 시험](PROTOCOL.md)의 말끝, +250ms, +2초, 최종 성공 여부를 기록한다. 글 입력은 최종 성공 여부만 비교한다. 재생 중 음성 인식으로 단위가 달라져도 원문 기준을 유지한다.
 - 모든 질문과 실패를 남긴다. 자동 통과를 받은 경우 내보낸 앱을 다시 조작한다. 질문의 조건이나 의미가 손상되었으면 양쪽에 같은 검토 기준을 적용해 제외한다. 검토로 실패를 통과시킬 수 없다. 앱을 수정해 다시 실험하면 별도 항목으로 표시한다.
+
+## 재현
+
+[판정 기준을 정한 뒤](https://github.com/goonbamm/realtime-genapp/commit/40ea68cbdb27fce570e32e7aa887c120eef0f962) [질문 24건](corpus/ratios.jsonl)을 작성했다. SHA-256은 `bbde7ec7517f4f00cc40d2ea285dd0810ddeb7d52ee1aabb3b255aefb95cb302`이다. [모델과 합성 환경](README.md)을 준비한 후 Git 이력이 있는 소스에서 실행한다.
+
+```sh
+out=$(mktemp -d)
+input=research/purpose/corpus/ratios.jsonl
+python3 research/generation/speech.py --models "$MODELS" --field --everyday --study "$input" --audio "$out/wav"
+for tag in before after
+do
+  rev=$(node -p "require('./research/purpose/ratios.lock.json').$tag")
+  bash research/purpose/trial.sh "$rev" "$input" "$out/wav" "$out/ratios-$tag" voice
+  bash research/purpose/trial.sh "$rev" "$input" "$out/wav" "$out/ratios-$tag-typed" typed
+done
+node research/purpose/ratios.js --directory="$out"
+```
