@@ -1,6 +1,6 @@
 # Spoken goals · Daero
 
-[실험 계획](PROTOCOL.md) · [본평가와 별도 검증](RESULTS.md) · [자유 요청의 한계](OPEN.md) · [공책 실험](NOTEBOOK.md) · [검색 및 음성 실험](RESEARCH.md) · [실행 명세](../../docs/outline.md)
+[실험 계획](PROTOCOL.md) · [본평가와 별도 검증](RESULTS.md) · [자유 요청의 한계](OPEN.md) · [공책 실험](NOTEBOOK.md) · [검색 및 음성 실험](RESEARCH.md) · [실행 명세](../../docs/outline.md) · [모델의 직접 생성](DECODER.md) · [5개 형식 비교](../comparison/FIVE.md)
 
 ## What was timed
 
@@ -40,7 +40,10 @@ Install Chromium with `npx playwright install chromium` or set `CHROMIUM_PATH` t
 node tests/purpose-browser.js
 node tests/outline-browser.js
 node tests/open-browser.js
+node tests/listen-browser.js
 ```
+
+The **main demo** in `dist/index.html` also contains three [public examples](demo.jsonl). Click **예시 듣기** to play the actual Supertonic 2 recordings and stream the recorded Zipformer hypotheses into a fresh browser session. No microphone, remote service or model is active during replay. The selected app is planned locally again. Rewinding starts a new session. The [builder](../../scripts/utterances.js) copies only audio, wording, labels, duration and recognition events. It verifies the SHA-256 and duration against the [original observations](../results/purpose/demo.json). No expected operation or saved program goes into the recording. Run `node scripts/utterances.js --check` to verify this artifact. These three examples were chosen to illustrate the project and are outside the study.
 
 ## Re-run on local audio
 

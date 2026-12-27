@@ -1010,19 +1010,26 @@ async function startModel(prefetched = false, full = false, meter) {
     }
   }
 }
+let listenNow = false
 function navigate() {
-  const showLab = location.hash === '#lab'
+  const listen = location.hash === '#listen'
+  const showLab = listen || location.hash === '#lab'
   if (showLab) {
     if (speech || request) restore()
     if (document.body.classList.contains('big')) $('#expand').click()
-    lab.open()
+    lab.open(listen, listenNow)
   } else lab.close()
+  listenNow = false
   document.body.classList.toggle('inlab', showLab)
   $('#editor').hidden = showLab
   $('#lab').hidden = !showLab
   if (showLab) $('#back').focus({ preventScroll: true })
   if (!showLab) resize()
   window.scrollTo(0, 0)
+}
+$('#listen').onclick = () => {
+  listenNow = true
+  location.hash = 'listen'
 }
 $('#lab-link').onclick = () => {
   location.hash = 'lab'
@@ -1046,7 +1053,7 @@ function boot() {
     }
   }
   execute(goals[location.hash === '#purpose' ? 1 : 0][2])
-  if (location.hash === '#lab') navigate()
+  if (location.hash === '#lab' || location.hash === '#listen') navigate()
 }
 boot()
 

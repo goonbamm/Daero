@@ -77,7 +77,7 @@ Timing is quantized by recognizer updates. Endpoint settings and the silence tai
 
 ### Regenerate the synthetic traces
 
-Optional. The reference run used Python 3.12, the [pinned requirements](voice/requirements.txt), FFmpeg and CPU inference on Linux. Follow the licenses and usage restrictions for each model. The repository contains project-authored prompts and synthetic ASR text. It redistributes no weights or audio.
+Optional. The reference run used Python 3.12, the [pinned requirements](voice/requirements.txt), FFmpeg and CPU inference on Linux. Follow the licenses and usage restrictions for each model. The repository contains prompts and synthetic ASR text. Three short synthetic [Supertonic 2](https://huggingface.co/Supertone/supertonic-2) examples and their recorded hypotheses are bundled in the v0.7 [listening demo](../scripts/utterances.js). They are generated speech, not human participants. The repository contains no speech or GGUF model weights. To reproduce the full speech studies, generate the evaluation WAVs locally.
 
 1. Place [Supertonic 2](https://huggingface.co/Supertone/supertonic-2/tree/75e6727618a02f323c720cba9478152d4bc16ca4) in `models/supertonic-2`, or pass `--download-tts` to the script. For the exact snapshot use the linked revision. The publisher's model license applies separately.
 2. Download and extract [Vosk English 0.15](https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip) and [Vosk Korean 0.22](https://alphacephei.com/vosk/models/vosk-model-small-ko-0.22.zip) as `models/vosk-model-small-en-us-0.15` and `models/vosk-model-small-ko-0.22`. See [model licenses](https://alphacephei.com/vosk/models).

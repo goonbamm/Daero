@@ -69,6 +69,9 @@
           <label id="context-option" hidden title="생성할 때 지금 화면의 프로그램도 함께 보냅니다."
             ><input type="checkbox" id="context" /> AI로 현재 앱 수정</label
           >
+          <button type="button" id="listen" title="합성 음성으로 예시 듣기">
+            <span data-icon="play"></span>예시 듣기
+          </button>
           <button id="ai" hidden><span data-icon="spark"></span>AI로 생성</button>
         </div>
         <p id="worker-note" hidden>
@@ -114,7 +117,7 @@
     <main id="lab" hidden>
       <div class="topline">
         <button id="back"><span data-icon="back"></span>앱 만들기</button>
-        <span>Vosk · 합성 음성 전사</span>
+        <span id="engine">Vosk · 합성 음성 전사</span>
       </div>
       <h1>음성 실험실</h1>
       <p id="explain" class="explain"></p>
@@ -122,6 +125,7 @@
         <div class="lab-row choose">
           <select id="timing" aria-label="실험 자료">
             <option value="examples">대표 예시 · 5개</option>
+            <option value="goals">목적 말하기 · 음성 3개</option>
             <option value="audio">음성 시각 · 52개</option>
             <option value="browser">브라우저 실측 · 52개</option>
           </select>
@@ -133,6 +137,7 @@
           </select>
         </div>
         <p id="reference"></p>
+        <p id="playback-error" role="status" hidden></p>
         <div id="transcript" aria-label="현재 인식 결과" aria-live="polite"></div>
         <div class="lab-row">
           <button id="run" class="primary"></button>

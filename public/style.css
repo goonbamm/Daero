@@ -1313,3 +1313,43 @@ dialog.source-open {
     display: none;
   }
 }
+
+#listen {
+  background: transparent;
+  color: #2a50af;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 0;
+  min-height: 28px;
+}
+#listen svg {
+  width: 15px;
+  height: 15px;
+}
+#listen:hover {
+  background: #e6edff;
+}
+#lab.voices .compare {
+  grid-template-columns: minmax(0, 1fr);
+}
+#lab.voices .compare section + section {
+  display: none;
+}
+#lab.voices .compare .lab-row > span {
+  text-align: right;
+}
+#lab.voices #transcript {
+  overflow-wrap: anywhere;
+}
+#lab.voices .program {
+  margin: 0;
+}
+#playback-error {
+  color: #8c470e;
+  margin: 4px 0;
+  font-size: 14px;
+}
