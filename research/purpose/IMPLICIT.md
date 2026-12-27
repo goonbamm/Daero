@@ -33,6 +33,12 @@ The collector still refuses to overwrite an existing output. To continue an inte
 
 The compact-first proposal performed worse on this set. One local 4B run returned **13/20** correct terminal programs with full generation (17.42 seconds median) and **10/20** with inline fields (18.07 seconds). Twelve inline attempts emitted a second, full program. In particular, a language for formulas and records cannot encode arbitrary button actions. Keep the two groups separate. The shorter mode still defaults to off.
 
+## A smaller model
+
+In the [0.8B pairs](BIND08.md), the inline method returned a terminal program for all eight new requests. Only two survived interaction. One finished within two seconds. It grouped bird sightings by feeder and computed an intersection in 1.10 seconds. The other grouped foam measurements in 2.86 seconds. The median for all eight was 1.94 seconds, including the six failures. Full generation passed none and took a median of 4.46 seconds.
+
+On the original twenty, neither setting passed **any** behavior check. The inline method returned 11 terminal programs and the full method returned four. A valid program and an early control are both insufficient evidence of a useful app. These timings do not justify switching the default model to 0.8B.
+
 ## Choosing when to try a short form
 
 The [selector](../../decode-policy.js) sees only a normalized request. It sends explicit controls and custom changes to full generation. It can attempt a short form for one formula, a question about observations or a journal. The model still chooses the actual fields and operations. Unsupported capabilities are rejected, edits always use the full language, and an invalid compact draft can still use a single full retry. The worker checks the prompt type before reusing any prefetched user input.
