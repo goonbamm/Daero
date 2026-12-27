@@ -5,6 +5,7 @@ import { collection } from './records.js'
 import { quantities } from './ground.js'
 import { isName } from './expr.js'
 import { projection } from './columns.js'
+import { bindAmounts } from './amounts.js'
 
 // A relation is a proposed data model, not a chosen application. Every axis
 // can supply a column, a constraint, a projection, or a reduction. Lowering,
@@ -40,6 +41,58 @@ function analyze(text, interim, prior) {
   // Korean compounds may have the same syllable sequence across a word boundary.
   // Discount stems with a more specific reading in the same span.
   const uninterrupted = compact(text)
+  // Pooled substrings lose word boundaries. Disambiguate common collisions
+  // with the surrounding words before selecting data roles. A participant,
+  // an assignee and someone who paid are independent relations.
+  if (
+    /(?:얼마나|얼만큼)/.test(uninterrupted) &&
+    !/원씩|원에|원짜리|가격|비용|금액|금전|돈|단가|매출|수익|지출|소득|결제|얼마[를가]|얼마쯤/.test(
+      uninterrupted
+    )
+  )
+    tags.delete('cost')
+  if (/예약/.test(uninterrupted) && !/약품|투약|복약|복용|돌보|먹[여었이]/.test(uninterrupted)) {
+    tags.delete('care')
+    tags.delete('medicine')
+  }
+  if (
+    /회비|납부여부|미납|안낸사람|낸회원/.test(uninterrupted) &&
+    !/분담|나누|나눠|나눌|몫|정산|각자얼마/.test(uninterrupted)
+  )
+    tags.delete('shared')
+  if (
+    /각사람|사람들|한명씩|개개인|사람(?:이|을|마다|의)(?:제일|누|궁금|어|알고)/.test(uninterrupted)
+  )
+    tags.add('person')
+  if (
+    tags.has('person') &&
+    tags.has('event') &&
+    /올지|올건|올까|참가|참석|오는지|오는사람|올사람|오기로|함께할/.test(uninterrupted)
+  )
+    tags.add('guest')
+  if (
+    tags.has('income') &&
+    /(?:매|저|여러|한|두|[0-9])번돈|돈이나[가갔]|돈을쓰|돈을썼|얼마를썼/.test(uninterrupted) &&
+    !/벌|소득|매출|수입|입금|받은돈|받는돈/.test(uninterrupted)
+  ) {
+    tags.delete('income')
+    tags.add('cost')
+  }
+  // An extreme across named activities measures accumulated time, even
+  // when one of the activities is itself an unrelated task like reading.
+  if (
+    tags.has('duration') &&
+    (tags.has('rank') || /어떤활동|어느활동|무슨일|어느일/.test(uninterrupted)) &&
+    /시간(?:을|이)?(?:가장|제일|총|많이|오래)|시간을.*(?:쓴|썼|투자|보낸|보냈|들인|쓰는)/.test(
+      uninterrupted
+    ) &&
+    !tags.has('mean') &&
+    !/한번에|개별|한번당/.test(uninterrupted)
+  ) {
+    tags.add('sum')
+    tags.add('rank')
+    tags.delete('page')
+  }
   if (/인분/.test(uninterrupted) && !/시간|분당|소요/.test(uninterrupted)) tags.delete('duration')
   if (
     /끝냈|해냈|보냈|꺼냈|마쳤/.test(uninterrupted) &&
@@ -81,7 +134,7 @@ function analyze(text, interim, prior) {
   if (
     tags.has('owner') &&
     tags.has('memory') &&
-    tags.has('person') &&
+    (tags.has('person') || tags.has('peer') || tags.has('complete')) &&
     /맡|담당|분담|분배|할당/.test(uninterrupted)
   )
     tags.add('work')
@@ -288,6 +341,39 @@ function schedule(c) {
     return r
   }
   if (
+    unique &&
+    !booking &&
+    !has('mean', 'sum', 'duration', 'threshold', 'rank', 'extreme') &&
+    !has('medicine', 'loan', 'fee', 'cost', 'stock', 'score', 'length', 'clock') &&
+    (has('memory', 'repeat', 'complete') || /중복|실수|확인|점검/.test(raw)) &&
+    (has('person', 'peer', 'owner') || /하루|매일|매번|매주/.test(raw)) &&
+    !/출석|번갈|번씩돌|회전|추첨|분담|교대|각자/.test(raw)
+  ) {
+    const r = new Relation('중복 확인')
+    const item = r.field('대상')
+    const day = r.field('날짜', '@')
+    if (paired) r.field('담당자')
+    const detail = r.field('회차', '?')
+    return r
+      .step('unique', item, day, detail)
+      .step('note', '같은 대상과 날짜, 회차를 한 번만 기록합니다. 이 탭에서만 확인해요.')
+  }
+  if (
+    has('owner') &&
+    has('work') &&
+    has('complete') &&
+    !has('deadline', 'order', 'clock', 'event') &&
+    /맡|담당|분담|할당/.test(raw)
+  ) {
+    const r = new Relation('업무 분담')
+    r.field('할_일')
+    r.field('담당자')
+    if (dated) r.field('완료일', '@?')
+    return r
+      .step('done')
+      .step('note', '끝난 일을 눌러 표시하세요. 완료한 일을 다시 누르면 진행 중으로 돌아옵니다.')
+  }
+  if (
     (has('forward') &&
       !has('fee', 'wage', 'goal', 'stock', 'purchase', 'speed', 'page', 'score', 'cost') &&
       !/공부량|하루에몇|저축|갚|지출액|용돈|비율/.test(raw)) ||
@@ -421,6 +507,48 @@ function schedule(c) {
   return null
 }
 
+// An explicit amount can be the extent of a goal or a payment towards
+// it. Keep the two independently editable. Recording is always an action,
+// even when the payment has a suggested value.
+function savings(c) {
+  const { has, raw, facts } = c
+  if (
+    !has('goal') ||
+    !has('perMonth', 'gap', 'months') ||
+    has('score', 'loan', 'wage', 'page', 'income', 'budget') ||
+    /이자|금리|상환|대출|복리|수익|기간당|투자|세금|비율|달러|유로|이미모|현재잔/.test(raw)
+  )
+    return null
+  const duration = has('months') && has('perMonth') && /몇달|몇개월|기간|얼마나걸/.test(raw)
+  if (!duration && (!has('gap') || !has('log', 'perMonth', 'repeat'))) return null
+  const amounts = facts.filter(
+    (n) => !(n.kind === 'period' && n.value === 1 && /^(?:달|개월)$/.test(n.unit))
+  )
+  const values = bindAmounts(amounts, [
+    ['capital', 'money'],
+    ['recurring', 'money'],
+  ])
+  if (!values || (duration && values.get('recurring') === 0)) return null
+  const r = new Relation(duration ? '목표까지의 기간' : '저축 기록')
+  const cap = '목표_금액'
+  const amount = duration ? '매달_저축액' : '저축액_원'
+  if (values.has('capital')) r.given.add(cap)
+  if (values.has('recurring')) r.given.add(amount)
+  if (duration) r.field(cap, '#' + (values.get('capital') ?? 1000000))
+  r.field(amount, '#' + (values.get('recurring') ?? (duration ? 80000 : 0)))
+  if (duration)
+    return r
+      .step('require', cap + '>=0&&' + amount + '>0')
+      .step('show', '필요한_개월=ceil(' + cap + '/' + amount + ')')
+      .step('note', '이자 없이 매달 같은 금액을 모은다고 가정해요.')
+  r.field('내용', '?')
+  r.step('require', amount + '>0')
+    .step('sum', amount)
+    .step('remain', cap + '=' + (values.get('capital') ?? 100000))
+  if (values.has('recurring')) r.step('note', '저축한 금액을 추가할 때마다 남은 금액이 줄어듭니다.')
+  return r
+}
+
 function balances(c) {
   const { has, raw, paired, param, logged } = c
   if (
@@ -437,13 +565,18 @@ function balances(c) {
     return r.step('roster', who).step('by', who).step('sum', money).step('center')
   }
   const items =
+    (has('threshold') &&
+      has('cutLow') &&
+      has('movement', 'stock', 'purchase') &&
+      !has('cost', 'score', 'duration')) ||
     has('stock') ||
     (has('item', 'category') && has('movement', 'cutLow', 'threshold')) ||
     (has('quantity') && has('cutLow', 'threshold'))
   if (
     items &&
     !has('loan', 'back', 'pack', 'work', 'memo') &&
-    !has('mean', 'speed', 'produce', 'purchase') &&
+    !has('mean', 'speed', 'produce') &&
+    (!has('purchase') || has('threshold')) &&
     !/이자|재고자산|이익|계산식/.test(raw)
   ) {
     const below = has('cutLow', 'threshold')
@@ -496,6 +629,7 @@ function metric(c) {
         ? '소요_시간'
         : '시간_분'
   if (has('income')) return '수입_원'
+  if (has('cost') && /지출|지불|돈이나가|쓴돈|썼|쓸때|소비한/.test(raw)) return '지출액_원'
   if (has('cost', 'moneyUnit')) return has('log', 'repeat', 'sum') ? '금액_원' : '가격_원'
   if (has('length')) return '거리_km'
   if (has('quantity') || (has('mean') && has('high', 'low'))) return '수량'
@@ -559,7 +693,7 @@ function observations(c) {
         (logged && (global || dated || has('length', 'cost', 'duration', 'score', 'quantity'))) ||
         (global && has('memory', 'gap', 'rank', 'best', 'score')) ||
         has('relative', 'best') ||
-        (has('delta') && has('duration', 'score', 'length'))
+        (has('delta') && has('duration', 'score', 'length', 'speed'))
       )
     )
       return null
@@ -676,7 +810,8 @@ function observations(c) {
 function capacity(c) {
   const { has, raw, facts } = c
   if (
-    !/얼마|몇|계산|필요|알고싶|궁금|최대|걸리|며칠|언제/.test(raw) ||
+    (!/얼마|몇|계산|필요|알고싶|궁금|최대|걸리|며칠|언제/.test(raw) &&
+      !(has('box') && /씩/.test(raw) && /담|넣|포장|나눠|나누/.test(raw))) ||
     has('mean', 'cut', 'stock', 'moneyUnit', 'fee', 'wage', 'increase') ||
     /배속|속도차|비례|제외|무게당|남은자리|빈자리|이미읽|몇쪽씩|몇장씩|몇페이지씩/.test(raw)
   )
@@ -765,11 +900,116 @@ function capacity(c) {
     .step('show', output + '=ceil(' + extent + '/' + portion + ')')
 }
 
+// Asking how much an amount changed requires the inverse of applying a
+// supplied rate. No guessed rate or calendar-based compound interest.
+function changeRate(c) {
+  const { has, raw, facts } = c
+  if (
+    !/(?:퍼센트|몇프로|몇%|증감률|인상률|상승률|하락률|변동률)/.test(raw) ||
+    !/올라갔|오른건|올랐|오른지|상승했|늘었|늘어난|줄었|줄어든|증가했|낮아졌|내렸|떨어졌|감소했|변했/.test(
+      raw
+    ) ||
+    /환율|비교순|투자|이자|복리|할인|배당|예상|예측|세금|수수료|연평균|월평균/.test(raw)
+  )
+    return null
+  const amounts = facts.filter(
+    (n) => n.value !== 1 || !/^(?:잔|개|달|개월|주|일|회|년|번)$/.test(n.unit)
+  )
+  const values = bindAmounts(amounts, [
+    ['before', 'money'],
+    ['after', 'money'],
+  ])
+  if (!values || (!has('cost') && !values.size)) return null
+  const r = new Relation('금액 변화')
+  const noun = /가격|정가|원가|단가/.test(raw) ? '가격' : '금액'
+  const a = r.field('이전_' + noun, '#' + (values.get('before') ?? 10000))
+  const b = r.field('현재_' + noun, '#' + (values.get('after') ?? 10500))
+  if (values.has('before')) r.given.add(a)
+  if (values.has('after')) r.given.add(b)
+  return r
+    .step('require', a + '>0&&' + b + '>=0')
+    .step('show', '증감률_퍼센트=(' + b + '-' + a + ')/' + a + '*100')
+    .step('show', '금액_차이=' + b + '-' + a)
+    .step('note', '이전 금액을 기준으로 계산해요. 음수면 줄어든 금액입니다.')
+}
+
 // Compose quantity, unit price, percentage and fee edges. The same edges can
 // end at a per-person share or an overall cost. A capacity edge reverses
 // direction and rounding depending on which side is bounded.
+function priced(c) {
+  const { raw, has } = c
+  if (
+    !(
+      has('fee') ||
+      (has('increase', 'cut') && /정가|가격|기존|인상|월세|원래|결제|낸돈|임대료|금액/.test(raw))
+    )
+  )
+    return null
+  if (
+    /부가세|팁|마일리지|상환|환전|달러|수수료|세금|무료|이자|기간당|정가가얼마|원래가격[은이]|할인액|할인금액|최대할인|추가할인|할인전|쿠폰|환불|가격차|인상전|판매수익|배송비만|얼마나(?:올|내렸)/.test(
+      raw
+    )
+  )
+    return null
+  if (
+    !/가격|비용|금액|상품|정가|원래|월세|물건값|단가|값을|수량|한개|얼마나내|결제|얼마|총액|다합/.test(
+      raw
+    )
+  )
+    return null
+  const plus = has('increase'),
+    minus = has('cut')
+  if (plus && minus) return null
+  const each = has('moneyUnit') || /주문수|여러개|수량|개당|권당|잔당|세트당|단가/.test(raw)
+  const facts = c.facts.filter(
+    (n) =>
+      !(
+        n.value === 1 &&
+        /^(?:개|권|잔|명|인|대|장|세트)$/.test(n.unit) &&
+        /^(?:당|에|마다)/.test(compact(n.after).slice(n.unit.length))
+      )
+  )
+  const pieces = each || has('quantity') || facts.some((n) => n.kind === 'quantity')
+  const slots = [['price', 'money']]
+  if (has('fee')) slots.push(['fee', 'money'])
+  if (plus || minus) slots.push(['rate', 'percent'])
+  if (pieces) slots.push(['pieces', 'quantity'])
+  if (has('equal')) slots.push(['people', 'people'])
+  const values = bindAmounts(facts, slots)
+  if (!values || (minus && values.get('rate') > 100)) return null
+  const r = new Relation('비용 계산')
+  const guards = []
+  function input(role, name, n) {
+    if (values.has(role)) r.given.add(name)
+    r.field(name, '#' + (values.get(role) ?? n))
+    guards.push(name + '>=0')
+    return name
+  }
+  let expr = input(
+    'price',
+    pieces ? '개당_가격' : plus ? '기존_가격' : minus ? '정가_원' : '가격_원',
+    15000
+  )
+  if (pieces) {
+    expr += '*' + input('pieces', '수량', 3)
+    guards.push('floor(수량)==수량')
+  }
+  if (plus || minus) {
+    const rate = input('rate', plus ? '인상률' : '할인율', 10)
+    if (minus) guards.push(rate + '<=100')
+    expr += '*(1' + (plus ? '+' : '-') + rate + '/100)'
+  }
+  if (has('fee')) expr += '+' + input('fee', '배송비_원', 3000)
+  if (has('equal')) {
+    const n = input('people', '인원', 3)
+    guards.push(n + '>0', 'floor(인원)==인원')
+    expr = '(' + expr + ')/' + n
+  }
+  const label = has('equal') ? '한명당_금액' : plus ? '인상후_금액' : '총_결제_금액'
+  return r.step('require', guards.join('&&')).step('show', label + '=' + expr)
+}
 function arithmetic(c) {
-  const { raw, has, prior } = c
+  const { raw, has } = c
   if (
     c.facts.some((n) => n.value > 1) ||
     /[02-9]|1(?!인분)|부가세|팁|마일리지|상환|환전|달러|수수료|세금|무료|이자|기간당/.test(raw)
@@ -815,7 +1055,8 @@ function arithmetic(c) {
       '최대_수량'
     )
   if (
-    has('produce') &&
+    (has('produce') ||
+      (has('capacity') && has('food', 'stock') && /재료|분량|한번|한끼/.test(raw))) &&
     has('gap', 'quantity', 'capacity') &&
     !has('cost', 'sum', 'mean', 'box', 'duration', 'log', 'moneyUnit') &&
     /인분|재료|남은|몇개/.test(raw)
@@ -863,62 +1104,24 @@ function arithmetic(c) {
         )
       return estimate
     }
-    if (/거리|얼마나가|얼마나갈|얼마나이동|몇킬로/.test(raw)) {
+    if (/거리|얼마나가|얼마나갈|얼마나이동|얼마나멀|얼마나나가|몇킬로/.test(raw)) {
       const r = new Relation('이동 거리')
       const a = r.field('시속_km', '#60'),
         b = r.field('이동_시간', '#2')
       return r.step('require', a + '>=0&&' + b + '>=0').step('show', '거리_km=' + a + '*' + b)
     }
   }
-  const plus = has('increase'),
-    minus = has('cut')
-  const pieces = has('quantity', 'moneyUnit') || /주문수|여러개|수량|개당/.test(raw)
-  if (
-    has('fee') ||
-    ((plus || minus) && /정가|가격|기존|인상|월세|원래|결제|낸돈|임대료|금액/.test(raw))
-  ) {
-    if (
-      (plus && minus) ||
-      /정가가얼마|원래가격은|원래가격이|할인액|할인금액|최대할인|추가할인|할인전|쿠폰|환불|가격차|인상전/.test(
-        raw
-      )
-    )
-      return null
-    if (!/가격|비용|금액|상품|정가|원래|월세|물건값|단가|값을|수량|한개|얼마나내|결제/.test(raw))
-      return null
-    const r = new Relation('비용 계산')
-    let expr = r.field(
-      pieces ? '개당_가격' : plus ? '기존_가격' : minus ? '정가_원' : '가격_원',
-      '#15000'
-    )
-    const guard = [expr + '>=0']
-    const add = (name, n) => {
-      const key = r.field(name, '#' + n)
-      guard.push(key + '>=0')
-      return key
-    }
-    if (pieces) expr += '*' + add('수량', 3)
-    if (plus || minus) {
-      const rate = add(plus ? '인상률' : '할인율', 10)
-      if (minus) guard.push(rate + '<=100')
-      expr += '*(1' + (plus ? '+' : '-') + rate + '/100)'
-    }
-    if (has('fee')) expr += '+' + add('배송비_원', 3000)
-    if (has('equal')) {
-      const n = add('인원', 3)
-      guard.push(n + '>0')
-      expr = '(' + expr + ')/' + n
-    }
-    const label = has('equal') ? '한명당_금액' : plus ? '인상후_금액' : '총_결제_금액'
-    return r.step('require', guard.join('&&')).step('show', label + '=' + expr)
-  }
-  return null
+  return priced(c)
 }
 
 function discrete(c) {
   const { has, raw } = c
   if (/득표율|투표율|가중|익명|당첨확률|투표차|조별|단체전|비례/.test(raw)) return null
-  if (has('votes')) return 'votes'
+  if (
+    has('votes') &&
+    (!has('days', 'anchor', 'clock') || /투표|득표|다수결|지지[율자하받]|표를|인기/.test(raw))
+  )
+    return 'votes'
   if (has('attendance', 'journey', 'clock')) return null
   if (has('pair') && /짝|파트너|상대|매칭|한조|팀|같이|바꿔|교대|이인/.test(raw)) return 'pair'
   if (
@@ -941,6 +1144,15 @@ function discrete(c) {
 function compatible(c) {
   const { legacy, prior, raw, has } = c
   if (!prior?.lines?.length) return false
+  if ((has('book') && c.unique) || (has('dues') && !has('shared') && c.paired)) return false
+  if (
+    !legacy.includes('groupBy') &&
+    has('duration', 'score', 'cost') &&
+    has('rank', 'extreme') &&
+    has('sum', 'mean') &&
+    !has('speed', 'fee')
+  )
+    return false
   if (
     legacy.some((k) => /^(geometry|motion|intensity|money|batches|durations|arithmetic):/.test(k))
   ) {
@@ -1013,13 +1225,25 @@ export function purpose(text, interim, prior) {
     return null
   const c = analyze(text, interim, prior)
   if (!c.keys.length) return null
-  const open = projection(c, Relation) ?? intersection(c) ?? clockShift(c)
-  const batch = open ? null : capacity(c)
-  if (!open && !batch?.given.size && compatible(c)) return null
+  const open = projection(c, Relation) ?? intersection(c) ?? clockShift(c) ?? changeRate(c)
+  const literals =
+    !open &&
+    c.facts.length &&
+    !c.legacy.some((k) => /^money:/.test(k)) &&
+    !c.has('budget', 'mean', 'score') &&
+    (c.has('goal')
+      ? savings(c)
+      : c.has('fee', 'increase') || (c.has('cut') && !c.legacy.some((k) => k.includes('discount')))
+        ? priced(c)
+        : null)
+  const consumption =
+    c.has('capacity') && c.has('gap') && c.has('food', 'stock') && /재료|분량|인분/.test(c.raw)
+  const batch = open ? null : literals || capacity(c)
+  if (!open && !batch?.given.size && !consumption && compatible(c)) return null
   if (
     /포인트|마일리지|보상|스탬프/.test(c.raw) ||
     (c.legacy.includes('capacity') && !c.has('purchase', 'box', 'journey')) ||
-    (!batch && c.facts.filter((n) => n.value > 2).length > 1) ||
+    (!open && !batch && c.facts.filter((n) => n.value > 2).length > 1) ||
     /\d+도/.test(c.raw)
   )
     return null
@@ -1035,7 +1259,7 @@ export function purpose(text, interim, prior) {
   }
   // Decisions involving people reuse bounded state transitions already
   // present in the VM. Selection remains independent of the entity noun.
-  const balance = open ?? batch ?? balances(c)
+  const balance = open ?? batch ?? (consumption ? arithmetic(c) : null) ?? balances(c)
   const rule = !balance && discrete(c)
   if (rule) {
     if (c.facts.some((n) => n.value > 2 || n.kind === 'money')) return null
