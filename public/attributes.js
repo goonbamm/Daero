@@ -74,6 +74,62 @@ const before = new RegExp(
   '^' + aggregate + '\\s+(' + atom + ')(?:이|가|을|를|의|은|는)?(?=$|[\\s,.?!])'
 )
 
+// Order by the date of each subject's most recent observation. Taking
+// the earliest row or looking at entry order would give different answers
+// after a second visit. A subject is visible only after its first event.
+function recency(c, keys, Relation) {
+  const { raw, has } = c
+  if (
+    has('medicine', 'cost', 'wage', 'income', 'expiry', 'deadline', 'back') ||
+    /[0-9]|몇번|몇일|며칠|얼마나|몇시|시각|소요|나이|간격|예정|기한|체류|기억력|수명|완료표시|누가더오래|평균|합계|횟수|자주|빈도|유통|대기시간|먹어도|식품|상했/.test(
+      raw
+    )
+  )
+    return null
+  const first = /최초|처음/.test(raw) || /(?:^|\s)첫\s/.test(c.text)
+  const recent = /마지막|최후|최근/.test(raw)
+  const overdue =
+    /(?:가장|제일)오(?:래|랫동안)|오래된/.test(raw) &&
+    /(?:한|간|준|본|했던|만난|은|온)지|마지막|오래(?:동안)?(?:안|못)|오랫동안.{0,10}(?:못|안|없)|기록이없는/.test(
+      raw
+    ) &&
+    /제일|가장|부터|순으로|누구|어떤|어느/.test(raw)
+  if (overdue && first) return null
+  if (
+    !overdue &&
+    (!keys.length ||
+      first === recent ||
+      !/언제|어느날|일자|날짜|던날|한날/.test(raw) ||
+      !/비교|순위|가장|먼저|늦게|빠른|순서|부터|였던날|이었던날/.test(raw))
+  )
+    return null
+  if (!keys.length) {
+    const subject = c.text.match(
+      /(?:어느|어떤|무슨)\s+([가-힣A-Za-z]{2,12}?)(?:이|가|을|를|은|는|한테)(?=\s|$)/
+    )?.[1]
+    keys = [
+      subject && valid(subject) && !period.test(subject) && !/제일|가장|여기|누구/.test(subject)
+        ? subject
+        : has('peer', 'person') || /누구|누굴/.test(raw)
+          ? '사람'
+          : '대상',
+    ]
+  }
+  if (
+    keys.length > 2 ||
+    new Set(keys).size !== keys.length ||
+    keys.some((k) => !valid(k) || period.test(k))
+  )
+    return null
+  const r = new Relation('기록 날짜 비교')
+  for (const k of keys) r.field(k)
+  const date = r.field('날짜', '@')
+  r.step('by', ...keys).step(first ? 'earliest' : 'latest', date)
+  if (overdue || /가장빠른|가장이른|오름차순|오래된순/.test(raw)) r.step('asc', date)
+  else if (/가장늦|내림차순|최신순|최근순|가장최근/.test(raw)) r.step('desc', date)
+  return r.step('note', '일어난 날을 기록하세요. 한 번 이상 기록한 대상만 비교합니다.')
+}
+
 export function attributes(c, Relation) {
   const { text, raw, has } = c
   // Do not elide additional constraints, supplied values or a second task.
@@ -85,8 +141,9 @@ export function attributes(c, Relation) {
   )
     return null
   const matches = [...text.matchAll(axis)]
-  if (!matches.length) return null
   const keys = matches.flatMap((m) => m.slice(1).filter(Boolean))
+  const order = recency(c, keys, Relation)
+  if (order || !matches.length) return order
   if (
     keys.length > 2 ||
     new Set(keys).size !== keys.length ||

@@ -329,6 +329,8 @@ export function activity(c, Relation) {
 }
 export function ungroundedTarget(c) {
   // A non-quantitative wish or description alone is not a target.
+  // Arrival order can define a queue without any numerical target.
+  if (c.legacy.includes('front') && c.has('guest', 'person') && c.has('order')) return false
   return (
     c.legacy.includes('target') &&
     c.legacy.includes('amount') &&

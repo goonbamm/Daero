@@ -290,6 +290,17 @@ export function plan(input, previous = [], recipes = presets, interim = false) {
     !previous.some((v) => v.type === known[0].type && /추가|수정|변경|바꿔|빼|지워/.test(input))
   ) {
     const implicit = proposeGoal(input, interim)
+    // Opening a named ledger should preserve its entries. A relative
+    // date and a display command (or its incomplete speech suffix) alone
+    // are insufficient evidence to replace it with a new aggregate.
+    if (
+      known[0].type === 'tracker' &&
+      implicit?.features.includes('op:during') &&
+      !/합계|총|누적|통계|얼마|비교|평균|날짜|날마다|마다|별로|순위|정리|기간|집계|결산|합산|계산|분류|기록하|추가|남기|예산|한도|제한/.test(
+        input.replace(intents.tracker, '').replace(/\s/g, '')
+      )
+    )
+      return known
     if (implicit?.outline || implicit?.features.includes('purpose:people'))
       return markProposal([{ type: 'program', source: implicit.source }], implicit)
   }

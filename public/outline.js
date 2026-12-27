@@ -6,6 +6,7 @@ import { isProgram } from './program.js'
 const metricNames = new Map(
   Object.entries({
     count: '횟수',
+    repeats: '첫 회 이후 반복 횟수',
     cover: '서로 다른',
     sum: '합계',
     mean: '평균',
@@ -159,7 +160,8 @@ function parse(text) {
           args.length === 1 &&
             inputs.some((f) => f.name === key && !f.optional && f.kind === 'date')
         )
-      else ensure(op === 'count' ? args.length === 0 : args.length === 1 && number(key))
+      else if (op === 'count' || op === 'repeats') ensure(args.length === 0)
+      else ensure(args.length === 1 && number(key))
       ensure(!metrics.some((m) => m.op === op && m.key === key))
       metrics.push({ op, key, label: metricNames.get(op) + (key ? ' ' + nameOf(key) : '') })
     } else if (op === 'asc' || op === 'desc') {
@@ -206,6 +208,7 @@ function parse(text) {
   const grouped = by.length > 0
   ensure(!shows.length || (!flags.size && !metrics.length && !filters.length))
   ensure(!grouped || metrics.length > 0)
+  ensure(grouped || !metrics.some((m) => m.op === 'repeats'))
   ensure(!metrics.some((m) => by.includes(m.key)))
   const coverage = metrics.find((m) => m.op === 'cover')
   if (coverage) ensure(grouped && metrics.length === 1)
@@ -243,7 +246,7 @@ function parse(text) {
     }
     ensure(grouped)
     const candidates = metrics
-      .map((m, i) => [m.key ?? 'count', by.length + i])
+      .map((m, i) => [m.key ?? m.op, by.length + i])
       .filter(([k]) => key === k)
     ensure(candidates.length === 1 && metrics[candidates[0][1] - by.length].op !== 'delta')
     const at = candidates[0][1]
@@ -409,6 +412,7 @@ function lower(p, title) {
   if (remain) emit('show 남은_금액 = ' + remain + '-sum(map(_rows,' + cell(metrics[0].key) + '))')
   const aggregate = (m, rows, expr) => {
     if (m.op === 'count') return 'len(' + rows + ')'
+    if (m.op === 'repeats') return 'max(0,len(' + rows + ')-1)'
     if (m.op === 'earliest' || m.op === 'latest') {
       const pick = m.op === 'earliest' ? 'min' : 'max'
       const days = 'map(' + rows + ',dayNumber(' + expr + '))'

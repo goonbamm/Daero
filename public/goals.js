@@ -395,11 +395,19 @@ function anticipate(text) {
 
 export function proposeGoal(request, interim) {
   if (typeof request !== 'string' || request.length > 320) return null
-  const text = request.normalize().trim()
+  const original = request.normalize().trim()
+  // Two standalone hesitation words can otherwise look like categories,
+  // or form a new stem across a word boundary. Keep a single leading noun,
+  // all quoted or embedded text and the complete user transcript intact.
+  const text = original.replace(
+    /^(?:(?:음+|어+|으음|저기요?|그니까|그러니까|있잖아(?:요)?|아)[,\s.。]+){2,5}(?=[가-힣])/u,
+    ''
+  )
   if (
     text.length < 2 ||
-    missingCapability(text) ||
-    exclude.test(text) ||
+    missingCapability(original) ||
+    exclude.test(original) ||
+    (original !== text && (missingCapability(text) || exclude.test(text))) ||
     /[\d영일이삼사오육칠팔구십백천만]{20}|(?:^|\s)-\s*[\d₩$]|반전|\b(?:minus|negative)\b/i.test(
       text
     )

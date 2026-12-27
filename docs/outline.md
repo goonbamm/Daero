@@ -34,6 +34,7 @@ A data outline has a field list followed by zero or more single-pipe clauses. Ba
 | `show name=expr` | Calculate immediately, without appending records. Can use guards, calculations and notes. |
 | `unique a b`, `by a b` | Prevent duplicate keys on insertion, or group rows by a tuple for reductions. |
 | `sum x`, `mean x`, `min x`, `max x`, `delta x`, `count` | Reduce all rows or each group. Delta uses the last two entries in insertion order. |
+| `repeats` | Requires `by`. Count entries after the first in each group. Use `desc repeats` to find repeated observations. This preserves duplicates. |
 | `by x \| cover y` | Count the distinct required text values of y in each group x. Indicates whether all recorded participants share the value. With fewer than two participants, it shows a pending comparison. No other metric is allowed alongside this one. |
 | `earliest Day`, `latest Day` | Take the first or last calendar date from a required date field in each group or the full journal. Sorting uses calendar order. |
 | `asc a b`, `desc x` | Order rows by number, date or time, or order groups by an unambiguous metric. |
@@ -68,6 +69,7 @@ Maximums include 2,048 UTF-16 units on one line, 24 pipe-separated parts, ten in
 | `unique 장소 시행일` | 두 값이 모두 같은 기록의 중복 방지 |
 | `by 지점 상품` | 지정한 값들의 조합이 같은 행을 묶기 |
 | `sum 양`, `mean 길이`, `min 시간`, `max 점수`, `count` | 전체 또는 그룹 단위 집계 |
+| `repeats` | `by`로 묶은 그룹별로 첫 기록을 제외한 반복 횟수. `desc repeats`로 정렬할 수 있으며 중복된 행도 남깁니다. |
 | `by 날짜 \| cover 이름` | 날짜별로 서로 다른 사람 수를 세고 등록 인원 전체가 가능한 날 표시 |
 | `delta 시도값` | 직전 값과의 차이 |
 | `asc 기한`, `desc 점수` | 오름차순과 내림차순 |

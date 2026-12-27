@@ -1,3 +1,11 @@
+// 약 also means 'roughly' and occurs inside words for an appointment,
+// contract or saving. A nearby administration verb provides stronger evidence.
+export function mentionsMedication(raw) {
+  return /복용|복약|투약|약품|약물|(?<![계예절조공취언요기제번서신위약대])약(?:을|이|은|도|줬|주|드|먹|챙|몇번|[두한세0-9]번)/.test(
+    raw
+  )
+}
+
 // Avoid inferring a local counter when the essential evidence can only
 // come from the world outside the tab. This is a language aid, not the
 // security boundary. The interpreter independently restricts effects.
@@ -20,6 +28,10 @@ export function missingCapability(request) {
     /진단해|진단받|진단할|복용량을?정|투약량을?정|약을?얼마나먹|먹어도(?:될|괜찮|안전)|먹여도(?:될|괜찮|안전)|처방해|치료해/.test(
       s
     ) ||
+    (mentionsMedication(s) &&
+      /병원가|응급|문제없|큰일|어떡|어떻게해야|위험|부작용|괜찮|안전|적정량|용량|낫[나을]|중독|몇(?:알|정|밀리|mg)|얼마나(?:줘|줄|먹)|먹[이여어]야|복용해도|투약해도|먹일까(?:요)?$|먹여도|먹어도|먹으면돼/.test(
+        s
+      )) ||
     (/증상|건강상태|몸이|몸에|체온이|혈압이/.test(s) &&
       /감지|진단|이상|위험|바로알아|질병|자동판단|원인을찾/.test(s) &&
       !own)
