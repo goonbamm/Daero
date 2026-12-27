@@ -4,6 +4,7 @@ import { compileOutline } from './outline.js'
 import { collection } from './records.js'
 import { quantities } from './ground.js'
 import { isName } from './expr.js'
+import { projection } from './columns.js'
 
 // A relation is a proposed data model, not a chosen application. Every axis
 // can supply a column, a constraint, a projection, or a reduction. Lowering,
@@ -46,7 +47,10 @@ function analyze(text, interim, prior) {
     tags.delete('shared')
     tags.delete('dues')
   }
-  if (/하루에/.test(uninterrupted) && !/일자|날짜|매일|매주|당일|같은날/.test(uninterrupted))
+  if (
+    /하루에/.test(uninterrupted) &&
+    !/일자|날짜|매일|매주|당일|같은날|하루에(?:한|1)번/.test(uninterrupted)
+  )
     tags.delete('date')
   const has = (...labels) => labels.some((k) => tags.has(k))
   const raw = compact(text)
@@ -683,6 +687,7 @@ function compatible(c) {
     return true
   if (
     legacy.includes('detail') &&
+    !has('shared', 'cost') &&
     legacy.includes('open') &&
     !has('deadline', 'date', 'order', 'when') &&
     !/기[안한]/.test(raw)
@@ -724,7 +729,9 @@ export function purpose(text, interim, prior) {
   )
     return null
   const c = analyze(text, interim, prior)
-  if (!c.keys.length || compatible(c)) return null
+  if (!c.keys.length) return null
+  const open = projection(c, Relation)
+  if (!open && compatible(c)) return null
   if (
     /포인트|마일리지|보상|스탬프/.test(c.raw) ||
     (c.legacy.includes('capacity') && !c.has('purchase')) ||
@@ -744,7 +751,7 @@ export function purpose(text, interim, prior) {
   }
   // Decisions involving people reuse bounded state transitions already
   // present in the VM. Selection remains independent of the entity noun.
-  const balance = balances(c)
+  const balance = open ?? balances(c)
   const rule = !balance && discrete(c)
   if (rule) {
     if (c.facts.some((n) => n.value > 2 || n.kind === 'money')) return null
