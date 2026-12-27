@@ -22,7 +22,7 @@ ln -s "$PWD/node_modules" "$snapshot/node_modules"
 mkdir -p "$snapshot/research/"{purpose,sprint}
 cp research/goals/{browser,drive}.js "$snapshot/research/goals/"
 cp research/sprint/judge.js "$snapshot/research/sprint/"
-cp research/purpose/{changes,dom,exercise,measures}.js "$snapshot/research/purpose/"
+cp research/purpose/{changes,dom,exercise,measures,unframed}.js "$snapshot/research/purpose/"
 args=(--field --study="$corpus" --record="$prefix.json")
 case "$mode" in
   everyday) ;;

@@ -75,7 +75,7 @@ async function verifyEmissions(row, mode, decode) {
   assert.equal(job.control, index < 0 ? null : job.prefixes[index][0])
 }
 
-export async function results(file) {
+export async function results(file, judge = reason) {
   const { meta, rows } = loadRun(file)
   assert.ok(meta.ready.ready)
   assert.equal(meta.temperature, 0)
@@ -88,7 +88,7 @@ export async function results(file) {
           mode,
           meta.mode === 'implicit' || meta.mode === 'adaptive' ? implicitProgram : outlineProgram
         )
-      row.failed[mode] = reason(meta.group, row.id, row[mode]?.source)
+      row.failed[mode] = judge(meta.group, row.id, row[mode]?.source)
     }
   }
   return { meta, rows }

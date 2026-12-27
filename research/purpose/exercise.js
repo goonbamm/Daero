@@ -2,8 +2,17 @@
 // All selectors describe the meaning of a control, never the program source.
 import { calculation, journal, comparison } from './measures.js'
 import { schedule, management, decision } from './changes.js'
+import { unframed } from './unframed.js'
 
-const tests = { arithmetic: calculation, journal, comparison, schedule, management, decision }
+const tests = {
+  arithmetic: calculation,
+  journal,
+  comparison,
+  schedule,
+  management,
+  decision,
+  unframed,
+}
 export const clean = (s) =>
   String(s)
     .normalize()

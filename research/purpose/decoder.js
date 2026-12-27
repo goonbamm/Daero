@@ -19,6 +19,11 @@ export const corpora = {
     ...lines(read('../generation/holdout.jsonl')),
   ],
   extra: lines(read('extra.jsonl')),
+  get situations() {
+    // Only the wording is available at inference. Omit the setting, task
+    // description, speaker assignment, seeds and raw writer response.
+    return lines(read('corpus/situations.jsonl')).map(({ id, request }) => ({ id, request }))
+  },
 }
 const documents = [
   '../../examples/model/worker.py',
@@ -105,7 +110,9 @@ export function resumeOffset(raw, meta, tests) {
 async function collect(model, out, group) {
   const tests = corpora[group]
   if (!tests || !model || !out)
-    throw new Error('node research/purpose/decoder.js MODEL_PATH OUTPUT_FILE classic|extra')
+    throw new Error(
+      'node research/purpose/decoder.js MODEL_PATH OUTPUT_FILE classic|extra|situations'
+    )
   const threads = Number(process.env.GENLET_THREADS || 2)
   const adaptive = process.env.GENLET_OUTLINE === 'adaptive'
   const implicit = adaptive || process.env.GENLET_OUTLINE === 'implicit'
@@ -191,7 +198,7 @@ async function collect(model, out, group) {
           's ' +
           (p.error
             ? 'error'
-            : group === 'extra'
+            : group !== 'classic'
               ? 'stored'
               : passes(id, p.source)
                 ? 'pass'
