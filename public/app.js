@@ -299,13 +299,17 @@ function paint(specs, start = performance.now(), measure = true) {
   $('#context-option').hidden = $('#ai').hidden || !saved.specs.some((s) => s.type === 'program')
   $('#route').hidden = !pg
   if (pg)
-    $('#route').textContent = inferred
+    $('#route').textContent = design?.features.includes('both')
       ? session.state.phase === 'preview'
-        ? '목적을 읽는 중 · 사용 가능'
-        : '목적에서 설계'
-      : /^section (?:예시에서 추정한 식|Inferred from examples)/m.test(pg.source)
-        ? '예시에서 추정 · 다른 값도 확인하세요'
-        : '내 규칙'
+        ? '비교 방향 확인 중 · 기록 가능'
+        : '비교 방향 미확정 · 양쪽 표시'
+      : inferred
+        ? session.state.phase === 'preview'
+          ? '목적을 읽는 중 · 사용 가능'
+          : '목적에서 설계'
+        : /^section (?:예시에서 추정한 식|Inferred from examples)/m.test(pg.source)
+          ? '예시에서 추정 · 다른 값도 확인하세요'
+          : '내 규칙'
   const ledger = specs.find((s) => s.type === 'tracker')
   const canLink = ledger?.fields.some(
     (f) => f.label === '금액' && f.kind === 'number' && (!f.unit || f.unit === '원')
@@ -687,17 +691,18 @@ $('#mic').onclick = () => {
       return accepted
     }
     rec.review = (first, second) => {
-      // Prefer a working full-utterance interpretation only when the
-      // stream failed, or when the recognized quantities disagree.
+      // Check whole alternate transcripts for missing directions, a prior
+      // agreement on a field, changed quantities or a failed stream.
       if (!rec.accept(second)) return false
       // An early observation and a full-utterance review sometimes agree
       // on a field name while the streaming decoder revises one noun.
       // Never splice transcripts or use this signal to alter a quantity.
-      if (earlyFields.size) {
+      if (earlyFields.size || /(?:가장|제일)[.?!]?$/.test(first.trim())) {
         const a = proposalFor(planner(first, saved.specs))
         const b = proposalFor(planner(second, saved.specs))
         if (preferReview(a, b, earlyFields)) {
-          rec.fieldChanged = true
+          if (a.features.includes('both') && !b.features.includes('both')) rec.orderChanged = true
+          else rec.fieldChanged = true
           return true
         }
       }
@@ -738,7 +743,9 @@ $('#mic').onclick = () => {
 
 function warnAboutReview(rec) {
   if (request) return
-  if (rec.fieldChanged)
+  if (rec.orderChanged)
+    message('전체 음성을 다시 들은 뒤 비교 방향을 확인했어요. 순위를 확인해 주세요.')
+  else if (rec.fieldChanged)
     message(
       '두 인식 결과의 항목 이름이 달라요. 앞에서 들은 이름을 전체 음성으로 다시 확인했습니다. 입력칸을 확인해 주세요.'
     )

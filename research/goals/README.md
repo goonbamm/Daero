@@ -1,6 +1,6 @@
 # From a goal to a working app
 
-This study describes the v0.4 goal planner and its 216 viewer trials. The [follow-up on comparison questions](../questions/README.md) adds a sequence model and 106 trials to the same offline reader. The browser tests cover all 322 entries. Historical measurements refer to the versions used when captured.
+This study describes the v0.4 goal planner and its 216 viewer trials. The [follow-up on comparison questions](../questions/README.md) adds a sequence model, 106 comparison trials and 24 speech runs measuring early entry. The browser tests cover all 346 entries. Historical measurements refer to the versions used when captured.
 
 [한국어 요약](../../docs/goals.md) · [Offline reader](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/demo/Genlet-goals.zip) · [Traces](../results/goals) · [Scoring code](report.js)
 

@@ -8,6 +8,10 @@ export function preferReview(a, b, observed) {
   if (!a?.features.includes('groupBy') || !b?.features.includes('groupBy')) return false
   const first = fieldNames(a)
   const second = fieldNames(b)
+  // A clipped primary may still have all fields. A complete review can
+  // supply the direction only with exactly matching fields and operators.
+  if (first.endsWith('|both') && /\|(low|high)$/.test(second))
+    return first.slice(0, -4) === second.slice(0, second.lastIndexOf('|') + 1)
   if (observed.has(first) || !observed.has(second)) return false
   const items = second.split('|')
   const before = first.split('|')

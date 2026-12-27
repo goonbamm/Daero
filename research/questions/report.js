@@ -6,8 +6,9 @@ import { jsonl, hash } from '../generation/score.js'
 import { programStream } from '../../program-model.js'
 import { createMachine } from '../../public/index.js'
 import { verify, fromVM } from './probe.js'
-import { distribution, spoken } from '../goals/statistics.js'
-import { replayFrames } from '../goals/timeline.js'
+import { observeVM } from './entry.js'
+import { distribution, spoken, entries, end, entryTime } from '../goals/statistics.js'
+import { replayFrames, timeline } from '../goals/timeline.js'
 
 const file = (p) => new URL(p, import.meta.url)
 const input = (p) => readFile(file(p), 'utf8')
@@ -16,6 +17,8 @@ const digest = async (name) => hash(await input(name))
 const pilot = await jsonl(file('pilot.jsonl'))
 const challenge = await jsonl(file('challenge.jsonl'))
 const more = await jsonl(file('more.jsonl'))
+const order = await jsonl(file('order.jsonl'))
+const oldPlanner = '3422dd1c94727d5051cf669826c4ad5b71dbb82a611c9caaacb29c0358e2237c'
 const check = (task, source) => !!source && verify(task, fromVM(createMachine(source)))
 const [meta, ...full] = await jsonl(file(data('pilot-model.jsonl')))
 assert.equal(meta.instructions, await digest('../../examples/model/designer.txt'))
@@ -64,7 +67,9 @@ for (const name of sets) {
   assert.equal(name.includes('-' + questions + '-'), true)
   if (questions === 'more' || name.startsWith('guarded-')) {
     assert.equal(slots, await digest('../../public/slot-weights.js'))
-    assert.equal(planner, await digest('../../public/questions.js'))
+    // These captures are pinned to the compiler at 67792a0. Later
+    // experiments can stage both sort directions before the last adjective.
+    assert.equal(planner, oldPlanner)
   }
   const tasks = synthetic ? source.filter((t) => t.id.startsWith('ko-')) : source
   assert.deepEqual(
@@ -109,3 +114,101 @@ for (const name of sets) {
       }
   console.log(suite, JSON.stringify(stats))
 }
+
+// Recompute the earliest uninterrupted window from the timestamped browser
+// actions. Separately check the projections in the VM. The VM has no clock.
+function checkOrder(task, row, frames) {
+  let entry = null,
+    finished = null,
+    lost = 0,
+    last = -1
+  for (const [index, time, observed, wrote, ranked] of row.actions) {
+    assert.ok(index > last && time >= row.events[index][0] && time <= row.checked)
+    assert.ok((!ranked && !wrote) || observed)
+    last = index
+    if (entry != null && (!observed || wrote)) lost++
+    if (wrote || !observed) {
+      entry = observed ? time : null
+      finished = null
+    }
+    if (!ranked) finished = null
+    else finished ??= time
+    if (observed || index === frames.length - 1) {
+      const program = frames[index].specs[0]?.source
+      const check = observeVM(task, program && createMachine(program))
+      assert.equal(check.observed, observed, task.id + ' ' + index)
+      assert.equal(check.ranked, ranked, task.id + ' ' + index)
+    }
+  }
+  assert.equal(last, frames.length - 1)
+  assert.equal(row.entry ?? null, entry)
+  assert.equal(row.finished, finished)
+  assert.equal(row.lost, lost)
+  assert.equal(row.passed, finished != null)
+  assert.equal(row.source, frames.at(-1).specs[0]?.source ?? null)
+}
+
+// Holding recognition fixed shows when the right fields would have been
+// available in principle. No playback, painting or input time is included.
+function opportunity(task, row, frames) {
+  let at = null
+  for (const step of frames) {
+    const src = step.specs[0]?.source
+    const outcome = observeVM(task, src && createMachine(src))
+    if (!outcome.observed) at = null
+    else at ??= step.time
+  }
+  return at != null && at <= end(row)
+}
+
+const paired = []
+for (const before of [true, false]) {
+  const name = (before ? 'before-' : '') + voice.replace('challenge', 'order')
+  const raw = await input(data(name + '.json'))
+  const { suite, questions, slots, planner, logs } = JSON.parse(raw)
+  assert.equal(suite, name)
+  assert.equal(questions, 'order')
+  assert.equal(slots, await digest('../../public/slot-weights.js'))
+  assert.equal(planner, before ? oldPlanner : await digest('../../public/questions.js'))
+  const frozen = JSON.parse(await input(data(name + '-frames.json')))
+  assert.equal(frozen.input, hash(raw))
+  assert.deepEqual(
+    logs.map((r) => [r.id, r.speaker]),
+    order.map((r) => [r.id, r.speaker])
+  )
+  let archived = 0,
+    current = 0
+  for (const [i, r] of logs.entries()) {
+    const frames = replayFrames(r, i, frozen)
+    assert.ok(r.ended > 0 && r.duration > 0 && r.final === r.events.at(-1)[0])
+    assert.equal(frames.length, r.events.length)
+    checkOrder(order[i], r, frames)
+    if (opportunity(order[i], r, frames)) archived++
+    if (opportunity(order[i], r, timeline(r))) current++
+  }
+  const passed = logs.filter((r) => r.passed)
+  const event = (r) => r.events[r.actions.find(([, time]) => time === r.finished)[0]][0]
+  const lead = distribution(passed.map((r) => event(r) - end(r)))
+  const apply = distribution(passed.map((r) => r.finished - event(r)))
+  console.log(
+    name,
+    JSON.stringify({
+      entry: entries(logs),
+      rank: spoken(logs),
+      cafe: entries(logs.slice(0, 4)),
+      other: entries(logs.slice(4)),
+      opportunities: { archived, current },
+      rankEvent: lead,
+      afterEvent: apply,
+    })
+  )
+  paired.push(logs)
+}
+const diffs = []
+for (const [index, a] of paired[0].entries()) {
+  const b = paired[1][index]
+  assert.equal(a.duration, b.duration)
+  if (a.passed && b.passed && a.entry != null && b.entry != null)
+    diffs.push(entryTime(a) - entryTime(b))
+}
+console.log('entry gain on paired rank passes', JSON.stringify(distribution(diffs)))

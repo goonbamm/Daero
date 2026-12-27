@@ -54,6 +54,25 @@ The early guard coincided with fewer failed previews. Run-to-run recognition and
 - Six of the eight new Korean texts worked. In speech, 공정별 became 공정멸 and 슛 became 슈. Review recovered the first cue in its alternative transcript but the app kept an already executable, incorrect proposal. The strict field check also penalizes the missing consonant in 슛. A usable calculation can still have a misleading caption.
 - The local question path is bounded to 160 UTF-16 units, 100 tokens, 1–3 grouping fields, 1–3 statistics, 100 rows, and ranking by a single statistic. It cannot generally infer missing domain facts, new algorithms or a data source. Users must supply observations and choose consistent units. A default of 1 is labeled as an example and enters the history only if the user records it. Closing the page drops live entries.
 
+### Can a person do useful work before the last word?
+
+In Korean the adjective deciding the order often comes last. After “어느 구역의 평균 온도가” we already have the two fields and the operation. We can compute both extremes and accept observations, leaving order open. A later “가장 높을까” or “가장 낮을까” changes the projection. Data and undo history survive the change. If recognition stops at “가장” with enough evidence for both fields, the user sees both groups with an unresolved direction indicator. A full secondary hypothesis with the same fields and operations may supply a missing direction.
+
+We ran a separate [12-clip experiment](order.jsonl). The first four are the cafe example from the demo, synthesized by F1, M1, F4 and M4. Observing its delay motivated this change. The other eight questions were written after implementing the early-entry design. They all ask about a single average, with both high and low targets. They deliberately exercise this feature. The two versions heard identical WAV files in separate runs with live recognition. Their transcripts can differ.
+
+| Live version, 12 clips apiece | Three entries by end, preserved | Correct ranking by end | Correct ranking within 500 ms | Final rank pass | Median retained entry | Median passing rank |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Wait for direction](../results/questions/before-questions-order-zipformer-ko-review-early-refine.json) | 1 | 1 | 4 | 8 | +479 ms | +479 ms |
+| [Allow early entry](../results/questions/questions-order-zipformer-ko-review-early-refine.json) | 8 | 0 | 5 | 7 | −314 ms | +443 ms |
+
+The [probe](entry.js) records A 12, B 15 and A 20 as soon as the requested inputs exist. It checks for two groups, sample counts and means of 16 and 15. It watches for changed or dropped rows on each observed revision. The final deletion must flip the leader and undo must restore it. The **entry** clock counts an uninterrupted write with correct values even when the direction is unresolved. The **rank** clock separately requires the right leading name and value, first row and final deletion and undo. Showing both extremes cannot satisfy it. The test performs scripted actions after two frames. It does not estimate human typing time. Each median is conditional on meeting the corresponding test.
+
+- On the same seven clips with a correct final rank in both runs, entry was a median **695 ms earlier**. For the cafe question 0/4 became 3/4 by the end of speech. On the eight additional questions 1/8 became 5/8. On those seven revised rank passes, the recognition event supplying the surviving direction arrived a median 423 ms after speech. From the event to checking the ranking took a median 27 ms. These medians need not sum to the overall median.
+- In the second run one clip lost an early observation when recognition dropped the direction and the schema changed. Another confused 수확량 with 수박량, losing a previously correct rank. The final 실점 transcript stopped at 가장. We preserved its observations but scored the direction as a failure. Thus seven of the eight early entries also led to a correct final rank. Early work and correct completion are different outcomes.
+- On the first run's **fixed transcripts**, the earlier planner offered the expected fields by speech end on one clip. The revised planner would offer them on nine. The [report](report.js) checks the individual programs at the recorded hypothesis timestamps. This last comparison omits rendering, interaction time and state migration. It measures the opportunity for early entry. It is separate from the browser results.
+
+In the reader choose **기록 시작 시점**, **먼저 기록하기**, case **01** and **기록 시점**. Enter a cafe and a sample, press **기록**, then **최종 보기**. Your own row should still be present when the ranking appears. Moving backward resets edits.
+
 ## Reproduce
 
 Use Node 22+ and follow the [machine and dependency notes](../goals/README.md#reproduction). The archived traces and browser viewer need no model downloads.
@@ -67,7 +86,7 @@ npx playwright install chromium
 node tests/goal-study.js
 ```
 
-`npm run train` regenerates the four browser models. The [report](report.js) checks fingerprints of the latest question model and planner, matches each log to its corpus, checks frame and timeline consistency, runs the saved terminal programs in the VM and compares their outcomes with the recorded browser judgments. It verifies records without remeasuring latency. The reader contains 106 comparison runs alongside 216 earlier trials. Choose **그룹별 비교 질문** to inspect the new trials. Replay uses captured timestamps and planner states reconstructed at collection time. No audio or third-party weights are in the reader.
+`npm run train` regenerates the four browser models. The [report](report.js) checks fingerprints of the latest question model and planner, matches each log to its corpus, checks frame and timeline consistency, runs the saved terminal programs in the VM and compares their outcomes with the recorded browser judgments. It verifies records without remeasuring latency. The reader contains 106 comparison runs, 24 early-entry runs and 216 earlier trials. Choose **그룹별 비교 질문** to inspect the new trials. Replay uses captured timestamps and planner states reconstructed at collection time. No audio or third-party weights are in the reader.
 
 To collect live runs, set `CHROMIUM_PATH` for a system Chromium if needed. Use the [CPU model](../generation/README.md#collect-fresh-cpu-runs), [synthesis](../README.md#regenerate-the-synthetic-traces) and [speech setup](../goals/README.md#measure-synthetic-speech) from the earlier studies. Set `PYTHON` and `GENLET_PYTHON` to the recognition and model interpreters. Synthesis can run in a separate environment. Adjust the model paths. The local text runs need only Chromium and npm dependencies.
 
@@ -88,3 +107,26 @@ node research/goals/browser.js ko "$models/zip-stream" "$out/audio" "$models/fas
 ```
 
 These commands use the current code. The `--guarded` and `--retest` flags only label files, so use the matching revision to measure an older design. In a disposable checkout add `--write` to the browser driver to replace a corresponding record under [results](../results/questions). For speech, immediately run `node research/goals/freeze.js questions-more-zipformer-ko-review-early-refine` or supply the matching suite name without the extension to preserve the frames. The checked-in results use a warm CPU worker with the optional fixed instruction cache for the pilot and no generation worker on the browser trials.
+
+### Compare the two entry policies
+
+Generate the WAV files once. Run the previous version in a separate checkout with today's instrumentation copied in. Keep the recognition models, Python interpreter and generated audio at absolute paths. The following commands only print results unless you add `--write`. The `--before` flag only names an output and the checked-out code determines behavior.
+
+```sh
+root="$PWD"
+models="$(cd ../models && pwd)"
+out="$(mktemp -d)"
+python research/generation/speech.py --order --models "$models" --audio "$out/audio"
+git clone --quiet --local "$root" "$out/previous"
+git -C "$out/previous" checkout --quiet 67792a0acd9ecfb117673be496dbd0a81f6b628e
+cp research/questions/drive.js research/questions/entry.js research/questions/order.jsonl "$out/previous/research/questions/"
+cp research/goals/browser.js "$out/previous/research/goals/"
+(
+  cd "$out/previous"
+  npm ci
+  node research/goals/browser.js ko "$models/zip-stream" "$out/audio" "$models/faster-whisper-small" --zipformer --review="$models/zip-batch" --early --questions=order --before
+)
+node research/goals/browser.js ko "$models/zip-stream" "$out/audio" "$models/faster-whisper-small" --zipformer --review="$models/zip-batch" --early --questions=order
+```
+
+For new recordings, run `node research/goals/freeze.js before-questions-order-zipformer-ko-review-early-refine` in the previous checkout and `node research/goals/freeze.js questions-order-zipformer-ko-review-early-refine` in the new one, after the corresponding `--write` run. Keep the before and after JSON records and frame snapshots together to run the comparison. No test prompt, expected value or evaluation transcript is imported by the production planner.

@@ -15,9 +15,9 @@ const exclude =
 
 // Keep confident local features from different clauses. Scores are margins,
 // never presented as calibrated probabilities.
-function infer(text, evidence = text) {
+function infer(text, evidence = text, interim = false) {
   if (text === evidence) {
-    const analysis = question(text)
+    const analysis = question(text, interim)
     if (analysis) return analysis
   }
   if (weighted(text)) {
@@ -192,6 +192,10 @@ function infer(text, evidence = text) {
 }
 
 export function designGoal(request) {
+  return proposeGoal(request, false)
+}
+
+export function proposeGoal(request, interim) {
   if (typeof request !== 'string' || request.length > 320) return null
   const text = request.normalize().trim()
   if (
@@ -215,7 +219,7 @@ export function designGoal(request) {
     const literal = /버튼을?\s*누|누를 때|누르면|\b(?:press|toggle|push|click|pushing)\b/i.test(
       text
     )
-    let result = literal ? null : infer(text)
+    let result = literal ? null : infer(text, text, interim)
     if (!literal && !result?.lines?.length && /[가-힣]/.test(text)) {
       const normalized = stems(text)
       if (normalized !== text) result = infer(text, normalized)

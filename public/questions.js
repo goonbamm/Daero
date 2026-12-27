@@ -67,7 +67,7 @@ function fields(text, tokens, path) {
   return slots
 }
 
-function extract(text) {
+function extract(text, interim) {
   if (!link.test(text) || forbidden.test(text) || text.length > 160) return null
   const ko = /[가-힣]/.test(text)
   // Keep the whole utterance for the title and safety checks. Strip
@@ -100,7 +100,19 @@ function extract(text) {
   const high = cues.includes('desc') || /(?:제일|가장)\s*(?:많|높|큰|크|긴|길)|\bbest\b/i.test(text)
   const low = cues.includes('asc') || /(?:제일|가장)\s*(?:적|낮|작|짧)|\bworst\b/i.test(text)
   if (high && low) return null
-  const rank = high ? 'high' : low ? 'low' : null
+  // Korean often names both fields before revealing the sort direction.
+  // Only the common part of both answers is known. Require a completed
+  // measure and a comparison cue. A clipped final ending in a superlative
+  // can still show both extremes, without inventing which one was requested.
+  const openOrder = /(?:가장|제일)[.?!]?$/.test(text)
+  const completeField =
+    interim &&
+    /[이가은는]$/.test(text) &&
+    (cues.some((c) => operations.has(c)) ||
+      /(?:시간|기간|거리|비용|길이|점수|무게|가격)[이가은는]$/.test(text))
+  const pending =
+    ko && cues.includes('which') && values.length === 1 && (openOrder || completeField)
+  const rank = high ? 'high' : low ? 'low' : pending ? 'both' : null
   if (rank && values.length > 1) return null
   if (values.some((v) => /(?:해줘|해져|궁금|싶은|싶어)$/.test(v.label))) return null
   const group =
@@ -274,7 +286,26 @@ function compile({ ko, keys, values, rank, optional }) {
   line('let _groups = groupBy(_records,' + n + ')')
   line('let _stats = map(_groups,[' + expressions.join(',') + '])')
   let results = '_stats'
-  if (rank) {
+  if (rank === 'both') {
+    // Leave the write schema and action guards unchanged. A later direction
+    // is a projection of the same rows and can keep the entire undo history.
+    line('let _sorted = orderBy(_stats,' + axis + ',false)')
+    for (const [index, label] of [
+      ['0', '가장 낮은 그룹'],
+      ['-1', '가장 높은 그룹'],
+    ]) {
+      const match = 'it[' + axis + ']==_sorted[' + index + '][' + axis + ']'
+      line(
+        'show ' +
+          label +
+          ' = len(_sorted)>0 ? map(filter(_sorted,' +
+          match +
+          '),join(slice(it,0,' +
+          n +
+          ')," / ")) : "—"'
+      )
+    }
+  } else if (rank) {
     results = '_ranked'
     line('let _ranked = orderBy(_stats,' + axis + ',' + (rank === 'high') + ')')
     const ordered = rank === 'high' ? tr('가장 높은 값', 'Highest') : tr('가장 낮은 값', 'Lowest')
@@ -317,8 +348,8 @@ function compile({ ko, keys, values, rank, optional }) {
   return lines
 }
 
-export function question(text) {
-  const analysis = extract(text)
+export function question(text, interim = false) {
+  const analysis = extract(text, interim)
   if (!analysis) return null
   const { keys, values, rank } = analysis
   const labels = [

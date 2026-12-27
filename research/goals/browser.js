@@ -14,8 +14,8 @@ import { jsonl, hash } from '../generation/score.js'
 import { verifies, live } from './probe.js'
 const args = process.argv.slice(2)
 const questions = args.find((x) => x.startsWith('--questions='))?.slice(12)
-if (questions != null && !['pilot', 'challenge', 'more'].includes(questions))
-  throw Error('Expected --questions=pilot, --questions=challenge or --questions=more')
+if (questions != null && !['pilot', 'challenge', 'more', 'order'].includes(questions))
+  throw Error('Expected a question set (pilot, challenge, more, order)')
 const field = args.includes('--field') || !!questions
 const speakers = args.includes('--speakers')
 if (speakers && !field) throw Error('--speakers needs --field')
@@ -46,6 +46,7 @@ const suite =
   (speakers ? 'speakers-' : '') +
   (args.includes('--retest') ? 'retest-' : '') +
   (args.includes('--guarded') ? 'guarded-' : '') +
+  (args.includes('--before') ? 'before-' : '') +
   (questions ? 'questions-' + questions + '-' : field ? 'field-' : '') +
   (speech
     ? (zipformer ? 'zipformer' : 'vosk') +
@@ -55,8 +56,10 @@ const suite =
       (early ? '-early' : '') +
       (refine ? '-refine' : '')
     : 'text')
-if (speech && questions && (!['challenge', 'more'].includes(questions) || lang !== 'ko'))
-  throw Error('Question audio uses the Korean rows of challenge or more')
+if (speech && questions && (!['challenge', 'more', 'order'].includes(questions) || lang !== 'ko'))
+  throw Error('Question audio uses the Korean rows of challenge, more or order')
+if (questions === 'order' && (!speech || workerPath))
+  throw Error('Order probes use speech without a generation worker')
 if (speech && (!model || !audio || !['ko', 'en'].includes(lang)))
   throw Error('Expected language, model and synthetic WAV directory')
 const logs = []
@@ -113,6 +116,27 @@ function setup(goal) {
     if (epoch !== rev) return
     const app = document.querySelector('#surface .program')
     const at = now()
+    if (goal.speaker && goal.measures) {
+      const { observed, entered, ranked } = window.observeEntry(goal, app, final)
+      const completed = now()
+      log.actions ??= []
+      log.actions.push([epoch - 1, completed, observed, entered, ranked])
+      if (log.entry != null && (!observed || entered)) log.lost++
+      if (entered || !observed) {
+        log.entry = observed ? completed : null
+        log.finished = log.ready = null
+      }
+      if (!ranked) log.finished = log.ready = null
+      else if (log.finished == null) {
+        log.ready = at
+        log.finished = completed
+      }
+      if (final) {
+        log.passed = ranked
+        log.checked = completed
+      }
+      return
+    }
     const signature = () =>
       [
         ...app.querySelectorAll(
@@ -346,7 +370,11 @@ try {
   for (const [i, goal] of cases.entries()) {
     if (speech && (!field || questions) && !goal.id.startsWith(lang + '-')) continue
     const pair = speakers ? ['F4', 'M4'] : ['F1', 'M1']
-    for (const speaker of speech ? (field ? [pair[i % 2]] : ['F2', 'M2']) : [null]) {
+    for (const speaker of speech
+      ? field
+        ? [goal.speaker ?? pair[i % 2]]
+        : ['F2', 'M2']
+      : [null]) {
       capture = undefined
       const row = await trial(goal, speaker, origin)
       if (worker) {
@@ -358,6 +386,13 @@ try {
         speaker ?? '',
         row.passed ? Math.round(row.finished - (row.ended ?? 0)) + 'ms' : 'miss',
         row.lost,
+        ...(questions === 'order'
+          ? [
+              row.entry == null
+                ? 'no entry'
+                : Math.round(row.entry - Math.min(row.ended, row.duration)) + 'ms entry',
+            ]
+          : []),
         row.events.at(-1)?.[1]
       )
       logs.push({ id: goal.id, speaker, ...row, capture })

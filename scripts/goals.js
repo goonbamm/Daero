@@ -7,6 +7,8 @@ import { replayFrames } from '../research/goals/timeline.js'
 import { contract } from '../research/goals/contract.js'
 import {
   spoken,
+  entries,
+  entryTime,
   interactive,
   stage,
   relative,
@@ -105,6 +107,8 @@ const questionSets = [
   ['guarded-questions-challenge-zipformer-ko-review-early-refine', '음성 · 표시 조정'],
   ['questions-more-text', '새 텍스트 16개'],
   ['questions-more-zipformer-ko-review-early-refine', '새 음성 8건'],
+  ['before-questions-order-zipformer-ko-review-early-refine', '정렬 방향을 기다림'],
+  ['questions-order-zipformer-ko-review-early-refine', '먼저 기록하기'],
 ]
 for (const [suite, name] of questionSets) {
   const root = 'research/results/questions/' + suite
@@ -120,13 +124,15 @@ for (const [suite, name] of questionSets) {
         within250: passes.filter((r) => r.finished <= 250).length,
         verified: distribution(passes.map((r) => r.finished)),
       }
+  if (questions === 'order') summary.entries = entries(logs)
   const cases = logs.map((row, i) => {
     const { id, passed, finished, source } = row
-    const task = tasks.find((t) => t.id === id)
+    const task = tasks.find((t) => t.id === id && (!t.speaker || t.speaker === row.speaker))
     const info = { id, passed, finished, request: task.request, contract: contract(task) }
     if (!synthetic) return { ...info, stage: source ? 'local' : 'other', source, first: row.ready }
     return {
       ...info,
+      ...(questions === 'order' ? { entry: row.entry ?? null, entered: entryTime(row) } : {}),
       speaker: row.speaker,
       frames: replayFrames(row, i, frozen),
       end: end(row),

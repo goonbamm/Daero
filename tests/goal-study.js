@@ -19,14 +19,14 @@ try {
   const sets = await page.evaluate(() => JSON.parse(document.querySelector('#data').textContent))
   assert.deepEqual(
     sets.map((s) => s.cases.length),
-    [24, 16, 16, 16, 16, 20, 24, 24, 20, 20, 20, 12, 20, 20, 10, 10, 10, 16, 8]
+    [24, 16, 16, 16, 16, 20, 24, 24, 20, 20, 20, 12, 20, 20, 10, 10, 10, 16, 8, 12, 12]
   )
   async function chooseSet(i) {
     const button = page.locator('#sets button').nth(i)
     if (!(await button.isVisible()))
       await page
         .locator('#families button')
-        .nth(sets[i].questions ? 2 : sets[i].speech ? 0 : 1)
+        .nth(sets[i].questions === 'order' ? 3 : sets[i].questions ? 2 : sets[i].speech ? 0 : 1)
         .click()
     await button.click()
   }
@@ -105,6 +105,21 @@ try {
   assert.equal(await page.locator('#request').textContent(), sets[8].cases[12].request)
   await page.click('#compare')
   assert.equal(await page.locator('#sets button').nth(9).getAttribute('aria-pressed'), 'true')
+  await chooseSet(20)
+  const beforeRank = sets[20].cases.findIndex(
+    (v) => v.passed && v.entry < v.finished && v.entry != null
+  )
+  assert.ok(beforeRank >= 0)
+  await page.locator('#cases button').nth(beforeRank).click()
+  await page.click('#entry')
+  assert.match(await page.textContent('#badge'), /기록 가능/)
+  await page.locator('#view input').nth(0).fill('First')
+  await page.locator('#view input').nth(1).fill('24')
+  await page.locator('#view .pg-actions button').first().click()
+  await page.click('#final')
+  assert.match(await page.locator('#view table').textContent(), /First.*24/)
+  await page.click('#compare')
+  assert.equal(await page.locator('#sets button').nth(19).getAttribute('aria-pressed'), 'true')
   for (const width of [320, 390, 768, 890, 1366]) {
     await page.setViewportSize({ width, height: 870 })
     for (const i of sets.keys()) {

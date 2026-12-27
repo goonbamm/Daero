@@ -3,7 +3,7 @@ import { icon } from '../../public/icons.js'
 import { markProposal } from '../../public/schema.js'
 const $ = (id) => document.getElementById(id)
 const sets = JSON.parse($('data').textContent)
-const category = (g) => (g.questions ? 2 : g.speech ? 0 : 1)
+const category = (g) => (g.questions === 'order' ? 3 : g.questions ? 2 : g.speech ? 0 : 1)
 const duration = (ms) =>
   ms == null ? '—' : ms < 1000 ? Number(ms.toFixed(1)) + 'ms' : (ms / 1000).toFixed(2) + '초'
 const delta = (n) =>
@@ -72,7 +72,8 @@ function paint(ms) {
   const specs = frame?.specs ?? []
   if (verified || final) {
     status(trial.passed ? '동작 검사 통과' : '미통과', trial.passed ? '' : 'bad')
-  } else
+  } else if (trial.entry != null && ms >= trial.entry) status('기록 가능 · 순위 확인 중', 'wait')
+  else
     status(
       ms >= trial.done
         ? '검사 중'
@@ -131,7 +132,13 @@ function select(index) {
     compare.textContent =
       match.name +
       ' 보기 · ' +
-      (match.speech ? delta(v.lead) : v.passed ? duration(v.finished) : '미통과') +
+      (match.questions === 'order'
+        ? '기록 ' + delta(v.entered)
+        : match.speech
+          ? delta(v.lead)
+          : v.passed
+            ? duration(v.finished)
+            : '미통과') +
       ' ↗'
     compare.onclick = () => {
       choose(sets.indexOf(match), index)
@@ -139,14 +146,20 @@ function select(index) {
     }
   }
   $('player').hidden = !group.speech
+  $('entry').hidden = trial.entry == null
   $('decoded').hidden = !trial.raw
   $('raw').textContent = trial.raw ?? ''
   const stats = group.speech
     ? [
-        ['말끝 기준 동작 확인', delta(lead)],
+        ...(group.questions === 'order'
+          ? [
+              ['세 건 기록 완료', delta(trial.entered)],
+              ['요청한 순위 확인', delta(lead)],
+            ]
+          : [['말끝 기준 동작 확인', delta(lead)]]),
         ['인식 확정 시점', delta(trial.asrEnd - trial.end)],
         ...(trial.model ? [['서버 모델 대기', duration(trial.final - trial.asrEnd)]] : []),
-        ['중간 동작 검사 실패', trial.wrong + '회'],
+        ...(group.questions === 'order' ? [] : [['중간 동작 검사 실패', trial.wrong + '회']]),
         ['조작 상태가 바뀐 횟수', trial.lost + '회'],
       ]
     : [
@@ -171,6 +184,9 @@ function select(index) {
     end.append(node('span', '말끝'))
     $('ticks').replaceChildren(...marks, end)
     $('outcome').textContent =
+      (trial.entered != null
+        ? '말끝 ' + delta(trial.entered) + '에 기록한 세 건이 끝까지 유지됐습니다. '
+        : '') +
       (passed
         ? '말끝 ' + delta(lead) + '에 동작 확인을 마쳤습니다.'
         : '최종 결과가 동작 검사를 통과하지 못했습니다. 요청과 인식 문장을 비교해 보세요.') +
@@ -206,27 +222,34 @@ function choose(index, selected = 0) {
     b.hidden = category(sets[i]) !== family
   }
   $('sets').dataset.count = sets.filter((g) => category(g) === family).length
-  const metrics = [
-    ['동작 검사 통과', s.passed + ' / ' + s.n],
-    ...(speech
-      ? [
-          ['말끝까지 통과', s.byEnd + ' / ' + s.n],
-          ['말끝 0.5초 내 누적', s.within500 + ' / ' + s.n],
-          ['통과 시점 중앙값', delta(s.verified.p50)],
-        ]
-      : [
-          ['0.25초 내 통과', s.within250 + ' / ' + s.n],
-          ...(group.questions
-            ? [
-                ['통과 시간 중앙값', duration(s.verified.p50)],
-                ['통과 시간 95백분위', duration(s.verified.p95)],
-              ]
-            : [
-                ['생성 종료 중앙값', duration(s.done.p50)],
-                ['생성 종료 95백분위', duration(s.done.p95)],
-              ]),
-        ]),
-  ]
+  const metrics = s.entries
+    ? [
+        ['말끝까지 세 건 기록', s.entries.byEnd + ' / ' + s.n],
+        ['말끝까지 순위 확인', s.byEnd + ' / ' + s.n],
+        ['최종 순위 통과', s.passed + ' / ' + s.n],
+        ['기록 시점 중앙값', delta(s.entries.when.p50)],
+      ]
+    : [
+        ['동작 검사 통과', s.passed + ' / ' + s.n],
+        ...(speech
+          ? [
+              ['말끝까지 통과', s.byEnd + ' / ' + s.n],
+              ['말끝 0.5초 내 누적', s.within500 + ' / ' + s.n],
+              ['통과 시점 중앙값', delta(s.verified.p50)],
+            ]
+          : [
+              ['0.25초 내 통과', s.within250 + ' / ' + s.n],
+              ...(group.questions
+                ? [
+                    ['통과 시간 중앙값', duration(s.verified.p50)],
+                    ['통과 시간 95백분위', duration(s.verified.p95)],
+                  ]
+                : [
+                    ['생성 종료 중앙값', duration(s.done.p50)],
+                    ['생성 종료 95백분위', duration(s.done.p95)],
+                  ]),
+            ]),
+      ]
   $('summary').replaceChildren(
     ...metrics.map(([k, v]) => {
       const stat = node('div', '', 'stat')
@@ -251,6 +274,12 @@ function choose(index, selected = 0) {
       return b
     })
   )
+  if (s.entries) {
+    $('method').textContent =
+      '처음 4건은 카페 질문을 합성 화자 네 명이 읽었고 다음 8건은 새 질문입니다. 같은 음성 12건으로 두 버전을 재생했습니다. 먼저 기록하기에서는 정렬 방향이 들리기 전에 높은 쪽과 낮은 쪽을 함께 보여 줍니다. 세 건을 입력해 표가 끝까지 맞는지 확인한 시각과 요청한 방향으로 순위가 맞은 시각을 따로 쟀습니다. 기록 시점 중앙값은 세 건이 유지된 경우만 포함합니다. 여기서는 앱을 직접 조작할 수 있도록 빈 표로 엽니다.'
+    select(selected)
+    return
+  }
   if (group.questions) {
     $('method').textContent =
       (group.questions === 'pilot'
@@ -313,7 +342,7 @@ function choose(index, selected = 0) {
   select(selected)
 }
 $('families').replaceChildren(
-  ...['목적만 말하기', '생성 속도 비교', '그룹별 비교 질문'].map((name, family) =>
+  ...['목적만 말하기', '생성 속도 비교', '그룹별 비교 질문', '기록 시작 시점'].map((name, family) =>
     button(name, false, () => choose(sets.findIndex((s) => category(s) === family)))
   )
 )
@@ -334,6 +363,7 @@ $('play').onclick = () => {
   frameId = requestAnimationFrame(play)
 }
 $('end').onclick = () => go(Math.min(trial.end, trial.final))
+$('entry').onclick = () => go(trial.entry)
 $('final').onclick = () => go(trial.final)
 range.oninput = () => go(range.valueAsNumber)
 choose(0)

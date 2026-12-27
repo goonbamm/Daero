@@ -33,7 +33,7 @@ Use `plan` for normal dispatch, including recipes, the original tools and explic
 
 A renderer or machine can receive `{sameTurn:true}` in the optional last argument of `render(specs, committed, options)` or `machine.fork(source, options)`. Set this only for revisions of the same provisional proposal. It permits a new title and additional numeric fields when existing declarations and event schemas are compatible. Changed proposed defaults, incompatible inputs or schema changes may reset state. Use `mount` to manage this automatically. Never share one renderer across users. See [methods and limits](../research/goals/README.md).
 
-Pass `{sameTurn:true, turn:snapshot}` to a custom renderer on revisions, including the final revision. A fresh turn needs a unique `id`. Always send cancellation and commit events. This lets the renderer recover up to four edited drafts if an identical program body briefly disappears during one utterance. `mount` already sends these events.
+Pass `{sameTurn:true, turn:snapshot}` to a custom renderer on revisions, including the final revision. A fresh turn needs a unique `id`. Always send cancellation and commit events. This lets the renderer recover up to four edited drafts if an identical program body briefly disappears during one utterance. For generated comparisons, changing the sort direction keeps the same draft. `mount` already sends these events.
 
 ### Infer the fields from a question
 
@@ -52,6 +52,27 @@ console.log(table.headers, table.value) // B, 1, 15 then A, 2, 16
 ```
 
 Use `view` to discover field names, types and action IDs for arbitrary input. The table is a [program view](program.md#from-a-question-to-a-table). Names come from the question. A different phrasing can produce other fields or no proposal. Empty records are normal until a user supplies observations.
+
+### Start entering data during a question
+
+A Korean ranking question can name its fields before its direction is known. The guarded preview can display both extremes. Once a later adjective supplies the order, the observation schema is unchanged. Use the session's full replacement hypotheses and the same mounted renderer for the whole turn.
+
+```js
+import { createMachine, createSession } from 'realtime-genapp'
+
+const pending = createSession().begin()
+const start = '어느 구역의 평균 온도가'
+const first = pending.preview(start)
+const m = createMachine(first.design.source)
+m.set('구역', 'A')
+m.set('온도', 18)
+m.press('기록')
+const final = pending.commit(start + ' 가장 높을까?')
+const ranked = m.fork(final.design.source, { sameTurn:true })
+console.log(ranked.view.find(v => v.kind === 'table').value) // [['A',1,18]]
+```
+
+An incomplete app can disappear on a correction. Check `phase` and `design` in a free-form session. A recognizer can also stop at “가장” or “제일”. When the fields are clear, the app can keep both results visible. The user interface marks the missing direction. A partial result never licenses an external action.
 
 ## Generate behavior
 

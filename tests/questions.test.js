@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createMachine, designGoal, isProgram, plan } from '../public/index.js'
+import { createMachine, createSession, designGoal, isProgram, plan } from '../public/index.js'
 import { question, questionReady } from '../public/questions.js'
 import { fieldNames, preferReview } from '../public/question-review.js'
 import { jsonl } from '../research/generation/score.js'
@@ -8,6 +8,43 @@ import { verify, fromVM } from '../research/questions/probe.js'
 
 const table = (m) => m.view.find((v) => v.kind === 'table')
 const open = (s) => createMachine(plan(s)[0].source)
+
+test('a directional question can collect data before its last adjective', () => {
+  const turn = createSession().begin()
+  const prefix = '어느 구역의 평균 온도가'
+  const p = turn.preview(prefix)
+  assert.equal(p.phase, 'preview')
+  assert.equal(p.design.features.at(-1), 'both')
+  const m = createMachine(p.design.source)
+  const leaders = (m) => m.view.filter((v) => v.kind === 'show').map((v) => v.value)
+  for (const [k, n] of [
+    ['A', 12],
+    ['B', 15],
+    ['A', 20],
+  ]) {
+    m.set('구역', k)
+    m.set('온도', n)
+    m.press('기록')
+  }
+  assert.deepEqual(leaders(m), [['B'], ['A']])
+  const clipped = designGoal(prefix + ' 가장')
+  assert.deepEqual(leaders(m.fork(clipped.source, { sameTurn: true })), [['B'], ['A']])
+  for (const [ending, key, mean] of [
+    [' 높을까?', 'A', 16],
+    [' 낮을까?', 'B', 15],
+  ]) {
+    const q = turn.preview(prefix + ' 가장' + ending).design
+    assert.equal(preferReview(clipped, q, new Set()), true)
+    const final = m.fork(q.source, { sameTurn: true })
+    assert.deepEqual(leaders(final), [[key], mean])
+    assert.equal(final.undo(), true)
+    assert.equal(table(final).value.find((r) => r[0] === 'A')[2], 12)
+  }
+  const other = designGoal('어느 구역의 평균 습도가 가장 낮을까?')
+  assert.equal(preferReview(clipped, other, new Set()), false)
+  assert.equal(turn.preview('어느 구역의 평균 온도').phase, 'waiting')
+  assert.equal(designGoal(prefix)?.features.includes('both') ?? false, false)
+})
 
 test('table column invariants include later actions and roll back atomically', () => {
   const pg = 'app Columns\nstate xs = [["A",1]]\ntable Ratings = ["Lab","Count"], xs'

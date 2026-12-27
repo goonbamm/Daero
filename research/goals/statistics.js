@@ -55,3 +55,20 @@ export function spoken(rows) {
     reviews: rows.filter((r) => r.review?.[3]).length,
   }
 }
+
+// Measure a retained write independently of the requested sort. Both
+// extremes may be visible while the speaker is deciding what to ask.
+export function entryTime(row) {
+  return row.entry == null ? null : fixed(row.entry - end(row))
+}
+export function entries(rows) {
+  const accepted = rows.filter((r) => Number.isFinite(r.entry))
+  return {
+    n: rows.length,
+    kept: accepted.length,
+    byEnd: accepted.filter((r) => entryTime(r) <= 0).length,
+    byEndAndPassed: accepted.filter((r) => r.passed && entryTime(r) <= 0).length,
+    within500: accepted.filter((r) => entryTime(r) <= 500).length,
+    when: distribution(accepted.map(entryTime)),
+  }
+}

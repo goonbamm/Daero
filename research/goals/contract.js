@@ -46,6 +46,16 @@ const calculations = {
 
 export function contract(sample) {
   if (sample.measures) {
+    if (sample.speaker)
+      return (
+        '‘' +
+        sample.keys[0] +
+        '’, ‘' +
+        sample.measures[0][1] +
+        '’ 두 항목에 A 12, B 15, A 20을 기록합니다. 평균 A 16, B 15가 유지되는지, ' +
+        (sample.rank === 'low' ? 'B가 낮은 값' : 'A가 높은 값') +
+        '으로 첫 행에 오는지 봅니다. 마지막 기록을 지웠을 때 선두가 바뀌고 실행 취소하면 돌아와야 합니다.'
+      )
     const labels = {
       net: '합계(매출에서 재료비 차감)',
       sum: '합계',

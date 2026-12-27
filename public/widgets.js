@@ -459,8 +459,17 @@ export function createRenderer(surface, { language } = {}) {
     recipient.setTotal(source.sums.get(recipient.spec.amount.sum))
   }
   // A hypothesis can disappear between two matching revisions. Within that
-  // one turn, remember at most four exact program bodies that the user has
-  // actually edited. Never transfer a row to a different data model.
+  // one turn, remember up to four edited drafts. For generated comparisons
+  // the two projections of the exact same observations share one draft.
+  // A change in the key, data, action or aggregation must never share it.
+  function draftKey(program, proposal) {
+    const body = program.source.slice(program.source.indexOf('\n'))
+    if (!proposal.features?.includes('groupBy')) return body
+    return body
+      .split('\n')
+      .filter((s) => !/^(?:let _(?:ranked|sorted) |show |table )/.test(s))
+      .join('\n')
+  }
   const branches = new Map()
   let activeTurn
   function render(specs, committed = specs, { sameTurn = false, turn } = {}) {
@@ -522,7 +531,7 @@ export function createRenderer(surface, { language } = {}) {
         w = null
       const branch =
         t === 'program' && turn && proposalFor(specs) && key !== lastCommittedProgram
-          ? spec.source.slice(spec.source.indexOf('\n'))
+          ? draftKey(spec, proposalFor(specs))
           : null
       const resume = branch && branches.get(branch)
       if (resume && resume !== w?.machine) w = null

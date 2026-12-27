@@ -121,6 +121,36 @@ try {
   assert.equal(await count(), 0)
   assert.equal(await page.locator('#surface').getByLabel('동네', { exact: true }).inputValue(), '')
   assert.ok(!(await page.textContent('#surface')).includes('다른 기록'))
+  for (const [key, ending, expected] of [
+    ['구역', '높을까?', 'A'],
+    ['방', '낮을까?', 'B'],
+  ]) {
+    const start = '어느 ' + key + '의 평균 온도가'
+    await page.click('#mic')
+    await page.evaluate((q) => mic.say(q), start)
+    const panel = page.locator('#surface')
+    for (const [name, n] of [
+      ['A', 12],
+      ['B', 15],
+      ['A', 20],
+    ]) {
+      await panel.getByLabel(key, { exact: true }).fill(name)
+      await panel.getByLabel('온도', { exact: true }).fill(String(n))
+      await panel.locator('.pg-actions button').first().click()
+    }
+    assert.deepEqual(await panel.locator('output').allTextContents(), ['B', 'A'])
+    await page.evaluate((q) => mic.say(q), start + ' 가장 낮을까')
+    await panel.getByLabel('온도', { exact: true }).fill('29')
+    await page.evaluate((q) => mic.say(q), start + ' 가장')
+    assert.equal(await panel.getByLabel('온도', { exact: true }).inputValue(), '29')
+    await panel.locator('.pg-back').first().click()
+    assert.equal(await panel.getByLabel('온도', { exact: true }).inputValue(), '20')
+    await page.evaluate((q) => mic.say(q, true), start + ' 가장 ' + ending)
+    assert.equal(await count(), 3)
+    assert.equal(await panel.locator('output').first().textContent(), expected)
+    await panel.locator('.pg-back').first().click()
+    assert.equal(await count(), 2)
+  }
   assert.deepEqual(errors, [])
   console.log('Verified the live speech timing panel for early, model and silent turns')
 } finally {

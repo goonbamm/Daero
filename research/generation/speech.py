@@ -16,10 +16,14 @@ def main():
     parser.add_argument("--audio", type=Path)
     parser.add_argument("--wishes", action="store_true", help="speak the goal-only corpus")
     parser.add_argument("--more", action="store_true", help="use the later set with --questions")
+    parser.add_argument("--order", action="store_true", help="compare entry and ranking time")
     parser.add_argument("--questions", action="store_true", help="new grouped questions in Korean")
     parser.add_argument("--field", action="store_true", help="new Korean goals, alternate F1/M1")
     parser.add_argument("--speakers", action="store_true", help="same field goals, alternate F4/M4")
     args = parser.parse_args()
+    if args.order and (not args.audio or any((args.field, args.wishes, args.speakers,
+                                              args.more, args.questions))):
+        parser.error("--order is a separate experiment and needs --audio")
     if args.speakers and not (args.field or args.questions):
         parser.error("--speakers needs --field or --questions")
     if args.more and not args.questions:
@@ -33,17 +37,24 @@ def main():
     tts = TTS(model="supertonic-2", model_dir=args.models / "supertonic-2",
               auto_download=False, intra_op_num_threads=1)
     prompts = [json.loads(s) for s in (HERE / "speech.jsonl").read_text().splitlines()]
-    if args.field or args.questions:
+    if args.field or args.questions or args.order:
         if not args.audio or args.wishes:
             parser.error("This run needs --audio and is separate from --wishes")
-        corpus = ("questions", "more.jsonl" if args.more else "challenge.jsonl") if args.questions else ("goals", "field.jsonl")
+        if args.order:
+            corpus = ("questions", "order.jsonl")
+        elif args.questions:
+            corpus = ("questions", "more.jsonl" if args.more else "challenge.jsonl")
+        else:
+            corpus = ("goals", "field.jsonl")
         rows = HERE.parent.joinpath(*corpus).read_text().splitlines()
         for i, row in enumerate(map(json.loads, rows)):
             if args.questions and not row["id"].startswith("ko-"):
                 continue
             voice = (("F4", "M4") if args.speakers else ("F1", "M1"))[i % 2]
+            if args.order:
+                voice = row["speaker"]
             pcm = synthesize(tts, dict(text=row["request"], lang="ko"),
-                             tts.get_voice_style(voice), 10891 + i)
+                             tts.get_voice_style(voice), row["seed"] if args.order else 10891 + i)
             uid = row["id"] + "-" + voice
             with wave.open(str(args.audio / (uid + ".wav")), "wb") as out:
                 out.setparams((1, 2, RATE, 0, "NONE", ""))

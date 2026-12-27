@@ -187,6 +187,9 @@
       .switches[data-count='5'] button {
         grid-column: span 6;
       }
+      .switches[data-count='2'] button {
+        grid-column: span 15;
+      }
       .switches[data-count='8'] {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
@@ -402,6 +405,10 @@
     .control {
       gap: 8px;
     }
+    .control:has(#entry:not([hidden])) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
     .control button {
       color: var(--sub);
       border: 1px solid var(--edge);
@@ -559,6 +566,16 @@
         font-size: 13px;
       }
     }
+    @media (max-width: 600px) {
+      .families {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 10px;
+      }
+      .families button {
+        font-size: 14px;
+      }
+    }
     @media (max-width: 480px) {
       nav {
         gap: 10px;
@@ -640,6 +657,7 @@
             </div>
             <div class="control">
               <button id="play">재생</button>
+              <button id="entry" hidden>기록 시점</button>
               <button id="end">말끝 보기</button>
               <button id="final">최종 보기</button>
             </div>

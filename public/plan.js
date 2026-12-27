@@ -1,5 +1,5 @@
 import { synthesize } from './synthesis.js'
-import { designGoal } from './goals.js'
+import { proposeGoal } from './goals.js'
 import { questionReady } from './questions.js'
 import { weighted } from './records.js'
 import { valid, markProposal, proposalFor } from './schema.js'
@@ -259,7 +259,7 @@ export function plan(input, previous = [], recipes = presets, interim = false) {
     !recipes.has(normalizeAlias(input)) &&
     /별|마다|어느|어떤|\b(?:by|per|which|each)\b/i.test(input)
   ) {
-    const comparison = designGoal(input)
+    const comparison = proposeGoal(input, interim)
     if (comparison?.features.includes('groupBy'))
       return markProposal([{ type: 'program', source: comparison.source }], comparison)
   }
@@ -282,7 +282,7 @@ export function plan(input, previous = [], recipes = presets, interim = false) {
     !recipes.has(normalizeAlias(input)) &&
     weighted(input)
   if (known && !implicitCount && !combinedBill && !weightedSplit) return known
-  const inferred = designGoal(input)
+  const inferred = proposeGoal(input, interim)
   if (weightedSplit && !inferred?.features.includes('weighted')) return null
   if (
     combinedBill &&
