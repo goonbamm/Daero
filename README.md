@@ -58,6 +58,19 @@ All 21 structures in the replication's 23 successful programs were also present 
 <details>
 <summary>Earlier v0.6 results, reading-group video, savings and cafe examples</summary>
 
+### When the model designs the app
+
+An optional selector tries a one-line design for likely formulas and observations. It sends other requests directly to the full generator. We [measured both approaches](research/purpose/WORKER.md) on a warm local CPU. Each entry shows **behavioral passes and median response time** over all requests, including retries and errors.
+
+| Model and workload | Full generation | Adaptive | Adaptive passes by 2 s |
+| --- | ---: | ---: | ---: |
+| Qwen3 4B · original 20 | 13 · 10.90 s | 13 · 12.38 s | 0 |
+| Qwen3 4B · additional 8 | 1 · 9.85 s | 5 · 3.59 s | 0 |
+| Qwen3.5 0.8B · original 20 | 0 · 3.04 s | 0 · 2.71 s | 0 |
+| Qwen3.5 0.8B · additional 8 | 0 · 2.64 s | 2 · 0.88 s | 2 |
+
+The clock excludes speech recognition and rendering. Earlier failures on the eight goals informed the design. Compare times within each row. The historical 41.34-second experiment used different settings. Try [the optional worker](research/purpose/DECODER.md#reproduction) with `GENLET_OUTLINE=adaptive`.
+
 ### v0.6 · A working interaction by 250 ms after speech
 
 Chromium received real-time synthetic Korean speech. Automated edits had to work by the deadline and survive final recognition.

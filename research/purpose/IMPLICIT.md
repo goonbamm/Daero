@@ -46,3 +46,9 @@ The [selector](../../decode-policy.js) sees only a normalized request. It sends 
 We designed the selector after reading these development results. It initially sends three of the 20 requests and all eight additional ones to the shorter route. The selection is fallible. The inline reports include a **retrospective calculation** that picks a stored arm for each request. This estimate has no new model invocation or timing. It ignores the selector and its cache behavior.
 
 For a separate measured check, freeze the implementation and run full generation and the adaptive selector as a pair, with identical prompts and order to the earlier experiments. Use the original 20 and the eight additional prompts, keep every error and include all fallbacks. Publish the measured runs separately from the offline replay. Never count these developer-visible examples as a test of unseen speech. Set `GENLET_OUTLINE=adaptive` to enable this experiment on your own GGUF server. See [reproduction](DECODER.md#reproduction).
+
+## Measured selection
+
+The [4B worker](ADAPTIVE4.md) solved the same 13 of the original 20 requests in both arms. Two of its three short attempts caused retries. Across all 20 the median rose from 10.90 to 12.38 seconds. On the additional eight the selector tried the short form for every request. It solved five in total, with a median across all eight of 3.59 seconds. None passed within two seconds.
+
+The [0.8B worker](ADAPTIVE08.md) solved two of the eight goals within two seconds and none of the original 20. The short format can deliver an answer quickly but cannot guarantee the chosen operation or field names. We kept the selector off by default. See [all five comparisons](WORKER.md) and run `npm run report:worker` to replay them.
