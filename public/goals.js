@@ -7,6 +7,9 @@ import { measure } from './measures.js'
 import { unitFacts } from './units.js'
 import { question } from './questions.js'
 import { isProgram } from './program.js'
+import { inferBatches } from './batches.js'
+import { inferDurations } from './durations.js'
+import { inferMoney } from './money.js'
 import { inferGeometry } from './geometry.js'
 import { inferActivity } from './activity.js'
 import { inferMotion } from './motion.js'
@@ -33,7 +36,13 @@ function infer(text, evidence = text, interim = false) {
       const activity = inferActivity(text)
       if (activity) return activity
       const solution =
-        inferGeometry(text) ?? inferMotion(text) ?? inferIntensity(text) ?? inferArithmetic(text)
+        inferGeometry(text) ??
+        inferMotion(text) ??
+        inferIntensity(text) ??
+        inferMoney(text) ??
+        inferDurations(text) ??
+        inferArithmetic(text) ??
+        inferBatches(text)
       if (solution)
         return {
           ...solution,
@@ -232,8 +241,9 @@ function anticipate(text) {
   if (!/[가-힣]/.test(text) || /아니|말고|취소|비교|모두|삭제|바꿔/.test(text)) return null
   const s = text.replace(/[\s,.!?。]/g, '')
   const candidates = []
-  if (/(?:사|살|구입하|구매하)려고.+원[을이은]?$/.test(s) && quantities(text).length === 1)
-    candidates.push([text + ' 모으다', 'target'])
+  const purchase = /(?:사|살|구입하|구매하)려고.+원[을이은]?(?:모|저|저축|마련)?$/.test(s)
+  if (purchase && quantities(text).length === 1)
+    candidates.push([text.replace(/(?:모|저축?|마련)\s*$/, '') + ' 모으다', 'target'])
   // The recognizer can split a necessary quantity ("팔아야") into a
   // question ending ("팔아요."). Keep a candidate up to the next clause.
   if (
@@ -255,15 +265,19 @@ function anticipate(text) {
   // as evidence to drop actual measurements, e.g. an additional dimension.
   const head = text.match(/^(.*(?:빼면|뺀뒤|제외하면))\s*\d+월(?:\s|$)/)
   if (head) candidates.push([head[1], 'geometry:difference'])
-  for (const [draft, key] of candidates) {
+  const viable = []
+  for (const [draft, key] of candidates.slice(0, 3)) {
     const trial = infer(draft, draft, true)
     if (
       trial?.lines &&
       ([...trial.options.flags].some((f) => f.startsWith(key)) || trial.options.equations.has(key))
     )
-      return trial
+      viable.push(trial)
   }
-  return null
+  // Conflicting intents are unsafe to preview unless they converge on
+  // the same executable app. Stop speculating on the first conflict.
+  if (viable.length > 1 && new Set(viable.map((x) => x.lines.join('\n'))).size > 1) return null
+  return viable[0] ?? null
 }
 
 export function proposeGoal(request, interim) {

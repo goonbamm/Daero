@@ -296,14 +296,28 @@ function pace(s) {
 function comparison(s) {
   if (/기록|어느|매일|가장|누가|가격차|세금|퍼센트포인트/.test(s)) return null
   const difference = /증가율|증감률|변화율|성장률|감소율|몇퍼센트(?:늘|줄|오르|증가|감소)/.test(s)
-  const share = /비율|차지|몇퍼센트|퍼센트인지/.test(s)
+  const share =
+    /비율|차지|몇퍼센트|퍼센트인지|참석률|출석률|정답률|불량률|합격률|성공률|점유율/.test(s)
   if (!difference && !share) return null
-  const { input, fraction, show } = calculation('ratio')
+  const { input, fraction, show, guards } = calculation('ratio')
   if (difference) {
-    const label = /매출/.test(s) ? '매출액' : /가격/.test(s) ? '가격' : '값'
-    const before = input('이전_' + label, 100, '>0')
-    const now = input('현재_' + label, 120)
-    const down = /감소율|줄었/.test(s)
+    const label = /매출/.test(s)
+      ? '매출액'
+      : /가격/.test(s)
+        ? '가격'
+        : /무게|중량|질량|체중/.test(s)
+          ? '무게_' + (/킬로|키로|체중/.test(s) ? 'kg' : 'g')
+          : /수량|개수|재고/.test(s)
+            ? '수량'
+            : /시간/.test(s)
+              ? '시간_분'
+              : /인구|인원|회원수/.test(s)
+                ? '인원_명'
+                : '값'
+    const initial = /처음|시작|무게|질량|중량/.test(s)
+    const before = input((initial ? '처음_' : '이전_') + label, 100, '>0')
+    const now = input((initial ? '최종_' : '현재_') + label, 120)
+    const down = /감소율|줄었|몇퍼센트(?:줄|감소|내렸)/.test(s)
     return show(
       (down ? '감소율' : '증감률') + ' · %',
       fraction(down ? before + '-' + now : now + '-' + before, before) + '*100',
@@ -323,10 +337,106 @@ function comparison(s) {
   const [, total, part, label] = entity
   const divisor = input(total, 100, '>0')
   const numerator = input(part, 80)
+  guards.add(numerator + '<=' + divisor)
   return show(
     label + ' · %',
     fraction(numerator, divisor) + '*100',
     '전체에서 해당 항목이 차지하는 비중'
+  )
+}
+
+// Scale an observed quantity by the ratio between two comparable bases.
+// Stay within one unit per role, and make the proportionality explicit.
+function proportion(s) {
+  if (
+    /줄어|증가|더필요|가격|얼마치|얼마어치|비용|칼로리소모|주문|남는|정산|얼마나걸|걸리는|재고|섞어|넓이|면적|밀도|부피|두배/.test(
+      s
+    )
+  )
+    return null
+  const recipe = /레시피|조리법|인분/.test(s)
+  const nutrient = /열량|칼로리|단백질|탄수화물|나트륨/.test(s)
+  const map = /축척|지도에서|도면에서/.test(s)
+  if (Number(recipe) + Number(nutrient) + Number(map) !== 1) return null
+  if (!/얼마|어느정도|알고|몇|계산|바꿔|맞춰|늘리|줄이|필요|궁금/.test(s)) return null
+  const { input, fraction, show } = calculation('proportion')
+  if (map && /실제(?:거리|길이)|몇킬로|몇미터/.test(s)) {
+    const km = /킬로|키로|km/.test(s)
+    const a = input('지도_거리_cm', 4)
+    const b = input('축척_분모', 50000, '>0')
+    return show(
+      '실제 거리 · ' + (km ? 'km' : 'm'),
+      a + '*' + b + '/' + (km ? 100000 : 100),
+      '축척은 1 대 분모로 표시 · 지도 길이는 cm'
+    )
+  }
+  if (recipe) {
+    if (!/재료|얼마나넣|필요|그램|리터|몇컵|몇스푼/.test(s)) return null
+    const unit = /킬로그램|키로그램/.test(s)
+      ? 'kg'
+      : /밀리리터/.test(s)
+        ? 'mL'
+        : /리터/.test(s)
+          ? 'L'
+          : /컵/.test(s)
+            ? '컵'
+            : /스푼/.test(s)
+              ? '스푼'
+              : 'g'
+    const baseline = input('기존_인분', 2)
+    const amount = input('기존_재료량_' + unit, 180)
+    const count = input('목표_인분', 3)
+    return show(
+      '필요한 재료량 · ' + unit,
+      fraction(amount + '*' + count, baseline),
+      '인분에 비례해 조절 · 재료 하나 기준'
+    )
+  }
+  if (nutrient && /섭취|식품|먹|마신|영양/.test(s)) {
+    const unit = /마신|밀리리터/.test(s) ? 'mL' : 'g'
+    const type = s.match(/단백질|탄수화물|나트륨/)?.[0] ?? '열량'
+    const output = type === '열량' ? 'kcal' : type === '나트륨' ? 'mg' : 'g'
+    const serving = input('기준량_' + unit, 100)
+    const per = input('기준량당_' + type + '_' + output, 80)
+    const total = input('섭취량_' + unit, 150)
+    return show(
+      '총 섭취 ' + type + ' · ' + output,
+      fraction(total + '*' + per, serving),
+      '같은 식품의 영양 정보 기준'
+    )
+  }
+  return null
+}
+
+// Translate rate units to one common scale before applying a product or
+// inverse. Fixed ratios are unit definitions, never estimated data.
+function flow(s) {
+  if (
+    !/유량|유속|수도|물통|수조|물탱크|펌프|급수|배수|분당|시간당/.test(s) ||
+    /동시|함께|여러|원형|원통|사각|기둥|면적|높이|가격|요금|비용|거리|속도|넘치|두개|두대|빨리|비교/.test(
+      s
+    )
+  )
+    return null
+  const fill = /채우|채워|채울|가득|차려|받으|넣어|급수/.test(s)
+  const drain = /비우|비울|빠져|빼내|빼려|배수/.test(s)
+  if (fill === drain || !/몇분|몇시간|소요시간|얼마나걸|얼마만|시간이얼마|걸릴/.test(s)) return null
+  const unit = /세제곱미터/.test(s) ? 'm³' : 'L'
+  const minutes = /몇분|분으로|분단위/.test(s)
+  const perMin = /분당|매분|일분에/.test(s) || (!/시간당/.test(s) && minutes)
+  const { input, guards, fraction, show } = calculation('flow')
+  let total = input(drain ? '물의_양_' + unit : '전체_용량_' + unit, 150)
+  if (fill && /채워진|현재|이미|들어있/.test(s)) {
+    const initial = input('현재_물의_양_' + unit, 30)
+    guards.add(initial + '<=' + total)
+    total += '-' + initial
+  }
+  const rate = input((perMin ? '분당' : '시간당') + '_유량_' + unit, 10)
+  const scale = minutes === perMin ? '' : minutes ? '*60' : '/60'
+  return show(
+    '소요 시간 · ' + (minutes ? '분' : '시간'),
+    fraction(total, rate) + scale,
+    '유량 일정 · ' + (drain ? '배수' : '급수') + ' 기준'
   )
 }
 
@@ -340,5 +450,14 @@ export function inferArithmetic(text) {
   // 세일 denotes a sale here, not the numeral 세 followed by a day unit.
   if (quantities(text.replace(/세\s*일(?=\s*(?:가|금액|중|하|후|전|상품))/g, '할인')).length)
     return null
-  return recovery(s) ?? allocation(s) ?? bill(s) ?? adjustments(s) ?? comparison(s) ?? pace(s)
+  return (
+    recovery(s) ??
+    proportion(s) ??
+    flow(s) ??
+    allocation(s) ??
+    bill(s) ??
+    adjustments(s) ??
+    comparison(s) ??
+    pace(s)
+  )
 }

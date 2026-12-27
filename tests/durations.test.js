@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { inferDurations } from '../public/durations.js'
+import { createMachine } from '../public/program.js'
+
+function scenario(text) {
+  const plan = inferDurations(text)
+  assert.ok(plan, text)
+  const app = createMachine(['app 시간', ...plan.lines].join('\n'))
+  return (values, expected, label) => {
+    const inputs = app.view.filter((item) => item.kind === 'num')
+    assert.equal(inputs.length, values.length, text)
+    for (const [i, field] of inputs.entries()) assert.ok(app.set(field.label, values[i]))
+    const output = app.view.find((item) => item.kind === 'show')
+    assert.match(output.label, label)
+    assert.equal(output.value, expected, text)
+  }
+}
+
+test('rates convert between requested units, including reverse allocation', () => {
+  const print = scenario('시간당 출력량으로 전체 인쇄에 몇 분 걸리는지 계산해줘')
+  print([15, 120], 7.5, /분$/)
+  print([15, 0], '—', /분$/)
+  scenario('시간당 몇 장 인쇄하는지 알면 총 몇 분 걸릴까')([15, 120], 7.5, /분$/)
+  scenario('제한 시간 안에 문제당 몇 초를 써야 할까')([40, 50], 75, /문제당.*초$/)
+  scenario('시험 문제 하나에 몇 초씩 배분해도 될까')([40, 50], 75, /문제당.*초$/)
+  scenario('한 시간에 몇 장 인쇄했는지 알고 싶어')([120, 1.5], 80, /시간당.*장$/)
+})
+
+test('a rest follows only nonfinal sets, and setup is charged once', () => {
+  const exercise = scenario('준비 시간과 세트 사이의 휴식을 포함하면 운동이 총 몇 분 걸려')
+  exercise([1, 10, 2, 5], 12, /분$/)
+  scenario('세트 사이에 쉬고 마지막 휴식은 제외하면 총 몇 분 걸릴까')([4, 5, 2], 26, /분$/)
+  exercise([3, 10, 2, 5], 42, /분$/)
+  exercise([2.5, 10, 2, 5], '—', /분$/)
+  const count = scenario('준비시간과 휴식 포함해 운동 몇 세트 할 수 있을까')
+  count([42, 10, 2, 5], 3, /세트$/)
+  count([41, 10, 2, 5], 2, /세트$/)
+})
+
+test('recurring time and overnight schedules use distinct intervals', () => {
+  scenario('매일 여러 번 하는 연습을 한 달 동안 총 몇 시간 하지')([15, 3, 30], 22.5, /시간$/)
+  scenario('매일 조금씩 연습해 목표 시간을 채우려면 며칠이 걸리나')([1, 25], 3, /일$/)
+  const shift = scenario('점심시간 빼고 출근 퇴근 시각으로 실제 근무 시간을 알고 싶어')
+  shift([9.5, 18, 30], 8, /시간$/)
+  shift([21, 6, 60], 8, /시간$/)
+  shift([9, 10, 61], '—', /시간$/)
+})
+
+test('playback speed can be a multiplier or the unknown', () => {
+  const save = scenario('강의 배속을 바꿔 들을 때 몇 분 아낄까')
+  save([90, 1.5], 30, /절약.*분$/)
+  save([90, 0], '—', /절약.*분$/)
+  scenario('정해진 시간 안에 영상을 보려면 몇 배속으로 틀어야 할까')([180, 2], 1.5, /배속$/)
+})
+
+test('avoid interpreting concrete quantities and adjacent intents as empty budgets', () => {
+  for (const text of [
+    '총 12문제는 몇 분에 풀 수 있을까',
+    '운동을 세 세트 하면 총 몇 분 걸려',
+    '영상 두 배속으로 틀면 얼마나 걸릴까',
+    '주말마다 공부한 시간 기록하고 싶어',
+    '매일 책을 읽으면 며칠 걸릴까',
+    '하루에 몇 쪽을 읽어야 할까',
+    '하루에 몇 시간씩 가동하면 전기 요금이 얼마일까',
+    '두 명이 동시에 작업하면 몇 시간 걸려',
+    '시간당 요금이 얼마지',
+    '언제 출근해야 할까',
+  ])
+    assert.equal(inferDurations(text), null, text)
+})
+
+test('adding breaks and setup preserves playback inputs and leaves fixed time unscaled', () => {
+  const text = '강의를 배속으로 들으면 총 몇 분 걸리지'
+  const withRest = text + ' 쉬는 시간과 준비시간도 포함해줘'
+  const fields = (s) => inferDurations(s).lines.filter((line) => line.startsWith('num '))
+  assert.deepEqual(fields(withRest).slice(0, 2), fields(text))
+  scenario(withRest)([90, 1.5, 5, 10], 75, /총 소요 시간.*분$/)
+  scenario(withRest)([90, 2, 0, 10], 55, /총 소요 시간.*분$/)
+})

@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { createMachine, createSession, designGoal } from '../public/index.js'
+import { inferArithmetic } from '../public/arithmetic.js'
+
+function solve(text, name) {
+  const goal = designGoal(text)
+  assert.ok(goal?.features.includes('arithmetic:' + name), text)
+  const machine = createMachine(goal.source)
+  return (values, output, expected) => {
+    for (const [field, value] of Object.entries(values)) assert.ok(machine.set(field, value), field)
+    const shown = machine.view.find((item) => item.kind === 'show' && output.test(item.label))
+    assert.ok(shown, text)
+    assert.equal(shown.value, expected)
+  }
+}
+
+test('reverse a discount, compose independent percentage changes, and refuse singular inverses', () => {
+  const back = solve('할인 후 가격과 할인율로 정가를 알고 싶어요', 'percent')
+  back({ 할인가_원: 4200, 할인율: 30 }, /정가/, 6000)
+  back({ 할인율: 100 }, /정가/, '—')
+  back({ 할인율: 0 }, /정가/, 4200)
+  const forward = solve('할인한 상품에 부가세까지 붙으면 얼마를 내야 해?', 'percent')
+  forward({ 정가_원: 50000, 할인율: 20, 세율: 10 }, /결제/, 44000)
+  forward({ 할인율: 120 }, /결제/, '—')
+})
+
+test('charge once, pay per unit, then split the bill', () => {
+  const ask = solve('단가와 수량에 배송비도 포함해서 똑같이 나누면 얼마야?', 'bill')
+  ask({ 개당_가격_원: 1200, 수량: 9, 배송비_원: 3000, 인원: 4 }, /한 명당/, 3450)
+  ask({ 수량: 0 }, /한 명당/, 750)
+  ask({ 인원: 0 }, /한 명당/, '—')
+  ask({ 인원: 1.5 }, /한 명당/, '—')
+})
+
+test('coverage rounds up, capacity rounds down, recurring net savings must be positive', () => {
+  const cover = solve('귤을 담으려면 몇 상자가 필요해?', 'coverage')
+  cover({ 전체_수량_개: 35, 상자당_용량_개: 11 }, /상자/, 4)
+  const budget = solve('교통비까지 예산에서 쓰면 티켓을 최대 몇 장 살 수 있을까?', 'capacity')
+  budget({ 예산_원: 10000, 교통비_원: 1000, 장당_가격_원: 4000 }, /장/, 2)
+  budget({ 예산_원: 900 }, /장/, '—')
+  const recovery = solve('매년 절약한 돈으로 관리비도 내면서 설치비를 언제 회수할까?', 'duration')
+  recovery({ 초기_비용_원: 510, 연간_절약액_원: 90, 연간_유지비_원: 20 }, /년/, 8)
+  recovery({ 연간_유지비_원: 90 }, /년/, '—')
+})
+
+test('read the target from the question, and keep the units', () => {
+  const needed = solve('남은 페이지를 하루에 몇 쪽씩 읽어야 할까?', 'pace')
+  needed({ 남은_분량_쪽: 183, 남은_기간_일: 9 }, /하루/, 21)
+  const growth = solve('지난 분기 대비 매출의 증감률이 궁금해', 'ratio')
+  growth({ 이전_매출액: 250000, 현재_매출액: 200000 }, /증감률/, -20)
+  growth({ 이전_매출액: 0 }, /증감률/, '—')
+  for (const text of [
+    '매달 이자까지 투자비 회수',
+    '할인율 30% 적용한 가격',
+    '배송비와 환율 비교해',
+    '공책을 사고 싶어',
+  ]) {
+    assert.equal(inferArithmetic(text), null, text)
+  }
+})
+
+test('interim alternatives retain input, yield to corrections and never decide the final meaning', () => {
+  const turn = createSession().begin()
+  const early = turn.preview('중고 피아노를 사려고 80만 원')
+  assert.ok(early.design?.features.includes('target'))
+  const entered = createMachine(early.design.source)
+  entered.set('금액_원', 34000)
+  entered.press('저축')
+  const middle = turn.preview('중고 피아노를 사려고 80만 원을 모')
+  assert.equal(entered.fork(middle.design.source, { sameTurn: true }).read('total'), 34000)
+  const corrected = turn.preview('중고 피아노를 사려고 70만 원을 모')
+  assert.equal(createMachine(corrected.design.source).read('목표_원'), 700000)
+  const done = turn.commit('중고 피아노를 사려고 80만 원을 모으고 싶어')
+  assert.equal(entered.fork(done.design.source, { sameTurn: true }).read('total'), 34000)
+  const next = createSession().begin()
+  assert.ok(
+    next.preview('화분 몇 개 팔아요.').design?.features.some((f) => f.startsWith('breakEven='))
+  )
+  assert.equal(
+    next
+      .commit('화분 말고 수영 시간을 기록하고 싶어')
+      .design?.features.some((f) => f.startsWith('breakEven=')) ?? false,
+    false
+  )
+})
+
+test('scale comparable bases and convert fixed rate units only once', () => {
+  const portions = solve('레시피에서 인분을 늘리면 재료가 얼마나 필요할까?', 'proportion')
+  portions({ 기존_인분: 4, 목표_인분: 6, 기존_재료량_g: 180 }, /재료량/, 270)
+  const volume = solve('수조에 이미 물이 들어있어. 시간당 유량으로 채우려면 몇 분 걸릴까?', 'flow')
+  volume({ 전체_용량_L: 480, 현재_물의_양_L: 80, 시간당_유량_L: 160 }, /분/, 150)
+  volume({ 현재_물의_양_L: 490 }, /분/, '—')
+  const change = solve('중량이 몇 퍼센트 줄었는지 계산해 줘', 'ratio')
+  change({ 처음_무게_g: 240, 최종_무게_g: 180 }, /감소율/, 25)
+})

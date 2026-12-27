@@ -405,6 +405,24 @@ try {
     if (offline) await load(p, 'dist/index.html')
     else await p.goto(url)
     await p.waitForSelector('.program')
+    if (offline) {
+      await p.getByRole('button', { name: '공동 주문', exact: true }).click()
+      const widget = p.locator('#surface .program')
+      for (const [label, value] of [
+        ['수량', '9'],
+        ['개당 가격 원', '1200'],
+        ['배송비 원', '3000'],
+        ['인원', '4'],
+      ])
+        await widget.getByLabel(label, { exact: true }).fill(value)
+      const share = widget.locator('.pg-value output').first()
+      assert.equal(await share.textContent(), '3,450')
+      await widget.getByLabel('인원', { exact: true }).fill('0')
+      assert.equal(await share.textContent(), '—')
+      await widget.getByLabel('인원', { exact: true }).fill('3')
+      assert.equal(await share.textContent(), '4,600')
+      assert.deepEqual(requests, [])
+    }
     await p.click('#edit-rule')
     const test =
       'app Terrarium\nnum scale = 5\ntext note = ""\nbutton Grow => scale *= 2\nalert scale > 15 => "Fill"\nshow Area = scale * scale\nshow Notice = "<img src=x>"'

@@ -1,0 +1,355 @@
+// Monetary inputs are examples, never facts. Keep rates, amounts and counts
+// distinct, and only emit identifiers from the vocabulary below.
+import { quantities } from './ground.js'
+
+function budget() {
+  const fields = new Map()
+  const guards = new Set()
+  function input(key, value, min = '>=0') {
+    fields.set(key, value)
+    guards.add(key + min)
+    return key
+  }
+  const won = (label, value = 10000) => input(label + '_원', value)
+  function count(key, value = 5, min) {
+    guards.add('floor(' + key + ')==' + key)
+    return input(key, value, min)
+  }
+  function rate(key, value = 10, max = '<=100') {
+    if (max) guards.add(key + max)
+    return '(' + input(key, value) + '/100)'
+  }
+  function result(kind, label, expression, note, unit = '원') {
+    if (fields.size < 2) return null
+    const lines = [
+      'section ' + note,
+      ...Array.from(fields, ([key, value]) => 'num ' + key + ' = ' + value),
+      'let _valid = ' + [...guards].join(' && '),
+      'show ' + label + ' · ' + unit + ' = _valid ? round(' + expression + ',8) : "—"',
+      'alert !_valid => "금액과 비율, 수량 범위를 확인하세요"',
+    ]
+    return { lines, cues: ['money:' + kind], confidence: 0.9 }
+  }
+  return { input, count, won, rate, guards, result }
+}
+
+const fee = /수수료|커미션/
+const tax = /부가세|부가가치세|세금|세율|원천징수|소득세|세후/
+const discount = /할인|세일/
+const freight = /배송비|배달비|택배비|운송비|배달료|배송료/
+const quantity = /판매량|판매수(?!수료)|수량|개수|갯수|팔린수|팔린개|판개|팔았|주식수|주수|장수/
+const split = /나눠|나누|각자|더치페이|균등|똑같이|한명당얼마|인당얼마/
+
+function commission(s, b, amount, sign) {
+  if (!fee.test(s)) return amount
+  if (/정액|고정수수료|수수료(?:금액|액)/.test(s))
+    return '(' + amount + sign + b.won('수수료', 500) + ')'
+  return amount + '*(1' + sign + b.rate('수수료율', 5) + ')'
+}
+
+function markedDown(s, b, amount) {
+  if (discount.test(s) && !/할인액|할인금액|정액할인/.test(s)) {
+    amount += '*(1-' + b.rate('할인율', 20) + ')'
+    if (/연속|중복|추가할인|또할인|한번더|이중/.test(s))
+      amount += '*(1-' + b.rate('추가_할인율') + ')'
+  }
+  if (/쿠폰|할인액|할인금액|정액할인/.test(s)) {
+    const cut = b.won('할인액', 1000)
+    b.guards.add(amount + '>=' + cut)
+    amount = '(' + amount + '-' + cut + ')'
+  }
+  return amount
+}
+
+function payable(s, b, kind, amount, note) {
+  if (split.test(s)) {
+    amount = '(' + amount + ')/' + b.count('인원', 4, '>0')
+    return b.result(kind, '한 명당 금액', amount, note + ' · 균등 분배')
+  }
+  return b.result(kind, '총 결제 금액', amount, note)
+}
+
+// A margin uses the sale price as its base. A return or cost markup
+// uses the original investment. The same quantity scales both sides.
+function trade(s, b) {
+  const stock = /주식|(?<![판구])매[도수]|투자금|투자원금|투자수익|평가액|평가금액/.test(s)
+  const ratio = /마진[율률]|이익[율률]|수익[율률]|이윤[율률]|몇퍼센트/.test(s)
+  const gross = /매출|판매대금|판매금액/.test(s)
+  const profit = /이익|순익|마진|이윤|수익|차익|남(?:아|을|는|지|나|겨|길)/.test(s)
+  const cost = /원가|매입|재료비|제작비|(?<![판구])매수|구매가|사온|비용|지출|원금|투자금/.test(s)
+  if (!(gross || stock || /판매|팔[아면때고았]|팔린|원가|매입|마진|순이익/.test(s))) return null
+  if (/이자|세금|부가세|세후|연간|배당|환율|평균|목표매출|손실률/.test(s)) return null
+  const { won, count, result, guards, rate } = b
+  const units = quantity.test(s) || (/단가|개당|장당/.test(s) && gross)
+  const markup = stock || /수익[률율]|원가(?:기준|대비|에)|매입가대비/.test(s)
+  if (
+    ratio &&
+    /얼마에팔|판매가(?:격)?[를을가은]?구|판매가(?:격)?(?:는|가|를|은)?얼마|받아야|책정/.test(s)
+  ) {
+    if (units || fee.test(s) || discount.test(s) || freight.test(s)) return null
+    const price = won('원가')
+    const pct = rate(markup ? '목표_수익률' : '목표_마진율', 20, markup ? null : '<100')
+    return result(
+      'price',
+      '판매 가격',
+      price + (markup ? '*(1+' : '/(1-') + pct + ')',
+      markup ? '원가에 목표 수익률(%) 가산' : '판매가 대비 목표 마진율(%) 기준'
+    )
+  }
+  if (!profit && !(gross && units) && !fee.test(s)) return null
+  const label = stock
+    ? units || /(?<![판구])매[도수]/.test(s)
+      ? '매도가'
+      : '평가액'
+    : gross && !units
+      ? '매출액'
+      : '판매가'
+  const sale = won(label, 20000)
+  const n = units ? '*' + count(stock ? '주식_수' : '판매_수량') : ''
+  const revenue = markedDown(s, b, sale + n)
+  let net = commission(s, b, revenue, '-')
+  if (freight.test(s)) net += '-' + won('배송비', 3000)
+  if (!profit && (!cost || /총매출/.test(s)))
+    return result(
+      'sales',
+      fee.test(s) || freight.test(s) ? '정산 금액' : '총 매출액',
+      net,
+      '판매가에 수량과 해당 비율(%) 적용'
+    )
+  if (!cost && !stock && !/이익|순익|마진|이윤|수익/.test(s) && fee.test(s))
+    return result('sales', '실수령액', net, '판매 금액에서 수수료 등 차감')
+  const basis = stock
+    ? label === '매도가'
+      ? '매수가'
+      : '투자금'
+    : units
+      ? '개당_원가'
+      : gross
+        ? '총비용'
+        : '원가'
+  const expenses = [
+    [/고정비/, '고정비'],
+    [/임대료|월세/, '임대료'],
+    [/인건비/, '인건비'],
+    [/광고비/, '광고비'],
+    [/재료비/, '재료비'],
+    [/변동비/, '변동비'],
+  ].filter(([pattern]) => pattern.test(s))
+  const costs = expenses.map(([, name]) => won(name, 3000) + (/재료비|변동비/.test(name) ? n : ''))
+  if (!costs.length || stock || /원가|매입|제작비/.test(s)) costs.unshift(won(basis) + n)
+  const spent = costs.join('+')
+  const gain = net + '-(' + spent + ')'
+  if (!ratio)
+    return result(
+      'profit',
+      stock ? '투자 손익' : '순이익',
+      gain,
+      '판매 금액에서 수수료와 비용 차감 · 손실은 음수'
+    )
+  const base = markup ? spent : revenue
+  guards.add('(' + base + ')>0')
+  return result(
+    'margin',
+    markup ? '수익률' : '마진율',
+    '(' + gain + ')/(' + base + ')*100',
+    markup ? '투입한 금액 대비 순이익' : '수수료 차감 전 매출 대비 순이익',
+    '%'
+  )
+}
+
+function exchange(s, b) {
+  const currencies = [
+    [/달러|불을|미화|usd/i, '달러', 1350],
+    [/유로|eur/i, '유로', 1500],
+    [/엔화|엔을|엔으로|엔이|엔당|jpy/i, '엔', 9],
+    [/위안|cny/i, '위안', 190],
+    [/파운드|gbp/i, '파운드', 1700],
+  ].filter(([pattern]) => pattern.test(s))
+  if (currencies.length !== 1 || /우대|시세|매매|관세|오늘|최신|지금|찾아|조회/.test(s)) return null
+  const [, currency, example] = currencies[0]
+  const fromWon =
+    /원화(?:를|로부터)|원(?:을|으로몇)|한화(?:를|로부터)|달러로|유로로|엔화?로|엔으로|위안으로|파운드로|몇달러/.test(
+      s
+    )
+  const rate = b.input(currency + '당_환율_원', example, '>0')
+  const amount = fromWon
+    ? b.won('환전_금액', 135000) + '/' + rate
+    : b.input('금액_' + currency, 100) + '*' + rate
+  const paying = /결제|구매|직구|지불|내야|청구/.test(s)
+  if (fee.test(s) && /고정수수료|정액/.test(s)) return null
+  let net = commission(s, b, amount, paying && !fromWon ? '+' : '-')
+  if (freight.test(s) && !fromWon) net += '+' + b.won('배송비', 3000)
+  return b.result(
+    'exchange',
+    paying ? '결제 금액' : '환전 금액',
+    net,
+    currency + ' 한 단위당 원화 환율 직접 입력 · 수수료는 %',
+    fromWon ? currency : '원'
+  )
+}
+
+function interest(s, b) {
+  if (/적금|상환|대출|매달|매월|연금|중도|변동|일수|월복리/.test(s)) return null
+  const principal = b.won('원금', 1000000)
+  const r = b.rate('연이율', 4, null)
+  const months = /개월|달동안|달간/.test(s)
+  const term = months ? b.count('기간_개월', 6) + '/12' : b.count('기간_년', 2)
+  const compound = /복리/.test(s)
+  if (months && compound) return null
+  let earned = compound
+    ? principal + '*(pow(1+' + r + ',' + term + ')-1)'
+    : principal + '*' + r + '*' + term
+  if (tax.test(s)) earned += '*(1-' + b.rate('이자_세율', 15.4) + ')'
+  const total = /원리금|합친|합계|이자까지|수령액|만기금액|총액|총얼마/.test(s)
+  return b.result(
+    'interest',
+    total ? '원리금 합계' : '이자',
+    total ? principal + '+' + earned : earned,
+    (compound ? '연 복리' : '단리') + ' 기준 · 연이율과 이자 세율은 %'
+  )
+}
+
+function wages(s, b) {
+  if (/초과|야간|주휴|최저|연장|누진|보험|퇴직|역산/.test(s)) return null
+  const hours = /시급|시간당/.test(s)
+  const daily = /일당|일급/.test(s)
+  const days = /일수|며칠간|근무일|일한날|하루|매일|날수/.test(s)
+  const taxed = tax.test(s) || /실수령|공제/.test(s)
+  if (!taxed && !fee.test(s) && !(hours && days) && !daily) return null
+  const yearly = /연봉/.test(s)
+  let amount = b.won(
+    hours ? '시급' : daily ? '일당' : yearly ? '연봉' : '세전_급여',
+    hours ? 12000 : 3000000
+  )
+  if (hours) amount += '*' + b.input(days ? '하루_근무시간' : '근무_시간', 8)
+  if (daily || (hours && days)) amount += '*' + b.count('근무_일수', 20)
+  if (yearly && /매월|한달|월급|월실수령/.test(s)) amount += '/12'
+  amount = commission(s, b, amount, '-')
+  if (taxed) amount += '*(1-' + b.rate('공제율') + ')'
+  return b.result(
+    'pay',
+    taxed ? '실수령액' : '급여',
+    amount,
+    taxed ? '수수료 차감 후 단일 공제율(%) 적용 · 추정액' : '기본 급여 기준 · 별도 수당 제외'
+  )
+}
+
+function recurring(s, b) {
+  const rent = /월세|월임대료/.test(s)
+  const fixed = /가입비|설치비|초기비|보증금|등록비|입회비/.test(s)
+  if (!rent && !/매달|매월|월요금|월정액|월이용료|월구독료|월회비|한달에/.test(s)) return null
+  if (!/요금|비용|월세|구독|회비|사용료|이용료|월정액|렌탈|할부|대여료|임대료/.test(s)) return null
+  if (/이자|이득|대신|구입|구매|몇달|몇개월|나을|위약|절약|환불|바꾸/.test(s)) return null
+  const monthly = rent ? '월세' : /구독/.test(s) ? '월_구독료' : '월_요금'
+  let amount = b.won(monthly, rent ? 500000 : 15000)
+  if (/관리비/.test(s)) amount += '+' + b.won('월_관리비', 50000)
+  if (/공과금/.test(s)) amount += '+' + b.won('월_공과금', 20000)
+  if (/연간|일년|한해/.test(s)) amount = '(' + amount + ')*12'
+  else if (/기간|개월|달간|동안|총액|총비용|전체/.test(s) || (!rent && fixed))
+    amount = '(' + amount + ')*' + b.count('이용_개월', 6)
+  if (/가입비|등록비|입회비/.test(s)) amount += '+' + b.won('가입비')
+  if (/설치비|초기비/.test(s)) amount += '+' + b.won('설치비', 30000)
+  if (/보증금/.test(s) && !/돌려|제외|뺀|빼/.test(s)) amount += '+' + b.won('보증금', 1000000)
+  return payable(s, b, 'recurring', amount, '월 비용을 합산하고 초기 비용은 한 번만 반영')
+}
+
+function checkout(s, b) {
+  // Leave plain bills and discount reversals to the arithmetic solver.
+  const vat = /부가세|부가가치세/.test(s)
+  const net =
+    /실수령|세후|원천징수|공제|남는|남아|남을|떼[면고]|(?<!결)제[하한]|차감|빼고|빼면|뺀/.test(s)
+  const prices = /단가|개당|장당|권당|수량|개수|갯수/.test(s)
+  const deposit = /계약금|선금|예약금|선납금|선불금|보증금/.test(s)
+  const share = split.test(s)
+  const steps = /연속|중복|추가할인|또할인|한번더|이중/.test(s)
+  const extra = fee.test(s) || tax.test(s) || /팁/.test(s)
+  if (
+    vat &&
+    /공급가|세전|부가세(?:는|가|만|액)|부가가치세액/.test(s) &&
+    /포함|세후|빼면|제외|역산/.test(s) &&
+    !prices &&
+    !discount.test(s)
+  ) {
+    const value = b.won('세금_포함_금액', 11000)
+    const base = value + '/(1+' + b.rate('세율') + ')'
+    const askTax = !/공급가|세전/.test(s)
+    return b.result(
+      'vat',
+      askTax ? '부가세' : '공급가액',
+      askTax ? value + '-' + base : base,
+      '세금 포함 금액을 기준으로 역산 · 세율은 %'
+    )
+  }
+  if (/정가를|할인전|원래가격|세전금액을구/.test(s)) return null
+  if (
+    discount.test(s) &&
+    /할인액|할인금액|할인되는금액|얼마나싸|얼마나아끼/.test(s) &&
+    !/쿠폰|적용|빼고|빼면|최종|결제|배송/.test(s)
+  )
+    return b.result(
+      'discount',
+      '할인 금액',
+      b.won('정가') + '*' + b.rate('할인율', 20),
+      '정가 기준 · 할인율은 %'
+    )
+  if (
+    !deposit &&
+    !(discount.test(s) && (steps || (prices && !/할인[율률]|쿠폰/.test(s)))) &&
+    !(extra && (prices || share || freight.test(s) || fee.test(s) || net || /쿠폰/.test(s)))
+  )
+    return null
+  if (
+    !/가격|금액|상품|단가|식사|물건|구매|결제|정산|실수령|잔금|총액|요금|지불|나눠|비용|남는돈|팁/.test(
+      s
+    )
+  )
+    return null
+  let amount = prices
+    ? b.won('개당_가격') + '*' + b.count('수량')
+    : b.won(net ? '세전_금액' : discount.test(s) ? '정가' : '기준_금액', 50000)
+  amount = markedDown(s, b, amount)
+  amount = commission(s, b, amount, net ? '-' : '+')
+  if (tax.test(s)) amount += (net ? '*(1-' : '*(1+') + b.rate('세율') + ')'
+  if (/팁/.test(s)) amount += '*(1+' + b.rate('팁_비율') + ')'
+  if (freight.test(s)) amount += (net ? '-' : '+') + b.won('배송비', 3000)
+  if (deposit) {
+    if (!/잔금|남은|나머지|빼면|뺀|차감|추가로|더내/.test(s)) return null
+    const paid = /비율|계약금률|퍼센트/.test(s)
+      ? '(' + amount + ')*' + b.rate('선납_비율')
+      : b.won('선납금')
+    b.guards.add(amount + '>=' + paid)
+    return b.result('balance', '남은 잔금', amount + '-' + paid, '총금액에서 이미 낸 금액 차감')
+  }
+  if (net) return b.result('net', '실수령액', amount, '수수료와 세율(%)은 순서대로 차감')
+  return payable(s, b, 'checkout', amount, '비율(%) 순차 적용 후 배송비는 한 번만 합산')
+}
+
+export function inferMoney(text) {
+  const s = text.replace(/[\s,.?!。]/g, '')
+  if (
+    !/[가-힣]/.test(s) ||
+    /[\d%₩$€£]|기록|내역|장부|비교|로그|순위|제일|가장|조회|찾아줘|알아봐|검색|취소|말고|삭제|지워|하지마|실시간|예측|어느|추천|평균|별로|각각|손익분기|본전|회수|증감|성장률|증가율|감소율|몇개|몇장|몇잔|몇명|몇시간|팔아야|최대|최소|예산|누적|목표금액/.test(
+      s
+    )
+  )
+    return null
+  if (
+    !/얼마|계산|구하|구해|알고|궁금|보여|알려|받을|받나|내야|남을|실수령|총액|총비용|총매출|마진[률율]|수익[률율]|잔금/.test(
+      s
+    )
+  )
+    return null
+  if (
+    /[십백천만억](?:원|달러|엔|유로|퍼센트|프로)|[일이삼사오육칠팔구십](?:년간|년동안|퍼센트|프로|유로|엔화)/.test(
+      s
+    )
+  )
+    return null
+  if (quantities(text.replace(/세\s*일(?=\s*(?:가|금액|중|하|후|전|상품))/g, '할인')).length)
+    return null
+  const b = budget()
+  if (/환율|환전|원화|달러|엔화|유로|위안|파운드/.test(s)) return exchange(s, b)
+  if (/이자|금리|단리|복리|원리금/.test(s)) return interest(s, b)
+  if (/급여|월급|연봉|시급|일당|일급|임금|알바비/.test(s)) return wages(s, b)
+  return trade(s, b) ?? recurring(s, b) ?? checkout(s, b)
+}
