@@ -1,10 +1,51 @@
 # Daero
 
-[한국어](README.ko.md) · [Download the demo](demo/Daero.zip?raw=true) · [Replay the experiments](demo/Daero-goals.zip?raw=true) · [Research](research/goals/README.md) · [SDK](docs/sdk.md) · [MIT](LICENSE)
+[한국어](README.ko.md) · [Download the demo](demo/Daero.zip?raw=true) · [Inspect the speech runs](demo/Daero-purpose.zip?raw=true) · [Research](research/purpose/README.md) · [SDK](docs/sdk.md) · [MIT](LICENSE)
 
 **Say what you want to do.** Daero turns a spoken or written goal into an interactive browser app. It infers controls and logic from Korean or English. You can start entering values while you speak, inspect the rules and save the app as a single HTML file.
 
 Daero comes from the Korean phrase *말하는 대로*, “as you say it.” Previously called Genlet, it still uses the [`realtime-genapp` package and imports](docs/sdk.md).
+
+## v0.7 · From a situation to a working app
+
+Unzip [the demo](demo/Daero.zip?raw=true), open **Daero.html** and select **예시 듣기** to hear three Korean examples. No microphone permission is needed. The lab plays synthetic speech and its recorded recognition events. The browser generates the app from those partial transcripts as they arrive. Return to **앱 만들기** to try your own text.
+
+> 친구들이랑 여행 왔는데 누가 얼마를 냈는지 너무 헷갈려.
+
+“I'm travelling with friends and I've lost track of who paid for what.” Add a non-payer, then record 138,000 and 15,000 for one friend and 72,000 for another. All three owe a share of 75,000. The first payer should receive 78,000.
+
+![The live Korean demo showing a roster, three payments and a balanced settlement](docs/media/purpose.jpg)
+
+| Try a situation | Check the behavior |
+| --- | --- |
+| 냉장고에 있는 음식들이 자꾸 상해서 버리게 돼. | Enter groceries with dates out of order. The earliest expiry comes first. Mark one item used, then restore it. |
+| 우리 강아지가 약을 먹었는지 가족끼리 자꾸 헷갈려. | Another carer cannot record the same pet, medication, date and dose slot twice. It compares manual entries in this tab. It gives no dosing advice. |
+| 각 농장에 공통으로 있는 작물을 비교하고 싶어. | Record crops at two farms, then add a third. The intersection changes. Only farms present in the records count. |
+
+The new [phrase model](scripts/signals.txt) identifies properties of a Korean request. A [planner](public/purpose.js) binds names, fields, conditions, formulas and ordering. A [compiler](docs/outline.md) writes controls and state transitions for the bounded interpreter. There is no need to register each combination. The recognizer covers a limited set of relationships. Check the units, inferred assumptions and output before relying on the result.
+
+### Working interactions after speech
+
+Chromium plays synthetic Korean speech in real time. Scripted edits must change the requested result and remain effective through recognition revisions. The clock includes early successes. It measures the scripted interaction, independent of human reaction time.
+
+| Set of 40 synthetic utterances | By speech end | By +250 ms | By +2 s | Separate text | Legacy audio by +250 ms, of 16 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| v0.6 · first set | 8 | 8 | 8 | 8 | 14 |
+| First attempt · first set | 27 | 28 | 28 | 28 | 15 |
+| Retest after inspecting that set | 30 | 33 | 33 | 36 | 16 |
+| v0.6 · replication | 3 | 3 | 3 | 3 | 14 |
+| First attempt · replication | 19 | 20 | 23 | 22 | 16 |
+
+Both prospective tests reached **20 by +250 ms** and missed **32 by +2 s**. The 33 is a retest on exposed prompts. The developer chose 40 task families. Assignments and wording within them were withheld. An independent local model wrote the requests. Speech trials used the browser planner and local ASR. There were no outside participants.
+
+All 21 structures in the replication's 23 successful programs were also present in the development examples. With just a setting and no assigned task, the first attempts solved 1 of 12 unrestricted requests and 0 of 24 notebook requests. Two supplementary studies separate wording transfer from combining operations.
+
+[40 new wordings](research/purpose/TRANSFER.md) · [40 operator combinations](research/purpose/CROSSED.md)
+
+[Inspect each case](demo/Daero-purpose.zip?raw=true) · [All outcomes](research/purpose/RESULTS.md) · [Prospective criteria](research/purpose/PROTOCOL.md) · [12 unrestricted settings](research/purpose/OPEN.md) · [24 notebook prompts](research/purpose/NOTEBOOK.md)
+
+<details>
+<summary>Earlier v0.6 results, reading-group video, savings and cafe examples</summary>
 
 ### v0.6 · A working interaction by 250 ms after speech
 
@@ -33,7 +74,26 @@ Daero infers a text field for the cafe, a numeric field for each wait, an action
 
 ![Ranking two cafes in the Korean version after three visits](docs/media/questions.jpg)
 
+</details>
+
 ## How do other open-source tools compare?
+
+One Qwen3 4B model generated five Korean calculators in each format, rotating the order. We requested two numeric inputs and one output. The model inferred the fields and calculation. We disabled the browser planner and exercised all 25 raw responses in their respective browser runtimes. **These times measure model generation only.**
+
+| Format | Ordered | By label | Also initial + single edits | Median first chunk | Median completion | Median tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Daero outline | 3/5 | 4/5 | 4/5 | 3.32 s | 16.97 s | 25 |
+| Daero program | 4/5 | 5/5 | 5/5 | 3.65 s | 21.75 s | 41 |
+| OpenUI Lang | 4/5 | 5/5 | 5/5 | 3.35 s | 23.41 s | 48 |
+| json-render | 2/5 | 3/5 | 3/5 | 3.04 s | 60.40 s | 124 |
+| A2UI · Lit | 3/5 | 4/5 | 4/5 | 4.21 s | 92.31 s | 166 |
+
+We checked the requested input order, then entry by label even if reversed, then initial values and changing one field at a time. The outline reduced median completion by 4.78 seconds vs. the full program. The model put spaces in its identifiers for the swim task, costing the outline an extra failure. Five questions on one CPU cannot establish an overall ranking.
+
+[Study design and raw data](research/comparison/FIVE.md) · [Scope and rendering measurements](research/comparison/README.md)
+
+<details>
+<summary>Earlier four-format study and offline viewer</summary>
 
 We asked the same CPU Qwen3 4B model for four Korean calculators per format. The instructions specified two inputs and one result. The model inferred the labels and arithmetic. **These times measure model output.** Separate offline browser runs tested each original response with four input combinations using the actual runtimes.
 
@@ -48,11 +108,13 @@ We asked the same CPU Qwen3 4B model for four Korean calculators per format. The
 
 [Scope, renderer timings and reproduction](research/comparison/README.md) · [Inspect the outputs offline](demo/Daero-compare.zip?raw=true) · [한국어 비교표](docs/comparison.md)
 
+</details>
+
 ## How close to instant?
 
 **Earlier experiment with optional model generation.** We tested [16 everyday goals in speech and text](research/goals/README.md#everyday-goals-in-speech-and-text). Six spoken requests worked by speech end. The same nine passed the automated tests in each mode, including one with a wrong interpretation. Counting that case as a failure, 7/16 written and 6/16 spoken requests worked within 250 ms. All six spoken successes were familiar goals (6/8). Applied calculations (0/4) and new formulas (0/4) missed this deadline. Inferring the original price from a discount and sale price took 52.45 s after speech.
 
-**It depends on the goal.** Three small models in the browser infer relations, numerical roles and measurements. A fourth model locates the fields in comparison questions. A solver uses the quantities in the utterance, fills in missing inputs and constructs a program for a [bounded interpreter](docs/program.md). The number of resources, their names and paths between units can come from the user. An optional server can generate one equation or write a whole program if local inference declines.
+**It depends on the goal.** Small models in the browser infer relations, numerical roles, measurements, comparisons and records. A solver uses the quantities in the utterance, fills in missing inputs and constructs a program for a [bounded interpreter](docs/program.md). The number of resources, their names and paths between units can come from the user. An optional server can generate a single equation, a [data outline](docs/model.md) or a full program if local inference declines.
 
 The speed comes from moving useful inference into the browser and starting on partial speech. The vocabulary of the local models and solvers is finite. Free-form generation can still take tens of seconds and produce a plausible but wrong answer.
 

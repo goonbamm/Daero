@@ -24,3 +24,19 @@ node research/comparison/five.js "$WORK/answers.jsonl" "$WORK/browser.jsonl"
 ```
 
 The independent install under `research/comparison` is needed for the real renderers. The saved-report check needs only standard project dependencies.
+
+## Measurements
+
+| Format | Ordered | By label | Also initial + single edits | Median first chunk | Median completion | Median tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Daero outline | 3/5 | 4/5 | 4/5 | 3.32 s | 16.97 s | 25 |
+| Daero program | 4/5 | 5/5 | 5/5 | 3.65 s | 21.75 s | 41 |
+| OpenUI Lang | 4/5 | 5/5 | 5/5 | 3.35 s | 23.41 s | 48 |
+| json-render | 2/5 | 3/5 | 3/5 | 3.04 s | 60.40 s | 124 |
+| A2UI · Lit | 3/5 | 4/5 | 4/5 | 4.21 s | 92.31 s | 166 |
+
+An Intel Xeon Platinum 8573C host ran the CPU decoder with two threads. The environment allowed four CPU equivalents. The host also performed development tasks, including some lower-priority tests during the run. Load was not held constant. We measured one pass per request and format, with identical limits. Prefix preparation ranged from 12.7 to 29.3 seconds and loading took 10.8 seconds, both excluded. The elapsed times have no correction for workload or for the extra requests a production application might need.
+
+The outline and program share the interpreter. They differ in both output syntax and the associated prompt examples. Their medians were 25 vs. 41 tokens and 16.97 vs. 21.75 seconds. On the swim question the outline used spaces inside its two field identifiers. The grammar rejected the result. The model had the right formula, but a person never got working controls. We retained that failure. Every arm reversed the fields for room capacity. Initial and single-field checks are secondary, allowing label-based mapping. These are small developer-known tasks.
+
+All 25 [generated answers](../results/comparison/pilot7.jsonl) and [browser observations](../results/comparison/replay7.jsonl) are included. The comparisons and raw browser driver were fixed in `d909826`. Development of the general-purpose runtime continued during model generation. We repeated the entire browser replay from the original commit. All 25 observation rows matched byte for byte. The archived file uses that frozen runtime, including its bundle hash. `node research/comparison/five.js --check` revalidates the receipts and tables offline. Add `--all` to inspect the outcome and duration of every attempt. The [original offline viewer](../../demo/Daero-compare.zip?raw=true) covers the earlier four-format study.
