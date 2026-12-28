@@ -44,8 +44,14 @@ python3 research/comparison/latency/test_bounds.py
 python3 research/verify_benchmarks.py --only comparison
 ```
 
+두 입력 실험의 [시간별 통과 수 그래프](../../../docs/media/daero-first-edit-ko.svg)는 원래 검사를 통과한 문항의 첫 조작 시각에서만 한 계단씩 올라간다. 회색 선은 아직 통과한 앱이 없는 구간을 가리킨다. 각 형식의 수가 마지막으로 바뀐 뒤에는 100초까지 유지된다. 명칭 제한 때문에 조작 시각을 남기지 못한 요청과 보조 비교인 outline은 그래프에서 뺐다.
+
+`python3 research/comparison/latency/curve.py --check`로 두 언어의 SVG를 원자료와 대조한다. `--write`를 쓰면 두 파일을 다시 생성한다.
+
 ## English
 
 We compared the elapsed time to a verified first edit with the other format’s time to finish generating a reply for the same request. This works because this harness waits for the entire reply. All failures stay in the denominator. On **33 of 48** two-input requests, Daero program passed all checks and its first edit took less time than OpenUI Lang took to finish generation. The reverse held on **7 to 9** requests. For three inputs the corresponding counts were **15 of 24** and **1 of 24**.
+
+The [two-input curves](../../../docs/media/daero-first-edit-en.svg) step up at each original passing edit. The gray baseline shows zero passes until each format’s first success. We omit the secondary outline format and never assign times to replies recovered during replay. Run `python3 research/comparison/latency/curve.py --check` to compare both SVG files with the original observations or use `--write` to rebuild them.
 
 The original label filter blocked six valid OpenUI replies across the two studies. A replay recovered their verdicts. Their original edit times remain unknown. We bound each by its generation time from below and leave it unbounded above, keeping all other observations fixed. Of the 39 shared two-input passes under that label rule, Daero had the earlier edit in 31 to 33. The paired median difference in its favor ranges from 2.448 to 2.563 seconds. **OpenUI had more final two-input passes** under this rule, 44 versus 42. The [tables](TABLES.md) include individual receipts and execution order. These descriptive bounds address missing times only. They do not change the original 30-second test or establish performance on new users, hardware or streaming implementations.

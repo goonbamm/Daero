@@ -16,6 +16,8 @@
 | A2UI · Lit | 0/48 | 28/48 | 59.34초 | 179.5 |
 | Daero outline · 보조 비교 | 37/48 | 37/48 | 11.98초 | 25 |
 
+![30초까지 Daero 41개와 OpenUI 40개가 통과했고 json-render와 A2UI는 30초 이후에 처음 통과했다.](../../../docs/media/daero-first-edit-ko.svg)
+
 **모델**은 Qwen3-4B-Instruct-2507 Q4_K_M이다. 앱에 기본으로 들어가는 [브라우저 설계기](../../../README.ko.md#어떤-모델을-쓰나요)는 껐다. 각 형식에 숫자 입력 두 개, 초기값 1, 결과 한 개를 지시하고 같은 종류의 합산 예제를 한 개씩 줬다. 모델은 사용자의 한국어 요청에서 이름과 계산식을 추론했다. 정답, 문항별 추가 힌트, 생성 중 문법 제약, 자동 수정, 재시도는 없었다. [형식별 지시문](../pilot7.json)과 [실행 순서](lock.json)를 공개한다.
 
 **실행기**는 Daero 0.7.0, OpenUI React Lang 1.4.2, json-render Core와 React 0.24.0, A2UI Lit 0.17.3과 Web Core 0.19.1이다. 공통 기능에 필요한 호스트 컴포넌트와 연산을 제공했다. [연결 방식과 상위 프로젝트](../README.md#scope), [정확한 의존성](../package-lock.json), [허용한 문법](../score.js)을 확인할 수 있다. 이 결과는 각 라이브러리의 기본 설정이나 모든 기능을 평가한 순위로 일반화할 수 없다.
@@ -87,6 +89,8 @@ json-render와 A2UI에서 문법 검사로 거절한 13개와 8개가 각각 전
 ## English
 
 A single warm Qwen3-4B-Instruct-2507 Q4_K_M on two CPU threads generated five formats once each for 48 new Korean two-input calculators. We timed the first stable browser edit and counted it only if the app also passed every later numeric and label check. Failures stay in the denominator. Daero program passed 41/48 by 30 seconds, OpenUI Lang 40/48, json-render 0/48 and A2UI Lit 0/48. Final pass counts were 42, 40, 26 and 28. Daero outline was a secondary arm with 37 passes.
+
+![41 Daero and 40 OpenUI calculators passed by 30 seconds. The first json-render and A2UI passes came later.](../../../docs/media/daero-first-edit-en.svg)
 
 The [prespecified decision](PROTOCOL.ko.md) supports an advantage against the two JSON integrations **for these prompts and this deadline**. OpenUI remained inconclusive. All four replies originally rejected for characters in OpenUI labels passed unchanged under a wider display alphabet. This [post hoc replay](../../results/comparison/six/labels.json) gives 44 final OpenUI passes to Daero's 42. Those four have no original edit timestamps. The adjusted 30-second OpenUI count could be anywhere from 40 to 44. The deployed and wording-tuned 228K Flow models scored zero direct calculator passes each. The 240 Qwen trials and 96 direct predictions matched their offline replays. A batch timer reset affected progress estimation only. All groups finished well before the deadline. This test excludes speech, cold start, streaming UI, full app builders and product-wide claims.
 
