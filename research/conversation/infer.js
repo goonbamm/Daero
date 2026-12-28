@@ -80,6 +80,19 @@ export function normalizeSpoken(text) {
     /([을를]) (?:좀 )?(?:알|볼|확인할) 수 (?:있을까|있나요|있니|있나|있어)[요.?!]*$/,
     '$1 알고 싶어'
   )
+  // A speech recognizer often joins right or left modifiers to the
+  // measured field. Separate only around an aggregate and only outside a
+  // literal followed by 인. Never invent the operation from an industry,
+  // product name or a similar-sounding word.
+  s = s
+    .replace(
+      /(^| )(평균|최저|최고|최대|최소)(?!(?:값|치|한|화|한도|한계|한번|한의|인|이[고면]|은|는|을|를|의|가|이)(?:$|[ .?!]))(?=[가-힣]{2,}(?:[.?! ]|$))/gu,
+      '$1$2 '
+    )
+    .replace(
+      /([가-힣a-zA-Z0-9])(합계|총합|총액|평균|최댓값|최솟값|개수|건수|목록)(?=(?:[이가은는을를]|인가요|인지|이야)?(?:[ .?!]|$))/gu,
+      '$1 $2'
+    )
   return colorCondition(numerals(s))
 }
 

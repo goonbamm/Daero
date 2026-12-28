@@ -18,6 +18,7 @@ import {
 } from './outline-review.js'
 import { readable } from './program-view.js'
 import { createBook } from './book.js'
+import { book as recordPlan, previewBook, preferBook } from './record-review.js'
 import { valid, proposalFor } from './schema.js'
 import { button, el, createRenderer } from './widgets.js'
 import { createMachine, programLimit } from './program.js'
@@ -184,7 +185,7 @@ $('#history').onclick = () => {
     el(
       'p',
       null,
-      '이 탭에서 확정한 최근 요청을 다시 엽니다. 문장 계산기는 각 요청의 값을 따로 유지합니다.'
+      '이 탭에서 확정한 최근 요청을 다시 엽니다. 문장 계산기와 기록장은 요청별로 입력값을 따로 유지합니다.'
     ),
     ...entries
   )
@@ -589,12 +590,14 @@ const language = $('#speech-language')
 language.onchange = () => {
   $('#speech-note').hidden = language.value !== 'server'
 }
+let recordDrafts = localVoice && document.documentElement.hasAttribute('data-record-preview')
 function addSpeechProvider(speech) {
   if (!speech || localVoice || !['ko', 'en'].includes(speech.language)) return
   const script = document.createElement('script')
   script.src = new URL('local.js', document.baseURI).href
   script.onload = () => {
     const label = speech.language === 'ko' ? '한국어' : 'English'
+    recordDrafts = speech.drafts === true
     language.add(new Option('서버 ' + label + ' · 음성 전송', 'server'))
   }
   document.head.append(script)
@@ -720,6 +723,40 @@ $('#mic').onclick = () => {
             : ' 브라우저의 인식 서비스로 음성이 전송될 수 있어요.')
     )
   }
+  // A person can type before the end of a question. Preserve an edited
+  // provisional book on this turn even if recognition later fails or the
+  // last reading asks for different columns. Never send its rows back.
+  const editedBook = () =>
+    !rec.continuous &&
+    !followUp &&
+    !!rec.lastHypothesis &&
+    session.active &&
+    session.state.phase === 'preview' &&
+    recordPlan(session.state.design) &&
+    hasEditedDraft()
+  const keepBook = (final = '') => {
+    if (!editedBook()) return false
+    const next = final ? book.planner(final, saved.specs) : null
+    if (next?.length === 1 && next[0].source === session.state.design.source) return false
+    stop()
+    early.clear()
+    input.value = rec.lastHypothesis
+    resize()
+    const held = session.active.finish(session.state.visible)
+    paint(held.visible)
+    remember(input.value, held.visible)
+    const canOpen = recordPlan(proposalFor(next))
+    message(
+      final
+        ? '편집한 기록장을 유지했어요. 마지막으로 들은 문장 “' + final.slice(0, 160) + '” '
+        : '음성 인식이 끝나기 전에 중단됐습니다. 편집한 기록장은 그대로 유지했어요.'
+    )
+    if (canOpen)
+      $('#message').append(
+        button(null, '새 기록장 열기', () => execute(final, next), 'cancel-question')
+      )
+    return true
+  }
   rec.onstart = listen
   speech = rec
   rec.onresult = (e) => {
@@ -738,6 +775,7 @@ $('#mic').onclick = () => {
     resize()
     if (!rec.continuous && results.length && results.every((r) => r.isFinal)) {
       meter?.confirm()
+      if (keepBook(input.value)) return
       const prepared = rec.ahead?.take(input.value)
       stop()
       try {
@@ -748,6 +786,7 @@ $('#mic').onclick = () => {
       }
       warnAboutReview(rec)
     } else {
+      if (editedBook()) return
       rec.ahead?.observe(input.value)
       // An acoustic restart can leave only a short question fragment.
       // Wait for the next replacement, preserving the complete preview.
@@ -773,7 +812,7 @@ $('#mic').onclick = () => {
     }
   }
   rec.onerror = (e) => {
-    if (speech !== rec) return
+    if (speech !== rec || keepBook()) return
     restore()
     message(
       ['not-allowed', 'service-not-allowed'].includes(e.error)
@@ -782,7 +821,7 @@ $('#mic').onclick = () => {
     )
   }
   rec.onend = () => {
-    if (speech !== rec) return
+    if (speech !== rec || keepBook()) return
     if (rec.continuous && heard && finalText) {
       input.value = finalText
       meter?.confirm()
@@ -797,6 +836,8 @@ $('#mic').onclick = () => {
     message(hosted ? '서버 음성 인식을 준비 중이에요.' : '기기 내 음성 인식을 준비 중이에요.')
     rec.accept = (text) => Boolean(reply(text) || planner(text, saved.specs))
     rec.hold = (draft, primary) => trailingHypothesis(draft, primary) && !rec.accept(primary)
+    const readBooks = (hosted || localVoice) && recordDrafts && !rec.continuous && !followUp
+    if (readBooks) rec.liveReview = true
     const observedOutlines = new Set()
     const evidence = (proposal, interim) => ({
       interim,
@@ -817,11 +858,15 @@ $('#mic').onclick = () => {
       )
         return false
       const key = (text) => text.replace(/[\s.,!?。]/g, '')
-      if (!key(partial).startsWith(key(primary)) || key(partial) === key(primary)) return false
+      const extendsText = key(partial).startsWith(key(primary))
+      if ((!readBooks && !extendsText) || key(partial) === key(primary)) return false
       const candidate = interimPlanner(partial, saved.specs)
       if (!candidate || !book.guard(partial, candidate, saved.specs)) return false
       const design = proposalFor(candidate)
       const current = session.state.phase === 'preview' ? session.state.design : null
+      if (readBooks && recordPlan(design))
+        return previewBook(primary, partial, design, current, hasEditedDraft())
+      if (!extendsText) return false
       const accepted =
         directionOnly(current, design) ||
         preferOutline(primary, partial, current, design, evidence(design, true))
@@ -842,6 +887,8 @@ $('#mic').onclick = () => {
         )
       if (math && calculationKeys.size < 12) calculationKeys.add(fieldNames(proposal))
       const prior = planner(primary, saved.specs)
+      if (accepted && readBooks && recordPlan(proposal))
+        return previewBook(primary, partial, proposal, session.state.design, hasEditedDraft())
       if (accepted && proposal.outline) {
         const preferred = preferOutline(
           primary,
@@ -870,6 +917,11 @@ $('#mic').onclick = () => {
       const primary = planner(first, saved.specs)
       const a = proposalFor(primary)
       const b = proposalFor(revised)
+      if (readBooks && (recordPlan(a) || recordPlan(b))) {
+        const visible = session.state.phase === 'preview' ? session.state.design : null
+        rec.bookChanged = preferBook(first, second, a, b, visible, hasEditedDraft())
+        return rec.bookChanged
+      }
       if (!rec.continuous && !followUp) {
         if (primary && (a?.outline || b?.outline) && changedSpokenFact(first, second)) return false
         if (
@@ -944,7 +996,9 @@ $('#mic').onclick = () => {
 
 function warnAboutReview(rec) {
   if (request) return
-  if (rec.draftConfirmed)
+  if (rec.bookChanged)
+    message('전체 음성을 다시 읽어 기록장을 만들었습니다. 항목과 조건이 맞는지 확인해 주세요.')
+  else if (rec.draftConfirmed)
     message(
       '두 인식 결과 중 먼저 뜬 계산식과 일치하는 문장을 골랐어요. 입력값과 식을 확인해 주세요.'
     )

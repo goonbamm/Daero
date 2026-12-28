@@ -104,3 +104,29 @@ export async function verify(page, expected, ko = true, screen = null) {
   }
   return { reason: null, passed: steps.length }
 }
+
+// Read the program through the same dialog a user can open. Evaluate
+// expected actions only after measuring the rendered screen.
+export async function confirmPage(page, expected, screen) {
+  const { reason, app } = inspect(expected, screen)
+  if (reason) return { source: null, actions: { reason, passed: 0 } }
+  const source = await page.evaluate(() => {
+    document.querySelector('#code').click()
+    const dialog = document.querySelector('dialog[open]')
+    const specs = JSON.parse(dialog.querySelector('pre').textContent)
+    dialog.close()
+    return specs.length === 1 ? (specs[0].source ?? null) : null
+  })
+  if (source !== app.source) return { source, actions: { reason: 'actual program', passed: 0 } }
+  try {
+    return { source, actions: await verify(page, expected, true, screen) }
+  } catch (e) {
+    // Do not discard this attempt or continue grading partial data.
+    if (
+      e.name !== 'AssertionError' &&
+      !/No action|No input|Rejected edit|No output/.test(e.message)
+    )
+      throw e
+    return { source, actions: { reason: 'DOM action', passed: 0 } }
+  }
+}

@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { digest } from '../fields/corpus.js'
 import { readRows, ms, quantile } from '../fields/study.js'
-import { snapshot, verify } from './screen.js'
+import { snapshot, confirmPage } from './screen.js'
 
 const [goals, out] = process.argv.slice(2)
 if (!out) throw Error('Usage: node research/conversation/play.js QUESTIONS OUTPUT')
@@ -35,8 +35,8 @@ try {
     }, request)
     const screen = await page.evaluate(snapshot)
     assert.equal(screen.text, request)
-    const grade = await verify(page, query, true, screen)
-    logs.push({ id, sync: ms(timing[0]), frames: ms(timing[1]), screen, ...grade })
+    const { source, actions } = await confirmPage(page, query, screen)
+    logs.push({ id, sync: ms(timing[0]), frames: ms(timing[1]), screen, source, ...actions })
   }
   assert.deepEqual(issues, [])
   const header = {

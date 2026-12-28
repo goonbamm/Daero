@@ -133,13 +133,15 @@ npm start
 
 `GENLET_TAIL_PREVIEW=1`은 [지정한 한국어 Zipformer](../examples/voice/README.md#한국어-끝소리-미리-읽기)의 마지막 음절을 임시로 확인합니다. 표의 항목이 정해지면 발화가 끝나기 전에도 순위를 제안할 수 있습니다. 별도 CPU와 메모리가 필요하며 기본값은 꺼짐입니다.
 
+`GENLET_RECORD_PREVIEW=1`은 한국어 Zipformer 두 모델과 끝소리 미리 읽기 의존성을 사용합니다. 앞부분과 끝소리 인식, 짧은 쉼에서의 재인식, 집계 어휘 가중치를 함께 켭니다. [기록장 미리보기](../examples/voice/README.md#기록장-미리보기)에서 두 가지 실행 방법과 초안 보존 범위를 확인하세요. 기본값은 꺼짐입니다.
+
 `GENLET_KOREAN_WORDS=1`은 두 Zipformer 인식 문장을 서버에 설치한 Kiwi로 비교합니다. [측정값 이름 검토](../examples/voice/README.md#한국어-비교-질문의-문장-검토)는 사용자가 편집한 미리보기에는 적용하지 않습니다. 음성 인식과 별도로 문장을 외부에 전송하지 않습니다. 기본값은 꺼짐입니다.
 
 아래는 별도 환경에서 실행하는 Vosk와 Whisper 설정입니다. 앞에서 설정한 한국어 전용 변수를 해제하세요.
 
 ```sh
 unset GENLET_ZIPFORMER_PATH GENLET_REVIEW_PATH GENLET_EARLY
-unset GENLET_TAIL_PREVIEW GENLET_KOREAN_WORDS
+unset GENLET_TAIL_PREVIEW GENLET_KOREAN_WORDS GENLET_RECORD_PREVIEW
 python -m pip install -r examples/voice/requirements-refine.txt
 export GENLET_PYTHON="$(command -v python)"
 export GENLET_VOSK_PATH=/absolute/path/vosk-model-small-ko-0.22

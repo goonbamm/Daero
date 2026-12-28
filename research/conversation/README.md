@@ -37,11 +37,19 @@ We sent 871 distinct earlier prompts through both the previous quantity-aware ca
 
 Same [inclusion and scoring rules](../fields/PLAN.md). The larger set is 4,485 distinct questions retained from 15,878 test questions. The ordinary planner also considers other tasks. It passed 178 fewer than the original dedicated desk, which scored 3,496. Counting other apps and abstentions as failures keeps the denominator intact. The corresponding development result was 1,786/2,373. With 96 warm-ups, a single Node pass over all 4,485 [attempts](../results/conversation/english.jsonl) took 3.460 ms median and 7.339 ms p95 per planner call, excluding grading and rendering. These times cover the same machine as the original study, with a different execution path and number of passes.
 
+## Local speech experiment
+
+[Run with two local Korean recognizers](../../examples/voice/README.md#기록장-미리보기) or inspect the [follow-up protocol](PLAN.md). The normal standalone file has browser speech if supported. The opt-in record recognizer needs the local server. A provisional form can be edited before recognition finishes. If its schema changes or recognition fails while the user is typing, keep the edited form. A different recognized record book can be opened explicitly. [Browser test](../../tests/record-draft-browser.js).
+
+A separate, **exposed development run** using [the earlier 40 recordings](../results/conversation/dev-drafts.jsonl) in the main demo with draft recognition produced 16, 22, 26 and 26 stable successes by the end, +250 ms, +2 seconds and final. There were 281 checks of actual row and filter edits and initial states. The corresponding latest samples were 17, 23, 26 and 26. The last question briefly passed and then lost its correct interpretation. One stale callback on question 32 sampled a newer transcript twice. The new procedure cancels superseded callbacks. These development logs predate the edited-form protection and the live-source fingerprint. Their `main` field is the standalone HTML digest. The test loaded live sources.
+
 ## 한국어
 
 [기본 데모](../../demo/Daero.zip?raw=true)에서 **더 보기 → 상품 조회**를 누르거나 “파란 제품 중 재고가 열 개 미만인 상품의 이름을 보고 싶어”라고 입력하세요. 색상이 파랑인 물잔 8개와 큰 접시 10개를 기록하면 물잔만 나옵니다. **미만 재고**를 11로 바꾸면 두 상품이 모두 보입니다. 원본에서 행을 눌러 수정하거나 삭제할 수 있습니다. **명세 → HTML 저장**은 초기 앱만 저장합니다. 입력한 기록은 파일에 담기지 않습니다.
 
 이미 읽은 한국어 문장 40개를 다시 검사한 결과는 글 입력 28→39개, 기존 추가 인식 방식의 마지막 문장 23→29개입니다. 후자는 저장한 인식 문장을 새 해석기에 넣은 실험입니다. 음성 속도를 새로 잰 결과로 해석할 수 없습니다. 항목 이름과 숫자, 조건이 틀릴 수 있으니 **설계 보기**에서 확인하세요.
+
+[음성 실험 실행 방법](../../examples/voice/README.md#기록장-미리보기) · [새 평가 계획](PLAN.md) · 한 문장 모드에서 음성 인식 중 먼저 기록을 입력했다면, 나중에 들은 문장이 다른 기록장을 제안해도 편집하던 앱을 유지합니다. 기록은 탭을 새로고침하면 사라집니다.
 
 ## Reproduction
 

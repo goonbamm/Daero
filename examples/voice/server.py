@@ -303,7 +303,8 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
             raise web.HTTPNotFound()
         content = path.read_bytes()
         if name == "index.html":
-            content = content.replace(b'<html lang="ko">', b'<html lang="ko" data-local-voice>')
+            attrs = b' data-record-preview' if drafts else b''
+            content = content.replace(b'<html lang="ko">', b'<html lang="ko" data-local-voice' + attrs + b'>')
             content = content.replace(b"</head>", b'<script src="./local.js"></script></head>')
         return web.Response(body=content, content_type=TYPES[path.suffix[1:]], headers=headers)
 
@@ -315,7 +316,9 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
 
 
 async def run(model_path, port, second_pass=None, language="ko", transducer=False, review_path=None,
-              early=False, tail=False, words=False, quantities=None, drafts=False):
+              early=False, tail=False, words=False, quantities=None, drafts=False, operators=False):
+    if operators and not (early and review_path and transducer and language == "ko" and drafts and tail):
+        raise ValueError("Operator review requires Korean Zipformer, review, early drafts and tail")
     if quantities and (not review_path or not transducer or language != "ko" or
                        words or tail or second_pass):
         raise ValueError("The numeric pass requires both Korean Zipformer models alone")
@@ -341,7 +344,7 @@ async def run(model_path, port, second_pass=None, language="ko", transducer=Fals
         review = NumericReview(review_path, quantities)
     elif review_path:
         from zipformer import reviewer
-        review = reviewer(review_path)
+        review = reviewer(review_path, operators=operators)
     projector = None
     if tail:
         from tail import projections
@@ -371,7 +374,8 @@ if __name__ == "__main__":
     parser.add_argument("--review", type=Path, help="Optional local offline Zipformer model directory")
     parser.add_argument("--early", action="store_true", help="Also propose bounded interim offline hypotheses")
     parser.add_argument("--tail", action="store_true", help="Preview the ending of Korean comparisons")
-    parser.add_argument("--drafts", action="store_true", help="Use --tail without a question-word gate in the records lab")
+    parser.add_argument("--operators", action="store_true", help="Also listen for Korean record operations at pauses")
+    parser.add_argument("--drafts", action="store_true", help="Preview Korean records with --tail without a question-word gate")
     parser.add_argument("--quantities", type=Path, help="Local numeric CTC head for Korean arithmetic")
     parser.add_argument("--words", action="store_true", help="Score complete Korean alternatives with Kiwi")
     parser.add_argument("--language", choices=("ko", "en"), default="ko")
@@ -381,6 +385,6 @@ if __name__ == "__main__":
     try:
         asyncio.run(run(args.model, args.port, args.refine, args.language,
                         args.zipformer, args.review, args.early, args.tail, args.words, args.quantities,
-                        args.drafts))
+                        args.drafts, args.operators))
     except KeyboardInterrupt:
         pass

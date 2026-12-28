@@ -27,12 +27,19 @@ def load(directory: Path):
     )
 
 
-def reviewer(directory: Path):
+def reviewer(directory: Path, *, operators=False):
     from threading import Lock
     import numpy as np
     import sherpa_onnx
 
-    model = sherpa_onnx.OfflineRecognizer.from_transducer(**files(directory))
+    config = files(directory)
+    if operators:
+        # A small prior on question words and operations. No user-specific
+        # field names, values, numbers or example sentences in this list.
+        config.update(decoding_method="modified_beam_search", max_active_paths=6,
+                      hotwords_score=2.0,
+                      hotwords_file=str(Path(__file__).with_name("operators.txt")))
+    model = sherpa_onnx.OfflineRecognizer.from_transducer(**config)
     lock = Lock()
 
     def recognize(pcm):
@@ -43,6 +50,9 @@ def reviewer(directory: Path):
             model.decode_stream(stream)
             return stream.result.text.strip()
 
+    if operators:
+        recognize.on_pause = True
+        recognize.max_age = 8
     return recognize
 
 

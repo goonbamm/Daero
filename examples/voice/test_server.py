@@ -2,13 +2,35 @@
 from unittest import main, TestCase
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 
 from aiohttp import WSServerHandshakeError, WSMsgType
 from aiohttp.test_utils import AioHTTPTestCase
 
 from server import BLOCK, create_app, preview_due
-from zipformer import Endpoint, Stream, files
+from zipformer import Endpoint, Stream, files, reviewer
+
+
+class OperatorReviewTest(TestCase):
+    @patch.dict("sys.modules", {"sherpa_onnx": MagicMock()})
+    @patch("zipformer.files", side_effect=lambda directory: dict(num_threads=1))
+    def test_operator_vocabulary_is_opt_in(self, _files):
+        import sherpa_onnx
+        create = sherpa_onnx.OfflineRecognizer.from_transducer
+        standard = reviewer(Path("."))
+        create.assert_called_once_with(num_threads=1)
+        self.assertFalse(hasattr(standard, "on_pause"))
+        draft = reviewer(Path("."), operators=True)
+        self.assertTrue(draft.on_pause)
+        self.assertEqual(draft.max_age, 8)
+        options = create.call_args.kwargs
+        self.assertEqual(options["decoding_method"], "modified_beam_search")
+        self.assertEqual((options["max_active_paths"], options["hotwords_score"]), (6, 2.0))
+        words = Path(options["hotwords_file"]).read_text(encoding="utf-8").splitlines()
+        self.assertIn("합계", words)
+        self.assertEqual(len(set(words)), len(words))
+        for word in words:
+            self.assertRegex(word, r"^[가-힣]+$")
 
 
 class Fake:
@@ -41,6 +63,7 @@ class VoiceServerTest(AioHTTPTestCase):
     async def test_site(self):
         page = await self.client.get("/")
         self.assertIn("data-local-voice", await page.text())
+        self.assertNotIn("data-record-preview", await page.text())
         self.assertIn("frame-ancestors 'none'", page.headers["Content-Security-Policy"])
         self.assertFalse((await (await self.client.get("/config")).json())["ai"])
         self.assertEqual((await self.client.get("/server.py")).status, 404)
@@ -155,6 +178,16 @@ class ReviewTest(AioHTTPTestCase):
                 await socket.send_bytes(bytes(BLOCK*2))
             self.assertFalse((await socket.receive_json())["final"])
             self.assertEqual((await socket.receive_json())["alternative"], "4 blocks")
+
+
+class RecordPreviewTest(AioHTTPTestCase):
+    async def get_application(self):
+        return create_app(object(), transducer=True, tail=lambda: None, drafts=True)
+
+    async def test_exposes_only_the_opt_in_switch(self):
+        page = await self.client.get("/")
+        self.assertIn("data-local-voice data-record-preview", await page.text())
+        self.assertEqual((await self.client.get("/operators.txt")).status, 404)
 
 
 class PausePreviewTest(AioHTTPTestCase):

@@ -60,6 +60,7 @@ export function createApp({
           refine: voice.refine,
           ...(voice.review ? { review: true } : {}),
           ...(voice.tail ? { tail: true } : {}),
+          ...(voice.drafts ? { drafts: true } : {}),
           ...(voice.words ? { words: true } : {}),
         }
       return send(200, JSON.stringify(config))
@@ -209,14 +210,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.env.GENAPP_API_KEY || ((path || voicePath) && !origin)
       ? '127.0.0.1'
       : process.env.HOST || '127.0.0.1'
+  const drafts = process.env.GENLET_RECORD_PREVIEW === '1'
   const voice = voicePath
     ? await startSpeech({
         model: voicePath,
         zipformer: Boolean(zipformer),
         refine: process.env.GENLET_REFINE_PATH,
         review: process.env.GENLET_REVIEW_PATH,
-        early: process.env.GENLET_EARLY === '1',
-        tail: process.env.GENLET_TAIL_PREVIEW === '1',
+        early: drafts || process.env.GENLET_EARLY === '1',
+        tail: drafts || process.env.GENLET_TAIL_PREVIEW === '1',
+        drafts,
+        operators: drafts,
         words: process.env.GENLET_KOREAN_WORDS === '1',
         language: process.env.GENLET_LANGUAGE,
         python: process.env.GENLET_PYTHON,
