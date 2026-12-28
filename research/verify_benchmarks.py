@@ -52,6 +52,14 @@ def comparison():
         TWO / "labels.mjs",
         "three",
     )
+    latency = TWO.parent / "latency"
+    run("Missing-time and reversal controls", PYTHON, latency / "test_bounds.py")
+    run(
+        "336 generation times and bounds on first successful edits",
+        PYTHON,
+        latency / "tables.py",
+        "--check",
+    )
     run("Offline viewer data and license", PYTHON, TWO / "view/build.py", "--check")
     arithmetic = TWO.parent / "equivalence"
     run("Exact-arithmetic controls", PYTHON, arithmetic / "test_identity.py")

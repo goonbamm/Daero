@@ -142,7 +142,7 @@ A first edit counted only if the app also passed the label, input order, initial
 
 **The label filter matters.** All four rejected OpenUI replies passed unchanged when unit symbols and question marks were allowed in display labels. This [post hoc replay](research/comparison/six/README.md#문법-검사에-따른-차이) gives **44/48 final passes for OpenUI and 42/48 for Daero program**. Those four replies lack original edit times, so the 30-second counts stay as recorded.
 
-A separate [check of the arithmetic](research/comparison/equivalence/README.md#english) found **46/48 equivalent formulas for each** of Daero program and OpenUI when those replies were included. Names, order and initial values also matter for usable apps.
+On **33/48** requests, Daero program’s first correct edit took less time than OpenUI took to finish generating its reply. The reverse held on **7 to 9**. These [post hoc bounds](research/comparison/latency/README.md#english) rely on waiting for the entire reply before rendering. A separate [arithmetic check](research/comparison/equivalence/README.md#english) found **46/48 equivalent formulas for each** when the four replies were included.
 
 The published and wording-tuned 228K Flow predictors each passed **0/48** directly without Qwen. No setup produced a passing calculator within one second.
 
