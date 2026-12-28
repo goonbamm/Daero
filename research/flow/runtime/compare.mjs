@@ -1,7 +1,10 @@
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 
-const read = (s) => readFileSync(new URL(s, import.meta.url), 'utf8').trim()
+const arm = process.argv[2] ?? 'runtime'
+assert(['frame', 'guarded', 'runtime'].includes(arm))
+const sourceDir = new URL('../' + arm + '/', import.meta.url)
+const read = (s) => readFileSync(new URL(s, sourceDir), 'utf8').trim()
 const runs = (s) => read(s).split('\n').map(JSON.parse)
 const candidate = read('locked.sha256').split(' ')[0]
 const report = []

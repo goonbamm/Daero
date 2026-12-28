@@ -1,12 +1,12 @@
 # Daero Flow
 
-[오프라인 데모](Daero-flow.zip?raw=true) · [모델 구조와 학습](MODEL.ko.md) · [문항별 실패 분석](gaps.ko.md) · [재현 절차](reproduce.md) · [English](#english)
+[편집기 수정판 데모](guarded/Daero-guarded.zip?raw=true) · [동결판 데모](Daero-flow.zip?raw=true) · [모델 구조와 학습](MODEL.ko.md) · [문항별 실패 분석](gaps.ko.md) · [재현 절차](reproduce.md) · [English](#english)
 
 **처음 보는 복합 자유 요청 32건을 끝까지 해결한 앱은 두 빌드 모두 0건이었다.** 학습에서 특정 연산 조합을 뺀 별도 과제에서는 기존 Wiring이 1/16, Flow 빌드가 4/16을 해결했다. Flow 모델이 직접 만든 앱은 3개였다. [진행 기준](PLAN.ko.md)을 충족하지 못해 연구 브랜치에만 공개한다. 기본판과 GitHub Pages는 유지한다.
 
 ## 무엇이 가능해졌나
 
-ZIP을 풀어 브라우저로 `Daero-flow.html`을 연다. 다음은 [지정 조합 T13](targeted.json)의 실제 요청이다.
+편집기 수정판 ZIP을 풀어 브라우저로 `Daero-guarded.html`을 연다. 최초 평가를 재현하려면 동결판의 `Daero-flow.html`을 사용한다. 다음은 [지정 조합 T13](targeted.json)의 실제 요청이다.
 
 > 친구들끼리 볼링을 쳤는데 게임 수가 제각각이야. 한 게임당 평균 점수가 제일 높은 친구를 동점자까지 전부 알려 줘.
 
@@ -73,6 +73,20 @@ Flow는 228,428개 파라미터를 처음부터 학습한 소형 Transformer다.
 
 [자유 요청 256회](open-summary.json)와 [지정 조합 32회](targeted-summary.json)에서 브라우저 오류와 문서 가로 넘침은 360px·1280px 모두 0건이었다. 두 HTML의 CSS 해시가 같고 렌더러와 실행기는 그대로다. 반복 시 첫 결과와 달라진 자유 응답은 없었다. [텍스트 원본 기록](open-runs.jsonl) · [지정 조합 기록](targeted-runs.jsonl)
 
+### 입력 처리 개선 후 재측정
+
+모델과 디자인을 고정하고 예열과 미리보기를 바꿨다. 매번 같은 32개 자유 요청으로 Wiring도 함께 재측정했다. 기기 부하가 달라지므로 각 행 안에서만 비교한다. 초기 로딩은 Wiring 대비 중앙값 변화율이다.
+
+| 후속 빌드 | 텍스트 중앙값, Wiring → Flow | p95, Wiring → Flow | 초기 로딩 | 판정 |
+|---|---:|---:|---:|---|
+| [추론만 예열](runtime/open-summary.json) | 50.10 → 50.20ms | 106.70 → 121.20ms | −2.09% | p95 미달 |
+| [미리보기 중복 제거](frame/open-summary.json) | 49.50 → 45.50ms | 91.10 → 88.00ms | −1.11% | 속도 통과, 편집 유실로 배포 제외 |
+| [편집기 수정판](guarded/open-summary.json) | 44.25 → 47.55ms | 75.00 → 69.40ms | −1.36% | 세 속도 기준 및 편집 검사 통과 |
+
+수정판은 초기 로딩 중앙값이 427.71ms에서 421.90ms로 줄었다. 자유 요청과 지정 조합을 합친 [288회 출력 대조](guarded/parity.json)에서 원본과의 차이, 브라우저 오류, 가로 넘침은 모두 0건이었다. [규칙 편집 검사](frame/guard.json)에서도 수정한 계산이 적용됐다.
+
+입력과 제출을 같은 프레임에 처리하면 중간 미리보기를 한 번 건너뛸 수 있다. 이번 측정은 이 조건에서 얻은 결과다. 일반 타이핑이나 음성에서의 속도는 따로 검증해야 한다. 후속 실험은 이미 채점한 요청을 다시 사용했으므로 블라인드 정답률에는 포함하지 않았다. [변경 내역과 후속 실험 원본](runtime/README.md)
+
 ## 음성
 
 같은 합성 음성 32개를 Vosk로 한 번씩 인식하고 인식 문장과 도착 시간을 양쪽에 동일하게 재생했다. 최초 조작은 화면이 생기는 즉시 시도했다. 말끝 250ms 이내에 확인되고 인식 확정 시 같은 값이 남은 후보는 Wiring 5개, Flow 1개였다. 이 중 각 빌드에서 한 건씩은 도중에 값이 사라졌다. 블라인드로 목적과 대조하자 **올바른 동작까지 유지된 경우는 양쪽 모두 0/32**였다. 음성 기준을 실질적으로 달성했다고 보지 않는다.
@@ -90,5 +104,7 @@ Flow는 228,428개 파라미터를 처음부터 학습한 소형 Transformer다.
 Flow is an experimental 228,428-parameter Transformer trained from scratch. The browser predicts typed fields, references, guards and multiple updates using 16 parallel queries. The compiler maps a limited grammar to Daero’s existing VM and renderer. The [offline download](Daero-flow.zip?raw=true) requires no model server.
 
 Both builds solved **0/32** previously unseen open goals. On held-out operation pairs, Flow solved 4/16, including three direct model successes and one fallback, versus 1/16 for Wiring. One success per build used undo and re-entry for a changed last record. The frozen build missed the p95 and initial-load limits. Neither build retained a semantically correct first action on the 32 synthetic voice trials. The default app and Pages remain unchanged.
+
+The [corrected preview build](guarded/Daero-guarded.zip?raw=true) passed the three speed limits on a [separate regression run](runtime/README.md) with input and submission in the same frame. All 288 responses matched the frozen runs. Voice and independent grading cover only the frozen build.
 
 [Reproduce](reproduce.md) · [Sealed protocol](FREEZE.md) · [Per-case verdicts](results.json) · [Novelty](novelty.json)

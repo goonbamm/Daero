@@ -1,0 +1,151 @@
+{
+  "browser": "156.0.8078.79",
+  "group": "open",
+  "repeats": 4,
+  "goals": 32,
+  "bytes": [
+    4017538,
+    4024453
+  ],
+  "html": [
+    "ced5cf2d9b766835153bb4da5143e82b061254ef5979a9c0c159abc08224c730",
+    "d9be1fc4f50775b4e4cccb8f34bf7ee23dc41ceb692a263b61d0628f6342bcb9"
+  ],
+  "cssEqual": true,
+  "cssHash": "fcf670dca68a4ed60f2ffab43e83e63fa0fa625571ab513ef594e1455cc18b60",
+  "goalsHash": "e5a68da14609a37f9c6755ea3e1da77825560f42afc72b9d869179751539b80a",
+  "attempts": 256,
+  "screenshots": [],
+  "measures": [
+    {
+      "arm": "wiring",
+      "n": 128,
+      "load": {
+        "median": 427.708,
+        "p95": 566.79
+      },
+      "sync": {
+        "median": 29,
+        "p95": 60.3
+      },
+      "ms": {
+        "median": 44.25,
+        "p95": 75
+      },
+      "declinedFirst": [
+        "R06",
+        "R07",
+        "S07",
+        "R09"
+      ],
+      "wiringFirst": [
+        "R02",
+        "S02",
+        "R04",
+        "S04",
+        "R05",
+        "S05",
+        "S06",
+        "R08",
+        "S08",
+        "R10",
+        "R11",
+        "R12",
+        "R14",
+        "R16",
+        "S16"
+      ],
+      "flowFirst": [],
+      "otherFirst": [
+        "R01",
+        "S01",
+        "R03",
+        "S03",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "R13",
+        "S13",
+        "S14",
+        "R15",
+        "S15"
+      ],
+      "noSourceOrToolsFirst": [],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    },
+    {
+      "arm": "flow",
+      "n": 128,
+      "load": {
+        "median": 421.899,
+        "p95": 583.75
+      },
+      "sync": {
+        "median": 29.2,
+        "p95": 54.5
+      },
+      "ms": {
+        "median": 47.55,
+        "p95": 69.4
+      },
+      "declinedFirst": [
+        "R02",
+        "R07",
+        "S07",
+        "R09"
+      ],
+      "wiringFirst": [],
+      "flowFirst": [
+        "S02",
+        "S03",
+        "R04",
+        "S04",
+        "R05",
+        "R06",
+        "R08",
+        "R11",
+        "S11",
+        "S13",
+        "S14",
+        "R15",
+        "R16"
+      ],
+      "otherFirst": [
+        "R01",
+        "S01",
+        "R03",
+        "S05",
+        "S06",
+        "S08",
+        "S09",
+        "R10",
+        "S10",
+        "R12",
+        "S12",
+        "R13",
+        "R14",
+        "S15",
+        "S16"
+      ],
+      "noSourceOrToolsFirst": [],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    }
+  ],
+  "deltas": [
+    {
+      "reference": "wiring",
+      "compared": "flow",
+      "medianMs": 3.3,
+      "p95Ms": -5.6,
+      "medianPairedMs": -0.05,
+      "medianLoadPct": -1.358
+    }
+  ],
+  "openTimingPassed": true,
+  "changedOnRepeat": []
+}

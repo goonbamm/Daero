@@ -28,3 +28,6 @@ public/flow-weights.js linguist-generated=true
 research/flow/*-runs.jsonl linguist-generated=true
 research/flow/runtime/*-runs.jsonl linguist-generated=true
 research/flow/frame/*-runs.jsonl linguist-generated=true
+research/flow/guarded/*-runs.jsonl linguist-generated=true
+# A blank context line in a unified diff requires a space marker.
+research/flow/**/*.patch whitespace=-blank-at-eol

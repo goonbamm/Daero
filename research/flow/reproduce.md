@@ -4,11 +4,12 @@ For the offline demo, extract [Daero-flow.zip](Daero-flow.zip?raw=true) and open
 
 ## Frozen builds
 
-Start in the repository root with full Git history. Run the blocks in one Bash session. The reference environment used Node 24.22.3, esbuild 0.25.12, Playwright 1.56.1, Chromium 156.0.8078.79 and Python 3.12.14 on Linux. Adjust `CHROMIUM_PATH` for your installation. Use fresh directories for each run. The harness records the exact input bytes and refuses to overwrite existing measurements.
+Start at the root of a clean research/flow checkout with full Git history. Run the blocks in one Bash session. The reference environment used Node 24.22.3, esbuild 0.25.12, Playwright 1.56.1, Chromium 156.0.8078.79 and Python 3.12.14 on Linux. Adjust `CHROMIUM_PATH` for your installation. Use fresh directories for each run. The harness records the exact input bytes and refuses to overwrite existing measurements.
 
 ```bash
 set -euo pipefail
 d=research/flow
+results="$PWD"
 work=$(mktemp -d)
 git worktree add --detach "$work/frozen" 7ba9bef
 cd "$work/frozen"
@@ -100,38 +101,39 @@ Give independent graders the sealed criteria and randomized review files. Keep t
 
 ## Check the archived evidence on the research branch
 
-Return to a checkout containing the results. With Node dependencies installed,
-the first command verifies archived evidence without repeating any measurements.
-The second check also rebuilds fingerprints from the regenerated targets.
-For the separate warm-up experiment, build the two offline HTML files as above
-and run the following from this results checkout.
+Return to the results checkout. The first verification reads the archived
+files. The second also checks the deployed HTML bytes and recomputes
+novelty from the training targets.
 
 ```bash
+cd "$results"
+npm ci
 node research/flow/verify.mjs
+mkdir -p dist
+cp "$work/frozen/dist/Daero-flow.html" "$work/frozen/dist/Daero-wiring.html" dist/
 bash research/flow/runtime/build.sh
-node research/flow/verify.mjs --built --training "$work/all.jsonl"
-```
-
-The post-evaluation [warm-up patch](runtime/start.patch) runs in a new directory
-under `dist`. It writes `dist/Daero-start.html` and preserves both frozen
-files. To repeat its timing check, substitute this candidate as the second
-HTML argument to the paired harness and use fresh output paths. The archived
-[comparison](runtime/compare.mjs) checks all response fields against the
-original observations. A retest of these public requests cannot supply new
-blind evidence.
-
-For the text preview experiment, add the two commands below **before** the
-`--built` verification above. With all four HTML candidates present, the
-interaction checks run on offline Chromium.
-
-```bash
 bash research/flow/frame/build.sh
 bash research/flow/frame/guarded.sh
+node research/flow/verify.mjs --built --training "$work/all.jsonl"
 node research/flow/frame/check.mjs
 node research/flow/frame/guard.mjs
+node research/flow/runtime/compare.mjs guarded
+python3 research/flow/guarded/package.py
 ```
 
-The timing files under `frame/` use `Daero-frame.html`. The additional
-`Daero-guarded.html` variant exercises a fix for opening the rule editor
-within one frame. The two hashes differ. The timing files do not measure
-that editor change.
+The last command verifies the corrected HTML hash, the recorded timing
+and response checks, and the interaction reports before writing
+[Daero-guarded.zip](guarded/Daero-guarded.zip?raw=true). Opening the rule
+editor immediately after input exposed a lost edit in the earlier frame
+build. The archive contains only the corrected HTML.
+
+To repeat each timing test, substitute the corresponding candidate for the
+second HTML argument to the paired harness and use fresh output paths.
+Keep Wiring as the first argument. The [warm-up](runtime/start.patch)
+experiment used `dist/Daero-start.html`, the [frame](frame/preview.patch)
+experiment used `dist/Daero-frame.html` and the
+[corrected preview](frame/guarded.patch) used `dist/Daero-guarded.html`.
+All three leave the frozen pair intact. The [comparison script](runtime/compare.mjs)
+takes `runtime`, `frame` or `guarded` and compares the corresponding
+archived responses with the original observations. These public requests
+can now test for regressions only.
