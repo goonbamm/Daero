@@ -1,0 +1,1243 @@
+[
+  {
+    "id": "K01",
+    "direct": true,
+    "networkReturned": true,
+    "source": "app 값 기록\ntext 항목 = \"\"\ntext 분류 = \"\"\nnum 값 = 0\nstate _rows = slice([\"항목\",\"분류\",\"값\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),trim(분류),값]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 기준 = 0\nlet _ids = filter(_all,_rows[it][2]<=기준)\nlet _v12 = len(_ids)?max(map(_ids,_rows[it][2])):0\nshow 최대 = _v12\nlet _groups = groupBy(map(_ids,[_rows[it][1],it]),1)\ntable 분류별 집계 = [\"분류\",\"최대\"],map(_groups,[it[0][0],max(map(it,_rows[it[1]][2]))])\ntable 선택한 기록 = [\"항목\",\"분류\",\"값\"],map(_ids,_rows[it])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "nodes": [
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "param",
+        "scope": "scalar",
+        "unit": "기준",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "le",
+        "scope": "row",
+        "unit": "값",
+        "args": [
+          0,
+          4
+        ]
+      },
+      {
+        "op": "max",
+        "scope": "group",
+        "unit": "값",
+        "args": [
+          0
+        ]
+      },
+      {
+        "op": "max",
+        "scope": "all",
+        "unit": "값",
+        "args": [
+          0
+        ]
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "append",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      }
+    ],
+    "confidence": 0.9998723609480961,
+    "rank": 1
+  },
+  {
+    "id": "K02",
+    "direct": true,
+    "networkReturned": true,
+    "source": "app 단가 · 가산율 계산\nnum 단가 = 0\nnum 가산율 = 10\nlet _v8 = 가산율>=0?round(단가*(1+가산율/100),8):\"—\"\nlet _v13 = _v8!=\"—\"?_v8-단가:\"—\"\nalert _v8==\"—\" => \"나눗셈, 비율 또는 상하한을 확인하세요.\"\nshow 차이 = _v13",
+    "nodes": [
+      {
+        "op": "input",
+        "scope": "scalar",
+        "unit": "단가",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "param",
+        "scope": "scalar",
+        "unit": "가산율",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "markup",
+        "scope": "scalar",
+        "unit": "값",
+        "args": [
+          0,
+          6
+        ]
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "sub",
+        "scope": "scalar",
+        "unit": "값",
+        "args": [
+          8,
+          0
+        ]
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "calculate",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      }
+    ],
+    "confidence": 0.97092846071808,
+    "rank": 1
+  },
+  {
+    "id": "K03",
+    "direct": true,
+    "networkReturned": true,
+    "source": "app 금액 · 수량 기록\ntext 항목 = \"\"\ntext 분류 = \"\"\nnum 금액 = 0\nnum 수량 = 1\nstate _rows = slice([\"항목\",\"분류\",\"금액\",\"수량\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),trim(분류),금액,수량]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _v7 = map(_all,_rows[it][2]*_rows[it][3])\nlet _ids = _all\nlet _groups = groupBy(map(_ids,[_rows[it][1],it]),1)\ntable 분류별 집계 = [\"분류\",\"건수\"],map(_groups,[it[0][0],len(it)])\ntable 선택한 기록 = [\"항목\",\"분류\",\"금액\",\"수량\",\"곱한 값\"],map(_ids,_rows[it]+[_v7[it]])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "nodes": [
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "금액",
+        "args": []
+      },
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "수량",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "mul",
+        "scope": "row",
+        "unit": "값",
+        "args": [
+          0,
+          1
+        ]
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "count",
+        "scope": "group",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "append",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      }
+    ],
+    "confidence": 0.7154762154722338,
+    "rank": 2
+  },
+  {
+    "id": "K04",
+    "direct": true,
+    "networkReturned": true,
+    "source": "app 금액 기록\ntext 항목 = \"\"\nnum 금액 = 0\nstate _rows = slice([\"항목\",\"금액\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),금액]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 기준 = 0\nlet _ids = filter(_all,_rows[it][1]>=기준)\nlet _v11 = len(_ids)\nshow 건수 = _v11\ntable 선택한 기록 = [\"항목\",\"금액\"],map(_ids,_rows[it])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "nodes": [
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "금액",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "param",
+        "scope": "scalar",
+        "unit": "기준",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "ge",
+        "scope": "row",
+        "unit": "값",
+        "args": [
+          0,
+          4
+        ]
+      },
+      {
+        "op": "count",
+        "scope": "all",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "append",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      }
+    ],
+    "confidence": 0.9977159236300926,
+    "rank": 3
+  },
+  {
+    "id": "K05",
+    "direct": false,
+    "networkReturned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "K06",
+    "direct": true,
+    "networkReturned": true,
+    "source": "app 점수 기록\ntext 항목 = \"\"\nnum 점수 = 0\nstate _rows = slice([\"항목\",\"점수\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),점수]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 기준 = 0\nlet _ids = filter(_all,_rows[it][1]>=기준)\nlet _v11 = len(_ids)\nshow 건수 = _v11\ntable 선택한 기록 = [\"항목\",\"점수\"],map(_ids,_rows[it])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "nodes": [
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "점수",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "param",
+        "scope": "scalar",
+        "unit": "기준",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "ge",
+        "scope": "row",
+        "unit": "값",
+        "args": [
+          0,
+          4
+        ]
+      },
+      {
+        "op": "count",
+        "scope": "all",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "append",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      }
+    ],
+    "confidence": 0.9994451263352249,
+    "rank": 1
+  },
+  {
+    "id": "K07",
+    "direct": true,
+    "networkReturned": true,
+    "source": "app 분 기록\ntext 항목 = \"\"\nnum 분 = 0\nstate _rows = slice([\"항목\",\"분\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),분]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _ids = _all\nlet _v11 = len(_ids)\nshow 건수 = _v11\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "nodes": [
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "분",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "count",
+        "scope": "all",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "append",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      }
+    ],
+    "confidence": 0.7972006139962692,
+    "rank": 1
+  },
+  {
+    "id": "K08",
+    "direct": true,
+    "networkReturned": true,
+    "source": "app 총액 · 인원 기록\ntext 항목 = \"\"\nnum 총액 = 0\nnum 인원 = 2\nstate _rows = slice([\"항목\",\"총액\",\"인원\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),총액,인원]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _v7 = map(_all,_rows[it][2]>0&&floor(_rows[it][2])==_rows[it][2]?_rows[it][1]/_rows[it][2]:\"—\")\nlet _ids = _all\nlet _v11 = !includes(map(_ids,_v7[it]),\"—\")?sum(map(_ids,_v7[it])):\"—\"\nlet _v12 = !includes(map(_ids,_v7[it]),\"—\")?len(_ids)?max(map(_ids,_v7[it])):0:\"—\"\nalert includes(_v7,\"—\") => \"나눗셈, 비율 또는 상하한을 확인하세요.\"\nshow 합계 = _v11\nshow 최대 = _v12\ntable 선택한 기록 = [\"항목\",\"총액\",\"인원\",\"한 사람당\"],map(_ids,_rows[it]+[_v7[it]])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "nodes": [
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "총액",
+        "args": []
+      },
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "인원",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "div",
+        "scope": "row",
+        "unit": "값",
+        "args": [
+          0,
+          1
+        ]
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "sum",
+        "scope": "all",
+        "unit": "값",
+        "args": [
+          7
+        ]
+      },
+      {
+        "op": "max",
+        "scope": "all",
+        "unit": "값",
+        "args": [
+          7
+        ]
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "append",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      }
+    ],
+    "confidence": 0.9997436651109375,
+    "rank": 2
+  },
+  {
+    "id": "C01",
+    "direct": false,
+    "networkReturned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "C02",
+    "direct": true,
+    "networkReturned": true,
+    "source": "app 횟수 기록\ntext 항목 = \"\"\nnum 횟수 = 0\nstate _rows = slice([\"항목\",\"횟수\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),횟수]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 기준 = 0\nlet _ids = filter(_all,_rows[it][1]>=기준)\nlet _v11 = len(_ids)\nlet _v13 = max(_v11,기준)\nshow 건수 = _v11\nshow 하한 적용 = _v13\ntable 선택한 기록 = [\"항목\",\"횟수\"],map(_ids,_rows[it])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "nodes": [
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "횟수",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "param",
+        "scope": "scalar",
+        "unit": "기준",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "ge",
+        "scope": "row",
+        "unit": "값",
+        "args": [
+          0,
+          4
+        ]
+      },
+      {
+        "op": "count",
+        "scope": "all",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "hi",
+        "scope": "scalar",
+        "unit": "값",
+        "args": [
+          11,
+          4
+        ]
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "append",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      }
+    ],
+    "confidence": 0.9992255038781144,
+    "rank": 4
+  },
+  {
+    "id": "C03",
+    "direct": false,
+    "networkReturned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "C04",
+    "direct": false,
+    "networkReturned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "C05",
+    "direct": true,
+    "networkReturned": true,
+    "source": "app 단가 · 수량 기록\ntext 항목 = \"\"\ntext 분류 = \"\"\nnum 단가 = 0\nnum 수량 = 1\nstate _rows = slice([\"항목\",\"분류\",\"단가\",\"수량\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),trim(분류),단가,수량]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _v7 = map(_all,_rows[it][2]*_rows[it][3])\nlet _ids = _all\nlet _groups = groupBy(map(_ids,[_rows[it][1],it]),1)\ntable 분류별 집계 = [\"분류\",\"건수\",\"합계\"],map(_groups,[it[0][0],len(it),sum(map(it,_v7[it[1]]))])\ntable 선택한 기록 = [\"항목\",\"분류\",\"단가\",\"수량\",\"곱한 값\"],map(_ids,_rows[it]+[_v7[it]])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "nodes": [
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "단가",
+        "args": []
+      },
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "수량",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "mul",
+        "scope": "row",
+        "unit": "값",
+        "args": [
+          0,
+          1
+        ]
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "count",
+        "scope": "group",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "sum",
+        "scope": "group",
+        "unit": "값",
+        "args": [
+          7
+        ]
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "append",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      }
+    ],
+    "confidence": 0.784980303368684,
+    "rank": 3
+  },
+  {
+    "id": "C06",
+    "direct": true,
+    "networkReturned": true,
+    "source": "app 시간 기록\ntext 항목 = \"\"\nnum 시간 = 0\nstate _rows = slice([\"항목\",\"시간\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),시간]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _ids = _all\nlet _v11 = len(_ids)\nshow 건수 = _v11\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "nodes": [
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "시간",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "count",
+        "scope": "all",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "append",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      }
+    ],
+    "confidence": 0.8344765600440517,
+    "rank": 1
+  },
+  {
+    "id": "C07",
+    "direct": false,
+    "networkReturned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "C08",
+    "direct": true,
+    "networkReturned": true,
+    "source": "app 금액 기록\ntext 항목 = \"\"\nnum 금액 = 0\nstate _rows = slice([\"항목\",\"금액\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),금액]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _ids = _all\nlet _v11 = len(_ids)\nshow 건수 = _v11\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "nodes": [
+      {
+        "op": "input",
+        "scope": "row",
+        "unit": "금액",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "count",
+        "scope": "all",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "none",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      },
+      {
+        "op": "append",
+        "scope": "scalar",
+        "unit": "값",
+        "args": []
+      }
+    ],
+    "confidence": 0.9608151787037531,
+    "rank": 1
+  }
+]

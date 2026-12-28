@@ -1,0 +1,148 @@
+{
+  "browser": "156.0.8078.79",
+  "goals": 8,
+  "bytes": [
+    3693310,
+    4086703,
+    4017538
+  ],
+  "html": [
+    "0bc96d0e85b3bf6c96e2a221b461ff9c203668babdaa4c8ce9f864fdb846830a",
+    "805f22cca37fea1030b3c8ede56428273b1a585e050bf1b92091ed9fa64dc556",
+    "ced5cf2d9b766835153bb4da5143e82b061254ef5979a9c0c159abc08224c730"
+  ],
+  "cssEqual": true,
+  "cssHash": "fcf670dca68a4ed60f2ffab43e83e63fa0fa625571ab513ef594e1455cc18b60",
+  "goalsHash": "394c6350536df0fbf23ab9f5f0bb9640b69024d6ff10050b7d7fe2100ac2187d",
+  "attempts": 48,
+  "screenshots": [],
+  "measures": [
+    {
+      "arm": "baseline",
+      "n": 16,
+      "load": {
+        "median": 324.313,
+        "p95": 622.429
+      },
+      "sync": {
+        "median": 40.3,
+        "p95": 58.2
+      },
+      "ms": {
+        "median": 50.6,
+        "p95": 71
+      },
+      "declinedFirst": [
+        "T05",
+        "T08"
+      ],
+      "wiringFirst": [],
+      "otherFirst": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T06",
+        "T07"
+      ],
+      "noSourceOrToolsFirst": [],
+      "graphFirst": [],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    },
+    {
+      "arm": "graph",
+      "n": 16,
+      "load": {
+        "median": 353.77,
+        "p95": 629.332
+      },
+      "sync": {
+        "median": 19.4,
+        "p95": 147.4
+      },
+      "ms": {
+        "median": 33.85,
+        "p95": 170.1
+      },
+      "declinedFirst": [
+        "T05"
+      ],
+      "wiringFirst": [],
+      "otherFirst": [],
+      "noSourceOrToolsFirst": [],
+      "graphFirst": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    },
+    {
+      "arm": "wiring",
+      "n": 16,
+      "load": {
+        "median": 375.006,
+        "p95": 490.621
+      },
+      "sync": {
+        "median": 21.8,
+        "p95": 45.9
+      },
+      "ms": {
+        "median": 34.45,
+        "p95": 51.7
+      },
+      "declinedFirst": [
+        "T05"
+      ],
+      "wiringFirst": [
+        "T01",
+        "T02",
+        "T04",
+        "T06",
+        "T08"
+      ],
+      "otherFirst": [
+        "T03",
+        "T07"
+      ],
+      "noSourceOrToolsFirst": [],
+      "graphFirst": [],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    }
+  ],
+  "deltas": [
+    {
+      "reference": "baseline",
+      "compared": "graph",
+      "medianMs": -16.75,
+      "p95Ms": 99.1,
+      "medianPairedMs": -15.05
+    },
+    {
+      "reference": "baseline",
+      "compared": "wiring",
+      "medianMs": -16.15,
+      "p95Ms": -19.3,
+      "medianPairedMs": -14.4
+    },
+    {
+      "reference": "graph",
+      "compared": "wiring",
+      "medianMs": 0.6,
+      "p95Ms": -118.4,
+      "medianPairedMs": -0.1
+    }
+  ],
+  "changedOnRepeat": []
+}

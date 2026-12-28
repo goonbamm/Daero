@@ -1,0 +1,173 @@
+{
+  "browser": "156.0.8078.79",
+  "goals": 16,
+  "bytes": [
+    3693310,
+    4086703,
+    4017538
+  ],
+  "html": [
+    "0bc96d0e85b3bf6c96e2a221b461ff9c203668babdaa4c8ce9f864fdb846830a",
+    "805f22cca37fea1030b3c8ede56428273b1a585e050bf1b92091ed9fa64dc556",
+    "ced5cf2d9b766835153bb4da5143e82b061254ef5979a9c0c159abc08224c730"
+  ],
+  "cssEqual": true,
+  "cssHash": "fcf670dca68a4ed60f2ffab43e83e63fa0fa625571ab513ef594e1455cc18b60",
+  "goalsHash": "6ba7c54a7b37d5a9ca23f126a6eae4b43eb3bed9c3a007c3dffecf5017a0fc36",
+  "attempts": 96,
+  "screenshots": [],
+  "measures": [
+    {
+      "arm": "baseline",
+      "n": 32,
+      "load": {
+        "median": 344.878,
+        "p95": 544.069
+      },
+      "sync": {
+        "median": 37,
+        "p95": 80.1
+      },
+      "ms": {
+        "median": 51.15,
+        "p95": 86
+      },
+      "declinedFirst": [
+        "K05",
+        "C02",
+        "C03"
+      ],
+      "wiringFirst": [],
+      "otherFirst": [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K06",
+        "K07",
+        "K08",
+        "C01",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "noSourceOrToolsFirst": [],
+      "graphFirst": [],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    },
+    {
+      "arm": "graph",
+      "n": 32,
+      "load": {
+        "median": 387.317,
+        "p95": 629.811
+      },
+      "sync": {
+        "median": 18.85,
+        "p95": 112.4
+      },
+      "ms": {
+        "median": 34,
+        "p95": 119
+      },
+      "declinedFirst": [
+        "C03"
+      ],
+      "wiringFirst": [],
+      "otherFirst": [
+        "K07"
+      ],
+      "noSourceOrToolsFirst": [],
+      "graphFirst": [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K08",
+        "C01",
+        "C02",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    },
+    {
+      "arm": "wiring",
+      "n": 32,
+      "load": {
+        "median": 409.149,
+        "p95": 538.236
+      },
+      "sync": {
+        "median": 20.7,
+        "p95": 51
+      },
+      "ms": {
+        "median": 35.05,
+        "p95": 67.9
+      },
+      "declinedFirst": [
+        "K05",
+        "C03"
+      ],
+      "wiringFirst": [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K06",
+        "K07",
+        "K08",
+        "C02",
+        "C05",
+        "C06",
+        "C08"
+      ],
+      "otherFirst": [
+        "C01",
+        "C04",
+        "C07"
+      ],
+      "noSourceOrToolsFirst": [],
+      "graphFirst": [],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    }
+  ],
+  "deltas": [
+    {
+      "reference": "baseline",
+      "compared": "graph",
+      "medianMs": -17.15,
+      "p95Ms": 33,
+      "medianPairedMs": -16.25
+    },
+    {
+      "reference": "baseline",
+      "compared": "wiring",
+      "medianMs": -16.1,
+      "p95Ms": -18.1,
+      "medianPairedMs": -6.5
+    },
+    {
+      "reference": "graph",
+      "compared": "wiring",
+      "medianMs": 1.05,
+      "p95Ms": -51.1,
+      "medianPairedMs": 1.65
+    }
+  ],
+  "changedOnRepeat": []
+}

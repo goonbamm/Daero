@@ -1,0 +1,379 @@
+{
+  "training": {
+    "rows": 64128,
+    "rejected": 6730,
+    "programs": 57398,
+    "uniqueTargets": 22330,
+    "compiled": 57398,
+    "compiledUnique": 22330,
+    "failures": 0,
+    "failuresUnique": 0,
+    "failedExamples": [],
+    "structures": 3370,
+    "logics": 2608,
+    "vmStructures": 3369,
+    "vmLogics": 1587,
+    "withheld": [
+      {
+        "id": "T01",
+        "a": "lo",
+        "b": "mean",
+        "left": 4342,
+        "right": 10252,
+        "both": 0
+      },
+      {
+        "id": "T02",
+        "a": "ge",
+        "b": "max",
+        "left": 5164,
+        "right": 6219,
+        "both": 0
+      },
+      {
+        "id": "T03",
+        "a": "mul",
+        "b": "min",
+        "left": 10472,
+        "right": 6431,
+        "both": 0
+      },
+      {
+        "id": "T04",
+        "a": "discount",
+        "b": "div",
+        "left": 3517,
+        "right": 5446,
+        "both": 0
+      },
+      {
+        "id": "T05",
+        "a": "hi",
+        "b": "group",
+        "left": 2720,
+        "right": 12709,
+        "both": 0
+      },
+      {
+        "id": "T06",
+        "a": "sub",
+        "b": "mean",
+        "left": 10932,
+        "right": 10252,
+        "both": 0
+      },
+      {
+        "id": "T07",
+        "a": "gt",
+        "b": "count",
+        "left": 2578,
+        "right": 9754,
+        "both": 0
+      },
+      {
+        "id": "T08",
+        "a": "markup",
+        "b": "floorDiv",
+        "left": 3652,
+        "right": 8271,
+        "both": 0
+      }
+    ],
+    "withheldVerified": true
+  },
+  "predicted": 16,
+  "unrecognized": 8,
+  "novel": 3,
+  "predictions": [
+    {
+      "id": "K01",
+      "predicted": true,
+      "structureMatches": 0,
+      "logicMatches": 0,
+      "vmStructureMatches": 0,
+      "vmLogicMatches": 0,
+      "graphNovel": true,
+      "vmNovel": true,
+      "novel": true,
+      "pairs": []
+    },
+    {
+      "id": "K02",
+      "predicted": true,
+      "structureMatches": 0,
+      "logicMatches": 430,
+      "vmStructureMatches": 0,
+      "vmLogicMatches": 583,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "pairs": []
+    },
+    {
+      "id": "K03",
+      "predicted": true,
+      "structureMatches": 0,
+      "logicMatches": 0,
+      "vmStructureMatches": 0,
+      "vmLogicMatches": 0,
+      "graphNovel": true,
+      "vmNovel": true,
+      "novel": true,
+      "pairs": []
+    },
+    {
+      "id": "K04",
+      "predicted": true,
+      "structureMatches": 243,
+      "logicMatches": 243,
+      "vmStructureMatches": 243,
+      "vmLogicMatches": 243,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "pairs": []
+    },
+    {
+      "id": "K05",
+      "predicted": false,
+      "structureMatches": null,
+      "logicMatches": null,
+      "vmStructureMatches": null,
+      "vmLogicMatches": null,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "reason": "no graph"
+    },
+    {
+      "id": "K06",
+      "predicted": true,
+      "structureMatches": 243,
+      "logicMatches": 243,
+      "vmStructureMatches": 243,
+      "vmLogicMatches": 243,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "pairs": []
+    },
+    {
+      "id": "K07",
+      "predicted": true,
+      "structureMatches": 729,
+      "logicMatches": 729,
+      "vmStructureMatches": 729,
+      "vmLogicMatches": 729,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "pairs": []
+    },
+    {
+      "id": "K08",
+      "predicted": true,
+      "structureMatches": 13,
+      "logicMatches": 13,
+      "vmStructureMatches": 13,
+      "vmLogicMatches": 13,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "pairs": []
+    },
+    {
+      "id": "C01",
+      "predicted": false,
+      "structureMatches": null,
+      "logicMatches": null,
+      "vmStructureMatches": null,
+      "vmLogicMatches": null,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "reason": "no graph"
+    },
+    {
+      "id": "C02",
+      "predicted": true,
+      "structureMatches": 0,
+      "logicMatches": 0,
+      "vmStructureMatches": 0,
+      "vmLogicMatches": 0,
+      "graphNovel": true,
+      "vmNovel": true,
+      "novel": true,
+      "pairs": []
+    },
+    {
+      "id": "C03",
+      "predicted": false,
+      "structureMatches": null,
+      "logicMatches": null,
+      "vmStructureMatches": null,
+      "vmLogicMatches": null,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "reason": "no graph"
+    },
+    {
+      "id": "C04",
+      "predicted": false,
+      "structureMatches": null,
+      "logicMatches": null,
+      "vmStructureMatches": null,
+      "vmLogicMatches": null,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "reason": "no graph"
+    },
+    {
+      "id": "C05",
+      "predicted": true,
+      "structureMatches": 15,
+      "logicMatches": 15,
+      "vmStructureMatches": 15,
+      "vmLogicMatches": 189,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "pairs": []
+    },
+    {
+      "id": "C06",
+      "predicted": true,
+      "structureMatches": 729,
+      "logicMatches": 729,
+      "vmStructureMatches": 729,
+      "vmLogicMatches": 729,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "pairs": []
+    },
+    {
+      "id": "C07",
+      "predicted": false,
+      "structureMatches": null,
+      "logicMatches": null,
+      "vmStructureMatches": null,
+      "vmLogicMatches": null,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "reason": "no graph"
+    },
+    {
+      "id": "C08",
+      "predicted": true,
+      "structureMatches": 729,
+      "logicMatches": 729,
+      "vmStructureMatches": 729,
+      "vmLogicMatches": 729,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "pairs": []
+    },
+    {
+      "id": "T01",
+      "predicted": true,
+      "structureMatches": 0,
+      "logicMatches": 0,
+      "vmStructureMatches": 0,
+      "vmLogicMatches": 1,
+      "graphNovel": true,
+      "vmNovel": false,
+      "novel": false,
+      "pairs": [
+        "T01"
+      ]
+    },
+    {
+      "id": "T02",
+      "predicted": true,
+      "structureMatches": 131,
+      "logicMatches": 131,
+      "vmStructureMatches": 131,
+      "vmLogicMatches": 150,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "pairs": []
+    },
+    {
+      "id": "T03",
+      "predicted": false,
+      "structureMatches": null,
+      "logicMatches": null,
+      "vmStructureMatches": null,
+      "vmLogicMatches": null,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "reason": "no graph"
+    },
+    {
+      "id": "T04",
+      "predicted": true,
+      "structureMatches": 0,
+      "logicMatches": 0,
+      "vmStructureMatches": 0,
+      "vmLogicMatches": 42,
+      "graphNovel": true,
+      "vmNovel": false,
+      "novel": false,
+      "pairs": []
+    },
+    {
+      "id": "T05",
+      "predicted": false,
+      "structureMatches": null,
+      "logicMatches": null,
+      "vmStructureMatches": null,
+      "vmLogicMatches": null,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "reason": "no graph"
+    },
+    {
+      "id": "T06",
+      "predicted": true,
+      "structureMatches": 1513,
+      "logicMatches": 1513,
+      "vmStructureMatches": 1513,
+      "vmLogicMatches": 1694,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "pairs": []
+    },
+    {
+      "id": "T07",
+      "predicted": false,
+      "structureMatches": null,
+      "logicMatches": null,
+      "vmStructureMatches": null,
+      "vmLogicMatches": null,
+      "graphNovel": false,
+      "vmNovel": false,
+      "novel": false,
+      "reason": "no graph"
+    },
+    {
+      "id": "T08",
+      "predicted": true,
+      "structureMatches": 0,
+      "logicMatches": 210,
+      "vmStructureMatches": 0,
+      "vmLogicMatches": 0,
+      "graphNovel": false,
+      "vmNovel": true,
+      "novel": false,
+      "pairs": []
+    }
+  ]
+}

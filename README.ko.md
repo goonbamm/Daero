@@ -1,6 +1,6 @@
 # Daero
 
-[목적 분해 Transformer · 복합 자유 요청과 미학습 조합 검증, 오프라인 데모](research/decomposition/README.md) · [이전 Transformer](research/transformer/README.md#한국어) · [GRU](research/tiny/README.md#한국어)
+[**연산 연결 Transformer** · 22.8만 파라미터, 실험 결과와 데모](research/wiring/README.md) · [분해 모델](research/decomposition/README.md) · [이전 Transformer](research/transformer/README.md#한국어) · [GRU](research/tiny/README.md#한국어)
 
 **하고 싶은 일을 말하거나 쓰면, 브라우저에서 바로 조작할 수 있는 작은 앱이 만들어집니다.**
 

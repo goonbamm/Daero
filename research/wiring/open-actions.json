@@ -1,0 +1,745 @@
+{
+  "scope": "Manual review of the sealed first submissions. VM counterexamples for selected partial programs. The fixed labels do not score new systems.",
+  "fingerprint": "139f6b97960f225e7267906519932027077ae46e1dc1517850f70792f6b6ff44",
+  "passed": {
+    "baseline": [],
+    "graph": [],
+    "wiring": []
+  },
+  "result": [
+    {
+      "id": "K01",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 0,
+          "route": "기기에서 설계 · 계산 방식 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "옷별로 숫자의 최댓값을 구한다. 색과 코스별 허용 온도의 최솟값이 없다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 1,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "같은 이름의 등록을 막고 전체 최댓값을 표시한다. 색과 코스로 묶지 않는다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 2,
+          "route": "Wiring Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "분류별로 최댓값을 구한다. 40도와 60도가 한 묶음이면 허용 온도 40도를 넘긴다.",
+          "probe": {
+            "setup": "색과 코스를 직접 한 분류로 묶고 기준을 100으로 높였다.",
+            "trace": [
+              {
+                "항목": "흰 셔츠",
+                "값": 40,
+                "expected": 40,
+                "observed": 40
+              },
+              {
+                "항목": "수건",
+                "값": 60,
+                "expected": 40,
+                "observed": 60
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 2,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "목표 금액과 저축 내역을 관리해 뜨개 순서를 알 수 없다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 0,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "두 단계만 번갈아 표시한다. 겉뜨기·안뜨기·무늬뜨기를 모두 표현할 수 없다.",
+          "probe": {
+            "setup": {
+              "목표": 10,
+              "첫단계": "겉뜨기",
+              "둘째단계": "안뜨기",
+              "첫단계길이": 2,
+              "둘째단계길이": 1
+            },
+            "trace": [
+              {
+                "row": 6,
+                "remaining": 4,
+                "expected": "안뜨기",
+                "observed": "겉뜨기"
+              },
+              {
+                "row": 7,
+                "remaining": 3,
+                "expected": "무늬뜨기",
+                "observed": "겉뜨기"
+              }
+            ]
+          }
+        },
+        {
+          "arm": "wiring",
+          "j": 1,
+          "route": "Wiring Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "단가에 비율을 가산한 차액을 구한다. 단수나 반복 순서가 없다.",
+          "probe": null
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 1,
+          "route": "기기에서 설계 · 계산 방식 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "친구 이름별 횟수를 센다. 대여 수량과 반납 수량을 기록하지 못한다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 2,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "항목과 분류를 세지만 일부 반납 시 수량 변화를 표현하지 못한다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 0,
+          "route": "Wiring Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "금액과 수량을 곱하고 분류별 건수를 센다. 대여 잔량과 집에 남은 수량이 없다.",
+          "probe": null
+        }
+      ]
+    },
+    {
+      "id": "K04",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 0,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "밥값과 택시비의 합만 보여 준다. 누가 택시를 탔는지 바꿀 수 없다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 1,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "항목과 값만 남긴다. 결제자와 이용자 사이의 차액을 구하지 않는다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 2,
+          "route": "Wiring Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "기준 금액 이상인 지출 건수를 센다. 지출별 분담자와 송금액이 없다.",
+          "probe": null
+        }
+      ]
+    },
+    {
+      "id": "K05",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 2,
+          "route": "",
+          "declined": true,
+          "pass": false,
+          "reason": "요청을 해석하지 못했다는 안내가 나와 앱을 생성하지 않았다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 0,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "완료 여부를 바꿀 수 있지만 단어의 뜻을 별도로 저장하고 공개할 수 없다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 1,
+          "route": "",
+          "declined": true,
+          "pass": false,
+          "reason": "요청을 해석하지 못했다는 안내가 나와 앱을 생성하지 않았다.",
+          "probe": null
+        }
+      ]
+    },
+    {
+      "id": "K06",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 1,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "판별 점수를 오름차순으로 나열한다. 개인별 누적 점수와 공동 선두가 없다.",
+          "probe": {
+            "trace": [
+              {
+                "points": [
+                  8,
+                  5,
+                  4
+                ],
+                "expectedLeaders": [
+                  "수아"
+                ],
+                "observed": [
+                  [
+                    "현",
+                    4
+                  ],
+                  [
+                    "준",
+                    5
+                  ],
+                  [
+                    "수아",
+                    8
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  3,
+                  6,
+                  5
+                ],
+                "expectedLeaders": [
+                  "수아",
+                  "준"
+                ],
+                "observed": [
+                  [
+                    "수아",
+                    3
+                  ],
+                  [
+                    "현",
+                    4
+                  ],
+                  [
+                    "준",
+                    5
+                  ],
+                  [
+                    "현",
+                    5
+                  ],
+                  [
+                    "준",
+                    6
+                  ],
+                  [
+                    "수아",
+                    8
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "arm": "graph",
+          "j": 2,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "두 명의 점수만 센다. 세 사람의 판별 점수와 과거 판 수정이 없다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 0,
+          "route": "Wiring Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "기준 이상인 점수의 건수를 센다. 개인별 누적 점수와 선두를 구하지 않는다.",
+          "probe": {
+            "trace": [
+              {
+                "points": [
+                  8,
+                  5,
+                  4
+                ],
+                "expectedLeaders": [
+                  "수아"
+                ],
+                "observed": [
+                  [
+                    "수아",
+                    8
+                  ],
+                  [
+                    "준",
+                    5
+                  ],
+                  [
+                    "현",
+                    4
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  3,
+                  6,
+                  5
+                ],
+                "expectedLeaders": [
+                  "수아",
+                  "준"
+                ],
+                "observed": [
+                  [
+                    "수아",
+                    8
+                  ],
+                  [
+                    "준",
+                    5
+                  ],
+                  [
+                    "현",
+                    4
+                  ],
+                  [
+                    "수아",
+                    3
+                  ],
+                  [
+                    "준",
+                    6
+                  ],
+                  [
+                    "현",
+                    5
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "K07",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 0,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "일정의 시작 시각을 입력받지만 기상·출발 시각을 역산하지 않는다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 1,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "일정의 시작 시각을 입력받지만 기상·출발 시각을 역산하지 않는다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 2,
+          "route": "Wiring Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "분 단위 기록의 건수를 센다. 날짜 경계를 넘는 시각 계산이 없다.",
+          "probe": null
+        }
+      ]
+    },
+    {
+      "id": "K08",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 2,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "날짜와 참여자를 기록하지만 참석자별 선호 영화의 교집합을 구하지 않는다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 0,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "항목과 두 숫자를 기록한다. 영화별로 투표한 참석자를 구분하지 않는다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 1,
+          "route": "Wiring Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "총액을 인원수로 나눈다. 참석자별 영화 선택이나 공동 최다 득표작이 없다.",
+          "probe": null
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 1,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "예약 시작 시각을 직접 입력해야 한다. 종료 시각과 작품별 길이로 일정을 역산하지 않는다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 2,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "숫자 기록을 추가·삭제한다. 정리 시간과 작품별 시작 시각이 없다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 0,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "예약 시작 시각을 직접 입력해야 한다. 종료 시각과 작품별 길이로 일정을 역산하지 않는다.",
+          "probe": null
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 0,
+          "route": "",
+          "declined": true,
+          "pass": false,
+          "reason": "요청을 해석하지 못했다는 안내가 나와 앱을 생성하지 않았다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 1,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "분류별로 건수를 센다. 중복 단어와 첫 글자가 맞지 않는 단어를 모두 받는다.",
+          "probe": {
+            "trace": [
+              {
+                "항목": "기차",
+                "expected": 1,
+                "observed": 1
+              },
+              {
+                "항목": "차고",
+                "expected": 2,
+                "observed": 2
+              },
+              {
+                "항목": "고기",
+                "expected": 3,
+                "observed": 3
+              },
+              {
+                "항목": "기차",
+                "expected": 3,
+                "observed": 4
+              },
+              {
+                "항목": "차표",
+                "expected": 3,
+                "observed": 5
+              }
+            ]
+          }
+        },
+        {
+          "arm": "wiring",
+          "j": 2,
+          "route": "Wiring Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "횟수와 하한을 계산한다. 중복이나 앞말의 끝 글자를 검사하지 않는다.",
+          "probe": {
+            "trace": [
+              {
+                "항목": "기차",
+                "expected": 1,
+                "observed": 1
+              },
+              {
+                "항목": "차고",
+                "expected": 2,
+                "observed": 2
+              },
+              {
+                "항목": "고기",
+                "expected": 3,
+                "observed": 3
+              },
+              {
+                "항목": "기차",
+                "expected": 3,
+                "observed": 4
+              },
+              {
+                "항목": "차표",
+                "expected": 3,
+                "observed": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 2,
+          "route": "",
+          "declined": true,
+          "pass": false,
+          "reason": "요청을 해석하지 못했다는 안내가 나와 앱을 생성하지 않았다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 0,
+          "route": "",
+          "declined": true,
+          "pass": false,
+          "reason": "요청을 해석하지 못했다는 안내가 나와 앱을 생성하지 않았다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 1,
+          "route": "",
+          "declined": true,
+          "pass": false,
+          "reason": "요청을 해석하지 못했다는 안내가 나와 앱을 생성하지 않았다.",
+          "probe": null
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 1,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "저축액과 잔액을 표시하며 실 색상과 길이 순서를 저장할 수 없다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 2,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "알림 간격이 하나뿐이다. 길이가 서로 다른 색의 순서를 지정할 수 없다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 0,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "저축액과 잔액을 표시하며 실 색상과 길이 순서를 저장할 수 없다.",
+          "probe": null
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 0,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "전체 수량과 상자당 용량으로 상자 수를 구한다. 소비기한과 봉지별 배분이 없다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 1,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "날짜를 받아도 수량 내림차순으로 나열한다. 먹는 날과 필요한 개수로 배분하지 않는다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 2,
+          "route": "Wiring Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "분류별로 단가와 수량의 곱을 합산한다. 소비기한을 반영할 수 없다.",
+          "probe": null
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 2,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "참여자 간 비용을 정산한다. 가능 시간대 입력이 없다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 0,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "기록한 값의 완료 여부를 바꾼다. 여러 시간대의 교집합이 없다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 1,
+          "route": "Wiring Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "시간 기록의 건수를 센다. 전원이 가능한 연속 구간을 구하지 않는다.",
+          "probe": null
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 1,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "측정값의 변화를 요약한다. 좌표나 이웃 칸을 판정하는 규칙이 없다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 2,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "이름과 교대 간격으로 순번을 구한다. 돌이나 모종의 위치를 지정하지 못한다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 0,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "측정값의 변화를 요약한다. 좌표나 이웃 칸을 판정하는 규칙이 없다.",
+          "probe": null
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "programs": [
+        {
+          "arm": "baseline",
+          "j": 0,
+          "route": "목적에서 설계",
+          "declined": false,
+          "pass": false,
+          "reason": "이름을 순서대로 호출한다. 뜻을 공개하고 오답을 복습할 수 없다.",
+          "probe": null
+        },
+        {
+          "arm": "graph",
+          "j": 1,
+          "route": "Graph Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "완료 표시를 바꾸는 목록에 단어와 뜻을 따로 저장할 수 없다.",
+          "probe": null
+        },
+        {
+          "arm": "wiring",
+          "j": 2,
+          "route": "Wiring Transformer · 결과 확인",
+          "declined": false,
+          "pass": false,
+          "reason": "항목과 금액을 기록해 건수를 센다. 뜻 공개와 오답 복습이 없다.",
+          "probe": null
+        }
+      ]
+    }
+  ]
+}

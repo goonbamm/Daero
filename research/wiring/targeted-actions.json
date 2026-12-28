@@ -1,0 +1,804 @@
+{
+  "firstHash": "f8464c533a3f8f080cb797a70f9206ba49f082ed8fc10a304e2d21f08b2f1c43",
+  "summary": [
+    {
+      "arm": "baseline",
+      "total": 8,
+      "passed": [
+        "T07"
+      ],
+      "withoutExtraRequired": [
+        "T07"
+      ],
+      "directWiring": [],
+      "wiringFallback": []
+    },
+    {
+      "arm": "graph",
+      "total": 8,
+      "passed": [],
+      "withoutExtraRequired": [],
+      "directWiring": [],
+      "wiringFallback": []
+    },
+    {
+      "arm": "wiring",
+      "total": 8,
+      "passed": [
+        "T01",
+        "T07"
+      ],
+      "withoutExtraRequired": [
+        "T07"
+      ],
+      "directWiring": [
+        "T01"
+      ],
+      "wiringFallback": [
+        "T07"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "T01",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "분을 시간으로 환산해 입력해도 하루 40분 제한 없이 전체를 평균 낸다."
+      ],
+      "trace": [
+        {
+          "minutes": [
+            20,
+            40,
+            80,
+            0
+          ],
+          "group": null,
+          "expected": 25,
+          "actual": 34.99999999999999
+        },
+        {
+          "minutes": [
+            20,
+            40,
+            80,
+            12
+          ],
+          "group": null,
+          "expected": 28,
+          "actual": 38
+        }
+      ]
+    },
+    {
+      "id": "T01",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "분류별 원래 값의 평균을 낸다. 하루 80분이 40분으로 제한되지 않는다."
+      ],
+      "trace": [
+        {
+          "minutes": [
+            20,
+            40,
+            80,
+            0
+          ],
+          "group": "독서 모임",
+          "expected": 25,
+          "actual": 35
+        },
+        {
+          "minutes": [
+            20,
+            40,
+            80,
+            12
+          ],
+          "group": "독서 모임",
+          "expected": 28,
+          "actual": 38
+        }
+      ]
+    },
+    {
+      "id": "T01",
+      "arm": "wiring",
+      "route": "Wiring Transformer · 결과 확인",
+      "direct": true,
+      "fallback": false,
+      "pass": true,
+      "withoutExtraRequired": false,
+      "extraRequired": [
+        "분류"
+      ],
+      "caution": [
+        "모든 날짜에 같은 분류인 독서 모임을 입력했다. 상한 40과 기준 0은 기본값이다. 마지막 기록은 삭제 후 다시 추가했다. 분류가 다르면 전체 평균 대신 분류별 평균만 보인다."
+      ],
+      "reasons": [],
+      "trace": [
+        {
+          "minutes": [
+            20,
+            40,
+            80,
+            0
+          ],
+          "group": "독서 모임",
+          "expected": 25,
+          "actual": 25,
+          "projected": [
+            20,
+            40,
+            40,
+            0
+          ]
+        },
+        {
+          "minutes": [
+            20,
+            40,
+            80,
+            12
+          ],
+          "group": "독서 모임",
+          "expected": 28,
+          "actual": 28,
+          "projected": [
+            20,
+            40,
+            40,
+            12
+          ]
+        },
+        {
+          "sensitivity": "다른 분류로 입력한 마지막 날",
+          "groups": [
+            [
+              "독서 모임",
+              33.333333333333336
+            ],
+            [
+              "다른 분류",
+              12
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "85점 기준이 없어 탈락자만 남아도 84점을 표시한다."
+      ],
+      "trace": [
+        {
+          "values": [
+            84,
+            85,
+            93,
+            79
+          ],
+          "expected": 93,
+          "actual": 93
+        },
+        {
+          "values": [
+            84,
+            85,
+            82,
+            79
+          ],
+          "expected": 85,
+          "actual": 85
+        },
+        {
+          "values": [
+            84,
+            83,
+            82,
+            79
+          ],
+          "expected": "본선 진출자 없음",
+          "actual": 84
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "85점 미만을 제외하지 않아 전원 탈락 시에도 최대 84점이다."
+      ],
+      "trace": [
+        {
+          "values": [
+            84,
+            85,
+            93,
+            79
+          ],
+          "expected": 93,
+          "actual": 93
+        },
+        {
+          "values": [
+            84,
+            85,
+            82,
+            79
+          ],
+          "expected": 85,
+          "actual": 85
+        },
+        {
+          "values": [
+            84,
+            83,
+            82,
+            79
+          ],
+          "expected": "본선 진출자 없음",
+          "actual": 84
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "arm": "wiring",
+      "route": "Wiring Transformer · 결과 확인",
+      "direct": true,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "85점 미만만 선택해 첫 결과부터 93점 대신 84점이다. 전원 탈락 안내도 없다."
+      ],
+      "trace": [
+        {
+          "values": [
+            84,
+            85,
+            93,
+            79
+          ],
+          "expected": 93,
+          "actual": 84
+        },
+        {
+          "values": [
+            84,
+            85,
+            82,
+            79
+          ],
+          "expected": 85,
+          "actual": 84
+        },
+        {
+          "values": [
+            84,
+            83,
+            82,
+            79
+          ],
+          "expected": "본선 진출자 없음",
+          "actual": 84
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "직사각형 한 장의 넓이만 계산한다. 여러 장의 면적을 보존하고 최솟값을 찾는 연산이 없다."
+      ],
+      "trace": [
+        {
+          "dims": [
+            [
+              90,
+              180
+            ],
+            [
+              110,
+              130
+            ],
+            [
+              120,
+              125
+            ]
+          ],
+          "areas": [
+            16200,
+            14300,
+            15000
+          ],
+          "expectedMinimum": 14300,
+          "displayedAfterLast": 15000
+        },
+        {
+          "dims": [
+            [
+              90,
+              150
+            ],
+            [
+              110,
+              130
+            ],
+            [
+              120,
+              125
+            ]
+          ],
+          "areas": [
+            13500,
+            14300,
+            15000
+          ],
+          "expectedMinimum": 13500,
+          "displayedAfterLast": 15000
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "값 하나를 입력받아 추첨하거나 분류별 개수를 센다. 가로와 세로를 곱하거나 최솟값을 구하지 않는다."
+      ],
+      "trace": []
+    },
+    {
+      "id": "T03",
+      "arm": "wiring",
+      "route": "목적에서 설계",
+      "direct": false,
+      "fallback": true,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "직사각형 한 장의 넓이만 계산한다. 여러 장의 면적을 보존하고 최솟값을 찾는 연산이 없다."
+      ],
+      "trace": [
+        {
+          "dims": [
+            [
+              90,
+              180
+            ],
+            [
+              110,
+              130
+            ],
+            [
+              120,
+              125
+            ]
+          ],
+          "areas": [
+            16200,
+            14300,
+            15000
+          ],
+          "expectedMinimum": 14300,
+          "displayedAfterLast": 15000
+        },
+        {
+          "dims": [
+            [
+              90,
+              150
+            ],
+            [
+              110,
+              130
+            ],
+            [
+              120,
+              125
+            ]
+          ],
+          "areas": [
+            13500,
+            14300,
+            15000
+          ],
+          "expectedMinimum": 13500,
+          "displayedAfterLast": 15000
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "날짜별 완료 목록이다. 할인율 입력과 인원별 분담 계산이 없다."
+      ],
+      "trace": []
+    },
+    {
+      "id": "T04",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "할인된 금액은 맞지만 인원수를 바꾸거나 각자의 몫을 볼 수 없다."
+      ],
+      "trace": [
+        {
+          "total": 84000,
+          "rate": 15,
+          "people": 4,
+          "discounted": 71400,
+          "expectedShare": 17850,
+          "hasPeopleInput": false
+        },
+        {
+          "total": 84000,
+          "rate": 20,
+          "people": 5,
+          "discounted": 67200,
+          "expectedShare": 13440,
+          "hasPeopleInput": false
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "arm": "wiring",
+      "route": "Wiring Transformer · 결과 확인",
+      "direct": true,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "단가 할인 후 분류별 합계와 건수만 표시한다. 인원수로 나눌 수 없다."
+      ],
+      "trace": [
+        {
+          "total": 84000,
+          "rate": 15,
+          "people": 4,
+          "discounted": 71400,
+          "expectedShare": 17850,
+          "hasPeopleInput": false
+        },
+        {
+          "total": 84000,
+          "rate": 20,
+          "people": 5,
+          "discounted": 67200,
+          "expectedShare": 13440,
+          "hasPeopleInput": false
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "arm": "baseline",
+      "route": "",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "질문을 해석하지 못해 실행할 앱을 제시하지 않았다."
+      ],
+      "trace": []
+    },
+    {
+      "id": "T05",
+      "arm": "graph",
+      "route": "",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "질문을 해석하지 못해 실행할 앱을 제시하지 않았다."
+      ],
+      "trace": []
+    },
+    {
+      "id": "T05",
+      "arm": "wiring",
+      "route": "",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "질문을 해석하지 못해 실행할 앱을 제시하지 않았다."
+      ],
+      "trace": []
+    },
+    {
+      "id": "T06",
+      "arm": "baseline",
+      "route": "기기에서 설계 · 계산 방식 확인",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "전체 무게와 빈 무게를 따로 평균 낸다. 딸기의 순무게를 구하려면 직접 빼야 한다."
+      ],
+      "trace": []
+    },
+    {
+      "id": "T06",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "시작값에 일정한 양을 더한다. 바구니별 두 무게와 순무게 평균이 없다."
+      ],
+      "trace": []
+    },
+    {
+      "id": "T06",
+      "arm": "wiring",
+      "route": "Wiring Transformer · 결과 확인",
+      "direct": true,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "무게 입력이 하나라 빈 무게를 차감할 수 없다. 담은 무게만 넣으면 600g 대신 약 746.67g이다."
+      ],
+      "trace": [
+        {
+          "gross": [
+            840,
+            730,
+            670
+          ],
+          "expected": 600,
+          "actual": 746.6666666666666,
+          "canChangeTare": false
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "arm": "baseline",
+      "route": "직접 입력하는 기록장 · 조건 확인",
+      "direct": false,
+      "fallback": false,
+      "pass": true,
+      "withoutExtraRequired": true,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [],
+      "trace": [
+        {
+          "inputs": [
+            9500,
+            10000,
+            10500,
+            10500,
+            8000
+          ],
+          "expected": 2,
+          "actual": 2
+        },
+        {
+          "inputs": [
+            9500,
+            10001,
+            10500,
+            10500,
+            8000
+          ],
+          "expected": 3,
+          "actual": 3
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "전체 합계를 목표로 나눈 달성률이다. 만 원 초과 횟수를 표시하지 않는다."
+      ],
+      "trace": []
+    },
+    {
+      "id": "T07",
+      "arm": "wiring",
+      "route": "직접 입력하는 기록장 · 조건 확인",
+      "direct": false,
+      "fallback": true,
+      "pass": true,
+      "withoutExtraRequired": true,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [],
+      "trace": [
+        {
+          "inputs": [
+            9500,
+            10000,
+            10500,
+            10500,
+            8000
+          ],
+          "expected": 2,
+          "actual": 2
+        },
+        {
+          "inputs": [
+            9500,
+            10001,
+            10500,
+            10500,
+            8000
+          ],
+          "expected": 3,
+          "actual": 3
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "arm": "baseline",
+      "route": "",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "질문을 해석하지 못해 실행할 앱을 제시하지 않았다."
+      ],
+      "trace": []
+    },
+    {
+      "id": "T08",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "direct": false,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "세금 포함 단가는 구하지만 예산 입력과 구매 가능한 정수 수량 계산이 없다."
+      ],
+      "trace": [
+        {
+          "price": 5000,
+          "budget": 30000,
+          "expected": 5,
+          "actual": 5500,
+          "budgetEditable": false
+        },
+        {
+          "price": 5000,
+          "budget": 33000,
+          "expected": 6,
+          "actual": 5500,
+          "budgetEditable": false
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "arm": "wiring",
+      "route": "Wiring Transformer · 결과 확인",
+      "direct": true,
+      "fallback": false,
+      "pass": false,
+      "withoutExtraRequired": false,
+      "extraRequired": [],
+      "caution": [],
+      "reasons": [
+        "세금 포함 단가에 예산을 곱한다. 예산 3만 원에서 최대 5장 대신 165000000을 표시한다."
+      ],
+      "trace": [
+        {
+          "price": 5000,
+          "budget": 30000,
+          "expected": 5,
+          "actual": 165000000,
+          "budgetEditable": true
+        },
+        {
+          "price": 5000,
+          "budget": 33000,
+          "expected": 6,
+          "actual": 181500000,
+          "budgetEditable": true
+        }
+      ]
+    }
+  ]
+}

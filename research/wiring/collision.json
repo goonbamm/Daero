@@ -1,0 +1,80 @@
+{
+  "logic": "[\"button/button\",\"guard/!=\",\"guard/&&\",\"guard/<\",\"guard/call.len\",\"guard/call.trim\",\"guard/guard\",\"output/+\",\"output/>=\",\"output/array\",\"output/call.filter\",\"output/call.groupBy\",\"output/call.len\",\"output/call.map\",\"output/call.mean\",\"output/call.min\",\"output/call.range\",\"output/index\",\"output/output\",\"select/select\",\"write/!=\",\"write/+\",\"write/array\",\"write/branch\",\"write/call.append\",\"write/call.remove\",\"write/call.str\",\"write/call.trim\",\"write/write\"]",
+  "matches": [
+    {
+      "row": 43922,
+      "nodes": [
+        {
+          "i": 0,
+          "op": "input",
+          "scope": "row",
+          "args": [],
+          "unit": "금액"
+        },
+        {
+          "i": 1,
+          "op": "input",
+          "scope": "row",
+          "args": [],
+          "unit": "비용"
+        },
+        {
+          "i": 4,
+          "op": "param",
+          "scope": "scalar",
+          "args": [],
+          "unit": "기준",
+          "value": 5000,
+          "at": 12
+        },
+        {
+          "i": 7,
+          "op": "add",
+          "scope": "row",
+          "args": [
+            0,
+            1
+          ],
+          "unit": "값"
+        },
+        {
+          "i": 10,
+          "op": "ge",
+          "scope": "row",
+          "args": [
+            0,
+            4
+          ],
+          "unit": "값"
+        },
+        {
+          "i": 11,
+          "op": "mean",
+          "scope": "group",
+          "args": [
+            7
+          ],
+          "unit": "값"
+        },
+        {
+          "i": 12,
+          "op": "min",
+          "scope": "group",
+          "args": [
+            7
+          ],
+          "unit": "값"
+        },
+        {
+          "i": 15,
+          "op": "append",
+          "scope": "scalar",
+          "args": [],
+          "unit": "값"
+        }
+      ],
+      "program": "app 금액 · 비용 기록\ntext 항목 = \"\"\ntext 분류 = \"\"\nnum 금액 = 0\nnum 비용 = 0\nstate _rows = slice([\"항목\",\"분류\",\"금액\",\"비용\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),trim(분류),금액,비용]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 기준 = 5000\nlet _v7 = map(_all,_rows[it][2]+_rows[it][3])\nlet _ids = filter(_all,_rows[it][2]>=기준)\nlet _groups = groupBy(map(_ids,[_rows[it][1],it]),1)\ntable 분류별 집계 = [\"분류\",\"평균\",\"최소\"],map(_groups,[it[0][0],mean(map(it,_v7[it[1]])),min(map(it,_v7[it[1]]))])\ntable 선택한 기록 = [\"항목\",\"분류\",\"금액\",\"비용\",\"더한 값\"],map(_ids,_rows[it]+[_v7[it]])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+      "sameStructure": false
+    }
+  ]
+}

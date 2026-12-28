@@ -1,6 +1,6 @@
 # Daero
 
-[Goal decomposition Transformer · open and withheld tests, code and offline demo](research/decomposition/README.md#english) · [Previous Transformer](research/transformer/README.md) · [GRU](research/tiny/README.md)
+[**Parallel wiring experiment** · 228K parameters, results and offline build](research/wiring/README.md#english) · [Graph](research/decomposition/README.md#english) · [Transformer](research/transformer/README.md) · [GRU](research/tiny/README.md)
 
 **Describe a goal by voice or text. Daero builds a small, interactive app in your browser as the words come in.**
 
