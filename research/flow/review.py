@@ -44,19 +44,19 @@ else:
         ]
         actual = [unit, stat, scope, before, after]
         items.append(
-            dict(
-                row=i,
-                graph=j,
-                text=text,
-                expected=expected,
-                actual=actual,
-                accepted=expected == actual,
-            )
+            {
+                "row": i,
+                "graph": j,
+                "text": text,
+                "expected": expected,
+                "actual": actual,
+                "accepted": expected == actual,
+            }
         )
     total = sum(t["accepted"] for t in items)
     print(
         json.dumps(
-            dict(passGate=total >= 103, accepted=total, total=128, items=items),
+            {"passGate": total >= 103, "accepted": total, "total": 128, "items": items},
             ensure_ascii=False,
             indent=2,
         )

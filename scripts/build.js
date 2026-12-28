@@ -4,8 +4,9 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 const transformer = process.argv.includes('--transformer')
 const graph = process.argv.includes('--graph')
 const wiring = process.argv.includes('--wiring')
+const flow = process.argv.includes('--flow')
 const experiment = process.argv.includes('--tiny')
-if ([transformer, graph, wiring, experiment].filter(Boolean).length > 1)
+if ([transformer, graph, wiring, flow, experiment].filter(Boolean).length > 1)
   throw Error('Select one experiment')
 const prewarm = process.argv.includes('--prewarm')
 if (prewarm && !transformer) throw Error('--prewarm requires --transformer')
@@ -18,8 +19,8 @@ async function bundle(entry, format, define = {}) {
     inject:
       entry !== 'app.js'
         ? []
-        : graph || wiring
-          ? [wiring ? 'public/wiring.js' : 'public/graph.js']
+        : graph || wiring || flow
+          ? [flow ? 'public/flow.js' : wiring ? 'public/wiring.js' : 'public/graph.js']
           : transformer
             ? [prewarm ? 'research/transformer/prewarm.js' : 'public/transformer.js']
             : experiment
@@ -42,7 +43,8 @@ const script = await bundle('app.js', 'iife', {
   GENLET_VIEWER: JSON.stringify(viewer),
   GRAPH_BUILD: JSON.stringify(graph),
   WIRING_BUILD: wiring ? 'true' : 'undefined',
-  ...(transformer || graph || wiring ? {} : { withTransformer: 'undefined' }),
+  FLOW_BUILD: flow ? 'true' : 'undefined',
+  ...(transformer || graph || wiring || flow ? {} : { withTransformer: 'undefined' }),
   ...(experiment ? {} : { TINY_PLANNER: 'undefined' }),
 })
 const logo = await data('logo.svg', 'image/svg+xml')
@@ -71,16 +73,18 @@ if (!html.includes('id="widget-css"') || html.includes('src="./') || !html.inclu
   throw new Error('The static build has unresolved resources')
 }
 await mkdir('dist', { recursive: true })
-const target = wiring
-  ? 'dist/Daero-wiring.html'
-  : graph
-    ? 'dist/Daero-graph.html'
-    : transformer
-      ? prewarm
-        ? 'dist/Daero-warm.html'
-        : 'dist/Daero-transformer.html'
-      : experiment
-        ? 'dist/Daero-tiny.html'
-        : 'dist/index.html'
+const target = flow
+  ? 'dist/Daero-flow.html'
+  : wiring
+    ? 'dist/Daero-wiring.html'
+    : graph
+      ? 'dist/Daero-graph.html'
+      : transformer
+        ? prewarm
+          ? 'dist/Daero-warm.html'
+          : 'dist/Daero-transformer.html'
+        : experiment
+          ? 'dist/Daero-tiny.html'
+          : 'dist/index.html'
 await writeFile(target, html)
 console.log(target, Buffer.byteLength(html), 'bytes')

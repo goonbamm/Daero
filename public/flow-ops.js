@@ -249,7 +249,10 @@ export function lowerFlow(g) {
   return null
 }
 export function compileSlots(g) {
-  if (['calculate', 'toggle', 'append'].includes(g?.[15]?.op)) return compileWiring(g)
+  if (['calculate', 'toggle', 'append'].includes(g?.[15]?.op))
+    return Array.isArray(g)
+      ? compileWiring(g.map((n) => (n?.op === 'fixed' ? { ...n, op: 'param' } : n)))
+      : null
   const graph = lowerFlow(g)
   return graph ? compileFlow(graph) : null
 }

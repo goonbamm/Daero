@@ -3,6 +3,7 @@
 import sys
 
 from data import OPS, SCOPES, UNITS, allowed, stream, training
+
 import train as base  # isort: skip
 
 

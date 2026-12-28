@@ -1,0 +1,1421 @@
+[
+  {
+    "pair": "cap",
+    "variant": "건당",
+    "text": "점수를 기록하고 건당 10점까지만 인정해서 최종 합계를 보여 줘.",
+    "graph": [
+      {
+        "op": "input",
+        "args": [],
+        "scope": "row",
+        "unit": "점수"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "param",
+        "args": [],
+        "scope": "scalar",
+        "unit": "상한",
+        "value": 10
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "lo",
+        "args": [
+          0,
+          5
+        ],
+        "scope": "row",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "sum",
+        "args": [
+          7
+        ],
+        "scope": "all",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      }
+    ],
+    "expression": "sum(min(x, 10) for x in rows)",
+    "cases": [
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            9
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 9
+        },
+        "actual": {
+          "합계": 9
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            10
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 19
+        },
+        "actual": {
+          "합계": 19
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            11
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 29
+        },
+        "actual": {
+          "합계": 29
+        }
+      }
+    ]
+  },
+  {
+    "pair": "cap",
+    "variant": "총합",
+    "text": "점수를 기록하고 총합 10점까지만 인정해서 최종 합계를 보여 줘.",
+    "graph": [
+      {
+        "op": "input",
+        "args": [],
+        "scope": "row",
+        "unit": "점수"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "param",
+        "args": [],
+        "scope": "scalar",
+        "unit": "상한",
+        "value": 10
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "sum",
+        "args": [
+          0
+        ],
+        "scope": "all",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "lo",
+        "args": [
+          11,
+          3
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "append",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      }
+    ],
+    "expression": "min(sum(rows), 10)",
+    "cases": [
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            9
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 9,
+          "상한 적용": 9
+        },
+        "actual": {
+          "합계": 9,
+          "상한 적용": 9
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            10
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 19,
+          "상한 적용": 10
+        },
+        "actual": {
+          "합계": 19,
+          "상한 적용": 10
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            11
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 30,
+          "상한 적용": 10
+        },
+        "actual": {
+          "합계": 30,
+          "상한 적용": 10
+        }
+      }
+    ]
+  },
+  {
+    "pair": "condition",
+    "variant": "이상",
+    "text": "점수를 기록하고 10점 이상인 기록만 합산해 줘.",
+    "graph": [
+      {
+        "op": "input",
+        "args": [],
+        "scope": "row",
+        "unit": "점수"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "param",
+        "args": [],
+        "scope": "scalar",
+        "unit": "기준",
+        "value": 10
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "ge",
+        "args": [
+          0,
+          5
+        ],
+        "scope": "row",
+        "unit": "값"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "sum",
+        "args": [
+          0
+        ],
+        "scope": "all",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      }
+    ],
+    "expression": "sum(x for x in rows if x >= 10)",
+    "cases": [
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            9
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 0
+        },
+        "actual": {
+          "합계": 0
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            10
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 10
+        },
+        "actual": {
+          "합계": 10
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            11
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 21
+        },
+        "actual": {
+          "합계": 21
+        }
+      }
+    ]
+  },
+  {
+    "pair": "condition",
+    "variant": "미만",
+    "text": "점수를 기록하고 10점 미만인 기록만 합산해 줘.",
+    "graph": [
+      {
+        "op": "input",
+        "args": [],
+        "scope": "row",
+        "unit": "점수"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "param",
+        "args": [],
+        "scope": "scalar",
+        "unit": "기준",
+        "value": 10
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "lt",
+        "args": [
+          0,
+          5
+        ],
+        "scope": "row",
+        "unit": "값"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "sum",
+        "args": [
+          0
+        ],
+        "scope": "all",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      }
+    ],
+    "expression": "sum(x for x in rows if x < 10)",
+    "cases": [
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            9
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 9
+        },
+        "actual": {
+          "합계": 9
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            10
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 9
+        },
+        "actual": {
+          "합계": 9
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            11
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 9
+        },
+        "actual": {
+          "합계": 9
+        }
+      }
+    ]
+  },
+  {
+    "pair": "write",
+    "variant": "추가",
+    "text": "점수 기록을 추가하면 합계가 바로 바뀌게 해 줘.",
+    "graph": [
+      {
+        "op": "input",
+        "args": [],
+        "scope": "row",
+        "unit": "점수"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "sum",
+        "args": [
+          0
+        ],
+        "scope": "all",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      }
+    ],
+    "expression": "rows.append(x)",
+    "cases": [
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            4
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 4
+        },
+        "actual": {
+          "합계": 4
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            6
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 10
+        },
+        "actual": {
+          "합계": 10
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            7
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 17,
+          "누르면 삭제": [
+            [
+              4
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ]
+        },
+        "actual": {
+          "합계": 17,
+          "누르면 삭제": [
+            [
+              4
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "pair": "write",
+    "variant": "수정",
+    "text": "점수 기록을 수정하면 합계가 바로 바뀌게 해 줘.",
+    "graph": [
+      {
+        "op": "input",
+        "args": [],
+        "scope": "row",
+        "unit": "점수"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "sum",
+        "args": [
+          0
+        ],
+        "scope": "all",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      }
+    ],
+    "expression": "rows[index] = x",
+    "cases": [
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            4
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 4
+        },
+        "actual": {
+          "합계": 4
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            6
+          ],
+          [
+            "press",
+            "추가"
+          ]
+        ],
+        "expected": {
+          "합계": 10
+        },
+        "actual": {
+          "합계": 10
+        }
+      },
+      {
+        "actions": [
+          [
+            "press",
+            "누르면 수정할 기록 선택",
+            0
+          ]
+        ],
+        "expected": {
+          "수정할 행": 1,
+          "합계": 10
+        },
+        "actual": {
+          "수정할 행": 1,
+          "합계": 10
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "점수",
+            7
+          ],
+          [
+            "press",
+            "수정"
+          ]
+        ],
+        "expected": {
+          "합계": 13,
+          "누르면 삭제": [
+            [
+              7
+            ],
+            [
+              6
+            ]
+          ],
+          "수정할 행": "선택 전"
+        },
+        "actual": {
+          "합계": 13,
+          "누르면 삭제": [
+            [
+              7
+            ],
+            [
+              6
+            ]
+          ],
+          "수정할 행": "선택 전"
+        }
+      }
+    ]
+  },
+  {
+    "pair": "purchase",
+    "variant": "최대 수량",
+    "text": "예산 10000원으로 최대한 많이 살 때 단가를 넣으면 최대 수량을 알려 줘.",
+    "graph": [
+      {
+        "op": "input",
+        "args": [],
+        "scope": "scalar",
+        "unit": "단가"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "param",
+        "args": [],
+        "scope": "scalar",
+        "unit": "예산",
+        "value": 10000
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "floorDiv",
+        "args": [
+          5,
+          0
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "calculate",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      }
+    ],
+    "expression": "floor(10000 / price)",
+    "cases": [
+      {
+        "actions": [
+          [
+            "set",
+            "단가",
+            4999
+          ]
+        ],
+        "expected": {
+          "최대 수량": 2
+        },
+        "actual": {
+          "최대 수량": 2
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "단가",
+            5000
+          ]
+        ],
+        "expected": {
+          "최대 수량": 2
+        },
+        "actual": {
+          "최대 수량": 2
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "단가",
+            5001
+          ]
+        ],
+        "expected": {
+          "최대 수량": 1
+        },
+        "actual": {
+          "최대 수량": 1
+        }
+      }
+    ]
+  },
+  {
+    "pair": "purchase",
+    "variant": "총비용",
+    "text": "예산 10000원으로 최대한 많이 살 때 단가를 넣으면 총비용을 알려 줘.",
+    "graph": [
+      {
+        "op": "input",
+        "args": [],
+        "scope": "scalar",
+        "unit": "단가"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "param",
+        "args": [],
+        "scope": "scalar",
+        "unit": "예산",
+        "value": 10000
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "floorDiv",
+        "args": [
+          5,
+          0
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "mul",
+        "args": [
+          13,
+          0
+        ],
+        "scope": "scalar",
+        "unit": "값"
+      },
+      {
+        "op": "calculate",
+        "args": [],
+        "scope": "scalar",
+        "unit": "값"
+      }
+    ],
+    "expression": "floor(10000 / price) * price",
+    "cases": [
+      {
+        "actions": [
+          [
+            "set",
+            "단가",
+            4999
+          ]
+        ],
+        "expected": {
+          "최대 수량": 2,
+          "곱한 값": 9998
+        },
+        "actual": {
+          "최대 수량": 2,
+          "곱한 값": 9998
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "단가",
+            5000
+          ]
+        ],
+        "expected": {
+          "최대 수량": 2,
+          "곱한 값": 10000
+        },
+        "actual": {
+          "최대 수량": 2,
+          "곱한 값": 10000
+        }
+      },
+      {
+        "actions": [
+          [
+            "set",
+            "단가",
+            5001
+          ]
+        ],
+        "expected": {
+          "최대 수량": 1,
+          "곱한 값": 5001
+        },
+        "actual": {
+          "최대 수량": 1,
+          "곱한 값": 5001
+        }
+      }
+    ]
+  }
+]

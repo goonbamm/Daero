@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "wiring"))
+sys.path.insert(1, str(HERE.parent / "wiring"))
 import corpus as old
 
 OPS = old.OPS + [

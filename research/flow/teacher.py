@@ -38,12 +38,12 @@ for i, row in enumerate(json.loads(Path(__file__).with_name("pilot.json").read_t
     a = r["choices"][0]
     print(
         json.dumps(
-            dict(
-                i=i,
-                raw=a["text"],
-                stop=a["finish_reason"],
-                s=round(time.monotonic() - t, 3),
-            ),
+            {
+                "i": i,
+                "raw": a["text"],
+                "stop": a["finish_reason"],
+                "s": round(time.monotonic() - t, 3),
+            },
             ensure_ascii=False,
         ),
         flush=True,

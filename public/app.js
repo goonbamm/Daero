@@ -400,6 +400,8 @@ function paint(specs, start = performance.now(), measure = true) {
     $('#route').textContent = 'Graph Transformer · 결과 확인'
   if (typeof WIRING_BUILD !== 'undefined' && design?.features.includes('wiring'))
     $('#route').textContent = 'Wiring Transformer · 결과 확인'
+  if (typeof FLOW_BUILD !== 'undefined' && design?.features.includes('flow'))
+    $('#route').textContent = 'Flow Transformer · 결과 확인'
   if (design?.features.includes('tiny-lm')) $('#route').textContent = '실험 모델 · 결과 확인'
   if (design?.features.includes('learned:composition'))
     $('#route').textContent = '기기에서 설계 · 계산 방식 확인'
