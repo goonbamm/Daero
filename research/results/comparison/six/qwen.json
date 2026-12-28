@@ -1,0 +1,1932 @@
+{
+  "lock": "1fd51ed08728a8b3f5d083907bd3a1ba0ab021746bc05a4073490b31cedc89df",
+  "source": "04df73e8709766e912a64fc2b0cc743189d3ce2e1ec905dcc68be07e125406b5",
+  "mode": "qwen",
+  "closed": true,
+  "started": 240,
+  "unstarted": 0,
+  "missing": [],
+  "outsideMatched": [],
+  "matchedGoals": 48,
+  "reference": "genlet",
+  "arms": {
+    "genlet": {
+      "n": 48,
+      "within": {
+        "1": 0,
+        "10": 0,
+        "30": 41,
+        "60": 42
+      },
+      "final": 42,
+      "byLabel": 43,
+      "numerical": 46,
+      "reason": {
+        "pass": 42,
+        "initial": 2,
+        "order": 1,
+        "inputs": 3
+      },
+      "firstMs": {
+        "n": 48,
+        "p50": 3752.612,
+        "p95": 6689.95
+      },
+      "doneMs": {
+        "n": 48,
+        "p50": 17146.4605,
+        "p95": 22820.926
+      },
+      "tokens": {
+        "n": 48,
+        "p50": 44.0,
+        "p95": 60
+      },
+      "actionMsOnPass": {
+        "n": 42,
+        "p50": 17227.8665,
+        "p95": 22903.361
+      },
+      "checkedMsAll": {
+        "n": 48,
+        "p50": 17546.326,
+        "p95": 23294.537
+      },
+      "macro30": 0.8875
+    },
+    "openui": {
+      "n": 48,
+      "within": {
+        "1": 0,
+        "10": 0,
+        "30": 40,
+        "60": 40
+      },
+      "final": 40,
+      "byLabel": 40,
+      "numerical": 42,
+      "reason": {
+        "pass": 40,
+        "initial": 3,
+        "gate": 4,
+        "inputs": 1
+      },
+      "firstMs": {
+        "n": 48,
+        "p50": 4107.246999999999,
+        "p95": 7158.895
+      },
+      "doneMs": {
+        "n": 48,
+        "p50": 19757.601000000002,
+        "p95": 26206.207
+      },
+      "tokens": {
+        "n": 48,
+        "p50": 51.0,
+        "p95": 70
+      },
+      "actionMsOnPass": {
+        "n": 40,
+        "p50": 19107.7955,
+        "p95": 26309.661
+      },
+      "checkedMsAll": {
+        "n": 48,
+        "p50": 19983.0095,
+        "p95": 26611.098
+      },
+      "macro30": 0.7958333333333333
+    },
+    "jsonRender": {
+      "n": 48,
+      "within": {
+        "1": 0,
+        "10": 0,
+        "30": 0,
+        "60": 26
+      },
+      "final": 26,
+      "byLabel": 26,
+      "numerical": 26,
+      "reason": {
+        "pass": 26,
+        "gate": 13,
+        "initial": 5,
+        "first": 4
+      },
+      "firstMs": {
+        "n": 48,
+        "p50": 3657.2929999999997,
+        "p95": 6053.45
+      },
+      "doneMs": {
+        "n": 48,
+        "p50": 43516.683000000005,
+        "p95": 57906.09
+      },
+      "tokens": {
+        "n": 48,
+        "p50": 129.0,
+        "p95": 156
+      },
+      "actionMsOnPass": {
+        "n": 26,
+        "p50": 42373.1835,
+        "p95": 55813.515
+      },
+      "checkedMsAll": {
+        "n": 48,
+        "p50": 43742.490999999995,
+        "p95": 57913.408
+      },
+      "macro30": 0.0
+    },
+    "a2ui": {
+      "n": 48,
+      "within": {
+        "1": 0,
+        "10": 0,
+        "30": 0,
+        "60": 20
+      },
+      "final": 28,
+      "byLabel": 28,
+      "numerical": 31,
+      "reason": {
+        "pass": 28,
+        "initial": 9,
+        "gate": 8,
+        "output": 1,
+        "inputs": 2
+      },
+      "firstMs": {
+        "n": 48,
+        "p50": 3951.0975,
+        "p95": 5971.561
+      },
+      "doneMs": {
+        "n": 48,
+        "p50": 59338.3675,
+        "p95": 83241.56
+      },
+      "tokens": {
+        "n": 48,
+        "p50": 179.5,
+        "p95": 225
+      },
+      "actionMsOnPass": {
+        "n": 28,
+        "p50": 56649.272,
+        "p95": 74101.113
+      },
+      "checkedMsAll": {
+        "n": 48,
+        "p50": 59751.82399999999,
+        "p95": 83266.572
+      },
+      "macro30": 0.0
+    },
+    "outline": {
+      "n": 48,
+      "within": {
+        "1": 0,
+        "10": 7,
+        "30": 37,
+        "60": 37
+      },
+      "final": 37,
+      "byLabel": 37,
+      "numerical": 43,
+      "reason": {
+        "pass": 37,
+        "gate": 2,
+        "inputs": 4,
+        "initial": 3,
+        "output": 2
+      },
+      "firstMs": {
+        "n": 48,
+        "p50": 3930.1735,
+        "p95": 6468.44
+      },
+      "doneMs": {
+        "n": 48,
+        "p50": 11981.5555,
+        "p95": 16278.805
+      },
+      "tokens": {
+        "n": 48,
+        "p50": 25.0,
+        "p95": 35
+      },
+      "actionMsOnPass": {
+        "n": 37,
+        "p50": 12273.051,
+        "p95": 17365.165
+      },
+      "checkedMsAll": {
+        "n": 48,
+        "p50": 12372.608,
+        "p95": 16660.14
+      },
+      "macro30": 0.7333333333333334
+    }
+  },
+  "pairs": {
+    "openui": {
+      "within30": {
+        "gap": 1,
+        "wins": [
+          "B04",
+          "A22",
+          "B15",
+          "A12",
+          "B16",
+          "B17",
+          "A23"
+        ],
+        "losses": [
+          "A16",
+          "A11",
+          "A06",
+          "A05",
+          "A10",
+          "A07"
+        ],
+        "both": [
+          "B13",
+          "B24",
+          "A04",
+          "B07",
+          "A09",
+          "A20",
+          "A08",
+          "B10",
+          "B20",
+          "B23",
+          "B05",
+          "A01",
+          "A18",
+          "A14",
+          "B18",
+          "B01",
+          "B09",
+          "A24",
+          "B08",
+          "B21",
+          "A19",
+          "A03",
+          "B02",
+          "A13",
+          "B12",
+          "A21",
+          "A02",
+          "B14",
+          "B06",
+          "B22",
+          "A17",
+          "A15",
+          "B03",
+          "B11"
+        ],
+        "neither": [
+          "B19"
+        ],
+        "exactP": 1.0
+      },
+      "final": {
+        "gap": 2,
+        "wins": [
+          "B04",
+          "A22",
+          "B15",
+          "A12",
+          "B16",
+          "B17",
+          "A23"
+        ],
+        "losses": [
+          "A16",
+          "A11",
+          "A06",
+          "A10",
+          "A07"
+        ],
+        "both": [
+          "B13",
+          "B24",
+          "A04",
+          "B07",
+          "A09",
+          "A20",
+          "A08",
+          "B10",
+          "B20",
+          "B23",
+          "B05",
+          "A01",
+          "A18",
+          "A14",
+          "B18",
+          "B01",
+          "B09",
+          "A24",
+          "B08",
+          "B21",
+          "A19",
+          "A03",
+          "A05",
+          "B02",
+          "A13",
+          "B12",
+          "A21",
+          "A02",
+          "B14",
+          "B06",
+          "B22",
+          "A17",
+          "A15",
+          "B03",
+          "B11"
+        ],
+        "neither": [
+          "B19"
+        ],
+        "exactP": 0.7744140625
+      },
+      "pairedActionMs": {
+        "genlet": {
+          "n": 35,
+          "p50": 17029.539,
+          "p95": 24729.261
+        },
+        "openui": {
+          "n": 35,
+          "p50": 19792.882,
+          "p95": 27564.552
+        }
+      },
+      "pairedDeltaMs": {
+        "n": 35,
+        "p50": -2448.172999999999,
+        "p95": 2042.9899999999998
+      },
+      "byFamily30": {
+        "F05": {
+          "total": 6,
+          "gap": 2
+        },
+        "F20": {
+          "total": 1,
+          "gap": 0
+        },
+        "F01": {
+          "total": 8,
+          "gap": 1
+        },
+        "F02": {
+          "total": 6,
+          "gap": -3
+        },
+        "F04": {
+          "total": 8,
+          "gap": -1
+        },
+        "F10": {
+          "total": 1,
+          "gap": 0
+        },
+        "F03": {
+          "total": 2,
+          "gap": 0
+        },
+        "F06": {
+          "total": 2,
+          "gap": -1
+        },
+        "F12": {
+          "total": 1,
+          "gap": 1
+        },
+        "F17": {
+          "total": 1,
+          "gap": 0
+        },
+        "F19": {
+          "total": 1,
+          "gap": 0
+        },
+        "F08": {
+          "total": 1,
+          "gap": 0
+        },
+        "F15": {
+          "total": 1,
+          "gap": 0
+        },
+        "F14": {
+          "total": 1,
+          "gap": 0
+        },
+        "F11": {
+          "total": 2,
+          "gap": 0
+        },
+        "F09": {
+          "total": 1,
+          "gap": 0
+        },
+        "F07": {
+          "total": 2,
+          "gap": 1
+        },
+        "F18": {
+          "total": 1,
+          "gap": 0
+        },
+        "F13": {
+          "total": 1,
+          "gap": 1
+        },
+        "F16": {
+          "total": 1,
+          "gap": 0
+        }
+      },
+      "macroGap30": 0.09166666666666666,
+      "leaveOneFamilyOut30": {
+        "F05": -1,
+        "F20": 1,
+        "F01": 0,
+        "F02": 4,
+        "F04": 2,
+        "F10": 1,
+        "F03": 1,
+        "F06": 2,
+        "F12": 0,
+        "F17": 1,
+        "F19": 1,
+        "F08": 1,
+        "F15": 1,
+        "F14": 1,
+        "F11": 1,
+        "F09": 1,
+        "F07": 0,
+        "F18": 1,
+        "F13": 0,
+        "F16": 1
+      },
+      "practical": false,
+      "holmP": 1.0,
+      "supported": false
+    },
+    "jsonRender": {
+      "within30": {
+        "gap": 41,
+        "wins": [
+          "B13",
+          "B24",
+          "A04",
+          "B07",
+          "A09",
+          "A20",
+          "B04",
+          "A08",
+          "B10",
+          "A22",
+          "B20",
+          "B23",
+          "B05",
+          "B15",
+          "A01",
+          "A18",
+          "A14",
+          "B18",
+          "B01",
+          "B09",
+          "A24",
+          "B08",
+          "B21",
+          "A12",
+          "A19",
+          "A03",
+          "B16",
+          "B17",
+          "B02",
+          "A13",
+          "B12",
+          "A21",
+          "A02",
+          "B14",
+          "B06",
+          "B22",
+          "A17",
+          "A15",
+          "B03",
+          "A23",
+          "B11"
+        ],
+        "losses": [],
+        "both": [],
+        "neither": [
+          "A16",
+          "A11",
+          "A06",
+          "A05",
+          "A10",
+          "A07",
+          "B19"
+        ],
+        "exactP": 9.094947017729282e-13
+      },
+      "final": {
+        "gap": 16,
+        "wins": [
+          "B24",
+          "A20",
+          "A08",
+          "A22",
+          "B20",
+          "B23",
+          "B05",
+          "A18",
+          "B18",
+          "A24",
+          "B21",
+          "A19",
+          "B17",
+          "A13",
+          "A21",
+          "B14",
+          "B06",
+          "B22",
+          "A17",
+          "A23"
+        ],
+        "losses": [
+          "A11",
+          "A06",
+          "A10",
+          "A07"
+        ],
+        "both": [
+          "B13",
+          "A04",
+          "B07",
+          "A09",
+          "B04",
+          "B10",
+          "B15",
+          "A01",
+          "A14",
+          "B01",
+          "B09",
+          "B08",
+          "A12",
+          "A03",
+          "B16",
+          "A05",
+          "B02",
+          "B12",
+          "A02",
+          "A15",
+          "B03",
+          "B11"
+        ],
+        "neither": [
+          "A16",
+          "B19"
+        ],
+        "exactP": 0.001543879508972168
+      },
+      "pairedActionMs": {
+        "genlet": {
+          "n": 22,
+          "p50": 16315.604000000001,
+          "p95": 24729.261
+        },
+        "jsonRender": {
+          "n": 22,
+          "p50": 42442.5755,
+          "p95": 55813.515
+        }
+      },
+      "pairedDeltaMs": {
+        "n": 22,
+        "p50": -24830.161,
+        "p95": -18372.541999999998
+      },
+      "byFamily30": {
+        "F05": {
+          "total": 6,
+          "gap": 6
+        },
+        "F20": {
+          "total": 1,
+          "gap": 1
+        },
+        "F01": {
+          "total": 8,
+          "gap": 8
+        },
+        "F02": {
+          "total": 6,
+          "gap": 3
+        },
+        "F04": {
+          "total": 8,
+          "gap": 6
+        },
+        "F10": {
+          "total": 1,
+          "gap": 1
+        },
+        "F03": {
+          "total": 2,
+          "gap": 2
+        },
+        "F06": {
+          "total": 2,
+          "gap": 1
+        },
+        "F12": {
+          "total": 1,
+          "gap": 1
+        },
+        "F17": {
+          "total": 1,
+          "gap": 1
+        },
+        "F19": {
+          "total": 1,
+          "gap": 1
+        },
+        "F08": {
+          "total": 1,
+          "gap": 1
+        },
+        "F15": {
+          "total": 1,
+          "gap": 1
+        },
+        "F14": {
+          "total": 1,
+          "gap": 1
+        },
+        "F11": {
+          "total": 2,
+          "gap": 2
+        },
+        "F09": {
+          "total": 1,
+          "gap": 1
+        },
+        "F07": {
+          "total": 2,
+          "gap": 2
+        },
+        "F18": {
+          "total": 1,
+          "gap": 1
+        },
+        "F13": {
+          "total": 1,
+          "gap": 1
+        },
+        "F16": {
+          "total": 1,
+          "gap": 0
+        }
+      },
+      "macroGap30": 0.8875,
+      "leaveOneFamilyOut30": {
+        "F05": 35,
+        "F20": 40,
+        "F01": 33,
+        "F02": 38,
+        "F04": 35,
+        "F10": 40,
+        "F03": 39,
+        "F06": 40,
+        "F12": 40,
+        "F17": 40,
+        "F19": 40,
+        "F08": 40,
+        "F15": 40,
+        "F14": 40,
+        "F11": 39,
+        "F09": 40,
+        "F07": 39,
+        "F18": 40,
+        "F13": 40,
+        "F16": 41
+      },
+      "practical": true,
+      "holmP": 2.7284841053187847e-12,
+      "supported": true
+    },
+    "a2ui": {
+      "within30": {
+        "gap": 41,
+        "wins": [
+          "B13",
+          "B24",
+          "A04",
+          "B07",
+          "A09",
+          "A20",
+          "B04",
+          "A08",
+          "B10",
+          "A22",
+          "B20",
+          "B23",
+          "B05",
+          "B15",
+          "A01",
+          "A18",
+          "A14",
+          "B18",
+          "B01",
+          "B09",
+          "A24",
+          "B08",
+          "B21",
+          "A12",
+          "A19",
+          "A03",
+          "B16",
+          "B17",
+          "B02",
+          "A13",
+          "B12",
+          "A21",
+          "A02",
+          "B14",
+          "B06",
+          "B22",
+          "A17",
+          "A15",
+          "B03",
+          "A23",
+          "B11"
+        ],
+        "losses": [],
+        "both": [],
+        "neither": [
+          "A16",
+          "A11",
+          "A06",
+          "A05",
+          "A10",
+          "A07",
+          "B19"
+        ],
+        "exactP": 9.094947017729282e-13
+      },
+      "final": {
+        "gap": 14,
+        "wins": [
+          "B24",
+          "A20",
+          "A22",
+          "B20",
+          "B23",
+          "B05",
+          "B18",
+          "B01",
+          "A24",
+          "B08",
+          "B21",
+          "A19",
+          "B16",
+          "A21",
+          "B22",
+          "A23"
+        ],
+        "losses": [
+          "A11",
+          "A10"
+        ],
+        "both": [
+          "B13",
+          "A04",
+          "B07",
+          "A09",
+          "B04",
+          "A08",
+          "B10",
+          "B15",
+          "A01",
+          "A18",
+          "A14",
+          "B09",
+          "A12",
+          "A03",
+          "B17",
+          "A05",
+          "B02",
+          "A13",
+          "B12",
+          "A02",
+          "B14",
+          "B06",
+          "A17",
+          "A15",
+          "B03",
+          "B11"
+        ],
+        "neither": [
+          "A16",
+          "A06",
+          "A07",
+          "B19"
+        ],
+        "exactP": 0.001312255859375
+      },
+      "pairedActionMs": {
+        "genlet": {
+          "n": 26,
+          "p50": 16248.243,
+          "p95": 21178.352
+        },
+        "a2ui": {
+          "n": 26,
+          "p50": 56546.741,
+          "p95": 74101.113
+        }
+      },
+      "pairedDeltaMs": {
+        "n": 26,
+        "p50": -38879.503,
+        "p95": -33025.228
+      },
+      "byFamily30": {
+        "F05": {
+          "total": 6,
+          "gap": 6
+        },
+        "F20": {
+          "total": 1,
+          "gap": 1
+        },
+        "F01": {
+          "total": 8,
+          "gap": 8
+        },
+        "F02": {
+          "total": 6,
+          "gap": 3
+        },
+        "F04": {
+          "total": 8,
+          "gap": 6
+        },
+        "F10": {
+          "total": 1,
+          "gap": 1
+        },
+        "F03": {
+          "total": 2,
+          "gap": 2
+        },
+        "F06": {
+          "total": 2,
+          "gap": 1
+        },
+        "F12": {
+          "total": 1,
+          "gap": 1
+        },
+        "F17": {
+          "total": 1,
+          "gap": 1
+        },
+        "F19": {
+          "total": 1,
+          "gap": 1
+        },
+        "F08": {
+          "total": 1,
+          "gap": 1
+        },
+        "F15": {
+          "total": 1,
+          "gap": 1
+        },
+        "F14": {
+          "total": 1,
+          "gap": 1
+        },
+        "F11": {
+          "total": 2,
+          "gap": 2
+        },
+        "F09": {
+          "total": 1,
+          "gap": 1
+        },
+        "F07": {
+          "total": 2,
+          "gap": 2
+        },
+        "F18": {
+          "total": 1,
+          "gap": 1
+        },
+        "F13": {
+          "total": 1,
+          "gap": 1
+        },
+        "F16": {
+          "total": 1,
+          "gap": 0
+        }
+      },
+      "macroGap30": 0.8875,
+      "leaveOneFamilyOut30": {
+        "F05": 35,
+        "F20": 40,
+        "F01": 33,
+        "F02": 38,
+        "F04": 35,
+        "F10": 40,
+        "F03": 39,
+        "F06": 40,
+        "F12": 40,
+        "F17": 40,
+        "F19": 40,
+        "F08": 40,
+        "F15": 40,
+        "F14": 40,
+        "F11": 39,
+        "F09": 40,
+        "F07": 39,
+        "F18": 40,
+        "F13": 40,
+        "F16": 41
+      },
+      "practical": true,
+      "holmP": 2.7284841053187847e-12,
+      "supported": true
+    },
+    "outline": {
+      "within30": {
+        "gap": 4,
+        "wins": [
+          "A09",
+          "A01",
+          "B18",
+          "A19",
+          "A03",
+          "B06",
+          "A15",
+          "A23"
+        ],
+        "losses": [
+          "A16",
+          "A11",
+          "A06",
+          "A05"
+        ],
+        "both": [
+          "B13",
+          "B24",
+          "A04",
+          "B07",
+          "A20",
+          "B04",
+          "A08",
+          "B10",
+          "A22",
+          "B20",
+          "B23",
+          "B05",
+          "B15",
+          "A18",
+          "A14",
+          "B01",
+          "B09",
+          "A24",
+          "B08",
+          "B21",
+          "A12",
+          "B16",
+          "B17",
+          "B02",
+          "A13",
+          "B12",
+          "A21",
+          "A02",
+          "B14",
+          "B22",
+          "A17",
+          "B03",
+          "B11"
+        ],
+        "neither": [
+          "A10",
+          "A07",
+          "B19"
+        ],
+        "exactP": 0.3876953125
+      },
+      "final": {
+        "gap": 5,
+        "wins": [
+          "A09",
+          "A01",
+          "B18",
+          "A19",
+          "A03",
+          "B06",
+          "A15",
+          "A23"
+        ],
+        "losses": [
+          "A16",
+          "A11",
+          "A06"
+        ],
+        "both": [
+          "B13",
+          "B24",
+          "A04",
+          "B07",
+          "A20",
+          "B04",
+          "A08",
+          "B10",
+          "A22",
+          "B20",
+          "B23",
+          "B05",
+          "B15",
+          "A18",
+          "A14",
+          "B01",
+          "B09",
+          "A24",
+          "B08",
+          "B21",
+          "A12",
+          "B16",
+          "B17",
+          "A05",
+          "B02",
+          "A13",
+          "B12",
+          "A21",
+          "A02",
+          "B14",
+          "B22",
+          "A17",
+          "B03",
+          "B11"
+        ],
+        "neither": [
+          "A10",
+          "A07",
+          "B19"
+        ],
+        "exactP": 0.2265625
+      },
+      "pairedActionMs": {
+        "genlet": {
+          "n": 34,
+          "p50": 16749.8805,
+          "p95": 24729.261
+        },
+        "outline": {
+          "n": 34,
+          "p50": 12500.555499999999,
+          "p95": 17365.165
+        }
+      },
+      "pairedDeltaMs": {
+        "n": 34,
+        "p50": 4813.8330000000005,
+        "p95": 11048.419999999998
+      },
+      "byFamily30": {
+        "F05": {
+          "total": 6,
+          "gap": 1
+        },
+        "F20": {
+          "total": 1,
+          "gap": 0
+        },
+        "F01": {
+          "total": 8,
+          "gap": 2
+        },
+        "F02": {
+          "total": 6,
+          "gap": -2
+        },
+        "F04": {
+          "total": 8,
+          "gap": 0
+        },
+        "F10": {
+          "total": 1,
+          "gap": 0
+        },
+        "F03": {
+          "total": 2,
+          "gap": 1
+        },
+        "F06": {
+          "total": 2,
+          "gap": -1
+        },
+        "F12": {
+          "total": 1,
+          "gap": 0
+        },
+        "F17": {
+          "total": 1,
+          "gap": 0
+        },
+        "F19": {
+          "total": 1,
+          "gap": 0
+        },
+        "F08": {
+          "total": 1,
+          "gap": 0
+        },
+        "F15": {
+          "total": 1,
+          "gap": 1
+        },
+        "F14": {
+          "total": 1,
+          "gap": 0
+        },
+        "F11": {
+          "total": 2,
+          "gap": 0
+        },
+        "F09": {
+          "total": 1,
+          "gap": 1
+        },
+        "F07": {
+          "total": 2,
+          "gap": 0
+        },
+        "F18": {
+          "total": 1,
+          "gap": 0
+        },
+        "F13": {
+          "total": 1,
+          "gap": 1
+        },
+        "F16": {
+          "total": 1,
+          "gap": 0
+        }
+      },
+      "macroGap30": 0.15416666666666667,
+      "leaveOneFamilyOut30": {
+        "F05": 3,
+        "F20": 4,
+        "F01": 2,
+        "F02": 6,
+        "F04": 4,
+        "F10": 4,
+        "F03": 3,
+        "F06": 5,
+        "F12": 4,
+        "F17": 4,
+        "F19": 4,
+        "F08": 4,
+        "F15": 3,
+        "F14": 4,
+        "F11": 4,
+        "F09": 3,
+        "F07": 4,
+        "F18": 4,
+        "F13": 3,
+        "F16": 4
+      },
+      "practical": false
+    }
+  },
+  "groups": {
+    "category": {
+      "div": {
+        "total": 8,
+        "arms": {
+          "genlet": {
+            "within30": 7,
+            "final": 7
+          },
+          "openui": {
+            "within30": 6,
+            "final": 6
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 5
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 6
+          },
+          "outline": {
+            "within30": 7,
+            "final": 7
+          }
+        }
+      },
+      "many": {
+        "total": 8,
+        "arms": {
+          "genlet": {
+            "within30": 8,
+            "final": 8
+          },
+          "openui": {
+            "within30": 6,
+            "final": 6
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 7,
+            "final": 7
+          }
+        }
+      },
+      "add": {
+        "total": 8,
+        "arms": {
+          "genlet": {
+            "within30": 8,
+            "final": 8
+          },
+          "openui": {
+            "within30": 7,
+            "final": 7
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 8
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 7
+          },
+          "outline": {
+            "within30": 6,
+            "final": 6
+          }
+        }
+      },
+      "sub": {
+        "total": 8,
+        "arms": {
+          "genlet": {
+            "within30": 5,
+            "final": 6
+          },
+          "openui": {
+            "within30": 8,
+            "final": 8
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 5
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 4
+          },
+          "outline": {
+            "within30": 6,
+            "final": 6
+          }
+        }
+      },
+      "mul": {
+        "total": 8,
+        "arms": {
+          "genlet": {
+            "within30": 6,
+            "final": 6
+          },
+          "openui": {
+            "within30": 7,
+            "final": 7
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 8
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 8
+          },
+          "outline": {
+            "within30": 6,
+            "final": 6
+          }
+        }
+      },
+      "two": {
+        "total": 8,
+        "arms": {
+          "genlet": {
+            "within30": 7,
+            "final": 7
+          },
+          "openui": {
+            "within30": 6,
+            "final": 6
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 3
+          },
+          "outline": {
+            "within30": 5,
+            "final": 5
+          }
+        }
+      }
+    },
+    "family": {
+      "F05": {
+        "total": 6,
+        "arms": {
+          "genlet": {
+            "within30": 6,
+            "final": 6
+          },
+          "openui": {
+            "within30": 4,
+            "final": 4
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 5
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 5
+          },
+          "outline": {
+            "within30": 5,
+            "final": 5
+          }
+        }
+      },
+      "F20": {
+        "total": 1,
+        "arms": {
+          "genlet": {
+            "within30": 1,
+            "final": 1
+          },
+          "openui": {
+            "within30": 1,
+            "final": 1
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 1,
+            "final": 1
+          }
+        }
+      },
+      "F01": {
+        "total": 8,
+        "arms": {
+          "genlet": {
+            "within30": 8,
+            "final": 8
+          },
+          "openui": {
+            "within30": 7,
+            "final": 7
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 8
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 7
+          },
+          "outline": {
+            "within30": 6,
+            "final": 6
+          }
+        }
+      },
+      "F02": {
+        "total": 6,
+        "arms": {
+          "genlet": {
+            "within30": 3,
+            "final": 4
+          },
+          "openui": {
+            "within30": 6,
+            "final": 6
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 5
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 2
+          },
+          "outline": {
+            "within30": 5,
+            "final": 5
+          }
+        }
+      },
+      "F04": {
+        "total": 8,
+        "arms": {
+          "genlet": {
+            "within30": 6,
+            "final": 6
+          },
+          "openui": {
+            "within30": 7,
+            "final": 7
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 8
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 8
+          },
+          "outline": {
+            "within30": 6,
+            "final": 6
+          }
+        }
+      },
+      "F10": {
+        "total": 1,
+        "arms": {
+          "genlet": {
+            "within30": 1,
+            "final": 1
+          },
+          "openui": {
+            "within30": 1,
+            "final": 1
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 1,
+            "final": 1
+          }
+        }
+      },
+      "F03": {
+        "total": 2,
+        "arms": {
+          "genlet": {
+            "within30": 2,
+            "final": 2
+          },
+          "openui": {
+            "within30": 2,
+            "final": 2
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 2
+          },
+          "outline": {
+            "within30": 1,
+            "final": 1
+          }
+        }
+      },
+      "F06": {
+        "total": 2,
+        "arms": {
+          "genlet": {
+            "within30": 1,
+            "final": 1
+          },
+          "openui": {
+            "within30": 2,
+            "final": 2
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 1
+          },
+          "outline": {
+            "within30": 2,
+            "final": 2
+          }
+        }
+      },
+      "F12": {
+        "total": 1,
+        "arms": {
+          "genlet": {
+            "within30": 1,
+            "final": 1
+          },
+          "openui": {
+            "within30": 0,
+            "final": 0
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 1,
+            "final": 1
+          }
+        }
+      },
+      "F17": {
+        "total": 1,
+        "arms": {
+          "genlet": {
+            "within30": 1,
+            "final": 1
+          },
+          "openui": {
+            "within30": 1,
+            "final": 1
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 1,
+            "final": 1
+          }
+        }
+      },
+      "F19": {
+        "total": 1,
+        "arms": {
+          "genlet": {
+            "within30": 1,
+            "final": 1
+          },
+          "openui": {
+            "within30": 1,
+            "final": 1
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 1,
+            "final": 1
+          }
+        }
+      },
+      "F08": {
+        "total": 1,
+        "arms": {
+          "genlet": {
+            "within30": 1,
+            "final": 1
+          },
+          "openui": {
+            "within30": 1,
+            "final": 1
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 1
+          },
+          "outline": {
+            "within30": 1,
+            "final": 1
+          }
+        }
+      },
+      "F15": {
+        "total": 1,
+        "arms": {
+          "genlet": {
+            "within30": 1,
+            "final": 1
+          },
+          "openui": {
+            "within30": 1,
+            "final": 1
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 0,
+            "final": 0
+          }
+        }
+      },
+      "F14": {
+        "total": 1,
+        "arms": {
+          "genlet": {
+            "within30": 1,
+            "final": 1
+          },
+          "openui": {
+            "within30": 1,
+            "final": 1
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 1,
+            "final": 1
+          }
+        }
+      },
+      "F11": {
+        "total": 2,
+        "arms": {
+          "genlet": {
+            "within30": 2,
+            "final": 2
+          },
+          "openui": {
+            "within30": 2,
+            "final": 2
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 2,
+            "final": 2
+          }
+        }
+      },
+      "F09": {
+        "total": 1,
+        "arms": {
+          "genlet": {
+            "within30": 1,
+            "final": 1
+          },
+          "openui": {
+            "within30": 1,
+            "final": 1
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 0,
+            "final": 0
+          }
+        }
+      },
+      "F07": {
+        "total": 2,
+        "arms": {
+          "genlet": {
+            "within30": 2,
+            "final": 2
+          },
+          "openui": {
+            "within30": 1,
+            "final": 1
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 2
+          },
+          "outline": {
+            "within30": 2,
+            "final": 2
+          }
+        }
+      },
+      "F18": {
+        "total": 1,
+        "arms": {
+          "genlet": {
+            "within30": 1,
+            "final": 1
+          },
+          "openui": {
+            "within30": 1,
+            "final": 1
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 1,
+            "final": 1
+          }
+        }
+      },
+      "F13": {
+        "total": 1,
+        "arms": {
+          "genlet": {
+            "within30": 1,
+            "final": 1
+          },
+          "openui": {
+            "within30": 0,
+            "final": 0
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 0,
+            "final": 0
+          }
+        }
+      },
+      "F16": {
+        "total": 1,
+        "arms": {
+          "genlet": {
+            "within30": 0,
+            "final": 0
+          },
+          "openui": {
+            "within30": 0,
+            "final": 0
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 0
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 0
+          },
+          "outline": {
+            "within30": 0,
+            "final": 0
+          }
+        }
+      }
+    },
+    "author": {
+      "B": {
+        "total": 24,
+        "arms": {
+          "genlet": {
+            "within30": 23,
+            "final": 23
+          },
+          "openui": {
+            "within30": 19,
+            "final": 19
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 13
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 13
+          },
+          "outline": {
+            "within30": 21,
+            "final": 21
+          }
+        }
+      },
+      "A": {
+        "total": 24,
+        "arms": {
+          "genlet": {
+            "within30": 18,
+            "final": 19
+          },
+          "openui": {
+            "within30": 21,
+            "final": 21
+          },
+          "jsonRender": {
+            "within30": 0,
+            "final": 13
+          },
+          "a2ui": {
+            "within30": 0,
+            "final": 15
+          },
+          "outline": {
+            "within30": 16,
+            "final": 16
+          }
+        }
+      }
+    }
+  },
+  "decision": {
+    "practicalAll": false,
+    "supportedAll": false
+  }
+}

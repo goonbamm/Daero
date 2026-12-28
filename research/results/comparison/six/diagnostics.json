@@ -1,0 +1,302 @@
+{
+  "source": "04df73e8709766e912a64fc2b0cc743189d3ce2e1ec905dcc68be07e125406b5",
+  "arms": {
+    "genlet": {
+      "n": 48,
+      "within": {
+        "20": 31,
+        "25": 41,
+        "28": 41,
+        "30": 41,
+        "32": 42,
+        "35": 42,
+        "40": 42,
+        "45": 42,
+        "50": 42,
+        "60": 42,
+        "90": 42
+      },
+      "by30WithPrefixRestore": 41,
+      "withinOneSecondOf30": [
+        "A05"
+      ],
+      "validTermination": 48,
+      "behaviorAll": 45,
+      "behaviorAllWithin30": 44,
+      "labelsAloneFail": [
+        "A11",
+        "A10",
+        "A07"
+      ],
+      "tokensTotal": 2128,
+      "restoreMs": {
+        "n": 48,
+        "p50": 24.254,
+        "p95": 38.501
+      },
+      "firstToDoneMs": {
+        "n": 48,
+        "p50": 13246.074499999999,
+        "p95": 19153.268
+      },
+      "doneToActionOnPassMs": {
+        "n": 42,
+        "p50": 78.22099999999955,
+        "p95": 125.7599999999984
+      },
+      "durationAllAttemptsSeconds": 869.247552
+    },
+    "openui": {
+      "n": 48,
+      "within": {
+        "20": 22,
+        "25": 37,
+        "28": 39,
+        "30": 40,
+        "32": 40,
+        "35": 40,
+        "40": 40,
+        "45": 40,
+        "50": 40,
+        "60": 40,
+        "90": 40
+      },
+      "by30WithPrefixRestore": 40,
+      "withinOneSecondOf30": [],
+      "validTermination": 48,
+      "behaviorAll": 41,
+      "behaviorAllWithin30": 41,
+      "labelsAloneFail": [
+        "B16"
+      ],
+      "tokensTotal": 2527,
+      "restoreMs": {
+        "n": 48,
+        "p50": 73.0955,
+        "p95": 94.877
+      },
+      "firstToDoneMs": {
+        "n": 48,
+        "p50": 15611.111,
+        "p95": 21373.539
+      },
+      "doneToActionOnPassMs": {
+        "n": 40,
+        "p50": 100.10200000000077,
+        "p95": 139.35100000000057
+      },
+      "durationAllAttemptsSeconds": 984.8504270000001
+    },
+    "jsonRender": {
+      "n": 48,
+      "within": {
+        "20": 0,
+        "25": 0,
+        "28": 0,
+        "30": 0,
+        "32": 0,
+        "35": 1,
+        "40": 9,
+        "45": 19,
+        "50": 24,
+        "60": 26,
+        "90": 26
+      },
+      "by30WithPrefixRestore": 0,
+      "withinOneSecondOf30": [],
+      "validTermination": 48,
+      "behaviorAll": 26,
+      "behaviorAllWithin30": 0,
+      "labelsAloneFail": [],
+      "tokensTotal": 6366,
+      "restoreMs": {
+        "n": 48,
+        "p50": 71.185,
+        "p95": 104.822
+      },
+      "firstToDoneMs": {
+        "n": 48,
+        "p50": 39586.588,
+        "p95": 53361.782
+      },
+      "doneToActionOnPassMs": {
+        "n": 26,
+        "p50": 101.7245000000039,
+        "p95": 130.8289999999979
+      },
+      "durationAllAttemptsSeconds": 2165.704594
+    },
+    "a2ui": {
+      "n": 48,
+      "within": {
+        "20": 0,
+        "25": 0,
+        "28": 0,
+        "30": 0,
+        "32": 0,
+        "35": 0,
+        "40": 0,
+        "45": 0,
+        "50": 4,
+        "60": 20,
+        "90": 27
+      },
+      "by30WithPrefixRestore": 0,
+      "withinOneSecondOf30": [],
+      "validTermination": 48,
+      "behaviorAll": 31,
+      "behaviorAllWithin30": 0,
+      "labelsAloneFail": [
+        "B01",
+        "B16",
+        "A07"
+      ],
+      "tokensTotal": 8799,
+      "restoreMs": {
+        "n": 48,
+        "p50": 156.563,
+        "p95": 225.016
+      },
+      "firstToDoneMs": {
+        "n": 48,
+        "p50": 54262.354999999996,
+        "p95": 78340.779
+      },
+      "doneToActionOnPassMs": {
+        "n": 28,
+        "p50": 133.7410000000018,
+        "p95": 170.8139999999985
+      },
+      "durationAllAttemptsSeconds": 2968.487392
+    },
+    "outline": {
+      "n": 48,
+      "within": {
+        "20": 37,
+        "25": 37,
+        "28": 37,
+        "30": 37,
+        "32": 37,
+        "35": 37,
+        "40": 37,
+        "45": 37,
+        "50": 37,
+        "60": 37,
+        "90": 37
+      },
+      "by30WithPrefixRestore": 37,
+      "withinOneSecondOf30": [],
+      "validTermination": 48,
+      "behaviorAll": 43,
+      "behaviorAllWithin30": 43,
+      "labelsAloneFail": [
+        "A01",
+        "A03",
+        "B06",
+        "A10",
+        "A15",
+        "A07"
+      ],
+      "tokensTotal": 1225,
+      "restoreMs": {
+        "n": 48,
+        "p50": 73.3605,
+        "p95": 116.85
+      },
+      "firstToDoneMs": {
+        "n": 48,
+        "p50": 7461.0154999999995,
+        "p95": 11323.848
+      },
+      "doneToActionOnPassMs": {
+        "n": 37,
+        "p50": 89.76600000000144,
+        "p95": 144.6299999999992
+      },
+      "durationAllAttemptsSeconds": 596.155696
+    }
+  },
+  "pairs": {
+    "openui": {
+      "commonPassCount": 35,
+      "earlierOnCommon": 29,
+      "deltaOnBothMs": -2448.172999999999,
+      "orderSensitivity": {
+        "first": {
+          "n": 38,
+          "gap": 0,
+          "deltaOnBothMs": {
+            "n": 27,
+            "p50": -2448.172999999999,
+            "p95": 1425.596999999998
+          }
+        },
+        "later": {
+          "n": 10,
+          "gap": 1,
+          "deltaOnBothMs": {
+            "n": 8,
+            "p50": -2354.9445000000005,
+            "p95": 14592.192000000001
+          }
+        }
+      },
+      "familiesWithNonzeroDifference": 8,
+      "flipWholeFormulaP": 1.0
+    },
+    "jsonRender": {
+      "commonPassCount": 22,
+      "earlierOnCommon": 22,
+      "deltaOnBothMs": -24830.161,
+      "orderSensitivity": {
+        "first": {
+          "n": 28,
+          "gap": 23,
+          "deltaOnBothMs": {
+            "n": 12,
+            "p50": -24830.161,
+            "p95": -19263.256999999998
+          }
+        },
+        "later": {
+          "n": 20,
+          "gap": 18,
+          "deltaOnBothMs": {
+            "n": 10,
+            "p50": -24881.176,
+            "p95": -12683.247000000003
+          }
+        }
+      },
+      "familiesWithNonzeroDifference": 19,
+      "flipWholeFormulaP": 3.814697265625e-06
+    },
+    "a2ui": {
+      "commonPassCount": 26,
+      "earlierOnCommon": 26,
+      "deltaOnBothMs": -38879.503,
+      "orderSensitivity": {
+        "first": {
+          "n": 19,
+          "gap": 16,
+          "deltaOnBothMs": {
+            "n": 6,
+            "p50": -39107.9835,
+            "p95": -35552.274000000005
+          }
+        },
+        "later": {
+          "n": 29,
+          "gap": 25,
+          "deltaOnBothMs": {
+            "n": 20,
+            "p50": -38815.1985,
+            "p95": -33025.228
+          }
+        }
+      },
+      "familiesWithNonzeroDifference": 19,
+      "flipWholeFormulaP": 3.814697265625e-06
+    }
+  }
+}

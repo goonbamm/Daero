@@ -1,0 +1,1731 @@
+{
+  "source": "04df73e8709766e912a64fc2b0cc743189d3ce2e1ec905dcc68be07e125406b5",
+  "controls": 25,
+  "firstEdit": {
+    "index": 1,
+    "value": 4
+  },
+  "vectors": [
+    [
+      5,
+      12
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      11,
+      8
+    ]
+  ],
+  "expected": {
+    "A08": {
+      "first": 3.0,
+      "readings": [
+        7.0,
+        0.0,
+        -5.0,
+        -3.0
+      ]
+    },
+    "B05": {
+      "first": -3.0,
+      "readings": [
+        -7.0,
+        0.0,
+        5.0,
+        3.0
+      ]
+    },
+    "B08": {
+      "first": -3.0,
+      "readings": [
+        -7.0,
+        0.0,
+        5.0,
+        3.0
+      ]
+    },
+    "B21": {
+      "first": -300.0,
+      "readings": [
+        -140.0,
+        0.0,
+        62.5,
+        27.272727272727273
+      ]
+    },
+    "B06": {
+      "first": 3.0,
+      "readings": [
+        7.0,
+        0.0,
+        -5.0,
+        -3.0
+      ]
+    }
+  },
+  "byArm": {
+    "genlet": {
+      "original": [
+        "A08",
+        "B05",
+        "B06",
+        "B08",
+        "B21"
+      ],
+      "additional": [
+        "A08",
+        "B05",
+        "B06",
+        "B08",
+        "B21"
+      ],
+      "lost": [],
+      "both": [
+        "A08",
+        "B05",
+        "B06",
+        "B08",
+        "B21"
+      ]
+    },
+    "openui": {
+      "original": [
+        "A08",
+        "B05",
+        "B06",
+        "B08",
+        "B21"
+      ],
+      "additional": [
+        "A08",
+        "B05",
+        "B06",
+        "B08",
+        "B21"
+      ],
+      "lost": [],
+      "both": [
+        "A08",
+        "B05",
+        "B06",
+        "B08",
+        "B21"
+      ]
+    },
+    "jsonRender": {
+      "original": [
+        "B08"
+      ],
+      "additional": [
+        "B08"
+      ],
+      "lost": [],
+      "both": [
+        "B08"
+      ]
+    },
+    "a2ui": {
+      "original": [
+        "A08",
+        "B06"
+      ],
+      "additional": [
+        "A08",
+        "B06"
+      ],
+      "lost": [],
+      "both": [
+        "A08",
+        "B06"
+      ]
+    },
+    "outline": {
+      "original": [
+        "A08",
+        "B05",
+        "B08",
+        "B21"
+      ],
+      "additional": [
+        "A08",
+        "B05",
+        "B08",
+        "B21"
+      ],
+      "lost": [],
+      "both": [
+        "A08",
+        "B05",
+        "B08",
+        "B21"
+      ]
+    }
+  },
+  "readback": {
+    "bundle": "2ebe25fcb65174117b096bb2eb2bff10e568b229a4f94c17dda24f21b085edbb",
+    "browser": "156.0.8078.79",
+    "observations": [
+      {
+        "arm": "genlet",
+        "id": "A08",
+        "control": true,
+        "row": {
+          "labels": [
+            "비용",
+            "매출",
+            "순이익"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "openui",
+        "id": "A08",
+        "control": true,
+        "row": {
+          "labels": [
+            "비용",
+            "매출",
+            "순이익"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "jsonRender",
+        "id": "A08",
+        "control": true,
+        "row": {
+          "labels": [
+            "비용",
+            "매출",
+            "순이익"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "a2ui",
+        "id": "A08",
+        "control": true,
+        "row": {
+          "labels": [
+            "비용",
+            "매출",
+            "순이익"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "outline",
+        "id": "A08",
+        "control": true,
+        "row": {
+          "labels": [
+            "비용",
+            "매출",
+            "순이익"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "genlet",
+        "id": "B05",
+        "control": true,
+        "row": {
+          "labels": [
+            "회비수입",
+            "행사지출",
+            "월간수지"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "openui",
+        "id": "B05",
+        "control": true,
+        "row": {
+          "labels": [
+            "회비수입",
+            "행사지출",
+            "월간수지"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "jsonRender",
+        "id": "B05",
+        "control": true,
+        "row": {
+          "labels": [
+            "회비수입",
+            "행사지출",
+            "월간수지"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "a2ui",
+        "id": "B05",
+        "control": true,
+        "row": {
+          "labels": [
+            "회비수입",
+            "행사지출",
+            "월간수지"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "outline",
+        "id": "B05",
+        "control": true,
+        "row": {
+          "labels": [
+            "회비수입",
+            "행사지출",
+            "월간수지"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "genlet",
+        "id": "B08",
+        "control": true,
+        "row": {
+          "labels": [
+            "현재주행가능거리",
+            "집까지거리",
+            "주행여유거리"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "openui",
+        "id": "B08",
+        "control": true,
+        "row": {
+          "labels": [
+            "현재주행가능거리",
+            "집까지거리",
+            "주행여유거리"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "jsonRender",
+        "id": "B08",
+        "control": true,
+        "row": {
+          "labels": [
+            "현재주행가능거리",
+            "집까지거리",
+            "주행여유거리"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "a2ui",
+        "id": "B08",
+        "control": true,
+        "row": {
+          "labels": [
+            "현재주행가능거리",
+            "집까지거리",
+            "주행여유거리"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "outline",
+        "id": "B08",
+        "control": true,
+        "row": {
+          "labels": [
+            "현재주행가능거리",
+            "집까지거리",
+            "주행여유거리"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "genlet",
+        "id": "B21",
+        "control": true,
+        "row": {
+          "labels": [
+            "지난달사용량",
+            "이번달사용량",
+            "전력절감률"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -300,
+            -300
+          ],
+          "readings": [
+            -140,
+            0,
+            62.5,
+            27.27272727
+          ],
+          "retained": 27.27272727,
+          "singles": [
+            33.33333333,
+            58.33333333
+          ]
+        }
+      },
+      {
+        "arm": "openui",
+        "id": "B21",
+        "control": true,
+        "row": {
+          "labels": [
+            "지난달사용량",
+            "이번달사용량",
+            "전력절감률"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -300,
+            -300
+          ],
+          "readings": [
+            -140,
+            0,
+            62.5,
+            27.272727272727273
+          ],
+          "retained": 27.272727272727273,
+          "singles": [
+            33.333333333333336,
+            58.333333333333336
+          ]
+        }
+      },
+      {
+        "arm": "jsonRender",
+        "id": "B21",
+        "control": true,
+        "row": {
+          "labels": [
+            "지난달사용량",
+            "이번달사용량",
+            "전력절감률"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -300,
+            -300
+          ],
+          "readings": [
+            -140,
+            0,
+            62.5,
+            27.272727272727273
+          ],
+          "retained": 27.272727272727273,
+          "singles": [
+            33.333333333333336,
+            58.333333333333336
+          ]
+        }
+      },
+      {
+        "arm": "a2ui",
+        "id": "B21",
+        "control": true,
+        "row": {
+          "labels": [
+            "지난달사용량",
+            "이번달사용량",
+            "전력절감률"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -300,
+            -300
+          ],
+          "readings": [
+            -140,
+            0,
+            62.5,
+            27.272727272727273
+          ],
+          "retained": 27.272727272727273,
+          "singles": [
+            33.333333333333336,
+            58.333333333333336
+          ]
+        }
+      },
+      {
+        "arm": "outline",
+        "id": "B21",
+        "control": true,
+        "row": {
+          "labels": [
+            "지난달사용량",
+            "이번달사용량",
+            "전력절감률"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -300,
+            -300
+          ],
+          "readings": [
+            -140,
+            0,
+            62.5,
+            27.27272727
+          ],
+          "retained": 27.27272727,
+          "singles": [
+            33.33333333,
+            58.33333333
+          ]
+        }
+      },
+      {
+        "arm": "genlet",
+        "id": "B06",
+        "control": true,
+        "row": {
+          "labels": [
+            "새벽기온",
+            "한낮기온",
+            "기온변화"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "openui",
+        "id": "B06",
+        "control": true,
+        "row": {
+          "labels": [
+            "새벽기온",
+            "한낮기온",
+            "기온변화"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "jsonRender",
+        "id": "B06",
+        "control": true,
+        "row": {
+          "labels": [
+            "새벽기온",
+            "한낮기온",
+            "기온변화"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "a2ui",
+        "id": "B06",
+        "control": true,
+        "row": {
+          "labels": [
+            "새벽기온",
+            "한낮기온",
+            "기온변화"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "outline",
+        "id": "B06",
+        "control": true,
+        "row": {
+          "labels": [
+            "새벽기온",
+            "한낮기온",
+            "기온변화"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "genlet",
+        "id": "A08",
+        "control": false,
+        "row": {
+          "labels": [
+            "비용",
+            "매출",
+            "순이익"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "openui",
+        "id": "A08",
+        "control": false,
+        "row": {
+          "labels": [
+            "비용",
+            "매출",
+            "순이익"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "jsonRender",
+        "id": "A08",
+        "control": false,
+        "row": {
+          "labels": [
+            "비용",
+            "매출",
+            "순이익(만 원)"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "a2ui",
+        "id": "A08",
+        "control": false,
+        "row": {
+          "labels": [
+            "비용",
+            "매출",
+            "순이익"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "outline",
+        "id": "A08",
+        "control": false,
+        "row": {
+          "labels": [
+            "비용",
+            "매출",
+            "순이익"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "genlet",
+        "id": "B05",
+        "control": false,
+        "row": {
+          "labels": [
+            "회비수입",
+            "행사지출",
+            "수지"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "openui",
+        "id": "B05",
+        "control": false,
+        "row": {
+          "labels": [
+            "회비 수입",
+            "행사 지출",
+            "이번 달 수지"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "jsonRender",
+        "id": "B05",
+        "control": false,
+        "row": {
+          "labels": [
+            "회비 수입",
+            "행사 지출",
+            "수지"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 2,
+          "first": [
+            5,
+            5
+          ],
+          "readings": [
+            17,
+            14,
+            11,
+            19
+          ],
+          "retained": 19,
+          "singles": [
+            20,
+            17
+          ]
+        }
+      },
+      {
+        "arm": "a2ui",
+        "id": "B05",
+        "control": false,
+        "row": {
+          "labels": [
+            "수입",
+            "지출",
+            "수지"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 2,
+          "first": [
+            5,
+            5
+          ],
+          "readings": [
+            17,
+            14,
+            11,
+            19
+          ],
+          "retained": 19,
+          "singles": [
+            20,
+            17
+          ]
+        }
+      },
+      {
+        "arm": "outline",
+        "id": "B05",
+        "control": false,
+        "row": {
+          "labels": [
+            "회비",
+            "지출",
+            "수지"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "genlet",
+        "id": "B08",
+        "control": false,
+        "row": {
+          "labels": [
+            "현재주행가능거리",
+            "집까지남은거리",
+            "도착후남은거리"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "openui",
+        "id": "B08",
+        "control": false,
+        "row": {
+          "labels": [
+            "현재 주행 가능 거리",
+            "집까지 남은 거리",
+            "남은 거리"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "jsonRender",
+        "id": "B08",
+        "control": false,
+        "row": {
+          "labels": [
+            "현재 주행 가능 거리",
+            "집까지 남은 거리",
+            "더 달릴 수 있는 거리"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "a2ui",
+        "id": "B08",
+        "control": false,
+        "row": {
+          "labels": [
+            "현재 주행 가능 거리",
+            "집까지 남은 거리",
+            "도착 후 남은 거리"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 2,
+          "first": [
+            5,
+            5
+          ],
+          "readings": [
+            17,
+            14,
+            11,
+            19
+          ],
+          "retained": 19,
+          "singles": [
+            20,
+            17
+          ]
+        }
+      },
+      {
+        "arm": "outline",
+        "id": "B08",
+        "control": false,
+        "row": {
+          "labels": [
+            "주행가능거리",
+            "집까지거리",
+            "남은거리"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "genlet",
+        "id": "B21",
+        "control": false,
+        "row": {
+          "labels": [
+            "지난달",
+            "이번달",
+            "절감률"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -300,
+            -300
+          ],
+          "readings": [
+            -140,
+            0,
+            62.5,
+            27.27272727
+          ],
+          "retained": 27.27272727,
+          "singles": [
+            33.33333333,
+            58.33333333
+          ]
+        }
+      },
+      {
+        "arm": "openui",
+        "id": "B21",
+        "control": false,
+        "row": {
+          "labels": [
+            "지난달 전력 사용량($kWh)",
+            "이번 달 전력 사용량($kWh)",
+            "전력 절감률(%)"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -300,
+            -300
+          ],
+          "readings": [
+            -140,
+            0,
+            62.5,
+            27.27272727272727
+          ],
+          "retained": 27.27272727272727,
+          "singles": [
+            33.33333333333333,
+            58.333333333333336
+          ]
+        }
+      },
+      {
+        "arm": "jsonRender",
+        "id": "B21",
+        "control": false,
+        "row": {
+          "error": "Rejected",
+          "stage": "gate"
+        }
+      },
+      {
+        "arm": "a2ui",
+        "id": "B21",
+        "control": false,
+        "row": {
+          "error": "Rejected",
+          "stage": "gate"
+        }
+      },
+      {
+        "arm": "outline",
+        "id": "B21",
+        "control": false,
+        "row": {
+          "labels": [
+            "지난달",
+            "이번달",
+            "절감률"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -300,
+            -300
+          ],
+          "readings": [
+            -140,
+            0,
+            62.5,
+            27.27272727
+          ],
+          "retained": 27.27272727,
+          "singles": [
+            33.33333333,
+            58.33333333
+          ]
+        }
+      },
+      {
+        "arm": "genlet",
+        "id": "B06",
+        "control": false,
+        "row": {
+          "labels": [
+            "새벽",
+            "한낮",
+            "차이"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "openui",
+        "id": "B06",
+        "control": false,
+        "row": {
+          "labels": [
+            "새벽 기온",
+            "한낮 기온",
+            "기온 차이"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "jsonRender",
+        "id": "B06",
+        "control": false,
+        "row": {
+          "labels": [
+            "새벽",
+            "한낮",
+            "차이"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -3,
+            -3
+          ],
+          "readings": [
+            -7,
+            0,
+            5,
+            3
+          ],
+          "retained": 3,
+          "singles": [
+            4,
+            7
+          ]
+        }
+      },
+      {
+        "arm": "a2ui",
+        "id": "B06",
+        "control": false,
+        "row": {
+          "labels": [
+            "새벽",
+            "한낮",
+            "차이"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      },
+      {
+        "arm": "outline",
+        "id": "B06",
+        "control": false,
+        "row": {
+          "labels": [
+            "새벽",
+            "한낮",
+            "올라간도수"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            3,
+            3
+          ],
+          "readings": [
+            7,
+            0,
+            -5,
+            -3
+          ],
+          "retained": -3,
+          "singles": [
+            -4,
+            -7
+          ]
+        }
+      }
+    ]
+  }
+}
