@@ -8,6 +8,8 @@ Daero comes from the Korean phrase *말하는 대로*, “as you say it.” Prev
 
 **[Try the arithmetic experiment](demo/Daero-math.zip?raw=true)** · A small learner builds an editable calculator from a Korean word problem with two to six numbers. Try **음성 예시 재생** and edit a value before the recording ends. The browser generates formulas as the transcript arrives. [How it works and where it fails](research/math/README.md).
 
+[On the external DMath test](research/math/RESULTS.md), 254 of 2,079 questions passed the arithmetic and deduplication filters. **199** first attempts survived input changes, compared with **104** for nearest-example retrieval. The model solved **5 of 15** with unseen formula structures. In 40 synthetic speech trials, **14** worked by speech end, **16** by +250 ms and **17** by +2 s. The everyday goals below use a separate sample.
+
 ## v0.7 · From a situation to a working app
 
 Unzip [the demo](demo/Daero.zip?raw=true), open **Daero.html** and select **예시 듣기** to hear three Korean examples. No microphone permission is needed. The lab plays synthetic speech and its recorded recognition events. The browser generates the app from those partial transcripts as they arrive. Return to **앱 만들기** to try your own text.
