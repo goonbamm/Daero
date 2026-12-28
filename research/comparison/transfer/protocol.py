@@ -4,6 +4,7 @@ import argparse
 import ast
 import math
 import random
+import re
 import sys
 from collections import Counter
 from fractions import Fraction
@@ -31,6 +32,12 @@ def reference(node, variables):
 
 
 def validate(g):
+    # The judge ignores whitespace, including in label alternatives. Preserve
+    # optional spaces as regex before compaction ("구간 ?1" must not lose 간).
+    def pattern(raw):
+        return raw.replace(" ?", r"\s?")
+
+    g = {**g, "roles": list(map(pattern, g["roles"])), "out": pattern(g["out"])}
     root = ast.parse(g["formula"], mode="eval").body
     settings = loads(PILOT)
     assert {n.id for n in ast.walk(root) if isinstance(n, ast.Name)} == {"a", "b", "c"}
@@ -38,6 +45,14 @@ def validate(g):
     assert ops in (2, 3, 4), g["id"]
     assert len(g["roles"]) == len(g["inputs"]) == 3
     assert len(set(g["inputs"])) == 3 and len(g["units"]) == 4
+    for expected, value in zip(
+        [*g["roles"], g["out"]], [*g["inputs"], g["output"]], strict=True
+    ):
+        rule = re.compile("".join(expected.split()), re.IGNORECASE)
+        assert not rule.search("") and rule.search("".join(value.split())), (
+            g["id"],
+            value,
+        )
     assert all(
         s.strip()
         for s in [
@@ -103,15 +118,21 @@ def arrange(rows):
 
 
 def prepare(a, b, data, extra):
-    from overlap import Goals, audit
-
     path = HERE / "goals.json"
     goals = arrange(loads(a) + loads(b))
     save(path, goals)
+    save(HERE / "overlap.json", compare(path, data, extra))
+
+
+def compare(path, data, extra):
+    from overlap import Goals, audit
+
+    goals = loads(path)
     result = audit(path, data, extra)
     previous = loads(HERE.parent / "six/goals.json")
     result["sources"]["six_goals"] = Goals(goals).scan(g["text"] for g in previous)
-    save(HERE / "overlap.json", result)
+    result["sources"]["transfer_example"] = Goals(goals).scan([loads(PILOT)["example"]])
+    return result
 
 
 def manifest():
@@ -122,8 +143,16 @@ def manifest():
     report = loads(HERE / "overlap.json")
     assert report["goals"]["sha256"] == sha(HERE / "goals.json")
     assert all(n == 24 for n in report["goals"]["unique"].values())
+    assert sum(r["rows"] for r in report["sources"].values()) == 376099 + 48 + 1
     assert not any(r["matches"] for r in report["sources"].values())
     assert not report["embedded"]["compact_substrings"]
+    controls = loads(HERE / "controls.json")
+    assert controls["failed"] == 0 and controls["checked"] == 168
+    for k in ("browser", "node"):
+        assert (
+            controls["environment"][k]
+            == loads(HERE.parent / "six/controls.json")["environment"][k]
+        )
     files = [
         "PROTOCOL.ko.md",
         "compact.js",
@@ -134,8 +163,11 @@ def manifest():
         "formats.json",
         "goals.json",
         "overlap.json",
+        "controls.json",
         "collect.py",
         "analyze.py",
+        "test_score.mjs",
+        "../six/audit.py",
     ]
     return {
         "primaryLock": verify(),
@@ -160,9 +192,15 @@ if __name__ == "__main__":
     p.add_argument("--data", type=Path)
     p.add_argument("--extra", type=Path)
     p.add_argument("--lock", action="store_true")
+    p.add_argument("--overlap", action="store_true")
     a = p.parse_args()
     if a.prepare:
         prepare(*a.prepare, a.data, a.extra)
+    elif a.overlap:
+        assert compare(HERE / "goals.json", a.data, a.extra) == loads(
+            HERE / "overlap.json"
+        )
+        print("No normalized prompt matches")
     else:
         if a.lock:
             save(HERE / "lock.json", manifest())
