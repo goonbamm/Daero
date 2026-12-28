@@ -31,3 +31,7 @@ Only send the goal text. Score first submissions. Require changed-data interacti
 ## Latency and layout
 
 Use the previous same-browser protocol for all arms, 2 visits per request per arm, fresh document, rotate and reverse. Include incorrect responses, report page setup separately, elapsed time from input to second animation frame and synchronous time. Primary time gate on the open set versus ef913a2 is no more than +5 ms at the median and +10 ms at nearest-rank p95. Require identical inline CSS, no page errors and no document overflow at 360 or 1280 px. Report supplementary timings separately. No inference about microphone latency or subjective visual quality.
+
+### Frozen integration
+
+Graph HTML SHA-256 `805f22cca37fea1030b3c8ede56428273b1a585e050bf1b92091ed9fa64dc556`, weight module `d5fecda279b39286d1a313f48e657b8bd1a2e239cdac4b4766727f9c4bac11c9`. The planner uses a minimum of 0.72 for both base state and main action, 0.5 for other features and 0.55 for literal binding. Conflicting slots compete within a type. Guarded or unrecognized inputs fall back to the existing planner. Initialization makes three network calls and exercises the fallback on a development goal. No prediction is retained from those calls. The graph model has no access to any request corpus at runtime.
