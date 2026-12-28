@@ -1,0 +1,44 @@
+# 문장에서 바로 쓰는 계산기
+
+[데모 ZIP](../../demo/Daero-math.zip?raw=true) · [평가 계획](PLAN.md) · [학습 코드](train.js) · [독립 채점기](check.js) · [Daero](../../README.ko.md)
+
+1. ZIP을 풀어 `Daero-math.html`을 연다. 입력한 내용과 모델이 만든 계산기는 브라우저 안에만 남는다.
+2. **음성 예시 재생**을 누른다. “모임에서 사과 24개를 6명이 똑같이 나누면 한 명이 몇 개씩 먹을 수 있을까요?”라는 음성과 실제 받아쓰기 기록이 차례로 나온다. 모델이 24와 6을 찾으면 입력란과 결과가 생긴다. 마지막 문장이 오기 전에 24를 36으로 바꿔도 한 사람 몫은 6으로 유지된다.
+3. 직접 쓴 질문도 바로 계산한다. 1부터 99,999까지의 정수를 숫자로 2~6개 쓰고, 숫자 안의 쉼표는 뺀다. 같은 크기의 수량도 위치가 다르면 따로 편집할 수 있다.
+4. 잘못 해석했으면 **다른 식 보기**에서 제안된 식들을 확인한다. 셋 다 틀릴 수 있다. **코드 보기 → 계산기 HTML 저장**은 선택한 프로그램과 처음 숫자를 별도 파일에 넣는다. 질문 전문이나 나중에 바꾼 값, 음성, 학습 모델은 저장 파일에 들어가지 않는다.
+
+## 무엇을 배웠나
+
+[한국어 DMath](https://github.com/JiwooKimAR/dmath/tree/149a7403619ac1bd6ed10f50694ad82699d5cc03)의 학습 자료 7,943문항에서 정수 두 개 이상을 각각 한 번씩 사용하는 사칙연산 1,025문항을 추렸다. 여기서 얻은 수량 3,219쌍에 정답 식을 이용해 연산 관계를 표시했다. 두 수가 처음 만나는 곳이 덧셈, 뺄셈, 곱셈, 나눗셈 중 무엇이고 어느 쪽이 먼저인지가 목표다. 이 방법은 [Roy와 Roth의 식 트리 연구](https://aclanthology.org/D15-1202/)를 참고했다.
+
+학습한 가중치 58,392바이트와 문장 속 글자 조합, 조사, 동사, 단위, 수의 상대적 위치를 사용한다. [탐색기](search.js)는 주어진 수들을 부분집합으로 나누며 같은 관계를 중복해서 세지 않는다. 가능한 해석을 단계마다 최대 8개씩 남긴다. 학습 자료 특성을 따라 양의 정수 답을 조금 더 선호한다. 한 번 식을 고르면 값을 바꿔도 식은 고정된다.
+
+예를 들어 컵 8개씩 6상자 중 5개가 깨졌다면, 첫 후보는 `(8 × 6) − 5`다. Daero 컴파일러가 각 수량에 대응하는 입력란, 재계산, 0으로 나누는 경우의 처리까지 만든다. 생성한 프로그램은 [제한된 실행기](../../docs/program.md)에서 동작한다. 원문을 코드로 실행하지 않는다.
+
+## 어디까지 믿을 수 있나
+
+개발 중 학습 자료 안에서만 800문항으로 학습하고 나머지 225문항으로 여러 설정을 비교했다. 이때 최종 설정은 225개 모두 실행됐지만, 첫 식이 맞고 값을 바꿔도 동작한 앱은 **168개**였다. 세 후보 중 정답과 같은 연산 관계가 있던 경우는 **199개**였다. 이 수치는 설정을 직접 조정하며 본 문항에 해당한다. 데모는 그 뒤 1,025문항 전체로 다시 학습했다.
+
+- 질문이 어떤 계산을 뜻하는지 잘못 읽을 수 있다. 1,200원짜리 공책 4권을 사고 10,000원을 냈을 때 첫 후보는 9,700원이었다. 1,200을 4로 나눴기 때문이다. 두 번째 식이 곱셈을 써서 5,200원이 됐다.
+- “여섯 상자”가 “여상자”로 들리면 수량 하나가 사라진다. 위의 컵 예시에서도 타이핑하면 43개, 실제 합성 음성 개발 실험에서는 40개가 나왔다. 중요한 계산은 숫자와 식을 모두 확인한다.
+- 문장에 없는 상수, 같은 수의 반복 사용, 필요 없는 수의 제거, 단위 변환이나 시간 계산 전반을 해결하지 않는다. 일상 목적의 다른 종류 앱은 [기본 데모](../../demo/Daero.zip?raw=true)에서 시험할 수 있다.
+- ‘식 생성’은 현재 브라우저에서 문장을 받아 후보와 실행기를 준비하는 데 쓴 시간이다. 음성 인식과 화면 표시는 포함하지 않는다.
+
+## 직접 말하기
+
+**말하기**는 설치된 기기 내 한국어 인식기를 지원하는 브라우저에서만 사용한다. 외부 음성 서비스로 자동 전환하지 않는다. 지원하지 않는 환경에서는 운영체제의 받아쓰기를 사용하거나 로컬 인식기를 실행한다. ‘음성 예시 재생’은 마이크를 쓰지 않는다.
+
+저장소 루트에서 `npm ci` 후 `npm run math`로 HTML을 만든다. 로컬 마이크를 쓰려면 [한국어 음성 모델 설치 방법](../../examples/voice/README.md)에 따라 `zip-stream`, `zip-batch`를 모델 디렉터리에 준비한다. [목적 평가 환경](../purpose/README.md)과 같은 CPU 인식기다.
+
+```sh
+npm run math
+PYTHON=python3 node research/math/serve.js "$MODELS"
+```
+
+출력된 `http://127.0.0.1` 주소를 같은 컴퓨터에서 연다. 서버는 로컬 연결만 받는다. 음성을 택하면 기기의 마이크 신호를 이 프로세스가 인식한다. 계산기 생성은 브라우저가 맡는다. 종료는 Ctrl+C다.
+
+## Reproduce the learner
+
+The [protocol](PLAN.md) specifies the official split, exact filter, deduplication, primary metric and provenance. From the repository root, run `node --test tests/math.test.js` for expression, compiler, input and grading checks. Run `npm run math` followed by `node tests/math-browser.js` to test the artifact in Playwright Chromium. Set `CHROMIUM_PATH` for a system Chromium. The demo and tests do not need the training dataset or a speech model. Training from a pinned local copy uses only Node.js.
+
+The 58 KB figure is the weight file. The HTML also carries the runtime, UI, licenses and a short audio example. [sample.mp3](sample.mp3) is synthetic speech from [Supertonic 2](https://huggingface.co/Supertone/supertonic-2/tree/75e6727618a02f323c720cba9478152d4bc16ca4) with voice M1, seed 27102, six steps and speed 1.05. [sample.json](sample.json) contains the recognizer's timed text for the corresponding 16 kHz waveform. The replay computes the program locally. Its recorded timing is a demonstration. The live benchmark uses new microphone streams and fresh recognition. DMath is distributed under [its MIT license](DMATH-LICENSE).

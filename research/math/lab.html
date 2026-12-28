@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="CSP_POLICY" />
+    <title>문장 계산기 · Daero</title>
+    <style>
+      /* LAYOUT */
+    </style>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5m0-9v.5" />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M3.5 11a8.5 8.5 0 1 1 2 6M3 5v6h6" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24">
+        <rect x="8.5" y="2" width="7" height="13" rx="3.5" />
+        <path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6" /></symbol>
+    </svg>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <img src="data:image/svg+xml;base64,LOGO_DATA" alt="" width="27" height="27" />Daero
+          <span>문장 계산기</span>
+        </div>
+        <button id="info">
+          <svg aria-hidden="true"><use href="#i-info" /></svg>동작 원리
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1><label for="prompt">어떤 계산이 필요하세요?</label></h1>
+      <p id="tip">숫자를 넣어 질문하면 바로 쓸 수 있는 계산기가 생깁니다.</p>
+      <div class="editor">
+        <textarea
+          id="prompt"
+          rows="2"
+          maxlength="220"
+          spellcheck="false"
+          aria-describedby="help"
+          placeholder="예를 들어, 사과 24개를 6명이 나누면 몇 개씩 먹을 수 있을까?"
+        ></textarea>
+        <div class="tools">
+          <div class="row">
+            <button id="talk">
+              <svg aria-hidden="true"><use href="#i-mic" /></svg><span>말하기</span>
+            </button>
+            <span id="voice-state" role="status"></span>
+          </div>
+          <button id="clear">
+            <svg aria-hidden="true"><use href="#i-close" /></svg>지우기
+          </button>
+        </div>
+      </div>
+      <nav id="samples" aria-label="예시 질문"><span>예시</span></nav>
+      <div id="help">1부터 99,999까지 정수를 2~6개 써 주세요. 쉼표는 빼고 입력하세요.</div>
+      <div id="waiting" role="status" hidden></div>
+      <section id="generated" aria-labelledby="result-title" hidden>
+        <div class="section-head">
+          <h2 id="result-title">생성된 계산기</h2>
+          <span id="latency"></span>
+          <button id="inspect">
+            <svg aria-hidden="true"><use href="#i-code" /></svg>코드 보기
+          </button>
+        </div>
+        <div class="card">
+          <div class="observations">
+            <div class="row top">
+              <h3>입력값</h3>
+              <button id="reset">
+                <svg aria-hidden="true"><use href="#i-reset" /></svg>값 초기화
+              </button>
+            </div>
+            <div id="fields"></div>
+          </div>
+          <div class="computed">
+            <h3>계산 결과</h3>
+            <output id="answer"></output>
+            <div id="reason" role="status"></div>
+            <div id="expression" aria-label="추정한 식"></div>
+            <ol id="steps" aria-label="계산 단계"></ol>
+          </div>
+        </div>
+        <div class="bottom">
+          <p>모델이 추정한 식입니다. 의도한 계산과 맞는지 확인하세요.</p>
+          <button id="change" aria-expanded="false" aria-controls="options">다른 식 보기</button>
+        </div>
+        <div id="options" role="group" aria-label="계산식 선택" hidden></div>
+      </section>
+    </main>
+    <dialog id="about" aria-labelledby="how">
+      <div class="top">
+        <h2 id="how">문장에서 계산기까지</h2>
+        <form method="dialog">
+          <button aria-label="닫기">
+            <svg aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </form>
+      </div>
+      <p>
+        숫자마다 입력란을 만들고 숫자 두 개를 어떤 연산으로 연결할지 추정합니다. 그 관계를 조합한
+        식을 Daero 프로그램으로 변환합니다.
+      </p>
+      <p>
+        한국어 문제로 학습한 약 58KB 모델입니다. 각 숫자를 한 번씩 쓰는 사칙연산을 다룹니다. 단위
+        변환, 숨은 상수, 불필요한 숫자나 모호한 문장에서 틀릴 수 있어요.
+      </p>
+      <p>
+        식 생성 시간에는 문장 분석과 계산기 준비가 포함됩니다. 음성 인식과 화면 표시는 별도입니다.
+        음성 입력을 쓸 때는 숫자가 제대로 인식됐는지도 확인하세요.
+      </p>
+      <p id="privacy">
+        텍스트는 현재 페이지에서 처리합니다. 음성은 이 기기에 준비된 인식기를 사용할 때만 켜집니다.
+      </p>
+      <p>
+        ‘음성 예시 재생’은 Supertonic 2로 만든 음성과 실제 받아쓰기 기록을 재생합니다. 글자가 들어올
+        때마다 이 페이지의 모델이 계산기를 다시 만듭니다.
+      </p>
+      <details>
+        <summary>출처와 라이선스</summary>
+        <p>
+          학습 자료는 Jiwoo Kim 등의 DMath입니다. 수량 쌍의 관계를 찾는 방법은 Roy와 Roth의 2015년
+          연구를 참고했습니다.
+        </p>
+        <pre>LICENSES_TEXT</pre>
+      </details>
+    </dialog>
+    <dialog id="code" aria-labelledby="code-title">
+      <div class="top">
+        <h2 id="code-title">생성된 프로그램</h2>
+        <form method="dialog">
+          <button aria-label="닫기">
+            <svg aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </form>
+      </div>
+      <p>
+        이 계산기에 쓰인 식과 처음 질문에 나온 숫자가 들어 있습니다. 입력값을 바꿔도 처음 값은
+        그대로입니다.
+      </p>
+      <pre id="source" tabindex="0"></pre>
+      <button id="save" class="primary">계산기 HTML 저장</button>
+    </dialog>
+    <dialog id="offline" aria-labelledby="offline-title">
+      <div class="top">
+        <h2 id="offline-title">음성 입력</h2>
+        <form method="dialog">
+          <button aria-label="닫기">
+            <svg aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </form>
+      </div>
+      <p id="voice-error"></p>
+      <p>
+        문장을 직접 입력하거나 키보드의 받아쓰기를 쓸 수 있습니다. 저장소의 로컬 음성 서버를
+        사용하면 이 기기에서 마이크 입력을 처리합니다.
+      </p>
+    </dialog>
+    <script>
+      /* RUNTIME */
+    </script>
+  </body>
+</html>

@@ -35,3 +35,4 @@ if __name__ == "__main__":
     package("Daero-sprint.html", "Daero-sprint", args.check)
     package("Daero-purpose.html", "Daero-purpose", args.check)
     package("Daero-models.html", "Daero-models", args.check)
+    package("Daero-math.html", "Daero-math", args.check)
