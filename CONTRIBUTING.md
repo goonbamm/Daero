@@ -38,7 +38,7 @@ For new program behavior, prefer an example in the existing [language](docs/prog
 
 Use `npm run report` to inspect the recorded experiments. Follow the [research guide](research/README.md) to repeat them. The optional [local speech service](examples/voice/README.md) has a separate Python test suite. Regenerate screenshots and the animated lab demo with `npm run capture` using Chromium, Korean fonts and FFmpeg.
 
-The [GitHub Pages playground](https://goonbamm.github.io/realtime-genapp/) uses the same standalone build as the [offline download](demo/README.md). See [publishing and verification](docs/pages.md). Run `node scripts/workspace-capture.js` after `npm run build` to refresh the README screenshot.
+The [GitHub Pages playground](https://goonbamm.github.io/Daero/) uses the same standalone build as the [offline download](demo/README.md). See [publishing and verification](docs/pages.md). Run `node scripts/workspace-capture.js` after `npm run build` to refresh the README screenshot.
 
 The downloads in the README are checked-in snapshots. Maintainers can rebuild them with `npm run demo` (Node and Python 3). `npm run check:demo` compares the single HTML file in each archive with a fresh build. Review source changes before regenerating them.
 

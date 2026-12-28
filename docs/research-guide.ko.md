@@ -68,7 +68,7 @@
 
 **기기 AI로 보완** · 기본 데모에서 이 옵션을 켜면 빠른 해석기가 풀지 못한 요청을 브라우저에 설치된 모델로 처리합니다. 한국어에는 로컬 번역 모델도 필요합니다. 사용자가 입력한 값과 이전 대화를 보내지 않습니다. 지원 여부와 [실행 방법](model.md), [같은 목적을 다르게 말한 예시](../research/purpose/WORDING.md)를 확인하세요. 아래 음성 검사는 이 선택 기능을 끄고 측정했습니다.
 
-**기기 AI 실험** · [실험용 ZIP](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/experiments/open-fields/demo/Daero-Hybrid.zip)의 HTML 한 파일을 열어 보세요. 별도의 작은 한국어 규칙 엔진으로 시작하며, 지원되는 기기에서는 언어 모델이 앱을 직접 설계하도록 켤 수 있습니다. 한국어 요청에는 한영 번역 모델도 필요합니다. 입력하던 앱을 유지하면서 새 제안을 비교할 수 있습니다. [연동 코드와 조건](https://github.com/goonbamm/realtime-genapp/tree/experiments/open-fields/examples/open-fields)을 공개했습니다. 아래 음성 평가에는 이 선택 모델이 들어가지 않습니다.
+**기기 AI 실험** · [실험용 ZIP](https://github.com/goonbamm/Daero/raw/refs/heads/experiments/open-fields/demo/Daero-Hybrid.zip)의 HTML 한 파일을 열어 보세요. 별도의 작은 한국어 규칙 엔진으로 시작하며, 지원되는 기기에서는 언어 모델이 앱을 직접 설계하도록 켤 수 있습니다. 한국어 요청에는 한영 번역 모델도 필요합니다. 입력하던 앱을 유지하면서 새 제안을 비교할 수 있습니다. [연동 코드와 조건](https://github.com/goonbamm/Daero/tree/experiments/open-fields/examples/open-fields)을 공개했습니다. 아래 음성 평가에는 이 선택 모델이 들어가지 않습니다.
 
 ### 말끝에서 실제로 몇 개를 쓸 수 있었나
 
@@ -227,8 +227,8 @@ Qwen3 4B 한 개에 우편요금, 남은 자리, 카누 평균 속도, 액자 �
 [ZIP을 내려받아](../demo/Daero.zip?raw=true) 압축을 풀고 `Daero.html`을 여세요. 인터넷 없이 텍스트로 만들고 실행할 수 있습니다. Node.js 22 이상이 있으면 다음 명령으로 로컬 서버를 시작할 수 있습니다. 기본 실행에 패키지 설치나 API 키는 필요 없습니다.
 
 ```sh
-git clone https://github.com/goonbamm/realtime-genapp.git
-cd realtime-genapp
+git clone https://github.com/goonbamm/Daero.git
+cd Daero
 npm start
 ```
 

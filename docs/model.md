@@ -13,7 +13,7 @@
 
 기기 AI와 같은 컴퓨터의 GGUF 서버에서는 **인식 확정 전 생성**을 별도로 선택할 수 있습니다. 말이 끝나기 전에 모델 요청을 최대 한 번 시작하고 마지막 문장이 정확히 일치할 때만 결과를 이어받습니다. [이전 120건에서의 기회 분석](../research/purpose/AHEAD.md)으로는 실제 지연 개선을 확인하지 못했습니다.
 
-[통합 검사](../tests/resident-browser.js)는 네트워크를 끈 Chromium에서 모의 모델과 실제 배포 HTML을 사용합니다. 실제 브라우저 모델의 생성 품질이나 속도는 측정하지 않았습니다. 모델 설치가 필요한 경우에는 [별도 실험판](https://github.com/goonbamm/realtime-genapp/tree/experiments/open-fields/examples/open-fields)에서 지원 여부와 개별 다운로드 선택지를 검토할 수 있습니다.
+[통합 검사](../tests/resident-browser.js)는 네트워크를 끈 Chromium에서 모의 모델과 실제 배포 HTML을 사용합니다. 실제 브라우저 모델의 생성 품질이나 속도는 측정하지 않았습니다. 모델 설치가 필요한 경우에는 [별도 실험판](https://github.com/goonbamm/Daero/tree/experiments/open-fields/examples/open-fields)에서 지원 여부와 개별 다운로드 선택지를 검토할 수 있습니다.
 
 ## 내 컴퓨터에서 GGUF 실행
 

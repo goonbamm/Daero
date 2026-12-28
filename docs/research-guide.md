@@ -68,7 +68,7 @@ The [phrase model](../scripts/signals.txt) identifies properties of a Korean req
 
 **On-device generation** · When the browser exposes a resident language model, enable **기기 AI로 보완** in the main demo. Goals the planner misses can then generate new rules in the browser. Korean requires an installed Korean-to-English translator. This option is off in the speech study. [Setup and scope](model.md) · [Alternate phrasings to try](../research/purpose/WORDING.md)
 
-**Local AI experiment** · Try the [single-file hybrid lab](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/experiments/open-fields/demo/Daero-Hybrid.zip) or review the [browser integration](https://github.com/goonbamm/realtime-genapp/tree/experiments/open-fields/examples/open-fields). It starts from a smaller rules engine. On a supported device you can enable local language-model generation with cancellation and reversible proposals. Korean needs a resident Korean-to-English translation pack. The speech results below do not use that optional model.
+**Local AI experiment** · Try the [single-file hybrid lab](https://github.com/goonbamm/Daero/raw/refs/heads/experiments/open-fields/demo/Daero-Hybrid.zip) or review the [browser integration](https://github.com/goonbamm/Daero/tree/experiments/open-fields/examples/open-fields). It starts from a smaller rules engine. On a supported device you can enable local language-model generation with cancellation and reversible proposals. Korean needs a resident Korean-to-English translation pack. The speech results below do not use that optional model.
 
 ### Working interactions after speech
 
@@ -223,8 +223,8 @@ After inspecting the misses, we separated Korean superlatives from field names a
 [Download Daero.zip](../demo/Daero.zip?raw=true), extract it and open `Daero.html`. The compiler, interpreter, exporter and speech replay lab work offline. To use the microphone, your browser may require a local web server. For source checkout use Node.js 22 or newer. The default demo needs no npm install or API key.
 
 ```sh
-git clone https://github.com/goonbamm/realtime-genapp.git
-cd realtime-genapp
+git clone https://github.com/goonbamm/Daero.git
+cd Daero
 npm start
 ```
 
@@ -320,7 +320,7 @@ Personal recipes last until you close or refresh the tab. **가이드 → 내 �
 Install Daero from GitHub in a project that supports ES modules and CSS imports.
 
 ```sh
-npm install "github:goonbamm/realtime-genapp"
+npm install "github:goonbamm/Daero"
 ```
 
 ```js

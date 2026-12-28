@@ -1,6 +1,6 @@
 # Daero offline demos
 
-[Try Daero online](https://goonbamm.github.io/realtime-genapp/) · [Download Daero](Daero.zip?raw=true) · [한국어](#한국어) · [SDK](../docs/sdk.md) · [Experiments](../docs/research-guide.md)
+[Try Daero online](https://goonbamm.github.io/Daero/) · [Download Daero](Daero.zip?raw=true) · [한국어](#한국어) · [SDK](../docs/sdk.md) · [Experiments](../docs/research-guide.md)
 
 Unzip **Daero.zip** and open **Daero.html** in a modern browser. The file includes the text planner, renderer and example audio. Typing a request works offline without an API key. Live microphone input depends on the browser and may use an external speech service. [Data handling](../SECURITY.md)
 
@@ -16,7 +16,7 @@ Refreshing the tab clears the data. An exported HTML app contains your starting 
 
 ## 한국어
 
-[웹 데모](https://goonbamm.github.io/realtime-genapp/) · [생성 과정](https://goonbamm.github.io/realtime-genapp/#process) · [음성 예시](https://goonbamm.github.io/realtime-genapp/#listen)
+[웹 데모](https://goonbamm.github.io/Daero/) · [생성 과정](https://goonbamm.github.io/Daero/#process) · [음성 예시](https://goonbamm.github.io/Daero/#listen)
 
 [Daero.zip](Daero.zip?raw=true)의 압축을 풀고 **Daero.html**을 여세요. 인터넷이나 API 키 없이 글로 요청할 수 있습니다. 마이크 권한 없이 음성 인식 과정을 살펴보려면 **예시 듣기**를 선택하세요.
 

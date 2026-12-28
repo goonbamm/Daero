@@ -10,7 +10,7 @@ let browser
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
   const local = 'http://127.0.0.1:' + server.address().port + '/'
-  const pages = 'https://example.invalid/realtime-genapp/'
+  const pages = 'https://example.invalid/Daero/'
   const errors = []
   for (const url of [local, pages]) {
     const context = await browser.newContext({

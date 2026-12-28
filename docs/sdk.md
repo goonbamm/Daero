@@ -3,7 +3,7 @@
 Daero runs in the browser or in Node.js. It ships as ES modules with TypeScript declarations and no runtime dependencies. The [package name](daero.md#기존-프로젝트에서-쓰기) remains `realtime-genapp` for compatibility.
 
 ```sh
-npm install "github:goonbamm/realtime-genapp"
+npm install "github:goonbamm/Daero"
 ```
 
 To pin a build, append `#` and a full Git commit ID to the repository name.
