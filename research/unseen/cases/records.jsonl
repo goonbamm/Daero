@@ -1,0 +1,40 @@
+{"id":"a01","stratum":"literal","request":"내가 뜬 목도리 중에 실 종류가 모헤어인 건 무슨 색이었더라? 색상 이름을 쭉 보고 싶어.","query":{"op":"list","target":"색상","where":[{"column":"실 종류","cmp":"=","value":"모헤어"}]}}
+{"id":"a02","stratum":"literal","request":"로스팅 일지에서 가공 방식이 내추럴인 원두는 첫 팝 시간이 평균 몇 초로 나와?","query":{"op":"mean","target":"첫 팝 시간","where":[{"column":"가공 방식","cmp":"=","value":"내추럴"}]}}
+{"id":"a03","stratum":"literal","request":"장터에서 올린 매출액 좀 합쳐 줄래? 결제 수단이 현금인 것만.","query":{"op":"sum","target":"매출액","where":[{"column":"결제 수단","cmp":"=","value":"현금"}]}}
+{"id":"a04","stratum":"literal","request":"탐조 일지에 행동 유형을 구애로 적어 둔 게 몇 건이나 돼?","query":{"op":"count","target":null,"where":[{"column":"행동 유형","cmp":"=","value":"구애"}]}}
+{"id":"a05","stratum":"literal","request":"물레로 만든 것들 중 기물 종류가 대접인 건 굽 지름이 제일 큰 게 몇 cm였지?","query":{"op":"max","target":"굽 지름","where":[{"column":"기물 종류","cmp":"=","value":"대접"}]}}
+{"id":"a06","stratum":"numeric","request":"수심 15m 미만인 곳에선 어떤 어종이 올라왔어? 낚시 기록에 적힌 대로 보여 줘.","query":{"op":"list","target":"어종","where":[{"column":"수심","cmp":"<","value":"15"}]}}
+{"id":"a07","stratum":"numeric","request":"나 자전거로 배달할 때 한 건에 주행 거리가 7km를 넘은 적이 몇 번이야?","query":{"op":"count","target":null,"where":[{"column":"주행 거리","cmp":">","value":"7"}]}}
+{"id":"a08","stratum":"numeric","request":"반죽 온도가 24도 이하였을 때 1차 발효 시간이 평균 어느 정도였는지 궁금해.","query":{"op":"mean","target":"1차 발효 시간","where":[{"column":"반죽 온도","cmp":"<=","value":"24"}]}}
+{"id":"a09","stratum":"numeric","request":"옷을 직접 고쳐서 얼마나 아꼈나 보려고. 작업 시간이 30분 이상인 것만 골라서 절약 금액을 더해 줘.","query":{"op":"sum","target":"절약 금액","where":[{"column":"작업 시간","cmp":">=","value":"30"}]}}
+{"id":"a10","stratum":"numeric","request":"헌책방에서 산 책들 중 가장 낮은 구입가가 궁금해. 발행 연도가 1970년보다 이른 책만 봐 줘.","query":{"op":"min","target":"구입가","where":[{"column":"발행 연도","cmp":"<","value":"1970"}]}}
+{"id":"a11","stratum":"implicit","request":"일본어로 봤던 영화 제목들 좀 모아 줘. 친구한테 추천할 만한 게 있었는데 기억이 안 나.","query":{"op":"list","target":"영화 제목","where":[{"column":"언어","cmp":"=","value":"일본어"}]}}
+{"id":"a12","stratum":"implicit","request":"남풍 불 때 날린 연은 평균 체공 시간이 얼마나 됐어?","query":{"op":"mean","target":"체공 시간","where":[{"column":"풍향","cmp":"=","value":"남풍"}]}}
+{"id":"a13","stratum":"implicit","request":"해외 직구하면서 유로로 낸 결제 금액을 다 합치면 얼마야?","query":{"op":"sum","target":"결제 금액","where":[{"column":"통화","cmp":"=","value":"유로"}]}}
+{"id":"a14","stratum":"implicit","request":"내 바둑 기보 중에 내가 백으로 둔 건 몇 판이지?","query":{"op":"count","target":null,"where":[{"column":"돌 색","cmp":"=","value":"백"}]}}
+{"id":"a15","stratum":"implicit","request":"수영 거리 기록 좀 봐 줘. 평영으로 한 번에 가장 멀리 간 게 몇 m였더라?","query":{"op":"max","target":"수영 거리","where":[{"column":"영법","cmp":"=","value":"평영"}]}}
+{"id":"a16","stratum":"combined","request":"내가 본 연극 중에 좌석 등급은 R석인데 관람료가 30000원도 안 됐던 게 있었지? 공연명 좀 알려 줘.","query":{"op":"list","target":"공연명","where":[{"column":"좌석 등급","cmp":"=","value":"R석"},{"column":"관람료","cmp":"<","value":"30000"}]}}
+{"id":"a17","stratum":"combined","request":"재단 오차가 2mm 넘은 판재가 몇 장이야? 수종이 편백이고 두께가 18mm 이상인 것만 세 줘.","query":{"op":"count","target":null,"where":[{"column":"재단 오차","cmp":">","value":"2"},{"column":"수종","cmp":"=","value":"편백"},{"column":"두께","cmp":">=","value":"18"}]}}
+{"id":"a18","stratum":"combined","request":"통학할 때 평균 소요 시간이 얼마였어? 출발지가 기숙사고 이동 수단이 버스인 날을 기준으로.","query":{"op":"mean","target":"소요 시간","where":[{"column":"출발지","cmp":"=","value":"기숙사"},{"column":"이동 수단","cmp":"=","value":"버스"}]}}
+{"id":"a19","stratum":"combined","request":"우리 밭 토마토 중 품종이 대추방울이고 당도가 8브릭스 이상이었던 것만 따지면 총 수확량이 몇 kg야?","query":{"op":"sum","target":"수확량","where":[{"column":"품종","cmp":"=","value":"대추방울"},{"column":"당도","cmp":">=","value":"8"}]}}
+{"id":"a20","stratum":"combined","request":"내가 녹음한 새소리 중에 배경 소음이 40dB 미만이고 녹음 길이가 60초 이상인 건 파일 용량이 최대 몇 MB야?","query":{"op":"max","target":"파일 용량","where":[{"column":"배경 소음","cmp":"<","value":"40"},{"column":"녹음 길이","cmp":">=","value":"60"}]}}
+{"id":"b01","stratum":"literal","request":"이번 가마에 넣은 그릇 중에 유약 이름이 달개비인 것만 따지면 초벌 무게가 다 합쳐 얼마나 돼?","query":{"op":"sum","target":"초벌 무게","where":[{"column":"유약 이름","cmp":"=","value":"달개비"}]}}
+{"id":"b02","stratum":"literal","request":"우리 풍물패 대여 장부에서 악기 종류가 소고인 건 대여자 이름이 어떻게 돼?","query":{"op":"list","target":"대여자 이름","where":[{"column":"악기 종류","cmp":"=","value":"소고"}]}}
+{"id":"b03","stratum":"literal","request":"길이가 제일 짧은 건 몇 미터였지? 우리 공방에서 만든 카약 중 선체 재질이 합판인 것들 말이야.","query":{"op":"min","target":"길이","where":[{"column":"선체 재질","cmp":"=","value":"합판"}]}}
+{"id":"b04","stratum":"literal","request":"목장 일지에 방목지 이름이 솔등으로 적힌 날은 하루 착유량이 평균 몇 리터쯤 됐을까?","query":{"op":"mean","target":"하루 착유량","where":[{"column":"방목지 이름","cmp":"=","value":"솔등"}]}}
+{"id":"b05","stratum":"literal","request":"내가 맡은 우산 수선 건 중에 고장 부위가 살대인 건 몇 건이나 됐나 궁금해.","query":{"op":"count","target":null,"where":[{"column":"고장 부위","cmp":"=","value":"살대"}]}}
+{"id":"b06","stratum":"numeric","request":"내가 날린 연 중에 꼬리 길이가 2미터 이상인 것들만 보면 비행 높이 최고 기록은 몇 미터야?","query":{"op":"max","target":"비행 높이","where":[{"column":"꼬리 길이","cmp":">=","value":"2"}]}}
+{"id":"b07","stratum":"numeric","request":"마을 제분소에서 곡물을 한 포씩 달아 봤잖아. 실중량이 20킬로그램에 못 미친 게 몇 포였지?","query":{"op":"count","target":null,"where":[{"column":"실중량","cmp":"<","value":"20"}]}}
+{"id":"b08","stratum":"numeric","request":"동호회에서 모은 풀벌레 소리 중에 녹음 시간이 45초를 넘는 건 파일 이름이 뭐뭐야?","query":{"op":"list","target":"파일 이름","where":[{"column":"녹음 시간","cmp":">","value":"45"}]}}
+{"id":"b09","stratum":"numeric","request":"우리 양봉장에선 풍속이 초속 3미터 이하일 때 꿀벌의 분당 귀소 횟수가 평균 몇 번이었지?","query":{"op":"mean","target":"분당 귀소 횟수","where":[{"column":"풍속","cmp":"<=","value":"3"}]}}
+{"id":"b10","stratum":"numeric","request":"왕골 사용량이 다 합쳐 몇 킬로그램인지 알고 싶어. 우리가 짠 돗자리 중 폭이 90센티미터보다 넓은 것만.","query":{"op":"sum","target":"왕골 사용량","where":[{"column":"폭","cmp":">","value":"90"}]}}
+{"id":"b11","stratum":"implicit","request":"내 수영 훈련 일지에서 배영으로 헤엄쳤을 때 구간 기록이 제일 짧게 나온 게 몇 초였지?","query":{"op":"min","target":"구간 기록","where":[{"column":"영법","cmp":"=","value":"배영"}]}}
+{"id":"b12","stratum":"implicit","request":"우리가 철새 조사 때 직접 재 본 저어새 중에 날개 길이가 제일 긴 녀석은 몇 센티미터였어?","query":{"op":"max","target":"날개 길이","where":[{"column":"종","cmp":"=","value":"저어새"}]}}
+{"id":"b13","stratum":"implicit","request":"우리 가게에서 볶아 본 에티오피아산 생두는 감량률이 평균 몇 퍼센트나 됐나 해서.","query":{"op":"mean","target":"감량률","where":[{"column":"원산지","cmp":"=","value":"에티오피아"}]}}
+{"id":"b14","stratum":"implicit","request":"인형극 관람을 전화로 신청하신 분들 성함을 알 수 있을까요?","query":{"op":"list","target":"성함","where":[{"column":"신청 경로","cmp":"=","value":"전화"}]}}
+{"id":"b15","stratum":"implicit","request":"우리 책 수선 모임이 여태 손본 책 가운데 프랑스어로 쓰인 건 몇 권이나 돼?","query":{"op":"count","target":null,"where":[{"column":"언어","cmp":"=","value":"프랑스어"}]}}
+{"id":"b16","stratum":"combined","request":"자전거로 배달하면서 짐 무게가 8킬로그램 이상이었던 적 있잖아. 그중 배송 구역이 약수동인 경우만 주행 거리를 합치면 몇 킬로미터야?","query":{"op":"sum","target":"주행 거리","where":[{"column":"짐 무게","cmp":">=","value":"8"},{"column":"배송 구역","cmp":"=","value":"약수동"}]}}
+{"id":"b17","stratum":"combined","request":"채집 지점이 몽돌밭이고 패각 길이가 7센티미터를 넘는 조개 중 가장 가벼운 녀석의 무게가 궁금해.","query":{"op":"min","target":"무게","where":[{"column":"채집 지점","cmp":"=","value":"몽돌밭"},{"column":"패각 길이","cmp":">","value":"7"}]}}
+{"id":"b18","stratum":"combined","request":"염료가 꼭두서니고 매염제가 백반인 천들 있지? 그중 침지 시간이 30분 이내인 건 색차가 최대 얼마였어?","query":{"op":"max","target":"색차","where":[{"column":"염료","cmp":"=","value":"꼭두서니"},{"column":"매염제","cmp":"=","value":"백반"},{"column":"침지 시간","cmp":"<=","value":"30"}]}}
+{"id":"b19","stratum":"combined","request":"숙성 기간이 60일을 넘긴 치즈는 수분 함량이 평균 몇 퍼센트였을까? 선반 위치가 맨 위인 것만 궁금해.","query":{"op":"mean","target":"수분 함량","where":[{"column":"숙성 기간","cmp":">","value":"60"},{"column":"선반 위치","cmp":"=","value":"맨 위"}]}}
+{"id":"b20","stratum":"combined","request":"우리 산악회에서 답사한 곳 중 난이도가 중급이면서 누적 상승 고도가 500미터 이하이고 샘터 수가 2개 이상인 코스 이름들을 알고 싶어요.","query":{"op":"list","target":"코스 이름","where":[{"column":"난이도","cmp":"=","value":"중급"},{"column":"누적 상승 고도","cmp":"<=","value":"500"},{"column":"샘터 수","cmp":">=","value":"2"}]}}

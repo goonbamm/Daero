@@ -1,0 +1,20 @@
+{"id":"g01","stratum":"single","request":"커피를 내릴 때마다 드리퍼 종류랑 추출 시간을 적어 둬. 드리퍼 종류에 따라 추출 시간이 평균 몇 초나 돼?","by":["드리퍼 종류"],"metrics":[{"op":"mean","field":"추출 시간"}]}
+{"id":"g02","stratum":"single","request":"도자기 구운 기록에서 유약별로 소성 온도가 최고 몇 도까지 올라갔는지 알고 싶어요.","by":["유약"],"metrics":[{"op":"max","field":"소성 온도"}]}
+{"id":"g03","stratum":"single","request":"창밖에 새가 보일 때마다 한 줄씩 적고 있어. 새 종류마다 관찰 기록이 몇 건씩 쌓였지?","by":["새 종류"],"metrics":[{"op":"count","field":null}]}
+{"id":"g04","stratum":"single","request":"자전거로 출근한 날들의 기록을 보면 경로마다 가장 짧았던 소요 시간이 얼마였어?","by":["경로"],"metrics":[{"op":"min","field":"소요 시간"}]}
+{"id":"g05","stratum":"single","request":"뜨개질 한 번 하고 나면 그때 쓴 실 무게를 적거든. 작품별로 실 무게를 다 합치면 각각 몇 그램이야?","by":["작품"],"metrics":[{"op":"sum","field":"실 무게"}]}
+{"id":"g06","stratum":"multiple","request":"수영장마다 내가 총 몇 미터를 헤엄쳤고 한 번 갈 때 평균 몇 미터를 헤엄쳤는지 수영 거리 기록으로 비교해 줘.","by":["수영장"],"metrics":[{"op":"sum","field":"수영 거리"},{"op":"mean","field":"수영 거리"}]}
+{"id":"g07","stratum":"multiple","request":"빵 반죽의 발효 시간이 제일 짧게는 몇 분, 길게는 몇 분이었는지 밀가루 종류별로 궁금해요.","by":["밀가루 종류"],"metrics":[{"op":"min","field":"발효 시간"},{"op":"max","field":"발효 시간"}]}
+{"id":"g08","stratum":"multiple","request":"편집 외주 한 건당 한 줄씩 기록했어요. 의뢰처별로 몇 건을 맡았고 작업료는 합쳐서 얼마를 받았나요?","by":["의뢰처"],"metrics":[{"op":"count","field":null},{"op":"sum","field":"작업료"}]}
+{"id":"g09","stratum":"multiple","request":"등산 일지에서 산 이름별로 이동 시간은 평균이 얼마나 되고 누적 상승 고도는 최고 얼마였는지 알려 줘.","by":["산 이름"],"metrics":[{"op":"mean","field":"이동 시간"},{"op":"max","field":"누적 상승 고도"}]}
+{"id":"g10","stratum":"multiple","request":"어항마다 수질 측정을 몇 번 했는지랑 평균 산도가 궁금해. 측정할 때마다 기록을 하나씩 남겼어.","by":["어항"],"metrics":[{"op":"count","field":null},{"op":"mean","field":"산도"}]}
+{"id":"g11","stratum":"tuple","request":"만년필 잉크가 마르는 시간을 재 봤어. 종이 종류와 잉크 색상 조합마다 건조 시간이 평균 몇 초야?","by":["종이 종류","잉크 색상"],"metrics":[{"op":"mean","field":"건조 시간"}]}
+{"id":"g12","stratum":"tuple","request":"텃밭 수확 일지를 구획별로 나누고 각 구획 안에서 다시 작물별로 나눠서 수확량을 합산해 주세요.","by":["구획","작물"],"metrics":[{"op":"sum","field":"수확량"}]}
+{"id":"g13","stratum":"tuple","request":"연습 기록에서 곡명과 연주 파트가 둘 다 같은 것끼리 모으면 각 조합에서 가장 빠른 연주 속도는 몇 BPM이었어?","by":["곡명","연주 파트"],"metrics":[{"op":"max","field":"연주 속도"}]}
+{"id":"g14","stratum":"tuple","request":"강아지 산책 한 번에 기록 하나야. 요일마다 아침이나 저녁 같은 시간대별로 산책을 몇 번씩 했는지 세어 줄래?","by":["요일","시간대"],"metrics":[{"op":"count","field":null}]}
+{"id":"g15","stratum":"tuple","request":"내가 잰 통신 지연 시간 중 최솟값을 장소와 통신사 조합별로 알고 싶어.","by":["장소","통신사"],"metrics":[{"op":"min","field":"통신 지연 시간"}]}
+{"id":"g16","stratum":"ranking","request":"배달 주문 기록에서 가게별로 배달비를 합쳐서 총액이 큰 가게부터 쭉 알려 줘.","by":["가게"],"metrics":[{"op":"sum","field":"배달비"}],"order":{"metric":0,"direction":"desc"}}
+{"id":"g17","stratum":"ranking","request":"동네 병원들 중 어디가 대기 시간이 짧은 편이지? 내 진료 기록을 바탕으로 병원별 평균 대기 시간이 짧은 순으로 보고 싶어.","by":["병원"],"metrics":[{"op":"mean","field":"대기 시간"}],"order":{"metric":0,"direction":"asc"}}
+{"id":"g18","stratum":"ranking","request":"영화를 한 편 볼 때마다 감상 기록을 하나씩 남겼어요. 감독별로 기록 건수를 세서 많은 순서대로 나열해 주세요.","by":["감독"],"metrics":[{"op":"count","field":null}],"order":{"metric":0,"direction":"desc"}}
+{"id":"g19","stratum":"ranking","request":"양궁 연습 때 쓴 활마다 한 발로 기록한 비거리의 최댓값을 구해서 그 값이 큰 순으로 활을 정렬해 줘.","by":["활"],"metrics":[{"op":"max","field":"비거리"}],"order":{"metric":0,"direction":"desc"}}
+{"id":"g20","stratum":"ranking","request":"카트 주행 일지에서 차종마다 내 최단 랩 타임이 얼마였어? 그 기록이 짧은 차종부터 차례로 알려 줘.","by":["차종"],"metrics":[{"op":"min","field":"랩 타임"}],"order":{"metric":0,"direction":"asc"}}
