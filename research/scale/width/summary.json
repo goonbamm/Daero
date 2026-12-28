@@ -1,0 +1,644 @@
+{
+  "lock": "0af46b0dde7833f4a36e6b694c201d983b1b63c29c67f2f7858c25d9fbf7869c",
+  "training": {
+    "228k": {
+      "report": "3e80e2feedc6110b412d531906c4f56c2c617e56dbc9d15c28f6e18980c71198",
+      "checkpoint": "e967160ab1e535974b059cf3356b35c90933b052229a2cf86ff992b19e9ec3f8",
+      "parameters": 228428,
+      "seconds": 254.52085566299502,
+      "structuralExact": 3915,
+      "development": {
+        "float": {
+          "semantic": 4,
+          "replay": 3,
+          "contrast": 2,
+          "paired": 0
+        },
+        "int8": {
+          "semantic": 4,
+          "replay": 3,
+          "contrast": 1,
+          "paired": 0
+        }
+      }
+    },
+    "2m": {
+      "report": "52479127e9620ca8d1f2bb92ed5961cc236e5f572ed89f966d6bbf562d3b5954",
+      "checkpoint": "7afd3bd9ba2f74b5387a0dde5d7f8ee40a2be247822d0ebe00a6c54c4a941758",
+      "parameters": 1989772,
+      "seconds": 1618.3377491290012,
+      "structuralExact": 3719,
+      "development": {
+        "float": {
+          "semantic": 5,
+          "replay": 5,
+          "contrast": 2,
+          "paired": 0
+        },
+        "int8": {
+          "semantic": 6,
+          "replay": 6,
+          "contrast": 2,
+          "paired": 0
+        }
+      }
+    }
+  },
+  "models": {
+    "228k": {
+      "sha256": "2cf9810023f99c1148b5e4ad1d78fb08ba0cec9cfcd3c2c2085d7ac033daf7f4",
+      "weights": "f4d10ec53d9c2a3f5c11e66e0111aa34892f7c4c81ef8feac120a3499c96e705",
+      "counts": {
+        "pass": 5,
+        "intent": 7,
+        "execution": 3,
+        "declined": 49
+      },
+      "groups": {
+        "op": {
+          "sum": {
+            "pass": 1,
+            "intent": 1,
+            "execution": 1,
+            "declined": 13
+          },
+          "mean": {
+            "pass": 3,
+            "intent": 1,
+            "execution": 1,
+            "declined": 11
+          },
+          "min": {
+            "pass": 1,
+            "intent": 2,
+            "execution": 0,
+            "declined": 13
+          },
+          "max": {
+            "pass": 0,
+            "intent": 3,
+            "execution": 1,
+            "declined": 12
+          }
+        },
+        "scope": {
+          "all": {
+            "pass": 4,
+            "intent": 2,
+            "execution": 1,
+            "declined": 25
+          },
+          "group": {
+            "pass": 1,
+            "intent": 5,
+            "execution": 2,
+            "declined": 24
+          }
+        },
+        "unit": {
+          "금액": {
+            "pass": 0,
+            "intent": 1,
+            "execution": 0,
+            "declined": 7
+          },
+          "거리": {
+            "pass": 0,
+            "intent": 1,
+            "execution": 0,
+            "declined": 7
+          },
+          "수량": {
+            "pass": 0,
+            "intent": 1,
+            "execution": 0,
+            "declined": 7
+          },
+          "온도": {
+            "pass": 1,
+            "intent": 1,
+            "execution": 1,
+            "declined": 5
+          },
+          "점수": {
+            "pass": 1,
+            "intent": 1,
+            "execution": 1,
+            "declined": 5
+          },
+          "시간": {
+            "pass": 1,
+            "intent": 1,
+            "execution": 1,
+            "declined": 5
+          },
+          "무게": {
+            "pass": 1,
+            "intent": 0,
+            "execution": 0,
+            "declined": 7
+          },
+          "횟수": {
+            "pass": 1,
+            "intent": 1,
+            "execution": 0,
+            "declined": 6
+          }
+        }
+      }
+    },
+    "2m": {
+      "sha256": "43c5b5a1e685bda20ea4e5a29deaff57481c93aa098c1dee7df6420a5b5cea0f",
+      "weights": "5b76a739660daf8770f9ecced258925cf21ed84c5a70110926675a9994a6e8b8",
+      "counts": {
+        "pass": 11,
+        "intent": 17,
+        "execution": 1,
+        "declined": 35
+      },
+      "groups": {
+        "op": {
+          "sum": {
+            "pass": 3,
+            "intent": 4,
+            "execution": 0,
+            "declined": 9
+          },
+          "mean": {
+            "pass": 4,
+            "intent": 5,
+            "execution": 0,
+            "declined": 7
+          },
+          "min": {
+            "pass": 1,
+            "intent": 6,
+            "execution": 1,
+            "declined": 8
+          },
+          "max": {
+            "pass": 3,
+            "intent": 2,
+            "execution": 0,
+            "declined": 11
+          }
+        },
+        "scope": {
+          "all": {
+            "pass": 10,
+            "intent": 6,
+            "execution": 1,
+            "declined": 15
+          },
+          "group": {
+            "pass": 1,
+            "intent": 11,
+            "execution": 0,
+            "declined": 20
+          }
+        },
+        "unit": {
+          "금액": {
+            "pass": 1,
+            "intent": 3,
+            "execution": 1,
+            "declined": 3
+          },
+          "거리": {
+            "pass": 2,
+            "intent": 3,
+            "execution": 0,
+            "declined": 3
+          },
+          "수량": {
+            "pass": 0,
+            "intent": 3,
+            "execution": 0,
+            "declined": 5
+          },
+          "온도": {
+            "pass": 2,
+            "intent": 1,
+            "execution": 0,
+            "declined": 5
+          },
+          "점수": {
+            "pass": 2,
+            "intent": 1,
+            "execution": 0,
+            "declined": 5
+          },
+          "시간": {
+            "pass": 1,
+            "intent": 3,
+            "execution": 0,
+            "declined": 4
+          },
+          "무게": {
+            "pass": 0,
+            "intent": 3,
+            "execution": 0,
+            "declined": 5
+          },
+          "횟수": {
+            "pass": 3,
+            "intent": 0,
+            "execution": 0,
+            "declined": 5
+          }
+        }
+      }
+    },
+    "10m": null,
+    "published": {
+      "sha256": "0f85fd1c9f8ba56ede4601f94bcc58c41b78cb7c05eaea49e4650322c9c76f34",
+      "weights": "abe6cdb86a7f8cc2112f5911a404ffefb0a562aec8aea982fc7008944f2a646c",
+      "counts": {
+        "pass": 18,
+        "intent": 35,
+        "execution": 0,
+        "declined": 11
+      },
+      "groups": {
+        "op": {
+          "sum": {
+            "pass": 3,
+            "intent": 7,
+            "execution": 0,
+            "declined": 6
+          },
+          "mean": {
+            "pass": 8,
+            "intent": 6,
+            "execution": 0,
+            "declined": 2
+          },
+          "min": {
+            "pass": 2,
+            "intent": 12,
+            "execution": 0,
+            "declined": 2
+          },
+          "max": {
+            "pass": 5,
+            "intent": 10,
+            "execution": 0,
+            "declined": 1
+          }
+        },
+        "scope": {
+          "all": {
+            "pass": 12,
+            "intent": 14,
+            "execution": 0,
+            "declined": 6
+          },
+          "group": {
+            "pass": 6,
+            "intent": 21,
+            "execution": 0,
+            "declined": 5
+          }
+        },
+        "unit": {
+          "금액": {
+            "pass": 1,
+            "intent": 6,
+            "execution": 0,
+            "declined": 1
+          },
+          "거리": {
+            "pass": 0,
+            "intent": 6,
+            "execution": 0,
+            "declined": 2
+          },
+          "수량": {
+            "pass": 1,
+            "intent": 5,
+            "execution": 0,
+            "declined": 2
+          },
+          "온도": {
+            "pass": 4,
+            "intent": 3,
+            "execution": 0,
+            "declined": 1
+          },
+          "점수": {
+            "pass": 4,
+            "intent": 3,
+            "execution": 0,
+            "declined": 1
+          },
+          "시간": {
+            "pass": 5,
+            "intent": 2,
+            "execution": 0,
+            "declined": 1
+          },
+          "무게": {
+            "pass": 1,
+            "intent": 5,
+            "execution": 0,
+            "declined": 2
+          },
+          "횟수": {
+            "pass": 2,
+            "intent": 5,
+            "execution": 0,
+            "declined": 1
+          }
+        }
+      }
+    },
+    "natural403": {
+      "sha256": "d58fe210ed781308540f423746ae196c1f65bc757a9c0d5234bf72e6cbb4183d",
+      "weights": "40387a329a364f3e5454c9256b1e266ec03d2e7139aff8a60d2fbbdabb312e5d",
+      "counts": {
+        "pass": 15,
+        "intent": 38,
+        "execution": 0,
+        "declined": 11
+      },
+      "groups": {
+        "op": {
+          "sum": {
+            "pass": 0,
+            "intent": 12,
+            "execution": 0,
+            "declined": 4
+          },
+          "mean": {
+            "pass": 6,
+            "intent": 8,
+            "execution": 0,
+            "declined": 2
+          },
+          "min": {
+            "pass": 6,
+            "intent": 9,
+            "execution": 0,
+            "declined": 1
+          },
+          "max": {
+            "pass": 3,
+            "intent": 9,
+            "execution": 0,
+            "declined": 4
+          }
+        },
+        "scope": {
+          "all": {
+            "pass": 12,
+            "intent": 12,
+            "execution": 0,
+            "declined": 8
+          },
+          "group": {
+            "pass": 3,
+            "intent": 26,
+            "execution": 0,
+            "declined": 3
+          }
+        },
+        "unit": {
+          "금액": {
+            "pass": 2,
+            "intent": 4,
+            "execution": 0,
+            "declined": 2
+          },
+          "거리": {
+            "pass": 1,
+            "intent": 5,
+            "execution": 0,
+            "declined": 2
+          },
+          "수량": {
+            "pass": 0,
+            "intent": 6,
+            "execution": 0,
+            "declined": 2
+          },
+          "온도": {
+            "pass": 3,
+            "intent": 3,
+            "execution": 0,
+            "declined": 2
+          },
+          "점수": {
+            "pass": 3,
+            "intent": 4,
+            "execution": 0,
+            "declined": 1
+          },
+          "시간": {
+            "pass": 3,
+            "intent": 4,
+            "execution": 0,
+            "declined": 1
+          },
+          "무게": {
+            "pass": 1,
+            "intent": 6,
+            "execution": 0,
+            "declined": 1
+          },
+          "횟수": {
+            "pass": 2,
+            "intent": 6,
+            "execution": 0,
+            "declined": 0
+          }
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "before": "228k",
+      "after": "2m",
+      "gained": [
+        "E07",
+        "E09",
+        "E11",
+        "E31",
+        "F07",
+        "F11",
+        "F25",
+        "F26",
+        "F29"
+      ],
+      "lost": [
+        "F09",
+        "F22",
+        "F27"
+      ],
+      "both": [
+        "E27",
+        "F03"
+      ],
+      "neither": 50
+    },
+    {
+      "before": "228k",
+      "after": "published",
+      "gained": [
+        "E07",
+        "E19",
+        "E28",
+        "E29",
+        "E31",
+        "F04",
+        "F05",
+        "F07",
+        "F10",
+        "F11",
+        "F12",
+        "F16",
+        "F23",
+        "F26"
+      ],
+      "lost": [
+        "F22"
+      ],
+      "both": [
+        "E27",
+        "F03",
+        "F09",
+        "F27"
+      ],
+      "neither": 45
+    },
+    {
+      "before": "228k",
+      "after": "natural403",
+      "gained": [
+        "E05",
+        "E07",
+        "E15",
+        "E28",
+        "E29",
+        "F05",
+        "F06",
+        "F07",
+        "F11",
+        "F12",
+        "F13",
+        "F19",
+        "F29"
+      ],
+      "lost": [
+        "F03",
+        "F09",
+        "F22"
+      ],
+      "both": [
+        "E27",
+        "F27"
+      ],
+      "neither": 46
+    },
+    {
+      "before": "2m",
+      "after": "published",
+      "gained": [
+        "E19",
+        "E28",
+        "E29",
+        "F04",
+        "F05",
+        "F09",
+        "F10",
+        "F12",
+        "F16",
+        "F23",
+        "F27"
+      ],
+      "lost": [
+        "E09",
+        "E11",
+        "F25",
+        "F29"
+      ],
+      "both": [
+        "E07",
+        "E27",
+        "E31",
+        "F03",
+        "F07",
+        "F11",
+        "F26"
+      ],
+      "neither": 42
+    },
+    {
+      "before": "2m",
+      "after": "natural403",
+      "gained": [
+        "E05",
+        "E15",
+        "E28",
+        "E29",
+        "F05",
+        "F06",
+        "F12",
+        "F13",
+        "F19",
+        "F27"
+      ],
+      "lost": [
+        "E09",
+        "E11",
+        "E31",
+        "F03",
+        "F25",
+        "F26"
+      ],
+      "both": [
+        "E07",
+        "E27",
+        "F07",
+        "F11",
+        "F29"
+      ],
+      "neither": 43
+    },
+    {
+      "before": "published",
+      "after": "natural403",
+      "gained": [
+        "E05",
+        "E15",
+        "F06",
+        "F13",
+        "F19",
+        "F29"
+      ],
+      "lost": [
+        "E19",
+        "E31",
+        "F03",
+        "F04",
+        "F09",
+        "F10",
+        "F16",
+        "F23",
+        "F26"
+      ],
+      "both": [
+        "E07",
+        "E27",
+        "E28",
+        "E29",
+        "F05",
+        "F07",
+        "F11",
+        "F12",
+        "F27"
+      ],
+      "neither": 40
+    }
+  ]
+}

@@ -17,6 +17,8 @@
 
 ## 기록장
 
+[기록 앱 실험판](../demo/Daero-records-lab.zip?raw=true)에서는 통계와 그룹 표현의 위치를 학습한 모델로 새 한국어 요청을 입력하고, 조건을 바꾸고, 앱을 HTML로 저장할 수 있습니다. [처음 본 기록 요청 64개](../research/scale/local/README.md)에서 새 모델은 28개, 공개 Flow Transformer는 9개를 맞혔습니다. [모델 크기 실험](../research/scale/width/README.md)과 [삭제·실행 취소 뒤의 결과](../research/scale/editing/README.md)도 확인할 수 있습니다.
+
 [처음 보는 요청 실험](../research/unseen/README.md#한국어)에서는 코드와 채점기를 먼저 고정했습니다. 조건부 기록, 그룹별 분석, 자유 요청을 나눠 같은 질문으로 이전 버전과 비교했습니다. [데모 설계기](sdk.md#the-demo-planner) · [조건을 바꿀 수 있는 집계 예시](media/composition.png)
 
 [이전 글 입력 실험](../research/meaning/README.md#한국어)에서 기존 40개는 모두 통과했지만, 로컬 모델이 새로 쓴 질문 40개는 1개만 통과했습니다. 조건이 빠지거나 중간에 끊긴 질문도 모두 포함했습니다. 아래 [첫 음성 실험](../research/conversation/RESULTS.md#한국어) 당시에는 앞의 기존 40개도 처음 보는 문장이었습니다.
@@ -160,6 +162,8 @@
 **[새 요청 48개](../research/comparison/six/README.md)**에서 생성부터 첫 조작 확인까지 30초 안에 성공한 앱은 Daero program 41개, OpenUI Lang 40개, json-render와 A2UI Lit 각각 0개였습니다. 그 뒤에 개별 입력을 바꾸고 값이 유지되는지도 확인해 모두 맞을 때만 성공으로 셌습니다. [문항별 원문과 비교 도구](../demo/Daero-calculator-benchmark.zip?raw=true) · [재현](../research/comparison/six/REPRODUCE.md)
 
 명칭에 들어간 기호 때문에 제외된 OpenUI의 답 4개는 [허용 범위를 넓힌 추가 검사](../research/comparison/six/README.md#문법-검사에-따른-차이)에서 원문 그대로 통과했습니다. 이때 최종 통과는 **OpenUI 44개, Daero 42개**입니다. 네 답의 원래 조작 시간은 기록되지 않았습니다.
+
+추가로 [생성 시각으로 알 수 있는 조작 시간의 범위](../research/comparison/latency/README.md)와 [표시 명칭과 분리해 계산식 자체를 검산한 결과](../research/comparison/equivalence/README.md)를 공개했습니다.
 
 ### 이전 다섯 문항 실험
 

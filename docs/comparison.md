@@ -8,7 +8,7 @@
 
 **30초 안에 모든 조건을 만족한 앱**은 Daero program 41개, OpenUI Lang 40개, json-render와 A2UI Lit이 각각 0개였습니다. 같은 CPU의 Qwen3-4B 한 개로 형식마다 한 번씩 생성했습니다. 끝까지 기다리면 각각 42개, 40개, 26개, 28개가 통과했습니다. OpenUI와 차이가 작아 우위 판정을 보류했습니다. 명칭 안의 일부 기호 때문에 거절된 OpenUI 원문 4개는 추가 검사에서 모두 통과했습니다. 따라서 이 조건에서 최종 통과는 OpenUI 44개, Daero 42개입니다. 4건의 원래 조작 시간은 알 수 없습니다. 네 형식 모두 1초 내 성공은 없었습니다.
 
-[전체 표](../research/comparison/six/TABLES.md) · [판정과 반례](../research/comparison/six/README.md) · [재현 명령](../research/comparison/six/REPRODUCE.md) · [세 입력 후속 연구](../research/comparison/transfer/README.md)
+[전체 표](../research/comparison/six/TABLES.md) · [판정과 반례](../research/comparison/six/README.md) · [누락된 조작 시각의 영향](../research/comparison/latency/README.md) · [재현 명령](../research/comparison/six/REPRODUCE.md) · [세 입력 후속 연구](../research/comparison/transfer/README.md)
 
 ## 이전 실험이 측정한 것
 

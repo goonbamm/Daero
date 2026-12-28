@@ -138,6 +138,13 @@ A first edit counted only if the app also passed the label, input order, initial
 | A2UI · Lit | 0/48 | 0/48 | 20/48 | 28/48 | 59.34 s | 83.24 s |
 | Daero outline | 7/48 | 37/48 | 37/48 | 37/48 | 11.98 s | 16.28 s |
 
+<details>
+<summary>Show passing calculators over the first 100 seconds</summary>
+
+![41 Daero and 40 OpenUI calculators passed by 30 seconds. The first json-render and A2UI passes came later.](docs/media/daero-first-edit-en.svg)
+
+</details>
+
 **Daero program met the prespecified criteria against json-render and A2UI Lit** on this task. The one-case lead over OpenUI Lang was inconclusive. Daero outline was secondary. These findings apply to the tested calculator prompts and integrations.
 
 **The label filter matters.** All four rejected OpenUI replies passed unchanged when unit symbols and question marks were allowed in display labels. This [post hoc replay](research/comparison/six/README.md#문법-검사에-따른-차이) gives **44/48 final passes for OpenUI and 42/48 for Daero program**. Those four replies lack original edit times, so the 30-second counts stay as recorded.
@@ -173,9 +180,13 @@ The checks cover requested input order, matching fields by label, and behavior a
 
 **Try the [Records lab](demo/Daero-records-lab.zip?raw=true).** Unzip it and open the HTML file. Change the reading-time cutoff from 20 to 25 minutes, then try your own Korean request. The model runs locally and can export a standalone app. Switch to **Compare trials** to inspect the original programs, including failures.
 
-On 64 fresh Korean recording requests, the [position model](research/scale/local/README.md#english) passed **28/64** versus **9/64** for the released 228K Flow Transformer. It learned where a request signals a statistic or grouping, and uses a fixed record grammar. Its warm median from text to a program or decline was **0.87 ms** versus **2.99 ms**. It still made 18 wrong apps, declined 18 supported goals and produced apps for four of 16 unsupported requests. This specialist is experimental. The [browser timings](research/scale/local/INTERACTION.md) cover four working demos. The calculator comparison above uses a different model and task.
+On 64 fresh Korean recording requests, the [position model](research/scale/local/README.md#english) passed **28/64** versus **9/64** for the released 228K Flow Transformer. It learned where a request signals a statistic or grouping, and uses a fixed record grammar. Its warm median from text to a program or decline was **0.866 ms** versus **2.995 ms**. It still made 18 wrong apps, declined 18 supported goals and produced apps for four of 16 unsupported requests. This specialist is experimental. The [browser timings](research/scale/local/INTERACTION.md) cover four working demos. The calculator comparison above uses a different model and task.
+
+A [post hoc check for training overlap](research/scale/novelty/README.md#english) found 24 tasks spanning six structures with no matches on any of five criteria. Flow passed four tasks and the specialist passed 11. Ten of its 11 passes involved a maximum and an inclusive cutoff.
 
 [All 80 cases](research/scale/local/TABLES.md) · [Reproduce](research/scale/local/REPRODUCE.md) · [Sentence classification](research/scale/factors/README.md#english) · [Flow graph selection](research/scale/projection/README.md#english)
+
+In a [separate 64-goal width study](research/scale/width/README.md#english), 228K and 2M Transformers trained on the same 300,000 rows passed 5 and 11 requests. The released Flow model, trained differently, passed 18.
 
 [**Flow research** · 228,428 parameters, blind results and offline demo](research/flow/README.md#english) · [Wiring](research/wiring/README.md#english) · [Graph](research/decomposition/README.md#english) · [Transformer](research/transformer/README.md) · [GRU](research/tiny/README.md)
 

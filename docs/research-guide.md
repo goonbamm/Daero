@@ -17,6 +17,8 @@ Follow a question from its first words to a working app. Each study specifies it
 
 ## Record books
 
+The [offline Records lab](../demo/Daero-records-lab.zip?raw=true) lets you try a new Korean request, change a filter and save an independent HTML app. It uses a local classifier trained to find statistics and grouping cues. In a [separate 64-goal study](../research/scale/local/README.md#english) it passed 28 requests versus 9 for the released Flow Transformer. See [model size and training](../research/scale/width/README.md#english) and [what happens after deleting or undoing an entry](../research/scale/editing/README.md#english).
+
 The [first-exposure study](../research/unseen/README.md) compares each frozen offline build with the same baseline. It separates Korean record questions, grouped analysis and open-ended local goals. See [the demo planner](sdk.md#the-demo-planner) and [an example with editable filters](media/composition.png).
 
 The [earlier text study](../research/meaning/README.md) tested 40 new wordings from a local model. All 40 previously inspected questions passed on replay, but only one new question passed. Some generated questions dropped a necessary condition or ended early. None were excluded. In the [original speech study](../research/conversation/RESULTS.md) below, those 40 replay questions were still new.
@@ -158,6 +160,8 @@ Daero infers a text field for the cafe, a numeric field for each wait, an action
 **[48 new requests](../research/comparison/six/README.md#english).** In a warm CPU test, Daero program passed 41/48 by 30 seconds, OpenUI Lang 40/48, json-render and A2UI Lit each 0/48. The clock includes generating the answer and verifying a first edit. Later checks must pass too. [Explore the raw replies offline](../demo/Daero-calculator-benchmark.zip?raw=true) or [reproduce the experiment](../research/comparison/six/REPRODUCE.md).
 
 The character filter excluded four OpenUI answers that passed unchanged in a separate [label check](../research/comparison/six/README.md#문법-검사에-따른-차이). That brings OpenUI to **44 final passes** against Daero's **42**. Those four answers lack original edit times.
+
+The [timing analysis](../research/comparison/latency/README.md#english) bounds the missing observations using generation times. The [formula analysis](../research/comparison/equivalence/README.md#english) checks arithmetic independently of the displayed labels.
 
 ### Earlier five-prompt pilot
 

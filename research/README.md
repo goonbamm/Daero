@@ -4,7 +4,7 @@ The [48-goal benchmark](comparison/six/README.md#english) measures the first cor
 
 The [Records lab](../demo/Daero-records-lab.zip?raw=true) builds small apps from Korean text offline. [Flow graph selection](scale/projection/README.md#english), [sentence classification](scale/factors/README.md#english) and [learning where statistics are requested](scale/local/README.md#english) use separate, independently authored trials. See [all final outcomes](scale/local/TABLES.md) and the separate [time to first interaction](scale/local/INTERACTION.md).
 
-Run `python3 research/verify_benchmarks.py` at the root of this research branch with Python 3.12 and Node 24 to check the local archives. Use `--only comparison` for calculators or `--only records` for the three recording trials. Verification requires no training, model downloads or GPU time.
+Run `python3 research/verify_benchmarks.py` at the root of this research branch with Python 3.12 and Node 24 to verify the local archives. Use `--only comparison` for calculators, `--only records` for graph selection, classifiers, [training overlap](scale/novelty/README.md#english) and [editing](scale/editing/README.md#english), or `--only scale` for these records plus the [width study](scale/width/README.md#english), 228K CPU training logs and GPU evidence. No model downloads, training, accounts or GPU time are required.
 
 The [first-exposure study](unseen/README.md) compares frozen demo builds on independently authored Korean goals, including behavior after editing, latency and failed attempts.
 

@@ -138,6 +138,13 @@ Daero는 기록장, 계산기, 목표 추적기 같은 작은 앱을 연구하�
 | A2UI · Lit | 0/48 | 0/48 | 20/48 | 28/48 | 59.34초 | 83.24초 |
 | Daero outline | 7/48 | 37/48 | 37/48 | 37/48 | 11.98초 | 16.28초 |
 
+<details>
+<summary>0~100초에 걸쳐 실제로 조작할 수 있었던 계산 앱 수 보기</summary>
+
+![30초까지 Daero 41개와 OpenUI 40개가 통과했고 json-render와 A2UI는 30초 이후에 처음 통과했다.](docs/media/daero-first-edit-ko.svg)
+
+</details>
+
 이번 조건에서 **Daero program은 json-render와 A2UI Lit을 상대로 사전 기준을 충족**했습니다. OpenUI Lang과의 차이는 한 건으로 판단을 보류했습니다. outline은 보조 비교입니다. 결과는 이 계산 과제와 실행기 연결 방식에 한정됩니다.
 
 **명칭에 쓴 기호가 결과를 바꿨습니다.** 고정 검사기가 거절한 OpenUI 원문 4개도 표시 명칭에 단위 기호와 물음표를 허용하자 전부 통과했습니다. [이 사후 검사](research/comparison/six/README.md#문법-검사에-따른-차이)에서 최종 통과는 **OpenUI 44/48, Daero program 42/48**입니다. 원래 거절된 답에는 조작 시간 기록이 없어 30초 통과 수는 다시 매기지 않았습니다.
@@ -175,9 +182,13 @@ Qwen 없이 공개 Flow와 한국어 표현을 보강한 Flow 228K를 직접 사
 
 **[기록 앱 데모](demo/Daero-records-lab.zip?raw=true)**를 풀고 HTML을 여세요. 처음 나오는 독서 기록에서 기준을 20분에서 25분으로 올리면 민서와 지호의 평균 시간이 달라집니다. 직접 한국어로 목적을 적고 앱을 HTML로 저장할 수 있습니다. **시험 결과 비교** 탭에서는 오답을 포함한 첫 실행 기록을 확인할 수 있습니다.
 
-새로운 한국어 기록 요청 64개에서 [통계 표현의 위치를 학습한 모델](research/scale/local/README.md)은 **28개**, 공개 228K Flow Transformer는 **9개**를 통과했습니다. 두 모델이 예열된 상태에서 문장을 읽고 프로그램을 만들거나 거절하기까지 중앙값은 각각 **0.87ms와 2.99ms**입니다. 새 모델은 틀린 앱 18개를 만들고 지원하는 요청 18개를 거절했습니다. 외부 연동이 필요한 16개 중 4개에도 앱을 내놨습니다. 기록 전용 문법을 쓰는 연구용 모델입니다. [화면 조작 시간](research/scale/local/INTERACTION.md)은 동작을 확인한 예시 4개에서 따로 쟀습니다. 앞의 계산 앱 비교는 별도 과제와 모델을 사용합니다.
+새로운 한국어 기록 요청 64개에서 [통계 표현의 위치를 학습한 모델](research/scale/local/README.md)은 **28개**, 공개 228K Flow Transformer는 **9개**를 통과했습니다. 두 모델이 예열된 상태에서 문장을 읽고 프로그램을 만들거나 거절하기까지 중앙값은 각각 **0.866ms와 2.995ms**입니다. 새 모델은 틀린 앱 18개를 만들고 지원하는 요청 18개를 거절했습니다. 외부 연동이 필요한 16개 중 4개에도 앱을 내놨습니다. 기록 전용 문법을 쓰는 연구용 모델입니다. [화면 조작 시간](research/scale/local/INTERACTION.md)은 동작을 확인한 예시 4개에서 따로 쟀습니다. 앞의 계산 앱 비교는 별도 과제와 모델을 사용합니다.
+
+[학습 자료와 구조를 대조한 사후 분석](research/scale/novelty/README.md)에서 다섯 기준 모두 겹치지 않은 24문항은 공개 Flow가 4개, 새 모델이 11개를 맞혔습니다. 24문항에 들어 있는 구조는 6가지입니다. 새 모델이 맞힌 11개 중 10개는 ‘이상’ 조건과 최댓값을 함께 요청했습니다.
 
 [80개 전체 판정](research/scale/local/TABLES.md) · [재현](research/scale/local/REPRODUCE.md) · [문장 분류](research/scale/factors/README.md) · [Flow 그래프 선택](research/scale/projection/README.md)
+
+[별도 64문항에서 모델 크기를 비교](research/scale/width/README.md)했습니다. 같은 30만 행을 학습한 228K와 2M Transformer는 각각 5개와 11개를 맞혔습니다. 학습 방식이 다른 공개 Flow는 18개를 맞혔습니다.
 
 [**Flow 실험** · 228,428개 파라미터, 블라인드 결과와 오프라인 데모](research/flow/README.md) · [Wiring](research/wiring/README.md) · [분해 모델](research/decomposition/README.md) · [이전 Transformer](research/transformer/README.md#한국어) · [GRU](research/tiny/README.md#한국어)
 
