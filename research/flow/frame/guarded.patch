@@ -1,0 +1,59 @@
+--- a/public/app.js
++++ b/public/app.js
+@@ -199,6 +199,7 @@
+   )
+ }
+ $('#code').onclick = () => {
++  flushPreview()
+   const shown = current
+   const pre = el('pre', null, JSON.stringify(shown, null, 2))
+   const format = button('code', '짧은 형식 보기', () => {
+@@ -315,7 +316,16 @@
+   $('#message').textContent = text
+   $('#message').hidden = !text
+ }
++let pendingPreview = null
++function flushPreview() {
++  if (pendingPreview === null) return
++  cancelAnimationFrame(pendingPreview)
++  pendingPreview = null
++  if (!speech && !request) update()
++}
+ function stop() {
++  if (pendingPreview !== null) cancelAnimationFrame(pendingPreview)
++  pendingPreview = null
+   request?.abort()
+   if (request) {
+     clearInterval(request.progress)
+@@ -622,7 +632,14 @@
+ input.oninput = () => {
+   if (speech || request) session.cancel()
+   stop()
+-  update()
++  // Paint only the latest typed revision in a frame. A submit or any
++  // superseding operation calls stop() and renders its own result.
++  draft = true
++  const text = input.value
++  pendingPreview = requestAnimationFrame(() => {
++    pendingPreview = null
++    if (text === input.value && !speech && !request) update()
++  })
+ }
+ $('#prompt').onsubmit = (e) => {
+   e.preventDefault()
+@@ -692,6 +709,7 @@
+ }
+ 
+ $('#mic').onclick = () => {
++  flushPreview()
+   if (speech) {
+     speech.stop()
+     return
+@@ -1379,6 +1397,7 @@
+ // the running app or record a history item before Apply.
+ $('#edit-rule').onclick = () => editRule()
+ function editRule(recovered) {
++  flushPreview()
+   if (speech || request) restore()
+   const program = current.find((s) => s.type === 'program')
+   const example = [
