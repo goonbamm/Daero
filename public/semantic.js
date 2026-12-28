@@ -152,6 +152,9 @@ function design(steps, caption) {
     outline,
     caption,
     isolated: true,
+    // Only a query revision may reuse this identity. An independent request
+    // for an identical schema must start with its own empty data.
+    ownerToken: Object.freeze({}),
     features: Object.freeze([
       'learned:composition',
       ...steps.slice(1).map((s) => 'op:' + s.split(' ')[0]),
@@ -193,7 +196,7 @@ function scopeSteps(steps, where) {
 
 /** Copy names, predict column roles and bind operations before the VM
  * compiler checks types, capabilities, references and resource limits. */
-export function composeGoal(text) {
+export function composeGoal(text, priorOutline) {
   if (
     typeof text !== 'string' ||
     text.length > 256 ||
@@ -227,7 +230,19 @@ export function composeGoal(text) {
   if (by.length) {
     const summary = summarize(by, slots)
     const steps = summary && scopeSteps(summary, scoped.where)
-    if (steps) return design(steps, by.join(' · ') + '별 집계')
+    if (steps) {
+      // Carry a previously validated calendar scope into the aggregate.
+      // Recompile everything, including dates and any name collisions.
+      const previous = priorOutline?.split(' | ') ?? []
+      const period = previous.find((s) => s.startsWith('during '))
+      if (period && scoped.where.length) {
+        const date = period.split(' ')[1] + '@'
+        if (!previous[0].split(' ').includes(date)) return null
+        steps[0] += ' ' + date
+        steps.push(period, ...previous.filter((s) => s.startsWith('note ')))
+      }
+      return design(steps, by.join(' · ') + '별 집계')
+    }
     if (scoped.where.length) return null
     if (tags.includes('signed') && /재고|입출고|입고|출고/.test(compact)) {
       const keys = by.join(' ')

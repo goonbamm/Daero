@@ -138,3 +138,25 @@ test('a direct threshold result must not become a query on saved observations', 
     }
   }
 })
+
+test('the same editable date range applies with a category and grouping', () => {
+  const { vm, enter, table } = live('이번 달 주문 상태가 완료인 건만 지역별로 매출 합계 보여줘')
+  for (const [날짜, 주문_상태, 매출] of [
+    ['2027-01-31', '완료', 5],
+    ['2027-02-01', '완료', 8],
+    ['2027-02-10', '예정', 10],
+  ])
+    assert.ok(enter({ 날짜, 주문_상태, 매출, 지역: '산청' }))
+  vm.set('기준일', '2027-02-28')
+  assert.deepEqual(table(), [['산청', 8]])
+  vm.set('기준일', '2027-01-01')
+  assert.deepEqual(table(), [['산청', 5]])
+})
+
+test('updates to an existing counter keep their original planner', () => {
+  const previous = planner.planner('카운터')
+  for (const plan of [planner.interimPlanner, planner.planner]) {
+    const next = plan('지역별로 방문 횟수 추가', previous)
+    assert.equal(next[0].type, 'counter')
+  }
+})

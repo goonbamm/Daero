@@ -480,11 +480,12 @@ export function createRenderer(surface, { language } = {}) {
   function ownerOf(items, turn) {
     const proposal = proposalFor(items)
     if (!proposal?.isolated) return 0
-    if (!owners.has(proposal)) {
+    const identity = proposal.ownerToken ?? proposal
+    if (!owners.has(identity)) {
       if (!turn || draftOwner?.turn !== turn.id) draftOwner = { turn: turn?.id, owner: ++serial }
-      owners.set(proposal, draftOwner.owner)
+      owners.set(identity, draftOwner.owner)
     }
-    return owners.get(proposal)
+    return owners.get(identity)
   }
   const scoped = (spec, owner) => (owner ? owner + ':' + identity(spec) : identity(spec))
   let activeTurn

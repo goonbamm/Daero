@@ -27,7 +27,10 @@ const compact = (s) => s?.replace(/[\s_]/g, '')
 function preferGroup(text, proposed, current) {
   if (!current) return true
   if (!groupSignal.test(text)) return false
-  if (proposed.features.includes('op:where')) return true
+  const filtered = proposed.features.includes('op:where')
+  const existing = current.outline?.split(' | ').slice(1) ?? []
+  if (existing.some((s) => s.startsWith('during ') && !proposed.outline.split(' | ').includes(s)))
+    return false
   // Preserve the richer goal planner's constraints, formulas, filters,
   // time handling and rankings. Do not drop a clause from a request.
   const simpleCount =
@@ -36,13 +39,15 @@ function preferGroup(text, proposed, current) {
     !current.outline?.includes(' | by ') &&
     !/당|비율|나눠서 계산|글자 수|단어 수/.test(text)
   if (
-    current.outline &&
-    !simpleCount &&
-    /(?:^| \| )(?:during|let|only|unique|combine|meanRatio|require|remain|roster|signed|cover|done|delta|[lg][te])\b/.test(
-      current.outline
+    (!simpleCount || filtered) &&
+    existing.some((s) =>
+      /^(?:let|only|unique|combine|meanRatio|require|remain|roster|signed|cover|done|delta|[lg][te])\b/.test(
+        s
+      )
     )
   )
     return false
+  if (filtered) return true
   if (current.features.includes('groupBy') || current.outline?.includes(' | by ')) {
     const keys = proposed.outline
       .split(' | ')[0]
@@ -140,15 +145,18 @@ export function createIntentPlanner(markdown = '') {
     const current = proposalFor(prior)
     if (
       prior &&
-      (base.aliases.length || prior.length !== 1 || (!current && prior[0].type !== 'counter'))
+      (base.aliases.length ||
+        prior.length !== 1 ||
+        (!current && (prior[0].type !== 'counter' || previous.some((v) => v.type === 'counter'))))
     )
       return prior
     if (previous.length && /추가해|바꿔|지워|변경해|대신/.test(text)) return prior
     // A direct calculation or predicate already has an input and an
     // immediate result. Its comparison is not a filter on stored rows.
     if (current?.features.includes('op:show')) return prior
-    const composed = composeGoal(text)
+    const composed = composeGoal(text, current?.outline)
     if (composed && preferGroup(text, composed, current)) return tag(composed)
+    if (current?.outline?.includes(' | during ')) return prior
     if (
       current &&
       !current.query &&
