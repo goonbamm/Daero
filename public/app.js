@@ -96,6 +96,7 @@ const ideas = [
   ],
   ['tracker', '상품 조회', '파란 제품 중 재고가 열 개 미만인 상품의 이름을 보고 싶어.'],
   ['notes', '비 오는 날', '비 오는 날에 내가 평균 몇 걸음이나 걸었을까?'],
+  ['rows', '유리 공예', '재질이 유리인 컵만 제작자별로 두께 평균이랑 무게 최댓값을 보고 싶어'],
   ['wave', '온실 습도', '온실별로 습도가 가장 일정한 곳을 찾고 싶어'],
   [
     'spark',
@@ -360,6 +361,8 @@ function paint(specs, start = performance.now(), measure = true) {
     $('#route').textContent = design.features.includes('quantity:whole')
       ? '묶음 수 계산 · 올림과 버림 확인'
       : '추정한 계산식 · 확인 필요'
+  if (design?.features.includes('learned:composition'))
+    $('#route').textContent = '기기에서 설계 · 계산 방식 확인'
   const records = design?.features.includes('learned:records')
   if (records) $('#route').textContent = '직접 입력하는 기록장 · 조건 확인'
   const interpretation = $('#interpretation')

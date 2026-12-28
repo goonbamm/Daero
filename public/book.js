@@ -1,8 +1,6 @@
-import { createRecordPlanner } from './notebooks.js'
+import { createIntentPlanner as createPlanner } from './intent-planner.js'
 import { encodeLine } from './lines.js'
 import { el, button } from './widgets.js'
-
-const createPlanner = (source) => createRecordPlanner(source, { infer: true })
 
 // A personal catalog is private to this tab. Changing the whole source is
 // atomic: a syntax error cannot replace the previous, working catalog.

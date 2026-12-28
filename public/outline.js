@@ -78,6 +78,7 @@ function parse(text) {
     shows = [],
     notes = []
   const metrics = [],
+    selection = [],
     filters = [],
     params = [],
     column = new Map()
@@ -159,6 +160,22 @@ function parse(text) {
         percent: Boolean(percent),
         average: op === 'meanRatio',
       })
+    } else if (op === 'where') {
+      // Typed, editable conditions on raw observations, before grouping.
+      const [, cmp, parameter, ...rest] = args
+      const initial = rest.join(' ')
+      const kind = column.get(key)?.kind
+      ensure(selection.length < 3 && !selection.some((s) => s.key === key))
+      ensure(['=', '<', '<=', '>', '>='].includes(cmp))
+      if (kind === 'num') ensure(decimal.test(initial) && Math.abs(Number(initial)) <= 1e12)
+      else ensure(kind === 'text' && cmp === '=' && /^[\p{L}\p{N} ]{1,40}$/u.test(initial))
+      selection.push({
+        key,
+        kind,
+        parameter: fresh(parameter),
+        cmp: cmp === '=' ? '==' : cmp,
+        initial,
+      })
     } else if (op === 'only') {
       ensure(
         args.length > 0 &&
@@ -226,6 +243,7 @@ function parse(text) {
   } = Object.fromEntries(flags)
   // Selection is a read operation. Keep it independent of deduplication,
   // writes, and constraints on the eventual grouped result.
+  if (selection.length) ensure(by.length && !signed && !roster && !done && !remain)
   if (only.length || during) ensure(!signed && !roster && !done && !remain)
   // An optional observation timestamp may be blank. It cannot introduce
   // an ambiguous empty key, or be compared as a calendar value.
@@ -326,6 +344,7 @@ function parse(text) {
     desc: order?.desc,
     only,
     during,
+    selection,
     filters,
     remain,
   }
@@ -488,6 +507,13 @@ function lower(p, title) {
     return ['min', 'max'].includes(m.op) ? 'len(' + rows + ')?' + result + ':"—"' : result
   }
   const where = only.map(cell)
+  if (p.selection.length) {
+    emit('section 집계 조건')
+    for (const { kind, key, parameter, cmp, initial } of p.selection) {
+      emit(kind + ' ' + parameter + ' = ' + (kind === 'text' ? literal(initial) : initial))
+      where.push(cell(key) + cmp + (kind === 'text' ? 'trim(' + parameter + ')' : parameter))
+    }
+  }
   if (during) {
     const { period, day, reference } = during
     // Ordinal day 1 is a Monday. The reference is a separate control

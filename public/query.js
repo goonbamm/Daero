@@ -136,6 +136,17 @@ export function describeQuery(design) {
     const [op, ...args] = step.split(' ')
     const label = args.join(' · ').replaceAll('_', ' ')
     if (op === 'note') descriptions.push(step.slice(5))
+    if (op === 'where') {
+      const [field, cmp, , ...value] = args
+      descriptions.push(
+        field.replaceAll('_', ' ') +
+          ' ' +
+          cmp +
+          ' ' +
+          value.join(' ') +
+          ' 조건을 만족한 기록만 집계해요. 조건은 나중에 바꿀 수 있어요.'
+      )
+    }
     if (op === 'by') descriptions.push('묶는 기준은 ' + label + '입니다.')
     if (step === ratio) {
       descriptions.push(
