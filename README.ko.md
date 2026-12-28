@@ -24,11 +24,17 @@
 
 브라우저에서 작은 모델과 규칙으로 필요한 항목과 연산을 추론합니다. [컴파일러](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/docs/outline.md)가 이 설계를 [실행 프로그램](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/docs/program.md)으로 바꾸고, 화면에 입력란과 버튼이 나타납니다. 프로그램은 자체 데이터를 바꿀 수 있지만 임의의 자바스크립트를 실행하거나 기기에서 개인 기록을 가져올 수 없습니다. 추정한 조건과 계산식이 맞는지 확인하세요.
 
+**더 보기 → 유리 공예**에서 “재질이 유리인 컵만 제작자별로 두께 평균이랑 무게 최댓값을 보고 싶어”를 골라 보세요. Daero가 문장에서 입력 항목을 찾아 조건과 두 계산식을 연결합니다. 재질을 바꾸면 원본은 그대로 두고 집계표를 다시 계산합니다. [실제 생성 화면](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/feat/daero-0.7/docs/media/composition.png)
+
 마이크를 사용하면 브라우저가 외부 음성 인식 서비스로 음성을 보낼 수 있습니다. [기기 내 음성 인식](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/examples/voice/README.md#한국어-저지연-실험) · [추가 모델 설정](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/docs/model.md) · [데이터 처리](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/SECURITY.md)
 
 ## 지금 어디까지 되나요?
 
-[최근 기록장 실험](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/research/meaning/README.md#한국어)에서 개발에 사용한 질문은 **40개 모두**, 로컬 모델이 새로 쓴 질문은 **40개 중 1개**가 통과했습니다. 불완전한 질문도 모두 포함했습니다. 새 질문을 입력한 뒤 두 번째 화면 갱신까지 걸린 시간의 중앙값은 **27ms**였습니다. 잘못된 앱이 표시된 경우도 이 시간에 포함됩니다.
+**새 질문으로 검증한 결과** · 코드를 고정한 뒤 독립적인 AI 작성자가 만든 72문항을 같은 조건에서 비교했습니다. 조건부 기록은 **0/40 → 11/40**, 그룹별 분석은 **0/20 → 1/20**이었습니다. 종류를 정하지 않은 자유 요청은 두 버전 모두 **0/12**였습니다. 예를 들어 의뢰처와 수정 횟수에 따른 평균 작업비는 계산했지만, 말로 설명한 임의의 앱을 만드는 수준에는 이르지 못했습니다.
+
+글 입력 후 두 번째 화면 갱신까지의 중앙값은 기록 **29.4 → 29.6ms**, 그룹별 분석 **28.4 → 28.8ms**였습니다. 오답도 포함했습니다. p95는 각각 10.4ms, 5.8ms 늘었습니다. [성공·실패 사례와 전체 측정 기록](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/research/unseen/README.md#한국어) · [외주 작업비 앱 내려받기](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/feat/daero-0.7/research/unseen/Daero-k19.zip)
+
+[이전 기록장 실험](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/research/meaning/README.md#한국어)에서 개발에 사용한 질문은 **40개 모두**, 로컬 모델이 새로 쓴 질문은 **40개 중 1개**가 통과했습니다. 불완전한 질문도 모두 포함했습니다. 새 질문을 입력한 뒤 두 번째 화면 갱신까지 걸린 시간의 중앙값은 **27ms**였습니다. 잘못된 앱이 표시된 경우도 이 시간에 포함됩니다.
 
 [별도의 합성 음성 실험](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/research/conversation/RESULTS.md#한국어)에서는 말이 끝난 뒤 250ms 안에 앱을 제대로 쓸 수 있는지 확인했습니다. 음성 인식 초안을 활용하면 **40개 중 6개**, 기본 인식으로는 **40개 중 2개**가 통과했습니다. [전체 시도 재생하기](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/feat/daero-0.7/demo/Daero-records.zip)
 
@@ -84,10 +90,10 @@ npm install "github:goonbamm/realtime-genapp#feat/daero-0.7"
 
 ```js
 import { mount } from 'realtime-genapp/browser'
-import { createRecordPlanner } from 'realtime-genapp/records'
+import { createIntentPlanner } from 'realtime-genapp/intent'
 import 'realtime-genapp/widgets.css'
 
-const planner = createRecordPlanner('', { infer: true })
+const planner = createIntentPlanner()
 const app = mount(document.querySelector('#app'), { ...planner, language: 'ko' })
 const goal = '비 오는 날에 내가 평균 몇 걸음이나 걸었을까?'
 app.session.begin().commit(goal)

@@ -24,11 +24,17 @@ Try **여행비 정산** to split trip expenses, or **예시 듣기** to hear sy
 
 Small browser models and rules infer fields and operations. A [compiler](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/docs/outline.md) turns the proposed design into a [bounded program](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/docs/program.md). The renderer supplies the controls. A program can update its own state, but cannot execute arbitrary JavaScript or fetch your personal data. Check suggested fields and calculations before relying on them.
 
+Try **더 보기 → 유리 공예**. The Korean request asks for mean thickness and maximum weight by maker, restricted to glass cups. Two local models identify the field names and their roles. The planner binds the filter, grouping and calculations into one program. Change the material to recompute the table while retaining all observations. [See the resulting app](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/feat/daero-0.7/docs/media/composition.png)
+
 Microphone audio may go to your browser’s speech provider. See [local speech recognition](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/examples/voice/README.md), [optional model setup](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/docs/model.md) and [data handling](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/SECURITY.md).
 
 ## What works so far
 
-In the [latest record book test](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/research/meaning/README.md), Daero passed **40/40** questions used during development and **1/40** new questions written by a local model. Some new questions were incomplete. All were counted. The median time from text input to the second browser frame was **27 ms**, including incorrect apps.
+**First exposure** · Independent AI authors wrote 72 Korean goals after the final code freeze. On the same requests, conditional records went from **0/40 to 11/40**, grouped analysis from **0/20 to 1/20** and open-ended goals stayed at **0/12**. Daero can infer the average fee for a specific client and revision limit. It still struggles with unfamiliar workflows.
+
+Median time from text input to the second animation frame went from **29.4 to 29.6 ms** for records and **28.4 to 28.8 ms** for groups, including failures. The corresponding p95 increased by 10.4 ms and 5.8 ms. [Examples, failed attempts and reproducible measurements](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/research/unseen/README.md) · [Download the generated fee app](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/feat/daero-0.7/research/unseen/Daero-k19.zip)
+
+In the [earlier record book test](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/research/meaning/README.md), Daero passed **40/40** questions used during development and **1/40** new questions written by a local model. Some new questions were incomplete. All were counted. The median time from text input to the second browser frame was **27 ms**, including incorrect apps.
 
 In a [separate synthetic speech test](https://github.com/goonbamm/realtime-genapp/blob/feat/daero-0.7/research/conversation/RESULTS.md), early drafts produced a working app within 250 ms of speech ending for **6/40** requests. Standard recognition succeeded on **2/40**. [Replay the attempts offline](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/feat/daero-0.7/demo/Daero-records.zip).
 
@@ -84,10 +90,10 @@ With a `<div id="app"></div>` on the page, use the same planner as the demo.
 
 ```js
 import { mount } from 'realtime-genapp/browser'
-import { createRecordPlanner } from 'realtime-genapp/records'
+import { createIntentPlanner } from 'realtime-genapp/intent'
 import 'realtime-genapp/widgets.css'
 
-const planner = createRecordPlanner('', { infer: true })
+const planner = createIntentPlanner()
 const app = mount(document.querySelector('#app'), { ...planner, language: 'en' })
 const goal = 'What is the average depth where coating is amber and diameter is greater than 8?'
 app.session.begin().commit(goal)
