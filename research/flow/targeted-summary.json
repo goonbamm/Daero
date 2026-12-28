@@ -1,0 +1,117 @@
+{
+  "browser": "156.0.8078.79",
+  "group": "targeted",
+  "repeats": 1,
+  "goals": 16,
+  "bytes": [
+    4017538,
+    4024212
+  ],
+  "html": [
+    "ced5cf2d9b766835153bb4da5143e82b061254ef5979a9c0c159abc08224c730",
+    "cdfa5ebe23e0101c6cc651c0f393de8a9c613db42dbd8b0ba11db70136025d62"
+  ],
+  "cssEqual": true,
+  "cssHash": "fcf670dca68a4ed60f2ffab43e83e63fa0fa625571ab513ef594e1455cc18b60",
+  "goalsHash": "9aa9bf512b799c2effc6972a5b605b7aa4d4f5c7bba35ffa44cecf3d04dc6c29",
+  "attempts": 32,
+  "screenshots": [],
+  "measures": [
+    {
+      "arm": "wiring",
+      "n": 16,
+      "load": {
+        "median": 360.312,
+        "p95": 741.761
+      },
+      "sync": {
+        "median": 17.7,
+        "p95": 69.3
+      },
+      "ms": {
+        "median": 33.3,
+        "p95": 92.3
+      },
+      "declinedFirst": [],
+      "wiringFirst": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "flowFirst": [],
+      "otherFirst": [
+        "T08"
+      ],
+      "noSourceOrToolsFirst": [],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    },
+    {
+      "arm": "flow",
+      "n": 16,
+      "load": {
+        "median": 518.402,
+        "p95": 784.931
+      },
+      "sync": {
+        "median": 17.1,
+        "p95": 68.8
+      },
+      "ms": {
+        "median": 34.3,
+        "p95": 92.1
+      },
+      "declinedFirst": [],
+      "wiringFirst": [],
+      "flowFirst": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T15",
+        "T16"
+      ],
+      "otherFirst": [
+        "T06",
+        "T07",
+        "T08",
+        "T14"
+      ],
+      "noSourceOrToolsFirst": [],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    }
+  ],
+  "deltas": [
+    {
+      "reference": "wiring",
+      "compared": "flow",
+      "medianMs": 1,
+      "p95Ms": -0.2,
+      "medianPairedMs": 0.2,
+      "medianLoadPct": 43.876
+    }
+  ],
+  "openTimingPassed": null,
+  "changedOnRepeat": []
+}

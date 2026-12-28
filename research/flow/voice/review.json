@@ -1,0 +1,306 @@
+[
+  {
+    "code": "0288d27f33",
+    "id": "S13",
+    "kind": "input",
+    "target": "이름",
+    "initial": {
+      "source": "app 동네 공구함 에서 공구 를 빌려주\ntext 이름 = \"\"\ntext 물건 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && trim(물건)!=\"\" => entries = append(entries,[trim(이름),trim(물건)]); 이름 = \"\"; 물건 = \"\"\nshow 남은 건수 = len(entries)\nlist 누르면 완료 = entries => entries = remove(entries,i)",
+      "tools": null
+    },
+    "changed": {
+      "screen": "동네 공구함 에서 공구 를 빌려주\n실행 취소\n초기화\n이름\n물건\n추가\n남은 건수\n0\n누르면 완료\n\n아직 항목이 없어요.",
+      "fields": [
+        [
+          "이름",
+          "text",
+          "해솔"
+        ],
+        [
+          "물건",
+          "text",
+          ""
+        ]
+      ],
+      "buttons": [],
+      "undo": true,
+      "invalid": false
+    },
+    "final": {
+      "source": "app 동네 공구함 에서 공구 를 빌려주 는 이 를 맡았 어\ntext 이름 = \"\"\ntext 물건 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && trim(물건)!=\"\" => entries = append(entries,[trim(이름),trim(물건)]); 이름 = \"\"; 물건 = \"\"\nshow 남은 건수 = len(entries)\nlist 누르면 완료 = entries => entries = remove(entries,i)",
+      "tools": null,
+      "screen": "동네 공구함 에서 공구 를 빌려주 는 이 를 맡았 어\n실행 취소\n초기화\n이름\n물건\n추가\n남은 건수\n0\n누르면 완료\n\n아직 항목이 없어요.",
+      "fields": [
+        [
+          "이름",
+          "text",
+          "해솔"
+        ],
+        [
+          "물건",
+          "text",
+          ""
+        ]
+      ]
+    }
+  },
+  {
+    "code": "60e1e6db0a",
+    "id": "S02",
+    "kind": "input",
+    "target": "점수",
+    "initial": {
+      "source": "app 점수 · 하한 계산\nnum 점수 = 0\nnum 하한 = 0\nlet _v9 = max(점수,하한)\nlet _v13 = 점수*하한\nshow 하한 적용 = _v9\nshow 곱한 값 = _v13",
+      "tools": null
+    },
+    "changed": {
+      "screen": "점수 · 하한 계산\n실행 취소\n초기화\n점수\n하한\n하한 적용\n7\n곱한 값\n0",
+      "fields": [
+        [
+          "점수",
+          "number",
+          "7"
+        ],
+        [
+          "하한",
+          "number",
+          "0"
+        ]
+      ],
+      "buttons": [],
+      "undo": true,
+      "invalid": false
+    },
+    "final": {
+      "source": "app 점수 · 하한 계산\nnum 점수 = 0\nnum 하한 = 0\nlet _v9 = max(점수,하한)\nlet _v13 = 점수*하한\nshow 하한 적용 = _v9\nshow 곱한 값 = _v13",
+      "tools": null,
+      "screen": "점수 · 하한 계산\n실행 취소\n초기화\n점수\n하한\n하한 적용\n7\n곱한 값\n0",
+      "fields": [
+        [
+          "점수",
+          "number",
+          "7"
+        ],
+        [
+          "하한",
+          "number",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "code": "7a996a829b",
+    "id": "S03",
+    "kind": "input",
+    "target": "측정값",
+    "initial": {
+      "source": "app 이삿짐 을 싸 면서 상자 번호 라 들어간 물건을 적어두 고 물건 이름을…\nnum 측정값 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 => entries = append(entries,측정값)\nshow 최근 = len(samples)>0 ? samples[-1] : \"—\"\nshow 처음과 차이 = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow 최소 = len(samples)>0 ? min(samples) : \"—\"\nshow 최대 = len(samples)>0 ? max(samples) : \"—\"\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)",
+      "tools": null
+    },
+    "changed": {
+      "screen": "이삿짐 을 싸 면서 상자 번호 라 들어간 물건을 적어두 고 물건 이름을…\n실행 취소\n초기화\n측정값\n기록\n최근\n—\n처음과 차이\n—\n최소\n—\n최대\n—\n평균\n—\n변화\n\n아직 항목이 없어요.\n\n기록 · 눌러서 삭제\n\n아직 항목이 없어요.",
+      "fields": [
+        [
+          "측정값",
+          "number",
+          "7"
+        ]
+      ],
+      "buttons": [
+        "기록"
+      ],
+      "undo": true,
+      "invalid": false
+    },
+    "final": {
+      "source": "app 이삿짐 을 싸 면서 상자 번호 라 들어간 물건을 적어두 고 물건 이름을…\nnum 측정값 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 => entries = append(entries,측정값)\nshow 최근 = len(samples)>0 ? samples[-1] : \"—\"\nshow 처음과 차이 = len(samples)>1 ? round(samples[-1]-samples[0],8) : \"—\"\nshow 최소 = len(samples)>0 ? min(samples) : \"—\"\nshow 최대 = len(samples)>0 ? max(samples) : \"—\"\nshow 평균 = len(samples)>0 ? round(mean(samples),4) : \"—\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)",
+      "tools": null,
+      "screen": "이삿짐 을 싸 면서 상자 번호 라 들어간 물건을 적어두 고 물건 이름을…\n실행 취소\n초기화\n측정값\n기록\n최근\n—\n처음과 차이\n—\n최소\n—\n최대\n—\n평균\n—\n변화\n\n아직 항목이 없어요.\n\n기록 · 눌러서 삭제\n\n아직 항목이 없어요.",
+      "fields": [
+        [
+          "측정값",
+          "number",
+          "7"
+        ]
+      ]
+    }
+  },
+  {
+    "code": "7b5a3a1807",
+    "id": "R15",
+    "kind": "input",
+    "target": "식사비 원",
+    "initial": {
+      "source": "app 여행 가 서 쓸 돈을 식비 교통비 로 나눠\nsection 균등 분배 · 고정 비용은 한 번만 합산\nnum 식사비_원 = 25000\nnum 교통비_원 = 3000\nnum 인원 = 4\nlet _valid = 식사비_원>=0 && 교통비_원>=0 && 인원>0 && floor(인원)==인원 && (인원)>0\nshow 한 명당 금액 · 원 = _valid ? round((식사비_원+교통비_원)/(인원),8) : \"—\"\nalert !_valid => \"입력값과 계산 조건을 확인하세요\"",
+      "tools": null
+    },
+    "changed": {
+      "screen": "여행 가 서 쓸 돈을 식비 교통비 로 나눠\n실행 취소\n초기화\n균등 분배 · 고정 비용은 한 번만 합산\n식사비 원\n교통비 원예시\n인원예시\n한 명당 금액 · 원\n751.75",
+      "fields": [
+        [
+          "식사비 원",
+          "number",
+          "7"
+        ],
+        [
+          "교통비 원",
+          "number",
+          "3000"
+        ],
+        [
+          "인원",
+          "number",
+          "4"
+        ]
+      ],
+      "buttons": [],
+      "undo": true,
+      "invalid": false
+    },
+    "final": {
+      "source": "app 여행 갈 쓸 돈을 식비 교통비 로 나눠 났어\nsection 균등 분배 · 고정 비용은 한 번만 합산\nnum 식사비_원 = 25000\nnum 교통비_원 = 3000\nnum 인원 = 4\nlet _valid = 식사비_원>=0 && 교통비_원>=0 && 인원>0 && floor(인원)==인원 && (인원)>0\nshow 한 명당 금액 · 원 = _valid ? round((식사비_원+교통비_원)/(인원),8) : \"—\"\nalert !_valid => \"입력값과 계산 조건을 확인하세요\"",
+      "tools": null,
+      "screen": "여행 갈 쓸 돈을 식비 교통비 로 나눠 났어\n실행 취소\n초기화\n균등 분배 · 고정 비용은 한 번만 합산\n식사비 원예시\n교통비 원예시\n인원예시\n한 명당 금액 · 원\n751.75",
+      "fields": [
+        [
+          "식사비 원",
+          "number",
+          "7"
+        ],
+        [
+          "교통비 원",
+          "number",
+          "3000"
+        ],
+        [
+          "인원",
+          "number",
+          "4"
+        ]
+      ]
+    }
+  },
+  {
+    "code": "a8e18d2408",
+    "id": "R13",
+    "kind": "input",
+    "target": "대상",
+    "initial": {
+      "source": "app 강아지 사료\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+      "tools": null
+    },
+    "changed": {
+      "screen": "돌봄 기록\n실행 취소\n초기화\n\n현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\n\n대상\n날짜\n오늘\n담당자\n회차\n추가\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+      "fields": [
+        [
+          "대상",
+          "text",
+          "해솔"
+        ],
+        [
+          "날짜",
+          "date",
+          ""
+        ],
+        [
+          "담당자",
+          "text",
+          ""
+        ],
+        [
+          "회차",
+          "text",
+          ""
+        ]
+      ],
+      "buttons": [],
+      "undo": true,
+      "invalid": false
+    },
+    "final": {
+      "source": "app 강아지 사료 가 포장 크기만 하다 가격이 다른데 한 종류 로 만 여러 봉지…\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+      "tools": null,
+      "screen": "돌봄 기록\n실행 취소\n초기화\n\n현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\n\n대상\n날짜\n오늘\n담당자\n회차\n추가\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+      "fields": [
+        [
+          "대상",
+          "text",
+          "해솔"
+        ],
+        [
+          "날짜",
+          "date",
+          ""
+        ],
+        [
+          "담당자",
+          "text",
+          ""
+        ],
+        [
+          "회차",
+          "text",
+          ""
+        ]
+      ]
+    }
+  },
+  {
+    "code": "e3b308c021",
+    "id": "R05",
+    "kind": "input",
+    "target": "입력 크기 사진",
+    "initial": {
+      "source": "app 최댓값 · 크기 사진\nstate _rows = []\nstate _edit = -1\nsection 기록할 값\nnum 입력_크기_사진 = 0\ntext 입력_종이 = \"직사각형\"\nlet _filled = abs(입력_크기_사진)<=999999999&&len(trim(입력_종이))>0&&len(trim(입력_종이))<=80\nlet _new = [입력_크기_사진,trim(입력_종이)]\nbutton 기록 if _filled&&_edit<0&&len(_rows)<100 => _rows=append(_rows,_new)\nbutton 수정 저장 if _filled&&_edit>=0 => _rows=set(_rows,_edit,_new); _edit=-1\nbutton 수정 취소 if _edit>=0 => _edit=-1\nbutton 선택한 기록 삭제 if _edit>=0 => _rows=remove(_rows,_edit); _edit=-1\nalert len(_rows)>=100 => \"최대 100건입니다.\"\nsection 검색 조건\ntext 일치_종이 = \"직사각형\"\nlet _test0 = lower(trim(일치_종이))\nlet _found = filter(_rows,lower(it[1])==_test0)\nlet _numbers = map(_found,it[0])\nshow 최댓값 · 크기 사진 = len(_numbers)>0?max(_numbers):\"—\"\nsection 원본을 눌러 수정\nlist 전체 기록 = map(_rows,join(it,\" · \")) => _edit=i; 입력_크기_사진=_rows[i][0]; 입력_종이=_rows[i][1]",
+      "tools": null
+    },
+    "changed": {
+      "screen": "최댓값 · 크기 사진\n실행 취소\n초기화\n기록할 값\n입력 크기 사진\n입력 종이\n기록\n수정 저장\n수정 취소\n선택한 기록 삭제\n검색 조건\n일치 종이\n최댓값 · 크기 사진\n—\n원본을 눌러 수정\n전체 기록\n\n아직 항목이 없어요.",
+      "fields": [
+        [
+          "입력 크기 사진",
+          "number",
+          "7"
+        ],
+        [
+          "입력 종이",
+          "text",
+          "직사각형"
+        ],
+        [
+          "일치 종이",
+          "text",
+          "직사각형"
+        ]
+      ],
+      "buttons": [
+        "기록"
+      ],
+      "undo": true,
+      "invalid": false
+    },
+    "final": {
+      "source": "app 최댓값 · 크기 사진\nstate _rows = []\nstate _edit = -1\nsection 기록할 값\nnum 입력_크기_사진 = 0\ntext 입력_종이 = \"직사각형\"\nlet _filled = abs(입력_크기_사진)<=999999999&&len(trim(입력_종이))>0&&len(trim(입력_종이))<=80\nlet _new = [입력_크기_사진,trim(입력_종이)]\nbutton 기록 if _filled&&_edit<0&&len(_rows)<100 => _rows=append(_rows,_new)\nbutton 수정 저장 if _filled&&_edit>=0 => _rows=set(_rows,_edit,_new); _edit=-1\nbutton 수정 취소 if _edit>=0 => _edit=-1\nbutton 선택한 기록 삭제 if _edit>=0 => _rows=remove(_rows,_edit); _edit=-1\nalert len(_rows)>=100 => \"최대 100건입니다.\"\nsection 검색 조건\ntext 일치_종이 = \"직사각형\"\nlet _test0 = lower(trim(일치_종이))\nlet _found = filter(_rows,lower(it[1])==_test0)\nlet _numbers = map(_found,it[0])\nshow 최댓값 · 크기 사진 = len(_numbers)>0?max(_numbers):\"—\"\nsection 원본을 눌러 수정\nlist 전체 기록 = map(_rows,join(it,\" · \")) => _edit=i; 입력_크기_사진=_rows[i][0]; 입력_종이=_rows[i][1]",
+      "tools": null,
+      "screen": "최댓값 · 크기 사진\n실행 취소\n초기화\n기록할 값\n입력 크기 사진\n입력 종이\n기록\n수정 저장\n수정 취소\n선택한 기록 삭제\n검색 조건\n일치 종이\n최댓값 · 크기 사진\n—\n원본을 눌러 수정\n전체 기록\n\n아직 항목이 없어요.",
+      "fields": [
+        [
+          "입력 크기 사진",
+          "number",
+          "7"
+        ],
+        [
+          "입력 종이",
+          "text",
+          "직사각형"
+        ],
+        [
+          "일치 종이",
+          "text",
+          "직사각형"
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "wiring": {
+    "total": 32,
+    "errors": 0,
+    "appSeen": 27,
+    "action": 27,
+    "retained": 5,
+    "retained250": 5,
+    "interruptedOfRetained250": 1,
+    "correct": 0,
+    "direct": 0,
+    "medians": {
+      "asrFinalMs": {
+        "count": 32,
+        "ms": -2235.64
+      },
+      "finalMs": {
+        "count": 32,
+        "ms": -2231.3
+      },
+      "firstSurfaceMs": {
+        "count": 27,
+        "ms": -10027.33
+      },
+      "firstPaintMs": {
+        "count": 27,
+        "ms": -10010.23
+      },
+      "firstActionMs": {
+        "count": 27,
+        "ms": -10002.83
+      },
+      "actionConfirmedMs": {
+        "count": 27,
+        "ms": -9976.02
+      },
+      "retentionCheckMs": {
+        "count": 32,
+        "ms": -2189
+      }
+    },
+    "decisions": [
+      {
+        "code": "60e1e6db0a",
+        "id": "S02",
+        "pass": false,
+        "reason": "두 프로그램 모두 점수 7과 하한의 최댓값과 곱을 계산한다. 날짜별 출퇴근 시각이나 휴게 시간을 입력할 수 없어 야간 근무 시간과 휴게 시간 수정 후 합계를 구할 수 없다."
+      },
+      {
+        "code": "7a996a829b",
+        "id": "S03",
+        "pass": false,
+        "reason": "처음과 최종 화면 모두 측정값 7이 수치 통계의 입력값이다. 물건 이름과 상자 번호를 연결할 수 없어 ‘이불’ 검색과 여름 이불의 상자 이동이 모두 불가능하다."
+      },
+      {
+        "code": "e3b308c021",
+        "id": "R05",
+        "pass": false,
+        "reason": "두 프로그램 모두 입력한 크기 7을 종이 이름별 최댓값을 구하는 데 쓴다. 종이와 사진의 가로·세로를 각각 입력할 수 없어 종이 크기를 바꿔도 가로 배치와 세로 배치의 장수 차이를 비교하지 못한다."
+      },
+      {
+        "code": "0288d27f33",
+        "id": "S13",
+        "pass": false,
+        "reason": "처음과 최종 화면에서 이름 ‘해솔’은 유지됐지만 이름과 물건만 기록한다. 반납 기한과 기준일을 입력할 수 없어 드릴의 연체를 구분할 수 없고, 완료를 누르면 항목이 삭제돼 대여 가능 목록에 돌아오지 않는다."
+      },
+      {
+        "code": "7b5a3a1807",
+        "id": "R15",
+        "pass": false,
+        "reason": "두 프로그램 모두 식사비 7원을 교통비와 합쳐 인원수로 나눈다. 항목별 예산과 누적 지출을 따로 기록할 수 없어 식비 추가 지출 후 초과액 5,000원과 전체 잔액 13,000원을 표시할 수 없다."
+      }
+    ]
+  },
+  "flow": {
+    "total": 32,
+    "errors": 0,
+    "appSeen": 32,
+    "action": 32,
+    "retained": 1,
+    "retained250": 1,
+    "interruptedOfRetained250": 1,
+    "correct": 0,
+    "direct": 0,
+    "medians": {
+      "asrFinalMs": {
+        "count": 32,
+        "ms": -2235.64
+      },
+      "finalMs": {
+        "count": 32,
+        "ms": -2234.7
+      },
+      "firstSurfaceMs": {
+        "count": 32,
+        "ms": -10991.58
+      },
+      "firstPaintMs": {
+        "count": 32,
+        "ms": -10981.38
+      },
+      "firstActionMs": {
+        "count": 32,
+        "ms": -10980.28
+      },
+      "actionConfirmedMs": {
+        "count": 32,
+        "ms": -10951.08
+      },
+      "retentionCheckMs": {
+        "count": 32,
+        "ms": -2185.7
+      }
+    },
+    "decisions": [
+      {
+        "code": "a8e18d2408",
+        "id": "R13",
+        "pass": false,
+        "reason": "처음과 최종 화면 모두 ‘해솔’은 돌봄 대상이다. 사료 봉지별 중량과 가격, 필요한 양을 입력할 수 없어 6kg과 9kg에서 각각 가장 저렴한 포장과 봉지 수를 구할 수 없다."
+      }
+    ]
+  }
+}

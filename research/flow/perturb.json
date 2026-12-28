@@ -1,0 +1,69 @@
+[
+  {
+    "id": "T02",
+    "change": "상한 적용 결과 대신 원자료를 평균에 연결",
+    "observed": 22,
+    "changed": 27,
+    "altered": "app 수량 기록\nnum 수량 = 0\nstate 기록 = []\nnum 상한 = 25\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[수량])\nlet 대상 = 기록\nshow 평균 = (len(대상)?mean(map(대상,it[0])):0)\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)"
+  },
+  {
+    "id": "T11",
+    "change": "요일·장르 중 장르를 묶음 키에서 제거",
+    "observed": [
+      [
+        "토요일",
+        "소설",
+        2
+      ],
+      [
+        "토요일",
+        "시집",
+        1
+      ],
+      [
+        "일요일",
+        "소설",
+        1
+      ],
+      [
+        "일요일",
+        "시집",
+        3
+      ]
+    ],
+    "changed": [
+      [
+        "토요일",
+        "소설",
+        3
+      ],
+      [
+        "일요일",
+        "소설",
+        4
+      ]
+    ],
+    "altered": "app 수량 기록\ntext 이름 = \"\"\ntext 분류 = \"\"\nnum 수량 = 0\nstate 기록 = []\nbutton 추가 if (((len(기록)<256)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = append(기록,[trim(이름),trim(분류),수량])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],it[0][1],len(it)])\ntable 그룹별 결과 = [\"이름\",\"분류\",\"건수\"],결과\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)"
+  },
+  {
+    "id": "T13",
+    "change": "선두 판정에 평균 대신 합계를 연결",
+    "observed": [
+      [
+        "민지",
+        120
+      ],
+      [
+        "선우",
+        120
+      ]
+    ],
+    "changed": [
+      [
+        "민지",
+        240
+      ]
+    ],
+    "altered": "app 점수 기록\ntext 이름 = \"\"\nnum 점수 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),점수])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?sum(map(it,it[1])):0)])\ntable 그룹별 결과 = [\"이름\",\"평균\"],결과\nlet 최고 = (len(결과)?max(map(결과,it[1])):0)\ntable 공동 선두 포함 = [\"이름\",\"평균\"],filter(결과,(it[1]==최고))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)"
+  }
+]

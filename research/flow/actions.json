@@ -1,0 +1,1127 @@
+{
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "id": "T02",
+      "sample": "B",
+      "name": "flow",
+      "viewport": {
+        "width": 1280,
+        "height": 880
+      },
+      "change": "undo and re-enter",
+      "fields": [
+        "수량"
+      ],
+      "actions": 9,
+      "checkpoints": [
+        {
+          "stage": "first record",
+          "records": [
+            "16"
+          ],
+          "values": {
+            "평균": "16"
+          },
+          "tables": {},
+          "overflow": false
+        },
+        {
+          "stage": "initial",
+          "records": [
+            "16",
+            "25",
+            "40"
+          ],
+          "values": {
+            "평균": "22"
+          },
+          "tables": {},
+          "overflow": false
+        },
+        {
+          "stage": "undo",
+          "records": [
+            "16",
+            "25"
+          ],
+          "values": {
+            "평균": "20.5"
+          },
+          "tables": {},
+          "overflow": false
+        },
+        {
+          "stage": "changed",
+          "records": [
+            "16",
+            "25",
+            "19"
+          ],
+          "values": {
+            "평균": "20"
+          },
+          "tables": {},
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "route": "Flow Transformer · 결과 확인",
+      "sourceMatched": true,
+      "elapsedMs": 2593
+    },
+    {
+      "id": "T02",
+      "sample": "B",
+      "name": "flow",
+      "viewport": {
+        "width": 360,
+        "height": 820
+      },
+      "change": "undo and re-enter",
+      "fields": [
+        "수량"
+      ],
+      "actions": 9,
+      "checkpoints": [
+        {
+          "stage": "first record",
+          "records": [
+            "16"
+          ],
+          "values": {
+            "평균": "16"
+          },
+          "tables": {},
+          "overflow": false
+        },
+        {
+          "stage": "initial",
+          "records": [
+            "16",
+            "25",
+            "40"
+          ],
+          "values": {
+            "평균": "22"
+          },
+          "tables": {},
+          "overflow": false
+        },
+        {
+          "stage": "undo",
+          "records": [
+            "16",
+            "25"
+          ],
+          "values": {
+            "평균": "20.5"
+          },
+          "tables": {},
+          "overflow": false
+        },
+        {
+          "stage": "changed",
+          "records": [
+            "16",
+            "25",
+            "19"
+          ],
+          "values": {
+            "평균": "20"
+          },
+          "tables": {},
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "route": "Flow Transformer · 결과 확인",
+      "sourceMatched": true,
+      "elapsedMs": 1937
+    },
+    {
+      "id": "T06",
+      "sample": "B",
+      "name": "wiring",
+      "viewport": {
+        "width": 1280,
+        "height": 880
+      },
+      "change": "undo and re-enter",
+      "fields": [
+        "항목",
+        "단가",
+        "수량"
+      ],
+      "actions": 17,
+      "checkpoints": [
+        {
+          "stage": "first record",
+          "records": [
+            "가 · 4,000 · 3"
+          ],
+          "values": {
+            "최소": "12,000"
+          },
+          "tables": {
+            "선택한 기록": [
+              [
+                "항목",
+                "단가",
+                "수량",
+                "곱한 값"
+              ],
+              [
+                "가",
+                "4,000",
+                "3",
+                "12,000"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "initial",
+          "records": [
+            "가 · 4,000 · 3",
+            "나 · 6,500 · 2",
+            "다 · 3,000 · 5"
+          ],
+          "values": {
+            "최소": "12,000"
+          },
+          "tables": {
+            "선택한 기록": [
+              [
+                "항목",
+                "단가",
+                "수량",
+                "곱한 값"
+              ],
+              [
+                "가",
+                "4,000",
+                "3",
+                "12,000"
+              ],
+              [
+                "나",
+                "6,500",
+                "2",
+                "13,000"
+              ],
+              [
+                "다",
+                "3,000",
+                "5",
+                "15,000"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "undo",
+          "records": [
+            "가 · 4,000 · 3",
+            "나 · 6,500 · 2"
+          ],
+          "values": {
+            "최소": "12,000"
+          },
+          "tables": {
+            "선택한 기록": [
+              [
+                "항목",
+                "단가",
+                "수량",
+                "곱한 값"
+              ],
+              [
+                "가",
+                "4,000",
+                "3",
+                "12,000"
+              ],
+              [
+                "나",
+                "6,500",
+                "2",
+                "13,000"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "changed",
+          "records": [
+            "가 · 4,000 · 3",
+            "나 · 6,500 · 2",
+            "다 · 3,000 · 3"
+          ],
+          "values": {
+            "최소": "9,000"
+          },
+          "tables": {
+            "선택한 기록": [
+              [
+                "항목",
+                "단가",
+                "수량",
+                "곱한 값"
+              ],
+              [
+                "가",
+                "4,000",
+                "3",
+                "12,000"
+              ],
+              [
+                "나",
+                "6,500",
+                "2",
+                "13,000"
+              ],
+              [
+                "다",
+                "3,000",
+                "3",
+                "9,000"
+              ]
+            ]
+          },
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "route": "Wiring Transformer · 결과 확인",
+      "sourceMatched": true,
+      "elapsedMs": 1876
+    },
+    {
+      "id": "T06",
+      "sample": "B",
+      "name": "wiring",
+      "viewport": {
+        "width": 360,
+        "height": 820
+      },
+      "change": "undo and re-enter",
+      "fields": [
+        "항목",
+        "단가",
+        "수량"
+      ],
+      "actions": 17,
+      "checkpoints": [
+        {
+          "stage": "first record",
+          "records": [
+            "가 · 4,000 · 3"
+          ],
+          "values": {
+            "최소": "12,000"
+          },
+          "tables": {
+            "선택한 기록": [
+              [
+                "항목",
+                "단가",
+                "수량",
+                "곱한 값"
+              ],
+              [
+                "가",
+                "4,000",
+                "3",
+                "12,000"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "initial",
+          "records": [
+            "가 · 4,000 · 3",
+            "나 · 6,500 · 2",
+            "다 · 3,000 · 5"
+          ],
+          "values": {
+            "최소": "12,000"
+          },
+          "tables": {
+            "선택한 기록": [
+              [
+                "항목",
+                "단가",
+                "수량",
+                "곱한 값"
+              ],
+              [
+                "가",
+                "4,000",
+                "3",
+                "12,000"
+              ],
+              [
+                "나",
+                "6,500",
+                "2",
+                "13,000"
+              ],
+              [
+                "다",
+                "3,000",
+                "5",
+                "15,000"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "undo",
+          "records": [
+            "가 · 4,000 · 3",
+            "나 · 6,500 · 2"
+          ],
+          "values": {
+            "최소": "12,000"
+          },
+          "tables": {
+            "선택한 기록": [
+              [
+                "항목",
+                "단가",
+                "수량",
+                "곱한 값"
+              ],
+              [
+                "가",
+                "4,000",
+                "3",
+                "12,000"
+              ],
+              [
+                "나",
+                "6,500",
+                "2",
+                "13,000"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "changed",
+          "records": [
+            "가 · 4,000 · 3",
+            "나 · 6,500 · 2",
+            "다 · 3,000 · 3"
+          ],
+          "values": {
+            "최소": "9,000"
+          },
+          "tables": {
+            "선택한 기록": [
+              [
+                "항목",
+                "단가",
+                "수량",
+                "곱한 값"
+              ],
+              [
+                "가",
+                "4,000",
+                "3",
+                "12,000"
+              ],
+              [
+                "나",
+                "6,500",
+                "2",
+                "13,000"
+              ],
+              [
+                "다",
+                "3,000",
+                "3",
+                "9,000"
+              ]
+            ]
+          },
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "route": "Wiring Transformer · 결과 확인",
+      "sourceMatched": true,
+      "elapsedMs": 1848
+    },
+    {
+      "id": "T07",
+      "sample": "B",
+      "name": "flow",
+      "viewport": {
+        "width": 1280,
+        "height": 880
+      },
+      "change": "edit in place",
+      "fields": [
+        "입력_소요_시간"
+      ],
+      "actions": 13,
+      "checkpoints": [
+        {
+          "stage": "first record",
+          "records": [
+            "29"
+          ],
+          "values": {
+            "건수": "0"
+          },
+          "tables": {},
+          "overflow": false
+        },
+        {
+          "stage": "initial",
+          "records": [
+            "29",
+            "30",
+            "31",
+            "31",
+            "39"
+          ],
+          "values": {
+            "건수": "3"
+          },
+          "tables": {},
+          "overflow": false
+        },
+        {
+          "stage": "changed",
+          "records": [
+            "29",
+            "30",
+            "30",
+            "31",
+            "39"
+          ],
+          "values": {
+            "건수": "2"
+          },
+          "tables": {},
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "route": "직접 입력하는 기록장 · 조건 확인",
+      "sourceMatched": true,
+      "elapsedMs": 2176
+    },
+    {
+      "id": "T07",
+      "sample": "B",
+      "name": "flow",
+      "viewport": {
+        "width": 360,
+        "height": 820
+      },
+      "change": "edit in place",
+      "fields": [
+        "입력_소요_시간"
+      ],
+      "actions": 13,
+      "checkpoints": [
+        {
+          "stage": "first record",
+          "records": [
+            "29"
+          ],
+          "values": {
+            "건수": "0"
+          },
+          "tables": {},
+          "overflow": false
+        },
+        {
+          "stage": "initial",
+          "records": [
+            "29",
+            "30",
+            "31",
+            "31",
+            "39"
+          ],
+          "values": {
+            "건수": "3"
+          },
+          "tables": {},
+          "overflow": false
+        },
+        {
+          "stage": "changed",
+          "records": [
+            "29",
+            "30",
+            "30",
+            "31",
+            "39"
+          ],
+          "values": {
+            "건수": "2"
+          },
+          "tables": {},
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "route": "직접 입력하는 기록장 · 조건 확인",
+      "sourceMatched": true,
+      "elapsedMs": 3284
+    },
+    {
+      "id": "T11",
+      "sample": "A",
+      "name": "flow",
+      "viewport": {
+        "width": 1280,
+        "height": 880
+      },
+      "change": "append",
+      "fields": [
+        "이름",
+        "분류"
+      ],
+      "actions": 24,
+      "checkpoints": [
+        {
+          "stage": "first record",
+          "records": [
+            "토요일 · 소설 · 0"
+          ],
+          "values": {},
+          "tables": {
+            "그룹별 결과": [
+              [
+                "이름",
+                "분류",
+                "건수"
+              ],
+              [
+                "토요일",
+                "소설",
+                "1"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "initial",
+          "records": [
+            "토요일 · 소설 · 0",
+            "토요일 · 소설 · 0",
+            "토요일 · 시집 · 0",
+            "일요일 · 소설 · 0",
+            "일요일 · 시집 · 0",
+            "일요일 · 시집 · 0",
+            "일요일 · 시집 · 0"
+          ],
+          "values": {},
+          "tables": {
+            "그룹별 결과": [
+              [
+                "이름",
+                "분류",
+                "건수"
+              ],
+              [
+                "토요일",
+                "소설",
+                "2"
+              ],
+              [
+                "토요일",
+                "시집",
+                "1"
+              ],
+              [
+                "일요일",
+                "소설",
+                "1"
+              ],
+              [
+                "일요일",
+                "시집",
+                "3"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "changed",
+          "records": [
+            "토요일 · 소설 · 0",
+            "토요일 · 소설 · 0",
+            "토요일 · 시집 · 0",
+            "일요일 · 소설 · 0",
+            "일요일 · 시집 · 0",
+            "일요일 · 시집 · 0",
+            "일요일 · 시집 · 0",
+            "일요일 · 소설 · 0"
+          ],
+          "values": {},
+          "tables": {
+            "그룹별 결과": [
+              [
+                "이름",
+                "분류",
+                "건수"
+              ],
+              [
+                "토요일",
+                "소설",
+                "2"
+              ],
+              [
+                "토요일",
+                "시집",
+                "1"
+              ],
+              [
+                "일요일",
+                "소설",
+                "2"
+              ],
+              [
+                "일요일",
+                "시집",
+                "3"
+              ]
+            ]
+          },
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "route": "Flow Transformer · 결과 확인",
+      "sourceMatched": true,
+      "elapsedMs": 2641
+    },
+    {
+      "id": "T11",
+      "sample": "A",
+      "name": "flow",
+      "viewport": {
+        "width": 360,
+        "height": 820
+      },
+      "change": "append",
+      "fields": [
+        "이름",
+        "분류"
+      ],
+      "actions": 24,
+      "checkpoints": [
+        {
+          "stage": "first record",
+          "records": [
+            "토요일 · 소설 · 0"
+          ],
+          "values": {},
+          "tables": {
+            "그룹별 결과": [
+              [
+                "이름",
+                "분류",
+                "건수"
+              ],
+              [
+                "토요일",
+                "소설",
+                "1"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "initial",
+          "records": [
+            "토요일 · 소설 · 0",
+            "토요일 · 소설 · 0",
+            "토요일 · 시집 · 0",
+            "일요일 · 소설 · 0",
+            "일요일 · 시집 · 0",
+            "일요일 · 시집 · 0",
+            "일요일 · 시집 · 0"
+          ],
+          "values": {},
+          "tables": {
+            "그룹별 결과": [
+              [
+                "이름",
+                "분류",
+                "건수"
+              ],
+              [
+                "토요일",
+                "소설",
+                "2"
+              ],
+              [
+                "토요일",
+                "시집",
+                "1"
+              ],
+              [
+                "일요일",
+                "소설",
+                "1"
+              ],
+              [
+                "일요일",
+                "시집",
+                "3"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "changed",
+          "records": [
+            "토요일 · 소설 · 0",
+            "토요일 · 소설 · 0",
+            "토요일 · 시집 · 0",
+            "일요일 · 소설 · 0",
+            "일요일 · 시집 · 0",
+            "일요일 · 시집 · 0",
+            "일요일 · 시집 · 0",
+            "일요일 · 소설 · 0"
+          ],
+          "values": {},
+          "tables": {
+            "그룹별 결과": [
+              [
+                "이름",
+                "분류",
+                "건수"
+              ],
+              [
+                "토요일",
+                "소설",
+                "2"
+              ],
+              [
+                "토요일",
+                "시집",
+                "1"
+              ],
+              [
+                "일요일",
+                "소설",
+                "2"
+              ],
+              [
+                "일요일",
+                "시집",
+                "3"
+              ]
+            ]
+          },
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "route": "Flow Transformer · 결과 확인",
+      "sourceMatched": true,
+      "elapsedMs": 2171
+    },
+    {
+      "id": "T13",
+      "sample": "B",
+      "name": "flow",
+      "viewport": {
+        "width": 1280,
+        "height": 880
+      },
+      "change": "append",
+      "fields": [
+        "이름",
+        "점수"
+      ],
+      "actions": 18,
+      "checkpoints": [
+        {
+          "stage": "first record",
+          "records": [
+            "민지 · 100"
+          ],
+          "values": {},
+          "tables": {
+            "그룹별 결과": [
+              [
+                "이름",
+                "평균"
+              ],
+              [
+                "민지",
+                "100"
+              ]
+            ],
+            "공동 선두 포함": [
+              [
+                "이름",
+                "평균"
+              ],
+              [
+                "민지",
+                "100"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "initial",
+          "records": [
+            "민지 · 100",
+            "민지 · 140",
+            "선우 · 120",
+            "하늘 · 90",
+            "하늘 · 130"
+          ],
+          "values": {},
+          "tables": {
+            "그룹별 결과": [
+              [
+                "이름",
+                "평균"
+              ],
+              [
+                "민지",
+                "120"
+              ],
+              [
+                "선우",
+                "120"
+              ],
+              [
+                "하늘",
+                "110"
+              ]
+            ],
+            "공동 선두 포함": [
+              [
+                "이름",
+                "평균"
+              ],
+              [
+                "민지",
+                "120"
+              ],
+              [
+                "선우",
+                "120"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "changed",
+          "records": [
+            "민지 · 100",
+            "민지 · 140",
+            "선우 · 120",
+            "하늘 · 90",
+            "하늘 · 130",
+            "하늘 · 170"
+          ],
+          "values": {},
+          "tables": {
+            "그룹별 결과": [
+              [
+                "이름",
+                "평균"
+              ],
+              [
+                "민지",
+                "120"
+              ],
+              [
+                "선우",
+                "120"
+              ],
+              [
+                "하늘",
+                "130"
+              ]
+            ],
+            "공동 선두 포함": [
+              [
+                "이름",
+                "평균"
+              ],
+              [
+                "하늘",
+                "130"
+              ]
+            ]
+          },
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "route": "Flow Transformer · 결과 확인",
+      "sourceMatched": true,
+      "elapsedMs": 3085
+    },
+    {
+      "id": "T13",
+      "sample": "B",
+      "name": "flow",
+      "viewport": {
+        "width": 360,
+        "height": 820
+      },
+      "change": "append",
+      "fields": [
+        "이름",
+        "점수"
+      ],
+      "actions": 18,
+      "checkpoints": [
+        {
+          "stage": "first record",
+          "records": [
+            "민지 · 100"
+          ],
+          "values": {},
+          "tables": {
+            "그룹별 결과": [
+              [
+                "이름",
+                "평균"
+              ],
+              [
+                "민지",
+                "100"
+              ]
+            ],
+            "공동 선두 포함": [
+              [
+                "이름",
+                "평균"
+              ],
+              [
+                "민지",
+                "100"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "initial",
+          "records": [
+            "민지 · 100",
+            "민지 · 140",
+            "선우 · 120",
+            "하늘 · 90",
+            "하늘 · 130"
+          ],
+          "values": {},
+          "tables": {
+            "그룹별 결과": [
+              [
+                "이름",
+                "평균"
+              ],
+              [
+                "민지",
+                "120"
+              ],
+              [
+                "선우",
+                "120"
+              ],
+              [
+                "하늘",
+                "110"
+              ]
+            ],
+            "공동 선두 포함": [
+              [
+                "이름",
+                "평균"
+              ],
+              [
+                "민지",
+                "120"
+              ],
+              [
+                "선우",
+                "120"
+              ]
+            ]
+          },
+          "overflow": false
+        },
+        {
+          "stage": "changed",
+          "records": [
+            "민지 · 100",
+            "민지 · 140",
+            "선우 · 120",
+            "하늘 · 90",
+            "하늘 · 130",
+            "하늘 · 170"
+          ],
+          "values": {},
+          "tables": {
+            "그룹별 결과": [
+              [
+                "이름",
+                "평균"
+              ],
+              [
+                "민지",
+                "120"
+              ],
+              [
+                "선우",
+                "120"
+              ],
+              [
+                "하늘",
+                "130"
+              ]
+            ],
+            "공동 선두 포함": [
+              [
+                "이름",
+                "평균"
+              ],
+              [
+                "하늘",
+                "130"
+              ]
+            ]
+          },
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "route": "Flow Transformer · 결과 확인",
+      "sourceMatched": true,
+      "elapsedMs": 1980
+    }
+  ]
+}

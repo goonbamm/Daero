@@ -1,0 +1,322 @@
+[
+  {
+    "id": "T01",
+    "sample": "A",
+    "screen": "시간 기록\n실행 취소\n초기화\n항목\n시간\n추가\n상한\n평균\n0\n선택한 기록\n항목\t시간\t상한 적용\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 시간 기록\ntext 항목 = \"\"\nnum 시간 = 0\nstate _rows = slice([\"항목\",\"시간\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),시간]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 상한 = 60\nlet _v9 = map(_all,min(_rows[it][1],상한))\nlet _ids = _all\nlet _v11 = mean(map(_ids,_v9[it]))\nshow 평균 = _v11\ntable 선택한 기록 = [\"항목\",\"시간\",\"상한 적용\"],map(_ids,_rows[it]+[_v9[it]])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T01",
+    "sample": "B",
+    "screen": "시간 기록\n실행 취소\n초기화\n시간\n상한\n추가\n평균\n0\n누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 시간 기록\nnum 시간 = 0\nstate 기록 = []\nnum 상한 = 60\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[시간])\nlet 대상 = filter(기록,(it[0]>상한))\nshow 평균 = (len(대상)?mean(map(대상,it[0])):0)\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "tools": null
+  },
+  {
+    "id": "T02",
+    "sample": "A",
+    "screen": "횟수 기록\n실행 취소\n초기화\n항목\n횟수\n추가\n상한\n평균\n0\n선택한 기록\n항목\t횟수\t상한 적용\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 횟수 기록\ntext 항목 = \"\"\nnum 횟수 = 0\nstate _rows = slice([\"항목\",\"횟수\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),횟수]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 상한 = 25\nlet _v9 = map(_all,min(_rows[it][1],상한))\nlet _ids = _all\nlet _v11 = mean(map(_ids,_v9[it]))\nshow 평균 = _v11\ntable 선택한 기록 = [\"항목\",\"횟수\",\"상한 적용\"],map(_ids,_rows[it]+[_v9[it]])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T02",
+    "sample": "B",
+    "screen": "수량 기록\n실행 취소\n초기화\n수량\n상한\n추가\n평균\n0\n누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 수량 기록\nnum 수량 = 0\nstate 기록 = []\nnum 상한 = 25\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[수량])\nlet 대상 = 기록\nshow 평균 = (len(대상)?mean(map(대상,min(it[0],상한))):0)\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "tools": null
+  },
+  {
+    "id": "T03",
+    "sample": "A",
+    "screen": "단가 기록\n실행 취소\n초기화\n항목\n단가\n추가\n기준\n최대\n0\n선택한 기록\n항목\t단가\t차이\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 단가 기록\ntext 항목 = \"\"\nnum 단가 = 0\nstate _rows = slice([\"항목\",\"단가\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),단가]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 기준 = 10\nlet _ids = filter(_all,_rows[it][1]>=기준)\nlet _v11 = len(_ids)?max(map(_ids,_rows[it][1])):0\nlet _v13 = map(_all,_v11-_rows[it][1])\nshow 최대 = _v11\ntable 선택한 기록 = [\"항목\",\"단가\",\"차이\"],map(_ids,_rows[it]+[_v13[it]])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T03",
+    "sample": "B",
+    "screen": "수량 기록\n실행 취소\n초기화\n수량\n기준\n추가\n최댓값\n0\n누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 수량 기록\nnum 수량 = 0\nstate 기록 = []\nnum 기준 = 10\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[수량])\nlet 대상 = filter(기록,(it[0]>=기준))\nshow 최댓값 = (len(대상)?max(map(대상,it[0])):0)\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "tools": null
+  },
+  {
+    "id": "T04",
+    "sample": "A",
+    "screen": "점수 기록\n실행 취소\n초기화\n점수\n기준\n추가\n최댓값\n0\n누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 점수 기록\nnum 점수 = 0\nstate 기록 = []\nnum 기준 = 25\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[점수])\nlet 대상 = filter(기록,(it[0]>=기준))\nshow 최댓값 = (len(대상)?max(map(대상,it[0])):0)\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "tools": null
+  },
+  {
+    "id": "T04",
+    "sample": "B",
+    "screen": "수량 기록\n실행 취소\n초기화\n항목\n수량\n추가\n기준\n최대\n0\n선택한 기록\n항목\t수량\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 수량 기록\ntext 항목 = \"\"\nnum 수량 = 1\nstate _rows = slice([\"항목\",\"수량\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),수량]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 기준 = 25\nlet _ids = filter(_all,_rows[it][1]>=기준)\nlet _v11 = len(_ids)?max(map(_ids,_rows[it][1])):0\nshow 최대 = _v11\ntable 선택한 기록 = [\"항목\",\"수량\"],map(_ids,_rows[it])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T05",
+    "sample": "A",
+    "screen": "단가 · 수량 기록\n실행 취소\n초기화\n항목\n분류\n단가\n수량\n추가\n예산\n분류별 집계\n분류\t최대\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n선택한 기록\n항목\t분류\t단가\t수량\t곱한 값\t잔액\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 단가 · 수량 기록\ntext 항목 = \"\"\ntext 분류 = \"\"\nnum 단가 = 0\nnum 수량 = 1\nstate _rows = slice([\"항목\",\"분류\",\"단가\",\"수량\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),trim(분류),단가,수량]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 예산 = 10000\nlet _v7 = map(_all,_rows[it][2]*_rows[it][3])\nlet _v13 = map(_all,round(예산-_v7[it],8)+0)\nlet _ids = _all\nlet _groups = groupBy(map(_ids,[_rows[it][1],it]),1)\ntable 분류별 집계 = [\"분류\",\"최대\"],map(_groups,[it[0][0],max(map(it,_v7[it[1]]))])\ntable 선택한 기록 = [\"항목\",\"분류\",\"단가\",\"수량\",\"곱한 값\",\"잔액\"],map(_ids,_rows[it]+[_v7[it],_v13[it]])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T05",
+    "sample": "B",
+    "screen": "단가 기록\n실행 취소\n초기화\n이름\n단가\n수량\n추가\n수정\n그룹별 결과\n이름\t최댓값\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n누르면 수정할 기록 선택\n\n아직 항목이 없어요.\n\n수정할 행\n선택 전\n누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 단가 기록\ntext 이름 = \"\"\nnum 단가 = 0\nnum 수량 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),단가,수량])\nstate 선택 = -1\nbutton 수정 if ((선택>=0)&&(trim(이름)!=\"\")) => 기록 = set(기록,선택,[trim(이름),단가,수량]); 선택 = -1\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?max(map(it,(it[1]*it[2]))):0)])\ntable 그룹별 결과 = [\"이름\",\"최댓값\"],결과\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 이름 = it[0]; 단가 = it[1]; 수량 = it[2]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "tools": null
+  },
+  {
+    "id": "T06",
+    "sample": "A",
+    "screen": "저축 기록\n실행 취소\n초기화\n목표 금액예시\n저축액 원예시\n내용\n추가\n남은 금액\n100,000\n합계 저축액 원\n0\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 화분을 여러 가게에서 묶음으로 팔더라 가게마다 화분 하나 값과 한 묶음에…\nnum 목표_금액 = 100000\nnum 저축액_원 = 0\ntext 내용 = \"\"\nlet _ready = (저축액_원>0)\nstate _rows = repeat(\"[[[\\\"저축액_원\\\",\\\"num\\\",0],[\\\"내용\\\",\\\"text\\\",1]],[],[\\\"(저축액_원>0)\\\"],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[저축액_원,trim(내용)])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nshow 남은_금액 = 목표_금액-sum(map(_rows,it[0]))\nshow 합계 저축액 원 = sum(map(_rows,it[0]))\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T06",
+    "sample": "B",
+    "screen": "단가 · 수량 기록\n실행 취소\n초기화\n항목\n단가\n수량\n추가\n최소\n0\n선택한 기록\n항목\t단가\t수량\t곱한 값\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 단가 · 수량 기록\ntext 항목 = \"\"\nnum 단가 = 0\nnum 수량 = 1\nstate _rows = slice([\"항목\",\"단가\",\"수량\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),단가,수량]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _v7 = map(_all,_rows[it][1]*_rows[it][2])\nlet _ids = _all\nlet _v11 = len(_ids)?min(map(_ids,_v7[it])):0\nshow 최소 = _v11\ntable 선택한 기록 = [\"항목\",\"단가\",\"수량\",\"곱한 값\"],map(_ids,_rows[it]+[_v7[it]])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T07",
+    "sample": "A",
+    "screen": "분 기록\n실행 취소\n초기화\n항목\n분\n추가\n건수\n0\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 분 기록\ntext 항목 = \"\"\nnum 분 = 0\nstate _rows = slice([\"항목\",\"분\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),분]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _ids = _all\nlet _v11 = len(_ids)\nshow 건수 = _v11\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T07",
+    "sample": "B",
+    "screen": "건수\n실행 취소\n초기화\n기록할 값\n입력 소요 시간\n기록\n수정 저장\n수정 취소\n선택한 기록 삭제\n검색 조건\n초과 소요 시간\n건수\n0\n원본을 눌러 수정\n전체 기록\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 건수\nstate _rows = []\nstate _edit = -1\nsection 기록할 값\nnum 입력_소요_시간 = 30\nlet _filled = abs(입력_소요_시간)<=999999999\nlet _new = [입력_소요_시간]\nbutton 기록 if _filled&&_edit<0&&len(_rows)<100 => _rows=append(_rows,_new)\nbutton 수정 저장 if _filled&&_edit>=0 => _rows=set(_rows,_edit,_new); _edit=-1\nbutton 수정 취소 if _edit>=0 => _edit=-1\nbutton 선택한 기록 삭제 if _edit>=0 => _rows=remove(_rows,_edit); _edit=-1\nalert len(_rows)>=100 => \"최대 100건입니다.\"\nsection 검색 조건\nnum 초과_소요_시간 = 30\nlet _found = filter(_rows,it[0]>초과_소요_시간)\nshow 건수 = len(_found)\nsection 원본을 눌러 수정\nlist 전체 기록 = map(_rows,join(it,\" · \")) => _edit=i; 입력_소요_시간=_rows[i][0]",
+    "tools": null
+  },
+  {
+    "id": "T08",
+    "sample": "A",
+    "screen": "누적 기록\n실행 취소\n초기화\n날짜선택 사항\n오늘\n금액 원예시\n내용\n추가\n합계 금액 원\n0\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 카페에서 한 번 결제할 때 8천 원을 넘긴 적이 몇 번인지 궁금해\ndate 날짜 = \"\"\nnum 금액_원 = 0\ntext 내용 = \"\"\nlet _ready = true\nstate _rows = repeat(\"[[[\\\"날짜\\\",\\\"date\\\",1],[\\\"금액_원\\\",\\\"num\\\",0],[\\\"내용\\\",\\\"text\\\",1]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[날짜,금액_원,trim(내용)])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nshow 합계 금액 원 = sum(map(_rows,it[1]))\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T08",
+    "sample": "B",
+    "screen": "누적 기록\n실행 취소\n초기화\n날짜선택 사항\n오늘\n금액 원예시\n내용\n추가\n합계 금액 원\n0\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 카페에서 한 번 결제할 때 8천 원을 넘긴 적이 몇 번인지 궁금해\ndate 날짜 = \"\"\nnum 금액_원 = 0\ntext 내용 = \"\"\nlet _ready = true\nstate _rows = repeat(\"[[[\\\"날짜\\\",\\\"date\\\",1],[\\\"금액_원\\\",\\\"num\\\",0],[\\\"내용\\\",\\\"text\\\",1]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[날짜,금액_원,trim(내용)])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nshow 합계 금액 원 = sum(map(_rows,it[1]))\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T09",
+    "sample": "A",
+    "screen": "무게 기록\n실행 취소\n초기화\n이름\n무게\n추가\n그룹별 결과\n이름\t최댓값\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 무게 기록\ntext 이름 = \"\"\nnum 무게 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),무게])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?max(map(it,it[1])):0)])\ntable 그룹별 결과 = [\"이름\",\"최댓값\"],결과\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "tools": null
+  },
+  {
+    "id": "T09",
+    "sample": "B",
+    "screen": "수량 기록\n실행 취소\n초기화\n항목\n분류\n수량\n추가\n분류별 집계\n분류\t최대\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 수량 기록\ntext 항목 = \"\"\ntext 분류 = \"\"\nnum 수량 = 1\nstate _rows = slice([\"항목\",\"분류\",\"수량\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),trim(분류),수량]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _ids = _all\nlet _groups = groupBy(map(_ids,[_rows[it][1],it]),1)\ntable 분류별 집계 = [\"분류\",\"최대\"],map(_groups,[it[0][0],max(map(it,_rows[it[1]][2]))])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T10",
+    "sample": "A",
+    "screen": "거리 기록\n실행 취소\n초기화\n이름\n분류\n거리\n추가\n그룹별 결과\n이름\t분류\t최댓값\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 거리 기록\ntext 이름 = \"\"\ntext 분류 = \"\"\nnum 거리 = 0\nstate 기록 = []\nbutton 추가 if (((len(기록)<256)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = append(기록,[trim(이름),trim(분류),거리])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,2)\nlet 결과 = map(묶음,[it[0][0],it[0][1],(len(it)?max(map(it,it[2])):0)])\ntable 그룹별 결과 = [\"이름\",\"분류\",\"최댓값\"],결과\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "tools": null
+  },
+  {
+    "id": "T10",
+    "sample": "B",
+    "screen": "값 기록\n실행 취소\n초기화\n항목\n분류\n값\n추가\n기준\n분류별 집계\n분류\t최대\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n선택한 기록\n항목\t분류\t값\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 값 기록\ntext 항목 = \"\"\ntext 분류 = \"\"\nnum 값 = 0\nstate _rows = slice([\"항목\",\"분류\",\"값\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),trim(분류),값]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 기준 = 0\nlet _ids = filter(_all,_rows[it][2]<=기준)\nlet _groups = groupBy(map(_ids,[_rows[it][1],it]),1)\ntable 분류별 집계 = [\"분류\",\"최대\"],map(_groups,[it[0][0],max(map(it,_rows[it[1]][2]))])\ntable 선택한 기록 = [\"항목\",\"분류\",\"값\"],map(_ids,_rows[it])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T11",
+    "sample": "A",
+    "screen": "수량 기록\n실행 취소\n초기화\n이름\n분류\n수량\n추가\n그룹별 결과\n이름\t분류\t건수\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 수량 기록\ntext 이름 = \"\"\ntext 분류 = \"\"\nnum 수량 = 0\nstate 기록 = []\nbutton 추가 if (((len(기록)<256)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = append(기록,[trim(이름),trim(분류),수량])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,2)\nlet 결과 = map(묶음,[it[0][0],it[0][1],len(it)])\ntable 그룹별 결과 = [\"이름\",\"분류\",\"건수\"],결과\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "tools": null
+  },
+  {
+    "id": "T11",
+    "sample": "B",
+    "screen": "금액 기록\n실행 취소\n초기화\n항목\n분류\n금액\n추가\n분류별 집계\n분류\t건수\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 금액 기록\ntext 항목 = \"\"\ntext 분류 = \"\"\nnum 금액 = 0\nstate _rows = slice([\"항목\",\"분류\",\"금액\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),trim(분류),금액]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _ids = _all\nlet _groups = groupBy(map(_ids,[_rows[it][1],it]),1)\ntable 분류별 집계 = [\"분류\",\"건수\"],map(_groups,[it[0][0],len(it)])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T12",
+    "sample": "A",
+    "screen": "시간 기록\n실행 취소\n초기화\n이름\n분류\n시간\n추가\n그룹별 결과\n이름\t분류\t건수\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 시간 기록\ntext 이름 = \"\"\ntext 분류 = \"\"\nnum 시간 = 0\nstate 기록 = []\nbutton 추가 if (((len(기록)<256)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = append(기록,[trim(이름),trim(분류),시간])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,2)\nlet 결과 = map(묶음,[it[0][0],it[0][1],len(it)])\ntable 그룹별 결과 = [\"이름\",\"분류\",\"건수\"],결과\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "tools": null
+  },
+  {
+    "id": "T12",
+    "sample": "B",
+    "screen": "횟수 기록\n실행 취소\n초기화\n항목\n분류\n횟수\n추가\n분류별 집계\n분류\t건수\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 횟수 기록\ntext 항목 = \"\"\ntext 분류 = \"\"\nnum 횟수 = 0\nstate _rows = slice([\"항목\",\"분류\",\"횟수\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),trim(분류),횟수]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _ids = _all\nlet _groups = groupBy(map(_ids,[_rows[it][1],it]),1)\ntable 분류별 집계 = [\"분류\",\"건수\"],map(_groups,[it[0][0],len(it)])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T13",
+    "sample": "A",
+    "screen": "점수 기록\n실행 취소\n초기화\n항목\n분류\n점수\n추가\n분류별 집계\n분류\t평균\t최대\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 점수 기록\ntext 항목 = \"\"\ntext 분류 = \"\"\nnum 점수 = 0\nstate _rows = slice([\"항목\",\"분류\",\"점수\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),trim(분류),점수]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _ids = _all\nlet _groups = groupBy(map(_ids,[_rows[it][1],it]),1)\ntable 분류별 집계 = [\"분류\",\"평균\",\"최대\"],map(_groups,[it[0][0],mean(map(it,_rows[it[1]][2])),max(map(it,_rows[it[1]][2]))])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T13",
+    "sample": "B",
+    "screen": "점수 기록\n실행 취소\n초기화\n이름\n점수\n추가\n그룹별 결과\n이름\t평균\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n공동 선두 포함\n이름\t평균\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 점수 기록\ntext 이름 = \"\"\nnum 점수 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),점수])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?mean(map(it,it[1])):0)])\ntable 그룹별 결과 = [\"이름\",\"평균\"],결과\nlet 최고 = (len(결과)?max(map(결과,it[1])):0)\ntable 공동 선두 포함 = [\"이름\",\"평균\"],filter(결과,(it[1]==최고))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "tools": null
+  },
+  {
+    "id": "T14",
+    "sample": "A",
+    "screen": "점수 비교\n실행 취소\n초기화\n항목\n점수예시\n추가\n비교 순위 · 평균 점수 내림차순\n항목\t평균 점수\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 여러 번 주문해 본 도시락 중에 내 별점 평균이 가장 좋은 메뉴가 뭐였는지…\ntext 항목 = \"\"\nnum 점수 = 0\nlet _ready = trim(항목)!=\"\"\nstate _rows = repeat(\"[[[\\\"항목\\\",\\\"text\\\",0],[\\\"점수\\\",\\\"num\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(항목),점수])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[0],it[1]]),1)\nlet _summary = map(_groups,[it[0][0],mean(map(it,it[1]))])\nlet _sorted0 = orderBy(_summary,1,true)\ntable 비교 순위 · 평균 점수 내림차순 = [\"항목\",\"평균 점수\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T14",
+    "sample": "B",
+    "screen": "횟수 기록\n실행 취소\n초기화\n항목\n횟수\n추가\n평균\n0\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 횟수 기록\ntext 항목 = \"\"\nnum 횟수 = 0\nstate _rows = slice([\"항목\",\"횟수\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),횟수]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _ids = _all\nlet _v11 = mean(map(_ids,_rows[it][1]))\nshow 평균 = _v11\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T15",
+    "sample": "A",
+    "screen": "점수 기록\n실행 취소\n초기화\n항목\n점수\n추가\n기준\n최대\n0\n선택한 기록\n항목\t점수\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 점수 기록\ntext 항목 = \"\"\nnum 점수 = 0\nstate _rows = slice([\"항목\",\"점수\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),점수]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 기준 = 0\nlet _ids = filter(_all,_rows[it][1]<기준)\nlet _v11 = len(_ids)?max(map(_ids,_rows[it][1])):0\nshow 최대 = _v11\ntable 선택한 기록 = [\"항목\",\"점수\"],map(_ids,_rows[it])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  },
+  {
+    "id": "T15",
+    "sample": "B",
+    "screen": "점수 기록\n실행 취소\n초기화\n이름\n점수\n추가\n그룹별 결과\n이름\t최댓값\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n공동 선두 포함\n이름\t최댓값\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 점수 기록\ntext 이름 = \"\"\nnum 점수 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),점수])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?max(map(it,it[1])):0)])\ntable 그룹별 결과 = [\"이름\",\"최댓값\"],결과\nlet 최고 = (len(결과)?max(map(결과,it[1])):0)\ntable 공동 선두 포함 = [\"이름\",\"최댓값\"],filter(결과,(it[1]==최고))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "tools": null
+  },
+  {
+    "id": "T16",
+    "sample": "A",
+    "screen": "시간 기록\n실행 취소\n초기화\n이름\n시간\n추가\n그룹별 결과\n이름\t최댓값\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 시간 기록\ntext 이름 = \"\"\nnum 시간 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),시간])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?max(map(it,it[1])):0)])\ntable 그룹별 결과 = [\"이름\",\"최댓값\"],결과\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "tools": null
+  },
+  {
+    "id": "T16",
+    "sample": "B",
+    "screen": "시간 기록\n실행 취소\n초기화\n항목\n시간\n추가\n최소\n0\n선택한 기록\n항목\t시간\t하한 적용\n첫 기록을 추가하면 여기에 결과가 표시돼요.\n입력 기록 · 누르면 삭제\n\n아직 항목이 없어요.",
+    "message": "",
+    "status": "",
+    "declined": false,
+    "source": "app 시간 기록\ntext 항목 = \"\"\nnum 시간 = 0\nstate _rows = slice([\"항목\",\"시간\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),시간]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nlet _ids = _all\nlet _v11 = len(_ids)?min(map(_ids,_rows[it][1])):0\nlet _v13 = map(_all,max(_v11,_rows[it][1]))\nshow 최소 = _v11\ntable 선택한 기록 = [\"항목\",\"시간\",\"하한 적용\"],map(_ids,_rows[it]+[_v13[it]])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "tools": null
+  }
+]

@@ -26,7 +26,7 @@ node research/flow/voice/verify.mjs open.json "$out/traces.jsonl" "$out/paired.j
 
 For a smoke test, substitute `research/wiring/open.json` for `open.json`,
 add `--smoke` to capture only its first item and supply the Wiring HTML twice.
-Replay can start once the header has been written by adding `--follow`.
+Use a completed trace file. In the frozen version, `--follow` reads the header as a trial when started on a header-only file. This stopped our first launch before any trial ran. All 64 scored replays ran on the completed file without that option.
 Record concurrent workloads. For an exact repeat of the scheduled input, reuse the
 saved traces directly with a fresh paired output filename. The last verifier
 argument is optional when the local WAVs are unavailable.

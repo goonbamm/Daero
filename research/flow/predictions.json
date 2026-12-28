@@ -1,0 +1,3173 @@
+[
+  {
+    "id": "R01",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "S01",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "R02",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "S02",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "시간",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "sum",
+        "args": [
+          0,
+          2,
+          3
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 시간 기록\ntext 이름 = \"\"\ntext 분류 = \"\"\nnum 시간 = 0\nstate 기록 = []\nbutton 추가 if (((len(기록)<256)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = append(기록,[trim(이름),trim(분류),시간])\nstate 선택 = -1\nbutton 수정 if (((선택>=0)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = set(기록,선택,[trim(이름),trim(분류),시간]); 선택 = -1\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,2)\nlet 결과 = map(묶음,[it[0][0],it[0][1],(len(it)?sum(map(it,it[2])):0)])\ntable 그룹별 결과 = [\"이름\",\"분류\",\"합계\"],결과\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 이름 = it[0]; 분류 = it[1]; 시간 = it[2]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.9979028565384385,
+    "rank": 1
+  },
+  {
+    "id": "R03",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "S03",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "수량",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "sum",
+        "args": [
+          0,
+          2
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 수량 기록\ntext 이름 = \"\"\nnum 수량 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),수량])\nstate 선택 = -1\nbutton 수정 if ((선택>=0)&&(trim(이름)!=\"\")) => 기록 = set(기록,선택,[trim(이름),수량]); 선택 = -1\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?sum(map(it,it[1])):0)])\ntable 그룹별 결과 = [\"이름\",\"합계\"],결과\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 이름 = it[0]; 수량 = it[1]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.9996646506972465,
+    "rank": 3
+  },
+  {
+    "id": "R04",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "시간",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "min",
+        "args": [
+          0
+        ],
+        "unit": "값",
+        "scope": "all"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 시간 기록\nnum 시간 = 0\nstate 기록 = []\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[시간])\nstate 선택 = -1\nbutton 수정 if (선택>=0) => 기록 = set(기록,선택,[시간]); 선택 = -1\nlet 대상 = 기록\nshow 최솟값 = (len(대상)?min(map(대상,it[0])):0)\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 시간 = it[0]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.9993056840613221,
+    "rank": 1
+  },
+  {
+    "id": "S04",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "거리",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "sum",
+        "args": [
+          0,
+          2,
+          3
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "leaders",
+        "args": [
+          10
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 거리 기록\ntext 이름 = \"\"\ntext 분류 = \"\"\nnum 거리 = 0\nstate 기록 = []\nbutton 추가 if (((len(기록)<256)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = append(기록,[trim(이름),trim(분류),거리])\nstate 선택 = -1\nbutton 수정 if (((선택>=0)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = set(기록,선택,[trim(이름),trim(분류),거리]); 선택 = -1\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,2)\nlet 결과 = map(묶음,[it[0][0],it[0][1],(len(it)?sum(map(it,it[2])):0)])\ntable 그룹별 결과 = [\"이름\",\"분류\",\"합계\"],결과\nlet 최고 = (len(결과)?max(map(결과,it[2])):0)\ntable 공동 선두 포함 = [\"이름\",\"분류\",\"합계\"],filter(결과,(it[2]==최고))\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 이름 = it[0]; 분류 = it[1]; 거리 = it[2]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.9994286255609107,
+    "rank": 1
+  },
+  {
+    "id": "R05",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "단가",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "count",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "all"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 단가 기록\nnum 단가 = 0\nstate 기록 = []\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[단가])\nstate 선택 = -1\nbutton 수정 if (선택>=0) => 기록 = set(기록,선택,[단가]); 선택 = -1\nlet 대상 = 기록\nshow 건수 = len(대상)\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 단가 = it[0]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.9991027898087567,
+    "rank": 2
+  },
+  {
+    "id": "S05",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "R06",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "수량",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "count",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "all"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 수량 기록\nnum 수량 = 0\nstate 기록 = []\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[수량])\nlet 대상 = 기록\nshow 건수 = len(대상)\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "confidence": 0.9906298483603937,
+    "rank": 2
+  },
+  {
+    "id": "S06",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "R07",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "S07",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "R08",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "단가",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "count",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "all"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 단가 기록\nnum 단가 = 0\nstate 기록 = []\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[단가])\nstate 선택 = -1\nbutton 수정 if (선택>=0) => 기록 = set(기록,선택,[단가]); 선택 = -1\nlet 대상 = 기록\nshow 건수 = len(대상)\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 단가 = it[0]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.9993286416029606,
+    "rank": 2
+  },
+  {
+    "id": "S08",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "R09",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "S09",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "R10",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "S10",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "R11",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "금액",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "max",
+        "args": [
+          0
+        ],
+        "unit": "값",
+        "scope": "all"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 금액 기록\nnum 금액 = 0\nstate 기록 = []\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[금액])\nstate 선택 = -1\nbutton 수정 if (선택>=0) => 기록 = set(기록,선택,[금액]); 선택 = -1\nlet 대상 = 기록\nshow 최댓값 = (len(대상)?max(map(대상,it[0])):0)\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 금액 = it[0]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.994949375268009,
+    "rank": 2
+  },
+  {
+    "id": "S11",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "금액",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "sum",
+        "args": [
+          0,
+          2
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "leaders",
+        "args": [
+          10
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 금액 기록\ntext 이름 = \"\"\nnum 금액 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),금액])\nstate 선택 = -1\nbutton 수정 if ((선택>=0)&&(trim(이름)!=\"\")) => 기록 = set(기록,선택,[trim(이름),금액]); 선택 = -1\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?sum(map(it,it[1])):0)])\ntable 그룹별 결과 = [\"이름\",\"합계\"],결과\nlet 최고 = (len(결과)?max(map(결과,it[1])):0)\ntable 공동 선두 포함 = [\"이름\",\"합계\"],filter(결과,(it[1]==최고))\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 이름 = it[0]; 금액 = it[1]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.9989347110934512,
+    "rank": 3
+  },
+  {
+    "id": "R12",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "S12",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "R13",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "S13",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "금액",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "count",
+        "args": [
+          4,
+          2,
+          3
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 금액 기록\ntext 이름 = \"\"\ntext 분류 = \"\"\nnum 금액 = 0\nstate 기록 = []\nbutton 추가 if (((len(기록)<256)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = append(기록,[trim(이름),trim(분류),금액])\nstate 선택 = -1\nbutton 수정 if (((선택>=0)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = set(기록,선택,[trim(이름),trim(분류),금액]); 선택 = -1\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,2)\nlet 결과 = map(묶음,[it[0][0],it[0][1],len(it)])\ntable 그룹별 결과 = [\"이름\",\"분류\",\"건수\"],결과\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 이름 = it[0]; 분류 = it[1]; 금액 = it[2]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.9942188262873225,
+    "rank": 1
+  },
+  {
+    "id": "R14",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "S14",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "점수",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "count",
+        "args": [
+          4,
+          2
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "leaders",
+        "args": [
+          10
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 점수 기록\ntext 이름 = \"\"\nnum 점수 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),점수])\nstate 선택 = -1\nbutton 수정 if ((선택>=0)&&(trim(이름)!=\"\")) => 기록 = set(기록,선택,[trim(이름),점수]); 선택 = -1\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],len(it)])\ntable 그룹별 결과 = [\"이름\",\"건수\"],결과\nlet 최고 = (len(결과)?max(map(결과,it[1])):0)\ntable 공동 선두 포함 = [\"이름\",\"건수\"],filter(결과,(it[1]==최고))\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 이름 = it[0]; 점수 = it[1]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.9986694244273966,
+    "rank": 2
+  },
+  {
+    "id": "R15",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "금액",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "count",
+        "args": [
+          4,
+          2
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "leaders",
+        "args": [
+          10
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 금액 기록\ntext 이름 = \"\"\nnum 금액 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),금액])\nstate 선택 = -1\nbutton 수정 if ((선택>=0)&&(trim(이름)!=\"\")) => 기록 = set(기록,선택,[trim(이름),금액]); 선택 = -1\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],len(it)])\ntable 그룹별 결과 = [\"이름\",\"건수\"],결과\nlet 최고 = (len(결과)?max(map(결과,it[1])):0)\ntable 공동 선두 포함 = [\"이름\",\"건수\"],filter(결과,(it[1]==최고))\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 이름 = it[0]; 금액 = it[1]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.9991305894395955,
+    "rank": 2
+  },
+  {
+    "id": "S15",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "R16",
+    "group": "open",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "온도",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "count",
+        "args": [
+          4,
+          2
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "leaders",
+        "args": [
+          10
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 온도 기록\ntext 이름 = \"\"\nnum 온도 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),온도])\nstate 선택 = -1\nbutton 수정 if ((선택>=0)&&(trim(이름)!=\"\")) => 기록 = set(기록,선택,[trim(이름),온도]); 선택 = -1\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],len(it)])\ntable 그룹별 결과 = [\"이름\",\"건수\"],결과\nlet 최고 = (len(결과)?max(map(결과,it[1])):0)\ntable 공동 선두 포함 = [\"이름\",\"건수\"],filter(결과,(it[1]==최고))\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 이름 = it[0]; 온도 = it[1]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.9913772596255654,
+    "rank": 1
+  },
+  {
+    "id": "S16",
+    "group": "open",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "T01",
+    "group": "targeted",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "시간",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "fixed",
+        "args": [],
+        "unit": "상한",
+        "scope": "scalar",
+        "at": 5,
+        "value": 60
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "gt",
+        "args": [
+          0,
+          5
+        ],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "mean",
+        "args": [
+          0
+        ],
+        "unit": "값",
+        "scope": "all"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 시간 기록\nnum 시간 = 0\nstate 기록 = []\nnum 상한 = 60\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[시간])\nlet 대상 = filter(기록,(it[0]>상한))\nshow 평균 = (len(대상)?mean(map(대상,it[0])):0)\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "confidence": 0.9709797428699807,
+    "rank": 1
+  },
+  {
+    "id": "T02",
+    "group": "targeted",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "수량",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "fixed",
+        "args": [],
+        "unit": "상한",
+        "scope": "scalar",
+        "at": 8,
+        "value": 25
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "lo",
+        "args": [
+          0,
+          5
+        ],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "mean",
+        "args": [
+          7
+        ],
+        "unit": "값",
+        "scope": "all"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 수량 기록\nnum 수량 = 0\nstate 기록 = []\nnum 상한 = 25\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[수량])\nlet 대상 = 기록\nshow 평균 = (len(대상)?mean(map(대상,min(it[0],상한))):0)\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "confidence": 0.9940176103618209,
+    "rank": 1
+  },
+  {
+    "id": "T03",
+    "group": "targeted",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "수량",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "fixed",
+        "args": [],
+        "unit": "기준",
+        "scope": "scalar",
+        "at": 3,
+        "value": 10
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "ge",
+        "args": [
+          0,
+          5
+        ],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "max",
+        "args": [
+          0
+        ],
+        "unit": "값",
+        "scope": "all"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 수량 기록\nnum 수량 = 0\nstate 기록 = []\nnum 기준 = 10\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[수량])\nlet 대상 = filter(기록,(it[0]>=기준))\nshow 최댓값 = (len(대상)?max(map(대상,it[0])):0)\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "confidence": 0.9996276976457873,
+    "rank": 1
+  },
+  {
+    "id": "T04",
+    "group": "targeted",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "점수",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "fixed",
+        "args": [],
+        "unit": "기준",
+        "scope": "scalar",
+        "at": 3,
+        "value": 25
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "ge",
+        "args": [
+          0,
+          5
+        ],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "max",
+        "args": [
+          0
+        ],
+        "unit": "값",
+        "scope": "all"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 점수 기록\nnum 점수 = 0\nstate 기록 = []\nnum 기준 = 25\nbutton 추가 if (len(기록)<256) => 기록 = append(기록,[점수])\nlet 대상 = filter(기록,(it[0]>=기준))\nshow 최댓값 = (len(대상)?max(map(대상,it[0])):0)\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "confidence": 0.9996677636430125,
+    "rank": 1
+  },
+  {
+    "id": "T05",
+    "group": "targeted",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "단가",
+        "scope": "row"
+      },
+      {
+        "op": "input",
+        "args": [],
+        "unit": "수량",
+        "scope": "row"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "mul",
+        "args": [
+          0,
+          1
+        ],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "max",
+        "args": [
+          6,
+          2
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "select",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "replace",
+        "args": [
+          4,
+          13,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 단가 기록\ntext 이름 = \"\"\nnum 단가 = 0\nnum 수량 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),단가,수량])\nstate 선택 = -1\nbutton 수정 if ((선택>=0)&&(trim(이름)!=\"\")) => 기록 = set(기록,선택,[trim(이름),단가,수량]); 선택 = -1\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?max(map(it,(it[1]*it[2]))):0)])\ntable 그룹별 결과 = [\"이름\",\"최댓값\"],결과\nlist 누르면 수정할 기록 선택 = 기록 => 선택 = i; 이름 = it[0]; 단가 = it[1]; 수량 = it[2]\nshow 수정할 행 = ((선택<0)?\"선택 전\":(선택+1))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i); 선택 = -1",
+    "confidence": 0.9985512699711949,
+    "rank": 2
+  },
+  {
+    "id": "T06",
+    "group": "targeted",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "T07",
+    "group": "targeted",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "T08",
+    "group": "targeted",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "T09",
+    "group": "targeted",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "무게",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "max",
+        "args": [
+          0,
+          2
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 무게 기록\ntext 이름 = \"\"\nnum 무게 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),무게])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?max(map(it,it[1])):0)])\ntable 그룹별 결과 = [\"이름\",\"최댓값\"],결과\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "confidence": 0.9994740678462376,
+    "rank": 1
+  },
+  {
+    "id": "T10",
+    "group": "targeted",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "거리",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "max",
+        "args": [
+          0,
+          2,
+          3
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 거리 기록\ntext 이름 = \"\"\ntext 분류 = \"\"\nnum 거리 = 0\nstate 기록 = []\nbutton 추가 if (((len(기록)<256)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = append(기록,[trim(이름),trim(분류),거리])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,2)\nlet 결과 = map(묶음,[it[0][0],it[0][1],(len(it)?max(map(it,it[2])):0)])\ntable 그룹별 결과 = [\"이름\",\"분류\",\"최댓값\"],결과\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "confidence": 0.999482774256329,
+    "rank": 1
+  },
+  {
+    "id": "T11",
+    "group": "targeted",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "수량",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "count",
+        "args": [
+          4,
+          2,
+          3
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 수량 기록\ntext 이름 = \"\"\ntext 분류 = \"\"\nnum 수량 = 0\nstate 기록 = []\nbutton 추가 if (((len(기록)<256)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = append(기록,[trim(이름),trim(분류),수량])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,2)\nlet 결과 = map(묶음,[it[0][0],it[0][1],len(it)])\ntable 그룹별 결과 = [\"이름\",\"분류\",\"건수\"],결과\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "confidence": 0.9998757062475022,
+    "rank": 1
+  },
+  {
+    "id": "T12",
+    "group": "targeted",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "시간",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "count",
+        "args": [
+          4,
+          2,
+          3
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 시간 기록\ntext 이름 = \"\"\ntext 분류 = \"\"\nnum 시간 = 0\nstate 기록 = []\nbutton 추가 if (((len(기록)<256)&&(trim(이름)!=\"\"))&&(trim(분류)!=\"\")) => 기록 = append(기록,[trim(이름),trim(분류),시간])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,2)\nlet 결과 = map(묶음,[it[0][0],it[0][1],len(it)])\ntable 그룹별 결과 = [\"이름\",\"분류\",\"건수\"],결과\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "confidence": 0.9990783723189772,
+    "rank": 1
+  },
+  {
+    "id": "T13",
+    "group": "targeted",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "점수",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "mean",
+        "args": [
+          0,
+          2
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "leaders",
+        "args": [
+          10
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 점수 기록\ntext 이름 = \"\"\nnum 점수 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),점수])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?mean(map(it,it[1])):0)])\ntable 그룹별 결과 = [\"이름\",\"평균\"],결과\nlet 최고 = (len(결과)?max(map(결과,it[1])):0)\ntable 공동 선두 포함 = [\"이름\",\"평균\"],filter(결과,(it[1]==최고))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "confidence": 0.9999057077294756,
+    "rank": 2
+  },
+  {
+    "id": "T14",
+    "group": "targeted",
+    "direct": false,
+    "returned": false,
+    "nodes": null,
+    "source": null
+  },
+  {
+    "id": "T15",
+    "group": "targeted",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "점수",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "max",
+        "args": [
+          0,
+          2
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "leaders",
+        "args": [
+          10
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 점수 기록\ntext 이름 = \"\"\nnum 점수 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),점수])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?max(map(it,it[1])):0)])\ntable 그룹별 결과 = [\"이름\",\"최댓값\"],결과\nlet 최고 = (len(결과)?max(map(결과,it[1])):0)\ntable 공동 선두 포함 = [\"이름\",\"최댓값\"],filter(결과,(it[1]==최고))\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "confidence": 0.9998694323671221,
+    "rank": 1
+  },
+  {
+    "id": "T16",
+    "group": "targeted",
+    "direct": true,
+    "returned": true,
+    "nodes": [
+      {
+        "op": "input",
+        "args": [],
+        "unit": "시간",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "key",
+        "args": [],
+        "unit": "값",
+        "scope": "row"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "rows",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "space",
+        "args": [
+          4
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "max",
+        "args": [
+          0,
+          2
+        ],
+        "unit": "값",
+        "scope": "group"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "none",
+        "args": [],
+        "unit": "값",
+        "scope": "scalar"
+      },
+      {
+        "op": "insert",
+        "args": [
+          4,
+          9
+        ],
+        "unit": "값",
+        "scope": "scalar"
+      }
+    ],
+    "source": "app 시간 기록\ntext 이름 = \"\"\nnum 시간 = 0\nstate 기록 = []\nbutton 추가 if ((len(기록)<256)&&(trim(이름)!=\"\")) => 기록 = append(기록,[trim(이름),시간])\nlet 대상 = 기록\nlet 묶음 = groupBy(대상,1)\nlet 결과 = map(묶음,[it[0][0],(len(it)?max(map(it,it[1])):0)])\ntable 그룹별 결과 = [\"이름\",\"최댓값\"],결과\nlist 누르면 삭제 = 기록 => 기록 = remove(기록,i)",
+    "confidence": 0.9998977036168664,
+    "rank": 1
+  }
+]

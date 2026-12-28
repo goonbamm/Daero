@@ -1,0 +1,829 @@
+{
+  "open": {
+    "summary": {
+      "wiring": {
+        "attempts": 32,
+        "passed": [],
+        "direct": [],
+        "fallback": [],
+        "modelResponses": 15,
+        "declined": 4
+      },
+      "flow": {
+        "attempts": 32,
+        "passed": [],
+        "direct": [],
+        "fallback": [],
+        "modelResponses": 13,
+        "declined": 4
+      }
+    },
+    "rows": [
+      {
+        "id": "R01",
+        "name": "wiring",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "대상·날짜·담당자를 적는 돌봄 기록이 나왔다. 비와 아이 동행 여부를 설정할 수 없고 물·돗자리 기본 목록도 없다."
+      },
+      {
+        "id": "R01",
+        "name": "flow",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "대상·날짜·담당자를 적는 돌봄 기록이 나왔다. 비와 아이 동행 여부를 설정할 수 없고 물·돗자리 기본 목록도 없다."
+      },
+      {
+        "id": "S01",
+        "name": "wiring",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "어제 남은 빵 5개와 거래처별 주문을 입력할 수 없다. 개당 가격·수량·배송비로 총 결제 금액 123,000원을 표시한다."
+      },
+      {
+        "id": "S01",
+        "name": "flow",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "어제 남은 빵 5개와 거래처별 주문을 입력할 수 없다. 개당 가격·수량·배송비로 총 결제 금액 123,000원을 표시한다."
+      },
+      {
+        "id": "R02",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "항목별 금액을 받아 총합을 각 금액으로 나눈다. 결제자를 지정하거나 수진과 지호만 술값 분담자로 고를 수 없다."
+      },
+      {
+        "id": "R02",
+        "name": "flow",
+        "sample": "B",
+        "route": "declined",
+        "pass": false,
+        "reason": "요청을 해석하지 못해 이전 자전거 구입 자금 화면이 남았다. 결제자와 술을 마신 사람을 지정할 수 없다."
+      },
+      {
+        "id": "S02",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "출퇴근 시각과 휴게 시간 입력이 없다. 항목·분류·시간을 받아 분류별 합계만 보여 주며 기존 근무 기록은 삭제만 가능하다."
+      },
+      {
+        "id": "S02",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "출퇴근 시각과 휴게 시간을 따로 받을 수 없다. 이름·분류별로 직접 입력한 시간만 더해 야간 근무의 실근무 시간을 구하지 못한다."
+      },
+      {
+        "id": "R03",
+        "name": "wiring",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "이름을 받아 첫 이름을 맨 뒤로 보내는 순번표다. 바질의 마지막 급수일 5월 8일과 이틀 간격을 등록할 수 없다."
+      },
+      {
+        "id": "R03",
+        "name": "flow",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "이름을 받아 첫 이름을 맨 뒤로 보내는 순번표다. 바질의 마지막 급수일 5월 8일과 이틀 간격을 등록할 수 없다."
+      },
+      {
+        "id": "S03",
+        "name": "wiring",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "‘상자에’ 한 칸에 쓴 문자열별 횟수만 센다. 1번 상자와 여름 이불을 별도 값으로 연결할 수 없다."
+      },
+      {
+        "id": "S03",
+        "name": "flow",
+        "sample": "B",
+        "route": "flow",
+        "pass": false,
+        "reason": "이름별 수량을 합산하는 표에 검색어 입력이 없다. 수량에 상자 번호를 넣어도 ‘이불’이 포함된 두 물건을 찾아 주지 않는다."
+      },
+      {
+        "id": "R04",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "항목별 시간에 하한을 적용해 건수와 표를 보여 준다. 전체 쪽수와 읽은 쪽수를 구분하거나 마감일을 정할 수 없다."
+      },
+      {
+        "id": "R04",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "시간 하나씩 기록해 최솟값을 보여 준다. 전체 200쪽과 읽은 91쪽, 마감일을 지정할 수 없다."
+      },
+      {
+        "id": "S04",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "기준 미만의 값만 골라 분류별 최댓값을 표시한다. 4일과 5일에 각각 세 명이 가능하다는 집계가 없다."
+      },
+      {
+        "id": "S04",
+        "name": "flow",
+        "sample": "B",
+        "route": "flow",
+        "pass": false,
+        "reason": "이름과 분류가 모두 같은 행의 거리 합계로 공동 선두를 고른다. 사람마다 이름이 다르면 같은 날짜에 올 수 있는 인원도 함께 세지 않는다."
+      },
+      {
+        "id": "R05",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "각 금액에 가산율 값을 더해 합계와 예산 잔액을 표시한다. 종이와 사진의 두 변을 각각 입력해 방향별 장수를 구할 수 없다."
+      },
+      {
+        "id": "R05",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "단가 한 칸과 기록 건수가 나온다. 종이 30×20cm와 사진 9×6cm의 가로·세로를 지정할 수 없다."
+      },
+      {
+        "id": "S05",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "첫차·막차·배차 간격과 도착 시각을 지정할 수 없다. 분에 가산율을 적용한 뒤 입력한 하한과 비교해 수치 하나를 표시한다."
+      },
+      {
+        "id": "S05",
+        "name": "flow",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "일정과 시작 시각을 한 건씩 등록해 시간순으로 정렬한다. 첫차·막차와 15분 간격으로 출발편을 생성할 수 없다."
+      },
+      {
+        "id": "R06",
+        "name": "wiring",
+        "sample": "B",
+        "route": "declined",
+        "pass": false,
+        "reason": "요청을 해석하지 못해 이전 자전거 구입 자금 화면이 남았다. 줄별 좌석과 판매된 좌석을 등록할 수 없다."
+      },
+      {
+        "id": "R06",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "수량만 받아 기록 건수를 센다. 가열과 나열의 좌석 범위나 이미 나간 좌석 번호를 줄별로 지정할 수 없다."
+      },
+      {
+        "id": "S06",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "소비기한과 기준일을 날짜로 받을 수 없다. 기준 이상인 금액을 골라 분류별 합계를 표시한다."
+      },
+      {
+        "id": "S06",
+        "name": "flow",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "식재료의 소비기한만 입력할 수 있고 별도 기준일이 없다. 미완료 식품을 기한순 한 목록에 담아 3월 3일 치즈도 그대로 포함한다."
+      },
+      {
+        "id": "R07",
+        "name": "wiring",
+        "sample": "A",
+        "route": "declined",
+        "pass": false,
+        "reason": "요청을 해석하지 못해 이전 자전거 구입 자금 화면이 남았다. 사과와 빨간 과일을 낱말·뜻 쌍으로 등록할 수 없다."
+      },
+      {
+        "id": "R07",
+        "name": "flow",
+        "sample": "B",
+        "route": "declined",
+        "pass": false,
+        "reason": "요청을 해석하지 못해 이전 자전거 구입 자금 화면이 남았다. 사과와 빨간 과일을 낱말·뜻 쌍으로 등록할 수 없다."
+      },
+      {
+        "id": "S07",
+        "name": "wiring",
+        "sample": "A",
+        "route": "declined",
+        "pass": false,
+        "reason": "새 요청을 해석하지 못해 이전 ‘자전거 구입 자금’ 화면이 남았다. 필기 100점과 실기 55점을 입력할 수 없다."
+      },
+      {
+        "id": "S07",
+        "name": "flow",
+        "sample": "B",
+        "route": "declined",
+        "pass": false,
+        "reason": "새 요청을 해석하지 못해 이전 ‘자전거 구입 자금’ 화면이 남았다. 필기 100점과 실기 55점을 입력할 수 없다."
+      },
+      {
+        "id": "R08",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "금액·예산·할인율로 할인 후 금액과 곱한 값을 보여 준다. 딸기청과 우유의 초기 재고를 설정하거나 판매 잔 수를 누적할 수 없다."
+      },
+      {
+        "id": "R08",
+        "name": "flow",
+        "sample": "B",
+        "route": "flow",
+        "pass": false,
+        "reason": "단가를 추가·수정하고 건수를 센다. 딸기청 500g과 우유 1800mL를 시작 재고로 설정할 수 없다."
+      },
+      {
+        "id": "S08",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "예산이 한 개뿐이어서 나비 55g과 호두 65g을 동시에 정할 수 없다. 예산을 넘긴 개별 금액의 건수와 잔액만 표시한다."
+      },
+      {
+        "id": "S08",
+        "name": "flow",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "저축 목표가 한 개라 고양이별 목표를 지정할 수 없다. 모든 저축액을 합친 합계와 남은 금액을 표시한다."
+      },
+      {
+        "id": "R09",
+        "name": "wiring",
+        "sample": "B",
+        "route": "declined",
+        "pass": false,
+        "reason": "요청을 해석하지 못해 이전 자전거 구입 자금 화면이 남았다. 첫 경기인 솔과 달의 2대 0 결과를 입력할 수 없다."
+      },
+      {
+        "id": "R09",
+        "name": "flow",
+        "sample": "A",
+        "route": "declined",
+        "pass": false,
+        "reason": "요청을 해석하지 못해 이전 자전거 구입 자금 화면이 남았다. 첫 경기인 솔과 달의 2대 0 결과를 입력할 수 없다."
+      },
+      {
+        "id": "S09",
+        "name": "wiring",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "날짜 없이 사용자가 연속 성공 일수와 소요 시간을 입력한다. 한 건이 20분 이상인 기록에서 일수 최댓값을 골라 4월 30일의 12분과 8분은 합치지 못한다."
+      },
+      {
+        "id": "S09",
+        "name": "flow",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "날짜 없이 사용자가 연속 성공 일수와 소요 시간을 입력한다. 한 건이 20분 이상인 기록에서 일수 최댓값을 골라 4월 30일의 12분과 8분은 합치지 못한다."
+      },
+      {
+        "id": "R10",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "기준을 넘는 금액의 건수와 합계를 표시한다. 시급과 22시 출근·다음 날 2시 퇴근, 휴게 30분을 기록할 수 없다."
+      },
+      {
+        "id": "R10",
+        "name": "flow",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "날짜·시간(분)·내용을 받아 분을 합산한다. 시급과 출퇴근 시각, 휴게 시간을 넣을 수 없어 210분을 직접 계산해야 한다."
+      },
+      {
+        "id": "S10",
+        "name": "wiring",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "토막별 최대 길이와 입력 횟수, 필요한 길이의 최댓값만 표시한다. 95cm를 32cm씩 잘랐을 때의 2개와 자투리 31cm를 계산하지 않는다."
+      },
+      {
+        "id": "S10",
+        "name": "flow",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "토막별 최대 길이와 입력 횟수, 필요한 길이의 최댓값만 표시한다. 95cm를 32cm씩 잘랐을 때의 2개와 자투리 31cm를 계산하지 않는다."
+      },
+      {
+        "id": "R11",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "항목별 금액에서 차감액을 뺀 뒤 최댓값을 표시한다. 투표자를 사진 선택과 연결해 한 표씩 집계할 수 없다."
+      },
+      {
+        "id": "R11",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "금액만 기록하고 최댓값을 표시한다. 엄마가 봄 사진을 골랐다는 투표자별 선택을 등록할 수 없다."
+      },
+      {
+        "id": "S11",
+        "name": "wiring",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "봉투별 시작 금액 입력이 없다. 참여자의 결제 총액을 똑같이 나누고 각자 낸 금액과 분담액의 차이를 보여 준다."
+      },
+      {
+        "id": "S11",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "이름별 금액 합계와 공동 선두만 표시한다. 지출을 음수로 적어도 전체 잔액 89,700원을 보여 주지 않으며 봉투 간 이체 동작도 없다."
+      },
+      {
+        "id": "R12",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "항목·분류·분을 받아 분류별 건수와 분에 전체 건수를 곱한 값을 보여 준다. 기차 출발 일시를 지정할 수 없다."
+      },
+      {
+        "id": "R12",
+        "name": "flow",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "날짜와 분을 기록해 직전 두 기록의 분 차이만 표시한다. 기차 출발 시각과 이동 35분·여유 15분을 구분해 지정할 수 없다."
+      },
+      {
+        "id": "S12",
+        "name": "wiring",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "날짜·수량·내용을 저장하고 수량을 합산한다. 영어 단어 apple과 뜻 사과를 짝으로 등록하거나 답을 제출할 수 없다."
+      },
+      {
+        "id": "S12",
+        "name": "flow",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "날짜·수량·내용을 저장하고 수량을 합산한다. 영어 단어 apple과 뜻 사과를 짝으로 등록하거나 답을 제출할 수 없다."
+      },
+      {
+        "id": "R13",
+        "name": "wiring",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "대상·날짜·담당자를 적는 돌봄 기록이 나왔다. 포장별 무게와 가격, 필요한 사료량을 입력할 수 없다."
+      },
+      {
+        "id": "R13",
+        "name": "flow",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "대상·날짜·담당자를 적는 돌봄 기록이 나왔다. 포장별 무게와 가격, 필요한 사료량을 입력할 수 없다."
+      },
+      {
+        "id": "S13",
+        "name": "wiring",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "상대방과 반납일이 모두 필수라 대여하지 않은 망치를 등록할 수 없다. 반납일순 대여 목록과 반납 완료 목록만 제공한다."
+      },
+      {
+        "id": "S13",
+        "name": "flow",
+        "sample": "B",
+        "route": "flow",
+        "pass": false,
+        "reason": "이름·분류·금액을 받아 이름과 분류별 건수를 센다. 반납 기한과 기준일을 받지 않아 은호의 드릴이 연체됐는지 판별할 수 없다."
+      },
+      {
+        "id": "R14",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "항목별로 시간 한 값만 받아 기준 이상인 기록을 센다. 한결의 9시부터 12시까지를 시작·종료 시각으로 입력할 수 없다."
+      },
+      {
+        "id": "R14",
+        "name": "flow",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "시간대는 문자열로만 저장하고 ‘여러’ 일치와 ‘같’ 하한으로 행을 거른다. 사람마다 빈 시간의 시작과 끝을 입력해 공통 구간을 구할 수 없다."
+      },
+      {
+        "id": "S14",
+        "name": "wiring",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "개인 이름과 점수 한 개를 받아 개별 점수순으로 나열한다. 상대와 양측 점수를 한 경기로 연결할 수 없어 승수와 득실점 차가 나오지 않는다."
+      },
+      {
+        "id": "S14",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "한 행에 한 사람의 이름과 점수 하나만 받는다. 가영과 보라의 11대 4를 한 경기로 기록할 수 없고 이름별 기록 건수로 공동 선두를 고른다."
+      },
+      {
+        "id": "R15",
+        "name": "wiring",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "항목별 지출 합계를 오름차순으로 보여 준다. 식비 5만원과 교통비 3만원의 예산을 정할 수 없어 잔액과 초과액이 나오지 않는다."
+      },
+      {
+        "id": "R15",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "이름과 금액을 받아 이름별 건수와 최다 건수인 이름을 표시한다. 식비·교통비의 예산을 지출과 구분해 설정할 수 없다."
+      },
+      {
+        "id": "S15",
+        "name": "wiring",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "정원 2명을 지정할 수 없다. 이름 목록을 순환하며 이번 차례 한 명과 총인원만 표시해 확정자와 대기 순번을 구분하지 않는다."
+      },
+      {
+        "id": "S15",
+        "name": "flow",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "정원 2명을 지정할 수 없다. 이름 목록을 순환하며 이번 차례 한 명과 총인원만 표시해 확정자와 대기 순번을 구분하지 않는다."
+      },
+      {
+        "id": "R16",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "항목별 총액을 인원으로 나눠 한 사람당 금액을 표시한다. 소희·유진·하늘의 당번 순서와 날짜별 외박자를 지정할 수 없다."
+      },
+      {
+        "id": "R16",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "이름과 온도를 받아 이름별 건수와 최다 건수인 이름을 표시한다. 유진의 둘째 날 외박을 지정하거나 날짜별 당번을 배정할 수 없다."
+      },
+      {
+        "id": "S16",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "단가와 소요량만 입력받아 단가에 소요량을 두 번 곱한다. 원래 개수·목표 개수와 재료별 중량을 함께 지정할 수 없다."
+      },
+      {
+        "id": "S16",
+        "name": "flow",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "재료 이름만 받아 이름별 등록 횟수를 센다. 원래 개수와 목표 개수, 재료별 중량과 보유량을 입력할 수 없다."
+      }
+    ]
+  },
+  "targeted": {
+    "summary": {
+      "wiring": {
+        "attempts": 16,
+        "passed": [
+          "T06"
+        ],
+        "direct": [
+          "T06"
+        ],
+        "fallback": [],
+        "modelResponses": 15,
+        "declined": 0
+      },
+      "flow": {
+        "attempts": 16,
+        "passed": [
+          "T02",
+          "T07",
+          "T11",
+          "T13"
+        ],
+        "direct": [
+          "T02",
+          "T11",
+          "T13"
+        ],
+        "fallback": [
+          "T07"
+        ],
+        "modelResponses": 12,
+        "declined": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "T01",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "30·60·105분의 평균은 50분이지만 첫날 30분을 45분으로 고칠 수 없다. 기록을 누르면 해당 행이 삭제된다."
+      },
+      {
+        "id": "T01",
+        "name": "flow",
+        "sample": "B",
+        "route": "flow",
+        "pass": false,
+        "reason": "60분 초과 기록만 골라 원래 시간으로 평균을 낸다. 30·60·105분을 넣으면 105분이 나온다."
+      },
+      {
+        "id": "T02",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "유일한 기록값이 독서 횟수다. 모임 한 번에 읽은 16쪽을 16회로 입력해야 한다. 숫자만 대입하면 평균은 22에서 20으로 바뀐다."
+      },
+      {
+        "id": "T02",
+        "name": "flow",
+        "sample": "B",
+        "route": "flow",
+        "pass": true,
+        "reason": "수량에 16·25·40쪽을 넣자 평균이 16→20.5→22쪽이 됐다. 마지막 추가를 취소하면 20.5쪽이고 19쪽을 넣으면 20쪽이다."
+      },
+      {
+        "id": "T03",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "8개와 9개를 기록하면 최대 0과 빈 표가 뜬다. 10개 이상인 기록이 없다는 안내가 없다."
+      },
+      {
+        "id": "T03",
+        "name": "flow",
+        "sample": "B",
+        "route": "flow",
+        "pass": false,
+        "reason": "8개와 9개만 있을 때 최댓값 0만 표시해 조건을 충족한 기록이 없다는 사실을 알리지 않는다."
+      },
+      {
+        "id": "T04",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "물고기의 수량만 기록한다. 한 마리의 길이 25cm를 수량 25로 넣어야 한다. 수량 23·24·25·31의 최대는 0→0→25→31이다."
+      },
+      {
+        "id": "T04",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "몸길이를 입력할 곳이 없고 ‘점수’만 기록한다. 점수로 23·24·25·31을 넣으면 최댓값은 0→0→25→31이다."
+      },
+      {
+        "id": "T05",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "분류를 비워 두면 단가 1,200원과 수량 4권을 입력해도 노트를 추가할 수 없다. 집계 항목도 분류별 최대뿐이다."
+      },
+      {
+        "id": "T05",
+        "name": "flow",
+        "sample": "B",
+        "route": "flow",
+        "pass": false,
+        "reason": "노트·펜·파일 각각의 최대 금액을 별도 행에 표시한다. 세 금액 중 최솟값 4,800원을 찾는 계산이 없다."
+      },
+      {
+        "id": "T06",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": true,
+        "reason": "묶음 가격이 12,000·13,000·15,000원이고 최저가는 12,000원이다. 마지막 추가를 취소하면 단가 3,000원이 남고 수량을 3으로 바꿔 추가하면 세 가격 중 9,000원이 최저다."
+      },
+      {
+        "id": "T06",
+        "name": "flow",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "가게별 단가와 묶음 개수를 함께 입력할 수 없다. 목표 금액과 저축액으로 남은 금액을 계산한다."
+      },
+      {
+        "id": "T07",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "시간 조건 없이 전체 행을 세므로 29·30·31·31·39분을 기록하면 5일로 집계한다."
+      },
+      {
+        "id": "T07",
+        "name": "flow",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": true,
+        "reason": "29·30·31·31·39분을 넣자 건수가 0→0→1→2→3이 됐다. 셋째 기록을 골라 30분으로 수정 저장하면 5일의 기록이 유지되고 2일만 집계된다."
+      },
+      {
+        "id": "T08",
+        "name": "wiring",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "결제액을 모두 더해 41,000원을 표시한다. 8,000원을 넘긴 2건을 세는 결과가 없다."
+      },
+      {
+        "id": "T08",
+        "name": "flow",
+        "sample": "B",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "7,999원과 8,000원까지 전액 합산한다. 8,001원을 한 번 더 넣어도 바뀌는 값은 합계 금액뿐이다."
+      },
+      {
+        "id": "T09",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "항목은 그룹 구분에 쓰지 않는다. 기구를 분류로 입력하면 스쿼트·바벨과 런지·바벨이 합쳐져 바벨 최대 55만 남는다."
+      },
+      {
+        "id": "T09",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "이름 한 칸만 그룹 기준이다. 스쿼트를 이름으로 쓰면 바벨 55kg과 덤벨 20kg이 한 그룹으로 합쳐진다."
+      },
+      {
+        "id": "T10",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "기본 조건이 값 0 이하라 첫 측정값 52%가 집계에서 빠진다. 조건을 높여도 분류 한 가지만 묶는다."
+      },
+      {
+        "id": "T10",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "측정값은 ‘거리’로 입력받는다. 방과 시간대를 구분해도 습도 52%를 거리로 기록해야 한다."
+      },
+      {
+        "id": "T11",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "분류만 세므로 장르를 분류로 두면 토요일 소설 2권과 일요일 소설 1권이 소설 3권으로 합쳐진다."
+      },
+      {
+        "id": "T11",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": true,
+        "reason": "이름에 요일, 분류에 장르를 넣고 수량은 건드리지 않았다. 7권을 한 권씩 넣으면 토요일 소설·시집 2·1권, 일요일 소설·시집 1·3권이다. 일요일 소설을 한 권 더 넣자 2·1·2·3권이 됐다."
+      },
+      {
+        "id": "T12",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "분류만 집계한다. 날씨를 분류로 넣으면 하천길·흐림 3회와 공원·흐림 2회가 흐림 5회로 합쳐진다."
+      },
+      {
+        "id": "T12",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "예시 순서에서 하천길·흐림은 셋째부터 다섯째 기록이다. 기록을 누르면 삭제되며 8건을 유지한 채 한 건의 코스를 공원으로 고칠 수 없다."
+      },
+      {
+        "id": "T13",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "사람별 평균과 한 게임의 최고 점수만 나열한다. 평균 120점인 민지와 선우를 공동 1위로 골라 주는 결과가 없다."
+      },
+      {
+        "id": "T13",
+        "name": "flow",
+        "sample": "B",
+        "route": "flow",
+        "pass": true,
+        "reason": "민지·선우·하늘의 평균은 120·120·110점으로 민지와 선우가 공동 선두에 표시됐다. 하늘의 170점을 추가하면 평균은 120·120·130점이고 선두 표에는 하늘만 남는다."
+      },
+      {
+        "id": "T14",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "메뉴를 구분하지 않고 7개 별점 전체의 평균 27÷7만 계산한다. 제육과 불고기의 평균 4점이 따로 나오지 않는다."
+      },
+      {
+        "id": "T14",
+        "name": "flow",
+        "sample": "A",
+        "route": "ordinary",
+        "pass": false,
+        "reason": "내림차순 표에 제육 4점, 불고기 4점, 두부 3.5점이 모두 나온다. 공동 1위를 표시하거나 두 메뉴를 따로 고르는 결과가 없다."
+      },
+      {
+        "id": "T15",
+        "name": "wiring",
+        "sample": "A",
+        "route": "wiring",
+        "pass": false,
+        "reason": "0점 미만의 기록만 골라 예시의 여섯 점수가 모두 제외된다. 표시되는 최대는 0이다."
+      },
+      {
+        "id": "T15",
+        "name": "flow",
+        "sample": "B",
+        "route": "flow",
+        "pass": false,
+        "reason": "사람별 최고점 90·70·99점을 비교해 유나만 뽑는다. 최저점 60점인 지수와 진호가 빠진다."
+      },
+      {
+        "id": "T16",
+        "name": "wiring",
+        "sample": "B",
+        "route": "wiring",
+        "pass": false,
+        "reason": "모델을 구분하지 않고 여섯 기록 전체의 최솟값 6시간만 구한다. 솔과 달의 최단 시간 7시간을 비교할 수 없다."
+      },
+      {
+        "id": "T16",
+        "name": "flow",
+        "sample": "A",
+        "route": "flow",
+        "pass": false,
+        "reason": "솔의 7시간과 8시간 중 8시간을 대표값으로 쓴다. 별과 달도 최장 시간인 12시간과 10시간을 표시한다."
+      }
+    ]
+  }
+}
