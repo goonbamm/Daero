@@ -60,7 +60,10 @@ const book = createBook({
 // this map. A personal recipe takes precedence over a model result.
 const generated = new Map()
 const cached = (text) => ($('#context').checked ? null : generated.get(text.trim().normalize()))
-const planner = (text, base) => book.planner(text, base) ?? cached(text) ?? null
+const planner = (text, base) =>
+  book.planner(text, base) ??
+  cached(text) ??
+  (typeof TINY_PLANNER === 'function' ? TINY_PLANNER(text) : null)
 const interimPlanner = (text, base) =>
   cached(text) ? planner(text, base) : book.interimPlanner(text, base)
 const session = createSession({ planner, interimPlanner, guard: book.guard })
@@ -385,6 +388,7 @@ function paint(specs, start = performance.now(), measure = true) {
     $('#route').textContent = design.features.includes('quantity:whole')
       ? '묶음 수 계산 · 올림과 버림 확인'
       : '추정한 계산식 · 확인 필요'
+  if (design?.features.includes('tiny-lm')) $('#route').textContent = '실험 모델 · 결과 확인'
   if (design?.features.includes('learned:composition'))
     $('#route').textContent = '기기에서 설계 · 계산 방식 확인'
   const records = design?.features.includes('learned:records')

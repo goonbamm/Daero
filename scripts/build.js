@@ -7,6 +7,7 @@ const data = async (name, mime) =>
   'data:' + mime + ';base64,' + (await readFile(file(name))).toString('base64')
 async function bundle(entry, format, define = {}) {
   const result = await build({
+    inject: entry === 'app.js' && process.argv.includes('--tiny') ? ['public/tiny.js'] : [],
     entryPoints: ['public/' + entry],
     target: 'es2022',
     platform: 'browser',
@@ -20,7 +21,11 @@ async function bundle(entry, format, define = {}) {
 }
 
 const viewer = await bundle('widgets.js', 'esm')
-const script = await bundle('app.js', 'iife', { GENLET_VIEWER: JSON.stringify(viewer) })
+const experiment = process.argv.includes('--tiny')
+const script = await bundle('app.js', 'iife', {
+  GENLET_VIEWER: JSON.stringify(viewer),
+  ...(experiment ? {} : { TINY_PLANNER: 'undefined' }),
+})
 const logo = await data('logo.svg', 'image/svg+xml')
 const css = (await read('widgets.css')).replaceAll(
   './valley.webp',
@@ -47,5 +52,6 @@ if (!html.includes('id="widget-css"') || html.includes('src="./') || !html.inclu
   throw new Error('The static build has unresolved resources')
 }
 await mkdir('dist', { recursive: true })
-await writeFile('dist/index.html', html)
-console.log('dist/index.html', Buffer.byteLength(html), 'bytes')
+const target = experiment ? 'dist/Daero-tiny.html' : 'dist/index.html'
+await writeFile(target, html)
+console.log(target, Buffer.byteLength(html), 'bytes')
