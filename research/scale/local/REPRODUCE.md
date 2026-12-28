@@ -28,6 +28,8 @@ Each `first.jsonl` contains 320 attempts plus a header and a footer. The two stu
 
 The locks pin the protocol, model code, source data references, test matrix and order. Verification checks repository consistency. It cannot certify that no similar wording exists outside the archived corpus. To review all three recording studies at once, including the [earlier projection](../projection/README.md#english), run `python3 research/verify_benchmarks.py --only records`.
 
+The [training overlap audit](../novelty/README.md#english) reconstructs the 32,768 supervised rows and compares 64 reference graphs and 68 stored passing programs. It also checks literal overlap with the 336 additional marked phrases. Run `python3 research/scale/novelty/inspect_cases.py --check` to regenerate these comparisons. This check is included in `--only records`.
+
 ## Try the planner locally
 
 ```bash

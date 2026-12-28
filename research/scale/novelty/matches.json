@@ -1,0 +1,2335 @@
+{
+  "source": "5d05e09ce1b14397389f41b49a29a3c4ae7566bb44ec84d03c34265e3d3df1c6",
+  "axes": [
+    "structure",
+    "logic",
+    "vmStructure",
+    "vmLogic",
+    "minimal"
+  ],
+  "signatures": {
+    "S01": "[[\"count/all\",\"gt/value\",\"input/value\",\"insert/value\",\"param/value\",\"rows/value\",\"space/value\",\"sum/all\"],[[0,1,\"filter\"],[1,2,0],[1,4,1],[3,5,0],[3,6,1],[6,5,0],[7,1,\"filter\"],[7,2,0]]]",
+    "S02": "[[\"count/all\",\"gt/value\",\"input/value\",\"insert/value\",\"param/value\",\"rows/value\",\"space/value\"],[[0,1,\"filter\"],[1,2,0],[1,4,1],[3,5,0],[3,6,1],[6,5,0]]]",
+    "S03": "[[\"count/group\",\"gt/value\",\"input/value\",\"insert/value\",\"key/value\",\"param/value\",\"rows/value\",\"space/value\",\"sum/group\"],[[0,1,\"filter\"],[1,2,0],[1,5,1],[3,6,0],[3,7,1],[7,6,0],[8,1,\"filter\"],[8,2,0],[8,4,1]]]",
+    "S04": "[[\"count/group\",\"gt/value\",\"input/value\",\"insert/value\",\"key/value\",\"param/value\",\"rows/value\",\"space/value\"],[[0,1,\"filter\"],[1,2,0],[1,5,1],[3,6,0],[3,7,1],[7,6,0]]]",
+    "S05": "[[\"ge/value\",\"input/value\",\"insert/value\",\"key/value\",\"max/group\",\"mean/group\",\"param/value\",\"rows/value\",\"space/value\"],[[0,1,0],[0,6,1],[2,7,0],[2,8,1],[4,0,\"filter\"],[4,1,0],[4,3,1],[5,0,\"filter\"],[5,1,0],[5,3,1],[8,7,0]]]",
+    "S06": "[[\"ge/value\",\"input/value\",\"insert/value\",\"key/value\",\"max/group\",\"param/value\",\"rows/value\",\"space/value\"],[[0,1,0],[0,5,1],[2,6,0],[2,7,1],[4,0,\"filter\"],[4,1,0],[4,3,1],[7,6,0]]]",
+    "S07": "[[\"ge/value\",\"input/value\",\"insert/value\",\"max/all\",\"mean/all\",\"param/value\",\"rows/value\",\"space/value\"],[[0,1,0],[0,5,1],[2,6,0],[2,7,1],[3,0,\"filter\"],[3,1,0],[4,0,\"filter\"],[4,1,0],[7,6,0]]]",
+    "S08": "[[\"ge/value\",\"input/value\",\"insert/value\",\"max/all\",\"param/value\",\"rows/value\",\"space/value\"],[[0,1,0],[0,4,1],[2,5,0],[2,6,1],[3,0,\"filter\"],[3,1,0],[6,5,0]]]",
+    "S09": "[[\"input/value\",\"insert/value\",\"key/value\",\"max/group\",\"min/group\",\"rows/value\",\"space/value\"],[[1,5,0],[1,6,1],[3,0,0],[3,2,1],[4,0,0],[4,2,1],[6,5,0]]]",
+    "S10": "[[\"input/value\",\"insert/value\",\"key/value\",\"max/group\",\"rows/value\",\"space/value\",\"sum/group\"],[[1,4,0],[1,5,1],[3,0,0],[3,2,1],[5,4,0],[6,0,0],[6,2,1]]]",
+    "S11": "[[\"input/value\",\"insert/value\",\"key/value\",\"max/group\",\"rows/value\",\"space/value\"],[[1,4,0],[1,5,1],[3,0,0],[3,2,1],[5,4,0]]]",
+    "S12": "[[\"input/value\",\"insert/value\",\"key/value\",\"mean/group\",\"min/group\",\"rows/value\",\"space/value\"],[[1,5,0],[1,6,1],[3,0,0],[3,2,1],[4,0,0],[4,2,1],[6,5,0]]]",
+    "S13": "[[\"input/value\",\"insert/value\",\"key/value\",\"mean/group\",\"rows/value\",\"space/value\",\"sum/group\"],[[1,4,0],[1,5,1],[3,0,0],[3,2,1],[5,4,0],[6,0,0],[6,2,1]]]",
+    "S14": "[[\"input/value\",\"insert/value\",\"key/value\",\"mean/group\",\"rows/value\",\"space/value\"],[[1,4,0],[1,5,1],[3,0,0],[3,2,1],[5,4,0]]]",
+    "S15": "[[\"input/value\",\"insert/value\",\"key/value\",\"min/group\",\"rows/value\",\"space/value\"],[[1,4,0],[1,5,1],[3,0,0],[3,2,1],[5,4,0]]]",
+    "S16": "[[\"input/value\",\"insert/value\",\"key/value\",\"rows/value\",\"space/value\",\"sum/group\"],[[1,3,0],[1,4,1],[4,3,0],[5,0,0],[5,2,1]]]",
+    "S17": "[[\"input/value\",\"insert/value\",\"max/all\",\"min/all\",\"rows/value\",\"space/value\"],[[1,4,0],[1,5,1],[2,0,0],[3,0,0],[5,4,0]]]",
+    "S18": "[[\"input/value\",\"insert/value\",\"max/all\",\"rows/value\",\"space/value\",\"sum/all\"],[[1,3,0],[1,4,1],[2,0,0],[4,3,0],[5,0,0]]]",
+    "S19": "[[\"input/value\",\"insert/value\",\"max/all\",\"rows/value\",\"space/value\"],[[1,3,0],[1,4,1],[2,0,0],[4,3,0]]]",
+    "S20": "[[\"input/value\",\"insert/value\",\"mean/all\",\"min/all\",\"rows/value\",\"space/value\"],[[1,4,0],[1,5,1],[2,0,0],[3,0,0],[5,4,0]]]",
+    "S21": "[[\"input/value\",\"insert/value\",\"mean/all\",\"rows/value\",\"space/value\",\"sum/all\"],[[1,3,0],[1,4,1],[2,0,0],[4,3,0],[5,0,0]]]",
+    "S22": "[[\"input/value\",\"insert/value\",\"mean/all\",\"rows/value\",\"space/value\"],[[1,3,0],[1,4,1],[2,0,0],[4,3,0]]]",
+    "S23": "[[\"input/value\",\"insert/value\",\"min/all\",\"rows/value\",\"space/value\"],[[1,3,0],[1,4,1],[2,0,0],[4,3,0]]]",
+    "S24": "[[\"input/value\",\"insert/value\",\"rows/value\",\"space/value\",\"sum/all\"],[[1,2,0],[1,3,1],[3,2,0],[4,0,0]]]"
+  },
+  "cases": {
+    "L01": {
+      "type": "S24",
+      "matches": [
+        978,
+        978,
+        978,
+        991,
+        1680
+      ],
+      "pair": [],
+      "passes": {
+        "aligned": {
+          "type": "S24",
+          "matches": [
+            978,
+            978,
+            978,
+            991,
+            1680
+          ]
+        }
+      },
+      "nearest": {
+        "row": 8250,
+        "intersection": 8,
+        "union": 43
+      },
+      "whole": [],
+      "metricCues": {
+        "sum": []
+      }
+    },
+    "L02": {
+      "type": "S14",
+      "matches": [
+        567,
+        791,
+        567,
+        812,
+        997
+      ],
+      "pair": [],
+      "passes": {
+        "published": {
+          "type": "S14",
+          "matches": [
+            567,
+            791,
+            567,
+            812,
+            997
+          ]
+        },
+        "plus": {
+          "type": "S14",
+          "matches": [
+            567,
+            791,
+            567,
+            812,
+            997
+          ]
+        },
+        "pooled": {
+          "type": "S14",
+          "matches": [
+            567,
+            791,
+            567,
+            812,
+            997
+          ]
+        },
+        "aligned": {
+          "type": "S14",
+          "matches": [
+            567,
+            791,
+            567,
+            812,
+            997
+          ]
+        }
+      },
+      "nearest": {
+        "row": 19454,
+        "intersection": 7,
+        "union": 45
+      },
+      "whole": [],
+      "metricCues": {
+        "mean": [
+          "평균"
+        ]
+      }
+    },
+    "L03": {
+      "type": "S17",
+      "matches": [
+        11,
+        11,
+        11,
+        67,
+        28
+      ],
+      "pair": [],
+      "passes": {
+        "pooled": {
+          "type": "S17",
+          "matches": [
+            11,
+            11,
+            11,
+            67,
+            28
+          ]
+        },
+        "aligned": {
+          "type": "S17",
+          "matches": [
+            11,
+            11,
+            11,
+            67,
+            28
+          ]
+        }
+      },
+      "nearest": {
+        "row": 19780,
+        "intersection": 6,
+        "union": 46
+      },
+      "whole": [],
+      "metricCues": {
+        "min": [],
+        "max": []
+      }
+    },
+    "L04": {
+      "type": "S13",
+      "matches": [
+        22,
+        31,
+        22,
+        31,
+        42
+      ],
+      "pair": [],
+      "passes": {},
+      "nearest": {
+        "row": 19807,
+        "intersection": 5,
+        "union": 50
+      },
+      "whole": [],
+      "metricCues": {
+        "sum": [
+          "총점"
+        ],
+        "mean": [
+          "평균"
+        ]
+      }
+    },
+    "L05": {
+      "type": "S08",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {
+        "published": {
+          "type": "S08",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "plus": {
+          "type": "S08",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "pooled": {
+          "type": "S08",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "aligned": {
+          "type": "S08",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 1875,
+        "intersection": 4,
+        "union": 55
+      },
+      "whole": [],
+      "metricCues": {
+        "max": [
+          "최고점"
+        ]
+      }
+    },
+    "L06": {
+      "type": "S04",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 14063,
+        "intersection": 4,
+        "union": 55
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "몇번",
+          "세어"
+        ]
+      }
+    },
+    "L07": {
+      "type": "S07",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {
+        "plus": {
+          "type": "S07",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "pooled": {
+          "type": "S07",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "aligned": {
+          "type": "S07",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 6307,
+        "intersection": 3,
+        "union": 53
+      },
+      "whole": [],
+      "metricCues": {
+        "max": [
+          "최고점"
+        ],
+        "mean": [
+          "평균"
+        ]
+      }
+    },
+    "L08": {
+      "type": "S03",
+      "matches": [
+        0,
+        0,
+        0,
+        59,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 10486,
+        "intersection": 3,
+        "union": 58
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "건수"
+        ],
+        "sum": [
+          "합"
+        ]
+      }
+    },
+    "L09": {
+      "type": "S14",
+      "matches": [
+        567,
+        791,
+        567,
+        812,
+        997
+      ],
+      "pair": [],
+      "passes": {
+        "published": {
+          "type": "S14",
+          "matches": [
+            567,
+            791,
+            567,
+            812,
+            997
+          ]
+        },
+        "plus": {
+          "type": "S14",
+          "matches": [
+            567,
+            791,
+            567,
+            812,
+            997
+          ]
+        },
+        "pooled": {
+          "type": "S14",
+          "matches": [
+            567,
+            791,
+            567,
+            812,
+            997
+          ]
+        },
+        "aligned": {
+          "type": "S14",
+          "matches": [
+            567,
+            791,
+            567,
+            812,
+            997
+          ]
+        }
+      },
+      "nearest": {
+        "row": 19776,
+        "intersection": 3,
+        "union": 40
+      },
+      "whole": [],
+      "metricCues": {
+        "mean": [
+          "평균"
+        ]
+      }
+    },
+    "L10": {
+      "type": "S19",
+      "matches": [
+        681,
+        681,
+        681,
+        722,
+        1122
+      ],
+      "pair": [],
+      "passes": {
+        "plus": {
+          "type": "S19",
+          "matches": [
+            681,
+            681,
+            681,
+            722,
+            1122
+          ]
+        }
+      },
+      "nearest": {
+        "row": 31803,
+        "intersection": 10,
+        "union": 51
+      },
+      "whole": [],
+      "metricCues": {
+        "max": []
+      }
+    },
+    "L11": {
+      "type": "S13",
+      "matches": [
+        22,
+        31,
+        22,
+        31,
+        42
+      ],
+      "pair": [],
+      "passes": {
+        "plus": {
+          "type": "S13",
+          "matches": [
+            22,
+            31,
+            22,
+            31,
+            42
+          ]
+        },
+        "aligned": {
+          "type": "S13",
+          "matches": [
+            22,
+            31,
+            22,
+            31,
+            42
+          ]
+        }
+      },
+      "nearest": {
+        "row": 7655,
+        "intersection": 6,
+        "union": 45
+      },
+      "whole": [],
+      "metricCues": {
+        "sum": [
+          "합"
+        ],
+        "mean": [
+          "평균"
+        ]
+      }
+    },
+    "L12": {
+      "type": "S20",
+      "matches": [
+        16,
+        16,
+        16,
+        16,
+        34
+      ],
+      "pair": [],
+      "passes": {},
+      "nearest": {
+        "row": 22571,
+        "intersection": 5,
+        "union": 49
+      },
+      "whole": [],
+      "metricCues": {
+        "mean": [
+          "평균",
+          "평균몇"
+        ],
+        "min": []
+      }
+    },
+    "L13": {
+      "type": "S06",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {
+        "plus": {
+          "type": "S06",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 695,
+        "intersection": 5,
+        "union": 37
+      },
+      "whole": [],
+      "metricCues": {
+        "max": []
+      }
+    },
+    "L14": {
+      "type": "S02",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 27870,
+        "intersection": 5,
+        "union": 40
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "몇건",
+          "몇건인지",
+          "세어"
+        ]
+      }
+    },
+    "L15": {
+      "type": "S05",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {
+        "aligned": {
+          "type": "S05",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 9045,
+        "intersection": 7,
+        "union": 53
+      },
+      "whole": [],
+      "metricCues": {
+        "max": [],
+        "mean": [
+          "평균"
+        ]
+      }
+    },
+    "L16": {
+      "type": "S01",
+      "matches": [
+        0,
+        0,
+        0,
+        48,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 19802,
+        "intersection": 6,
+        "union": 50
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [],
+        "sum": [
+          "합"
+        ]
+      }
+    },
+    "L17": {
+      "type": "S19",
+      "matches": [
+        681,
+        681,
+        681,
+        722,
+        1122
+      ],
+      "pair": [],
+      "passes": {
+        "published": {
+          "type": "S19",
+          "matches": [
+            681,
+            681,
+            681,
+            722,
+            1122
+          ]
+        },
+        "plus": {
+          "type": "S19",
+          "matches": [
+            681,
+            681,
+            681,
+            722,
+            1122
+          ]
+        },
+        "aligned": {
+          "type": "S19",
+          "matches": [
+            681,
+            681,
+            681,
+            722,
+            1122
+          ]
+        }
+      },
+      "nearest": {
+        "row": 21882,
+        "intersection": 7,
+        "union": 46
+      },
+      "whole": [],
+      "metricCues": {
+        "max": []
+      }
+    },
+    "L18": {
+      "type": "S15",
+      "matches": [
+        561,
+        794,
+        561,
+        856,
+        975
+      ],
+      "pair": [],
+      "passes": {
+        "plus": {
+          "type": "S15",
+          "matches": [
+            561,
+            794,
+            561,
+            856,
+            975
+          ]
+        },
+        "pooled": {
+          "type": "S15",
+          "matches": [
+            561,
+            794,
+            561,
+            856,
+            975
+          ]
+        },
+        "aligned": {
+          "type": "S15",
+          "matches": [
+            561,
+            794,
+            561,
+            856,
+            975
+          ]
+        }
+      },
+      "nearest": {
+        "row": 3719,
+        "intersection": 4,
+        "union": 48
+      },
+      "whole": [],
+      "metricCues": {
+        "min": []
+      }
+    },
+    "L19": {
+      "type": "S20",
+      "matches": [
+        16,
+        16,
+        16,
+        16,
+        34
+      ],
+      "pair": [],
+      "passes": {
+        "pooled": {
+          "type": "S20",
+          "matches": [
+            16,
+            16,
+            16,
+            16,
+            34
+          ]
+        },
+        "aligned": {
+          "type": "S20",
+          "matches": [
+            16,
+            16,
+            16,
+            16,
+            34
+          ]
+        }
+      },
+      "nearest": {
+        "row": 7191,
+        "intersection": 3,
+        "union": 52
+      },
+      "whole": [],
+      "metricCues": {
+        "mean": [
+          "평균"
+        ],
+        "min": []
+      }
+    },
+    "L20": {
+      "type": "S10",
+      "matches": [
+        23,
+        23,
+        23,
+        72,
+        59
+      ],
+      "pair": [],
+      "passes": {},
+      "nearest": {
+        "row": 21115,
+        "intersection": 3,
+        "union": 59
+      },
+      "whole": [],
+      "metricCues": {
+        "sum": [
+          "누적"
+        ],
+        "max": [
+          "최다횟수"
+        ]
+      }
+    },
+    "L21": {
+      "type": "S08",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {
+        "published": {
+          "type": "S08",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "pooled": {
+          "type": "S08",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "aligned": {
+          "type": "S08",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 9013,
+        "intersection": 4,
+        "union": 60
+      },
+      "whole": [],
+      "metricCues": {
+        "max": []
+      }
+    },
+    "L22": {
+      "type": "S04",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 8900,
+        "intersection": 4,
+        "union": 53
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "몇번",
+          "횟수"
+        ]
+      }
+    },
+    "L23": {
+      "type": "S07",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 19791,
+        "intersection": 3,
+        "union": 55
+      },
+      "whole": [],
+      "metricCues": {
+        "max": [],
+        "mean": [
+          "평균"
+        ]
+      }
+    },
+    "L24": {
+      "type": "S03",
+      "matches": [
+        0,
+        0,
+        0,
+        59,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 9891,
+        "intersection": 6,
+        "union": 68
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "몇번",
+          "횟수"
+        ],
+        "sum": []
+      }
+    },
+    "L25": {
+      "type": "S15",
+      "matches": [
+        561,
+        794,
+        561,
+        856,
+        975
+      ],
+      "pair": [],
+      "passes": {
+        "pooled": {
+          "type": "S15",
+          "matches": [
+            561,
+            794,
+            561,
+            856,
+            975
+          ]
+        },
+        "aligned": {
+          "type": "S15",
+          "matches": [
+            561,
+            794,
+            561,
+            856,
+            975
+          ]
+        }
+      },
+      "nearest": {
+        "row": 16230,
+        "intersection": 4,
+        "union": 55
+      },
+      "whole": [],
+      "metricCues": {
+        "min": []
+      }
+    },
+    "L26": {
+      "type": "S24",
+      "matches": [
+        978,
+        978,
+        978,
+        991,
+        1680
+      ],
+      "pair": [],
+      "passes": {
+        "published": {
+          "type": "S24",
+          "matches": [
+            978,
+            978,
+            978,
+            991,
+            1680
+          ]
+        }
+      },
+      "nearest": {
+        "row": 12249,
+        "intersection": 7,
+        "union": 57
+      },
+      "whole": [],
+      "metricCues": {
+        "sum": []
+      }
+    },
+    "L27": {
+      "type": "S10",
+      "matches": [
+        23,
+        23,
+        23,
+        72,
+        59
+      ],
+      "pair": [],
+      "passes": {
+        "aligned": {
+          "type": "S10",
+          "matches": [
+            23,
+            23,
+            23,
+            72,
+            59
+          ]
+        }
+      },
+      "nearest": {
+        "row": 20513,
+        "intersection": 4,
+        "union": 75
+      },
+      "whole": [],
+      "metricCues": {
+        "sum": [
+          "누적"
+        ],
+        "max": []
+      }
+    },
+    "L28": {
+      "type": "S17",
+      "matches": [
+        11,
+        11,
+        11,
+        67,
+        28
+      ],
+      "pair": [],
+      "passes": {
+        "aligned": {
+          "type": "S17",
+          "matches": [
+            11,
+            11,
+            11,
+            67,
+            28
+          ]
+        }
+      },
+      "nearest": {
+        "row": 20806,
+        "intersection": 6,
+        "union": 66
+      },
+      "whole": [],
+      "metricCues": {
+        "min": [
+          "최단시간"
+        ],
+        "max": [
+          "최장시간"
+        ]
+      }
+    },
+    "L29": {
+      "type": "S06",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {
+        "aligned": {
+          "type": "S06",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 19753,
+        "intersection": 4,
+        "union": 55
+      },
+      "whole": [],
+      "metricCues": {
+        "max": [
+          "제일오래"
+        ]
+      }
+    },
+    "L30": {
+      "type": "S02",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 8250,
+        "intersection": 5,
+        "union": 52
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "세어"
+        ]
+      }
+    },
+    "L31": {
+      "type": "S05",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 19792,
+        "intersection": 4,
+        "union": 62
+      },
+      "whole": [],
+      "metricCues": {
+        "max": [],
+        "mean": [
+          "평균"
+        ]
+      }
+    },
+    "L32": {
+      "type": "S01",
+      "matches": [
+        0,
+        0,
+        0,
+        48,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {
+        "pooled": {
+          "type": "S01",
+          "matches": [
+            0,
+            0,
+            0,
+            48,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 6666,
+        "intersection": 6,
+        "union": 67
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "몇건"
+        ],
+        "sum": [
+          "더하면"
+        ]
+      }
+    },
+    "M01": {
+      "type": "S16",
+      "matches": [
+        534,
+        748,
+        534,
+        770,
+        1359
+      ],
+      "pair": [],
+      "passes": {},
+      "nearest": {
+        "row": 14254,
+        "intersection": 5,
+        "union": 61
+      },
+      "whole": [],
+      "metricCues": {
+        "sum": []
+      }
+    },
+    "M02": {
+      "type": "S22",
+      "matches": [
+        646,
+        646,
+        646,
+        661,
+        1104
+      ],
+      "pair": [],
+      "passes": {},
+      "nearest": {
+        "row": 6828,
+        "intersection": 5,
+        "union": 47
+      },
+      "whole": [],
+      "metricCues": {
+        "mean": [
+          "평균",
+          "평균몇",
+          "회당평균"
+        ]
+      }
+    },
+    "M03": {
+      "type": "S09",
+      "matches": [
+        14,
+        14,
+        14,
+        98,
+        25
+      ],
+      "pair": [],
+      "passes": {},
+      "nearest": {
+        "row": 27868,
+        "intersection": 9,
+        "union": 64
+      },
+      "whole": [],
+      "metricCues": {
+        "min": [],
+        "max": []
+      }
+    },
+    "M04": {
+      "type": "S21",
+      "matches": [
+        21,
+        21,
+        21,
+        21,
+        35
+      ],
+      "pair": [],
+      "passes": {},
+      "nearest": {
+        "row": 19821,
+        "intersection": 3,
+        "union": 51
+      },
+      "whole": [],
+      "metricCues": {
+        "sum": [
+          "다합쳐",
+          "합"
+        ],
+        "mean": [
+          "평균",
+          "평균몇",
+          "하루평균"
+        ]
+      }
+    },
+    "M05": {
+      "type": "S06",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {
+        "pooled": {
+          "type": "S06",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 1449,
+        "intersection": 5,
+        "union": 75
+      },
+      "whole": [],
+      "metricCues": {
+        "max": []
+      }
+    },
+    "M06": {
+      "type": "S02",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {
+        "published": {
+          "type": "S02",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "plus": {
+          "type": "S02",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "pooled": {
+          "type": "S02",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "aligned": {
+          "type": "S02",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 27153,
+        "intersection": 5,
+        "union": 54
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "몇개",
+          "몇개인지",
+          "몇건",
+          "몇건인지",
+          "세어"
+        ]
+      }
+    },
+    "M07": {
+      "type": "S05",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 19794,
+        "intersection": 3,
+        "union": 66
+      },
+      "whole": [],
+      "metricCues": {
+        "max": [],
+        "mean": [
+          "평균"
+        ]
+      }
+    },
+    "M08": {
+      "type": "S01",
+      "matches": [
+        0,
+        0,
+        0,
+        48,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 28413,
+        "intersection": 4,
+        "union": 65
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "개수",
+          "몇개",
+          "몇개인지"
+        ],
+        "sum": [
+          "다합쳐",
+          "합"
+        ]
+      }
+    },
+    "M09": {
+      "type": "S22",
+      "matches": [
+        646,
+        646,
+        646,
+        661,
+        1104
+      ],
+      "pair": [],
+      "passes": {},
+      "nearest": {
+        "row": 14254,
+        "intersection": 6,
+        "union": 61
+      },
+      "whole": [],
+      "metricCues": {
+        "mean": [
+          "평균",
+          "평균얼마"
+        ]
+      }
+    },
+    "M10": {
+      "type": "S11",
+      "matches": [
+        609,
+        609,
+        609,
+        660,
+        1417
+      ],
+      "pair": [],
+      "passes": {
+        "published": {
+          "type": "S11",
+          "matches": [
+            609,
+            609,
+            609,
+            660,
+            1417
+          ]
+        },
+        "plus": {
+          "type": "S11",
+          "matches": [
+            609,
+            609,
+            609,
+            660,
+            1417
+          ]
+        },
+        "pooled": {
+          "type": "S11",
+          "matches": [
+            609,
+            609,
+            609,
+            660,
+            1417
+          ]
+        },
+        "aligned": {
+          "type": "S11",
+          "matches": [
+            609,
+            609,
+            609,
+            660,
+            1417
+          ]
+        }
+      },
+      "nearest": {
+        "row": 7207,
+        "intersection": 5,
+        "union": 57
+      },
+      "whole": [],
+      "metricCues": {
+        "max": [
+          "가장많이낸"
+        ]
+      }
+    },
+    "M11": {
+      "type": "S21",
+      "matches": [
+        21,
+        21,
+        21,
+        21,
+        35
+      ],
+      "pair": [],
+      "passes": {},
+      "nearest": {
+        "row": 26911,
+        "intersection": 2,
+        "union": 46
+      },
+      "whole": [],
+      "metricCues": {
+        "sum": [],
+        "mean": [
+          "평균"
+        ]
+      }
+    },
+    "M12": {
+      "type": "S12",
+      "matches": [
+        14,
+        25,
+        14,
+        25,
+        29
+      ],
+      "pair": [],
+      "passes": {
+        "aligned": {
+          "type": "S12",
+          "matches": [
+            14,
+            25,
+            14,
+            25,
+            29
+          ]
+        }
+      },
+      "nearest": {
+        "row": 21575,
+        "intersection": 7,
+        "union": 83
+      },
+      "whole": [],
+      "metricCues": {
+        "mean": [
+          "평균",
+          "평균얼마"
+        ],
+        "min": [
+          "가장싸게"
+        ]
+      }
+    },
+    "M13": {
+      "type": "S08",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {
+        "aligned": {
+          "type": "S08",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 8315,
+        "intersection": 5,
+        "union": 59
+      },
+      "whole": [],
+      "metricCues": {
+        "max": []
+      }
+    },
+    "M14": {
+      "type": "S04",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 4355,
+        "intersection": 3,
+        "union": 45
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "몇번",
+          "세어"
+        ]
+      }
+    },
+    "M15": {
+      "type": "S07",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {
+        "aligned": {
+          "type": "S07",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 24663,
+        "intersection": 3,
+        "union": 63
+      },
+      "whole": [],
+      "metricCues": {
+        "max": [
+          "제일비싼"
+        ],
+        "mean": [
+          "평균"
+        ]
+      }
+    },
+    "M16": {
+      "type": "S03",
+      "matches": [
+        0,
+        0,
+        0,
+        59,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {
+        "aligned": {
+          "type": "S03",
+          "matches": [
+            0,
+            0,
+            0,
+            59,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 4252,
+        "intersection": 5,
+        "union": 67
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "건수"
+        ],
+        "sum": [
+          "합",
+          "합계"
+        ]
+      }
+    },
+    "M17": {
+      "type": "S11",
+      "matches": [
+        609,
+        609,
+        609,
+        660,
+        1417
+      ],
+      "pair": [],
+      "passes": {
+        "plus": {
+          "type": "S11",
+          "matches": [
+            609,
+            609,
+            609,
+            660,
+            1417
+          ]
+        },
+        "pooled": {
+          "type": "S11",
+          "matches": [
+            609,
+            609,
+            609,
+            660,
+            1417
+          ]
+        },
+        "aligned": {
+          "type": "S11",
+          "matches": [
+            609,
+            609,
+            609,
+            660,
+            1417
+          ]
+        }
+      },
+      "nearest": {
+        "row": 21056,
+        "intersection": 5,
+        "union": 66
+      },
+      "whole": [],
+      "metricCues": {
+        "max": [
+          "가장많이나갔을"
+        ]
+      }
+    },
+    "M18": {
+      "type": "S23",
+      "matches": [
+        632,
+        632,
+        632,
+        674,
+        1083
+      ],
+      "pair": [],
+      "passes": {
+        "pooled": {
+          "type": "S23",
+          "matches": [
+            632,
+            632,
+            632,
+            674,
+            1083
+          ]
+        },
+        "aligned": {
+          "type": "S23",
+          "matches": [
+            632,
+            632,
+            632,
+            674,
+            1083
+          ]
+        }
+      },
+      "nearest": {
+        "row": 9897,
+        "intersection": 7,
+        "union": 57
+      },
+      "whole": [],
+      "metricCues": {
+        "min": []
+      }
+    },
+    "M19": {
+      "type": "S12",
+      "matches": [
+        14,
+        25,
+        14,
+        25,
+        29
+      ],
+      "pair": [],
+      "passes": {
+        "aligned": {
+          "type": "S12",
+          "matches": [
+            14,
+            25,
+            14,
+            25,
+            29
+          ]
+        }
+      },
+      "nearest": {
+        "row": 24645,
+        "intersection": 8,
+        "union": 69
+      },
+      "whole": [],
+      "metricCues": {
+        "mean": [
+          "평균"
+        ],
+        "min": []
+      }
+    },
+    "M20": {
+      "type": "S18",
+      "matches": [
+        21,
+        21,
+        21,
+        52,
+        36
+      ],
+      "pair": [],
+      "passes": {},
+      "nearest": {
+        "row": 24324,
+        "intersection": 2,
+        "union": 58
+      },
+      "whole": [],
+      "metricCues": {
+        "sum": [],
+        "max": []
+      }
+    },
+    "M21": {
+      "type": "S06",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {
+        "pooled": {
+          "type": "S06",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "aligned": {
+          "type": "S06",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 22395,
+        "intersection": 6,
+        "union": 61
+      },
+      "whole": [],
+      "metricCues": {
+        "max": []
+      }
+    },
+    "M22": {
+      "type": "S02",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {
+        "published": {
+          "type": "S02",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 5393,
+        "intersection": 5,
+        "union": 50
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "몇번"
+        ]
+      }
+    },
+    "M23": {
+      "type": "S05",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {
+        "aligned": {
+          "type": "S05",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 19747,
+        "intersection": 4,
+        "union": 69
+      },
+      "whole": [],
+      "metricCues": {
+        "max": [],
+        "mean": [
+          "평균"
+        ]
+      }
+    },
+    "M24": {
+      "type": "S01",
+      "matches": [
+        0,
+        0,
+        0,
+        48,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 19727,
+        "intersection": 4,
+        "union": 55
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [],
+        "sum": [
+          "도합",
+          "합"
+        ]
+      }
+    },
+    "M25": {
+      "type": "S23",
+      "matches": [
+        632,
+        632,
+        632,
+        674,
+        1083
+      ],
+      "pair": [],
+      "passes": {
+        "pooled": {
+          "type": "S23",
+          "matches": [
+            632,
+            632,
+            632,
+            674,
+            1083
+          ]
+        }
+      },
+      "nearest": {
+        "row": 1770,
+        "intersection": 6,
+        "union": 49
+      },
+      "whole": [],
+      "metricCues": {
+        "min": [
+          "가장짧게"
+        ]
+      }
+    },
+    "M26": {
+      "type": "S16",
+      "matches": [
+        534,
+        748,
+        534,
+        770,
+        1359
+      ],
+      "pair": [],
+      "passes": {
+        "plus": {
+          "type": "S16",
+          "matches": [
+            534,
+            748,
+            534,
+            770,
+            1359
+          ]
+        },
+        "pooled": {
+          "type": "S16",
+          "matches": [
+            534,
+            748,
+            534,
+            770,
+            1359
+          ]
+        }
+      },
+      "nearest": {
+        "row": 19843,
+        "intersection": 4,
+        "union": 60
+      },
+      "whole": [],
+      "metricCues": {
+        "sum": [
+          "합"
+        ]
+      }
+    },
+    "M27": {
+      "type": "S18",
+      "matches": [
+        21,
+        21,
+        21,
+        52,
+        36
+      ],
+      "pair": [],
+      "passes": {},
+      "nearest": {
+        "row": 1172,
+        "intersection": 4,
+        "union": 69
+      },
+      "whole": [],
+      "metricCues": {
+        "sum": [],
+        "max": []
+      }
+    },
+    "M28": {
+      "type": "S09",
+      "matches": [
+        14,
+        14,
+        14,
+        98,
+        25
+      ],
+      "pair": [],
+      "passes": {},
+      "nearest": {
+        "row": 15020,
+        "intersection": 4,
+        "union": 61
+      },
+      "whole": [],
+      "metricCues": {
+        "min": [],
+        "max": []
+      }
+    },
+    "M29": {
+      "type": "S08",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 13609,
+        "intersection": 6,
+        "union": 52
+      },
+      "whole": [],
+      "metricCues": {
+        "max": []
+      }
+    },
+    "M30": {
+      "type": "S04",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 4355,
+        "intersection": 2,
+        "union": 48
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "세어",
+          "횟수"
+        ]
+      }
+    },
+    "M31": {
+      "type": "S07",
+      "matches": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair": [
+        "W2"
+      ],
+      "passes": {
+        "aligned": {
+          "type": "S07",
+          "matches": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "nearest": {
+        "row": 19750,
+        "intersection": 5,
+        "union": 68
+      },
+      "whole": [],
+      "metricCues": {
+        "max": [
+          "최장거리"
+        ],
+        "mean": [
+          "평균",
+          "하루평균"
+        ]
+      }
+    },
+    "M32": {
+      "type": "S03",
+      "matches": [
+        0,
+        0,
+        0,
+        59,
+        0
+      ],
+      "pair": [
+        "W4"
+      ],
+      "passes": {},
+      "nearest": {
+        "row": 19759,
+        "intersection": 4,
+        "union": 59
+      },
+      "whole": [],
+      "metricCues": {
+        "count": [
+          "횟수"
+        ],
+        "sum": []
+      }
+    }
+  }
+}

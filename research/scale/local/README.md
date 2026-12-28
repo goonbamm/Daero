@@ -54,6 +54,10 @@
 - 정규화 대조에서 [기존 자료와 일치한 문장](overlap.json)은 없었다. 문장만 섞어서 본 [독립 AI 판독](reader.json)과 80개 정답이 일치했다. L22의 ‘각자’는 참가자마다 따로 보는 해석 외에 전원 조건으로도 읽힐 수 있다. 어느 방식도 이 요청을 통과하지 못했다. 기존 채점을 유지했다.
 - 여전히 오답 18개 중 15개에서 집계 집합이 틀렸다. 외부 연동 요청 16개 중 4개에는 수행 불가능한 앱을 내놨다. 또 공개 Flow가 거절했던 11건에는 오답을 냈다. 따라서 이 구현은 연구용으로만 제공한다. 기존 기본 앱의 예측 경로와 디자인은 유지했다.
 
+## 문장만 새로웠나
+
+[학습 구조와 사후 대조](../novelty/README.md)에서 이름과 숫자를 지우고도 다섯 가지 기준 모두 기존 프로그램과 겹치지 않은 요청은 24개였다. 공개 Flow는 **4/24**, 위치 표시 모델은 **11/24**를 통과했다. 같은 종류를 합치면 **6개 구조**다. 그중 한 번이라도 맞힌 구조는 각각 2개와 5개다. 위치 표시 모델이 맞힌 11개 중 10개는 ‘이상과 최대’ 조합에 집중됐다.
+
 ## 속도는 어디까지 측정했나
 
 표의 시간은 예열된 Node 24에서 한국어 입력부터 컴파일 또는 거절까지다. 각 방식의 실행 순서를 고르게 분배했다. 별도 CPU 한 스레드에서 10M 훈련이 진행 중이었다. [화면 측정](INTERACTION.md)은 별개다. **이미 동작이 확인된 예시 네 개**를 Chromium에서 80번 조작했을 때 입력란 배치 확인까지 중앙값 33.40ms, 첫 행을 자동으로 추가하고 표시값을 읽기까지 67.15ms였다. 화면 크기 390 × 844에서는 40번 모두 스크롤이 필요했다. 음성, 실제 손동작, 물리적인 픽셀 표시, 초기 모델 적재는 포함하지 않는다.
@@ -89,3 +93,5 @@ if (answer.status === 'draft') {
 On 64 independently authored Korean recording tasks, a specialist using learned character-position signals passed **28/64** against **9/64** for the released 228K Flow Transformer. Warm median time from text to a program or decline was **0.866 ms** against **2.995 ms**, excluding rendering. The specialist still emitted 18 wrong apps and declined 18 supported requests. It also emitted apps for four of 16 unsupported external-service requests. It runs a fixed grammar for one quantity, one optional group and cutoff, and up to two aggregates.
 
 The two sparse weight files total 203,863 bytes compressed. Their classification tasks and counts of active coefficients differ from the Transformer’s. The model comparison uses fresh questions. [Browser interaction timings](INTERACTION.md) use four selected development demos. These are separate from the [open-source calculator comparison](../../comparison/six/README.md#english). See [all successes and failures](TABLES.md) and [reproduction instructions](REPRODUCE.md).
+
+A [post hoc analysis](../novelty/README.md#english) found 24 requests across six structures with no matches on any of five training comparisons. The specialist passed 11 of those requests and Flow passed four. Ten of the specialist’s 11 passes used the same combination of an inclusive cutoff and maximum.
