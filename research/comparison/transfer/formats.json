@@ -1,0 +1,33 @@
+{
+  "instruction": "Generate one small live calculator from the Korean goal. Output the raw program only, no prose, code fence or comments. Exactly three editable numeric inputs in the order mentioned by the user and one numeric output that updates when any changes. Use short descriptive Korean labels. Start all inputs at 1. Infer the formula. Use only + - * / and parentheses, and numeric constants if needed. Do not use actions, networks, other components or external data.",
+  "example": "월요일과 화요일, 수요일에 모은 우유의 총량이 궁금해.",
+  "formats": {
+    "genlet": [
+      "Daero program. First line app followed by a short title. Then one declaration per line: num variable = 1, then show label = expression. Use each Korean input label as its variable. No spaces in names.",
+      "app 우유\nnum 월요일 = 1\nnum 화요일 = 1\nnum 수요일 = 1\nshow 총량 = 월요일 + 화요일 + 수요일"
+    ],
+    "openui": [
+      "OpenUI Lang. root = Stack([...]) contains Field(label,$a), Field(label,$b), Field(label,$c), Result(label,expression). Variables $a, $b and $c. Arithmetic directly in expression. Declare initial values on separate lines as shown.",
+      "root = Stack([Field(\"월요일\",$a),Field(\"화요일\",$b),Field(\"수요일\",$c),Result(\"총량\",$a + $b + $c)])\n$a = 1\n$b = 1\n$c = 1"
+    ],
+    "outline": [
+      "Daero outline. One line. Three field names with #1 for their initial values, a vertical bar, then show label=expression. Use each Korean input label as its variable. No spaces in names.",
+      "월요일#1 화요일#1 수요일#1 | show 총량=월요일+화요일+수요일"
+    ],
+    "compact": [
+      "Daero compact. One line. Write the three Korean input labels, then the Korean result label, then the expression using a,b,c for the first, second and third inputs. Separate these five parts with |. All fields default to 1.",
+      "월요일|화요일|수요일|총량|a+b+c"
+    ]
+  },
+  "vectors": [
+    [9, 4, 2],
+    [12, 9, 3],
+    [12, 5, 2],
+    [18, 8, 3]
+  ],
+  "singles": [
+    [12, 8, 3],
+    [12, 5, 3],
+    [12, 5, 2]
+  ]
+}
