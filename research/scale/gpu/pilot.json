@@ -1,0 +1,193 @@
+{
+  "conditions": [
+    {
+      "mode": "train",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "size": "228k",
+      "parameters": 228428,
+      "seed": 403,
+      "batch_size": 64,
+      "rows": 32768,
+      "rows_seen": 1280,
+      "steps": 20,
+      "train_seconds": 2.750834316999999,
+      "elapsed_seconds": 10.889718787999982,
+      "mean_loss": 4.8912006378173825,
+      "peak_cuda_bytes": 84921344,
+      "first_update": {
+        "loss": 6.575557708740234,
+        "gradient_norm": 2.247079610824585,
+        "max_abs_delta": 0.0001602768898010254
+      },
+      "validation": {
+        "rows": 4096,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "loss": 3.730076551437378
+      },
+      "width": 32,
+      "heads": 2,
+      "source_sha256": {
+        "research/scale/train_scale.py": "4a716dbf3b220e5a793f1369e688de5e5c9f6638645a763a754f0776599f47aa",
+        "research/flow/fit.py": "162ad5df6d303fc67fa22270a3b62caab315b6c4ac4596ba8e202386940c0dc3",
+        "research/flow/data.py": "0e8193e8e688041ab17c65b62200f3b222c8f1d5a390af55703aba1dcc97f3f1",
+        "research/wiring/train.py": "5f8ca42704163e9e95cd0fcf5f1626d6043826629507f00857ea426c887e3052",
+        "research/wiring/corpus.py": "8b76e303e39de2b3966963bb3c7d9acd2e8954c87ee16e42410e9a54b8bdd454",
+        "LICENSE": "67fd2a3a6c6d321c6e94f37ed929f08f331aaed656381d9e9081dd74150d6dd7"
+      },
+      "report_sha256": "07ec430bccbef8cf8063adbeb5b2d5b27c744d12d2f193ac3311fbba64631ce1",
+      "files": {
+        "train": "88eb153fb02d064fb18d9c845bb619c72db76d48e50c61d94f30f96f192ac0ba",
+        "valid": "6c4cd5384bab45f573645875b551582cbf16d190564f500867bf0df0b92bd6fd"
+      },
+      "checkpoint_sha256": "f56c2cfa12e4aa181194ff109aab548160405f57f361f37db60625a03477e7f3"
+    },
+    {
+      "mode": "train",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "size": "228k",
+      "parameters": 228428,
+      "seed": 403,
+      "batch_size": 64,
+      "rows": 300000,
+      "rows_seen": 1280,
+      "steps": 20,
+      "train_seconds": 1.2182855069999903,
+      "elapsed_seconds": 4.658347165999999,
+      "mean_loss": 4.8912006378173825,
+      "peak_cuda_bytes": 84921344,
+      "first_update": {
+        "loss": 6.575557708740234,
+        "gradient_norm": 2.247079610824585,
+        "max_abs_delta": 0.0001602768898010254
+      },
+      "validation": {
+        "rows": 4096,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "loss": 3.730076551437378
+      },
+      "width": 32,
+      "heads": 2,
+      "source_sha256": {
+        "research/scale/train_scale.py": "4a716dbf3b220e5a793f1369e688de5e5c9f6638645a763a754f0776599f47aa",
+        "research/flow/fit.py": "162ad5df6d303fc67fa22270a3b62caab315b6c4ac4596ba8e202386940c0dc3",
+        "research/flow/data.py": "0e8193e8e688041ab17c65b62200f3b222c8f1d5a390af55703aba1dcc97f3f1",
+        "research/wiring/train.py": "5f8ca42704163e9e95cd0fcf5f1626d6043826629507f00857ea426c887e3052",
+        "research/wiring/corpus.py": "8b76e303e39de2b3966963bb3c7d9acd2e8954c87ee16e42410e9a54b8bdd454",
+        "LICENSE": "67fd2a3a6c6d321c6e94f37ed929f08f331aaed656381d9e9081dd74150d6dd7"
+      },
+      "report_sha256": "72430c56d96bc79399f6ecc1f71a3fc33b832a8e24140d1529e2e7fcb9895705",
+      "files": {
+        "train": "88eb153fb02d064fb18d9c845bb619c72db76d48e50c61d94f30f96f192ac0ba",
+        "valid": "6c4cd5384bab45f573645875b551582cbf16d190564f500867bf0df0b92bd6fd"
+      },
+      "checkpoint_sha256": "f56c2cfa12e4aa181194ff109aab548160405f57f361f37db60625a03477e7f3"
+    },
+    {
+      "mode": "train",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "size": "2m",
+      "parameters": 1989772,
+      "seed": 403,
+      "batch_size": 64,
+      "rows": 300000,
+      "rows_seen": 1280,
+      "steps": 20,
+      "train_seconds": 1.3184071959999812,
+      "elapsed_seconds": 4.83610162399998,
+      "mean_loss": 2.6152576446533202,
+      "peak_cuda_bytes": 167040512,
+      "first_update": {
+        "loss": 6.613719940185547,
+        "gradient_norm": 5.149268627166748,
+        "max_abs_delta": 0.00016010180115699768
+      },
+      "validation": {
+        "rows": 4096,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "loss": 1.4922481775283813
+      },
+      "width": 264,
+      "heads": 4,
+      "source_sha256": {
+        "research/scale/train_scale.py": "4a716dbf3b220e5a793f1369e688de5e5c9f6638645a763a754f0776599f47aa",
+        "research/flow/fit.py": "162ad5df6d303fc67fa22270a3b62caab315b6c4ac4596ba8e202386940c0dc3",
+        "research/flow/data.py": "0e8193e8e688041ab17c65b62200f3b222c8f1d5a390af55703aba1dcc97f3f1",
+        "research/wiring/train.py": "5f8ca42704163e9e95cd0fcf5f1626d6043826629507f00857ea426c887e3052",
+        "research/wiring/corpus.py": "8b76e303e39de2b3966963bb3c7d9acd2e8954c87ee16e42410e9a54b8bdd454",
+        "LICENSE": "67fd2a3a6c6d321c6e94f37ed929f08f331aaed656381d9e9081dd74150d6dd7"
+      },
+      "report_sha256": "ff687dff0774fbcb741771c403cbc6215bea4a156bb329cb32732a7b7a0b782d",
+      "files": {
+        "train": "88eb153fb02d064fb18d9c845bb619c72db76d48e50c61d94f30f96f192ac0ba",
+        "valid": "6c4cd5384bab45f573645875b551582cbf16d190564f500867bf0df0b92bd6fd"
+      },
+      "checkpoint_sha256": "0c72a1262043c09bfd81361c8f01d9d82fec21b87f57aae4bc6c94eb1e592710"
+    },
+    {
+      "mode": "train",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "size": "10m",
+      "parameters": 10050892,
+      "seed": 403,
+      "batch_size": 64,
+      "rows": 300000,
+      "rows_seen": 1280,
+      "steps": 20,
+      "train_seconds": 1.4520189909999885,
+      "elapsed_seconds": 5.238552409999983,
+      "mean_loss": 4.9023193359375,
+      "peak_cuda_bytes": 375011840,
+      "first_update": {
+        "loss": 6.581452369689941,
+        "gradient_norm": 8.007582664489746,
+        "max_abs_delta": 0.00016006454825401306
+      },
+      "validation": {
+        "rows": 4096,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "loss": 3.928001642227173
+      },
+      "width": 624,
+      "heads": 8,
+      "source_sha256": {
+        "research/scale/train_scale.py": "4a716dbf3b220e5a793f1369e688de5e5c9f6638645a763a754f0776599f47aa",
+        "research/flow/fit.py": "162ad5df6d303fc67fa22270a3b62caab315b6c4ac4596ba8e202386940c0dc3",
+        "research/flow/data.py": "0e8193e8e688041ab17c65b62200f3b222c8f1d5a390af55703aba1dcc97f3f1",
+        "research/wiring/train.py": "5f8ca42704163e9e95cd0fcf5f1626d6043826629507f00857ea426c887e3052",
+        "research/wiring/corpus.py": "8b76e303e39de2b3966963bb3c7d9acd2e8954c87ee16e42410e9a54b8bdd454",
+        "LICENSE": "67fd2a3a6c6d321c6e94f37ed929f08f331aaed656381d9e9081dd74150d6dd7"
+      },
+      "report_sha256": "40b12fa64a222cb661ac57e1acd4c61bb5740c7869711d59a56f7624943b2b27",
+      "files": {
+        "train": "88eb153fb02d064fb18d9c845bb619c72db76d48e50c61d94f30f96f192ac0ba",
+        "valid": "6c4cd5384bab45f573645875b551582cbf16d190564f500867bf0df0b92bd6fd"
+      },
+      "checkpoint_sha256": "58e410663bc2772ea628b4f8d945d77218bfa666ad471b6cb184babed3811082"
+    }
+  ],
+  "estimated_full_seconds": 1605.3723049663904,
+  "within_estimate_gate": true,
+  "capped_seconds_by_job": [
+    600,
+    300,
+    900,
+    3300
+  ],
+  "maximum_combined_dual_gpu_seconds": 10200
+}
