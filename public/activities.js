@@ -118,7 +118,18 @@ function windowed(c, Relation) {
   if (
     !has('calendarWindow') ||
     c.ranked ||
-    has('fee', 'moneyUnit', 'wage', 'months', 'goal', 'page', 'purchase', 'shared', 'threshold') ||
+    has(
+      'fee',
+      'moneyUnit',
+      'wage',
+      'months',
+      'goal',
+      'page',
+      'purchase',
+      'shared',
+      'threshold',
+      'delta'
+    ) ||
     /앞으로|예산|한도|제한|넘지|며칠|비교해서|대비|바로전|직전|남았|남는지|모으고|몇개까지|대출|분납|금리를|세금|구독료|절약|나누|바뀌|그동안|평균적으로|날짜별|지난주와|지난달과/.test(
       raw
     )
@@ -192,6 +203,7 @@ function journal(c, Relation) {
   }
   if (
     has('distinguish') &&
+    !(has('owner') && has('work')) &&
     !has('expiry', 'deadline', 'order', 'due', 'once') &&
     has('memory', 'item', 'memo') &&
     !/인식|사진|자동|어디|위치/.test(raw)

@@ -46,3 +46,7 @@ node research/purpose/ratios.js --directory="$out"
 [인식 결과별 진단](RATE-PATHS.md)에서는 각 문장을 같은 판본에 따로 입력했다. 정답을 보며 중간 인식이나 검토 문장을 고를 수 있어도 7건까지였다. r01은 중간에 4분에 열한 병이라는 관계로 입력과 조작이 됐지만 마지막에 수량 표현이 달라지면서 사라졌다. 원문에서 앱을 만드는 능력, 합성 음성을 받아쓰는 능력, 여러 인식 결과 중 하나를 고르는 능력은 별개다.
 
 저장된 기록의 검증은 `node research/purpose/ratios.js --check`로 한다. Git 이력이 있으면 `node research/purpose/rate-paths.js --check`로 사후 분석도 확인할 수 있다.
+
+## 후속 수정
+
+[별도 테스트](../../tests/opposing-cues.test.js)에서는 r07처럼 단위가 반복되는 이송량 질문을 계산한다. 실제 전송, 금전 거래, 메시지 전송을 처리하는 기능은 없다. r03에서 “분만 마다”로 인식한 시간 표현도 다룬다. “4분의 3”은 분수일 수 있어 일괄적으로 “4분에 3”으로 바꾸지 않는다. 이 수정 후 같은 24개 글 입력을 각각 독립적으로 실행하면 24개가 검사에 통과한다. 인식 문장 재실행은 `node research/purpose/rate-paths.js --current`로 확인할 수 있다.

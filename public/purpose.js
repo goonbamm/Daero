@@ -98,6 +98,30 @@ function analyze(text, interim, prior) {
   // Korean compounds may have the same syllable sequence across a word boundary.
   // Discount stems with a more specific reading in the same span.
   const uninterrupted = compact(text)
+  // A time that has become shorter needs a baseline even if a recognizer
+  // drops the word for "previous". Avoid inferring change from a ranking.
+  if (
+    tags.has('duration') &&
+    /얼마(?:나|만큼)(?:더)?(?:빨라|느려|짧아|길어|줄어|늘어)(?:졌|든|났)/.test(uninterrupted) &&
+    !/평균|가장|제일|총합|합계|첫기록|시작했을때|최초|백분율|퍼센트|대비|예상|비교대상/.test(
+      uninterrupted
+    ) &&
+    /기록|남[겨긴기]|적어|직전|지난번/.test(uninterrupted)
+  )
+    tags.add('delta')
+  // In a "which one is fastest?" question the interrogative can sound
+  // like a word for distance. A real distance or speed remains explicit.
+  if (
+    tags.has('low') &&
+    tags.has('length') &&
+    /빠른|빨리|빠르|짧게/.test(uninterrupted) &&
+    /(?:거|것|게)(?:는|가|이|은)?먼지/.test(uninterrupted) &&
+    !/거리|멀리|더멀|제일먼|가장먼|킬로|키로|미터|시속|속도|먼지량|미세먼지/.test(uninterrupted)
+  ) {
+    tags.delete('length')
+    tags.delete('high')
+    tags.add('duration')
+  }
   // Pooled substrings lose word boundaries. Disambiguate common collisions
   // with the surrounding words before selecting data roles. A participant,
   // an assignee and someone who paid are independent relations.
@@ -594,6 +618,24 @@ function schedule(c) {
   const booking = has('book') && (has('once', 'duration', 'clock', 'date') || /받|잡/.test(raw))
   const owner = has('owner', 'guest') || (has('person') && has('event', 'work', 'loan'))
   const timetable = has('clock') || (has('event', 'work') && has('duration') && has('order'))
+  const dues =
+    has('dues') &&
+    (has('person', 'peer', 'complete') || (has('owner') && /누구|누가/.test(raw))) &&
+    !has('shared', 'equal', 'budget', 'goal', 'sum', 'mean', 'rank')
+  function payments() {
+    const r = new Relation('회비 납부')
+    r.field('회원')
+    return r.step('done').step('note', '아직 내지 않은 회원을 넣고, 납부하면 완료하세요.')
+  }
+  // A club or team name can contain calendar words. A membership
+  // question does not require a date unless timing is also requested.
+  if (
+    dues &&
+    /누(?:가|구)|어느회원|어떤회원/.test(raw) &&
+    !has('due', 'clock', 'deadline', 'when', 'order', 'once', 'attendance') &&
+    !/언제|납부일|날짜|일자|[요매]일|주마다|매주|매월|매달|기한|마감/.test(raw)
+  )
+    return payments()
   if (
     has('days') &&
     has('gap', 'anchor', 'deadline', 'event', 'expiry') &&
@@ -729,15 +771,7 @@ function schedule(c) {
     if (booking) r.step('note', '같은 시각의 중복 예약을 막아요. 진행 시간은 계산하지 않아요.')
     return r
   }
-  if (
-    has('dues') &&
-    has('person', 'peer', 'complete') &&
-    !has('shared', 'equal', 'budget', 'goal', 'sum', 'mean', 'rank')
-  ) {
-    const r = new Relation('회비 납부')
-    r.field('회원')
-    return r.step('done').step('note', '아직 내지 않은 회원을 넣고, 납부하면 완료하세요.')
-  }
+  if (dues) return payments()
   if (has('loan', 'back') && paired && !has('rank', 'mean', 'freq', 'cost', 'perMonth', 'income')) {
     // A previous lending program has the same semantics and two stable labels.
     if (c.legacy.includes('detail') && c.legacy.includes('open')) return null
@@ -1088,6 +1122,18 @@ function observations(c) {
     r.step('note', '시간 단위로 적으세요. 예를 들어 1시간 30분은 1.5입니다.')
   let result = traffic ? 'count' : target
   if (grouped) r.step('by', label)
+  // A result can require more than one statistic from the same rows.
+  // Count each observation once without making the count a new input or
+  // changing the requested sorting key.
+  if (
+    grouped &&
+    !traffic &&
+    has('mean', 'sum') &&
+    /(?:참여|참가|참석|기록|측정|관측|방문|실험|이용|출전)횟수|몇(?:번|회|건)(?:씩|이나|을|인지|[가-힣]{0,12}했)/.test(
+      raw
+    )
+  )
+    r.step('count')
   if (traffic) r.step('count')
   else if (!multi || grouped) {
     let n = 0
@@ -1737,15 +1783,24 @@ export function purpose(text, interim, prior) {
     !/[가-힣]/.test(text) ||
     text.length < 4 ||
     text.length > 200 ||
-    /[=<>:;{}[\]#\\]|하지\s*말|말고|취소|연동|취소해|지워|삭제|바꾸라고|보내|전송|이메일|전해\s*줘|추천\s*검색|조회|구글|뉴스|검색|기온|현위치|실제\s*시간|환율|주식|복리|어디\s*있어\s*$|정확한\s*위치|무슨\s*뜻|번역|알려\s*주지|예측(?!치(?:의|이|와|가|를|을|에서|에|로|\s|$))|확률|미분|표준편차|중앙값|가중|자동\s*인식|자동\s*결제/.test(
+    /[=<>:;{}[\]#\\]|하지\s*말|말고|취소|연동|취소해|지워|삭제|바꾸라고|보내(?!는|면|고있)|전송|이메일|전해\s*줘|추천\s*검색|조회|구글|뉴스|검색|기온|현위치|실제\s*시간|환율|주식|복리|어디\s*있어\s*$|정확한\s*위치|무슨\s*뜻|번역|알려\s*주지|예측(?!치(?:의|이|와|가|를|을|에서|에|로|\s|$))|확률|미분|표준편차|중앙값|가중|자동\s*인식|자동\s*결제/.test(
       text
     )
   )
     return null
   const c = analyze(text, interim, prior)
+  // Only a local rate calculation can use a transfer as an observation.
+  // Never interpret an instruction to contact a recipient as a calculation.
+  const transfer = /보내/.test(text)
+  if (
+    transfer &&
+    (!/몇|얼마/.test(text) ||
+      /자동|대신|해줘|문자|전화|메시지|계좌|송금|메일|카톡|SNS|파일|결제|돈|현금/i.test(text))
+  )
+    return null
   // Several stated preferences can conflict. Keep non-dominated
   // alternatives unless the speaker specified a different rule.
-  if (!c.has('medicine') && !/의약|약물|복용|투약|처방|추천|자동/.test(c.raw)) {
+  if (!transfer && !c.has('medicine') && !/의약|약물|복용|투약|처방|추천|자동/.test(c.raw)) {
     const criteria = readObjectives(text)
     if (criteria) {
       const source = objectiveProgram(criteria)
@@ -1771,7 +1826,10 @@ export function purpose(text, interim, prior) {
   }
   // A measured rate can identify both inputs and the requested output
   // even when the phrase model has never seen the unit.
-  const observed = observedRate(c, Relation) ?? pooled(c, Relation)
+  const measured = observedRate(c, Relation)
+  if (transfer && (!measured || !measured.steps?.some((s) => s.startsWith('show 총량_'))))
+    return null
+  const observed = measured ?? pooled(c, Relation)
   if (observed?.decline) return observed
   if (!observed && !c.keys.length) return null
   const open =

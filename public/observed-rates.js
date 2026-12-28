@@ -115,7 +115,7 @@ function overTime(c, Relation) {
   const reference = times.filter(
     (n) =>
       facts.indexOf(n) === facts.indexOf(rate) - 1 &&
-      /^(?:반)?(?:에(?!서)|당|마다)/.test(compact(n.after).slice(n.unit.length))
+      /^(?:반)?(?:만?(?:에(?!서)|마다)|당)/.test(compact(n.after).slice(n.unit.length))
   )
   if (!prefix && reference.length !== 1) return null
   const sample = prefix ? null : reference[0]
