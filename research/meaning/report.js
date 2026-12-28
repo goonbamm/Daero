@@ -69,6 +69,15 @@ assert.equal(
   442
 )
 if (process.argv.includes('--development')) process.exit(0)
+// Pin the unedited first attempts after scoring the frozen build.
+assert.equal(
+  hashFile('../meaning/goals.jsonl'),
+  '00a7660a3ab29dd369a69a37985751cd86f67d9bc4bb29e7cf16b76c58ab3ee4'
+)
+assert.equal(
+  hashFile('../meaning/browser.jsonl'),
+  '363ae219ecba78b5d4162ff89d11a91f85d52c9dc529d1babe9206a5a3efa35d'
+)
 const goals = read('goals.jsonl')
 assert.equal(goals.length, 40)
 for (const [i, goal] of goals.entries()) {
@@ -128,3 +137,10 @@ console.log(
   times('frames')
 )
 console.log('Target met', successes >= 32 && counts[1] > counts[0])
+assert.deepEqual(counts, [0, 1, 1, 0, 10])
+assert.deepEqual(
+  logs.filter((r) => !r.reason).map((r) => r.id),
+  ['read-13']
+)
+assert.deepEqual(times('sync'), [15.3, 36.9])
+assert.deepEqual(times('frames'), [27, 52.8])

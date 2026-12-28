@@ -6,6 +6,8 @@
 
 Daero comes from the Korean phrase *말하는 대로*, “as you say it.” Previously called Genlet, it still uses the [`realtime-genapp` package and imports](docs/sdk.md).
 
+**New Korean example** · Choose **더 보기 → 비 오는 날**. Daero infers a weather filter and a step count from a question about rainy days. In the [latest check](research/meaning/README.md) the extended planner passed 40/40 previously seen questions and **1/40 new phrasings** written by a local model. All attempts count, including incomplete questions. Check the suggested fields before using a generated book.
+
 **[Try the main demo](demo/Daero.zip?raw=true)** · Ask “What is the average depth where coating is amber and diameter is greater than 8?” Enter a few measurements and change the filter. The notebook starts empty. Only the data you enter is used. You can also import [`realtime-genapp/records`](docs/sdk.md#record-books). The [integration retest](research/conversation/README.md) passed 39/40 previously seen Korean text prompts, with 24 ms median and 31 ms p95 to the second browser frame. On English WikiSQL, the main planner passed 3,318/4,485.
 
 **[Compare 40 new Korean requests](demo/Daero-records.zip?raw=true)** · In the main app, standard speech recognition and early drafts passed 2 and 6 respectively by 250 ms after speech, and 9 and 10 by two seconds. Even the exact text passed only 18. Open **Daero-records.html** to see what changed and edit the programs. [Targets, misses and first logs](research/conversation/RESULTS.md)
