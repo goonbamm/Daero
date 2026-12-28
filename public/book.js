@@ -28,10 +28,10 @@ export function createBook({ modal, close, applied }) {
       i = 1
     if (app.length) {
       while (catalog.aliases.includes(alias)) alias = '내 앱 ' + ++i
-      const block = ['## ' + alias, '', '```genlet', ...app.map(encodeLine), '```'].join('\n')
+      const block = ['## ' + alias, '', '```daero', ...app.map(encodeLine), '```'].join('\n')
       editor.value = [source.trim(), block].filter(Boolean).join('\n\n')
     }
-    editor.placeholder = '## 내 메모\n\n```genlet\n["notes"]\n```'
+    editor.placeholder = '## 내 메모\n\n```daero\n["notes"]\n```'
     const submit = button(
       'enter',
       '이 탭에 적용',
@@ -50,7 +50,7 @@ export function createBook({ modal, close, applied }) {
           const line = error.message.match(/at line (\d+)/)?.[1]
           feedback.textContent =
             (line ? line + '번째 줄을 확인하세요. ' : '') +
-            '제목, 중복된 이름, 숫자 인자와 genlet 블록을 확인하세요. 이전 레시피가 유지됩니다.'
+            '제목, 중복된 이름, 숫자 인자와 daero 코드 블록을 확인하세요. 이전 레시피가 유지됩니다.'
           return
         }
         close()

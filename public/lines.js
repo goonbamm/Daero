@@ -14,7 +14,7 @@ const layouts = new Map([
 ])
 
 function invalid() {
-  throw new TypeError('Invalid Genlet record')
+  throw new TypeError('Invalid Daero record')
 }
 
 export function decodeLine(line) {
@@ -67,7 +67,7 @@ export function compileRecipes(markdown) {
   for (const [n, raw] of markdown.split(/\r?\n/).entries()) {
     const line = raw.trim()
     const fail = () => {
-      throw new SyntaxError('Invalid Genlet recipe at line ' + (n + 1))
+      throw new SyntaxError('Invalid Daero recipe at line ' + (n + 1))
     }
     if (otherFence) {
       if (line === '```') otherFence = false
@@ -90,12 +90,12 @@ export function compileRecipes(markdown) {
       }
     } else if (line.startsWith('## ')) {
       aliases = line.slice(3).split('|').map(normalizeAlias)
-    } else if (line === '```genlet') {
+    } else if (line === '```daero' || line === '```genlet') {
       if (!aliases.length) fail()
       records = []
     } else if (line.startsWith('```')) otherFence = true
   }
-  if (records) throw new SyntaxError('Unclosed Genlet block')
+  if (records) throw new SyntaxError('Unclosed Daero block')
   indexPatterns(recipes)
   return recipes
 }
@@ -123,7 +123,7 @@ export function indexPatterns(recipes) {
     const args = []
     const keys = new Set()
     const fail = () => {
-      throw new SyntaxError('Invalid Genlet recipe pattern ' + alias)
+      throw new SyntaxError('Invalid Daero recipe pattern ' + alias)
     }
     if (/[\d#]/.test(alias)) fail()
     const shape = spaces(

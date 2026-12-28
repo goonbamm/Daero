@@ -1,4 +1,4 @@
-// Recreate the README picture using only visible demo controls. The runtime
+// Recreate the guide and README pictures with visible demo controls. The runtime
 // number is machine-dependent, so the captured app omits the stopwatch.
 import { chromium } from 'playwright'
 import { readFile, mkdir } from 'node:fs/promises'
@@ -54,6 +54,50 @@ try {
     path: 'docs/media/purpose.jpg',
     quality: 91,
     fullPage: true,
+    animations: 'disabled',
+  })
+  // Pair real, populated renderers at the same mobile width. Only the
+  // background and the two prompts belong to the comparison figure.
+  const freeze = () => {
+    const figure = document.createElement('figure')
+    const caption = document.createElement('figcaption')
+    caption.textContent = document.querySelector('#text').value
+    figure.append(caption, document.querySelector('#surface .genlet').cloneNode(true))
+    return figure
+  }
+  const expenses = await page.evaluateHandle(freeze)
+  await page.click('#other')
+  await page.locator('#rules').getByRole('button', { name: '비 오는 날' }).click()
+  for (const [weather, steps] of [
+    ['비', 8400],
+    ['눈', 6000],
+    ['비', 9300],
+    ['맑음', 7200],
+    ['눈', 5800],
+    ['비', 7500],
+  ]) {
+    await fill('입력 날씨', weather)
+    await fill('입력 걸음 수', steps)
+    await click('기록')
+  }
+  assert.equal(await app.locator('output').textContent(), '8,400')
+  const steps = await page.evaluateHandle(freeze)
+  await page.addStyleTag({
+    content: `
+    body { display:grid; grid-template-columns: 1fr 1fr; align-items:start;
+           gap:24px; padding:28px; min-height:0; background:linear-gradient(130deg,#e5edff,#f4f7ff) }
+    figure { margin:0; min-width:0 }
+    figcaption { display:flex; gap:12px; align-items:center; font-size:18px; font-weight:650;
+                 letter-spacing:-.035em; line-height:1.45; padding:0 10px; margin-bottom:18px;
+                 text-wrap:balance; word-break:keep-all; min-height:54px; color:#182746 }
+    figcaption::before { content:'“'; font: bold 48px/1 Georgia,serif; color:#2954dc }
+  `,
+  })
+  await page.setViewportSize({ width: 992, height: 1000 })
+  await page.evaluate((cards) => document.body.replaceChildren(...cards), [expenses, steps])
+  await page.mouse.move(1, 1)
+  await page.locator('body').screenshot({
+    path: 'docs/media/daero-apps.png',
     animations: 'disabled',
   })
 } finally {

@@ -1,6 +1,6 @@
 # Daero SDK
 
-Daero was previously called Genlet. Existing projects keep the `realtime-genapp` package name and imports, `GENLET_*` settings, `genlet` recipe blocks and `.genlet` styles.
+Use `realtime-genapp` for package imports. The [compatibility guide](daero.md) covers existing `GENLET_*` settings, recipes and `.genlet` styles.
 
 ES modules, no runtime dependencies. The root entry point is headless. The optional browser entry needs a DOM. TypeScript declarations ship with both. With a checkout use relative paths to `public/index.js`, `public/browser.js` and `public/widgets.css`. Install the v0.7 development SDK with `npm install "github:goonbamm/realtime-genapp#feat/daero-0.7"`. To pin a build, replace the branch after `#` with its full Git commit ID.
 
@@ -276,6 +276,8 @@ app.destroy()
 
 Mount owns the container's children. The renderer uses the element's nearest language attribute unless given `ko` or `en`. Field labels, checklist items and titles are data, so they keep their original language. The CSS is scoped under `.genlet` and references a local landscape asset. Keep it beside the stylesheet when serving files directly.
 
+The demo, SDK and standalone export share a responsive renderer. It reads the program's control order and result types. For a form followed by results, containers at least 728 CSS pixels wide show the two groups side by side. Narrower containers stack them. Interleaved controls and results keep their source order. The renderer supplies grouping, icons, focus styles and action colors. The generated program supplies data and behavior, with no layout markup or CSS. [Compare two generated apps](media/daero-apps.png).
+
 For a renderer without a planner, use `createRenderer(container, options?)` and `render(app, committedApp?)`. Passing the last committed app protects its instances from eviction during speculative revisions. Call `destroy()` when done. Use different instances for different users.
 
 ## Stream whole records
@@ -352,14 +354,14 @@ const session = createSession({
 })
 ```
 
-The small Markdown subset accepts a level-two heading of aliases separated by a vertical bar and one triple-backtick block tagged `genlet`. The compiler ignores prose, trims and lowercases aliases, and rejects duplicate aliases or invalid records. A supplied map replaces the built-in aliases. It does not replace the natural language rules. See the repository's `recipes.md` for examples.
+The small Markdown subset accepts a level-two heading of aliases separated by a vertical bar and one triple-backtick block tagged `daero`. Existing `genlet` blocks can appear alongside `daero` blocks. The same validation rules apply to both. The compiler ignores prose, trims and lowercases aliases, and rejects duplicate aliases or invalid records. A supplied map replaces the built-in aliases. It does not replace the natural language rules. See the repository's `recipes.md` for examples.
 
 An alias can include typed numeric slots. For example, save this recipe and try `study 25 min rest 5 min`.
 
 ````md
 ## study mode | study {minutes} min rest {break} min
 
-```genlet
+```daero
 ["timer",1200,300]
 ["notes"]
 ```

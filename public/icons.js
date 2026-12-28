@@ -1,4 +1,13 @@
 const icons = {
+  undo: 'M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2',
+  graph: 'M3 4v16h18M7 14l4-5 3 3 6-7M16 5h4v4',
+  rows: 'M3 4h18v16H3zM3 9h18M3 14.5h18M10 9v11',
+  target: 'M20.7 9.8A9 9 0 1 1 14.2 3.3M16.9 11.5a5 5 0 1 1-4.4-4.4M12 12l9-9M17 3v4h4',
+  check: 'm4 12 5 5 11-11',
+  info: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 11v5M12 8h.01',
+  remove: 'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',
+  edit: 'm15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
   program: 'M3 5h18v14H3zM3 9h18M9 9v10M12 14h6M15 11v6',
   wave: 'M3 10v4M7 6v12M12 3v18M17 6v12M21 10v4',
   back: 'M20 12H4M11 5l-7 7 7 7',

@@ -310,6 +310,7 @@ try {
   await page.getByRole('button', { name: '레시피 만들기' }).click()
   const editor = page.getByLabel('내 레시피 마크다운')
   const recipe = await editor.inputValue()
+  assert.match(recipe, /```daero\n/)
   assert.match(recipe, /"timer",600,300/)
   assert.ok(!recipe.includes('개인 메모'))
   await editor.fill(recipe.replace('내 앱', '{minutes}분 회고'))

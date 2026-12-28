@@ -235,6 +235,15 @@ test('stream exposes valid complete prefixes, requires a complete interactive ap
   assert.ok(!messages[0].content.includes(statement))
 })
 
+test('stream accepts both Daero and legacy Markdown fences, including split tokens', async () => {
+  for (const tag of ['daero', 'genlet', 'text']) {
+    const fenced = ['```' + tag, statement, '```'].join('\n')
+    const chunks = await Array.fromAsync(programStream(Array.from(fenced)))
+    assert.equal(chunks.at(-1).source, statement)
+  }
+  await assert.rejects(Array.fromAsync(programStream(['```daero-extra\n', statement])))
+})
+
 test('brief declarations become explicit, bounded and live programs', async () => {
   const input =
     'hours = 4\nrate = 6\nsamples = []\nPay = hours * rate\nbutton Save => samples = append(samples,Pay)\nSum = sum(samples)'

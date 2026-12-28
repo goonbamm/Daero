@@ -8,8 +8,8 @@
     'Apple SD Gothic Neo',
     'Noto Sans CJK KR',
     sans-serif;
-  color: #192238;
-  --blue: #325ffd;
+  color: #182746;
+  --blue: #2954dc;
   --pale: #edf3ff;
   --line: #e1e6ef;
   --gray: #626e84;
@@ -24,9 +24,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 28% 23%, #edf4ff88, transparent 46%),
-    radial-gradient(ellipse at 74% 22%, #f0efff8a, transparent 43%), #f8faff;
+  background: radial-gradient(ellipse at 52% 12%, #e7efffac, transparent 54%), #f7f9fd;
 }
 button,
 input,
@@ -129,12 +127,12 @@ nav {
   border-radius: 50%;
 }
 main {
-  width: min(914px, 92%);
+  width: min(968px, 92%);
   margin: 0 auto;
   padding: clamp(36px, 7vh, 84px) 0 44px;
 }
 .intro {
-  width: min(780px, 100%);
+  width: min(794px, 100%);
   margin: 0 auto;
 }
 h1 {
@@ -150,10 +148,10 @@ h1 {
   display: flex;
   align-items: center;
   gap: 12px;
-  border-radius: 24px;
+  border-radius: 20px;
   background:
     linear-gradient(white, white) padding-box,
-    linear-gradient(110deg, #8eafff, #b7caff 46%, #b8a4ff) border-box;
+    linear-gradient(110deg, #90afff, #b9caff 46%, #99b4f6) border-box;
   border: 1.5px solid transparent;
   padding: 14px 15px 14px 25px;
   box-shadow:
@@ -252,7 +250,7 @@ h1 {
   font-size: 14px;
   gap: 7px;
   font-weight: 500;
-  border-radius: 44px;
+  border-radius: 11px;
   padding: 9px 15px;
   background: #fff;
   border: 1px solid #dfe5f0;
@@ -390,8 +388,8 @@ h1 {
   display: block;
 }
 #empty {
-  border: 1px solid #e2e8f3;
-  border-radius: 26px;
+  border: 1px solid #dce4f2;
+  border-radius: 22px;
   background: white;
   box-shadow:
     0 9px 26px #3245640b,
@@ -1006,20 +1004,19 @@ nav button:hover,
   height: 16px;
   color: var(--blue);
 }
-#ideas button[aria-pressed='true'],
 #other[aria-expanded='true'] {
   color: #204ccf;
   border-color: #9eb9ff;
   background: #eaf1ff;
 }
-#ideas button:nth-child(2) svg {
-  color: #8143e9;
+#ideas button[aria-pressed='true'] {
+  color: #1d47c6;
+  background: #edf3ff;
+  box-shadow: 0 0 0 1px #5278ef;
+  border-color: transparent;
 }
-#ideas button:nth-child(3) svg {
-  color: #087b79;
-}
-#ideas button:nth-child(4) svg {
-  color: #b66108;
+#ideas button:not([aria-pressed='true']):not(:hover) svg {
+  color: #566c8d;
 }
 #other[aria-expanded='true'] svg {
   transform: rotate(45deg);
@@ -1126,16 +1123,15 @@ dialog.source-open {
 }
 @media (max-width: 400px) {
   #prompt {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    border-radius: 18px;
+    border-radius: 16px;
+    padding: 10px;
   }
   #text {
-    flex: 1 0 100%;
+    line-height: 1.45;
   }
   #prompt button {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
   }
   #prompt svg {
     width: 20px;

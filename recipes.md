@@ -10,14 +10,14 @@ The compiler only reads tuple data. You can describe the recipe in any language.
 
 Keep a book open for twenty minutes and take notes.
 
-```genlet
+```daero
 ["timer",1200,300]
 ["notes"]
 ```
 
 ## 회의 준비 | meeting kit | {minutes}분 회의 준비 | {minutes} minute meeting kit
 
-```genlet
+```daero
 ["checklist",["안건 확인","결정 사항 정리","담당자 지정"]]
 ["timer",1800,300]
 ["notes"]
@@ -25,20 +25,20 @@ Keep a book open for twenty minutes and take notes.
 
 ## 여행 가계부 | travel budget | 모임 정산 | 여행 정산 | {people}명 여행 가계부 | travel budget for {people} people
 
-```genlet
+```daero
 ["tracker","여행 가계부",[["날짜","date"],["항목","text"],["금액","number","원"]]]
 ["split",{"sum":"금액"},4]
 ```
 
 ## 할인 계산기 | discount calculator
 
-```genlet
+```daero
 ["calculator","할인 계산기","정가 50000원 × (1 - 할인율 20%)"]
 ```
 
 ## 커피 원두 계산기 | coffee ratio
 
-```genlet
+```daero
 ["calculator","필요한 원두 (g)","물 300g ÷ 비율 15"]
 ["timer",180,60]
 ```

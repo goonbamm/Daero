@@ -5,7 +5,7 @@ import { encode } from 'gpt-tokenizer/encoding/o200k_base'
 import { pathToFileURL } from 'node:url'
 import { arms, tasks, mountable, reversed, verdict, supplementary } from './score.js'
 import { records, json, file, digest } from './deps.js'
-import { renderStats, modelStats } from './stats.js'
+import { names, renderStats, modelStats } from './stats.js'
 import { tables } from './tables.js'
 const positive = (n) => Number.isFinite(n) && n > 0
 const hash = (s) => /^[a-f0-9]{64}$/.test(s)
@@ -108,24 +108,24 @@ export async function checkedData() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const data = await checkedData()
   const { main, stress, runs } = data
-  for (const [ko, document, readme] of [
-    [true, '../../docs/comparison.md', '../../README.ko.md'],
-    [false, 'README.md', '../../README.md'],
+  for (const [ko, document, guide] of [
+    [true, '../../docs/comparison.md', '../../docs/research-guide.ko.md'],
+    [false, 'README.md', '../../docs/research-guide.md'],
   ]) {
     const { model, render } = tables(data, ko)
     const doc = await readFile(file(document), 'utf8')
     assert.ok(doc.includes(model) && doc.includes(render), 'Refresh both tables in ' + document)
     assert.ok(
-      (await readFile(file(readme), 'utf8')).includes(model),
-      'Refresh the table in ' + readme
+      (await readFile(file(guide), 'utf8')).includes(model),
+      'Refresh the table in ' + guide
     )
   }
   for (const arm of arms) {
-    console.log('model', arm, JSON.stringify(modelStats(runs.filter((r) => r.arm === arm))))
+    console.log('model', names[arm], JSON.stringify(modelStats(runs.filter((r) => r.arm === arm))))
     for (const group of [main, stress]) {
       const scope = group.meta.waitFrames ? 'render' : 'immediate'
       const selected = group.rows.filter((r) => r.arm === arm)
-      console.log(scope, arm, JSON.stringify(renderStats(selected)))
+      console.log(scope, names[arm], JSON.stringify(renderStats(selected)))
       for (const task of tasks) {
         const stats = renderStats(selected.filter((r) => r.task === task))
         console.log(' ', task, stats.passed + '/' + stats.n, stats.stable.p50, stats.stable.p95)

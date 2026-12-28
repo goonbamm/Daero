@@ -13,11 +13,19 @@
     'Apple SD Gothic Neo',
     'Noto Sans CJK KR',
     sans-serif;
-  color: #192238;
-  --blue: #325ffd;
+  color: #182746;
+  --blue: #2954dc;
   --pale: #edf3ff;
-  --line: #e1e6ef;
-  --gray: #626e84;
+  --line: #e1e7f1;
+  --gray: #52627c;
+  --panel-gap: clamp(16px, 3cqi, 28px);
+  --control-radius: 10px;
+  --field-edge: #cad5e6;
+  --panel-shadow: 0 8px 24px #223c7210, 0 1px 3px #223c7208;
+  --active-edge: #466bea;
+  --danger: #b32c41;
+  line-height: 1.5;
+  font-size: 16px;
   letter-spacing: -0.025em;
 }
 .genlet * {
@@ -87,30 +95,14 @@
   color: white;
   box-shadow: 0 4px 12px #294fc938;
 }
-.genlet .checklist svg,
-.genlet .notes svg {
-  color: #00a384;
-}
-.genlet .coins svg,
-.genlet .split svg {
-  color: #e59922;
-}
-.genlet .counter svg {
-  color: #269bec;
-}
-.genlet .tracker svg {
-  color: #9467eb;
-}
 .genlet .widget {
-  border: 1px solid #e2e8f3;
-  border-radius: 26px;
+  border: 1px solid #dce4f2;
+  border-radius: 22px;
   background: white;
-  box-shadow:
-    0 9px 26px #3245640b,
-    0 2px 6px #32456406;
-  overflow: hidden;
+  box-shadow: var(--panel-shadow);
   min-width: 0;
-  padding: 36px 42px;
+  overflow: hidden;
+  padding: var(--panel-gap);
 }
 .genlet .widget.timer {
   background:
@@ -211,34 +203,50 @@
   overflow-wrap: anywhere;
 }
 .genlet .widget h2 {
-  margin-bottom: 24px;
+  margin-bottom: 22px;
+  gap: 12px;
+  letter-spacing: -0.04em;
+  color: #182540;
+  line-height: 1.36;
 }
 .genlet .widget h2 svg {
-  width: 23px;
-  height: 23px;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  color: var(--blue);
+  stroke-width: 1.85;
+  background: var(--pale);
+  border: 1px solid #dce6ff;
+  border-radius: 12px;
 }
-.genlet .widget input:not([type='checkbox']),
+.genlet .widget input:not([type='checkbox'], [type='range']),
+.genlet .widget select,
 .genlet textarea {
-  background: #f8faff;
-  outline: none;
+  background: #fff;
   width: 100%;
   min-width: 0;
-  height: 46px;
-  padding: 0 14px;
-  border: 1px solid #dce3ef;
-  border-radius: 12px;
+  height: 44px;
+  padding: 0 12px;
+  outline: none;
+  border: 1px solid var(--field-edge);
+  border-radius: var(--control-radius);
+  font: inherit;
   font-size: 16px;
-  color: #1b2c49;
+  color: #152747;
+  box-shadow: 0 1px 2px #11234708;
+  font-variant-numeric: tabular-nums;
 }
-.genlet .widget input:focus,
-.genlet textarea:focus {
-  border-color: #719aff;
+.genlet .widget :is(input:not([type='checkbox'], [type='range']), select, textarea):focus {
+  border-color: var(--active-edge);
   box-shadow: 0 0 0 3px #e7edff;
 }
+.genlet .widget :is(input, select, textarea)[aria-invalid='true'] {
+  border-color: var(--danger);
+}
 .genlet textarea {
-  height: 170px;
+  height: 150px;
   resize: vertical;
-  padding: 14px;
+  padding: 12px;
   line-height: 1.6;
 }
 .genlet .row {
@@ -343,9 +351,6 @@
   margin-top: 0;
   margin-bottom: 18px;
 }
-.genlet .calculator h2 svg {
-  color: #4e67e1;
-}
 .genlet .row,
 .genlet .entry {
   min-width: 0;
@@ -439,11 +444,13 @@
 }
 
 /* Program views. All layout and color choices stay in the renderer. */
-.genlet .widget.program {
+.genlet .widget.program,
+.genlet .pg-form,
+.genlet .pg-results {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: clamp(16px, 4cqi, 34px);
+  gap: 16px;
   overflow-wrap: anywhere;
 }
 .genlet:has(> .program:only-child) {
@@ -452,60 +459,108 @@
 .genlet .program [hidden] {
   display: none !important;
 }
-.genlet .pg-heading,
-.genlet .pg-actions {
+.genlet .pg-heading {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
 }
 .genlet .pg-heading h2 {
   margin: 0 auto 0 0;
   min-width: 0;
   word-break: keep-all;
   text-wrap: balance;
-  gap: 10px;
-  font-size: 22px;
-  font-weight: 740;
-}
-.genlet .pg-heading h2::before {
-  content: '';
-  width: 9px;
-  height: 22px;
-  border-radius: 6px;
-  background: var(--blue);
-  flex: none;
+  font-size: clamp(18px, 2.7cqi, 22px);
+  font-weight: 720;
 }
 .genlet .pg-back {
+  background: white;
+  border: 1px solid var(--line);
+  color: #465977;
   font-size: 13px;
-  padding: 7px 10px;
-  color: #40516a;
-  background: #f3f6fb;
+  gap: 6px;
+  padding: 7px 11px;
+  min-height: 35px;
+  border-radius: 9px;
+  flex: none;
+}
+.genlet .pg-back svg,
+.genlet .pg-actions svg,
+.genlet .pg-note svg {
+  width: 16px;
+  height: 16px;
 }
 .genlet .program button:disabled {
   cursor: default;
-  color: #63728d;
-  background: #eef1f6;
+  color: #68768e;
+  background: #f4f6fa;
+  border-color: #e9edf4;
   box-shadow: none;
+  transform: none;
+}
+.genlet .pg-panes,
+.genlet .pg-history {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.genlet .pg-history {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 4px;
+  gap: 12px;
 }
 .genlet .pg-inputs,
 .genlet .pg-outputs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(136px, 100%), 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(146px, 100%), 1fr));
+  gap: 13px;
 }
 .genlet .pg-input {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  justify-content: center;
+  gap: 6px;
+  justify-content: flex-end;
 }
 .genlet .pg-input span,
 .genlet .pg-caption {
   font-size: 14px;
+  line-height: 1.5;
   font-weight: 600;
   color: #455570;
+}
+.genlet .pg-inputs > .pg-input:only-child {
+  grid-column: 1/-1;
+}
+@container genlet (min-width: 728px) {
+  .genlet .pg-panes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+    gap: 0;
+  }
+  .genlet .pg-form {
+    padding-right: var(--panel-gap);
+  }
+  .genlet .pg-results {
+    border-inline-start: 1px solid var(--line);
+    padding-left: var(--panel-gap);
+  }
+  .genlet .pg-panes .pg-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .genlet .pg-panes .pg-inputs > :last-child:nth-child(odd),
+  .genlet .pg-panes .pg-inputs > .pg-day {
+    grid-column: 1/-1;
+  }
+  .genlet .pg-panes .pg-inputs:has(> .pg-day) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .genlet .pg-history:has(> .pg-block + .pg-block:last-child):not(:has(.pg-section)) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+    gap: var(--panel-gap);
+  }
 }
 .genlet .pg-prose {
   grid-column: 1 / -1;
@@ -517,15 +572,7 @@
   color: inherit;
   accent-color: var(--blue);
 }
-.genlet .pg-input :is(select, input:not([type='checkbox'], [type='range'])) {
-  background: #fbfcff;
-  border: 1px solid #cfdaef;
-  border-radius: 10px;
-  padding: 10px 12px;
-  height: 44px;
-  font-size: 17px;
-  font-variant-numeric: tabular-nums;
-}
+
 .genlet .pg-inputs:has(.pg-day) {
   grid-template-columns: repeat(auto-fit, minmax(min(182px, 100%), 1fr));
 }
@@ -562,36 +609,93 @@
   height: 32px;
   margin: 6px 0;
 }
+.genlet .pg-outputs {
+  padding: clamp(14px, 2cqi, 20px);
+  background: linear-gradient(108deg, #eff5ff 0%, #f4f7ff 100%);
+  border: 1px solid #dce6fa;
+  border-radius: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr));
+  align-items: start;
+  gap: 16px;
+}
 .genlet .pg-value {
-  border: 1px solid #dce6ff;
-  background: #f4f7ff;
-  padding: 15px;
-  border-radius: 14px;
+  min-width: 0;
 }
-.genlet .pg-value:nth-child(3n + 2) {
-  border-color: #d3ece6;
-  background: #f0fcf8;
+/* A single readout uses a quiet line pattern that stays outside the
+   label area. A progress meter always shows its actual value instead. */
+.genlet .pg-outputs:has(> .pg-value:only-child:not(.pg-meter)) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(115deg, #eff5ff, #e7efff);
 }
-.genlet .pg-value:nth-child(3n + 3) {
-  border-color: #e9e1ff;
-  background: #f9f5ff;
+.genlet .pg-outputs:has(> .pg-value:only-child:not(.pg-meter))::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 44%;
+  background: repeating-radial-gradient(
+    ellipse 112% 175% at 105% 187%,
+    transparent 0 4px,
+    #426ff531 5px,
+    transparent 6px 9px
+  );
+  mask-image: linear-gradient(112deg, transparent 10%, #000 94%);
+  pointer-events: none;
+}
+.genlet .pg-outputs:has(> .pg-value:nth-child(3):last-child) .pg-value output {
+  font-size: clamp(20px, 2.7cqi, 26px);
+}
+.genlet .pg-outputs:has(> .pg-value:nth-child(3):last-child) .pg-value:first-child output {
+  color: #214ece;
 }
 .genlet .pg-value span {
   display: block;
-  color: #465c7d;
-  font-size: 14px;
+  color: #435a7b;
+  font-size: 13px;
   font-weight: 600;
 }
 .genlet .pg-value output {
   display: block;
-  font-size: clamp(19px, 4cqi, 27px);
-  font-weight: 750;
-  margin-top: 6px;
-  line-height: 1.35;
+  font-size: clamp(21px, 3.4cqi, 28px);
+  font-weight: 700;
+  margin-top: 5px;
+  line-height: 1.22;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
+  color: #192e59;
+}
+.genlet .pg-value:only-child output {
+  font-size: clamp(26px, 4cqi, 34px);
+  color: #214ece;
+}
+.genlet .pg-input .pg-unit {
+  font-size: 0.92em;
+  color: #526783;
+  font-weight: 500;
+}
+.genlet .pg-input .pg-unit:before {
+  content: ' ·';
+}
+.genlet .pg-meter.pg-value {
+  display: grid;
+  align-items: center;
+  grid-column: 1/-1;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+}
+.genlet .pg-value.pg-meter output {
+  margin: 0;
+  font-size: 18px;
+  color: var(--blue);
+}
+.genlet .pg-outputs:has(.pg-meter:only-child) {
+  padding: 6px 0;
+  border: 0;
+  background: none;
 }
 .genlet .pg-value progress {
+  grid-column: 1/-1;
   width: 100%;
   height: 8px;
   padding: 0;
@@ -600,37 +704,61 @@
   background: #dfe6f8;
   border-radius: 7px;
   overflow: hidden;
-  accent-color: #325ffd;
-  margin-top: 10px;
+  accent-color: var(--blue);
+  margin: 4px 0 0;
 }
 .genlet .pg-value progress::-webkit-progress-bar {
   background: #dfe6f8;
 }
 .genlet .pg-value progress::-webkit-progress-value {
-  background: var(--blue);
+  background: linear-gradient(100deg, var(--blue), #4a7aff);
   border-radius: 7px;
 }
 .genlet .pg-value progress::-moz-progress-bar {
   background: var(--blue);
   border-radius: 7px;
 }
+.genlet .pg-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+  gap: 9px;
+}
 .genlet .pg-actions .primary {
-  /* Keep foreground and background in sync when the action becomes available. */
   transition-property: box-shadow, transform;
-  padding: 11px 20px;
+  padding: 10px;
   min-height: 44px;
-  height: auto;
   white-space: normal;
-  flex: 1 0 min(110px, 100%);
+  word-break: keep-all;
   min-width: 0;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 650;
+  border-radius: var(--control-radius);
 }
-.genlet .pg-actions .primary:nth-child(3n + 2):enabled {
-  background: #08786d;
-  color: white;
+.genlet
+  .pg-actions
+  .primary:enabled:not(.pg-destructive, .pg-secondary)
+  ~ .primary:enabled:not(.pg-destructive),
+.genlet .pg-actions .pg-secondary:enabled {
+  background: #f1f5fc;
+  color: #304a7c;
+  border-color: #dfe6f2;
+  box-shadow: none;
 }
-.genlet .pg-actions .primary:nth-child(3n):enabled {
-  background: #7044c8;
-  color: white;
+.genlet .pg-actions .primary.pg-destructive:enabled {
+  color: var(--danger);
+  border-color: #f2c8d1;
+  background: #fff5f7;
+  box-shadow: none;
+}
+.genlet .pg-back:hover:enabled,
+.genlet .pg-actions .primary:enabled:hover {
+  box-shadow:
+    inset 0 0 0 1px currentColor,
+    0 2px 5px #14255215;
+}
+.genlet .pg-back:hover:enabled {
+  color: var(--blue);
 }
 .genlet .program p.pg-error,
 .genlet .program p.pg-alert {
@@ -649,30 +777,41 @@
 }
 .genlet .program p.pg-note {
   margin: 0;
-  padding: 10px 14px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: #3d5374;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gray);
   word-break: keep-all;
-  background: #f3f6fb;
-  border-radius: 10px;
+}
+.genlet .pg-note svg {
+  margin-top: 2px;
+  color: #607599;
 }
 .genlet .pg-block:has(> .pg-note) + .pg-block:has(> .pg-note) {
-  margin-top: -14px;
+  margin-top: -10px;
 }
 .genlet .program p.pg-empty {
   margin: 0;
   font-size: 14px;
-  color: #566888;
+  color: #586a86;
+  background: #f8faff;
+  border: 1px dashed #d5dfef;
+  border-radius: 10px;
+  text-align: center;
+  padding: 12px;
 }
 .genlet .pg-section {
-  margin: 5px 0 0;
-  border-top: 1px solid var(--line);
-  padding-top: 19px;
-  font-size: 17px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 680;
+  line-height: 1.48;
+  word-break: keep-all;
+  letter-spacing: -0.03em;
 }
 .genlet .pg-caption {
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 .genlet .pg-list,
 .genlet .pg-grid {
@@ -701,8 +840,30 @@
   overflow-wrap: anywhere;
   grid-template-columns: minmax(0, 1fr);
   text-align: left;
-  padding: 10px 14px;
+  padding: 10px 13px;
   min-height: 42px;
+  background: #f7f9fd;
+  font-size: 14px;
+  font-weight: 550;
+}
+.genlet .pg-list button.pg-cell {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.genlet .pg-list button.pg-cell svg {
+  width: 16px;
+  height: 16px;
+  color: #617592;
+  pointer-events: none;
+}
+.genlet .pg-list button.pg-cell:not(:has(svg))::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-style: solid;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  color: #7687a4;
+  margin: 0 4px;
 }
 .genlet .pg-grid .pg-cell {
   display: block;
@@ -759,24 +920,61 @@
   stroke-width: 0.7;
   overflow: hidden;
 }
-@container genlet (max-width:480px) {
+@container genlet (max-width: 480px) {
+  .genlet .pg-heading {
+    gap: 6px;
+    padding-bottom: 14px;
+    margin-bottom: 0;
+  }
   .genlet .pg-heading h2 {
     font-size: 18px;
+    gap: 9px;
+  }
+  .genlet .widget h2 svg {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    border-radius: 10px;
+  }
+  .genlet .pg-back {
+    width: 35px;
+    height: 35px;
+    padding: 0;
+  }
+  .genlet .pg-back span {
+    display: none;
   }
   .genlet .pg-inputs,
-  .genlet .pg-outputs {
-    grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr));
-    gap: 8px;
-  }
-  .genlet .pg-value {
-    padding: 10px;
+  .genlet .pg-outputs,
+  .genlet .pg-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
   .genlet .pg-outputs > .pg-value:last-child:nth-child(odd),
-  .genlet .pg-inputs > .pg-input:last-child:nth-child(odd) {
+  .genlet .pg-inputs > :last-child:nth-child(odd),
+  .genlet .pg-actions > :last-child:nth-child(odd) {
     grid-column: 1/-1;
   }
   .genlet .pg-grid .pg-cell {
     border-radius: 5px;
+  }
+  .genlet .pg-actions button {
+    font-size: 14px;
+    gap: 5px;
+    padding-inline: 6px;
+  }
+}
+@container genlet (max-width: 315px) {
+  .genlet .pg-inputs,
+  .genlet .pg-actions,
+  .genlet .pg-outputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .genlet .pg-heading {
+    flex-wrap: wrap;
+  }
+  .genlet .pg-heading h2 {
+    flex: 1 1 125px;
   }
 }
 .genlet .pg-input .pg-example {
@@ -844,9 +1042,16 @@
   font-size: 13px;
   padding-block: 16px;
 }
+.genlet .pg-table .pg-numeric,
+.genlet .pg-table .pg-number-column {
+  text-align: right;
+}
 .genlet .pg-table .pg-numeric {
-  color: #203972;
-  font-weight: 650;
+  color: #213865;
+  font-weight: 600;
+}
+.genlet .pg-table .pg-numeric:last-child {
+  color: #234fcf;
 }
 @container genlet (max-width:480px) {
   .genlet .pg-table td,

@@ -259,7 +259,7 @@ function update() {
   text(
     'env',
     mode === 'speech'
-      ? 'Daero · 한국어 합성 음성 4종 · 이전 이름인 Genlet으로 측정'
+      ? 'Daero · 생활 목표 16개 · 한국어 합성 음성 4종'
       : environment.cpu +
           ' · Chromium ' +
           environment.browser +

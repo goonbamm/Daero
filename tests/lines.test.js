@@ -57,6 +57,21 @@ test('markdown recipes compile only declared aliases and fenced data', () => {
   assert.equal(compileRecipes('## hi\n```js\nalert(1)\n```').size, 0)
 })
 
+test('Daero and legacy recipes share one catalog and validation rules', () => {
+  const current = '## journal\n```daero\n["notes"]\n```\n'
+  const legacy = '## old journal\n```genlet\n["notes"]\n```\n'
+  const recipes = compileRecipes(legacy + current)
+  assert.equal(recipes.size, 2)
+  assert.deepEqual(recipes.get('journal'), recipes.get('old journal'))
+  assert.throws(
+    () => compileRecipes(legacy + current.replace('journal', 'old journal')),
+    SyntaxError
+  )
+  assert.throws(() => compileRecipes(current.replace('notes', 'not-valid')), /at line 3/)
+  assert.throws(() => compileRecipes(current.slice(0, -4)), /Unclosed Daero block/)
+  assert.equal(compileRecipes(current.replace('daero', 'daero-extra')).size, 0)
+})
+
 test('references are explicit, acyclic, and restricted to a prior numeric KRW column', () => {
   const split = decodeLine('["split",{"sum":"금액"},4]')
   const table = decodeLine('["tracker","예산",[["금액","number","원"]]]')

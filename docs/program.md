@@ -2,7 +2,7 @@
 
 [한국어 실험 노트](generation.md) · [JavaScript SDK](sdk.md) · [Model adapters](model.md)
 
-Daero still reads the original `genlet` code blocks. A program describes its own state, view and transitions. The runtime has no registry of app names. Each event runs a short list of assignments. All displayed values and guards are derived from the resulting state. A program works in a tab, in a standalone HTML file or headlessly in Node.
+A program describes its own state, view and transitions. The runtime has no registry of app names. Each event runs a short list of assignments. All displayed values and guards are derived from the resulting state. A program works in a tab, in a standalone HTML file or headlessly in Node.
 
 ## Start with a sentence
 
@@ -38,7 +38,7 @@ A request such as `냉장고에 있는 음식들이 자꾸 상해서 버리게 �
 
 Choose **규칙** to see the source, test it in an isolated preview, and choose **앱에 적용**. A syntax error keeps the last working preview. The preview's test inputs are private to that preview. You can also paste a short multiline program into the main request field.
 
-```genlet
+```daero
 app Test bench
 text batch = ""
 num pressure = 20
@@ -91,7 +91,7 @@ Inputs and state have initialization expressions. A numeric declaration derived 
 
 List, grid and drawing handlers are optional. Button labels must be unique. Each handler can assign to declared mutable names with `=`, `+=`, `-=`, `*=` or `/=`. Statements run left to right. Later expressions see preceding updates. A failed assignment or invalid resulting view rolls back the entire event. A disabled action returns false. Undo stores up to 30 previous successful states. The reset button restores the initial values.
 
-```genlet
+```daero
 app Echo map
 state marks = []
 slider radius = 4, 1, 9

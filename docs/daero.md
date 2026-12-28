@@ -14,9 +14,9 @@
 | --- | --- |
 | 저장소와 설치 | [v0.7 개발 브랜치](https://github.com/goonbamm/realtime-genapp/tree/feat/daero-0.7)는 `npm install "github:goonbamm/realtime-genapp#feat/daero-0.7"`로 설치합니다. `#` 뒤에 전체 커밋 ID를 쓰면 해당 판본을 고정합니다. |
 | SDK | 기존 `realtime-genapp`, `realtime-genapp/browser`, `realtime-genapp/widgets.css` 경로를 유지합니다. |
-| 설정과 레시피 | `GENLET_*` 환경 변수와 마크다운의 `genlet` 코드 블록을 그대로 사용합니다. |
+| 설정과 레시피 | 새 레시피는 `daero` 코드 블록으로 저장합니다. 기존 `genlet` 블록도 같은 문서에서 쓸 수 있습니다. `GENLET_*` 환경 변수는 그대로 유지합니다. |
 | 저장해 둔 앱 | 기존 단일 HTML은 그 파일에 들어 있는 실행기로 열립니다. 새로 내보내는 파일의 기본 이름은 `daero-app.html`입니다. |
-| 실험 기록 | [비교표](comparison.md)의 Daero (Genlet)은 하나의 구현입니다. 측정 당시의 명령문, 원본 식별자, 녹화 영상과 결과를 보존했습니다. |
+| 실험 기록 | [비교표](comparison.md)는 현재 제품명인 Daero를 사용합니다. 측정 당시의 명령문, 원본 식별자, 녹화 영상과 결과를 보존했습니다. |
 
 아래 예시는 이 저장소 루트나 패키지를 설치한 프로젝트에서 실행할 수 있습니다. [SDK의 실제 함수](sdk.md)를 사용합니다.
 

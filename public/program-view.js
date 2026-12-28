@@ -1,4 +1,5 @@
 import { createMachine } from './program.js'
+import { icon } from './icons.js'
 
 // This is the only boundary between programs and the DOM. The interpreter
 // returns data. It cannot supply HTML, tag names, styles, URLs or listeners.
@@ -83,6 +84,72 @@ function headline(title) {
     .replace(/(?<=.{6}) (?:하고 싶어|궁금해|하고 싶다|알고 싶어|보고 싶어)요?$/u, '')
     .replaceAll('_', ' ')
 }
+// The display hierarchy depends on what the program does. It is the same
+// in a saved file, where the original request and planner are absent.
+function symbol(view) {
+  const kinds = new Set(view.map((v) => v.kind))
+  if (kinds.has('meter')) return 'target'
+  if (kinds.has('chart')) return 'graph'
+  if (kinds.has('grid')) return 'grid'
+  if (kinds.has('draw')) return 'spark'
+  if (kinds.has('table')) return 'rows'
+  if (kinds.has('list')) return 'notes'
+  return kinds.has('num') ? 'calculator' : 'program'
+}
+
+// Separate controls from their consequences only when the source order
+// permits it. Keep keyboard order, list indices and all live nodes intact.
+function arrange(node, groups) {
+  const isResult = (g) => ['outputs', 'table', 'list', 'chart'].includes(g.kind)
+  const first = groups.findIndex(isResult)
+  if (
+    first <= 0 ||
+    groups.slice(first).some((g) => ['inputs', 'actions', 'grid', 'draw'].includes(g.kind))
+  )
+    return
+  const form = groups.slice(0, first)
+  if (!form.some((g) => g.kind === 'inputs')) return
+  let split = first
+  const action = form.map((g) => g.kind).lastIndexOf('actions')
+  // A filter form follows the record action and belongs with its result.
+  if (action >= 0) {
+    const next = form.findIndex((g, i) => i > action && ['section', 'inputs'].includes(g.kind))
+    if (next >= 0) split = next
+  }
+  let end = groups.length
+  const history = groups.findIndex((g) => g.kind === 'list')
+  if (history > first && groups.slice(history).every((g) => g.kind === 'list')) {
+    end = groups[history - 1].kind === 'section' ? history - 1 : history
+  }
+  const pane = (name, entries) => {
+    const box = document.createElement('div')
+    box.className = name
+    box.append(...entries.map((g) => g.element))
+    return box
+  }
+  const panes = document.createElement('div')
+  panes.className = 'pg-panes'
+  panes.append(
+    pane('pg-form', groups.slice(0, split)),
+    pane('pg-results', groups.slice(split, end))
+  )
+  node.append(panes)
+  if (end < groups.length) node.append(pane('pg-history', groups.slice(end)))
+}
+
+function actionStyle(button, label) {
+  // Built-in actions get stable visual roles. Unknown labels are left
+  // intact and keep the default action style, regardless of language.
+  if (/^(?:선택한 기록 삭제|삭제|제거|Remove|Delete)$/i.test(label)) {
+    button.classList.add('pg-destructive')
+    button.prepend(icon('remove'))
+  } else if (/^(?:수정 취소|취소|Cancel)$/i.test(label)) {
+    button.classList.add('pg-secondary')
+    button.prepend(icon('x'))
+  } else if (/^(?:저장|수정 저장|Save)$/i.test(label)) button.prepend(icon('check'))
+  else if (/(?:추가|기록|저축|^Add|^Record|^Deposit)$/i.test(label)) button.prepend(icon('plus'))
+}
+
 export function programView(node, spec, ko, previous, sameTurn = false, proposal) {
   let machine,
     resetForEdit = false
@@ -120,6 +187,15 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
   )
   const undo = el('button', 'pg-back', ko ? '실행 취소' : 'Undo')
   const reset = el('button', 'pg-back', ko ? '초기화' : 'Reset')
+  heading.prepend(icon(symbol(machine.view)))
+  for (const [button, name] of [
+    [undo, 'undo'],
+    [reset, 'reset'],
+  ]) {
+    button.title = button.textContent
+    button.setAttribute('aria-label', button.title)
+    button.replaceChildren(icon(name), el('span', '', button.title))
+  }
   head.append(heading, undo, reset)
   node.append(head, issue)
   const refresh = []
@@ -145,6 +221,14 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
     const label = el('label', 'pg-input')
     const caption = readable(v.label)
     const title = el('span', '', caption)
+    // Keep the original accessible name, with units distinguished visually.
+    const unit =
+      v.kind === 'num' &&
+      caption.match(/ (원|분|kg|km|cm|시간|일|개|명|장|잔|달러|초|회|점|권|mL|g|h)$/)
+    if (unit) {
+      title.textContent = caption.slice(0, -unit[0].length)
+      title.append(el('small', 'pg-unit', unit[0]))
+    }
     const badge = proposal?.examples.includes(v.label)
       ? el('small', 'pg-example', ko ? '예시' : 'Example')
       : null
@@ -216,6 +300,7 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
     return update
   }
 
+  const groups = []
   let group, last
   for (const v of machine.view) {
     const { kind, id, label } = v
@@ -232,17 +317,23 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
     }[kind]
     if (!layout || layout !== last) {
       group = el('div', 'pg-' + (layout || 'block'))
+      groups.push({ kind: layout || kind, element: group })
       node.append(group)
     }
     last = layout
     if (layout === 'inputs') refresh.push(field(v, group))
     else if (kind === 'section') {
-      const isNote = proposal?.outline
-        ?.split(' | ')
-        .some((s) => s === 'note ' + label || s.startsWith('roster '))
-      group.append(isNote ? el('p', 'pg-note', label) : el('h3', 'pg-section', label))
+      // A hint between fields and their buttons also works in exported
+      // programs, where there is no proposal metadata.
+      const isNote =
+        (groups.at(-2)?.kind === 'inputs' && machine.view[id + 1]?.kind === 'button') ||
+        proposal?.outline?.split(' | ').includes('note ' + label)
+      const title = isNote ? el('p', 'pg-note', label) : el('h3', 'pg-section', label)
+      if (isNote) title.prepend(icon('info'))
+      group.append(title)
     } else if (kind === 'button') {
       const b = el('button', 'primary', label)
+      actionStyle(b, label)
       group.append(b)
       b.onclick = () => change(() => machine.press(id))
       refresh.push(() => {
@@ -256,6 +347,7 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
       card.append(el('span', '', caption), out)
       const bar = el('progress')
       if (kind === 'meter') {
+        card.classList.add('pg-meter')
         bar.max = 1
         bar.setAttribute('aria-label', caption)
         card.append(bar)
@@ -298,6 +390,8 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
         const rows = part().value
         if (rows === previousRows) return
         previousRows = rows
+        for (let i = 0; i < header.cells.length; i++)
+          header.cells[i].classList.toggle('pg-number-column', typeof rows[0]?.[i] === 'number')
         if (!rows.length) {
           const row = el('tr')
           const empty = el(
@@ -349,6 +443,14 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
         continue
       }
       const table = el('div', 'pg-' + kind)
+      const actionIcon =
+        kind === 'list' && v.interactive
+          ? /(?:삭제|제외|remove|delete)/i.test(label)
+            ? 'remove'
+            : /(?:전체 기록|수정|^records$|edit)/i.test(label)
+              ? 'edit'
+              : null
+          : null
       if (v.cols) {
         table.style.gridTemplateColumns = 'repeat(' + v.cols + ',minmax(0,1fr))'
         table.style.maxWidth = Math.min(540, v.cols * 112) + 'px'
@@ -381,7 +483,10 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
             cell.title = String(index + 1) + ' · ' + text
             cell.setAttribute('aria-label', cell.title)
           } else {
-            cell.textContent = text
+            if (cell.textContent !== text || (actionIcon && !cell.firstChild)) {
+              cell.textContent = text
+              if (actionIcon) cell.append(icon(actionIcon))
+            }
             if (kind === 'grid') {
               cell.classList.toggle('filled', Boolean(value) && value !== '·' && value !== '□')
               cell.setAttribute('aria-label', label + ' ' + (index + 1) + ' · ' + text)
@@ -392,6 +497,7 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
       })
     }
   }
+  arrange(node, groups)
   change(() => {})
   if (resetForEdit) {
     issue.hidden = false

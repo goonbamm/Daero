@@ -266,7 +266,7 @@ test('the request and full program examples in the language reference remain run
     assert.equal(plan(input)?.[0].type, 'program', input)
     examples++
   }
-  for (const [, source] of doc.matchAll(/```genlet\n([\s\S]*?)```/g)) {
+  for (const [, source] of doc.matchAll(/```daero\n([\s\S]*?)```/g)) {
     assert.ok(createMachine(source).view.length)
     programs++
   }

@@ -18,10 +18,10 @@ async function loadSource() {
   const names = [
     'expr',
     'program',
+    'icons',
     'program-view',
     'formula',
     'schema',
-    'icons',
     'question-review',
     'widgets',
   ]

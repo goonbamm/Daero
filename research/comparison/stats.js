@@ -2,7 +2,7 @@
 import { distribution } from '../goals/statistics.js'
 
 export const names = {
-  genlet: 'Daero (Genlet)',
+  genlet: 'Daero',
   openui: 'OpenUI Lang',
   jsonRender: 'json-render',
   a2ui: 'A2UI · Lit',

@@ -82,7 +82,7 @@ export async function* programStream(tokens, { brief = false, assist = false } =
     count = 0
   function line(raw) {
     let s = raw.trim()
-    if (!s || /^```(?:genlet|text)?$/i.test(s)) return
+    if (!s || /^```(?:daero|genlet|text)?$/i.test(s)) return
     if (++count > 80 || s.length > 1024) throw new SyntaxError('Program too long')
     if (brief) s = expandBrief(s, !source)
     if (assist) s = simultaneous(s, source, count)
