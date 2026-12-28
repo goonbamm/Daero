@@ -4,7 +4,7 @@
 
 [**Try Daero ↗**](https://goonbamm.github.io/Daero/) · [Inspect a generated app](https://goonbamm.github.io/Daero/#process) · [Speech replay](https://goonbamm.github.io/Daero/#listen) · [Offline ZIP](demo/Daero.zip?raw=true) · [SDK](docs/sdk.md) · [한국어](README.ko.md)
 
-[**48-prompt benchmark**](#open-source-comparison) · [Interactive report](demo/Daero-calculator-benchmark.zip?raw=true) · [Model training](research/scale/README.md)
+[**48-prompt benchmark**](#open-source-comparison) · [Calculator lab](demo/Daero-calculator-benchmark.zip?raw=true) · [Records lab](demo/Daero-records-lab.zip?raw=true) · [Model training](research/scale/README.md)
 
 [![Daero turns a 90-day bike savings goal into a tracker. A deposit of ₩90,000 brings progress to 20% and leaves ₩360,000 to save.](docs/media/daero.png)](https://goonbamm.github.io/Daero/)
 
@@ -170,6 +170,12 @@ The checks cover requested input order, matching fields by label, and behavior a
 </details>
 
 ### Task-specific model research
+
+**Try the [Records lab](demo/Daero-records-lab.zip?raw=true).** Unzip it and open the HTML file. Change the reading-time cutoff from 20 to 25 minutes, then try your own Korean request. The model runs locally and can export a standalone app. Switch to **Compare trials** to inspect the original programs, including failures.
+
+On 64 fresh Korean recording requests, the [position model](research/scale/local/README.md#english) passed **28/64** versus **9/64** for the released 228K Flow Transformer. It learned where a request signals a statistic or grouping, and uses a fixed record grammar. Its warm median from text to a program or decline was **0.87 ms** versus **2.99 ms**. It still made 18 wrong apps, declined 18 supported goals and produced apps for four of 16 unsupported requests. This specialist is experimental. The [browser timings](research/scale/local/INTERACTION.md) cover four working demos. The calculator comparison above uses a different model and task.
+
+[All 80 cases](research/scale/local/TABLES.md) · [Reproduce](research/scale/local/REPRODUCE.md) · [Sentence classification](research/scale/factors/README.md#english) · [Flow graph selection](research/scale/projection/README.md#english)
 
 [**Flow research** · 228,428 parameters, blind results and offline demo](research/flow/README.md#english) · [Wiring](research/wiring/README.md#english) · [Graph](research/decomposition/README.md#english) · [Transformer](research/transformer/README.md) · [GRU](research/tiny/README.md)
 

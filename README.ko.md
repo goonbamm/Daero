@@ -4,7 +4,7 @@
 
 [**데모 열기 ↗**](https://goonbamm.github.io/Daero/) · [생성 과정 보기](https://goonbamm.github.io/Daero/#process) · [음성 예시](https://goonbamm.github.io/Daero/#listen) · [오프라인 ZIP](demo/Daero.zip?raw=true) · [SDK](docs/sdk.md) · [English](README.md)
 
-[**오픈소스 비교 48문항**](#다른-오픈소스와의-비교) · [직접 조작하는 비교표](demo/Daero-calculator-benchmark.zip?raw=true) · [모델 학습](research/scale/README.md)
+[**오픈소스 비교 48문항**](#다른-오픈소스와의-비교) · [계산 앱 비교](demo/Daero-calculator-benchmark.zip?raw=true) · [기록 앱 만들기](demo/Daero-records-lab.zip?raw=true) · [모델 학습](research/scale/README.md)
 
 [![Daero에서 90일 안에 자전거 살 돈 45만 원을 모으겠다고 입력한 뒤 9만 원을 저축한 화면. 남은 금액은 36만 원이고 달성률은 20%입니다.](docs/media/daero.png)](https://goonbamm.github.io/Daero/)
 
@@ -172,6 +172,12 @@ Qwen 없이 공개 Flow와 한국어 표현을 보강한 Flow 228K를 직접 사
 </details>
 
 ### 전용 모델 연구
+
+**[기록 앱 데모](demo/Daero-records-lab.zip?raw=true)**를 풀고 HTML을 여세요. 처음 나오는 독서 기록에서 기준을 20분에서 25분으로 올리면 민서와 지호의 평균 시간이 달라집니다. 직접 한국어로 목적을 적고 앱을 HTML로 저장할 수 있습니다. **시험 결과 비교** 탭에서는 오답을 포함한 첫 실행 기록을 확인할 수 있습니다.
+
+새로운 한국어 기록 요청 64개에서 [통계 표현의 위치를 학습한 모델](research/scale/local/README.md)은 **28개**, 공개 228K Flow Transformer는 **9개**를 통과했습니다. 두 모델이 예열된 상태에서 문장을 읽고 프로그램을 만들거나 거절하기까지 중앙값은 각각 **0.87ms와 2.99ms**입니다. 새 모델은 틀린 앱 18개를 만들고 지원하는 요청 18개를 거절했습니다. 외부 연동이 필요한 16개 중 4개에도 앱을 내놨습니다. 기록 전용 문법을 쓰는 연구용 모델입니다. [화면 조작 시간](research/scale/local/INTERACTION.md)은 동작을 확인한 예시 4개에서 따로 쟀습니다. 앞의 계산 앱 비교는 별도 과제와 모델을 사용합니다.
+
+[80개 전체 판정](research/scale/local/TABLES.md) · [재현](research/scale/local/REPRODUCE.md) · [문장 분류](research/scale/factors/README.md) · [Flow 그래프 선택](research/scale/projection/README.md)
 
 [**Flow 실험** · 228,428개 파라미터, 블라인드 결과와 오프라인 데모](research/flow/README.md) · [Wiring](research/wiring/README.md) · [분해 모델](research/decomposition/README.md) · [이전 Transformer](research/transformer/README.md#한국어) · [GRU](research/tiny/README.md#한국어)
 

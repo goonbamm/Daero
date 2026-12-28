@@ -32,11 +32,16 @@ Each ZIP contains one HTML file. The specialist editors accept new inputs. The c
 
 | Study | Files |
 | --- | --- |
+| Recording models | [Build a record app and compare two 80-goal trials](Daero-records-lab.zip?raw=true) · [Compare Flow selectors on 64 goals](Daero-flow-lab.zip?raw=true) |
 | Record questions | [Record editor](Daero-fields.zip?raw=true) · [Speech comparison](Daero-records.zip?raw=true) |
 | Arithmetic | [Calculator](Daero-math.zip?raw=true) · [Results](Daero-math-results.zip?raw=true) |
 | Spoken goals | [Goal inference](Daero-goals.zip?raw=true) · [Speech timelines](Daero-sprint.zip?raw=true) · [Daily tasks](Daero-purpose.zip?raw=true) |
 | Program generation | [Recorded programs](Daero-study.zip?raw=true) · [Model outputs](Daero-models.zip?raw=true) |
 | Output formats | [48-goal benchmark and calculator editor](Daero-calculator-benchmark.zip?raw=true) · [Earlier runtime comparison](Daero-compare.zip?raw=true) |
+
+Open **Daero-records-lab.html** to try the [Korean specialist](../research/scale/local/README.md#english). The examples include sample values. Switch to an empty app to add your own. The two archives preserve all four responses to each request. **Daero-flow-lab.html** compares the two earlier graph selectors with the same public Transformer.
+
+[기록 앱 데모](Daero-records-lab.zip?raw=true)를 풀고 HTML을 여세요. 독서 시간 예시에서 기준을 20분에서 25분으로 바꿔 보거나 직접 문장을 입력할 수 있습니다. **시험 결과 비교**에서 성공과 실패를 모두 확인하세요. [기존 Flow 실험](Daero-flow-lab.zip?raw=true)은 같은 가중치에서 연산 선택만 바꾼 비교입니다.
 
 The [calculator benchmark](../research/comparison/six/README.md#english) opens in Korean with an English toggle. Switch the time budget, compare two formats on the same question and inspect the exact replies. Try editing a passing Daero app or convert a one-line calculation into four formats. **Save calculator as HTML** exports just the calculator, with inputs set to 1. The archive includes recorded measurements, a local interpreter and the MIT license. It makes no model calls.
 

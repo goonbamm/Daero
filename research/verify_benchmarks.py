@@ -15,6 +15,7 @@ RESEARCH = Path(__file__).resolve().parent
 ROOT = RESEARCH.parent
 TWO = Path("research/comparison/six")
 THREE = Path("research/comparison/transfer")
+SCALE = Path("research/scale")
 PYTHON = sys.executable
 
 
@@ -62,11 +63,92 @@ def comparison():
     )
 
 
+def controls(folder, keys, judge):
+    data = run(f"{folder.name} reference values", PYTHON, folder / keys, "--oracle")
+    result = subprocess.run(
+        ["node", folder / judge, "--controls"],
+        cwd=ROOT,
+        input=data,
+        check=True,
+        stdout=subprocess.PIPE,
+    )
+    if result.stdout != (ROOT / folder / "controls.json").read_bytes():
+        raise ValueError(f"{folder.name} controls differ from the frozen references")
+    print(f"✓ {folder.name} action and rejection controls", flush=True)
+
+
+def records():
+    projection = SCALE / "projection"
+    controls(projection, "design.py", "judge.mjs")
+    results = projection / "results"
+    for name in ("published", "228k", "2m"):
+        hooks = (
+            [] if name == "published" else ["--import", "./research/scale/replay.mjs"]
+        )
+        cache = [] if not hooks else [results / (name + ".json.gz")]
+        run(
+            f"{name} original and projected decisions",
+            "node",
+            *hooks,
+            projection / "run.mjs",
+            "--check",
+            name,
+            results / (name + ".jsonl"),
+            *cache,
+        )
+    run(
+        "384 decisions, blind reading and rendered metrics",
+        PYTHON,
+        projection / "tables.py",
+        "--check",
+    )
+    run("Flow lab embedded results", PYTHON, projection / "view/build.py", "--check")
+    for name, keys, report in [
+        ("factors", "prepare.py", "analyze.py"),
+        ("local", "study.py", "report.py"),
+    ]:
+        folder = SCALE / name
+        controls(folder, keys, "trial.mjs")
+        run(
+            f"{name} model outputs and JavaScript actions",
+            "node",
+            folder / "trial.mjs",
+            "--check",
+            folder / "results/first.jsonl",
+        )
+        run(
+            f"{name} paired verdicts and elapsed time",
+            PYTHON,
+            folder / report,
+            "--check",
+        )
+    local = SCALE / "local"
+    run(
+        "Controls for incomplete, altered or misordered evidence",
+        PYTHON,
+        local / "test_audit.py",
+    )
+    run(
+        "160 independent readings, 640 decisions, 685 numbers and 80 demo timings",
+        PYTHON,
+        local / "audit.py",
+    )
+    run(
+        "Records lab embedded weights and first answers",
+        PYTHON,
+        local / "view/build.py",
+        "--check",
+    )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--only", choices=("comparison",))
-    parser.parse_args()
+    parser.add_argument("--only", choices=("comparison", "records"))
+    a = parser.parse_args()
     if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
         parser.error("Enable Python assertions")
-    comparison()
+    if a.only in (None, "comparison"):
+        comparison()
+    if a.only in (None, "records"):
+        records()
     print("Archived results verified. No new measurements were made.")

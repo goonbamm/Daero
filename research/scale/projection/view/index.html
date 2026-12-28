@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Daero · Flow</title>
+    <!-- style -->
+    <!-- widget -->
+  </head>
+  <body>
+    <header>
+      <div class="wrap line">
+        <div class="brand">
+          <i aria-hidden="true"><!-- logo --></i>Daero <span>Flow</span>
+        </div>
+        <div class="row">
+          <a id="jump" href="#evidence"></a><button id="language" lang="en">English</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <p class="kicker" id="eyebrow"></p>
+        <h1 id="headline"></h1>
+        <p id="description"></p>
+      </section>
+      <section class="box prompt">
+        <div class="line switching">
+          <div class="tabs" role="group" id="tabs">
+            <button id="archive"></button><button id="live"></button>
+          </div>
+          <select id="model"></select>
+          <div class="row" id="live-badge" hidden>
+            <span class="dot"></span><span id="device"></span>
+          </div>
+        </div>
+        <div id="stored">
+          <div class="line tools">
+            <select id="filter"></select>
+            <div class="row pick">
+              <button id="prev">←</button
+              ><select id="choose"></select
+              ><button id="next">→</button>
+            </div>
+          </div>
+          <h2 id="question"></h2>
+          <div class="line">
+            <span id="reference"></span>
+            <div class="row short"><button id="win"></button><button id="wrong"></button></div>
+          </div>
+        </div>
+        <div id="ask" hidden>
+          <label for="text" id="ask-label"></label>
+          <textarea
+            id="text"
+            rows="2"
+            maxlength="270"
+            spellcheck="false"
+            autocomplete="off"
+          ></textarea>
+          <div class="line">
+            <div class="row short" id="examples"></div>
+            <button class="subtle" id="clear"></button>
+          </div>
+          <p id="caution" class="small"></p>
+        </div>
+      </section>
+      <div id="notice" class="small" aria-live="polite"></div>
+      <section id="apps" aria-label="Flow">
+        <article class="box" id="original">
+          <div class="line">
+            <h2></h2>
+            <span class="status"></span>
+          </div>
+          <p class="hint"></p>
+          <p class="plan" hidden></p>
+          <div class="demo" hidden>
+            <button></button>
+            <span role="status"></span>
+          </div>
+          <div class="preview"></div>
+          <div class="line actions">
+            <button class="download"></button><span class="saved" role="status"></span>
+          </div>
+          <details>
+            <summary></summary>
+            <p class="note"></p>
+            <pre></pre>
+          </details>
+        </article>
+        <article class="box" id="projected">
+          <div class="line">
+            <h2></h2>
+            <span class="status"></span>
+          </div>
+          <p class="hint"></p>
+          <p class="plan" hidden></p>
+          <div class="demo" hidden>
+            <button></button>
+            <span role="status"></span>
+          </div>
+          <div class="preview"></div>
+          <div class="line actions">
+            <button class="download"></button><span class="saved" role="status"></span>
+          </div>
+          <details>
+            <summary></summary>
+            <p class="note"></p>
+            <pre></pre>
+          </details>
+        </article>
+      </section>
+      <section id="evidence" class="box">
+        <div class="line">
+          <h2 id="results"></h2>
+          <span id="variant"></span>
+        </div>
+        <div id="legend" class="row"></div>
+        <div id="bars"></div>
+        <p class="callout" id="reading"></p>
+        <details id="method">
+          <summary></summary>
+          <div id="details"></div>
+        </details>
+      </section>
+      <footer class="line">
+        <span>Daero · MIT</span
+        ><a
+          id="repo"
+          href="https://github.com/goonbamm/Daero/tree/research/scale/research/scale/projection"
+          rel="noreferrer"
+        ></a>
+      </footer>
+    </main>
+    <!-- payload -->
+    <!-- app -->
+  </body>
+</html>
