@@ -1,4 +1,4 @@
-import { createQuantityPlanner as createPlanner } from './quantities.js'
+import { createRecordPlanner as createPlanner } from './notebooks.js'
 import { encodeLine } from './lines.js'
 import { el, button } from './widgets.js'
 

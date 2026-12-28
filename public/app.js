@@ -93,6 +93,7 @@ const ideas = [
     '컵 포장',
     '공방에서 컵을 8개씩 넣어 6상자 포장했어요. 그중 5개가 깨졌다면 온전한 컵은 몇 개일까요?',
   ],
+  ['tracker', '상품 조회', '파란 제품 중 재고가 열 개 미만인 상품의 이름을 보고 싶어.'],
   ['wave', '온실 습도', '온실별로 습도가 가장 일정한 곳을 찾고 싶어'],
   [
     'spark',
@@ -357,6 +358,8 @@ function paint(specs, start = performance.now(), measure = true) {
     $('#route').textContent = design.features.includes('quantity:whole')
       ? '묶음 수 계산 · 올림과 버림 확인'
       : '추정한 계산식 · 확인 필요'
+  const records = design?.features.includes('learned:records')
+  if (records) $('#route').textContent = '직접 입력하는 기록장 · 조건 확인'
   const ledger = specs.find((s) => s.type === 'tracker')
   const canLink = ledger?.fields.some(
     (f) => f.label === '금액' && f.kind === 'number' && (!f.unit || f.unit === '원')
@@ -389,6 +392,7 @@ function paint(specs, start = performance.now(), measure = true) {
     $('#hint').textContent = design.examples.length
       ? '예시 값은 직접 바꿀 수 있어요'
       : '목적에 맞춰 화면과 동작을 만들었어요'
+    if (records) $('#hint').textContent = '행을 기록한 뒤 검색 조건을 바꿔 보세요'
     if (quantities) $('#hint').textContent = '다른 식을 골라도 입력한 수는 유지돼요'
     $('#follow').replaceChildren('설계 보기', icon('expand'))
     $('#follow').onclick = () => explainGoal(design)
@@ -1409,6 +1413,26 @@ function explainGoal(design) {
   list('입력과 초기값', ['num', 'text', 'choice', 'check'], true)
   list('할 수 있는 일', ['button', 'list', 'grid'])
   list('자동으로 계산하는 값', ['show', 'meter', 'chart', 'table'])
+  if (design.features.includes('learned:records')) {
+    const rules = el('ul', 'design-steps')
+    const operators = { '=': '일치', '>': '초과', '<': '미만', '>=': '이상', '<=': '이하' }
+    for (const { column, cmp, value } of design.query.where)
+      rules.append(el('li', null, column + ' · ' + value + ' ' + operators[cmp]))
+    groups.push(
+      el('h3', null, '처음 적용한 검색 조건'),
+      rules,
+      el(
+        'p',
+        null,
+        '모든 조건을 만족하는 기록만 집계합니다. 검색 조건을 바꾸면 기존 기록을 다시 계산합니다. 수치는 같은 단위로 입력해 주세요.'
+      ),
+      el(
+        'p',
+        null,
+        '원본에서 행을 선택하면 내용을 고치거나 삭제할 수 있습니다. 100건까지 기록할 수 있어요.'
+      )
+    )
+  }
   if (design.features.includes('learned:quantities')) {
     const opts = machine.view.find((v) => v.kind === 'choice')
     groups.push(
@@ -1459,7 +1483,9 @@ function explainGoal(design) {
     el(
       'p',
       null,
-      '목적을 짧은 단서로 나누고 화면과 동작을 추정했어요. 말하지 않은 수치는 예시이므로 확인해 주세요.'
+      design.features.includes('learned:records')
+        ? '질문에서 항목과 조건을 읽어 빈 기록장을 만들었어요. 이 화면에 직접 입력한 내용만 조회할 수 있어요.'
+        : '목적을 짧은 단서로 나누고 화면과 동작을 추정했어요. 말하지 않은 수치는 예시이므로 확인해 주세요.'
     ),
     ...groups,
     el(

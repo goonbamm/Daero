@@ -4,6 +4,38 @@ Daero was previously called Genlet. Existing projects keep the `realtime-genapp`
 
 ES modules, no runtime dependencies. The root entry point is headless. The optional browser entry needs a DOM. TypeScript declarations ship with both. With a checkout use relative paths to `public/index.js`, `public/browser.js` and `public/widgets.css`. Install the v0.7 development SDK with `npm install "github:goonbamm/realtime-genapp#feat/daero-0.7"`. To pin a build, replace the branch after `#` with its full Git commit ID.
 
+## Record books
+
+The main demo uses `createRecordPlanner()`. The `realtime-genapp/records` entry adds Korean and English data-entry questions to the quantity-aware catalog. The regular `createPlanner()` and `createQuantityPlanner()` stay available without the record models. For a dedicated input, `designRecords(text)` returns a frozen `RecordDesign` or `null`. The optional Markdown catalog, session and browser mount use the same interfaces as the other planners.
+
+```js
+import {createMachine, createSession} from 'realtime-genapp'
+import {createRecordPlanner, designRecords} from 'realtime-genapp/records'
+
+const request = 'What is the average depth where coating is amber and diameter is greater than 8?'
+const session = createSession(createRecordPlanner())
+const state = session.begin().commit(request)
+const book = designRecords(request)
+if (book && state.design?.source === book.source) {
+  console.log(book.query) // mean depth, coating = amber, diameter > 8
+  const m = createMachine(book.source)
+  for (const [depth, diameter] of [[10, 8], [20, 9]]) {
+    m.set('Row_depth', depth)
+    m.set('Row_coating', 'amber')
+    m.set('Row_diameter', diameter)
+    m.press('Add')
+  }
+  const result = () => m.view.find(v => v.kind === 'show').value
+  console.log(result()) // 20
+  m.set('Above_diameter', 7)
+  console.log(result()) // 15
+}
+```
+
+`query` describes initial conditions only. A count uses a null target. Each of one to three distinct filters has a column, a comparison and a string literal. Numeric literals become editable numbers. The filter and new row share initial values but can be edited independently. The score is a decoding heuristic. Verify the proposed labels, operations and boundaries, especially for spoken names. The model cannot fetch data. Each independent request starts a new, empty book with room for 100 records. When you render it, let the user see and change the filters. Do not persist a generated program without considering that its field names and defaults can contain user data.
+
+The English models use [WikiSQL](https://github.com/salesforce/WikiSQL) under the included BSD 3-Clause notice. The Korean model uses generated training sentences. See [training and integration measurements](https://github.com/goonbamm/realtime-genapp/tree/feat/daero-0.7/research/conversation). The record module adds 205,737 bytes of weights before base64 and bundling. Weights are unpacked once per language.
+
 ## Optional Korean word problems
 
 The main demo enables this planner locally. In a library project, use the extra import to add it to a session or a browser mount. It accepts the same optional Markdown catalog as `createPlanner()`. The standard entry point keeps its original planning behavior. Loading the extra module includes the 58,392-byte learned model.

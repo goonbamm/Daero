@@ -96,3 +96,16 @@ const wordProblem = designQuantities('연필 24자루를 6명이 나누면 몇 �
 if (wordProblem?.isolated) quantities.replace([{ type: 'program', source: wordProblem.source }])
 // @ts-expect-error Pass a Korean request string.
 designQuantities([1, 2])
+
+import { createRecordPlanner, designRecords } from 'realtime-genapp/records'
+const books = createSession(createRecordPlanner())
+const book = designRecords('배송 방식이 항공이고 무게가 30 이상인 주문의 배송비 합계를 보여 줘.')
+if (book) {
+  books.replace([{ type: 'program', source: book.source }])
+  const { column, cmp, value } = book.query.where[0]
+  if (cmp === '=') console.log(column, value)
+  // @ts-expect-error No mutating the recognized conditions.
+  book.query.where[0].value = '20'
+}
+// @ts-expect-error Pass a request string, not a query object.
+designRecords({ op: 'count' })

@@ -6,6 +6,8 @@
 
 Daero comes from the Korean phrase *말하는 대로*, “as you say it.” Previously called Genlet, it still uses the [`realtime-genapp` package and imports](docs/sdk.md).
 
+**[Try the main demo](demo/Daero.zip?raw=true)** · Ask “What is the average depth where coating is amber and diameter is greater than 8?” Enter a few measurements and change the filter. The notebook starts empty. Only the data you enter is used. You can also import [`realtime-genapp/records`](docs/sdk.md#record-books). The [integration retest](research/conversation/README.md) passed 39/40 previously seen Korean text prompts, with 24 ms median and 31 ms p95 to the second browser frame. On English WikiSQL, the main planner passed 3,318/4,485.
+
 **[Try a question-derived record book](demo/Daero-fields.zip?raw=true)** · Unzip and open `Daero-fields.html`. Ask “What is the average fermentation time where the cultivar is Avanta?” Try two values for Avanta and another variety. Change the filter and edit a record. The question supplies both field names. Only the records you enter supply the answer.
 
 On [4,485 distinct eligible English questions](research/fields/RESULTS.md) drawn from 15,878 WikiSQL test items, the new planner passed **3,496** editing tests. Nearest-example transfer passed **1,761**. The learned path took 3.36 ms at the median and 7.18 ms at p95 before display. On 40 separate Korean synthetic recordings, early drafts improved working apps **from 14 to 22 by +250 ms**, but only **23** worked by +2 s. Just 1 of 10 conversational requests passed even with typed input. [Scope and reproduction](research/fields/README.md).
