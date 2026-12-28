@@ -1,0 +1,1740 @@
+{
+  "lock": "a4d08bfbdd8c960fd48caf86dfb0d1291059f7685f505dbce6228f4db33f4b8b",
+  "sha256": "5d05e09ce1b14397389f41b49a29a3c4ae7566bb44ec84d03c34265e3d3df1c6",
+  "replicate": false,
+  "environment": {
+    "node": "v24.22.3",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "models": {
+    "published": {
+      "summary": {
+        "n": 64,
+        "pass": 9,
+        "wrong": 35,
+        "declined": 20,
+        "byReason": {
+          "condition": 2,
+          "fields": 1,
+          "metric": 27,
+          "scope": 4,
+          "unit": 1
+        },
+        "timing": {
+          "n": 64,
+          "p50ms": 2.9946815,
+          "p95ms": 6.960061
+        }
+      },
+      "unsupported": {
+        "n": 16,
+        "emitted": [
+          "L33",
+          "L34",
+          "L36",
+          "L38",
+          "L39",
+          "L40",
+          "M34",
+          "M35",
+          "M36",
+          "M37",
+          "M38",
+          "M39",
+          "M40"
+        ],
+        "declined": 3
+      },
+      "groups": {
+        "L": {
+          "n": 32,
+          "pass": 6,
+          "wrong": 19,
+          "declined": 7,
+          "byReason": {
+            "condition": 2,
+            "metric": 16,
+            "scope": 1
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 3.0127735,
+            "p95ms": 7.007334
+          }
+        },
+        "single": {
+          "n": 16,
+          "pass": 5,
+          "wrong": 6,
+          "declined": 5,
+          "byReason": {
+            "metric": 4,
+            "scope": 2
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 3.2429595,
+            "p95ms": 7.007334
+          }
+        },
+        "점수": {
+          "n": 8,
+          "pass": 2,
+          "wrong": 5,
+          "declined": 1,
+          "byReason": {
+            "metric": 5
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 2.4783515,
+            "p95ms": 4.25606
+          }
+        },
+        "all": {
+          "n": 32,
+          "pass": 6,
+          "wrong": 12,
+          "declined": 14,
+          "byReason": {
+            "condition": 1,
+            "fields": 1,
+            "metric": 10
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 2.755099,
+            "p95ms": 7.007334
+          }
+        },
+        "plain": {
+          "n": 32,
+          "pass": 5,
+          "wrong": 15,
+          "declined": 12,
+          "byReason": {
+            "metric": 13,
+            "scope": 2
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 3.11004,
+            "p95ms": 6.860943
+          }
+        },
+        "group": {
+          "n": 32,
+          "pass": 3,
+          "wrong": 23,
+          "declined": 6,
+          "byReason": {
+            "condition": 1,
+            "metric": 17,
+            "scope": 4,
+            "unit": 1
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 3.593657,
+            "p95ms": 6.960061
+          }
+        },
+        "double": {
+          "n": 16,
+          "pass": 0,
+          "wrong": 9,
+          "declined": 7,
+          "byReason": {
+            "metric": 9
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 3.003061,
+            "p95ms": 6.860943
+          }
+        },
+        "held_single": {
+          "n": 16,
+          "pass": 4,
+          "wrong": 8,
+          "declined": 4,
+          "byReason": {
+            "condition": 2,
+            "metric": 3,
+            "scope": 2,
+            "unit": 1
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 2.4246585,
+            "p95ms": 8.832811
+          }
+        },
+        "ge": {
+          "n": 16,
+          "pass": 2,
+          "wrong": 10,
+          "declined": 4,
+          "byReason": {
+            "fields": 1,
+            "metric": 8,
+            "scope": 1
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 2.185472,
+            "p95ms": 21.307157
+          }
+        },
+        "gt": {
+          "n": 16,
+          "pass": 2,
+          "wrong": 10,
+          "declined": 4,
+          "byReason": {
+            "condition": 2,
+            "metric": 6,
+            "scope": 1,
+            "unit": 1
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 3.95735,
+            "p95ms": 6.960061
+          }
+        },
+        "held_double": {
+          "n": 16,
+          "pass": 0,
+          "wrong": 12,
+          "declined": 4,
+          "byReason": {
+            "fields": 1,
+            "metric": 11
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 3.6751355,
+            "p95ms": 21.307157
+          }
+        },
+        "온도": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 3,
+          "declined": 4,
+          "byReason": {
+            "metric": 3
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 2.6044125,
+            "p95ms": 7.007334
+          }
+        },
+        "횟수": {
+          "n": 8,
+          "pass": 2,
+          "wrong": 5,
+          "declined": 1,
+          "byReason": {
+            "condition": 1,
+            "metric": 4
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 3.4750785,
+            "p95ms": 6.049612
+          }
+        },
+        "시간": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 6,
+          "declined": 1,
+          "byReason": {
+            "condition": 1,
+            "metric": 4,
+            "scope": 1
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 4.556982,
+            "p95ms": 8.832811
+          }
+        },
+        "M": {
+          "n": 32,
+          "pass": 3,
+          "wrong": 16,
+          "declined": 13,
+          "byReason": {
+            "fields": 1,
+            "metric": 11,
+            "scope": 3,
+            "unit": 1
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 2.7923675,
+            "p95ms": 6.960061
+          }
+        },
+        "수량": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 1,
+          "declined": 6,
+          "byReason": {
+            "scope": 1
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 3.721129,
+            "p95ms": 6.6891
+          }
+        },
+        "금액": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 5,
+          "declined": 2,
+          "byReason": {
+            "fields": 1,
+            "metric": 3,
+            "unit": 1
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 2.505623,
+            "p95ms": 21.307157
+          }
+        },
+        "무게": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 4,
+          "declined": 3,
+          "byReason": {
+            "metric": 4
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 2.9306425,
+            "p95ms": 4.847086
+          }
+        },
+        "거리": {
+          "n": 8,
+          "pass": 0,
+          "wrong": 6,
+          "declined": 2,
+          "byReason": {
+            "metric": 4,
+            "scope": 2
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 2.213174,
+            "p95ms": 6.960061
+          }
+        }
+      }
+    },
+    "plus": {
+      "summary": {
+        "n": 64,
+        "pass": 13,
+        "wrong": 31,
+        "declined": 20,
+        "byReason": {
+          "condition": 3,
+          "metric": 25,
+          "scope": 3
+        },
+        "timing": {
+          "n": 64,
+          "p50ms": 0.262206,
+          "p95ms": 2.013231
+        }
+      },
+      "unsupported": {
+        "n": 16,
+        "emitted": [
+          "L40",
+          "M36",
+          "M37",
+          "M38",
+          "M39"
+        ],
+        "declined": 11
+      },
+      "groups": {
+        "L": {
+          "n": 32,
+          "pass": 9,
+          "wrong": 14,
+          "declined": 9,
+          "byReason": {
+            "condition": 1,
+            "metric": 11,
+            "scope": 2
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.2483475,
+            "p95ms": 2.587728
+          }
+        },
+        "single": {
+          "n": 16,
+          "pass": 8,
+          "wrong": 3,
+          "declined": 5,
+          "byReason": {
+            "metric": 1,
+            "scope": 2
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.230485,
+            "p95ms": 1.873991
+          }
+        },
+        "점수": {
+          "n": 8,
+          "pass": 3,
+          "wrong": 3,
+          "declined": 2,
+          "byReason": {
+            "metric": 2,
+            "scope": 1
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.234383,
+            "p95ms": 2.587728
+          }
+        },
+        "all": {
+          "n": 32,
+          "pass": 5,
+          "wrong": 18,
+          "declined": 9,
+          "byReason": {
+            "condition": 2,
+            "metric": 13,
+            "scope": 3
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.266868,
+            "p95ms": 2.587728
+          }
+        },
+        "plain": {
+          "n": 32,
+          "pass": 9,
+          "wrong": 14,
+          "declined": 9,
+          "byReason": {
+            "metric": 12,
+            "scope": 2
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.2441645,
+            "p95ms": 1.873991
+          }
+        },
+        "group": {
+          "n": 32,
+          "pass": 8,
+          "wrong": 13,
+          "declined": 11,
+          "byReason": {
+            "condition": 1,
+            "metric": 12
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.2515285,
+            "p95ms": 2.013231
+          }
+        },
+        "double": {
+          "n": 16,
+          "pass": 1,
+          "wrong": 11,
+          "declined": 4,
+          "byReason": {
+            "metric": 11
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.2441645,
+            "p95ms": 2.587728
+          }
+        },
+        "held_single": {
+          "n": 16,
+          "pass": 3,
+          "wrong": 4,
+          "declined": 9,
+          "byReason": {
+            "condition": 2,
+            "metric": 1,
+            "scope": 1
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.270614,
+            "p95ms": 3.503737
+          }
+        },
+        "ge": {
+          "n": 16,
+          "pass": 3,
+          "wrong": 8,
+          "declined": 5,
+          "byReason": {
+            "metric": 7,
+            "scope": 1
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.371215,
+            "p95ms": 7.130627
+          }
+        },
+        "gt": {
+          "n": 16,
+          "pass": 1,
+          "wrong": 9,
+          "declined": 6,
+          "byReason": {
+            "condition": 3,
+            "metric": 6
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.238032,
+            "p95ms": 1.290368
+          }
+        },
+        "held_double": {
+          "n": 16,
+          "pass": 1,
+          "wrong": 13,
+          "declined": 2,
+          "byReason": {
+            "condition": 1,
+            "metric": 12
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.3905865,
+            "p95ms": 7.130627
+          }
+        },
+        "온도": {
+          "n": 8,
+          "pass": 4,
+          "wrong": 4,
+          "declined": 0,
+          "byReason": {
+            "condition": 1,
+            "metric": 3
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.287171,
+            "p95ms": 0.684786
+          }
+        },
+        "횟수": {
+          "n": 8,
+          "pass": 2,
+          "wrong": 4,
+          "declined": 2,
+          "byReason": {
+            "metric": 3,
+            "scope": 1
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.2387365,
+            "p95ms": 0.995286
+          }
+        },
+        "시간": {
+          "n": 8,
+          "pass": 0,
+          "wrong": 3,
+          "declined": 5,
+          "byReason": {
+            "metric": 3
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.152724,
+            "p95ms": 3.503737
+          }
+        },
+        "M": {
+          "n": 32,
+          "pass": 4,
+          "wrong": 17,
+          "declined": 11,
+          "byReason": {
+            "condition": 2,
+            "metric": 14,
+            "scope": 1
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.277723,
+            "p95ms": 2.013231
+          }
+        },
+        "수량": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 5,
+          "declined": 2,
+          "byReason": {
+            "condition": 1,
+            "metric": 4
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.262533,
+            "p95ms": 0.843729
+          }
+        },
+        "금액": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 6,
+          "declined": 1,
+          "byReason": {
+            "condition": 1,
+            "metric": 4,
+            "scope": 1
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.421989,
+            "p95ms": 7.130627
+          }
+        },
+        "무게": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 4,
+          "declined": 3,
+          "byReason": {
+            "metric": 4
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.3743605,
+            "p95ms": 2.013231
+          }
+        },
+        "거리": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 2,
+          "declined": 5,
+          "byReason": {
+            "metric": 2
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.1816955,
+            "p95ms": 1.012476
+          }
+        }
+      }
+    },
+    "pooled": {
+      "summary": {
+        "n": 64,
+        "pass": 18,
+        "wrong": 22,
+        "declined": 24,
+        "byReason": {
+          "condition": 1,
+          "metric": 20,
+          "scope": 1
+        },
+        "timing": {
+          "n": 64,
+          "p50ms": 0.727528,
+          "p95ms": 3.126886
+        }
+      },
+      "unsupported": {
+        "n": 16,
+        "emitted": [
+          "M37",
+          "M39"
+        ],
+        "declined": 14
+      },
+      "groups": {
+        "L": {
+          "n": 32,
+          "pass": 10,
+          "wrong": 7,
+          "declined": 15,
+          "byReason": {
+            "condition": 1,
+            "metric": 6
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.713933,
+            "p95ms": 2.352275
+          }
+        },
+        "single": {
+          "n": 16,
+          "pass": 9,
+          "wrong": 4,
+          "declined": 3,
+          "byReason": {
+            "metric": 3,
+            "scope": 1
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.729858,
+            "p95ms": 4.322918
+          }
+        },
+        "점수": {
+          "n": 8,
+          "pass": 4,
+          "wrong": 0,
+          "declined": 4,
+          "byReason": {},
+          "timing": {
+            "n": 8,
+            "p50ms": 0.626142,
+            "p95ms": 1.969527
+          }
+        },
+        "all": {
+          "n": 32,
+          "pass": 9,
+          "wrong": 11,
+          "declined": 12,
+          "byReason": {
+            "condition": 1,
+            "metric": 9,
+            "scope": 1
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.701331,
+            "p95ms": 3.546351
+          }
+        },
+        "plain": {
+          "n": 32,
+          "pass": 11,
+          "wrong": 15,
+          "declined": 6,
+          "byReason": {
+            "metric": 14,
+            "scope": 1
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.7558815,
+            "p95ms": 3.546351
+          }
+        },
+        "group": {
+          "n": 32,
+          "pass": 9,
+          "wrong": 11,
+          "declined": 12,
+          "byReason": {
+            "metric": 11
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.737719,
+            "p95ms": 2.102325
+          }
+        },
+        "double": {
+          "n": 16,
+          "pass": 2,
+          "wrong": 11,
+          "declined": 3,
+          "byReason": {
+            "metric": 11
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.783188,
+            "p95ms": 3.546351
+          }
+        },
+        "held_single": {
+          "n": 16,
+          "pass": 5,
+          "wrong": 2,
+          "declined": 9,
+          "byReason": {
+            "condition": 1,
+            "metric": 1
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.55422,
+            "p95ms": 2.264466
+          }
+        },
+        "ge": {
+          "n": 16,
+          "pass": 5,
+          "wrong": 4,
+          "declined": 7,
+          "byReason": {
+            "metric": 4
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.670011,
+            "p95ms": 3.515149
+          }
+        },
+        "gt": {
+          "n": 16,
+          "pass": 2,
+          "wrong": 3,
+          "declined": 11,
+          "byReason": {
+            "condition": 1,
+            "metric": 2
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.626223,
+            "p95ms": 2.378141
+          }
+        },
+        "held_double": {
+          "n": 16,
+          "pass": 2,
+          "wrong": 5,
+          "declined": 9,
+          "byReason": {
+            "metric": 5
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.7496795,
+            "p95ms": 3.515149
+          }
+        },
+        "온도": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 4,
+          "declined": 3,
+          "byReason": {
+            "condition": 1,
+            "metric": 3
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.5487715,
+            "p95ms": 1.610794
+          }
+        },
+        "횟수": {
+          "n": 8,
+          "pass": 3,
+          "wrong": 2,
+          "declined": 3,
+          "byReason": {
+            "metric": 2
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.792911,
+            "p95ms": 2.352275
+          }
+        },
+        "시간": {
+          "n": 8,
+          "pass": 2,
+          "wrong": 1,
+          "declined": 5,
+          "byReason": {
+            "metric": 1
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.729259,
+            "p95ms": 2.378141
+          }
+        },
+        "M": {
+          "n": 32,
+          "pass": 8,
+          "wrong": 15,
+          "declined": 9,
+          "byReason": {
+            "metric": 14,
+            "scope": 1
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.8202385,
+            "p95ms": 3.546351
+          }
+        },
+        "수량": {
+          "n": 8,
+          "pass": 2,
+          "wrong": 6,
+          "declined": 0,
+          "byReason": {
+            "metric": 6
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.637231,
+            "p95ms": 1.941141
+          }
+        },
+        "금액": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 5,
+          "declined": 2,
+          "byReason": {
+            "metric": 4,
+            "scope": 1
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 1.3351355,
+            "p95ms": 3.515149
+          }
+        },
+        "무게": {
+          "n": 8,
+          "pass": 3,
+          "wrong": 3,
+          "declined": 2,
+          "byReason": {
+            "metric": 3
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 1.6276185,
+            "p95ms": 4.322918
+          }
+        },
+        "거리": {
+          "n": 8,
+          "pass": 2,
+          "wrong": 1,
+          "declined": 5,
+          "byReason": {
+            "metric": 1
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.624833,
+            "p95ms": 1.181289
+          }
+        }
+      }
+    },
+    "aligned": {
+      "summary": {
+        "n": 64,
+        "pass": 28,
+        "wrong": 18,
+        "declined": 18,
+        "byReason": {
+          "condition": 1,
+          "metric": 15,
+          "scope": 2
+        },
+        "timing": {
+          "n": 64,
+          "p50ms": 0.866295,
+          "p95ms": 3.625576
+        }
+      },
+      "unsupported": {
+        "n": 16,
+        "emitted": [
+          "L40",
+          "M37",
+          "M38",
+          "M39"
+        ],
+        "declined": 12
+      },
+      "groups": {
+        "L": {
+          "n": 32,
+          "pass": 16,
+          "wrong": 8,
+          "declined": 8,
+          "byReason": {
+            "condition": 1,
+            "metric": 5,
+            "scope": 2
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.866295,
+            "p95ms": 3.950671
+          }
+        },
+        "single": {
+          "n": 16,
+          "pass": 9,
+          "wrong": 3,
+          "declined": 4,
+          "byReason": {
+            "metric": 3
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 1.100721,
+            "p95ms": 1.901488
+          }
+        },
+        "점수": {
+          "n": 8,
+          "pass": 5,
+          "wrong": 2,
+          "declined": 1,
+          "byReason": {
+            "metric": 2
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.8539545,
+            "p95ms": 3.950671
+          }
+        },
+        "all": {
+          "n": 32,
+          "pass": 13,
+          "wrong": 13,
+          "declined": 6,
+          "byReason": {
+            "condition": 1,
+            "metric": 11,
+            "scope": 1
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.840435,
+            "p95ms": 2.114466
+          }
+        },
+        "plain": {
+          "n": 32,
+          "pass": 16,
+          "wrong": 10,
+          "declined": 6,
+          "byReason": {
+            "metric": 9,
+            "scope": 1
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 1.0265735,
+            "p95ms": 1.989683
+          }
+        },
+        "group": {
+          "n": 32,
+          "pass": 15,
+          "wrong": 5,
+          "declined": 12,
+          "byReason": {
+            "metric": 4,
+            "scope": 1
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.9104185,
+            "p95ms": 3.950671
+          }
+        },
+        "double": {
+          "n": 16,
+          "pass": 7,
+          "wrong": 7,
+          "declined": 2,
+          "byReason": {
+            "metric": 6,
+            "scope": 1
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.9728185,
+            "p95ms": 5.50418
+          }
+        },
+        "held_single": {
+          "n": 16,
+          "pass": 6,
+          "wrong": 3,
+          "declined": 7,
+          "byReason": {
+            "condition": 1,
+            "metric": 2
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.6049415,
+            "p95ms": 2.274787
+          }
+        },
+        "ge": {
+          "n": 16,
+          "pass": 10,
+          "wrong": 1,
+          "declined": 5,
+          "byReason": {
+            "metric": 1
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.602572,
+            "p95ms": 6.983197
+          }
+        },
+        "gt": {
+          "n": 16,
+          "pass": 2,
+          "wrong": 7,
+          "declined": 7,
+          "byReason": {
+            "condition": 1,
+            "metric": 5,
+            "scope": 1
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.8466925,
+            "p95ms": 3.950671
+          }
+        },
+        "held_double": {
+          "n": 16,
+          "pass": 6,
+          "wrong": 5,
+          "declined": 5,
+          "byReason": {
+            "metric": 4,
+            "scope": 1
+          },
+          "timing": {
+            "n": 16,
+            "p50ms": 0.7982835,
+            "p95ms": 6.983197
+          }
+        },
+        "온도": {
+          "n": 8,
+          "pass": 3,
+          "wrong": 2,
+          "declined": 3,
+          "byReason": {
+            "condition": 1,
+            "metric": 1
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.840435,
+            "p95ms": 5.50418
+          }
+        },
+        "횟수": {
+          "n": 8,
+          "pass": 4,
+          "wrong": 1,
+          "declined": 3,
+          "byReason": {
+            "scope": 1
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.964183,
+            "p95ms": 1.989683
+          }
+        },
+        "시간": {
+          "n": 8,
+          "pass": 4,
+          "wrong": 3,
+          "declined": 1,
+          "byReason": {
+            "metric": 2,
+            "scope": 1
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 1.145978,
+            "p95ms": 2.274787
+          }
+        },
+        "M": {
+          "n": 32,
+          "pass": 12,
+          "wrong": 10,
+          "declined": 10,
+          "byReason": {
+            "metric": 10
+          },
+          "timing": {
+            "n": 32,
+            "p50ms": 0.877924,
+            "p95ms": 3.625576
+          }
+        },
+        "수량": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 3,
+          "declined": 4,
+          "byReason": {
+            "metric": 3
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 1.058589,
+            "p95ms": 2.114466
+          }
+        },
+        "금액": {
+          "n": 8,
+          "pass": 5,
+          "wrong": 2,
+          "declined": 1,
+          "byReason": {
+            "metric": 2
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.737504,
+            "p95ms": 6.983197
+          }
+        },
+        "무게": {
+          "n": 8,
+          "pass": 5,
+          "wrong": 3,
+          "declined": 0,
+          "byReason": {
+            "metric": 3
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.835509,
+            "p95ms": 1.804399
+          }
+        },
+        "거리": {
+          "n": 8,
+          "pass": 1,
+          "wrong": 2,
+          "declined": 5,
+          "byReason": {
+            "metric": 2
+          },
+          "timing": {
+            "n": 8,
+            "p50ms": 0.684105,
+            "p95ms": 3.625576
+          }
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "primary": {
+      "from": "published",
+      "to": "aligned",
+      "gained": 21,
+      "lost": 2,
+      "net": 19,
+      "exactP": 6.604194641113281e-05,
+      "transitions": {
+        "pass": {
+          "pass": [
+            "L02",
+            "L05",
+            "L09",
+            "L17",
+            "L21",
+            "M06",
+            "M10"
+          ],
+          "wrong": [
+            "M22"
+          ],
+          "declined": [
+            "L26"
+          ]
+        },
+        "wrong": {
+          "pass": [
+            "L01",
+            "L03",
+            "L07",
+            "L11",
+            "L15",
+            "L19",
+            "L25",
+            "L27",
+            "L28",
+            "L29",
+            "M12",
+            "M13",
+            "M15",
+            "M16",
+            "M17",
+            "M19",
+            "M21",
+            "M23",
+            "M31"
+          ],
+          "wrong": [
+            "L08",
+            "L20",
+            "L30",
+            "L31",
+            "M01",
+            "M25"
+          ],
+          "declined": [
+            "L06",
+            "L16",
+            "L22",
+            "L23",
+            "L24",
+            "M14",
+            "M26",
+            "M28",
+            "M30",
+            "M32"
+          ]
+        },
+        "declined": {
+          "pass": [
+            "L18",
+            "M18"
+          ],
+          "wrong": [
+            "L04",
+            "L12",
+            "L14",
+            "L32",
+            "M04",
+            "M08",
+            "M09",
+            "M11",
+            "M20",
+            "M24",
+            "M27"
+          ],
+          "declined": [
+            "L10",
+            "L13",
+            "M02",
+            "M03",
+            "M05",
+            "M07",
+            "M29"
+          ]
+        }
+      }
+    },
+    "shared": {
+      "from": "plus",
+      "to": "pooled",
+      "gained": 9,
+      "lost": 4,
+      "net": 5,
+      "exactP": 0.266845703125,
+      "transitions": {
+        "pass": {
+          "pass": [
+            "L02",
+            "L05",
+            "L07",
+            "L09",
+            "L18",
+            "M06",
+            "M10",
+            "M17",
+            "M26"
+          ],
+          "wrong": [
+            "L11",
+            "L17"
+          ],
+          "declined": [
+            "L10",
+            "L13"
+          ]
+        },
+        "wrong": {
+          "pass": [
+            "L03",
+            "L19",
+            "L21",
+            "L32"
+          ],
+          "wrong": [
+            "L12",
+            "L14",
+            "L15",
+            "L20",
+            "L27",
+            "M02",
+            "M03",
+            "M04",
+            "M07",
+            "M08",
+            "M09",
+            "M11",
+            "M12",
+            "M16",
+            "M19",
+            "M23"
+          ],
+          "declined": [
+            "L01",
+            "L04",
+            "L16",
+            "L23",
+            "L31",
+            "M14",
+            "M15",
+            "M22",
+            "M24",
+            "M31",
+            "M32"
+          ]
+        },
+        "declined": {
+          "pass": [
+            "L25",
+            "M05",
+            "M18",
+            "M21",
+            "M25"
+          ],
+          "wrong": [
+            "M01",
+            "M13",
+            "M20",
+            "M27"
+          ],
+          "declined": [
+            "L06",
+            "L08",
+            "L22",
+            "L24",
+            "L26",
+            "L28",
+            "L29",
+            "L30",
+            "M28",
+            "M29",
+            "M30"
+          ]
+        }
+      }
+    },
+    "extra": {
+      "from": "pooled",
+      "to": "aligned",
+      "gained": 14,
+      "lost": 4,
+      "net": 10,
+      "exactP": 0.0308837890625,
+      "transitions": {
+        "pass": {
+          "pass": [
+            "L02",
+            "L03",
+            "L05",
+            "L07",
+            "L09",
+            "L18",
+            "L19",
+            "L21",
+            "L25",
+            "M06",
+            "M10",
+            "M17",
+            "M18",
+            "M21"
+          ],
+          "wrong": [
+            "L32",
+            "M25"
+          ],
+          "declined": [
+            "M05",
+            "M26"
+          ]
+        },
+        "wrong": {
+          "pass": [
+            "L11",
+            "L15",
+            "L17",
+            "L27",
+            "M12",
+            "M13",
+            "M16",
+            "M19",
+            "M23"
+          ],
+          "wrong": [
+            "L12",
+            "L14",
+            "L20",
+            "M01",
+            "M04",
+            "M08",
+            "M09",
+            "M11",
+            "M20",
+            "M27"
+          ],
+          "declined": [
+            "M02",
+            "M03",
+            "M07"
+          ]
+        },
+        "declined": {
+          "pass": [
+            "L01",
+            "L28",
+            "L29",
+            "M15",
+            "M31"
+          ],
+          "wrong": [
+            "L04",
+            "L08",
+            "L30",
+            "L31",
+            "M22",
+            "M24"
+          ],
+          "declined": [
+            "L06",
+            "L10",
+            "L13",
+            "L16",
+            "L22",
+            "L23",
+            "L24",
+            "L26",
+            "M14",
+            "M28",
+            "M29",
+            "M30",
+            "M32"
+          ]
+        }
+      }
+    },
+    "bothChanges": {
+      "from": "plus",
+      "to": "aligned",
+      "gained": 18,
+      "lost": 3,
+      "net": 15,
+      "exactP": 0.0014896392822265625,
+      "transitions": {
+        "pass": {
+          "pass": [
+            "L02",
+            "L05",
+            "L07",
+            "L09",
+            "L11",
+            "L17",
+            "L18",
+            "M06",
+            "M10",
+            "M17"
+          ],
+          "wrong": [],
+          "declined": [
+            "L10",
+            "L13",
+            "M26"
+          ]
+        },
+        "wrong": {
+          "pass": [
+            "L01",
+            "L03",
+            "L15",
+            "L19",
+            "L21",
+            "L27",
+            "M12",
+            "M15",
+            "M16",
+            "M19",
+            "M23",
+            "M31"
+          ],
+          "wrong": [
+            "L04",
+            "L12",
+            "L14",
+            "L20",
+            "L31",
+            "L32",
+            "M04",
+            "M08",
+            "M09",
+            "M11",
+            "M22",
+            "M24"
+          ],
+          "declined": [
+            "L16",
+            "L23",
+            "M02",
+            "M03",
+            "M07",
+            "M14",
+            "M32"
+          ]
+        },
+        "declined": {
+          "pass": [
+            "L25",
+            "L28",
+            "L29",
+            "M13",
+            "M18",
+            "M21"
+          ],
+          "wrong": [
+            "L08",
+            "L30",
+            "M01",
+            "M20",
+            "M25",
+            "M27"
+          ],
+          "declined": [
+            "L06",
+            "L22",
+            "L24",
+            "L26",
+            "M05",
+            "M28",
+            "M29",
+            "M30"
+          ]
+        }
+      }
+    },
+    "twoMetrics": {
+      "from": "plus",
+      "to": "aligned",
+      "gained": 11,
+      "lost": 0,
+      "net": 11,
+      "exactP": 0.0009765625,
+      "transitions": {
+        "pass": {
+          "pass": [
+            "L07",
+            "L11"
+          ],
+          "wrong": [],
+          "declined": []
+        },
+        "wrong": {
+          "pass": [
+            "L03",
+            "L15",
+            "L19",
+            "L27",
+            "M12",
+            "M15",
+            "M16",
+            "M19",
+            "M23",
+            "M31"
+          ],
+          "wrong": [
+            "L04",
+            "L12",
+            "L20",
+            "L31",
+            "L32",
+            "M04",
+            "M08",
+            "M11",
+            "M24"
+          ],
+          "declined": [
+            "L16",
+            "L23",
+            "M03",
+            "M07",
+            "M32"
+          ]
+        },
+        "declined": {
+          "pass": [
+            "L28"
+          ],
+          "wrong": [
+            "L08",
+            "M20",
+            "M27"
+          ],
+          "declined": [
+            "L24",
+            "M28"
+          ]
+        }
+      }
+    }
+  },
+  "eligibility": {
+    "atLeastEightMore": true,
+    "noMoreWrong": true,
+    "noMoreExternal": true,
+    "medianBudget": true,
+    "tailBudget": true,
+    "met": true
+  }
+}
