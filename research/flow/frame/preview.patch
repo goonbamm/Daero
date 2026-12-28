@@ -1,0 +1,28 @@
+--- a/public/app.js
++++ b/public/app.js
+@@ -315,7 +315,10 @@
+   $('#message').textContent = text
+   $('#message').hidden = !text
+ }
++let pendingPreview = null
+ function stop() {
++  if (pendingPreview !== null) cancelAnimationFrame(pendingPreview)
++  pendingPreview = null
+   request?.abort()
+   if (request) {
+     clearInterval(request.progress)
+@@ -622,7 +625,13 @@
+ input.oninput = () => {
+   if (speech || request) session.cancel()
+   stop()
+-  update()
++  // Paint only the latest typed revision in a frame. A submit or any
++  // superseding operation calls stop() and renders its own result.
++  const text = input.value
++  pendingPreview = requestAnimationFrame(() => {
++    pendingPreview = null
++    if (text === input.value && !speech && !request) update()
++  })
+ }
+ $('#prompt').onsubmit = (e) => {
+   e.preventDefault()
