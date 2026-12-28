@@ -1,0 +1,40 @@
+{"id":"e01","stratum":"literal","request":"파도 소리를 여러 군데서 녹음했어. 녹음 장소가 몽돌해변인 것들만 파일명 좀 뽑아 줘.","query":{"op":"list","target":"파일명","where":[{"column":"녹음 장소","cmp":"=","value":"몽돌해변"}]}}
+{"id":"e02","stratum":"literal","request":"구름 모양을 양떼구름으로 적어 둔 날은 일교차가 평균 몇 도야?","query":{"op":"mean","target":"일교차","where":[{"column":"구름 모양","cmp":"=","value":"양떼구름"}]}}
+{"id":"e03","stratum":"literal","request":"내 도자기 작업 일지에 유약 종류가 청자유인 건 몇 건이나 돼?","query":{"op":"count","target":null,"where":[{"column":"유약 종류","cmp":"=","value":"청자유"}]}}
+{"id":"e04","stratum":"literal","request":"텃밭에서 감자를 몇 번 나눠 캤거든. 품종이 수미인 것끼리 수확량을 다 합쳐 보고 싶어.","query":{"op":"sum","target":"수확량","where":[{"column":"품종","cmp":"=","value":"수미"}]}}
+{"id":"e05","stratum":"literal","request":"최장 체공 시간이 얼마나 됐지? 연 종류가 가오리연인 기록만 봐 줘.","query":{"op":"max","target":"체공 시간","where":[{"column":"연 종류","cmp":"=","value":"가오리연"}]}}
+{"id":"e06","stratum":"numeric","request":"현미경 배율을 400배 이상으로 맞추고 봤을 때 어떤 미생물들이 보였는지 미생물 이름을 쭉 보고 싶어.","query":{"op":"list","target":"미생물 이름","where":[{"column":"현미경 배율","cmp":">=","value":"400"}]}}
+{"id":"e07","stratum":"numeric","request":"오븐 온도가 200도 미만일 때 빵이 익기까지 걸린 시간이 제일 짧았던 건 몇 분이야?","query":{"op":"min","target":"걸린 시간","where":[{"column":"오븐 온도","cmp":"<","value":"200"}]}}
+{"id":"e08","stratum":"numeric","request":"하천에서 물을 떠서 검사할 때마다 적어 놓은 게 있어. 탁도가 5를 넘은 적이 몇 번이지?","query":{"op":"count","target":null,"where":[{"column":"탁도","cmp":">","value":"5"}]}}
+{"id":"e09","stratum":"numeric","request":"평균 심박수 좀 알려 줘. 배낭 무게가 8kg 이하였던 산행만 따져서.","query":{"op":"mean","target":"심박수","where":[{"column":"배낭 무게","cmp":"<=","value":"8"}]}}
+{"id":"e10","stratum":"numeric","request":"우리 집 지붕에 달아 둔 태양광 패널 있잖아. 일조 시간이 6시간 넘은 날의 발전량을 모으면 총 몇 kWh야?","query":{"op":"sum","target":"발전량","where":[{"column":"일조 시간","cmp":">","value":"6"}]}}
+{"id":"e11","stratum":"implicit","request":"해 질 녘에 마주친 새들만 골라서 새 이름을 나열해 줄래?","query":{"op":"list","target":"새 이름","where":[{"column":"시간대","cmp":"=","value":"해 질 녘"}]}}
+{"id":"e12","stratum":"implicit","request":"돋보기로 살펴본 이끼 중에 포자낭 길이가 제일 긴 건 몇 mm였어?","query":{"op":"max","target":"포자낭 길이","where":[{"column":"관찰 도구","cmp":"=","value":"돋보기"}]}}
+{"id":"e13","stratum":"implicit","request":"내가 맨발로 걸으면 보폭이 평균 얼마나 나오는지 궁금해.","query":{"op":"mean","target":"보폭","where":[{"column":"신발","cmp":"=","value":"맨발"}]}}
+{"id":"e14","stratum":"implicit","request":"바위에 핀 지의류를 하나씩 기록하고 있어. 현무암에서 발견한 게 지금까지 몇 건이야?","query":{"op":"count","target":null,"where":[{"column":"암석 종류","cmp":"=","value":"현무암"}]}}
+{"id":"e15","stratum":"implicit","request":"약수터에서 물을 길어 올 때마다 물의 양을 재 봤는데 전부 더하면 몇 리터일까?","query":{"op":"sum","target":"물의 양","where":[{"column":"물을 뜬 곳","cmp":"=","value":"약수터"}]}}
+{"id":"e16","stratum":"combined","request":"갯벌에서 게를 한 마리씩 재 봤어. 썰물 때 만난 녀석들 중 등딱지 너비가 3cm 넘는 게 몇 마리였지?","query":{"op":"count","target":null,"where":[{"column":"물때","cmp":"=","value":"썰물"},{"column":"등딱지 너비","cmp":">","value":"3"}]}}
+{"id":"e17","stratum":"combined","request":"원두가 예가체프고 물 온도가 90도 이상인 경우만 보면 커피 추출 시간은 평균 몇 초 정도 돼?","query":{"op":"mean","target":"추출 시간","where":[{"column":"원두","cmp":"=","value":"예가체프"},{"column":"물 온도","cmp":">=","value":"90"}]}}
+{"id":"e18","stratum":"combined","request":"어떤 별자리를 봤는지 별자리 이름을 모아 줘. 관측지는 대관령, 달 모양은 초승달이고 시정이 10km 이상일 때만.","query":{"op":"list","target":"별자리 이름","where":[{"column":"관측지","cmp":"=","value":"대관령"},{"column":"달 모양","cmp":"=","value":"초승달"},{"column":"시정","cmp":">=","value":"10"}]}}
+{"id":"e19","stratum":"combined","request":"두께가 2cm 이하인 나무판을 그늘에서 말린 것 중에 건조 일수가 제일 적게 나온 건 며칠이었어?","query":{"op":"min","target":"건조 일수","where":[{"column":"두께","cmp":"<=","value":"2"},{"column":"건조 장소","cmp":"=","value":"그늘"}]}}
+{"id":"e20","stratum":"combined","request":"낚시 일지를 보다가 궁금해졌는데, 미끼로 지렁이를 썼을 때 잡은 붕어만 무게를 합치면 몇 kg쯤 돼?","query":{"op":"sum","target":"무게","where":[{"column":"미끼","cmp":"=","value":"지렁이"},{"column":"어종","cmp":"=","value":"붕어"}]}}
+{"id":"k01","stratum":"literal","request":"독립서점에서 매달 낭독회를 열어요. 그동안 진행자가 서현이었던 날에 읽은 작품 제목을 쭉 보고 싶어요.","query":{"op":"list","target":"작품 제목","where":[{"column":"진행자","cmp":"=","value":"서현"}]}}
+{"id":"k02","stratum":"literal","request":"내가 수선한 옷 중에서 원단이 리넨인 건 작업 시간이 평균 얼마나 걸렸을까?","query":{"op":"mean","target":"작업 시간","where":[{"column":"원단","cmp":"=","value":"리넨"}]}}
+{"id":"k03","stratum":"literal","request":"새벽마다 배달한 내역을 적어 뒀거든. 배송지가 연희동인 건 지금까지 몇 건이지?","query":{"op":"count","target":null,"where":[{"column":"배송지","cmp":"=","value":"연희동"}]}}
+{"id":"k04","stratum":"literal","request":"동네 장터에 내다 판 반찬 매출액 좀 합쳐 볼래? 품목이 깻잎장아찌인 것만 궁금해.","query":{"op":"sum","target":"매출액","where":[{"column":"품목","cmp":"=","value":"깻잎장아찌"}]}}
+{"id":"k05","stratum":"literal","request":"내 탐조 수첩에 새 이름이 물총새로 적힌 기록들 있잖아. 그중 가장 짧은 관찰 거리가 몇 미터였더라?","query":{"op":"min","target":"관찰 거리","where":[{"column":"새 이름","cmp":"=","value":"물총새"}]}}
+{"id":"k06","stratum":"numeric","request":"가마에서 그릇을 구울 때마다 메모를 해요. 소성 온도가 1250도 이상이었던 것들만 유약 이름을 모아 보고 싶네요.","query":{"op":"list","target":"유약 이름","where":[{"column":"소성 온도","cmp":">=","value":"1250"}]}}
+{"id":"k07","stratum":"numeric","request":"여태 잡은 물고기 중에 수심이 5미터 미만인 데서 낚은 놈들은 몸길이가 최대 몇 센티였지?","query":{"op":"max","target":"몸길이","where":[{"column":"수심","cmp":"<","value":"5"}]}}
+{"id":"k08","stratum":"numeric","request":"우리 민박집 장부에서 숙박 일수가 30일을 넘긴 손님들한테 받은 숙박비를 다 더하면 얼마야?","query":{"op":"sum","target":"숙박비","where":[{"column":"숙박 일수","cmp":">","value":"30"}]}}
+{"id":"k09","stratum":"numeric","request":"우리 풋살팀 경기 기록을 한번 세어 보고 싶어. 실점이 2골 이하였던 경기가 몇 번이나 돼?","query":{"op":"count","target":null,"where":[{"column":"실점","cmp":"<=","value":"2"}]}}
+{"id":"k10","stratum":"numeric","request":"빵 구울 때 적어 둔 발효 시간이 평균 몇 분인지 알고 싶어요. 실내 온도가 24도보다 낮았을 때만요.","query":{"op":"mean","target":"발효 시간","where":[{"column":"실내 온도","cmp":"<","value":"24"}]}}
+{"id":"k11","stratum":"implicit","request":"퇴근하면 유독 다리가 무거운 느낌이야. 내 달리기 기록에서 저녁에 뛴 것만 보면 페이스가 평균 얼마야?","query":{"op":"mean","target":"페이스","where":[{"column":"시간대","cmp":"=","value":"저녁"}]}}
+{"id":"k12","stratum":"implicit","request":"오랜만에 필름 사진을 정리하는데 제주도에서 찍은 사진들 파일명을 쭉 볼 수 있을까?","query":{"op":"list","target":"파일명","where":[{"column":"촬영지","cmp":"=","value":"제주도"}]}}
+{"id":"k13","stratum":"implicit","request":"보드게임 한 판 끝날 때마다 누가 이겼는지 써 뒀거든. 민지가 이긴 판이 총 몇 판이야?","query":{"op":"count","target":null,"where":[{"column":"승자","cmp":"=","value":"민지"}]}}
+{"id":"k14","stratum":"implicit","request":"퇴근하고 대리운전 뛴 내역이 있어. 현금으로 받은 운행료만 다 합쳐서 얼마지?","query":{"op":"sum","target":"운행료","where":[{"column":"결제 수단","cmp":"=","value":"현금"}]}}
+{"id":"k15","stratum":"implicit","request":"반지만 만드는 공방이라 제작 기록이 꽤 쌓였어. 은으로 만든 것 중에 제일 가벼운 건 무게가 몇 그램이었지?","query":{"op":"min","target":"무게","where":[{"column":"소재","cmp":"=","value":"은"}]}}
+{"id":"k16","stratum":"combined","request":"내 관극 일지에서 연극 제목만 뽑아 줄래? 좌석 등급은 R석이고 내가 매긴 평점은 4점 이상인 걸로.","query":{"op":"list","target":"연극 제목","where":[{"column":"좌석 등급","cmp":"=","value":"R석"},{"column":"평점","cmp":">=","value":"4"}]}}
+{"id":"k17","stratum":"combined","request":"아버지 양봉장 채밀 기록을 맡았는데 벌통 번호가 3번이고 날씨가 맑음으로 적힌 날의 채밀량은 총 몇 킬로야?","query":{"op":"sum","target":"채밀량","where":[{"column":"벌통 번호","cmp":"=","value":"3"},{"column":"날씨","cmp":"=","value":"맑음"}]}}
+{"id":"k18","stratum":"combined","request":"자전거 타면서 주행 거리가 20km를 넘고 획득 고도는 300m 미만이었던 날들 중에 평균 속도가 최고 얼마까지 나왔어?","query":{"op":"max","target":"평균 속도","where":[{"column":"주행 거리","cmp":">","value":"20"},{"column":"획득 고도","cmp":"<","value":"300"}]}}
+{"id":"k19","stratum":"combined","request":"영상 편집 외주로 작업비를 건당 평균 얼마씩 받았나 궁금해요. 의뢰처가 봄기획이면서 수정 횟수가 2회 이하인 건만요.","query":{"op":"mean","target":"작업비","where":[{"column":"의뢰처","cmp":"=","value":"봄기획"},{"column":"수정 횟수","cmp":"<=","value":"2"}]}}
+{"id":"k20","stratum":"combined","request":"보호소에서 강아지 산책 봉사한 기록을 보려 해. 일요일에 두부랑 나갔을 때 산책 시간이 40분 이상이었던 게 몇 번이야?","query":{"op":"count","target":null,"where":[{"column":"요일","cmp":"=","value":"일요일"},{"column":"강아지 이름","cmp":"=","value":"두부"},{"column":"산책 시간","cmp":">=","value":"40"}]}}

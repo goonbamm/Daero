@@ -12,10 +12,12 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-assert sys.argv[1:] in ([], ["second"])
-SECOND = bool(sys.argv[1:])
-REVISION = ("d58cf00e0a405128ddd2512bf29686f2ee1fc9c5" if SECOND else
-            "6128a0157c5468fc11f7a5b476aec412d48cd3aa")
+assert len(sys.argv) <= 2
+DIRECTORY, REVISION = {
+    "first": ("cases", "6128a0157c5468fc11f7a5b476aec412d48cd3aa"),
+    "second": ("cases2", "d58cf00e0a405128ddd2512bf29686f2ee1fc9c5"),
+    "final": ("cases3", "f0946329c34a3cfcbd69a0fe72f2673994715f5e"),
+}[sys.argv[1] if len(sys.argv) > 1 else "first"]
 ROOT = Path(__file__).parent
 
 
@@ -24,7 +26,7 @@ def normalize(text):
 
 
 def main():
-    rows = [json.loads(line) for case in sorted((ROOT / ("cases2" if SECOND else "cases")).glob("*.jsonl"))
+    rows = [json.loads(line) for case in sorted((ROOT / DIRECTORY).glob("*.jsonl"))
             for line in case.read_text().splitlines()]
     names = [normalize(row["request"]) for row in rows]
     assert len(rows) == 72 and all(names)
