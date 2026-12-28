@@ -1,0 +1,107 @@
+{
+  "source": {
+    "texts": "25516c3c442af1573c909338a31b57b443e61e9831aa2fe60013688458da64df",
+    "rows": 32768,
+    "supervision": {
+      "record": 32768,
+      "unit": 19306,
+      "scope": 20735,
+      "metric": 20735,
+      "filter": 5266
+    }
+  },
+  "inputs": "79518db89dda5faae1d56e76901b4cdcc9fde0211993cb9390a50edfdc69e524",
+  "seed": 713,
+  "rates": [
+    0.38,
+    0.29,
+    0.23,
+    0.18,
+    0.13,
+    0.08
+  ],
+  "width": 20,
+  "scale": 32,
+  "corpus": {
+    "sourceRows": 32768,
+    "fragments": 0,
+    "fragmentRepeats": 0,
+    "terms": 17028,
+    "stored": 44541,
+    "clipped": 3,
+    "sha256": "894be87bad630c601e15ee5b4d8d93ef81c797cc7aaad8866ba9fd29ccac2587",
+    "report": [
+      {
+        "epoch": 1,
+        "labels": 181750,
+        "meanLoss": 0.0412751
+      },
+      {
+        "epoch": 2,
+        "labels": 181750,
+        "meanLoss": 0.0051233
+      },
+      {
+        "epoch": 3,
+        "labels": 181750,
+        "meanLoss": 0.0034271
+      },
+      {
+        "epoch": 4,
+        "labels": 181750,
+        "meanLoss": 0.0027336
+      },
+      {
+        "epoch": 5,
+        "labels": 181750,
+        "meanLoss": 0.0023734
+      },
+      {
+        "epoch": 6,
+        "labels": 181750,
+        "meanLoss": 0.0021778
+      }
+    ]
+  },
+  "plus": {
+    "sourceRows": 32768,
+    "fragments": 342,
+    "fragmentRepeats": 16,
+    "terms": 18232,
+    "stored": 48217,
+    "clipped": 9,
+    "sha256": "5e61d0de1667f5b64cf558b8de9a19593afea8d23474f350910386d313c5738a",
+    "report": [
+      {
+        "epoch": 1,
+        "labels": 192982,
+        "meanLoss": 0.0401781
+      },
+      {
+        "epoch": 2,
+        "labels": 192982,
+        "meanLoss": 0.005063
+      },
+      {
+        "epoch": 3,
+        "labels": 192982,
+        "meanLoss": 0.0033725
+      },
+      {
+        "epoch": 4,
+        "labels": 192982,
+        "meanLoss": 0.0026837
+      },
+      {
+        "epoch": 5,
+        "labels": 192982,
+        "meanLoss": 0.0023272
+      },
+      {
+        "epoch": 6,
+        "labels": 192982,
+        "meanLoss": 0.0021338
+      }
+    ]
+  }
+}
