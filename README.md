@@ -57,6 +57,8 @@ After reading all four sets, we [replayed the same recordings on one revised bui
 
 [40 new wordings](research/purpose/TRANSFER.md) · [40 operator combinations](research/purpose/CROSSED.md)
 
+A [separate feature test of rates and ratios](research/purpose/RATIOS-RESULTS.md) passed 23 of 24 typed requests. Speech passed four by 250 ms, five by two seconds and six overall. The previous revision passed zero on both paths. The developer wrote these questions. Even [choosing among all recorded transcriptions with hindsight](research/purpose/RATE-PATHS.md) covered only seven with this planner.
+
 [Inspect each case](demo/Daero-purpose.zip?raw=true) · [All outcomes](research/purpose/RESULTS.md) · [Prospective criteria](research/purpose/PROTOCOL.md) · [12 unrestricted settings](research/purpose/OPEN.md) · [24 notebook prompts](research/purpose/NOTEBOOK.md)
 
 ### When the model designs the app

@@ -6,6 +6,8 @@
 
 ## What was timed
 
+The [24 rate and ratio questions](RATIOS.md) use a separate fixed pair of revisions, both inputs, and strict unit and column matching. [Replay the recognition variants](RATE-PATHS.md) with `node research/purpose/rate-paths.js --check` in a Git checkout. The routine report can audit the recorded programs without Git.
+
 The [questions from settings](SITUATIONS-RESULTS.md) included only one question we could answer from local observations. After seeing all four speech tests, we also [ran the same audio again](RETEST.md) on a single revision. By two seconds 41 cases changed from miss to pass and four changed from pass to miss. The [paired table](RESULTS.md) compares against the first candidate for each set. Changes include differences between transcriptions. Keep these results separate from the prospective tests.
 
 Each WAV was played in real time on a new page, through the same microphone adapter as the local demo. A scripted operator watched the generated surface, used its displayed identifiers and input types to enter values and pressed enabled buttons. A result had to survive final recognition. The first preserved action sequence sets the time. A negative time means the browser had already completed those actions while the recording was still playing. It does not mean a person could perform the actions this quickly.

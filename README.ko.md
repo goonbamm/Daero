@@ -57,6 +57,8 @@ Daero는 ‘말하는 대로’에서 따온 이름입니다. 이전 이름은 G
 
 [새 문장 40건](research/purpose/TRANSFER.md) · [연산 조합 40건](research/purpose/CROSSED.md)
 
+**새 단위와 비율을 묻는 [24건](research/purpose/RATIOS-RESULTS.md)**도 별도로 검사했습니다. 글로는 23건, 음성으로는 말끝 250ms 안에 4건, 2초 안에 5건, 최종 6건이 통과했습니다. 기존판은 양쪽 모두 0건이었습니다. 개발자가 작성한 기능 시험입니다. [저장된 인식 문장 중 답을 보고 골라도](research/purpose/RATE-PATHS.md) 7건만 해결할 수 있었습니다.
+
 [요청별로 직접 조작하기](demo/Daero-purpose.zip?raw=true) · [전체 결과](research/purpose/RESULTS.md) · [먼저 정한 기준](research/purpose/PROTOCOL.md) · [자유 요청 12건](research/purpose/OPEN.md) · [공책 실험 24건](research/purpose/NOTEBOOK.md)
 
 ### AI가 직접 설계할 때 걸린 시간
