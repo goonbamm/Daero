@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "D12",
+    "text": "걸은 거리(km), 걸을 때의 일정한 속력(km/h), 도중에 멈춰 쉰 시간(분)을 바탕으로 휴식까지 포함한 여정 전체의 평균 속력이 시속 몇 km인지 알고 싶어.",
+    "inputs": [
+      "걸은 거리",
+      "걷는 속력",
+      "휴식 시간"
+    ],
+    "units": [
+      "km",
+      "km/h",
+      "분",
+      "km/h"
+    ],
+    "output": "여정 평균 속력",
+    "formula": "a/(a/b+c/60)",
+    "roles": [
+      "거리|이동량|여정 길이|distance|length",
+      "속력|속도|시속|보행률|speed|velocity",
+      "휴식|정지|쉰 시간|쉬는 시간|휴게|멈춘 시간|rest|pause|break"
+    ],
+    "out": "평균 속|평균속|전체 속|평속|시속|average|speed",
+    "expected": [
+      3.9416058394160585,
+      8.674698795180722,
+      4.931506849315069,
+      7.82608695652174
+    ],
+    "expectedSingles": [
+      7.741935483870967,
+      4.8979591836734695,
+      4.931506849315069
+    ],
+    "initial": 0.9836065573770493,
+    "operations": 4,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 0.9981515711645101
+    },
+    "family": "T23"
+  },
+  {
+    "id": "C08",
+    "text": "책장을 짜려고 해. 옆판 한 장의 두께(cm), 책 한 권의 두께(cm), 꽂을 책의 권수를 알면 같은 두께의 책들이 양쪽 옆판 사이에 빈틈없이 들어가는 책장의 바깥 폭은 몇 cm일까?",
+    "inputs": [
+      "옆판 두께",
+      "책 두께",
+      "책 권수"
+    ],
+    "units": [
+      "cm",
+      "cm",
+      "권",
+      "cm"
+    ],
+    "output": "책장 바깥 폭",
+    "formula": "2*a+b*c",
+    "roles": [
+      "옆판|측판|옆면|판재|[Pp]anel|[Ss]ide",
+      "책(의|\\s*한\\s*권의?)?\\s*두께|권당|한\\s*권|[Bb]ook.?[Tt]hick",
+      "권수|권\\s*수|책(의)?\\s*(수|개수|갯수)|[Bb]ooks|[Cc]ount"
+    ],
+    "out": "폭|너비|바깥|외경|가로|[Ww]idth",
+    "expected": [
+      26,
+      51,
+      34,
+      60
+    ],
+    "expectedSingles": [
+      48,
+      39,
+      34
+    ],
+    "initial": 3,
+    "operations": 3,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 19.0
+    },
+    "family": "T08"
+  },
+  {
+    "id": "D08",
+    "text": "전동 공구를 쓴 시간(분)과 그동안 공구가 소비한 전력량(Wh), 내내 켜 둔 조명의 일정한 소비 전력(W)을 알 때 두 기기의 평균 소비 전력은 합쳐서 몇 W야?",
+    "inputs": [
+      "사용 시간",
+      "공구 전력량",
+      "조명 전력"
+    ],
+    "units": [
+      "분",
+      "Wh",
+      "W",
+      "W"
+    ],
+    "output": "합산 평균 전력",
+    "formula": "b*60/a+c",
+    "roles": [
+      "시간|사용 분|작동 분|time|duration|minute",
+      "공구|전력량|에너지|전동|tool|energy|watt.?hour",
+      "조명|전등|등기구|램프|light|lamp"
+    ],
+    "out": "평균 전력|평균 소비|합산|합계|총전력|총 전력|소비 전력|power|watt",
+    "expected": [
+      28.666666666666668,
+      48,
+      27,
+      29.666666666666668
+    ],
+    "expectedSingles": [
+      43,
+      28,
+      27
+    ],
+    "initial": 61,
+    "operations": 3,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 7.666666666666667
+    },
+    "family": "T19"
+  },
+  {
+    "id": "C12",
+    "text": "사진전에서 사진 한 장의 가로 길이(cm), 사진 사이의 간격(cm), 한 줄에 걸 사진 수를 정하면 같은 크기의 사진을 가로로 한 줄 걸 때 양 끝 여백을 빼고 몇 cm가 필요해?",
+    "inputs": [
+      "사진 가로 길이",
+      "사진 사이 간격",
+      "사진 수"
+    ],
+    "units": [
+      "cm",
+      "cm",
+      "장",
+      "cm"
+    ],
+    "output": "한 줄의 전체 길이",
+    "formula": "a*c+b*(c-1)",
+    "roles": [
+      "가로|너비|폭|[Ww]idth",
+      "간격|사이|띄울|[Gg]ap|[Ss]pacing",
+      "사진(의)?\\s*(수|개수|장수|갯수)|장수|장\\s*수|[Cc]ount|[Pp]hotos"
+    ],
+    "out": "전체|총|한\\s*줄|필요|가로|길이|[Tt]otal|[Ll]ength|[Ww]idth",
+    "expected": [
+      22,
+      54,
+      29,
+      70
+    ],
+    "expectedSingles": [
+      52,
+      46,
+      29
+    ],
+    "initial": 1,
+    "operations": 4,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 9.0
+    },
+    "family": "T12"
+  },
+  {
+    "id": "D03",
+    "text": "달리기 코스의 첫 구간 거리(m), 둘째 구간 거리(m), 두 구간을 모두 달리는 데 걸린 시간(초)으로 코스 전체의 평균 속력(m/s)을 구하고 싶어.",
+    "inputs": [
+      "첫 구간 거리",
+      "둘째 구간 거리",
+      "완주 시간"
+    ],
+    "units": [
+      "m",
+      "m",
+      "초",
+      "m/s"
+    ],
+    "output": "평균 속력",
+    "formula": "(a+b)/c",
+    "roles": [
+      "첫|1\\s?구간|구간\\s?1|거리\\s?1|전반|first|distance.?1",
+      "둘|두\\s?번|2\\s?구간|구간\\s?2|거리\\s?2|후반|second|distance.?2",
+      "시간|소요|초|time|duration|seconds"
+    ],
+    "out": "평균 속|평균속|속력|속도|speed|velocity",
+    "expected": [
+      6.5,
+      7,
+      8.5,
+      8.666666666666666
+    ],
+    "expectedSingles": [
+      6.666666666666667,
+      5.666666666666667,
+      8.5
+    ],
+    "initial": 2,
+    "operations": 2,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 10.0
+    },
+    "family": "T03"
+  },
+  {
+    "id": "C02",
+    "text": "목걸이 한 줄에 들어가는 구슬 수랑 만들 목걸이 수, 다 만들고도 남겨 둘 여분 구슬 수를 정하면 처음에 구슬을 몇 알 준비해야 할까?",
+    "inputs": [
+      "한 줄당 구슬 수",
+      "목걸이 수",
+      "여분 구슬 수"
+    ],
+    "units": [
+      "알",
+      "줄",
+      "알",
+      "알"
+    ],
+    "output": "총 구슬 수",
+    "formula": "a*b+c",
+    "roles": [
+      "줄당|한\\s*줄|개당|목걸이당|목걸이\\s*한|[Pp]er|[Ee]ach",
+      "목걸이\\s*(수|개수|줄|갯수)|줄\\s*(수|개수)|제작\\s*(수|개수)|[Nn]ecklaces",
+      "여분|예비|추가|남길|[Ss]pare|[Ee]xtra"
+    ],
+    "out": "총|전체|준비|필요|합계|[Tt]otal|[Rr]equired",
+    "expected": [
+      38,
+      111,
+      62,
+      147
+    ],
+    "expectedSingles": [
+      99,
+      63,
+      62
+    ],
+    "initial": 2,
+    "operations": 2,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 10.0
+    },
+    "family": "T02"
+  },
+  {
+    "id": "C09",
+    "text": "동호회에서 단체 주문을 하려는데 음식값(원)과 음료값(원), 주문 전체에 적용되는 쿠폰 할인율(%)을 알면 할인받고 실제로 낼 돈이 얼마야?",
+    "inputs": [
+      "음식값",
+      "음료값",
+      "쿠폰 할인율"
+    ],
+    "units": [
+      "원",
+      "원",
+      "%",
+      "원"
+    ],
+    "output": "할인 후 결제액",
+    "formula": "(a+b)*(1-c/100)",
+    "roles": [
+      "음식|식사|식비|요리|[Ff]ood|[Mm]eal",
+      "음료|마실\\s*것|[Dd]rink|[Bb]everage",
+      "쿠폰|할인|[Cc]oupon|[Dd]iscount"
+    ],
+    "out": "할인\\s*후|결제|최종|지불|실제|낼\\s*돈|[Pp]ay|[Ff]inal|[Tt]otal",
+    "expected": [
+      12.74,
+      20.37,
+      16.66,
+      25.22
+    ],
+    "expectedSingles": [
+      19.4,
+      16.49,
+      16.66
+    ],
+    "initial": 1.98,
+    "operations": 4,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 9.9
+    },
+    "family": "T09"
+  },
+  {
+    "id": "C04",
+    "text": "견과류를 담은 용기의 전체 무게(g), 빈 용기의 무게(g), 견과류의 그램당 가격(원)을 알면 내용물 값만 얼마를 내면 돼?",
+    "inputs": [
+      "전체 무게",
+      "빈 용기 무게",
+      "그램당 가격"
+    ],
+    "units": [
+      "g",
+      "g",
+      "원/g",
+      "원"
+    ],
+    "output": "결제 금액",
+    "formula": "(a-b)*c",
+    "roles": [
+      "전체|총|담은|포함|[Gg]ross|[Tt]otal",
+      "빈|용기만|공병|[Tt]are|[Ee]mpty",
+      "그램당|[gG]당|단가|가격|[Pp]rice|[Rr]ate"
+    ],
+    "out": "결제|금액|지불|총액|내야|내용물|견과류\\s*(값|가격)|[Cc]ost|[Pp]ay|[Tt]otal",
+    "expected": [
+      10,
+      9,
+      14,
+      30
+    ],
+    "expectedSingles": [
+      12,
+      21,
+      14
+    ],
+    "initial": 0,
+    "operations": 2,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 8.0
+    },
+    "family": "T04"
+  },
+  {
+    "id": "C07",
+    "text": "직사각형 운동장의 가로 길이(m)와 세로 길이(m), 걸을 바퀴 수를 정하면 운동장 가장자리를 따라 걷는 거리가 모두 몇 미터인지 알고 싶어.",
+    "inputs": [
+      "가로 길이",
+      "세로 길이",
+      "바퀴 수"
+    ],
+    "units": [
+      "m",
+      "m",
+      "바퀴",
+      "m"
+    ],
+    "output": "총 걷는 거리",
+    "formula": "(a+b)*2*c",
+    "roles": [
+      "가로|너비|폭|[Ww]idth",
+      "세로|높이|[Hh]eight|[Ll]ength",
+      "바퀴|회전|횟수|[Ll]aps|[Rr]ounds"
+    ],
+    "out": "거리|총길이|전체\\s*길이|[Dd]istance|[Tt]otal",
+    "expected": [
+      52,
+      126,
+      68,
+      156
+    ],
+    "expectedSingles": [
+      120,
+      102,
+      68
+    ],
+    "initial": 4,
+    "operations": 3,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 20.0
+    },
+    "family": "T07"
+  },
+  {
+    "id": "D05",
+    "text": "직선으로 달리는 실험용 카트의 처음 속도(km/h), 경과 시간(초), 마지막 속도(km/h)를 알 때 평균 가속도는 몇 m/s²야? 진행 방향을 양의 방향으로 보고 싶어.",
+    "inputs": [
+      "처음 속도",
+      "경과 시간",
+      "마지막 속도"
+    ],
+    "units": [
+      "km/h",
+      "초",
+      "km/h",
+      "m/s²"
+    ],
+    "output": "평균 가속도",
+    "formula": "(c-a)/b/3.6",
+    "roles": [
+      "처음|초기|초속도|시작|출발|속도\\s?1|initial|start",
+      "시간|경과|초 단위|duration|time|interval",
+      "마지막|최종|나중|종료|도착|끝|속도\\s?2|final|end"
+    ],
+    "out": "가속|감속|accel|decel",
+    "expected": [
+      -0.4861111111111111,
+      -0.2777777777777778,
+      -0.5555555555555556,
+      -0.5208333333333334
+    ],
+    "expectedSingles": [
+      -0.3125,
+      -0.5,
+      -0.5555555555555556
+    ],
+    "initial": 0,
+    "operations": 3,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": -2.2222222222222223
+    },
+    "family": "T16"
+  },
+  {
+    "id": "D04",
+    "text": "숲의 넓이(ha)와 헥타르당 평균 나무 수, 나무 한 그루가 한 해에 흡수하는 이산화탄소의 평균 질량(kg)을 토대로 숲 전체의 연간 이산화탄소 흡수량을 kg으로 추정해 줘.",
+    "inputs": [
+      "숲 면적",
+      "나무 밀도",
+      "그루당 흡수량"
+    ],
+    "units": [
+      "ha",
+      "그루/ha",
+      "kg/그루/년",
+      "kg/년"
+    ],
+    "output": "연간 총흡수량",
+    "formula": "a*b*c",
+    "roles": [
+      "면적|넓이|크기|area|size",
+      "밀도|헥타르당|ha당|나무 수|그루 수|나무수|density|trees.?per",
+      "그루당|한 그루|개체당|흡수|흡착|고정량|per.?tree|uptake|absorp"
+    ],
+    "out": "총흡수|총 흡수|흡수량|연간|이산화탄소|탄소량|total|uptake|absorp",
+    "expected": [
+      72,
+      324,
+      120,
+      432
+    ],
+    "expectedSingles": [
+      288,
+      180,
+      120
+    ],
+    "initial": 1,
+    "operations": 2,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 9.0
+    },
+    "family": "T15"
+  },
+  {
+    "id": "D10",
+    "text": "직사각형 화단의 가로 길이(m), 세로 길이(m), 가장자리에 두를 띠의 높이(cm)가 주어졌을 때 화단 둘레를 빈틈이나 겹침 없이 한 바퀴 감싸는 띠의 한쪽 면적은 몇 m²야?",
+    "inputs": [
+      "화단 가로",
+      "화단 세로",
+      "띠 높이"
+    ],
+    "units": [
+      "m",
+      "m",
+      "cm",
+      "m²"
+    ],
+    "output": "띠 면적",
+    "formula": "2*(a+b)*c/100",
+    "roles": [
+      "가로|너비|폭|width|horizontal",
+      "세로|깊이|길이 방향|length|depth|vertical",
+      "높이|띠의 폭|띠 너비|띠 폭|height|strip|band"
+    ],
+    "out": "면적|넓이|표면적|area|surface",
+    "expected": [
+      0.52,
+      1.26,
+      0.68,
+      1.56
+    ],
+    "expectedSingles": [
+      1.2,
+      1.02,
+      0.68
+    ],
+    "initial": 0.04,
+    "operations": 4,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 0.2
+    },
+    "family": "T21"
+  },
+  {
+    "id": "C06",
+    "text": "연습할 곡의 마디 수, 한 마디에 들어가는 박 수, 메트로놈 빠르기(BPM)를 알면 그 빠르기로 곡을 처음부터 끝까지 한 번 연주하는 데 몇 초 걸릴까?",
+    "inputs": [
+      "마디 수",
+      "마디당 박 수",
+      "빠르기"
+    ],
+    "units": [
+      "마디",
+      "박",
+      "BPM",
+      "초"
+    ],
+    "output": "연주 시간",
+    "formula": "a*b*60/c",
+    "roles": [
+      "마디\\s*(수|개수|갯수)|총\\s*마디|[Bb]ars|[Mm]easures",
+      "마디당|한\\s*마디|박자|박\\s*수|[Bb]eats",
+      "빠르기|템포|속도|메트로놈|[Bb][Pp][Mm]|[Tt]empo"
+    ],
+    "out": "연주|재생|소요|시간|걸리|걸릴|초|[Ss]econds|[Dd]uration|[Tt]ime",
+    "expected": [
+      1080,
+      2160,
+      1800,
+      2880
+    ],
+    "expectedSingles": [
+      1920,
+      1200,
+      1800
+    ],
+    "initial": 60,
+    "operations": 3,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 540.0
+    },
+    "family": "T06"
+  },
+  {
+    "id": "D07",
+    "text": "삼각형 외벽의 밑변 길이(m)와 밑변에 수직인 높이(m), 제곱미터당 페인트 사용량(L)을 알면 외벽 한 면을 한 번 칠하는 데 페인트가 몇 L 필요할까?",
+    "inputs": [
+      "밑변 길이",
+      "삼각형 높이",
+      "면적당 사용량"
+    ],
+    "units": [
+      "m",
+      "m",
+      "L/m²",
+      "L"
+    ],
+    "output": "페인트 필요량",
+    "formula": "a*b/2*c",
+    "roles": [
+      "밑변|바닥 길이|가로|너비|base|width",
+      "높이|수직 거리|세로|height|altitude",
+      "면적당|제곱미터당|m²당|평방미터당|사용량|소요량|소비량|도포량|단위 면적|per.?m|rate|coverage"
+    ],
+    "out": "필요량|페인트|총량|도료|소요량|paint|liter|required",
+    "expected": [
+      36,
+      162,
+      60,
+      216
+    ],
+    "expectedSingles": [
+      144,
+      90,
+      60
+    ],
+    "initial": 0.5,
+    "operations": 3,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 4.5
+    },
+    "family": "T18"
+  },
+  {
+    "id": "C03",
+    "text": "동네 텃밭에서 빗물통에 모인 물과 이웃이 가져온 물이 각각 몇 리터인지, 물을 줄 화단이 몇 개인지 알 때 똑같이 나누면 화단 하나에 몇 리터씩 줄 수 있을까?",
+    "inputs": [
+      "빗물통 물의 양",
+      "이웃이 가져온 물의 양",
+      "화단 수"
+    ],
+    "units": [
+      "L",
+      "L",
+      "개",
+      "L"
+    ],
+    "output": "화단당 물의 양",
+    "formula": "(a+b)/c",
+    "roles": [
+      "빗물|물통|모인|모은|[Rr]ain|[Tt]ank",
+      "이웃|가져온|추가|[Nn]eighbo|[Aa]dded",
+      "화단|구역|[Bb]eds|[Pp]lots"
+    ],
+    "out": "화단당|한\\s*화단|화단\\s*(하나|한|별|당)|나눌|배분|[Pp]er\\s*([Bb]ed|[Pp]lot)",
+    "expected": [
+      6.5,
+      7,
+      8.5,
+      8.666666666666666
+    ],
+    "expectedSingles": [
+      6.666666666666667,
+      5.666666666666667,
+      8.5
+    ],
+    "initial": 2,
+    "operations": 2,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 10.0
+    },
+    "family": "T03"
+  },
+  {
+    "id": "C10",
+    "text": "러닝머신에서 달린 속도(km/h)와 그 속도로 달린 시간(분), 오늘 목표 거리(km)를 기준으로 목표의 몇 퍼센트까지 뛰었는지 궁금해. 목표를 넘긴 만큼도 포함해서.",
+    "inputs": [
+      "달린 속도",
+      "달린 시간",
+      "목표 거리"
+    ],
+    "units": [
+      "km/h",
+      "분",
+      "km",
+      "%"
+    ],
+    "output": "거리 달성률",
+    "formula": "a*b/60/c*100",
+    "roles": [
+      "속도|시속|빠르기|[Ss]peed",
+      "시간|[Mm]inutes|[Tt]ime|[Dd]uration",
+      "목표|거리|[Gg]oal|[Tt]arget|[Dd]istance"
+    ],
+    "out": "달성|진행|비율|퍼센트|백분율|[Pp]rogress|[Pp]ercent|[Aa]chievement",
+    "expected": [
+      30,
+      60,
+      50,
+      80
+    ],
+    "expectedSingles": [
+      53.333333333333336,
+      33.33333333333333,
+      50
+    ],
+    "initial": 1.6666666666666667,
+    "operations": 4,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 15.0
+    },
+    "family": "T10"
+  },
+  {
+    "id": "D11",
+    "text": "정지해 있던 물체의 질량(kg), 물체에 작용하는 일정한 알짜힘의 크기(N), 힘이 작용한 시간(초)을 알고 있어. 힘의 방향이 일정하다면 그동안 물체는 몇 m 이동할까?",
+    "inputs": [
+      "물체 질량",
+      "알짜힘",
+      "작용 시간"
+    ],
+    "units": [
+      "kg",
+      "N",
+      "초",
+      "m"
+    ],
+    "output": "이동 거리",
+    "formula": "b/a*c*c/2",
+    "roles": [
+      "질량|무게|mass|weight",
+      "힘|합력|외력|뉴턴|force",
+      "시간|지속|경과|time|duration"
+    ],
+    "out": "거리|변위|이동|distance|displacement",
+    "expected": [
+      0.8888888888888888,
+      3.375,
+      0.8333333333333334,
+      2
+    ],
+    "expectedSingles": [
+      3,
+      1.875,
+      0.8333333333333334
+    ],
+    "initial": 0.5,
+    "operations": 4,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 0.05555555555555555
+    },
+    "family": "T22"
+  },
+  {
+    "id": "D02",
+    "text": "어제 검수를 마친 서류 건수와 오늘 검수에 참여한 인원, 오늘 한 사람당 처리한 건수를 바탕으로 이틀간 총 몇 건을 검수했는지 알고 싶어. 중복 검수는 없어.",
+    "inputs": [
+      "어제 검수량",
+      "참여 인원",
+      "인당 처리량"
+    ],
+    "units": [
+      "건",
+      "명",
+      "건/명",
+      "건"
+    ],
+    "output": "총 검수량",
+    "formula": "a+b*c",
+    "roles": [
+      "어제|전날|기존|이전|전일|yesterday|prior|previous",
+      "인원|참여자|담당자 수|사람 수|검수자|작업자|직원 수|people|staff|worker|reviewer",
+      "인당|명당|한 명|한 사람|1인|각자|개인|per.?person|per.?worker|each"
+    ],
+    "out": "총|전체|합계|누적|이틀|검수량|검수 건수|total|sum",
+    "expected": [
+      17,
+      39,
+      22,
+      42
+    ],
+    "expectedSingles": [
+      36,
+      27,
+      22
+    ],
+    "initial": 2,
+    "operations": 2,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 10.0
+    },
+    "family": "T14"
+  },
+  {
+    "id": "D06",
+    "text": "같은 무게의 상자들을 팔레트 한 장에 실어 보내려고 해. 상자 한 개의 무게(kg), 상자 개수, 빈 팔레트 무게(kg)를 기준으로 팔레트까지 포함한 화물의 총중량을 톤(t)으로 알고 싶어.",
+    "inputs": [
+      "상자당 무게",
+      "상자 개수",
+      "팔레트 무게"
+    ],
+    "units": [
+      "kg/개",
+      "개",
+      "kg",
+      "t"
+    ],
+    "output": "화물 총중량",
+    "formula": "(a*b+c)/1000",
+    "roles": [
+      "상자당|상자 한|한 상자|개당|개별|상자\\s?무게|상자\\s?중량|박스\\s?무게|박스\\s?중량|box.?weight|weight.?per",
+      "개수|갯수|수량|상자\\s?수|박스\\s?수|박스\\s?개|count|quantity|boxes",
+      "팔레트|파레트|팰릿|팔렛|파렛|pallet"
+    ],
+    "out": "총중량|총 중량|총무게|총 무게|화물|합계|전체 무게|톤수|weight|total|tonnage",
+    "expected": [
+      0.038,
+      0.111,
+      0.062,
+      0.147
+    ],
+    "expectedSingles": [
+      0.099,
+      0.063,
+      0.062
+    ],
+    "initial": 0.002,
+    "operations": 3,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 0.01
+    },
+    "family": "T17"
+  },
+  {
+    "id": "D09",
+    "text": "공장의 시간당 부품 생산량(개), 하루 가동 시간(h), 평균 불량률(%)을 기준으로 하루에 양품이 평균 몇 개 나올지 알고 싶어.",
+    "inputs": [
+      "시간당 생산량",
+      "하루 가동 시간",
+      "평균 불량률"
+    ],
+    "units": [
+      "개/h",
+      "h",
+      "%",
+      "개/일"
+    ],
+    "output": "하루 양품 수",
+    "formula": "a*b*(1-c/100)",
+    "roles": [
+      "시간당|생산량|생산 속도|생산성|생산 개수|per.?hour|hourly|production",
+      "가동 시간|가동시간|작업 시간|작업시간|하루|일일|운영 시간|근무 시간|hours|duration|time",
+      "불량|결함|폐기|하자|defect|reject|scrap"
+    ],
+    "out": "양품|정상|합격|우량|정상품|good|pass|yield",
+    "expected": [
+      35.28,
+      104.75999999999999,
+      58.8,
+      139.68
+    ],
+    "expectedSingles": [
+      93.12,
+      58.199999999999996,
+      58.8
+    ],
+    "initial": 0.99,
+    "operations": 4,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 8.91
+    },
+    "family": "T20"
+  },
+  {
+    "id": "C01",
+    "text": "책의 전체 쪽수와 이미 읽은 쪽수, 독서 모임까지 남은 일수를 기준으로 모임 전까지 다 읽으려면 하루 평균 몇 쪽씩 읽어야 할지 궁금해.",
+    "inputs": [
+      "전체 쪽수",
+      "읽은 쪽수",
+      "남은 일수"
+    ],
+    "units": [
+      "쪽",
+      "쪽",
+      "일",
+      "쪽/일"
+    ],
+    "output": "하루 평균 쪽수",
+    "formula": "(a-b)/c",
+    "roles": [
+      "전체|총|책의?\\s*쪽수|책의?\\s*페이지|[Tt]otal",
+      "읽은|읽었|완료|진도|[Rr]ead",
+      "남은\\s*(날|일|기간)|일수|며칠|[Dd]ays"
+    ],
+    "out": "하루|일일|일당|평균|매일|[Dd]aily|[Pp]er\\s*[Dd]ay",
+    "expected": [
+      2.5,
+      1,
+      3.5,
+      3.3333333333333335
+    ],
+    "expectedSingles": [
+      1.3333333333333333,
+      2.3333333333333335,
+      3.5
+    ],
+    "initial": 0,
+    "operations": 2,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 8.0
+    },
+    "family": "T01"
+  },
+  {
+    "id": "C11",
+    "text": "직사각형 텃밭의 가로 길이(m), 세로 길이(m), 출입구 폭(m)을 알 때 출입구만 비워 두고 나머지 둘레에 위아래 두 줄로 줄을 팽팽하게 치려면 줄이 총 몇 미터 필요할까?",
+    "inputs": [
+      "가로 길이",
+      "세로 길이",
+      "출입구 폭"
+    ],
+    "units": [
+      "m",
+      "m",
+      "m",
+      "m"
+    ],
+    "output": "필요한 줄 길이",
+    "formula": "((a+b)*2-c)*2",
+    "roles": [
+      "가로|[Ww]idth",
+      "세로|높이|[Hh]eight|[Ll]ength",
+      "출입|입구|문\\s*폭|[Gg]ate|[Ee]ntrance|[Oo]pening"
+    ],
+    "out": "줄|끈|로프|길이|필요|[Rr]ope|[Ss]tring|[Tt]otal",
+    "expected": [
+      48,
+      78,
+      64,
+      98
+    ],
+    "expectedSingles": [
+      74,
+      62,
+      64
+    ],
+    "initial": 6,
+    "operations": 4,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 38.0
+    },
+    "family": "T11"
+  },
+  {
+    "id": "C05",
+    "text": "여행지까지 편도 거리(km), 차의 연비(km/L), 기름 한 리터 가격(원)을 기준으로 같은 길을 왕복하는 데 기름값이 얼마나 들까?",
+    "inputs": [
+      "편도 거리",
+      "연비",
+      "리터당 가격"
+    ],
+    "units": [
+      "km",
+      "km/L",
+      "원/L",
+      "원"
+    ],
+    "output": "왕복 기름값",
+    "formula": "2*a/b*c",
+    "roles": [
+      "편도|거리|[Dd]istance|[Oo]ne.?[Ww]ay",
+      "연비|연료\\s*효율|[Ee]fficiency|[Mm]ileage",
+      "리터당|[Ll]당|유가|기름값|가격|단가|[Pp]rice"
+    ],
+    "out": "왕복|기름값|유류비|연료비|주유비|[Cc]ost|[Rr]ound.?[Tt]rip",
+    "expected": [
+      9,
+      8,
+      9.6,
+      13.5
+    ],
+    "expectedSingles": [
+      9,
+      14.399999999999999,
+      9.6
+    ],
+    "initial": 2,
+    "operations": 3,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 18.0
+    },
+    "family": "T05"
+  },
+  {
+    "id": "D01",
+    "text": "발전기의 평균 출력(kW)과 가동 시간(h), 그동안 발전소 안에서 자체 소비한 전력량(kWh)을 알 때 외부로 보낼 수 있는 전력량은 몇 kWh야?",
+    "inputs": [
+      "평균 출력",
+      "가동 시간",
+      "자체 소비량"
+    ],
+    "units": [
+      "kW",
+      "h",
+      "kWh",
+      "kWh"
+    ],
+    "output": "송전량",
+    "formula": "a*b-c",
+    "roles": [
+      "출력|발전 전력|발전 용량|power|output",
+      "시간|가동 기간|duration|time|hour",
+      "자체|내부|소비|소모|사용량|consum|internal|usage"
+    ],
+    "out": "송전|공급|외부|순발전|순전력|잉여|남은|전력량|export|net|deliver",
+    "expected": [
+      34,
+      105,
+      58,
+      141
+    ],
+    "expectedSingles": [
+      93,
+      57,
+      58
+    ],
+    "initial": 0,
+    "operations": 2,
+    "firstEdit": {
+      "index": 0,
+      "value": 9,
+      "expected": 8.0
+    },
+    "family": "T13"
+  }
+]

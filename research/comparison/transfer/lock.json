@@ -1,0 +1,52 @@
+{
+  "primaryLock": "1fd51ed08728a8b3f5d083907bd3a1ba0ab021746bc05a4073490b31cedc89df",
+  "files": {
+    "PROTOCOL.ko.md": "08a9b6abaa22a8c444acb7ebb68c4a3e7985c769b3fd16e5412bf97f41f3289b",
+    "compact.js": "1f746c14cd7dd7b8bb4a46e77af0db284e72ec0b39470626864c5d828d053211",
+    "dom.js": "016c89bcc57b88141ba24b46e4777b4312db9f8904f7fcaaf765c244a3386713",
+    "browser.mjs": "4c0ca077da2b01d3b38edc22379256cc1a84bbb8ed3a8e25b0ce6c4bb59d5e14",
+    "score.mjs": "e5c32ffd6f0caff5902daf65636faf4fa3fe1de4e988489716c99916af6d7ff3",
+    "protocol.py": "45852087928c9cbf3bda92a5734796bf89700987d790cad44bcbdfda713bfeda",
+    "formats.json": "847d4ae40709a12e935795162ae2fe50331bb17e4402d839bf4c8935fcf9f272",
+    "goals.json": "3edb4fcb5be6181a351b9ebd059b731cb70990a1b4f269c403d218f57d35b454",
+    "overlap.json": "2653d30269b0a8b13df50115b01cd7993e42c4237b475c0ce2d5f4270efee79b",
+    "controls.json": "8218d69b0b3f5941d3241179f13b8857f1130b569e7dadfef33dfe4310e197a3",
+    "collect.py": "a9f38fc7857767a291383cc91a920255b0e147697e0eb77a2551086c67699e0f",
+    "analyze.py": "9772d2f765ea08e297a1f30d78086099415cb144142325e1064b1cc2ba5b2952",
+    "test_score.mjs": "ef3e52cda6e5d48ab973350bc7e4ddd980235ac6fb79906c6b4281079a39280d",
+    "../six/audit.py": "63ad0dc795f0f680fcc4e53d09a614701c3e4431bcee20808afa313a45377f8a"
+  },
+  "orderSeed": 88221,
+  "families": {
+    "T23": 1,
+    "T08": 1,
+    "T19": 1,
+    "T12": 1,
+    "T03": 2,
+    "T02": 1,
+    "T09": 1,
+    "T04": 1,
+    "T07": 1,
+    "T16": 1,
+    "T15": 1,
+    "T21": 1,
+    "T06": 1,
+    "T18": 1,
+    "T10": 1,
+    "T22": 1,
+    "T14": 1,
+    "T17": 1,
+    "T20": 1,
+    "T01": 1,
+    "T11": 1,
+    "T05": 1,
+    "T13": 1
+  },
+  "arms": [
+    "genlet",
+    "openui",
+    "outline",
+    "compact"
+  ],
+  "trials": 96
+}
