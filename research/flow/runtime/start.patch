@@ -1,0 +1,31 @@
+--- a/public/flow.js
++++ b/public/flow.js
+@@ -84,8 +84,7 @@
+   return nodes
+ }
+ 
+-export function makePredictor(model) {
+-  const network = createWiringNetwork(model)
++export function makePredictor(model, network = createWiringNetwork(model)) {
+   return function predict(text) {
+     if (
+       typeof text !== 'string' ||
+@@ -138,7 +137,8 @@
+   }
+ }
+ 
+-export const inferFlow = makePredictor(weights)
++const runtime = createWiringNetwork(weights)
++export const inferFlow = makePredictor(weights, runtime)
+ function propose(text) {
+   const p = inferFlow(text)
+   if (!p) return null
+@@ -174,7 +174,7 @@
+     '팀별로 점수를 기록하고 높은 순으로 평균을 비교하고 싶어',
+     '시합 중에 우리랑 상대가 몇 점인지 세고 누가 앞서는지 확인하고 싶어',
+   ])
+-    inferFlow(s)
++    runtime(s)
+   const scratch = Object.freeze([])
+   book.interimPlanner('금액을 기록하고 평균을 보고 싶어', scratch)
+   book.planner('금액을 기록하고 평균을 보고 싶어', scratch)
