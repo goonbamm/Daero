@@ -15,6 +15,7 @@ const root = new URL('../results/purpose/', import.meta.url)
 const groups = ['extra', 'classic', 'situations']
 const editions = [
   ['adaptive08', '0.8B · 요청별 선택'],
+  ['adaptive2', '2B · 요청별 선택'],
   ['adaptive4', '4B · 요청별 선택'],
   ['bind08', '0.8B · 한 줄 우선'],
   ['bind4', '4B · 한 줄 우선'],

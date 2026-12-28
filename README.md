@@ -71,6 +71,8 @@ An optional selector tries a one-line design for likely formulas and observation
 | --- | ---: | ---: | ---: |
 | Qwen3 4B · original 20 | 13 · 10.90 s | 13 · 12.38 s | 0 |
 | Qwen3 4B · additional 8 | 1 · 9.85 s | 5 · 3.59 s | 0 |
+| Qwen3.5 2B · original 20 | 4 · 5.27 s | 4 · 5.94 s | 0 |
+| Qwen3.5 2B · additional 8 | 0 · 3.76 s | 0 · 5.09 s | 0 |
 | Qwen3.5 0.8B · original 20 | 0 · 3.04 s | 0 · 2.71 s | 0 |
 | Qwen3.5 0.8B · additional 8 | 0 · 2.64 s | 2 · 0.88 s | 2 |
 

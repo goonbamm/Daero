@@ -12,6 +12,7 @@ A pass means the terminal program worked after input changes. The 2 s count requ
 | Qwen3 4B | [Inline fields](BIND4.md) | 13/20 | 0/20 | 17.42 | 10/20 | 0/20 | 18.07 |
 | Qwen3.5 0.8B | [Inline fields](BIND08.md) | 0/20 | 0/20 | 3.49 | 0/20 | 0/20 | 3.24 |
 | Qwen3 4B | [Adaptive](ADAPTIVE4.md) | 13/20 | 0/20 | 10.90 | 13/20 | 0/20 | 12.38 |
+| Qwen3.5 2B | [Adaptive](ADAPTIVE2.md) | 4/20 | 0/20 | 5.27 | 4/20 | 0/20 | 5.94 |
 | Qwen3.5 0.8B | [Adaptive](ADAPTIVE08.md) | 0/20 | 0/20 | 3.04 | 0/20 | 0/20 | 2.71 |
 
 Some requests specify actions and constraints, including controls outside the short syntax. The historical 41.3-second result used different instructions, software and load. It cannot serve as the other arm of these paired runs.
@@ -24,6 +25,7 @@ Some requests specify actions and constraints, including controls outside the sh
 | Qwen3 4B | [Inline fields](BIND4.md) | 1/8 | 0/8 | 12.47 | 5/8 | 0/8 | 3.78 |
 | Qwen3.5 0.8B | [Inline fields](BIND08.md) | 0/8 | 0/8 | 4.46 | 2/8 | 1/8 | 1.94 |
 | Qwen3 4B | [Adaptive](ADAPTIVE4.md) | 1/8 | 0/8 | 9.85 | 5/8 | 0/8 | 3.59 |
+| Qwen3.5 2B | [Adaptive](ADAPTIVE2.md) | 0/8 | 0/8 | 3.76 | 0/8 | 0/8 | 5.09 |
 | Qwen3.5 0.8B | [Adaptive](ADAPTIVE08.md) | 0/8 | 0/8 | 2.64 | 2/8 | 2/8 | 0.88 |
 
 The eight requests include questions about unfamiliar objects, measurement, geometry and collections. Their failure modes informed the later instruction and representation. They cannot estimate performance on unseen tasks.

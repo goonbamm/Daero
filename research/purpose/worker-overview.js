@@ -16,6 +16,7 @@ const docs = new Map([
   ['bind4', ['BIND4.md', 'Inline fields']],
   ['bind08', ['BIND08.md', 'Inline fields']],
   ['adaptive4', ['ADAPTIVE4.md', 'Adaptive']],
+  ['adaptive2', ['ADAPTIVE2.md', 'Adaptive']],
   ['adaptive08', ['ADAPTIVE08.md', 'Adaptive']],
 ])
 function measurements(rows, key) {
@@ -38,10 +39,11 @@ async function table(group) {
     assert.equal(meta.order, 'odd full first')
     assert.equal(meta.ready.greedyCheck, true)
     assert.equal(meta.ready.gpuLayers, 0)
-    assert.equal(
-      meta.model,
-      prefix.endsWith('08') ? 'Qwen3.5-0.8B-Q4_K_M.gguf' : 'Qwen3-4B-Instruct-2507-Q4_K_M.gguf'
-    )
+    const size = prefix.endsWith('08') ? '0.8B' : prefix.endsWith('2') ? '2B' : '4B'
+    const model = size === '4B' ? 'Qwen3-4B-Instruct-2507' : 'Qwen3.5-' + size
+    assert.equal(meta.model, model + '-Q4_K_M.gguf')
+    if (size === '2B')
+      assert.equal(meta.sha, 'aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223')
     if (process.argv.includes('--sources')) verifySources(meta, revisions[meta.mode ?? 'outline'])
     assert.equal(
       meta.mode ?? 'outline',
@@ -54,7 +56,7 @@ async function table(group) {
     entries.push(
       '| ' +
         [
-          prefix.endsWith('08') ? 'Qwen3.5 0.8B' : 'Qwen3 4B',
+          size === '4B' ? 'Qwen3 4B' : 'Qwen3.5 ' + size,
           '[' + label + '](' + doc + ')',
           ...measurements(rows, 'full'),
           ...measurements(rows, 'compact'),
