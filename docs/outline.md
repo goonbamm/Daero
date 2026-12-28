@@ -29,6 +29,7 @@ A data outline has a field list followed by zero or more single-pipe clauses. Ba
 | --- | --- |
 | `Body*`, `done Chosen` | Require a multiline text entry, or label the reversible per-item action. Adding a record clears its paragraph editor. Undo restores it. |
 | `Flag!`, `only Flag1 Flag2` | Capture a checkbox and require every named flag to be true when selecting records. All writes stay in history. |
+| `where Mass >= Threshold 5` | Filter before grouping on a raw numeric field with an editable default. Supports `=`, `<`, `<=`, `>`, `>=`. Text supports equality, e.g. `where Material = Selected glass`. Use up to three distinct fields with separate parameter names. All conditions must hold. Changing the filter preserves history. |
 | `during Date week Reference` | Select a day, Monday-based week, calendar month or year before aggregating. The separate reference date is editable. |
 | `require test`, `let name=expr` | Check a predicate of input fields, or derive a numeric column from the fields and earlier derived columns. |
 | `show name=expr` | Calculate immediately, without appending records. Can use guards, calculations and notes. |
@@ -81,6 +82,7 @@ Maximums include 2,048 UTF-16 units on one line, 24 pipe-separated parts, ten in
 | `done` | 정렬된 행을 개별 완료하고 다시 복원 |
 | `본문*`, `done 선택` | 줄바꿈을 유지하는 입력칸과 상태를 나타내는 동작 이름. 한 번에 최대 512 UTF-16 단위 |
 | `가능!`, `only 가능 확정` | 체크한 사실을 저장하고 표시된 조건을 전부 만족하는 행만 계산 |
+| `where 무게 >= 기준 5` | 집계 전에 원본 행을 거릅니다. 숫자는 `=`, `<`, `<=`, `>`, `>=`로 비교하며 문자는 `where 재질 = 선택 유리`처럼 일치 여부를 확인합니다. 서로 다른 열에 조건을 세 개까지 지정할 수 있습니다. 모든 조건을 만족한 행만 계산하며 기준을 바꿔도 기록은 남습니다. |
 | `during 날짜 week 기준일` | 기준일과 같은 달력 기간의 행을 고른 뒤 집계. `day`, `week`(월요일부터), `month`, `year` 지원 |
 | `signed 양` | 같은 수량을 입고와 사용에 연결 |
 | `roster 사람`, `center` | 별도 참여자를 포함하고 균등 분담액과 낸 금액의 차이를 계산 |

@@ -1,5 +1,7 @@
 # When should a generated app appear?
 
+The [first-exposure study](unseen/README.md) compares frozen demo builds on independently authored Korean goals, including behavior after editing, latency and failed attempts.
+
 The [record book study](fields/RESULTS.md) tests whether a question can supply its own fields, filters and calculations without table metadata. The [arithmetic study](math/RESULTS.md) checks editable formulas and a [paired audio experiment](math/EAR-RESULTS.md) measures when they can first be used.
 
 The [v0.7 spoken goal study](purpose/README.md) checks whether an intended outcome can imply the data model, behavior and useful defaults. It uses frozen Korean speech and typed tasks in six domains, a separate replication, and an [exploratory open set](purpose/OPEN.md). It preserves first attempts, program sources and interaction traces.

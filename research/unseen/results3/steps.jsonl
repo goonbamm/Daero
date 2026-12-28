@@ -1,0 +1,15 @@
+{"open":["z01","z02","z03","z04"]}
+{"close":["z01","z02"]}
+{"open":["z05","z06","z07","z08"]}
+{"id":"z03","side":"left","actions":[["fill",["spinbutton","처음 값"],"18"],["fill",["spinbutton","최종 값"],"9"],["wait",400]]}
+{"id":"z04","side":"left","actions":[["click",["button","휴식"]],["wait",400]]}
+{"id":"z04","side":"left","actions":[["click",["button","집중"]],["click",["button","시작"]],["wait",1600]]}
+{"id":"z03","side":"right","actions":[["fill",["spinbutton","처음 값"],"18"],["fill",["spinbutton","최종 값"],"9"],["wait",400]]}
+{"id":"z04","side":"right","actions":[["click",["button","휴식"]],["wait",400]]}
+{"id":"z04","side":"right","actions":[["click",["button","집중"]],["click",["button","시작"]],["wait",1600]]}
+{"close":["z03","z04","z05","z06","z07"]}
+{"open":["z09","z10","z11","z12"]}
+{"id":"z09","side":"right","actions":[["fill",["textbox","종"],"책"],["fill",["spinbutton","철할 건데"],"10"],["click",["button","추가"]],["wait",400]]}
+{"id":"z10","side":"left","actions":[["fill",["spinbutton","측정값"],"7"],["click",["button","기록"]],["wait",400],["fill",["spinbutton","측정값"],"7"],["click",["button","기록"]],["wait",400]]}
+{"id":"z10","side":"right","actions":[["fill",["spinbutton","측정값"],"7"],["click",["button","기록"]],["wait",400],["fill",["spinbutton","측정값"],"7"],["click",["button","기록"]],["wait",400]]}
+{"end":true}

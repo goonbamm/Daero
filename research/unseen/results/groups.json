@@ -1,0 +1,161 @@
+{
+  "kind": "groups",
+  "goals": "171f5d5e372aef435ebb42b2857860d3670dfdbd45511da9eb210be17bf66413",
+  "chromium": "156.0.8078.79",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "builds": [
+    {
+      "html": "23dbaec2113c92e8ca93848e213a478fcc3e52623b3236a5379053209a44f0e3",
+      "first": {
+        "n": 20,
+        "correct": 0,
+        "effects": 0,
+        "within250": 0,
+        "reasons": {
+          "no group table": 10,
+          "inputs": 10
+        },
+        "sync": {
+          "n": 20,
+          "missing": 0,
+          "p50": 12.4,
+          "p95": 48.1
+        },
+        "frames": {
+          "n": 20,
+          "missing": 0,
+          "p50": 27.2,
+          "p95": 53
+        },
+        "firstEffect": {
+          "n": 0,
+          "missing": 0,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "repeats": [
+        {
+          "changed": [],
+          "sync": {
+            "n": 20,
+            "missing": 0,
+            "p50": 10.2,
+            "p95": 41.7
+          },
+          "frames": {
+            "n": 20,
+            "missing": 0,
+            "p50": 26,
+            "p95": 50.6
+          },
+          "firstEffect": {
+            "n": 0,
+            "missing": 0,
+            "p50": null,
+            "p95": null
+          }
+        }
+      ],
+      "pooled": {
+        "sync": {
+          "n": 40,
+          "missing": 0,
+          "p50": 12.2,
+          "p95": 48.1
+        },
+        "frames": {
+          "n": 40,
+          "missing": 0,
+          "p50": 27.2,
+          "p95": 53
+        },
+        "firstEffect": {
+          "n": 0,
+          "missing": 0,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    {
+      "html": "dfcfa44fb4425acb58906be90459b195ecc157006256f9dcece54d7e40e99413",
+      "first": {
+        "n": 20,
+        "correct": 6,
+        "effects": 56,
+        "within250": 6,
+        "reasons": {
+          "no group table": 4,
+          "inputs": 9,
+          "ranking": 1
+        },
+        "sync": {
+          "n": 20,
+          "missing": 0,
+          "p50": 9.5,
+          "p95": 64.8
+        },
+        "frames": {
+          "n": 20,
+          "missing": 0,
+          "p50": 26,
+          "p95": 72.5
+        },
+        "firstEffect": {
+          "n": 6,
+          "missing": 0,
+          "p50": 36.5,
+          "p95": 51.3
+        }
+      },
+      "repeats": [
+        {
+          "changed": [],
+          "sync": {
+            "n": 20,
+            "missing": 0,
+            "p50": 10,
+            "p95": 52.6
+          },
+          "frames": {
+            "n": 20,
+            "missing": 0,
+            "p50": 22.4,
+            "p95": 63.4
+          },
+          "firstEffect": {
+            "n": 6,
+            "missing": 0,
+            "p50": 31.7,
+            "p95": 56
+          }
+        }
+      ],
+      "pooled": {
+        "sync": {
+          "n": 40,
+          "missing": 0,
+          "p50": 9.8,
+          "p95": 64.8
+        },
+        "frames": {
+          "n": 40,
+          "missing": 0,
+          "p50": 24.1,
+          "p95": 72.5
+        },
+        "firstEffect": {
+          "n": 12,
+          "missing": 0,
+          "p50": 35.8,
+          "p95": 56
+        }
+      }
+    }
+  ]
+}

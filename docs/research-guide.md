@@ -17,7 +17,9 @@ Follow a question from its first words to a working app. Each study specifies it
 
 ## Record books
 
-The [latest text study](../research/meaning/README.md) tested 40 new wordings from a local model. All 40 previously inspected questions passed on replay, but only one new question passed. Some generated questions dropped a necessary condition or ended early. None were excluded. In the [original speech study](../research/conversation/RESULTS.md) below, those 40 replay questions were still new.
+The [first-exposure study](../research/unseen/README.md) compares each frozen offline build with the same baseline. It separates Korean record questions, grouped analysis and open-ended local goals. See [the demo planner](sdk.md#the-demo-planner) and [an example with editable filters](media/composition.png).
+
+The [earlier text study](../research/meaning/README.md) tested 40 new wordings from a local model. All 40 previously inspected questions passed on replay, but only one new question passed. Some generated questions dropped a necessary condition or ended early. None were excluded. In the [original speech study](../research/conversation/RESULTS.md) below, those 40 replay questions were still new.
 
 **Korean example** · Choose **더 보기 → 비 오는 날**. Daero infers a weather filter and a step count from a question about rainy days. Check the suggested fields before using a generated book.
 

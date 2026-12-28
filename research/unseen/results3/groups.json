@@ -1,0 +1,160 @@
+{
+  "kind": "groups",
+  "goals": "4f3a8233176b60ce8eae7ace2e1c1b0afb014a1af7c1dc92c06a03a97627ffa4",
+  "chromium": "156.0.8078.79",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "builds": [
+    {
+      "html": "23dbaec2113c92e8ca93848e213a478fcc3e52623b3236a5379053209a44f0e3",
+      "first": {
+        "n": 20,
+        "correct": 0,
+        "effects": 0,
+        "within250": 0,
+        "reasons": {
+          "inputs": 11,
+          "no group table": 9
+        },
+        "sync": {
+          "n": 20,
+          "missing": 0,
+          "p50": 13.6,
+          "p95": 31.7
+        },
+        "frames": {
+          "n": 20,
+          "missing": 0,
+          "p50": 30.4,
+          "p95": 43.7
+        },
+        "firstEffect": {
+          "n": 0,
+          "missing": 0,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "repeats": [
+        {
+          "changed": [],
+          "sync": {
+            "n": 20,
+            "missing": 0,
+            "p50": 13.3,
+            "p95": 34.5
+          },
+          "frames": {
+            "n": 20,
+            "missing": 0,
+            "p50": 27.4,
+            "p95": 41
+          },
+          "firstEffect": {
+            "n": 0,
+            "missing": 0,
+            "p50": null,
+            "p95": null
+          }
+        }
+      ],
+      "pooled": {
+        "sync": {
+          "n": 40,
+          "missing": 0,
+          "p50": 13.6,
+          "p95": 34.5
+        },
+        "frames": {
+          "n": 40,
+          "missing": 0,
+          "p50": 28.4,
+          "p95": 43.7
+        },
+        "firstEffect": {
+          "n": 0,
+          "missing": 0,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    {
+      "html": "19ef4655ced0472ee7a079806ef031a498930f57a12c7d6cabcaef518434fca6",
+      "first": {
+        "n": 20,
+        "correct": 1,
+        "effects": 9,
+        "within250": 1,
+        "reasons": {
+          "inputs": 15,
+          "no group table": 4
+        },
+        "sync": {
+          "n": 20,
+          "missing": 0,
+          "p50": 14.1,
+          "p95": 43.3
+        },
+        "frames": {
+          "n": 20,
+          "missing": 0,
+          "p50": 29,
+          "p95": 49.5
+        },
+        "firstEffect": {
+          "n": 1,
+          "missing": 0,
+          "p50": 39.8,
+          "p95": 39.8
+        }
+      },
+      "repeats": [
+        {
+          "changed": [],
+          "sync": {
+            "n": 20,
+            "missing": 0,
+            "p50": 12.6,
+            "p95": 36
+          },
+          "frames": {
+            "n": 20,
+            "missing": 0,
+            "p50": 28.7,
+            "p95": 45.5
+          },
+          "firstEffect": {
+            "n": 1,
+            "missing": 0,
+            "p50": 36.5,
+            "p95": 36.5
+          }
+        }
+      ],
+      "pooled": {
+        "sync": {
+          "n": 40,
+          "missing": 0,
+          "p50": 13,
+          "p95": 43.3
+        },
+        "frames": {
+          "n": 40,
+          "missing": 0,
+          "p50": 28.8,
+          "p95": 49.5
+        },
+        "firstEffect": {
+          "n": 2,
+          "missing": 0,
+          "p50": 36.5,
+          "p95": 39.8
+        }
+      }
+    }
+  ]
+}

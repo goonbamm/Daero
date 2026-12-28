@@ -43,9 +43,11 @@ try {
     window.scrollTo(0, 0)
   })
   await page.mouse.move(0, 0)
-  await app
-    .locator('.program')
-    .screenshot({ path: 'docs/media/composition.png', animations: 'disabled' })
+  if (!process.argv.includes('--check')) {
+    await app
+      .locator('.program')
+      .screenshot({ path: 'docs/media/composition.png', animations: 'disabled' })
+  }
   await fill('일치 재질', '도자기')
   assert.deepEqual(await rows(), ['도윤', '6', '280'])
   assert.equal(await app.locator('.pg-list button').count(), 4)

@@ -4,9 +4,23 @@ Use `realtime-genapp` for package imports. The [compatibility guide](daero.md) c
 
 ES modules, no runtime dependencies. The root entry point is headless. The optional browser entry needs a DOM. TypeScript declarations ship with both. With a checkout use relative paths to `public/index.js`, `public/browser.js` and `public/widgets.css`. Install the v0.7 development SDK with `npm install "github:goonbamm/realtime-genapp#feat/daero-0.7"`. To pin a build, replace the branch after `#` with its full Git commit ID.
 
+## The demo planner
+
+`createIntentPlanner(markdown?)` runs locally. It adds two small Korean role models to the record planner with inferred attributes enabled. It copies nouns from the request, selects fields, links measures to reductions and compiles a checked program. It can combine a filter, multiple grouping columns, more than one reduction and an ordering. Its decisions also depend on grammar rules. Review the fields, comparison signs and results before relying on them.
+
+```js
+import { createSession } from 'realtime-genapp'
+import { createIntentPlanner } from 'realtime-genapp/intent'
+
+const session = createSession(createIntentPlanner())
+session.begin().commit('재질이 유리인 컵만 제작자별로 두께 평균이랑 무게 최댓값을 보고 싶어')
+```
+
+The demo renders this [editable filter and table](media/composition.png) with the same browser widgets as other programs. Changing the material recomputes both statistics and keeps all original rows. See the [first-exposure evaluation](../research/unseen/README.md) for failures and limits. The planner is synchronous and makes no model requests over the network. It does not handle arbitrary workflows.
+
 ## Record books
 
-The main demo uses `createRecordPlanner('', { infer: true })`. The `realtime-genapp/records` entry adds Korean and English data-entry questions to the quantity-aware catalog. The regular `createPlanner()` and `createQuantityPlanner()` stay available without the record models. For a dedicated input, `designRecords(text)` returns a frozen `RecordDesign` or `null`. The optional Markdown catalog, session and browser mount use the same interfaces as the other planners.
+The `realtime-genapp/records` entry adds Korean and English data-entry questions to the quantity-aware catalog. The regular `createPlanner()` and `createQuantityPlanner()` stay available without the record models. For a dedicated input, `designRecords(text)` returns a frozen `RecordDesign` or `null`. The optional Markdown catalog, session and browser mount use the same interfaces as the other planners.
 
 ```js
 import {createMachine, createSession} from 'realtime-genapp'
@@ -40,7 +54,7 @@ The English models use [WikiSQL](https://github.com/salesforce/WikiSQL) under th
 
 ## Optional Korean word problems
 
-The main demo enables this planner locally. In a library project, use the extra import to add it to a session or a browser mount. It accepts the same optional Markdown catalog as `createPlanner()`. The standard entry point keeps its original planning behavior. Loading the extra module includes the 58,392-byte learned model.
+The main demo includes quantity planning through its record planner. In a library project, use the extra import to add it to a session or a browser mount. It accepts the same optional Markdown catalog as `createPlanner()`. The standard entry point keeps its original planning behavior. Loading the extra module includes the 58,392-byte learned model.
 
 ```js
 import { createMachine, createSession } from 'realtime-genapp'

@@ -1,0 +1,167 @@
+{
+  "kind": "records",
+  "goals": "125d36e765bb572111f3deb163e5d2a75f89cb95acb0db010c2b978c29842d0d",
+  "chromium": "156.0.8078.79",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "builds": [
+    {
+      "html": "23dbaec2113c92e8ca93848e213a478fcc3e52623b3236a5379053209a44f0e3",
+      "first": {
+        "n": 40,
+        "correct": 6,
+        "effects": 62,
+        "within250": 6,
+        "reasons": {
+          "other app": 7,
+          "controls": 21,
+          "conditions": 2,
+          "stale": 3,
+          "target": 1
+        },
+        "sync": {
+          "n": 40,
+          "missing": 0,
+          "p50": 18.2,
+          "p95": 41.6
+        },
+        "frames": {
+          "n": 40,
+          "missing": 0,
+          "p50": 29.9,
+          "p95": 51.3
+        },
+        "firstEffect": {
+          "n": 6,
+          "missing": 0,
+          "p50": 51.3,
+          "p95": 73.2
+        }
+      },
+      "repeats": [
+        {
+          "changed": [],
+          "sync": {
+            "n": 40,
+            "missing": 0,
+            "p50": 17.6,
+            "p95": 37.5
+          },
+          "frames": {
+            "n": 40,
+            "missing": 0,
+            "p50": 29.3,
+            "p95": 46
+          },
+          "firstEffect": {
+            "n": 6,
+            "missing": 0,
+            "p50": 44.9,
+            "p95": 80.3
+          }
+        }
+      ],
+      "pooled": {
+        "sync": {
+          "n": 80,
+          "missing": 0,
+          "p50": 17.7,
+          "p95": 40.4
+        },
+        "frames": {
+          "n": 80,
+          "missing": 0,
+          "p50": 29.7,
+          "p95": 51.3
+        },
+        "firstEffect": {
+          "n": 12,
+          "missing": 0,
+          "p50": 51.3,
+          "p95": 80.3
+        }
+      }
+    },
+    {
+      "html": "dc8a4293a36015c3b2fbcdcb73abdacde89f7d8d3758ac577bc06d5775e38061",
+      "first": {
+        "n": 40,
+        "correct": 12,
+        "effects": 126,
+        "within250": 12,
+        "reasons": {
+          "target": 7,
+          "controls": 10,
+          "other app": 5,
+          "conditions": 4,
+          "operation": 1,
+          "stale": 1
+        },
+        "sync": {
+          "n": 40,
+          "missing": 0,
+          "p50": 16.4,
+          "p95": 41.5
+        },
+        "frames": {
+          "n": 40,
+          "missing": 0,
+          "p50": 27.9,
+          "p95": 59.3
+        },
+        "firstEffect": {
+          "n": 12,
+          "missing": 0,
+          "p50": 45.2,
+          "p95": 141.6
+        }
+      },
+      "repeats": [
+        {
+          "changed": [],
+          "sync": {
+            "n": 40,
+            "missing": 0,
+            "p50": 16.2,
+            "p95": 43.3
+          },
+          "frames": {
+            "n": 40,
+            "missing": 0,
+            "p50": 28.6,
+            "p95": 58.4
+          },
+          "firstEffect": {
+            "n": 12,
+            "missing": 0,
+            "p50": 45.7,
+            "p95": 115.2
+          }
+        }
+      ],
+      "pooled": {
+        "sync": {
+          "n": 80,
+          "missing": 0,
+          "p50": 16.4,
+          "p95": 43.3
+        },
+        "frames": {
+          "n": 80,
+          "missing": 0,
+          "p50": 28.6,
+          "p95": 59.3
+        },
+        "firstEffect": {
+          "n": 24,
+          "missing": 0,
+          "p50": 45.7,
+          "p95": 115.2
+        }
+      }
+    }
+  ]
+}
