@@ -1,0 +1,580 @@
+{
+  "step": 384,
+  "summary": {
+    "semantic": 8,
+    "replay": 7,
+    "contrast": 0,
+    "paired": 0
+  },
+  "rows": [
+    {
+      "text": "여행 경비 정산하게 각자 대신 결제한 돈이 모두 얼마인지 알려줘.",
+      "expected": [
+        "금액",
+        "sum",
+        "group"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "볼링 모임에서 지금껏 나온 점수 중에 최고 기록이 몇 점이야?",
+      "expected": [
+        "점수",
+        "max",
+        "all"
+      ],
+      "got": [
+        "점수",
+        "max",
+        "all"
+      ],
+      "semantic": true,
+      "replay": true
+    },
+    {
+      "text": "출근길에 자전거를 타면 한 번에 평균 몇 킬로미터쯤 달리는지 궁금해요.",
+      "expected": [
+        "거리",
+        "mean",
+        "all"
+      ],
+      "got": [
+        "무게",
+        "mean",
+        "all"
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "수영반 친구들마다 자유형을 가장 빨리 끝냈을 때 몇 초 걸렸는지 보고 싶어.",
+      "expected": [
+        "시간",
+        "min",
+        "group"
+      ],
+      "got": [
+        "시간",
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "빵집 문 닫을 때 남은 식빵이 제일 적었던 날엔 몇 봉지나 남았어?",
+      "expected": [
+        "수량",
+        "min",
+        "all"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "아이들 열이 얼마나 올랐는지 애들 이름 옆에 각자 가장 높았던 체온을 적어 주세요.",
+      "expected": [
+        "온도",
+        "max",
+        "group"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "이삿짐 상자들을 하나씩 저울에 달아 봤는데 다 합치면 몇 킬로야?",
+      "expected": [
+        "무게",
+        "sum",
+        "all"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "회원들이 한 세트에 턱걸이를 평균 몇 번씩 하는지 사람별로 보고 싶어요.",
+      "expected": [
+        "횟수",
+        "mean",
+        "group"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "중고로 올라온 같은 모델 자전거들 중 가장 싼 건 얼마예요?",
+      "expected": [
+        "금액",
+        "min",
+        "all"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "보드게임 끝났으니까 라운드마다 딴 점수를 각자 다 더해 줘.",
+      "expected": [
+        "점수",
+        "sum",
+        "group"
+      ],
+      "got": [
+        "점수",
+        "sum",
+        "group"
+      ],
+      "semantic": true,
+      "replay": true
+    },
+    {
+      "text": "걷기 모임 친구들이 각자 하루에 가장 멀리 걸은 거리가 몇 킬로였는지 궁금해.",
+      "expected": [
+        "거리",
+        "max",
+        "group"
+      ],
+      "got": [
+        "점수",
+        "min",
+        "group"
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "독서 모임 회원별로 한 번 책을 펴면 평균 몇 분씩 읽는지 알려 주세요.",
+      "expected": [
+        "시간",
+        "mean",
+        "group"
+      ],
+      "got": [
+        "온도",
+        "mean",
+        "all"
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "공동 구매 마감했어. 신청자가 여러 번 주문한 것도 모아서 이름별로 몇 개씩 챙겨야 하는지 알려 줘.",
+      "expected": [
+        "수량",
+        "sum",
+        "group"
+      ],
+      "got": [
+        "횟수",
+        "count",
+        "group"
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "식구들마다 아침에 잰 체온이 평균 몇 도인지 따로 보고 싶어.",
+      "expected": [
+        "온도",
+        "mean",
+        "group"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "체중 관리 일지에서 참가자마다 몸무게가 가장 적게 나갔을 때의 기록을 볼 수 있을까요?",
+      "expected": [
+        "무게",
+        "min",
+        "group"
+      ],
+      "got": [
+        "무게",
+        "count",
+        "group"
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "혼자 줄넘기 연습한 기록 중에 안 걸리고 연달아 뛴 게 최고 몇 번이야?",
+      "expected": [
+        "횟수",
+        "max",
+        "all"
+      ],
+      "got": [
+        "거리",
+        "max",
+        "all"
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "배달 음식을 시킬 때마다 평균적으로 얼마를 쓰고 있지?",
+      "expected": [
+        "금액",
+        "mean",
+        "all"
+      ],
+      "got": [
+        "시간",
+        "mean",
+        "all"
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "학생들이 모의고사에서 받은 점수 중 각자 제일 낮았던 점수가 궁금해요.",
+      "expected": [
+        "점수",
+        "min",
+        "group"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "러닝 크루 멤버들이 지금까지 달린 거리를 각자 다 합치면 얼마나 돼?",
+      "expected": [
+        "거리",
+        "sum",
+        "group"
+      ],
+      "got": [
+        "거리",
+        "sum",
+        "group"
+      ],
+      "semantic": true,
+      "replay": true
+    },
+    {
+      "text": "빵 사려고 줄 섰던 시간 중에 가장 긴 게 몇 분이었지?",
+      "expected": [
+        "시간",
+        "max",
+        "all"
+      ],
+      "got": [
+        "시간",
+        "sum",
+        "all"
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "우리 가게에서 붕어빵이 가장 많이 팔린 날은 몇 개나 나갔어요?",
+      "expected": [
+        "수량",
+        "max",
+        "all"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "텃밭에 씨를 뿌린 뒤로 매일 적어 둔 하루 평균 기온을 전부 더해 봐 줘.",
+      "expected": [
+        "온도",
+        "sum",
+        "all"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "이번에 낚시 가서 잡은 물고기들은 한 마리에 평균 몇 그램이야?",
+      "expected": [
+        "무게",
+        "mean",
+        "all"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "동아리 친구들이 각자 볼링 한 판에 스트라이크를 가장 적게 친 게 몇 번씩인지 알고 싶어.",
+      "expected": [
+        "횟수",
+        "min",
+        "group"
+      ],
+      "got": [
+        "횟수",
+        "min",
+        "group"
+      ],
+      "semantic": true,
+      "replay": false
+    },
+    {
+      "text": "식구들마다 카드로 한 번에 제일 많이 쓴 금액이 얼마였어?",
+      "expected": [
+        "금액",
+        "max",
+        "group"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "노래방에서 부른 곡들 점수를 평균 내면 몇 점쯤 될까?",
+      "expected": [
+        "점수",
+        "mean",
+        "all"
+      ],
+      "got": [
+        "점수",
+        "mean",
+        "all"
+      ],
+      "semantic": true,
+      "replay": true
+    },
+    {
+      "text": "골프 연습장에서 내 드라이버 샷 중 가장 짧게 날아간 거리는 몇 미터야?",
+      "expected": [
+        "거리",
+        "min",
+        "all"
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "축제 준비에 봉사자들이 들인 시간을 전부 합치면 몇 시간인가요?",
+      "expected": [
+        "시간",
+        "sum",
+        "all"
+      ],
+      "got": [
+        "시간",
+        "sum",
+        "all"
+      ],
+      "semantic": true,
+      "replay": true
+    },
+    {
+      "text": "도서관에서 우리 가족이 한 번에 평균 몇 권씩 빌리는지 각자 따로 보고 싶어.",
+      "expected": [
+        "수량",
+        "mean",
+        "group"
+      ],
+      "got": [
+        "시간",
+        "mean",
+        "group"
+      ],
+      "semantic": false,
+      "replay": false
+    },
+    {
+      "text": "캠핑 가서 적어 둔 새벽 기온 중에 제일 낮은 게 몇 도였더라?",
+      "expected": [
+        "온도",
+        "min",
+        "all"
+      ],
+      "got": [
+        "온도",
+        "min",
+        "all"
+      ],
+      "semantic": true,
+      "replay": true
+    },
+    {
+      "text": "헬스장 친구들 각자 스쿼트로 들어 올린 최고 무게가 몇 킬로인지 알려 줘.",
+      "expected": [
+        "무게",
+        "max",
+        "group"
+      ],
+      "got": [
+        "무게",
+        "max",
+        "group"
+      ],
+      "semantic": true,
+      "replay": true
+    },
+    {
+      "text": "며칠간 밤마다 잠에서 깬 횟수를 적어 뒀는데 통틀어 몇 번이나 깼을까?",
+      "expected": [
+        "횟수",
+        "sum",
+        "all"
+      ],
+      "got": [
+        "횟수",
+        "count",
+        "all"
+      ],
+      "semantic": false,
+      "replay": false
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "cap",
+      "variant": "건당",
+      "actual": [],
+      "pass": false
+    },
+    {
+      "pair": "cap",
+      "variant": "총합",
+      "source": "app 점수 기록\ntext 항목 = \"\"\nnum 점수 = 0\nstate _rows = slice([\"항목\",\"점수\"],0,0)\nstate _next = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[trim(항목)!=\"\"?trim(항목):\"기록 \"+str(_next),점수]); _next += 1; 항목 = \"\"\nlet _all = range(len(_rows))\nnum 상한 = 10\nlet _v7 = map(_all,min(_rows[it][1],상한))\nlet _ids = _all\nlet _v10 = sum(map(_ids,_v7[it]))\nlet _v11 = sum(map(_ids,_v7[it]))\nshow 합계 = _v10\nshow 합계2 = _v11\ntable 선택한 기록 = [\"항목\",\"점수\",\"상한 적용\"],map(_ids,_rows[it]+[_v7[it]])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+      "actual": [
+        {
+          "합계": 9
+        }
+      ],
+      "pass": false
+    },
+    {
+      "pair": "condition",
+      "variant": "이상",
+      "actual": [],
+      "pass": false
+    },
+    {
+      "pair": "condition",
+      "variant": "미만",
+      "actual": [],
+      "pass": false
+    },
+    {
+      "pair": "write",
+      "variant": "추가",
+      "actual": [],
+      "pass": false
+    },
+    {
+      "pair": "write",
+      "variant": "수정",
+      "actual": [],
+      "pass": false
+    },
+    {
+      "pair": "purchase",
+      "variant": "최대 수량",
+      "source": "app 보유량 · 수량 · 예산 계산\nnum 보유량 = 0\nnum 수량 = 1\nnum 예산 = 10000\nlet _v7 = 수량>0?floor((보유량/수량)+abs((보유량/수량))*0.000000000000000222):\"—\"\nlet _v13 = _v7!=\"—\"&&_v7>0?floor((예산/_v7)+abs((예산/_v7))*0.000000000000000222):\"—\"\nalert _v7==\"—\"||_v13==\"—\" => \"나눗셈, 비율 또는 상하한을 확인하세요.\"\nshow 최대 수량 = _v7\nshow 최대 수량2 = _v13",
+      "actual": [],
+      "pass": false
+    },
+    {
+      "pair": "purchase",
+      "variant": "총비용",
+      "actual": [],
+      "pass": false
+    }
+  ],
+  "logits_sha256": "a54b0b9251192836d1fb530fa17bfabe5196cd2e6daf6e410ca203e0e81205cf",
+  "model": {
+    "size": "228k",
+    "parameters": 228428,
+    "steps": 384,
+    "seed": 405,
+    "rows": 12288,
+    "rows_seen": 24576,
+    "files": {
+      "train": "bf577da77959f25322f664217e0c70b972ef4917b7e23a24181c4f2c6378d38a",
+      "valid": "6c4cd5384bab45f573645875b551582cbf16d190564f500867bf0df0b92bd6fd"
+    },
+    "checkpoint_sha256": "c3c1c0dc429197fa554743e7717225d764bb48202a3f0ee0cb869ec797c37d9b"
+  },
+  "weights": "fp32",
+  "inference": "CPU PyTorch",
+  "split": "public development",
+  "denominators": {
+    "semantic": 32,
+    "replay": 32,
+    "contrast": 8,
+    "paired": 4
+  },
+  "contrast_texts": [
+    "점수를 기록하고 건당 10점까지만 인정해서 최종 합계를 보여 줘.",
+    "점수를 기록하고 총합 10점까지만 인정해서 최종 합계를 보여 줘.",
+    "점수를 기록하고 10점 이상인 기록만 합산해 줘.",
+    "점수를 기록하고 10점 미만인 기록만 합산해 줘.",
+    "점수 기록을 추가하면 합계가 바로 바뀌게 해 줘.",
+    "점수 기록을 수정하면 합계가 바로 바뀌게 해 줘.",
+    "예산 10000원으로 최대한 많이 살 때 단가를 넣으면 최대 수량을 알려 줘.",
+    "예산 10000원으로 최대한 많이 살 때 단가를 넣으면 총비용을 알려 줘."
+  ]
+}

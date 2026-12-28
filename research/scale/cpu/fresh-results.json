@@ -1,0 +1,5433 @@
+{
+  "fresh_sha256": "58d2cd40221d34a2554595c5fb751810794782af983615201853858cb94c2b14",
+  "reports": {
+    "original": {
+      "sha": "abe6cdb86a7f8cc2112f5911a404ffefb0a562aec8aea982fc7008944f2a646c",
+      "summary": {
+        "pass": 13,
+        "declined": 14,
+        "intent": 37,
+        "execution": 0
+      },
+      "rows": [
+        {
+          "result": "pass",
+          "got": [
+            "금액",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "수량",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "단가",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "단가",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "단가",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "수량",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "수량",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "수량",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "max",
+            "group"
+          ]
+        }
+      ]
+    },
+    "228k-32768-403": {
+      "sha": "c5f5f3d88c87813e0cb08d535b0e9cb82f374845e261b77a576a1fbe2bb45989",
+      "summary": {
+        "pass": 1,
+        "declined": 53,
+        "intent": 10,
+        "execution": 0
+      },
+      "rows": [
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "값",
+            null,
+            null
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "분",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "수량",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "분",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "count",
+            "group"
+          ]
+        }
+      ]
+    },
+    "228k-300000-403": {
+      "sha": "f4d10ec53d9c2a3f5c11e66e0111aa34892f7c4c81ef8feac120a3499c96e705",
+      "summary": {
+        "pass": 5,
+        "declined": 48,
+        "intent": 10,
+        "execution": 1
+      },
+      "rows": [
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "보유량",
+            null,
+            null
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "execution",
+          "got": [
+            "온도",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        }
+      ]
+    },
+    "tune-repeat-403": {
+      "sha": "dd879d60b99dfe58778c2f60d1b72c3263630237225fc5084e70fb893a1ed029",
+      "summary": {
+        "pass": 4,
+        "declined": 50,
+        "intent": 9,
+        "execution": 1
+      },
+      "rows": [
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            null,
+            null
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "execution",
+          "got": [
+            "온도",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "min",
+            "group"
+          ]
+        }
+      ]
+    },
+    "tune-plain-403": {
+      "sha": "2efaa5dd4f8dba0c0d8ccee53795cf3aeeeb8cb8d7c2563301fc958be0a7d2ce",
+      "summary": {
+        "pass": 5,
+        "declined": 51,
+        "intent": 8,
+        "execution": 0
+      },
+      "rows": [
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "단가",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        }
+      ]
+    },
+    "tune-natural-403": {
+      "sha": "40387a329a364f3e5454c9256b1e266ec03d2e7139aff8a60d2fbbdabb312e5d",
+      "summary": {
+        "pass": 14,
+        "declined": 14,
+        "intent": 36,
+        "execution": 0
+      },
+      "rows": [
+        {
+          "result": "pass",
+          "got": [
+            "금액",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "금액",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "금액",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "수량",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "수량",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "수량",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "수량",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "min",
+            "group"
+          ]
+        }
+      ]
+    },
+    "228k-32768-404": {
+      "sha": "82ac3edb98c171ed36af1a9d82cff610bca9de562e7d1ea3a444ce602b14ce47",
+      "summary": {
+        "pass": 2,
+        "declined": 41,
+        "intent": 21,
+        "execution": 0
+      },
+      "rows": [
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "목표",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "단가",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "단가",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            null,
+            null
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "분",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            null,
+            null
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        }
+      ]
+    },
+    "228k-300000-404": {
+      "sha": "08bccfdb1c5821fc3c8098bd84d543fdae6c28c8e9cc17cd41e443253cc5d620",
+      "summary": {
+        "pass": 3,
+        "declined": 44,
+        "intent": 17,
+        "execution": 0
+      },
+      "rows": [
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        }
+      ]
+    },
+    "tune-repeat-404": {
+      "sha": "540043cb99aa7c44861afe0ac9ca4166932625f2e54aa725fc40673e6ec5f3e6",
+      "summary": {
+        "pass": 2,
+        "declined": 43,
+        "intent": 18,
+        "execution": 1
+      },
+      "rows": [
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "execution",
+          "got": [
+            "온도",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        }
+      ]
+    },
+    "tune-plain-404": {
+      "sha": "fe847a06e2e406276eac4fc10b84a3321eaae4220f8ae25dae1df9f9a5df3d7f",
+      "summary": {
+        "pass": 5,
+        "declined": 42,
+        "intent": 17,
+        "execution": 0
+      },
+      "rows": [
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "금액",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "수량",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            null,
+            null
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        }
+      ]
+    },
+    "tune-natural-404": {
+      "sha": "61ecb91261af842e32d4c55fefab30cab60bb03aecdd4de0fb5a76608c1a3206",
+      "summary": {
+        "pass": 14,
+        "declined": 15,
+        "intent": 35,
+        "execution": 0
+      },
+      "rows": [
+        {
+          "result": "pass",
+          "got": [
+            "금액",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "단가",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "금액",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "수량",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "수량",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "수량",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "count",
+            "group"
+          ]
+        }
+      ]
+    },
+    "228k-32768-405": {
+      "sha": "25e920c4f0a3c8a14bd02d6608726226e98a294e73e2d278bdb5e70de88bcf88",
+      "summary": {
+        "pass": 15,
+        "declined": 34,
+        "intent": 15,
+        "execution": 0
+      },
+      "rows": [
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "단가",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "min",
+            "group"
+          ]
+        }
+      ]
+    },
+    "228k-300000-405": {
+      "sha": "82c5bcaca523dfd1f53575f0b093f612d21a6400f918f617af4e7574f1bb6ce1",
+      "summary": {
+        "pass": 6,
+        "declined": 46,
+        "intent": 12,
+        "execution": 0
+      },
+      "rows": [
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "단가",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "min",
+            "all"
+          ]
+        }
+      ]
+    },
+    "tune-repeat-405": {
+      "sha": "2cf9d669ec130aa90d51bf31c6cfba45b45f1270c9d7c2f4dfb928f10e51ab63",
+      "summary": {
+        "pass": 6,
+        "declined": 45,
+        "intent": 12,
+        "execution": 1
+      },
+      "rows": [
+        {
+          "result": "declined"
+        },
+        {
+          "result": "execution",
+          "got": [
+            "금액",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "단가",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            null,
+            null
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "단가",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        }
+      ]
+    },
+    "tune-plain-405": {
+      "sha": "7a6a5a689ad9e0de2b1aacc62eb562889dff44ab1851b38a38004406c355510d",
+      "summary": {
+        "pass": 11,
+        "declined": 40,
+        "intent": 13,
+        "execution": 0
+      },
+      "rows": [
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            null,
+            null
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "금액",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "수량",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "수량",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        }
+      ]
+    },
+    "tune-natural-405": {
+      "sha": "51660a716ed322457d00a36132a546ccf7a060c905057fbd136fd706f0dd84df",
+      "summary": {
+        "pass": 30,
+        "declined": 8,
+        "intent": 25,
+        "execution": 1
+      },
+      "rows": [
+        {
+          "result": "pass",
+          "got": [
+            "금액",
+            "sum",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "금액",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "금액",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "단가",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "금액",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "점수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "점수",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "거리",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "거리",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "execution",
+          "got": [
+            "시간",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "시간",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "수량",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "수량",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "수량",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "count",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "무게",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "무게",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "mean",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "declined"
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "온도",
+            "max",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "count",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "sum",
+            "group"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "mean",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "min",
+            "all"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "min",
+            "group"
+          ]
+        },
+        {
+          "result": "pass",
+          "got": [
+            "횟수",
+            "max",
+            "all"
+          ]
+        },
+        {
+          "result": "intent",
+          "got": [
+            "횟수",
+            "count",
+            "group"
+          ]
+        }
+      ]
+    }
+  }
+}

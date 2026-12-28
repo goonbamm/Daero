@@ -1,6 +1,6 @@
 # Four UI runtimes on the same CPU and browser
 
-[한국어 비교표](../../docs/comparison.md) · [Offline comparison](../../demo/Daero-compare.zip?raw=true) · [Frozen protocol](PROTOCOL.md) · [Reader changes](scoring-note.md) · [Raw records](../results/comparison)
+[다음 비교 계획](SIX-HOUR.ko.md) · [한국어 비교표](../../docs/comparison.md) · [Offline comparison](../../demo/Daero-compare.zip?raw=true) · [Frozen protocol](PROTOCOL.md) · [Reader changes](scoring-note.md) · [Raw records](../results/comparison)
 
 We measured two questions. How long did one local model take to write a two-input calculator in each format, and did the resulting program work? Given a complete hand-written program, when could the browser accept an input and keep the correct result? Separate clocks keep model work, browser overhead and recognition latency identifiable. None of these timings rank the products as a whole.
 

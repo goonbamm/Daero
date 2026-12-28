@@ -1,0 +1,465 @@
+{
+  "split": "public development",
+  "denominators": {
+    "semantic": 32,
+    "replay": 32,
+    "contrast": 8,
+    "paired": 4
+  },
+  "interpretation": "Wins and fixes favor 'to'. Paired requires both contrast variants to pass. Two-sided exact p values are exploratory and unadjusted for multiple comparisons.",
+  "prompts": {
+    "reading-01": "여행 경비 정산하게 각자 대신 결제한 돈이 모두 얼마인지 알려줘.",
+    "reading-02": "볼링 모임에서 지금껏 나온 점수 중에 최고 기록이 몇 점이야?",
+    "reading-03": "출근길에 자전거를 타면 한 번에 평균 몇 킬로미터쯤 달리는지 궁금해요.",
+    "reading-04": "수영반 친구들마다 자유형을 가장 빨리 끝냈을 때 몇 초 걸렸는지 보고 싶어.",
+    "reading-05": "빵집 문 닫을 때 남은 식빵이 제일 적었던 날엔 몇 봉지나 남았어?",
+    "reading-06": "아이들 열이 얼마나 올랐는지 애들 이름 옆에 각자 가장 높았던 체온을 적어 주세요.",
+    "reading-07": "이삿짐 상자들을 하나씩 저울에 달아 봤는데 다 합치면 몇 킬로야?",
+    "reading-08": "회원들이 한 세트에 턱걸이를 평균 몇 번씩 하는지 사람별로 보고 싶어요.",
+    "reading-09": "중고로 올라온 같은 모델 자전거들 중 가장 싼 건 얼마예요?",
+    "reading-10": "보드게임 끝났으니까 라운드마다 딴 점수를 각자 다 더해 줘.",
+    "reading-11": "걷기 모임 친구들이 각자 하루에 가장 멀리 걸은 거리가 몇 킬로였는지 궁금해.",
+    "reading-12": "독서 모임 회원별로 한 번 책을 펴면 평균 몇 분씩 읽는지 알려 주세요.",
+    "reading-13": "공동 구매 마감했어. 신청자가 여러 번 주문한 것도 모아서 이름별로 몇 개씩 챙겨야 하는지 알려 줘.",
+    "reading-14": "식구들마다 아침에 잰 체온이 평균 몇 도인지 따로 보고 싶어.",
+    "reading-15": "체중 관리 일지에서 참가자마다 몸무게가 가장 적게 나갔을 때의 기록을 볼 수 있을까요?",
+    "reading-16": "혼자 줄넘기 연습한 기록 중에 안 걸리고 연달아 뛴 게 최고 몇 번이야?",
+    "reading-17": "배달 음식을 시킬 때마다 평균적으로 얼마를 쓰고 있지?",
+    "reading-18": "학생들이 모의고사에서 받은 점수 중 각자 제일 낮았던 점수가 궁금해요.",
+    "reading-19": "러닝 크루 멤버들이 지금까지 달린 거리를 각자 다 합치면 얼마나 돼?",
+    "reading-20": "빵 사려고 줄 섰던 시간 중에 가장 긴 게 몇 분이었지?",
+    "reading-21": "우리 가게에서 붕어빵이 가장 많이 팔린 날은 몇 개나 나갔어요?",
+    "reading-22": "텃밭에 씨를 뿌린 뒤로 매일 적어 둔 하루 평균 기온을 전부 더해 봐 줘.",
+    "reading-23": "이번에 낚시 가서 잡은 물고기들은 한 마리에 평균 몇 그램이야?",
+    "reading-24": "동아리 친구들이 각자 볼링 한 판에 스트라이크를 가장 적게 친 게 몇 번씩인지 알고 싶어.",
+    "reading-25": "식구들마다 카드로 한 번에 제일 많이 쓴 금액이 얼마였어?",
+    "reading-26": "노래방에서 부른 곡들 점수를 평균 내면 몇 점쯤 될까?",
+    "reading-27": "골프 연습장에서 내 드라이버 샷 중 가장 짧게 날아간 거리는 몇 미터야?",
+    "reading-28": "축제 준비에 봉사자들이 들인 시간을 전부 합치면 몇 시간인가요?",
+    "reading-29": "도서관에서 우리 가족이 한 번에 평균 몇 권씩 빌리는지 각자 따로 보고 싶어.",
+    "reading-30": "캠핑 가서 적어 둔 새벽 기온 중에 제일 낮은 게 몇 도였더라?",
+    "reading-31": "헬스장 친구들 각자 스쿼트로 들어 올린 최고 무게가 몇 킬로인지 알려 줘.",
+    "reading-32": "며칠간 밤마다 잠에서 깬 횟수를 적어 뒀는데 통틀어 몇 번이나 깼을까?",
+    "contrast-01": "점수를 기록하고 건당 10점까지만 인정해서 최종 합계를 보여 줘.",
+    "contrast-02": "점수를 기록하고 총합 10점까지만 인정해서 최종 합계를 보여 줘.",
+    "contrast-03": "점수를 기록하고 10점 이상인 기록만 합산해 줘.",
+    "contrast-04": "점수를 기록하고 10점 미만인 기록만 합산해 줘.",
+    "contrast-05": "점수 기록을 추가하면 합계가 바로 바뀌게 해 줘.",
+    "contrast-06": "점수 기록을 수정하면 합계가 바로 바뀌게 해 줘.",
+    "contrast-07": "예산 10000원으로 최대한 많이 살 때 단가를 넣으면 최대 수량을 알려 줘.",
+    "contrast-08": "예산 10000원으로 최대한 많이 살 때 단가를 넣으면 총비용을 알려 줘."
+  },
+  "models": {
+    "baseline": {
+      "model": {
+        "size": "228k",
+        "parameters": 228428,
+        "steps": 576,
+        "published_sha256": "abe6cdb86a7f8cc2112f5911a404ffefb0a562aec8aea982fc7008944f2a646c"
+      },
+      "weights": "int8-dequantized",
+      "summary": {
+        "semantic": 13,
+        "replay": 12,
+        "contrast": 6,
+        "paired": 2
+      },
+      "logits_sha256": "17690abdeae41f020400438c510affdb1050a53033e3615eadc0a647a90bc5de",
+      "contrast_alignment": "text"
+    },
+    "run1": {
+      "model": {
+        "size": "228k",
+        "parameters": 228428,
+        "steps": 384,
+        "seed": 405,
+        "rows": 12288,
+        "rows_seen": 24576,
+        "files": {
+          "train": "bf577da77959f25322f664217e0c70b972ef4917b7e23a24181c4f2c6378d38a",
+          "valid": "6c4cd5384bab45f573645875b551582cbf16d190564f500867bf0df0b92bd6fd"
+        },
+        "checkpoint_sha256": "c3c1c0dc429197fa554743e7717225d764bb48202a3f0ee0cb869ec797c37d9b"
+      },
+      "weights": "int8-dequantized",
+      "summary": {
+        "semantic": 8,
+        "replay": 7,
+        "contrast": 0,
+        "paired": 0
+      },
+      "logits_sha256": "e9614cb47d19243e621332cb1715a7998a3a7a40fd55a6bc35cb5b1ca16df3c2",
+      "contrast_alignment": "text"
+    },
+    "run2": {
+      "model": {
+        "size": "228k",
+        "parameters": 228428,
+        "steps": 384,
+        "seed": 405,
+        "rows": 12288,
+        "rows_seen": 24576,
+        "files": {
+          "train": "8f4372e17e523e7aa054974b4fe660d79a39a940c2a615880195ca7f07bc6c5c",
+          "valid": "6c4cd5384bab45f573645875b551582cbf16d190564f500867bf0df0b92bd6fd"
+        },
+        "checkpoint_sha256": "22a825b72372eea0aac6c1c27e67d36908d05072477f0f734201edea4149b886"
+      },
+      "weights": "int8-dequantized",
+      "summary": {
+        "semantic": 7,
+        "replay": 7,
+        "contrast": 2,
+        "paired": 1
+      },
+      "logits_sha256": "702a75d61e37d25621b2b63cbd45787c81cfcf437ab74272b79751f1f66478d6",
+      "contrast_alignment": "text"
+    },
+    "run3": {
+      "model": {
+        "size": "228k",
+        "parameters": 228428,
+        "steps": 384,
+        "seed": 405,
+        "rows": 12288,
+        "rows_seen": 24576,
+        "files": {
+          "train": "0f8611b5086a3a5db18d5fdd894edf23c0cfc166858af9ca32fe779b4ad1b82c",
+          "valid": "6c4cd5384bab45f573645875b551582cbf16d190564f500867bf0df0b92bd6fd"
+        },
+        "checkpoint_sha256": "22b91c059d75575279b51a58119c83c6c6d6c6979f7f230c53a7636e8d121e69"
+      },
+      "weights": "int8-dequantized",
+      "summary": {
+        "semantic": 13,
+        "replay": 13,
+        "contrast": 2,
+        "paired": 0
+      },
+      "logits_sha256": "d480292418c83f7745298e5d0430481dcb9c5da421d8c2572ec0b5aded8c7c3b",
+      "contrast_alignment": "text"
+    }
+  },
+  "comparisons": [
+    {
+      "from": "baseline",
+      "to": "run1",
+      "replay": {
+        "total": 32,
+        "before": 12,
+        "after": 7,
+        "wins": 2,
+        "losses": 7,
+        "both_pass": 5,
+        "both_fail": 18,
+        "fixed": [
+          "reading-10",
+          "reading-26"
+        ],
+        "broken": [
+          "reading-06",
+          "reading-08",
+          "reading-11",
+          "reading-16",
+          "reading-20",
+          "reading-25",
+          "reading-27"
+        ],
+        "mcnemar_exact_p": 0.1796875
+      },
+      "contrast": {
+        "total": 8,
+        "before": 6,
+        "after": 0,
+        "wins": 0,
+        "losses": 6,
+        "both_pass": 0,
+        "both_fail": 2,
+        "fixed": [],
+        "broken": [
+          "contrast-01",
+          "contrast-03",
+          "contrast-04",
+          "contrast-05",
+          "contrast-06",
+          "contrast-07"
+        ]
+      },
+      "paired": {
+        "total": 4,
+        "before": 2,
+        "after": 0,
+        "wins": 0,
+        "losses": 2,
+        "both_pass": 0,
+        "both_fail": 2,
+        "fixed": [],
+        "broken": [
+          "condition",
+          "write"
+        ],
+        "mcnemar_exact_p": 0.5
+      }
+    },
+    {
+      "from": "baseline",
+      "to": "run2",
+      "replay": {
+        "total": 32,
+        "before": 12,
+        "after": 7,
+        "wins": 2,
+        "losses": 7,
+        "both_pass": 5,
+        "both_fail": 18,
+        "fixed": [
+          "reading-10",
+          "reading-26"
+        ],
+        "broken": [
+          "reading-06",
+          "reading-08",
+          "reading-11",
+          "reading-16",
+          "reading-20",
+          "reading-25",
+          "reading-27"
+        ],
+        "mcnemar_exact_p": 0.1796875
+      },
+      "contrast": {
+        "total": 8,
+        "before": 6,
+        "after": 2,
+        "wins": 0,
+        "losses": 4,
+        "both_pass": 2,
+        "both_fail": 2,
+        "fixed": [],
+        "broken": [
+          "contrast-01",
+          "contrast-05",
+          "contrast-06",
+          "contrast-07"
+        ]
+      },
+      "paired": {
+        "total": 4,
+        "before": 2,
+        "after": 1,
+        "wins": 0,
+        "losses": 1,
+        "both_pass": 1,
+        "both_fail": 2,
+        "fixed": [],
+        "broken": [
+          "write"
+        ],
+        "mcnemar_exact_p": 1
+      }
+    },
+    {
+      "from": "baseline",
+      "to": "run3",
+      "replay": {
+        "total": 32,
+        "before": 12,
+        "after": 13,
+        "wins": 5,
+        "losses": 4,
+        "both_pass": 8,
+        "both_fail": 15,
+        "fixed": [
+          "reading-10",
+          "reading-18",
+          "reading-23",
+          "reading-24",
+          "reading-26"
+        ],
+        "broken": [
+          "reading-06",
+          "reading-08",
+          "reading-11",
+          "reading-16"
+        ],
+        "mcnemar_exact_p": 1
+      },
+      "contrast": {
+        "total": 8,
+        "before": 6,
+        "after": 2,
+        "wins": 0,
+        "losses": 4,
+        "both_pass": 2,
+        "both_fail": 2,
+        "fixed": [],
+        "broken": [
+          "contrast-03",
+          "contrast-05",
+          "contrast-06",
+          "contrast-07"
+        ]
+      },
+      "paired": {
+        "total": 4,
+        "before": 2,
+        "after": 0,
+        "wins": 0,
+        "losses": 2,
+        "both_pass": 0,
+        "both_fail": 2,
+        "fixed": [],
+        "broken": [
+          "condition",
+          "write"
+        ],
+        "mcnemar_exact_p": 0.5
+      }
+    },
+    {
+      "from": "run1",
+      "to": "run2",
+      "replay": {
+        "total": 32,
+        "before": 7,
+        "after": 7,
+        "wins": 0,
+        "losses": 0,
+        "both_pass": 7,
+        "both_fail": 25,
+        "fixed": [],
+        "broken": [],
+        "mcnemar_exact_p": 1
+      },
+      "contrast": {
+        "total": 8,
+        "before": 0,
+        "after": 2,
+        "wins": 2,
+        "losses": 0,
+        "both_pass": 0,
+        "both_fail": 6,
+        "fixed": [
+          "contrast-03",
+          "contrast-04"
+        ],
+        "broken": []
+      },
+      "paired": {
+        "total": 4,
+        "before": 0,
+        "after": 1,
+        "wins": 1,
+        "losses": 0,
+        "both_pass": 0,
+        "both_fail": 3,
+        "fixed": [
+          "condition"
+        ],
+        "broken": [],
+        "mcnemar_exact_p": 1
+      }
+    },
+    {
+      "from": "run1",
+      "to": "run3",
+      "replay": {
+        "total": 32,
+        "before": 7,
+        "after": 13,
+        "wins": 6,
+        "losses": 0,
+        "both_pass": 7,
+        "both_fail": 19,
+        "fixed": [
+          "reading-18",
+          "reading-20",
+          "reading-23",
+          "reading-24",
+          "reading-25",
+          "reading-27"
+        ],
+        "broken": [],
+        "mcnemar_exact_p": 0.03125
+      },
+      "contrast": {
+        "total": 8,
+        "before": 0,
+        "after": 2,
+        "wins": 2,
+        "losses": 0,
+        "both_pass": 0,
+        "both_fail": 6,
+        "fixed": [
+          "contrast-01",
+          "contrast-04"
+        ],
+        "broken": []
+      },
+      "paired": {
+        "total": 4,
+        "before": 0,
+        "after": 0,
+        "wins": 0,
+        "losses": 0,
+        "both_pass": 0,
+        "both_fail": 4,
+        "fixed": [],
+        "broken": [],
+        "mcnemar_exact_p": 1
+      }
+    },
+    {
+      "from": "run2",
+      "to": "run3",
+      "replay": {
+        "total": 32,
+        "before": 7,
+        "after": 13,
+        "wins": 6,
+        "losses": 0,
+        "both_pass": 7,
+        "both_fail": 19,
+        "fixed": [
+          "reading-18",
+          "reading-20",
+          "reading-23",
+          "reading-24",
+          "reading-25",
+          "reading-27"
+        ],
+        "broken": [],
+        "mcnemar_exact_p": 0.03125
+      },
+      "contrast": {
+        "total": 8,
+        "before": 2,
+        "after": 2,
+        "wins": 1,
+        "losses": 1,
+        "both_pass": 1,
+        "both_fail": 5,
+        "fixed": [
+          "contrast-01"
+        ],
+        "broken": [
+          "contrast-03"
+        ]
+      },
+      "paired": {
+        "total": 4,
+        "before": 1,
+        "after": 0,
+        "wins": 0,
+        "losses": 1,
+        "both_pass": 0,
+        "both_fail": 3,
+        "fixed": [],
+        "broken": [
+          "condition"
+        ],
+        "mcnemar_exact_p": 1
+      }
+    }
+  ]
+}

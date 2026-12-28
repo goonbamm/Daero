@@ -1,0 +1,21 @@
+{"step": 1, "rows_seen": 64, "loss": 7.565418720245361, "seconds": 0.395}
+{"step": 250, "rows_seen": 16000, "loss": 0.6838001608848572, "seconds": 12.435}
+{"step": 500, "rows_seen": 32000, "loss": 0.21143299341201782, "seconds": 24.809}
+{"step": 750, "rows_seen": 48000, "loss": 0.11662936955690384, "seconds": 36.809}
+{"step": 1000, "rows_seen": 64000, "loss": 0.08781303465366364, "seconds": 49.551}
+{"step": 1250, "rows_seen": 80000, "loss": 0.05885855108499527, "seconds": 70.823}
+{"step": 1500, "rows_seen": 96000, "loss": 0.05206264927983284, "seconds": 92.971}
+{"step": 1750, "rows_seen": 112000, "loss": 0.024552050977945328, "seconds": 115.886}
+{"step": 2000, "rows_seen": 128000, "loss": 0.03655485063791275, "seconds": 137.825}
+{"step": 2250, "rows_seen": 144000, "loss": 0.037751663476228714, "seconds": 163.018}
+{"step": 2500, "rows_seen": 160000, "loss": 0.012578986585140228, "seconds": 187.909}
+{"step": 2750, "rows_seen": 176000, "loss": 0.016674432903528214, "seconds": 213.051}
+{"step": 3000, "rows_seen": 192000, "loss": 0.01816246658563614, "seconds": 248.248}
+{"step": 3250, "rows_seen": 208000, "loss": 0.013706309720873833, "seconds": 266.272}
+{"step": 3500, "rows_seen": 224000, "loss": 0.0030261643696576357, "seconds": 283.109}
+{"step": 3750, "rows_seen": 240000, "loss": 0.004555688239634037, "seconds": 295.406}
+{"step": 4000, "rows_seen": 256000, "loss": 0.02086988277733326, "seconds": 310.542}
+{"step": 4250, "rows_seen": 272000, "loss": 0.03684806078672409, "seconds": 333.741}
+{"step": 4500, "rows_seen": 288000, "loss": 0.022998463362455368, "seconds": 355.318}
+{"step": 4688, "rows_seen": 300000, "loss": 0.012283102609217167, "seconds": 371.045}
+{"mode": "train", "device": "cpu", "gpu": null, "size": "228k", "width": 32, "heads": 2, "parameters": 228428, "seed": 404, "torch": "2.8.0+cpu", "cuda": null, "steps": 4688, "batch_size": 64, "rows": 300000, "files": {"train": "88eb153fb02d064fb18d9c845bb619c72db76d48e50c61d94f30f96f192ac0ba", "valid": "6c4cd5384bab45f573645875b551582cbf16d190564f500867bf0df0b92bd6fd"}, "validation": {"rows": 4096, "loss": 0.01055428571999073, "exact": 3863, "exact_rate": 0.943115234375, "per_head_exact": {"op": 3961, "scope": 4055, "unit": 4022, "start": 4096, "end": 4096, "arg1": 4090, "arg2": 4096, "arg3": 4096}}, "first_update": {"loss": 7.565418720245361, "gradient_norm": 2.1683008670806885, "max_abs_delta": 0.0001602768898010254}, "train_seconds": 371.0449679969897, "rows_seen": 300000, "mean_loss": 0.242478046875, "checkpoint_sha256": "8b96584c7542b6b1e6dd11b9b6ed356270fc69d4d2254114315e61bfde4bd7ec", "peak_cuda_bytes": 0, "elapsed_seconds": 375.9807452009991}
