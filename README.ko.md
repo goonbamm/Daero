@@ -1,12 +1,10 @@
 # Daero
 
-[다른 환경에서 이어가기 · 데이터와 GPU 실험 계획](research/flow/NEXT.ko.md)
-
-[**Flow 실험** · 228,428개 파라미터, 블라인드 결과와 오프라인 데모](research/flow/README.md) · [Wiring](research/wiring/README.md) · [분해 모델](research/decomposition/README.md) · [이전 Transformer](research/transformer/README.md#한국어) · [GRU](research/tiny/README.md#한국어)
-
 **하고 싶은 일을 말하거나 쓰면, 브라우저에서 바로 조작할 수 있는 작은 앱이 만들어집니다.**
 
 [**데모 열기 ↗**](https://goonbamm.github.io/Daero/) · [생성 과정 보기](https://goonbamm.github.io/Daero/#process) · [음성 예시](https://goonbamm.github.io/Daero/#listen) · [오프라인 ZIP](demo/Daero.zip?raw=true) · [SDK](docs/sdk.md) · [English](README.md)
+
+[**오픈소스 비교 48문항**](#다른-오픈소스와의-비교) · [직접 조작하는 비교표](demo/Daero-calculator-benchmark.zip?raw=true) · [모델 학습](research/scale/README.md)
 
 [![Daero에서 90일 안에 자전거 살 돈 45만 원을 모으겠다고 입력한 뒤 9만 원을 저축한 화면. 남은 금액은 36만 원이고 달성률은 20%입니다.](docs/media/daero.png)](https://goonbamm.github.io/Daero/)
 
@@ -128,6 +126,35 @@ Daero는 기록장, 계산기, 목표 추적기 같은 작은 앱을 연구하�
 
 ### 다른 오픈소스와의 비교
 
+한국어로 계산 앱을 요청했을 때 **30초 안에 값을 바꿔 올바른 결과를 볼 수 있는가**를 비교했습니다. 독립 출제한 48개 요청을 로컬 Qwen3-4B-Instruct-2507 Q4_K_M에 형식마다 한 번씩 제시했습니다. 두 입력과 한 결과를 지시하고 이름과 수식은 모델이 정했습니다. 준비된 CPU 두 스레드를 썼고 기본 브라우저 설계기는 껐습니다.
+
+입력 순서와 이름, 초기값, 여러 차례의 수정과 결과 유지까지 통과해야 첫 조작 시간을 인정했습니다. 생성 시간은 오답도 포함합니다.
+
+| 출력 형식 | 10초 내 | 30초 내 | 60초 내 | 최종 통과 | 생성 p50 | 생성 p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Daero program | 0/48 | 41/48 | 42/48 | 42/48 | 17.15초 | 22.82초 |
+| OpenUI Lang | 0/48 | 40/48 | 40/48 | 40/48 | 19.76초 | 26.21초 |
+| json-render | 0/48 | 0/48 | 26/48 | 26/48 | 43.52초 | 57.91초 |
+| A2UI · Lit | 0/48 | 0/48 | 20/48 | 28/48 | 59.34초 | 83.24초 |
+| Daero outline | 7/48 | 37/48 | 37/48 | 37/48 | 11.98초 | 16.28초 |
+
+이번 조건에서 **Daero program은 json-render와 A2UI Lit을 상대로 사전 기준을 충족**했습니다. OpenUI Lang과의 차이는 한 건으로 판단을 보류했습니다. outline은 보조 비교입니다. 결과는 이 계산 과제와 실행기 연결 방식에 한정됩니다.
+
+**명칭에 쓴 기호가 결과를 바꿨습니다.** 고정 검사기가 거절한 OpenUI 원문 4개도 표시 명칭에 단위 기호와 물음표를 허용하자 전부 통과했습니다. [이 사후 검사](research/comparison/six/README.md#문법-검사에-따른-차이)에서 최종 통과는 **OpenUI 44/48, Daero program 42/48**입니다. 원래 거절된 답에는 조작 시간 기록이 없어 30초 통과 수는 다시 매기지 않았습니다.
+
+Qwen 없이 공개 Flow와 한국어 표현을 보강한 Flow 228K를 직접 사용했을 때는 각각 **0/48**이 통과했습니다. 1초 안에 성공한 방식은 없었습니다.
+
+[세 입력 계산기 24개](research/comparison/transfer/README.md)에서는 이름을 한 번만 쓰는 compact 형식이 program보다 생성 시간 중앙값을 22.06초에서 13.60초로 줄였습니다. 대신 최종 통과가 17개에서 12개로 줄어 기본 형식은 유지했습니다.
+
+[전체 결과와 실패 사례](research/comparison/six/README.md) · [측정 방법](research/comparison/six/PROTOCOL.ko.md) · [원문과 재채점](research/results/comparison/six) · [재현 명령](research/comparison/six/REPRODUCE.md)
+
+저장소 루트에서 `python3 research/verify_benchmarks.py --only comparison`을 실행하면 공개한 원문과 표, 오프라인 비교 도구의 데이터를 대조합니다. Python 3.12와 Node 24가 있으면 모델을 내려받을 필요가 없습니다.
+
+<details>
+<summary>이전 5문항 실험 보기</summary>
+
+이전 표의 ‘전체 문법’은 Daero program, ‘한 줄 명세’는 Daero outline입니다.
+
 로컬 **Qwen3-4B-Instruct-2507 (Q4_K_M)** 모델에 같은 한국어 계산 요청 5개를 주고 5가지 형식으로 생성한 결과 25개를 각 프로젝트의 실행 환경에서 조작했습니다. 이 실험에서는 브라우저 설계기를 껐습니다. 시간 열은 **모델이 출력을 생성하는 데 걸린 시간**입니다.
 
 | 출력 형식 | 순서 고정 | 라벨 기준 | 초기값·단독 변경도 통과 | 첫 출력 중앙값 | 완료 중앙값 | 토큰 중앙값 |
@@ -139,6 +166,14 @@ Daero는 기록장, 계산기, 목표 추적기 같은 작은 앱을 연구하�
 | A2UI · Lit | 3/5 | 4/5 | 4/5 | 4.21초 | 92.31초 | 166 |
 
 입력 순서를 지켰는지, 순서가 달라도 이름대로 입력하면 맞는지, 초기값과 한 칸씩 바꾼 결과도 맞는지 따로 확인했습니다. 컴퓨터 한 대에서 실행한 소규모 비교입니다. [실험 설계와 원문](research/comparison/FIVE.md) · [화면 표시와 조작 시간](docs/comparison.md) · [전체 실험 안내](docs/research-guide.ko.md)
+
+</details>
+
+### 전용 모델 연구
+
+[**Flow 실험** · 228,428개 파라미터, 블라인드 결과와 오프라인 데모](research/flow/README.md) · [Wiring](research/wiring/README.md) · [분해 모델](research/decomposition/README.md) · [이전 Transformer](research/transformer/README.md#한국어) · [GRU](research/tiny/README.md#한국어)
+
+[30만 행 데이터와 CPU 실험](research/scale/README.md) · [Kaggle GPU 검증](research/scale/gpu/README.md) · [다른 환경에서 이어가기 · 데이터와 GPU 실험 계획](research/flow/NEXT.ko.md)
 
 ## 기여하기
 

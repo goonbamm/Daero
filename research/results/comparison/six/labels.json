@@ -1,0 +1,238 @@
+{
+  "source": "04df73e8709766e912a64fc2b0cc743189d3ce2e1ec905dcc68be07e125406b5",
+  "bundle": "2ebe25fcb65174117b096bb2eb2bff10e568b229a4f94c17dda24f21b085edbb",
+  "bounds": {
+    "genlet": {
+      "minDoneMs": 10796.669,
+      "generationBy30": 47,
+      "passedBy30": 41,
+      "final": 42,
+      "gates": 0,
+      "gatesGeneratedBy30": 0,
+      "ceilingBy30IfOnlyGateChanges": 41,
+      "ceilingFinalIfOnlyGateChanges": 42
+    },
+    "openui": {
+      "minDoneMs": 14907.254,
+      "generationBy30": 48,
+      "passedBy30": 40,
+      "final": 40,
+      "gates": 4,
+      "gatesGeneratedBy30": 4,
+      "ceilingBy30IfOnlyGateChanges": 44,
+      "ceilingFinalIfOnlyGateChanges": 44
+    },
+    "jsonRender": {
+      "minDoneMs": 34772.946,
+      "generationBy30": 0,
+      "passedBy30": 0,
+      "final": 26,
+      "gates": 13,
+      "gatesGeneratedBy30": 0,
+      "ceilingBy30IfOnlyGateChanges": 0,
+      "ceilingFinalIfOnlyGateChanges": 39
+    },
+    "a2ui": {
+      "minDoneMs": 47495.047,
+      "generationBy30": 0,
+      "passedBy30": 0,
+      "final": 28,
+      "gates": 8,
+      "gatesGeneratedBy30": 0,
+      "ceilingBy30IfOnlyGateChanges": 0,
+      "ceilingFinalIfOnlyGateChanges": 36
+    },
+    "outline": {
+      "minDoneMs": 7561.294,
+      "generationBy30": 48,
+      "passedBy30": 37,
+      "final": 37,
+      "gates": 2,
+      "gatesGeneratedBy30": 2,
+      "ceilingBy30IfOnlyGateChanges": 39,
+      "ceilingFinalIfOnlyGateChanges": 39
+    }
+  },
+  "openui": {
+    "total": 48,
+    "newlyAdmitted": 4,
+    "additionalPasses": [
+      "B15",
+      "A12",
+      "B17",
+      "A23"
+    ],
+    "finalWithQuotedLabels": 44,
+    "timedPassesMeasuredForNewAdmissions": false,
+    "observations": [
+      {
+        "id": "B15",
+        "sha256": "a9fb84931109e0559a0ad00b0e2c574809d39e1fad84e907cfd7c470ae422454",
+        "doneMs": 20843.175,
+        "row": {
+          "labels": [
+            "채취한 암석의 질량(g)",
+            "부피(cm³)",
+            "밀도(g/cm³)"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 1,
+          "first": [
+            9,
+            9
+          ],
+          "readings": [
+            2.25,
+            1.3333333333333333,
+            2.4,
+            2.25
+          ],
+          "retained": 2.25,
+          "singles": [
+            1.5,
+            2.4
+          ]
+        },
+        "score": {
+          "ordered": true,
+          "semantic": true,
+          "initial": true,
+          "stable": true,
+          "numeric": true,
+          "passed": true,
+          "byLabel": true,
+          "reason": "pass"
+        }
+      },
+      {
+        "id": "A12",
+        "sha256": "eca934290e5600905e048524bfef2e239537f47ce31c60fbcd3fb369693a2854",
+        "doneMs": 18103.249,
+        "row": {
+          "labels": [
+            "폭($m)$",
+            "길이($m)$",
+            "넓이(㎡)"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 1,
+          "first": [
+            9,
+            9
+          ],
+          "readings": [
+            36,
+            108,
+            60,
+            144
+          ],
+          "retained": 144,
+          "singles": [
+            96,
+            60
+          ]
+        },
+        "score": {
+          "ordered": true,
+          "semantic": true,
+          "initial": true,
+          "stable": true,
+          "numeric": true,
+          "passed": true,
+          "byLabel": true,
+          "reason": "pass"
+        }
+      },
+      {
+        "id": "B17",
+        "sha256": "f727211e1ddf5f83b58c5af500ab2d9b59499db59d63cc79e8c4a620459a70ce",
+        "doneMs": 23685.791,
+        "row": {
+          "labels": [
+            "왼쪽 끝 두께 (μm)",
+            "오른쪽 끝 두께 (μm)",
+            "평균 두께 (μm)"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 1,
+          "first": [
+            5,
+            5
+          ],
+          "readings": [
+            6.5,
+            10.5,
+            8.5,
+            13
+          ],
+          "retained": 13,
+          "singles": [
+            10,
+            8.5
+          ]
+        },
+        "score": {
+          "ordered": true,
+          "semantic": true,
+          "initial": true,
+          "stable": true,
+          "numeric": true,
+          "passed": true,
+          "byLabel": true,
+          "reason": "pass"
+        }
+      },
+      {
+        "id": "A23",
+        "sha256": "960009fd39efa8c6064bd7cfc96121339eb37b28856179116529343e6b98be55",
+        "doneMs": 19807.161,
+        "row": {
+          "labels": [
+            "한 덩이의 무게($kg)",
+            "덩이 수",
+            "한 반에 몇 kg?"
+          ],
+          "initial": [
+            1,
+            1
+          ],
+          "initialResult": 2,
+          "first": [
+            4.666666666666667,
+            4.666666666666667
+          ],
+          "readings": [
+            13.666666666666666,
+            37.666666666666664,
+            21.666666666666668,
+            49.666666666666664
+          ],
+          "retained": 49.666666666666664,
+          "singles": [
+            33.666666666666664,
+            21.666666666666668
+          ]
+        },
+        "score": {
+          "ordered": true,
+          "semantic": true,
+          "initial": true,
+          "stable": true,
+          "numeric": true,
+          "passed": true,
+          "byLabel": true,
+          "reason": "pass"
+        }
+      }
+    ]
+  }
+}

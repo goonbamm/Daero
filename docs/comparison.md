@@ -1,10 +1,18 @@
 # 오픈소스 비교와 성능 측정
 
-[한국어 소개](../README.ko.md) · [오프라인 비교표](../demo/Daero-compare.zip?raw=true) · [실행 명령과 방법](../research/comparison/README.md) · [원본 기록](../research/results/comparison)
+[한국어 소개](../README.ko.md) · [48문항 비교 도구](../demo/Daero-calculator-benchmark.zip?raw=true) · [이전 실험 비교표](../demo/Daero-compare.zip?raw=true) · [실행 명령과 방법](../research/comparison/README.md) · [원본 기록](../research/results/comparison)
 
 **우리가 궁금한 것은 “하고 싶은 일을 말했을 때 언제 제대로 쓸 수 있는가”입니다.** 첫 글자나 첫 화면만으로는 답하기 어렵습니다. 사람 대신 브라우저가 실제로 값을 바꾸고 버튼을 누른 다음, 결과가 맞고 계속 남아 있는지 확인합니다.
 
-**이번 결과에서 먼저 개선할 부분은 모델이 답을 만드는 시간입니다.** 네 구현 모두 완성된 명세가 있을 때 기본 시험 576회 전부에서 첫 조작 결과가 250ms 안에 확인됐습니다. 반면 이 CPU에서 모델을 거치면 첫 텍스트 조각이 나올 때까지도 형식별 중앙값이 2초를 넘었습니다. 두 실험의 과제가 달라 시간을 더해 음성 성능을 추산할 수는 없습니다.
+## 새 계산 요청 48개에서 처음 조작할 때까지
+
+**30초 안에 모든 조건을 만족한 앱**은 Daero program 41개, OpenUI Lang 40개, json-render와 A2UI Lit이 각각 0개였습니다. 같은 CPU의 Qwen3-4B 한 개로 형식마다 한 번씩 생성했습니다. 끝까지 기다리면 각각 42개, 40개, 26개, 28개가 통과했습니다. OpenUI와 차이가 작아 우위 판정을 보류했습니다. 명칭 안의 일부 기호 때문에 거절된 OpenUI 원문 4개는 추가 검사에서 모두 통과했습니다. 따라서 이 조건에서 최종 통과는 OpenUI 44개, Daero 42개입니다. 4건의 원래 조작 시간은 알 수 없습니다. 네 형식 모두 1초 내 성공은 없었습니다.
+
+[전체 표](../research/comparison/six/TABLES.md) · [판정과 반례](../research/comparison/six/README.md) · [재현 명령](../research/comparison/six/REPRODUCE.md) · [세 입력 후속 연구](../research/comparison/transfer/README.md)
+
+## 이전 실험이 측정한 것
+
+네 구현 모두 완성된 명세가 있을 때 기본 시험 576회 전부에서 첫 조작 결과가 250ms 안에 확인됐습니다. 반면 이 CPU에서 모델을 거치면 첫 텍스트 조각이 나올 때까지도 형식별 중앙값이 2초를 넘었습니다. 두 실험의 과제가 달라 시간을 더해 음성 성능을 추산할 수는 없습니다.
 
 > **실험 조건을 구분해 주세요.** 네 형식 비교표는 Daero v0.5.3에서 측정한 결과입니다. [v0.6 계산 실험](../research/sprint/README.md)은 이전 세대의 한국어 음성 인식과 계산을 검사합니다. [v0.7 음성 실험](../research/purpose/RESULTS.md)은 계산, 기록, 일정, 관리, 비교, 의사결정을 포함하며 같은 녹음에서 v0.6과 비교합니다. [문항별 결과](../demo/Daero-purpose.zip?raw=true)에서 수정 전후의 전사와 조작을 확인할 수 있습니다. 외부 구현은 이 음성 조건에서 측정하지 않았습니다.
 

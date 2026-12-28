@@ -155,6 +155,12 @@ Daero infers a text field for the cafe, a numeric field for each wait, an action
 
 ## Open-source comparison
 
+**[48 new requests](../research/comparison/six/README.md#english).** In a warm CPU test, Daero program passed 41/48 by 30 seconds, OpenUI Lang 40/48, json-render and A2UI Lit each 0/48. The clock includes generating the answer and verifying a first edit. Later checks must pass too. [Explore the raw replies offline](../demo/Daero-calculator-benchmark.zip?raw=true) or [reproduce the experiment](../research/comparison/six/REPRODUCE.md).
+
+The character filter excluded four OpenUI answers that passed unchanged in a separate [label check](../research/comparison/six/README.md#문법-검사에-따른-차이). That brings OpenUI to **44 final passes** against Daero's **42**. Those four answers lack original edit times.
+
+### Earlier five-prompt pilot
+
 One Qwen3 4B model generated five Korean calculators in each format, rotating the order. We requested two numeric inputs and one output. The model inferred the fields and calculation. We disabled the browser planner and exercised all 25 raw responses in their respective browser runtimes. **These times measure model generation only.**
 
 | Format | Ordered | By label | Also initial + single edits | Median first chunk | Median completion | Median tokens |

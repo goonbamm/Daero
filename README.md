@@ -1,12 +1,10 @@
 # Daero
 
-[Continue the research · data and GPU experiments (Korean)](research/flow/NEXT.ko.md)
-
-[**Flow research** · 228,428 parameters, blind results and offline demo](research/flow/README.md#english) · [Wiring](research/wiring/README.md#english) · [Graph](research/decomposition/README.md#english) · [Transformer](research/transformer/README.md) · [GRU](research/tiny/README.md)
-
 **Describe a goal by voice or text. Daero builds a small, interactive app in your browser as the words come in.**
 
 [**Try Daero ↗**](https://goonbamm.github.io/Daero/) · [Inspect a generated app](https://goonbamm.github.io/Daero/#process) · [Speech replay](https://goonbamm.github.io/Daero/#listen) · [Offline ZIP](demo/Daero.zip?raw=true) · [SDK](docs/sdk.md) · [한국어](README.ko.md)
+
+[**48-prompt benchmark**](#open-source-comparison) · [Interactive report](demo/Daero-calculator-benchmark.zip?raw=true) · [Model training](research/scale/README.md)
 
 [![Daero turns a 90-day bike savings goal into a tracker. A deposit of ₩90,000 brings progress to 20% and leaves ₩360,000 to save.](docs/media/daero.png)](https://goonbamm.github.io/Daero/)
 
@@ -128,6 +126,33 @@ A [separate speech experiment](research/conversation/RESULTS.md) tested whether 
 
 ### Open-source comparison
 
+**Can you change a value and get the right answer within 30 seconds?** Two independent AI authors wrote 48 new Korean calculator requests. A warm local Qwen3-4B-Instruct-2507 Q4_K_M ran once per format per request on two CPU threads, with the browser planner disabled. We specified two inputs and one result. The model chose the field names and arithmetic.
+
+A first edit counted only if the app also passed the label, input order, initial value, later edit and retention checks. Generation times include failed attempts.
+
+| Format | By 10 s | By 30 s | By 60 s | Final passes | Generation p50 | Generation p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Daero program | 0/48 | 41/48 | 42/48 | 42/48 | 17.15 s | 22.82 s |
+| OpenUI Lang | 0/48 | 40/48 | 40/48 | 40/48 | 19.76 s | 26.21 s |
+| json-render | 0/48 | 0/48 | 26/48 | 26/48 | 43.52 s | 57.91 s |
+| A2UI · Lit | 0/48 | 0/48 | 20/48 | 28/48 | 59.34 s | 83.24 s |
+| Daero outline | 7/48 | 37/48 | 37/48 | 37/48 | 11.98 s | 16.28 s |
+
+**Daero program met the prespecified criteria against json-render and A2UI Lit** on this task. The one-case lead over OpenUI Lang was inconclusive. Daero outline was secondary. These findings apply to the tested calculator prompts and integrations.
+
+**The label filter matters.** All four rejected OpenUI replies passed unchanged when unit symbols and question marks were allowed in display labels. This [post hoc replay](research/comparison/six/README.md#문법-검사에-따른-차이) gives **44/48 final passes for OpenUI and 42/48 for Daero program**. Those four replies lack original edit times, so the 30-second counts stay as recorded.
+
+The published and wording-tuned 228K Flow predictors each passed **0/48** directly without Qwen. No setup produced a passing calculator within one second.
+
+On [24 new three-input tasks](research/comparison/transfer/README.md#english), naming fields only once cut median generation from 22.06 s for program to 13.60 s for compact. Final passes fell from 17 to 12, so the default format is unchanged.
+
+[Findings and limitations](research/comparison/six/README.md#english) · [Full results](research/comparison/six/TABLES.md) · [Raw replies and browser replays](research/results/comparison/six) · [Reproduce](research/comparison/six/REPRODUCE.md)
+
+Run `python3 research/verify_benchmarks.py --only comparison` at the repository root to check the published tables and the data in the offline viewer. This needs Python 3.12 and Node 24. No model download is required.
+
+<details>
+<summary>Show the original five-prompt pilot</summary>
+
 With the browser planner disabled, a local **Qwen3-4B-Instruct-2507 (Q4_K_M)** generated five output formats for the same five Korean calculator prompts. We exercised each of the 25 outputs in its own runtime. The timing columns measure **model generation**.
 
 | Format | Ordered | By label | Also initial + single edits | Median first chunk | Median completion | Median tokens |
@@ -139,6 +164,14 @@ With the browser planner disabled, a local **Qwen3-4B-Instruct-2507 (Q4_K_M)** g
 | A2UI · Lit | 3/5 | 4/5 | 4/5 | 4.21 s | 92.31 s | 166 |
 
 The checks cover requested input order, matching fields by label, and behavior at default values and after individual edits. This is a small, single-machine study. [Protocol and raw outputs](research/comparison/FIVE.md) · [Render and interaction timings](docs/comparison.md) · [All experiments](docs/research-guide.md)
+
+</details>
+
+### Task-specific model research
+
+[**Flow research** · 228,428 parameters, blind results and offline demo](research/flow/README.md#english) · [Wiring](research/wiring/README.md#english) · [Graph](research/decomposition/README.md#english) · [Transformer](research/transformer/README.md) · [GRU](research/tiny/README.md)
+
+[300K training data and CPU experiments](research/scale/README.md) · [Kaggle GPU checks](research/scale/gpu/README.md) · [Continue the research · data and GPU experiments (Korean)](research/flow/NEXT.ko.md)
 
 ## Contributing
 

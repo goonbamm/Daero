@@ -1,0 +1,144 @@
+{
+  "source": "555359a10c5ed0272cf36804174aeafa160ae78dabf4540849226969cec03f85",
+  "bundle": "e825f4e4b0cb1b6a98cfa95f19b48fe51d6d0ac6918fef3befaf9bb52f923339",
+  "bounds": {
+    "genlet": {
+      "minDoneMs": 17060.358,
+      "generationBy30": 22,
+      "passedBy30": 15,
+      "final": 17,
+      "gates": 0,
+      "gatesGeneratedBy30": 0,
+      "ceilingBy30IfOnlyGateChanges": 15,
+      "ceilingFinalIfOnlyGateChanges": 17
+    },
+    "openui": {
+      "minDoneMs": 20150.633,
+      "generationBy30": 20,
+      "passedBy30": 11,
+      "final": 13,
+      "gates": 2,
+      "gatesGeneratedBy30": 2,
+      "ceilingBy30IfOnlyGateChanges": 13,
+      "ceilingFinalIfOnlyGateChanges": 15
+    },
+    "outline": {
+      "minDoneMs": 11792.905,
+      "generationBy30": 23,
+      "passedBy30": 11,
+      "final": 11,
+      "gates": 6,
+      "gatesGeneratedBy30": 5,
+      "ceilingBy30IfOnlyGateChanges": 16,
+      "ceilingFinalIfOnlyGateChanges": 17
+    },
+    "compact": {
+      "minDoneMs": 8757.554,
+      "generationBy30": 24,
+      "passedBy30": 12,
+      "final": 12,
+      "gates": 2,
+      "gatesGeneratedBy30": 2,
+      "ceilingBy30IfOnlyGateChanges": 14,
+      "ceilingFinalIfOnlyGateChanges": 14
+    }
+  },
+  "openui": {
+    "total": 24,
+    "newlyAdmitted": 2,
+    "additionalPasses": [
+      "D05",
+      "D10"
+    ],
+    "finalWithQuotedLabels": 15,
+    "timedPassesMeasuredForNewAdmissions": false,
+    "observations": [
+      {
+        "id": "D05",
+        "sha256": "b04544feda99d883e3d42d2557224440708dff7a4fa3f8a777d6ad449bfa64b1",
+        "doneMs": 25408.943,
+        "row": {
+          "labels": [
+            "초기 속도(km/h)",
+            "경과 시간(초)",
+            "최종 속도(km/h)",
+            "평균 가속도(m/s²)"
+          ],
+          "initial": [
+            1,
+            1,
+            1
+          ],
+          "initialResult": 0,
+          "first": [
+            -2.2222222222222223,
+            -2.2222222222222223
+          ],
+          "readings": [
+            -0.4861111111111111,
+            -0.2777777777777778,
+            -0.5555555555555556,
+            -0.5208333333333334
+          ],
+          "retained": -0.5208333333333334,
+          "singles": [
+            -0.3125,
+            -0.5,
+            -0.5555555555555556
+          ]
+        },
+        "score": {
+          "semantic": true,
+          "initial": true,
+          "stable": true,
+          "numeric": true,
+          "reason": "pass",
+          "passed": true
+        }
+      },
+      {
+        "id": "D10",
+        "sha256": "62b711dc8294d40f8eddf5553bf334a022178b90c7ed2c23d56a931f4e2001c7",
+        "doneMs": 28246.669,
+        "row": {
+          "labels": [
+            "가로 길이(m)",
+            "세로 길이(m)",
+            "띠 높이(cm)",
+            "한쪽 면적(m²)"
+          ],
+          "initial": [
+            1,
+            1,
+            1
+          ],
+          "initialResult": 0.04,
+          "first": [
+            0.2,
+            0.2
+          ],
+          "readings": [
+            0.52,
+            1.26,
+            0.68,
+            1.56
+          ],
+          "retained": 1.56,
+          "singles": [
+            1.2,
+            1.02,
+            0.68
+          ]
+        },
+        "score": {
+          "semantic": true,
+          "initial": true,
+          "stable": true,
+          "numeric": true,
+          "reason": "pass",
+          "passed": true
+        }
+      }
+    ]
+  }
+}

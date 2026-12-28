@@ -1,12 +1,20 @@
 # Four UI runtimes on the same CPU and browser
 
-[다음 비교 계획](SIX-HOUR.ko.md) · [한국어 비교표](../../docs/comparison.md) · [Offline comparison](../../demo/Daero-compare.zip?raw=true) · [Frozen protocol](PROTOCOL.md) · [Reader changes](scoring-note.md) · [Raw records](../results/comparison)
+[48-goal study](six/README.md#english) · [Interactive report](../../demo/Daero-calculator-benchmark.zip?raw=true) · [한국어 비교표](../../docs/comparison.md) · [Original protocol](PROTOCOL.md) · [Reader changes](scoring-note.md) · [Raw records](../results/comparison)
+
+## Time to a correct first edit
+
+For the [preregistered 48-goal comparison](SIX-HOUR.ko.md), we ran one warm Qwen3-4B on the same two CPU threads for all five formats. An answer counted by 30 seconds only if a working edit was observed by then and all remaining checks passed. Daero program passed 41/48, OpenUI Lang 40/48, json-render 0/48 and A2UI Lit 0/48. Final counts were 42, 40, 26 and 28. OpenUI's one-case difference was inconclusive. The four OpenUI replies rejected by the character filter all passed unchanged when display labels could contain units and punctuation. This raised OpenUI's final count to 44 in a separate replay. No original edit times exist for those replies. See the [separate label analysis](six/README.md#문법-검사에-따른-차이).
+
+[All counts and errors](six/TABLES.md) · [Reproduce](six/REPRODUCE.md) · [Earlier five-prompt pilot](FIVE.md) · [Three-input follow-up](transfer/README.md)
+
+## Earlier measurements
 
 We measured two questions. How long did one local model take to write a two-input calculator in each format, and did the resulting program work? Given a complete hand-written program, when could the browser accept an input and keep the correct result? Separate clocks keep model work, browser overhead and recognition latency identifiable. None of these timings rank the products as a whole.
 
 ## Scope
 
-The tables use the current name, Daero. The [original identifiers](../../docs/daero.md), prompts and scores are unchanged. See the [v0.7 five-format study](FIVE.md) for the follow-up.
+The following tables use the current name, Daero. The [original identifiers](../../docs/daero.md), prompts and scores are unchanged. The original runtime comparison used Daero 0.5.3. The [five-format pilot](FIVE.md) and [48-goal study](six/README.md) used Daero 0.7.0.
 
 | Implementation | Setup for this comparison | Logic supplied by the host |
 | --- | --- | --- |

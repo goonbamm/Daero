@@ -1,5 +1,9 @@
 # When should a generated app appear?
 
+The [48-goal benchmark](comparison/six/README.md#english) measures the first correct edit after a model receives a new Korean calculator request. Compare five formats under one model, inspect failures in an [offline viewer](../demo/Daero-calculator-benchmark.zip?raw=true) or [verify all 336 trials](comparison/six/REPRODUCE.md). A [three-input follow-up](comparison/transfer/README.md) tests a shorter representation. The separate [Flow scaling study](scale/README.md) compares data volume, wording and model size.
+
+Run `python3 research/verify_benchmarks.py` at the root of this research branch with Python 3.12 and Node 24 to check both calculator studies from the local archives. It does not train, download models or use GPU time.
+
 The [first-exposure study](unseen/README.md) compares frozen demo builds on independently authored Korean goals, including behavior after editing, latency and failed attempts.
 
 The [record book study](fields/RESULTS.md) tests whether a question can supply its own fields, filters and calculations without table metadata. The [arithmetic study](math/RESULTS.md) checks editable formulas and a [paired audio experiment](math/EAR-RESULTS.md) measures when they can first be used.

@@ -36,6 +36,10 @@ Each ZIP contains one HTML file. The specialist editors accept new inputs. The c
 | Arithmetic | [Calculator](Daero-math.zip?raw=true) · [Results](Daero-math-results.zip?raw=true) |
 | Spoken goals | [Goal inference](Daero-goals.zip?raw=true) · [Speech timelines](Daero-sprint.zip?raw=true) · [Daily tasks](Daero-purpose.zip?raw=true) |
 | Program generation | [Recorded programs](Daero-study.zip?raw=true) · [Model outputs](Daero-models.zip?raw=true) |
-| Output formats | [Open-source comparison](Daero-compare.zip?raw=true) |
+| Output formats | [48-goal benchmark and calculator editor](Daero-calculator-benchmark.zip?raw=true) · [Earlier runtime comparison](Daero-compare.zip?raw=true) |
+
+The [calculator benchmark](../research/comparison/six/README.md#english) opens in Korean with an English toggle. Switch the time budget, compare two formats on the same question and inspect the exact replies. Try editing a passing Daero app or convert a one-line calculation into four formats. **Save calculator as HTML** exports just the calculator, with inputs set to 1. The archive includes recorded measurements, a local interpreter and the MIT license. It makes no model calls.
+
+[계산 앱 비교 도구](Daero-calculator-benchmark.zip?raw=true)의 압축을 풀고 HTML을 여세요. 시간 제한을 바꾸거나 문항별 원문을 펼칠 수 있습니다. 통과한 Daero 앱에서 직접 값을 바꾸고 **계산기 HTML 저장**을 누르면 해당 앱만 따로 열 수 있습니다. 숫자는 초기값 1부터 시작합니다. **한 줄 계산기**에서 예시 식을 수정해 내 계산기를 만들어도 됩니다.
 
 See [the first-exposure evaluation](../research/unseen/README.md) for newer text trials, including the [fee calculator](../research/unseen/Daero-k19.zip?raw=true) generated from a single request.

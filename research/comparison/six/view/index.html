@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Daero · 계산 앱 비교</title>
+    <!-- style -->
+    <!-- widget -->
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <span aria-hidden="true"><!-- logo --></span>Daero <span id="lab"></span>
+        </div>
+        <nav>
+          <a id="lab-link" href="#compact"></a>
+          <button type="button" id="language" lang="en">English</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div class="eyebrow" id="eyebrow"></div>
+        <h1 id="headline"></h1>
+        <p id="intro"></p>
+      </div>
+      <section aria-labelledby="timing">
+        <div class="heading">
+          <h2 id="timing"></h2>
+          <div id="limits" role="group"></div>
+        </div>
+        <p class="explain" id="timing-rule"></p>
+        <div id="chart" aria-live="polite"></div>
+        <div class="key" id="legend"></div>
+        <p id="pair-gate" class="note" hidden></p>
+        <p class="note" id="speed-note"></p>
+      </section>
+      <section aria-labelledby="pair-title">
+        <div class="heading">
+          <h2 id="pair-title"></h2>
+          <label
+            ><span id="versus"></span>
+            <select id="competitor"></select
+          ></label>
+        </div>
+        <p class="explain" id="pair-rule"></p>
+        <div id="pair-counts"></div>
+        <p id="pair-test" class="note"></p>
+        <div class="case-head">
+          <h3 id="grid-title"></h3>
+          <select id="group"></select>
+        </div>
+        <div id="matrix" role="group"></div>
+        <p id="cell-hint" class="note"></p>
+        <article>
+          <div class="heading">
+            <div class="question-id">
+              <strong id="prompt-id"></strong><span id="question-type"></span>
+            </div>
+            <div id="arrows">
+              <button id="previous" type="button">←</button
+              ><button id="next" type="button">→</button>
+            </div>
+          </div>
+          <h3 id="prompt"></h3>
+          <div id="answer"></div>
+          <div id="try-block">
+            <div class="heading">
+              <label for="try-mode" id="try-title"></label>
+              <select id="try-mode"></select>
+            </div>
+            <p class="note" id="try-caption"></p>
+            <div id="try-host" class="preview"></div>
+            <div class="heading save">
+              <button type="button" id="try-save"></button>
+              <span class="note" id="try-save-note" role="status"></span>
+            </div>
+          </div>
+          <p class="note" id="inspect-note"></p>
+          <div id="inspector"></div>
+        </article>
+      </section>
+      <section aria-labelledby="direct">
+        <h2 id="direct"></h2>
+        <p class="explain" id="small-rule"></p>
+        <div id="small"></div>
+        <p class="note" id="small-note"></p>
+      </section>
+      <section aria-labelledby="compact-title" id="compact" tabindex="-1">
+        <div class="heading">
+          <h2 id="compact-title"></h2>
+          <button id="sample" type="button"></button>
+        </div>
+        <p class="explain" id="compact-note"></p>
+        <div id="followup" hidden>
+          <h3 id="followup-title"></h3>
+          <p class="explain" id="followup-info"></p>
+          <div id="followup-rows"></div>
+          <p id="ports" class="note"></p>
+          <p id="three-gate" class="note" hidden></p>
+          <div class="heading">
+            <label id="example-title" for="compact-case"></label>
+            <select id="compact-case"></select>
+          </div>
+          <p id="example-question"></p>
+          <p class="note" id="example-note" aria-live="polite"></p>
+        </div>
+        <label for="compact-line" id="compact-label"></label>
+        <textarea id="compact-line" rows="2" spellcheck="false" maxlength="500">
+단가|수량|배송비|결제액|a*b+c</textarea
+        >
+        <p id="compact-message" role="status"></p>
+        <div id="compact-host" class="preview"></div>
+        <div class="heading save">
+          <button type="button" id="compact-save"></button>
+          <span class="note" id="compact-save-note" role="status"></span>
+        </div>
+        <div class="heading">
+          <label for="emit" id="emit-label"></label>
+          <select id="emit">
+            <option value="daero">Daero program</option>
+            <option value="openui">OpenUI Lang</option>
+            <option value="jsonRender">json-render</option>
+            <option value="a2ui">A2UI · Lit</option>
+          </select>
+        </div>
+        <pre id="source-code"></pre>
+      </section>
+      <details id="methods" class="panel">
+        <summary id="method-title"></summary>
+        <div id="method-text"></div>
+      </details>
+      <footer>
+        <span>Daero · MIT</span>
+        <a
+          href="https://github.com/goonbamm/Daero/tree/research/scale/research/comparison/six"
+          rel="noreferrer"
+          id="further"
+        ></a>
+      </footer>
+    </main>
+    <!-- data -->
+    <!-- script -->
+  </body>
+</html>
