@@ -42,10 +42,11 @@ const $ = (s) => document.querySelector(s)
 for (const span of document.querySelectorAll('[data-icon]'))
   span.replaceWith(icon(span.dataset.icon))
 const { render, hasEditedDraft } = createRenderer($('#surface'))
-const book = createBook({
+const ordinaryBook = createBook({
   modal,
   close: () => dialog.close(),
   applied(aliases) {
+    book.disableForRecipes?.(aliases.length > 0)
     message(
       aliases.length
         ? '내 레시피를 적용했어요. 등록한 표현 ' + aliases.length + '개를 입력하거나 말해 보세요.'
@@ -55,6 +56,7 @@ const book = createBook({
     input.select()
   },
 })
+const book = typeof withTransformer === 'function' ? withTransformer(ordinaryBook) : ordinaryBook
 // Learn exact, successful standalone model requests only in this tab. Never
 // reuse an edit against a different base. A new explicit model call bypasses
 // this map. A personal recipe takes precedence over a model result.
@@ -388,6 +390,8 @@ function paint(specs, start = performance.now(), measure = true) {
     $('#route').textContent = design.features.includes('quantity:whole')
       ? '묶음 수 계산 · 올림과 버림 확인'
       : '추정한 계산식 · 확인 필요'
+  if (typeof withTransformer === 'function' && design?.features.includes('transformer'))
+    $('#route').textContent = 'Transformer · 결과 확인'
   if (design?.features.includes('tiny-lm')) $('#route').textContent = '실험 모델 · 결과 확인'
   if (design?.features.includes('learned:composition'))
     $('#route').textContent = '기기에서 설계 · 계산 방식 확인'
@@ -474,7 +478,7 @@ function execute(text, specs) {
   early.clear()
   input.value = text
   resize()
-  const next = specs ?? book.planner(text, [])
+  const next = specs ?? ordinaryBook.planner(text, [])
   if (!next) {
     session.cancel()
     draft = true

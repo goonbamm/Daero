@@ -1,13 +1,21 @@
 import { build } from 'esbuild'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 
+const transformer = process.argv.includes('--transformer')
 const file = (name) => new URL('../public/' + name, import.meta.url)
 const read = (name) => readFile(file(name), 'utf8')
 const data = async (name, mime) =>
   'data:' + mime + ';base64,' + (await readFile(file(name))).toString('base64')
 async function bundle(entry, format, define = {}) {
   const result = await build({
-    inject: entry === 'app.js' && process.argv.includes('--tiny') ? ['public/tiny.js'] : [],
+    inject:
+      entry !== 'app.js'
+        ? []
+        : transformer
+          ? ['public/transformer.js']
+          : process.argv.includes('--tiny')
+            ? ['public/tiny.js']
+            : [],
     entryPoints: ['public/' + entry],
     target: 'es2022',
     platform: 'browser',
@@ -22,8 +30,10 @@ async function bundle(entry, format, define = {}) {
 
 const viewer = await bundle('widgets.js', 'esm')
 const experiment = process.argv.includes('--tiny')
+if (transformer && experiment) throw Error('Select one experiment')
 const script = await bundle('app.js', 'iife', {
   GENLET_VIEWER: JSON.stringify(viewer),
+  ...(transformer ? {} : { withTransformer: 'undefined' }),
   ...(experiment ? {} : { TINY_PLANNER: 'undefined' }),
 })
 const logo = await data('logo.svg', 'image/svg+xml')
@@ -52,6 +62,10 @@ if (!html.includes('id="widget-css"') || html.includes('src="./') || !html.inclu
   throw new Error('The static build has unresolved resources')
 }
 await mkdir('dist', { recursive: true })
-const target = experiment ? 'dist/Daero-tiny.html' : 'dist/index.html'
+const target = transformer
+  ? 'dist/Daero-transformer.html'
+  : experiment
+    ? 'dist/Daero-tiny.html'
+    : 'dist/index.html'
 await writeFile(target, html)
 console.log(target, Buffer.byteLength(html), 'bytes')
