@@ -147,6 +147,16 @@ def records():
         local / "view/build.py",
         "--check",
     )
+    editing = SCALE / "editing"
+    run(
+        "State and numeric checks on edited records", PYTHON, editing / "test_report.py"
+    )
+    run(
+        "245 passing apps after deletion, undo, reset and reuse",
+        PYTHON,
+        editing / "report.py",
+        "--check",
+    )
 
 
 if __name__ == "__main__":
