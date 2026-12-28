@@ -130,8 +130,7 @@ function recency(c, keys, Relation) {
   return r.step('note', '일어난 날을 기록하세요. 한 번 이상 기록한 대상만 비교합니다.')
 }
 
-export function attributes(c, Relation) {
-  const { text, raw, has } = c
+function dimensions({ text, raw }) {
   // Do not elide additional constraints, supplied values or a second task.
   if (
     text.length > 200 ||
@@ -142,8 +141,6 @@ export function attributes(c, Relation) {
     return null
   const matches = [...text.matchAll(axis)]
   const keys = matches.flatMap((m) => m.slice(1).filter(Boolean))
-  const order = recency(c, keys, Relation)
-  if (order || !matches.length) return order
   if (
     keys.length > 2 ||
     new Set(keys).size !== keys.length ||
@@ -151,7 +148,113 @@ export function attributes(c, Relation) {
   )
     return null
   const last = matches.at(-1)
-  const clause = text.slice(last.index + last[0].length).trim()
+  const clause = last && text.slice(last.index + last[0].length).trim()
+  return { keys, clause, matches }
+}
+
+const statistic = new Map([
+  ...reduction,
+  ['최솟값', 'min'],
+  ['최댓값', 'max'],
+  ['측정횟수', 'count'],
+  ['기록횟수', 'count'],
+  ['횟수', 'count'],
+  ['건수', 'count'],
+])
+const metric = '(?:' + [...statistic.keys()].join('|') + ')'
+const series = metric + '(?:(?:,|와|과|및|랑|이랑|하고)' + metric + '){1,4}'
+const plural = new RegExp('^(' + atom + ')(?:이|가|의|은|는)?(' + series + ')$')
+const leading = new RegExp('^(' + series + ')(' + atom + ')$')
+const stability = new RegExp(
+  '^(' +
+    atom +
+    ')(?:이|가|의|은|는)?(?:가장|제일|얼마나)?' +
+    '(일정한|일정하|들쭉날쭉|불안정|안정적|고른|균일한|변동폭|기복)'
+)
+const spreadTail =
+  /^(?:이|가|은|는|의|을|를)?(?:가장|제일|더)?(?:작은|작지|큰|심한|심하지|적은|적지|많은|낮은|높은|한지|한|적인|적인지|할까|하지|지)?(?:곳|것|건|쪽|대상|그룹|순서대로|순으로|순|순서)?(?:인지|은|는|을|를|부터|가|이)?(?:어디야|궁금해|알고싶어|보고싶어|보고싶다|찾아줘|찾고싶어|보여줘|알려줘|비교해줘|비교하고싶어|확인하고싶어|정렬해줘)?요?$/
+
+// A noun can be new to the signal model. A complete series of reducers,
+// or a request about a single measurement's variation, supplies its type.
+export function summaries(c, Relation) {
+  if (
+    !/일정한|일정하|들쭉날쭉|안정|고른|균일한|변동폭|기복|최[고저대소댓솟]|횟수|건수|평균|합계|총합|합산/.test(
+      c.raw
+    ) ||
+    c.has('medicine', 'deadline', 'expiry') ||
+    /조건|제한|따로|가중|합쳐|표준|분산|변화율|최근|순위권|중앙값|누적|각각의|나란히놓고|번씩|상위|하위|에서만/.test(
+      c.raw
+    )
+  )
+    return null
+  const group = dimensions(c)
+  if (
+    !group?.clause ||
+    group.matches[0].index !== 0 ||
+    group.matches.some((m, i, all) => i && m.index !== all[i - 1].index + all[i - 1][0].length)
+  )
+    return null
+  const { keys, clause } = group
+  if (
+    /(?:와|과|이?랑|및|하고)\s+(?!(?:싶|최[고저대소댓솟]|평균|합계|총합|합산|횟수|건수|측정\s*횟수|기록\s*횟수))/.test(
+      clause
+    )
+  )
+    return null
+  const raw = clause.replace(/[\s.?!。]/g, '')
+  const spread = raw.match(stability)
+  let name, ops, order
+  if (spread) {
+    name = spread[1]
+    const tail = raw.slice(spread[0].length)
+    if (!spreadTail.test(tail)) return null
+    const low = /^(?:일정|안정적|고른|균일)/.test(spread[2]) || /작|적[은지]|낮/.test(tail)
+    const high = /큰|심|많|높/.test(tail)
+    if (low && high) return null
+    order = low ? 'asc' : 'desc'
+    ops = ['count', 'min', 'max']
+  } else {
+    const body = raw.replace(
+      /(?:을|를|이|가|은|는)?(?:함께|같이|한눈에)?(?:비교해줘|비교하고싶어|알고싶어|보여줘|보고싶어|확인하고싶어|알려줘|궁금해|정리해줘)?요?$/,
+      ''
+    )
+    const end = body.match(plural)
+    const start = body.match(leading)
+    if (Boolean(end) === Boolean(start)) return null
+    name = end?.[1] ?? start[2]
+    ops = (end?.[2] ?? start[1]).split(/,|와|과|및|이?랑|하고/).map((k) => statistic.get(k))
+    if (new Set(ops).size !== ops.length || !ops.every(Boolean)) return null
+  }
+  if (
+    !valid(name) ||
+    keys.includes(name) ||
+    period.test(name) ||
+    (type(name) && type(name) !== '#') ||
+    /이름|제목|관리자|^기록|^측정$|^(?:최대|최소|합계|평균)|(?:과|와|랑|하고|및|횟수|건수)$/.test(
+      name
+    )
+  )
+    return null
+  const r = new Relation(keys.join(' · ') + '별 ' + name + ' 비교')
+  for (const k of keys) r.field(k)
+  r.field(name, '#')
+  r.step('by', ...keys)
+  for (const op of ops) op === 'count' ? r.step('count') : r.step(op, name)
+  if (spread)
+    r.step('combine', '변동폭=max:' + name + '-min:' + name)
+      .step('ge', 'count', '최소_기록수=2')
+      .step(order, '변동폭')
+      .step('note', '변동폭은 최댓값과 최솟값의 차이예요. 최소 기록수를 바꿀 수 있어요.')
+  return r
+}
+
+export function attributes(c, Relation) {
+  const { raw, has } = c
+  const group = dimensions(c)
+  if (!group) return null
+  const { keys, clause } = group
+  const order = recency(c, keys, Relation)
+  if (order || !clause) return order
   const r = new Relation(keys.join(' · ') + ' 기록')
   for (const key of keys) r.field(key)
   const counts = clause.match(/평균|합계|총합|합산|최저|최고|최소|최대/g) ?? []

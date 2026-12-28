@@ -18,6 +18,11 @@ const metricNames = new Map(
   })
 )
 const nameOf = (s) => s.replaceAll('_', ' ')
+// Optional reducer names address output columns, never input expressions.
+export function measureName(key) {
+  const [op, name] = key.split(':')
+  return name ? metricNames.get(op) + ' ' + nameOf(name) : nameOf(key)
+}
 const list = (values) => '[' + values.join(',') + ']'
 const literal = JSON.stringify
 const compare = new Map([
@@ -138,10 +143,13 @@ function parse(text) {
       // column or user expression can be smuggled into this projection.
       const [, name, left, sign, right, percent] =
         body.match(
-          /^([\p{L}\p{N}_]+)\s*=\s*([\p{L}\p{N}_]+)\s*([-+*/])\s*([\p{L}\p{N}_]+)(\s*\*\s*100)?$/u
+          /^([\p{L}\p{N}_]+)\s*=\s*((?:[a-z]+:)?[\p{L}\p{N}_]+)\s*([-+*/])\s*((?:[a-z]+:)?[\p{L}\p{N}_]+)(\s*\*\s*100)?$/u
         ) ?? []
       ensure(
-        name && left !== right && (!percent || sign === '/') && (op !== 'meanRatio' || sign === '/')
+        name &&
+          left !== right &&
+          (!percent || sign === '/') &&
+          (op !== 'meanRatio' || (sign === '/' && !body.includes(':')))
       )
       once('combine', {
         name: fresh(name),
@@ -265,8 +273,8 @@ function parse(text) {
     }
     ensure(grouped)
     const candidates = metrics
-      .map((m, i) => [m.key ?? m.op, by.length + i])
-      .filter(([k]) => key === k)
+      .map((m, i) => [m, by.length + i])
+      .filter(([m]) => key === (m.key ?? m.op) || (m.key && key === m.op + ':' + m.key))
     ensure(candidates.length === 1 && metrics[candidates[0][1] - by.length].op !== 'delta')
     const at = candidates[0][1]
     const op = metrics[at - by.length].op
@@ -282,7 +290,7 @@ function parse(text) {
     )
     const a = resolveMeasure(combine.left),
       b = resolveMeasure(combine.right)
-    ensure(a.kind === 'num' && b.kind === 'num')
+    ensure(a.kind === 'num' && b.kind === 'num' && a.at !== b.at)
     combine.a = a.at
     combine.b = b.at
     if (combine.average) ensure([a.at, b.at].every((i) => metrics[i - by.length].op === 'sum'))
@@ -292,6 +300,7 @@ function parse(text) {
       ? { kind: 'num', at: by.length + metrics.length }
       : resolveMeasure(key)
   const sorts = order?.keys.map(resolve) ?? []
+  ensure(new Set(sorts.map((s) => s.at)).size === sorts.length)
   for (const f of filters) {
     const { kind, at } = resolve(f.key)
     ensure(kind === 'num')
@@ -367,8 +376,8 @@ function lower(p, title) {
   const button = (name, guard, write) => emit('button ' + name + ' if ' + guard + ' => ' + write)
   for (const line of notes) emit('section ' + line)
   if (combine?.sign === '/') {
-    const numerator = nameOf(combine.left),
-      denominator = nameOf(combine.right)
+    const numerator = measureName(combine.left),
+      denominator = measureName(combine.right)
     const mode = combine.average ? '기록마다 나눈 값의 평균' : '그룹별로 집계한 뒤 나눠요'
     emit(
       'section ' +

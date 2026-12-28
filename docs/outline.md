@@ -147,6 +147,26 @@ Maximums include 2,048 UTF-16 units on one line, 24 pipe-separated parts, ten in
 
 두 연산 모두 `by`가 필요하고, 하나의 명세에서 둘 중 하나를 한 번 쓸 수 있다. `combine`이 참조하는 이름은 각각 한 가지 수치 집계를 가리켜야 한다. 예를 들어 한 열에 합계와 평균을 동시에 구했다면 그 열 이름만으로 값을 고를 수 없다. `meanRatio`는 두 열에 각각 `sum`이 있어야 한다. 결과로 만든 열은 다른 열처럼 정렬과 한도 적용에 사용할 수 있다.
 
+### 같은 측정값을 여러 방식으로 비교하기
+
+“온실별로 습도가 가장 일정한 곳을 찾고 싶어”에 대한 해석이다.
+
+```text
+온실 습도# | by 온실 | count | min 습도 | max 습도 | combine 변동폭=max:습도-min:습도 | ge count 최소_기록수=2 | asc 변동폭
+```
+
+습도가 45, 49인 온실의 변동폭은 4이고 62, 62인 온실은 0이다. 한 번만 관측하면 차이가 늘 0이 되므로 기본적으로 두 번부터 비교한다. 최소 기록수를 바꾸거나 기록을 추가하면 순위를 다시 계산한다. 같은 값은 처음 기록한 순서를 유지한다. 여기서 일정함은 측정 범위로 해석한다. 극단값에 민감하므로 이 가정을 화면에 표시한다.
+
+“측정반마다 염도의 최저와 최고, 평균을 비교하고 싶어” 뒤에 “평균이 높은 순으로 보여 줘”라고 말할 수도 있다.
+
+```text
+측정반 염도# | by 측정반 | min 염도 | max 염도 | mean 염도 | desc mean:염도
+```
+
+한 열의 집계 결과가 여럿이면 `집계:열`로 하나를 지목한다. 이미 구한 결과만 `combine`, 정렬, 필터에서 참조할 수 있다. 예를 들어 `ge min:염도 하한=2`는 최저 염도만 검사한다. 이때 `desc 염도`는 모호하므로 거절한다. `meanRatio`에는 개별 기록에서 읽을 원래의 두 열 이름을 쓴다.
+
+With more than one reduction on a column, address an output by its reducer and column name. For example, `site reading# | by site | min reading | max reading | combine span=max:reading-min:reading | asc span` ranks grouped ranges. Both operands must resolve to distinct numeric summaries. Sorts and thresholds also accept qualified references. A follow-up that names one reducer requires a unique match in the existing table.
+
 ### 두 곳에 같은 단위가 나오는 경우
 
 “3분에 8루미를 만들면 2시간 동안 몇 루미일까?”에서는 ‘루미’의 사전적 의미를 알 필요가 없다. [단위 해석기](../public/observed-rates.js)는 처음 제시된 양과 묻는 양에서 ‘루미’가 반복되는지 확인한다. 조사 ‘에’로 기준 시간을 구별하고 1시간을 60분으로 바꾼다.

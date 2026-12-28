@@ -7,7 +7,7 @@ import { quantities } from './ground.js'
 import { isName } from './expr.js'
 import { pooled, projection } from './columns.js'
 import { readObjectives, objectiveProgram } from './objectives.js'
-import { attributes } from './attributes.js'
+import { attributes, summaries } from './attributes.js'
 import { bindAmounts } from './amounts.js'
 import { observedRate } from './observed-rates.js'
 import { activity, calendarWindow, ungroundedTarget } from './activities.js'
@@ -1829,7 +1829,7 @@ export function purpose(text, interim, prior) {
   const measured = observedRate(c, Relation)
   if (transfer && (!measured || !measured.steps?.some((s) => s.startsWith('show 총량_'))))
     return null
-  const observed = measured ?? pooled(c, Relation)
+  const observed = measured ?? pooled(c, Relation) ?? summaries(c, Relation)
   if (observed?.decline) return observed
   if (!observed && !c.keys.length) return null
   const open =

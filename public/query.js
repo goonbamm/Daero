@@ -1,4 +1,4 @@
-import { compileOutline } from './outline.js'
+import { compileOutline, measureName } from './outline.js'
 import { proposalFor, markProposal } from './schema.js'
 
 // Edits are deliberately restricted to a single read-only projection.
@@ -46,6 +46,28 @@ export function reviseQuery(text, previous) {
   const steps = simpleSteps(design)
   if (!steps || text.length > 90) return null
   const normalized = text.trim().replace(/[\s.?!。]/g, '')
+  // A request to order a summary must not replace a reducer. Require
+  // one identifiable target and keep every filter and write in place.
+  const rank = normalized.match(
+    /^(평균|합계|총합|최소|최대|최솟값|최댓값|횟수|건수)(?:이|가|을|를|기준)?(높은순|낮은순|많은순|적은순|큰순|작은순|오름차순|내림차순)(?:으?로)?(?:다시)?(?:보여줘|보고싶어|정렬해줘|바꿔줘|해줘)요?$/
+  )
+  if (rank && steps.some((s) => s.startsWith('by '))) {
+    const op = /횟수|건수/.test(rank[1]) ? 'count' : resolve(rank[1])
+    const matches = steps.slice(1).filter((s) => s.split(' ')[0] === op)
+    if (matches.length !== 1) return null
+    const field = matches[0].split(' ')[1]
+    const requiresName =
+      field &&
+      steps.filter((s) => /^(sum|mean|min|max|delta) /.test(s) && s.split(' ')[1] === field)
+        .length > 1
+    const key = requiresName ? op + ':' + field : (field ?? op)
+    const next = /낮은|적은|작은|오름/.test(rank[2]) ? 'asc' : 'desc'
+    const old = steps.findIndex((s, i) => i && /^(asc|desc) /.test(s))
+    if (old >= 0 && steps[old].split(' ').length !== 2) return null
+    steps[old < 0 ? steps.length : old] = next + ' ' + key
+    const features = design.features.filter((k) => k !== 'op:asc' && k !== 'op:desc')
+    return revise(design, steps, [...features, 'op:' + next])
+  }
   const ratio = ratioStep(steps)
   if (ratio) {
     const individual =
@@ -79,11 +101,15 @@ export function reviseQuery(text, previous) {
 function replaceOperation(design, steps, target, next) {
   const [old, ...args] = target.split(' ')
   steps[steps.indexOf(target, 1)] = [next, ...args].join(' ')
+  const features = design.features.map((k) => (k === 'op:' + old ? 'op:' + next : k))
+  return revise(design, steps, features)
+}
+
+function revise(design, steps, features) {
   const outline = steps.join(' | ')
   const title = design.source.split('\n', 1)[0].slice(4)
   const source = compileOutline(outline, title)
   if (!source) return null
-  const features = design.features.map((k) => (k === 'op:' + old ? 'op:' + next : k))
   return markProposal(
     [{ type: 'program', source }],
     Object.freeze({
@@ -105,6 +131,7 @@ export function describeQuery(design) {
   const locked = steps.some((s) => /^(?:roster|center|signed|remain)\b/.test(s))
   const aggregates = steps.filter((s) => /^(?:sum|mean|min|max|delta) /.test(s))
   const ratio = ratioStep(steps)
+  const measure = (key) => (key === 'count' && steps.includes('count') ? '횟수' : measureName(key))
   for (const step of steps.slice(1)) {
     const [op, ...args] = step.split(' ')
     const label = args.join(' · ').replaceAll('_', ' ')
@@ -138,7 +165,7 @@ export function describeQuery(design) {
       const compare = { lt: '미만', le: '이하', gt: '초과', ge: '이상' }[op]
       descriptions.push(
         (
-          args[0] +
+          measure(args[0]) +
           ' 값이 ' +
           args[1].split('=')[0] +
           ' ' +
@@ -148,13 +175,23 @@ export function describeQuery(design) {
       )
     }
     if (op === 'asc' || op === 'desc') {
-      descriptions.push(label + ' 기준으로 ' + names[op] + ' 정렬합니다.')
+      descriptions.push(args.map(measure).join(' · ') + ' 기준으로 ' + names[op] + ' 정렬합니다.')
       suggestions.push(op === 'asc' ? '내림차순으로 바꿔 줘' : '오름차순으로 바꿔 줘')
     }
     if (aggregates.includes(step)) {
       descriptions.push(label + ' 항목은 ' + names[op] + ' 방식으로 계산합니다.')
       if (!locked && aggregates.length === 1)
         suggestions.push(op === 'mean' ? '합계로 바꿔 줘' : '평균으로 바꿔 줘')
+      if (
+        !locked &&
+        !ratio &&
+        aggregates.length > 1 &&
+        op === 'mean' &&
+        aggregates.filter((s) => s.startsWith('mean ')).length === 1 &&
+        steps.some((s) => s.startsWith('by ')) &&
+        !steps.some((s) => /^(asc|desc) /.test(s))
+      )
+        suggestions.push('평균이 높은 순으로 보여 줘')
     }
   }
   return { descriptions, suggestions }

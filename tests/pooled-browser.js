@@ -115,9 +115,48 @@ try {
   assert.equal(await open.textContent(), '10.5')
   await set('기준 수량 라프', 18)
   assert.equal(await open.textContent(), '9')
+  await page.locator('#rules').getByRole('button', { name: '온실 습도' }).click()
+  for (const [name, value] of [
+    ['봄', 45],
+    ['봄', 49],
+    ['여름', 81],
+    ['가을', 62],
+    ['가을', 62],
+  ]) {
+    await set('온실', name)
+    await set('습도', value)
+    await action('추가').click()
+  }
+  const tied = ['가을', '2', '62', '62', '0'],
+    spread = ['봄', '2', '45', '49', '4']
+  assert.deepEqual(await rows(), [tied, spread])
+  await layout()
+  await ask('내림차순으로 바꿔 줘')
+  assert.deepEqual(await rows(), [spread, tied])
+  await set('최소 기록수', 1)
+  assert.equal((await rows()).length, 3)
+  await ask('측정반마다 염도의 최저와 최고, 평균을 비교하고 싶어')
+  for (const [name, value] of [
+    ['강', 4],
+    ['강', 10],
+    ['바다', 8],
+  ]) {
+    await set('측정반', name)
+    await set('염도', value)
+    await action('추가').click()
+  }
+  const river = ['강', '4', '10', '7'],
+    sea = ['바다', '8', '8', '8']
+  assert.deepEqual(await rows(), [river, sea])
+  await page.click('#follow')
+  await page.getByRole('button', { name: '평균이 높은 순으로 보여 줘' }).click()
+  assert.deepEqual(await rows(), [sea, river])
+  await ask('최대가 큰 순으로 정렬해 줘')
+  assert.deepEqual(await rows(), [river, sea])
+  await layout()
   assert.deepEqual(errors, [])
   console.log(
-    'Verified editable time units, both ratio interpretations, mobile layout and a clean offline export'
+    'Verified editable time units, both ratio interpretations, grouped ranges, named sorts, mobile layout and a clean offline export'
   )
 } finally {
   await browser.close()
