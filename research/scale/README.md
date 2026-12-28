@@ -1,6 +1,6 @@
 # Daero · 데이터와 모델 크기 비교
 
-[228K CPU 실험 결과와 재현](cpu/README.md) · [연구 계획](../flow/NEXT.ko.md) · [기준판과 블라인드 평가](../flow/README.md) · [Kaggle 실행 절차](KAGGLE.ko.md) · [데이터 명세](evidence/manifest.json)
+[228K CPU 실험 결과와 재현](cpu/README.md) · [Kaggle GPU 검증](gpu/README.md) · [연구 계획](../flow/NEXT.ko.md) · [기준판과 블라인드 평가](../flow/README.md) · [Kaggle 실행 절차](KAGGLE.ko.md) · [데이터 명세](evidence/manifest.json)
 
 한국어 목적 문장과 16개 연산으로 구성된 앱 그래프를 로컬에서 생성한다. 같은 228,428개 파라미터 모델에 더 많은 예시를 보여 주면 어떻게 달라지는지, 같은 30만 건으로 모델 폭을 늘리면 어떻게 달라지는지 따로 비교한다. [기준판](https://github.com/goonbamm/Daero/tree/062bb29)은 보존한다.
 

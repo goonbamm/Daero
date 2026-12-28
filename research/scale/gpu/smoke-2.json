@@ -1,0 +1,32 @@
+{
+  "mode": "smoke",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "size": "228k",
+  "parameters": 228428,
+  "seed": 403,
+  "batch_size": 32,
+  "rows": 32,
+  "rows_seen": 32,
+  "steps": 1,
+  "train_seconds": 1.95711663900002,
+  "elapsed_seconds": 7.381502707999999,
+  "mean_loss": 6.961182594299316,
+  "peak_cuda_bytes": 74173952,
+  "first_update": {
+    "loss": 6.961182594299316,
+    "gradient_norm": 1.9976484775543213,
+    "max_abs_delta": 0.003005295991897583
+  },
+  "source_sha256": {
+    "research/scale/train_scale.py": "4a716dbf3b220e5a793f1369e688de5e5c9f6638645a763a754f0776599f47aa",
+    "research/flow/fit.py": "162ad5df6d303fc67fa22270a3b62caab315b6c4ac4596ba8e202386940c0dc3",
+    "research/flow/data.py": "0e8193e8e688041ab17c65b62200f3b222c8f1d5a390af55703aba1dcc97f3f1",
+    "research/wiring/train.py": "5f8ca42704163e9e95cd0fcf5f1626d6043826629507f00857ea426c887e3052",
+    "research/wiring/corpus.py": "8b76e303e39de2b3966963bb3c7d9acd2e8954c87ee16e42410e9a54b8bdd454",
+    "LICENSE": "67fd2a3a6c6d321c6e94f37ed929f08f331aaed656381d9e9081dd74150d6dd7"
+  },
+  "report_sha256": "84b2f5ab6ca503809975c45b1db74428d77cbfae50284deb22ab06f0f19d252a"
+}
