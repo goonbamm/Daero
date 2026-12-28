@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Daero · 기록장 음성 비교</title>
+    <style>
+      /* WIDGET */
+    </style>
+    <style>
+      /* STYLE */
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <img alt="" width="30" height="30" src="data:image/svg+xml;base64,LOGO_DATA" />Daero
+          <span>실험실</span>
+        </div>
+        <div class="badge">한국어 40문장 · 합성 음성 4종</div>
+      </header>
+      <main>
+        <section class="opening">
+          <div>
+            <h1>말이 끝나면 <br />바로 쓸 수 있을까?</h1>
+            <p id="lead"></p>
+            <p class="method">
+              같은 녹음을 두 방식으로 들려줬습니다. 조건에 맞는 화면이 끝까지 유지되고, 기록을
+              바꿔도 결과가 맞아야 통과합니다.
+            </p>
+          </div>
+          <div class="summary">
+            <table>
+              <caption>
+                시점별로 사용할 수 있었던 기록장 수
+                <span>40개 중</span>
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">방식</th>
+                  <th scope="col">말끝</th>
+                  <th scope="col">+250ms</th>
+                  <th scope="col">+2초</th>
+                  <th scope="col">최종</th>
+                </tr>
+              </thead>
+              <tbody id="counts"></tbody>
+            </table>
+            <div id="difference"></div>
+          </div>
+        </section>
+        <div class="toolbar">
+          <label>비교 대상<select id="group"></select></label>
+          <label class="grow">요청 선택<select id="pick"></select></label>
+          <div class="buttons">
+            <button type="button" id="back">← 이전</button
+            ><button type="button" id="next">다음 →</button>
+          </div>
+        </div>
+        <article aria-labelledby="speech">
+          <div id="meta"></div>
+          <h2 id="speech"></h2>
+          <p id="reference"></p>
+          <div class="track">
+            <div class="stops" role="group" aria-label="비교 시점">
+              <button data-at="0">말끝</button><button data-at="250">+250ms</button
+              ><button data-at="2000">+2초</button><button data-at="end">최종</button>
+            </div>
+            <div class="seek">
+              <button type="button" id="play">흐름 재생</button>
+              <div class="scale">
+                <div class="boundary" aria-hidden="true"></div>
+                <input
+                  id="cursor"
+                  type="range"
+                  aria-label="말끝 기준으로 시점 바꾸기"
+                  step="1"
+                  min="-1000"
+                  max="2400"
+                  value="0"
+                />
+              </div>
+              <span id="stamp"></span>
+            </div>
+          </div>
+          <div class="boards">
+            <section id="standard" aria-label="기본 인식 결과"></section>
+            <section id="drafts" aria-label="초안 인식 결과"></section>
+          </div>
+          <p class="note">
+            저장한 화면과 인식 문장의 흐름을 소리 없이 재생합니다. ‘일시 일치’는 그 시점의 화면만
+            맞았다는 뜻입니다. 재생 위치를 바꿔도 아래 기록장은 그대로 유지됩니다.
+          </p>
+        </article>
+        <section class="tester">
+          <div class="about">
+            <h2>직접 기록해 보기</h2>
+            <p id="typed"></p>
+            <label>열어 볼 앱<select id="app"></select></label>
+            <p id="sample"></p>
+            <p class="note">
+              통과한 앱과 채점용 정답 예시만 열 수 있습니다. 요청이나 앱을 바꾸면 연습한 값이
+              초기화됩니다.
+            </p>
+            <details>
+              <summary>이 앱의 규칙</summary>
+              <pre id="code"></pre>
+            </details>
+          </div>
+          <div id="book"></div>
+        </section>
+      </main>
+      <footer>
+        <details>
+          <summary>실험 방법과 라이선스</summary>
+          <p>
+            글 입력 32개 이상, 초안 인식으로 말끝 250ms 뒤 20개 이상, 2초 뒤 32개 이상이
+            목표였습니다. 초안이 기본보다 250ms 시점에 더 많은 요청을 해결해야 한다는 비교 조건만
+            통과했습니다.
+          </p>
+          <p>
+            ‘관찰’은 해당 화면을 마지막으로 확인한 시각이고 ‘지속 통과’는 마지막까지 정답을 유지하기
+            시작한 시각입니다. 음수는 말끝보다 이른 시각입니다. ‘기록장 없음’에는 이전 화면이 남아
+            있는 경우와 다른 종류의 앱을 연 경우가 포함됩니다.
+          </p>
+          <p>
+            개발자가 처음 평가한 한국어 목표 40개와 같은 문장으로 만든 합성 음성을 사용했습니다. 두
+            방식 모두 한국어 Zipformer 두 모델과 같은 앱 생성기를 씁니다. 초안 방식은 문장 끝 예측
+            범위를 넓히고 짧은 쉼에서 다시 들으며, 집계와 비교에 쓰는 어휘에 가중치를 줍니다.
+          </p>
+          <p>
+            말끝은 잘라낸 녹음의 길이와 브라우저 재생 종료 시점 중 빠른 쪽입니다. 인식 결과마다 두
+            번째 화면 갱신을 기다려 관찰하며, 그 전에 다른 문장으로 바뀐 경우는 건너뜁니다. 시작
+            준비와 사후 채점 시간은 제외했습니다. 실제 사람의 발화나 모든 종류의 앱에서 나온 결과로
+            볼 수 없습니다.
+          </p>
+          <p>
+            이 파일은 측정 기록과 빈 연습용 기록장을 포함합니다. 음성 원본이나 인식 모델은 포함하지
+            않습니다. 음성이나 입력한 내용은 어디에도 보내지 않습니다.
+          </p>
+          <pre>LICENSE_TEXT</pre>
+        </details>
+      </footer>
+    </div>
+    <script type="application/json" id="data">
+      TRACES_JSON
+    </script>
+    <script>
+      /* SCRIPT */
+    </script>
+  </body>
+</html>

@@ -1,0 +1,2940 @@
+{
+  "digests": {
+    "typed": "785b9a1d23a5472ebbb74aeb506dfdd49b0461d3639bedaf5a6a1df72966c85f",
+    "standard": "4ba821c4d2b13ac40c9d56ea203352014d998aee3887723cc7d4bfa2125fe11c",
+    "drafts": "a761c41fed3cefc8e3b82b3225eeff9ff9707ad004141f014deae90cf711690c",
+    "goals": "d9afc53a6af462d310af5a6a140c3241f82862f18c967d81ba1f1966d8729025"
+  },
+  "machine": {
+    "kind": "main-records",
+    "chromium": "156.0.8078.79",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "html": "14a02ee8872807ba1042d79e7b27157e4f717658218047201f076f9b387a4ba1",
+    "goals": "d9afc53a6af462d310af5a6a140c3241f82862f18c967d81ba1f1966d8729025"
+  },
+  "live": "c105c8932f0db6021b721c8a75531dfadf8a157d9d3d9370723dac9c0a7373d2",
+  "graphs": {
+    "zip-stream": "214ce070a3e1a62575c1f7776e1888c2452a2902a0d0f33e50e7fea82ef80b2d",
+    "zip-batch": "3bb4a7429f8b5a89e2d24b23823ed998e75a6fccefae0784820d200902236a34"
+  },
+  "total": {
+    "n": 40,
+    "typed": 18,
+    "standard": [
+      2,
+      2,
+      9,
+      9
+    ],
+    "drafts": [
+      6,
+      6,
+      10,
+      10
+    ],
+    "paired": [
+      {
+        "both": 1,
+        "wins": 5,
+        "losses": 1,
+        "neither": 33
+      },
+      {
+        "both": 1,
+        "wins": 5,
+        "losses": 1,
+        "neither": 33
+      },
+      {
+        "both": 8,
+        "wins": 2,
+        "losses": 1,
+        "neither": 29
+      },
+      {
+        "both": 8,
+        "wins": 2,
+        "losses": 1,
+        "neither": 29
+      }
+    ]
+  },
+  "targets": {
+    "typed": false,
+    "early": false,
+    "twoSeconds": false,
+    "gain": true
+  },
+  "passedAll": false,
+  "typed": {
+    "steps": 209,
+    "sync": [
+      12.7,
+      31.8
+    ],
+    "frames": [
+      25.1,
+      40.6
+    ],
+    "failures": {
+      "controls": 15,
+      "target": 2,
+      "other app": 5
+    }
+  },
+  "standard": {
+    "n": 40,
+    "usable": [
+      2,
+      2,
+      9,
+      9
+    ],
+    "transient": [
+      5,
+      2,
+      9,
+      9
+    ],
+    "steps": 99,
+    "stable": [
+      392.3,
+      602
+    ],
+    "done": [
+      1840.2,
+      2113.7
+    ],
+    "regressed": [
+      "say-26",
+      "say-27"
+    ],
+    "early": [],
+    "flush": [],
+    "failures": {
+      "conditions": 6,
+      "controls": 21,
+      "target": 2,
+      "other app": 2
+    }
+  },
+  "drafts": {
+    "n": 40,
+    "usable": [
+      6,
+      6,
+      10,
+      10
+    ],
+    "transient": [
+      7,
+      8,
+      10,
+      10
+    ],
+    "steps": 114,
+    "stable": [
+      -39.6,
+      1742.6
+    ],
+    "done": [
+      1785.9,
+      2003
+    ],
+    "regressed": [
+      "say-28"
+    ],
+    "early": [],
+    "flush": [
+      "say-04"
+    ],
+    "failures": {
+      "controls": 23,
+      "conditions": 3,
+      "target": 2,
+      "other app": 2
+    }
+  },
+  "strata": {
+    "context": {
+      "n": 10,
+      "typed": 9,
+      "standard": [
+        1,
+        1,
+        5,
+        5
+      ],
+      "drafts": [
+        3,
+        3,
+        5,
+        5
+      ],
+      "paired": [
+        {
+          "both": 1,
+          "wins": 2,
+          "losses": 0,
+          "neither": 7
+        },
+        {
+          "both": 1,
+          "wins": 2,
+          "losses": 0,
+          "neither": 7
+        },
+        {
+          "both": 5,
+          "wins": 0,
+          "losses": 0,
+          "neither": 5
+        },
+        {
+          "both": 5,
+          "wins": 0,
+          "losses": 0,
+          "neither": 5
+        }
+      ]
+    },
+    "measurement": {
+      "n": 10,
+      "typed": 2,
+      "standard": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "drafts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "paired": [
+        {
+          "both": 0,
+          "wins": 1,
+          "losses": 1,
+          "neither": 8
+        },
+        {
+          "both": 0,
+          "wins": 1,
+          "losses": 1,
+          "neither": 8
+        },
+        {
+          "both": 1,
+          "wins": 0,
+          "losses": 1,
+          "neither": 8
+        },
+        {
+          "both": 1,
+          "wins": 0,
+          "losses": 1,
+          "neither": 8
+        }
+      ]
+    },
+    "multiple": {
+      "n": 10,
+      "typed": 7,
+      "standard": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "drafts": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "paired": [
+        {
+          "both": 0,
+          "wins": 2,
+          "losses": 0,
+          "neither": 8
+        },
+        {
+          "both": 0,
+          "wins": 2,
+          "losses": 0,
+          "neither": 8
+        },
+        {
+          "both": 2,
+          "wins": 2,
+          "losses": 0,
+          "neither": 6
+        },
+        {
+          "both": 2,
+          "wins": 2,
+          "losses": 0,
+          "neither": 6
+        }
+      ]
+    },
+    "implicit": {
+      "n": 10,
+      "typed": 0,
+      "standard": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "drafts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        {
+          "both": 0,
+          "wins": 0,
+          "losses": 0,
+          "neither": 10
+        },
+        {
+          "both": 0,
+          "wins": 0,
+          "losses": 0,
+          "neither": 10
+        },
+        {
+          "both": 0,
+          "wins": 0,
+          "losses": 0,
+          "neither": 10
+        },
+        {
+          "both": 0,
+          "wins": 0,
+          "losses": 0,
+          "neither": 10
+        }
+      ]
+    }
+  },
+  "speakers": {
+    "F2": {
+      "n": 10,
+      "typed": 5,
+      "standard": [
+        0,
+        0,
+        3,
+        3
+      ],
+      "drafts": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "paired": [
+        {
+          "both": 0,
+          "wins": 3,
+          "losses": 0,
+          "neither": 7
+        },
+        {
+          "both": 0,
+          "wins": 3,
+          "losses": 0,
+          "neither": 7
+        },
+        {
+          "both": 3,
+          "wins": 1,
+          "losses": 0,
+          "neither": 6
+        },
+        {
+          "both": 3,
+          "wins": 1,
+          "losses": 0,
+          "neither": 6
+        }
+      ]
+    },
+    "M4": {
+      "n": 10,
+      "typed": 5,
+      "standard": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "drafts": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "paired": [
+        {
+          "both": 0,
+          "wins": 0,
+          "losses": 1,
+          "neither": 9
+        },
+        {
+          "both": 0,
+          "wins": 0,
+          "losses": 1,
+          "neither": 9
+        },
+        {
+          "both": 0,
+          "wins": 1,
+          "losses": 1,
+          "neither": 8
+        },
+        {
+          "both": 0,
+          "wins": 1,
+          "losses": 1,
+          "neither": 8
+        }
+      ]
+    },
+    "F4": {
+      "n": 10,
+      "typed": 3,
+      "standard": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "drafts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "paired": [
+        {
+          "both": 1,
+          "wins": 0,
+          "losses": 0,
+          "neither": 9
+        },
+        {
+          "both": 1,
+          "wins": 0,
+          "losses": 0,
+          "neither": 9
+        },
+        {
+          "both": 1,
+          "wins": 0,
+          "losses": 0,
+          "neither": 9
+        },
+        {
+          "both": 1,
+          "wins": 0,
+          "losses": 0,
+          "neither": 9
+        }
+      ]
+    },
+    "M2": {
+      "n": 10,
+      "typed": 5,
+      "standard": [
+        0,
+        0,
+        4,
+        4
+      ],
+      "drafts": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "paired": [
+        {
+          "both": 0,
+          "wins": 2,
+          "losses": 0,
+          "neither": 8
+        },
+        {
+          "both": 0,
+          "wins": 2,
+          "losses": 0,
+          "neither": 8
+        },
+        {
+          "both": 4,
+          "wins": 0,
+          "losses": 0,
+          "neither": 6
+        },
+        {
+          "both": 4,
+          "wins": 0,
+          "losses": 0,
+          "neither": 6
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "say-01",
+      "speaker": "F2",
+      "stratum": "context",
+      "typed": {
+        "reason": null,
+        "passed": 10
+      },
+      "standard": {
+        "id": "say-01",
+        "stratum": "context",
+        "speaker": "F2",
+        "wav": "ba02908cdf9b0c086bd6d2525c2b5a50b6b6338fd428dec39864231eb0818d0e",
+        "duration": 7845,
+        "reason": "conditions",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 2085.9,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-01",
+        "stratum": "context",
+        "speaker": "F2",
+        "wav": "ba02908cdf9b0c086bd6d2525c2b5a50b6b6338fd428dec39864231eb0818d0e",
+        "duration": 7845,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1737.9,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-02",
+      "speaker": "M4",
+      "stratum": "context",
+      "typed": {
+        "reason": null,
+        "passed": 10
+      },
+      "standard": {
+        "id": "say-02",
+        "stratum": "context",
+        "speaker": "M4",
+        "wav": "0ba9bd03b2831ee70b6bb75fa01600fea38627146dcb90558cff9e84f508e603",
+        "duration": 3205,
+        "reason": "conditions",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1831.7,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-02",
+        "stratum": "context",
+        "speaker": "M4",
+        "wav": "0ba9bd03b2831ee70b6bb75fa01600fea38627146dcb90558cff9e84f508e603",
+        "duration": 3205,
+        "reason": "conditions",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1833.4,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-03",
+      "speaker": "F4",
+      "stratum": "context",
+      "typed": {
+        "reason": null,
+        "passed": 9
+      },
+      "standard": {
+        "id": "say-03",
+        "stratum": "context",
+        "speaker": "F4",
+        "wav": "0962081f2446dcbee5c2a792496cf7797e56427882ceb12528cd176f48a83bd1",
+        "duration": 3079,
+        "reason": null,
+        "passed": 9,
+        "stable": -198.9,
+        "usable": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "transient": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1666,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-03",
+        "stratum": "context",
+        "speaker": "F4",
+        "wav": "0962081f2446dcbee5c2a792496cf7797e56427882ceb12528cd176f48a83bd1",
+        "duration": 3079,
+        "reason": null,
+        "passed": 9,
+        "stable": -209.6,
+        "usable": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "transient": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1628.8,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-04",
+      "speaker": "M2",
+      "stratum": "context",
+      "typed": {
+        "reason": null,
+        "passed": 10
+      },
+      "standard": {
+        "id": "say-04",
+        "stratum": "context",
+        "speaker": "M2",
+        "wav": "1ddf3ffc3ed5d7d5644bff64bf6746b6fd511acb824a111e69c3b2bcb1d8606b",
+        "duration": 5146,
+        "reason": null,
+        "passed": 10,
+        "stable": 602,
+        "usable": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "transient": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 2221.7,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-04",
+        "stratum": "context",
+        "speaker": "M2",
+        "wav": "1ddf3ffc3ed5d7d5644bff64bf6746b6fd511acb824a111e69c3b2bcb1d8606b",
+        "duration": 5146,
+        "reason": null,
+        "passed": 10,
+        "stable": 551,
+        "usable": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "transient": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 2484.4,
+        "early": false,
+        "flush": true
+      }
+    },
+    {
+      "id": "say-05",
+      "speaker": "F4",
+      "stratum": "context",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-05",
+        "stratum": "context",
+        "speaker": "F4",
+        "wav": "7cf255848672bb201167cce4be52a166cb668c24c3d16bf5ad3048148fae2b28",
+        "duration": 4846,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1763.7,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-05",
+        "stratum": "context",
+        "speaker": "F4",
+        "wav": "7cf255848672bb201167cce4be52a166cb668c24c3d16bf5ad3048148fae2b28",
+        "duration": 4846,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1775.5,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-06",
+      "speaker": "M2",
+      "stratum": "context",
+      "typed": {
+        "reason": null,
+        "passed": 10
+      },
+      "standard": {
+        "id": "say-06",
+        "stratum": "context",
+        "speaker": "M2",
+        "wav": "3bd7f260f1db64574ae4b49b690c9e1030e7be6a7990539c78fd74d75d9222dc",
+        "duration": 6361,
+        "reason": null,
+        "passed": 10,
+        "stable": 582.1,
+        "usable": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "transient": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 2116.1,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-06",
+        "stratum": "context",
+        "speaker": "M2",
+        "wav": "3bd7f260f1db64574ae4b49b690c9e1030e7be6a7990539c78fd74d75d9222dc",
+        "duration": 6361,
+        "reason": null,
+        "passed": 10,
+        "stable": 591.5,
+        "usable": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "transient": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1947.7,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-07",
+      "speaker": "F2",
+      "stratum": "context",
+      "typed": {
+        "reason": null,
+        "passed": 10
+      },
+      "standard": {
+        "id": "say-07",
+        "stratum": "context",
+        "speaker": "F2",
+        "wav": "5bd23cb7244a76e53c4bba6789a5b61e3747138ca080c1d25bb449922a4b3fcb",
+        "duration": 5402,
+        "reason": null,
+        "passed": 10,
+        "stable": 281.1,
+        "usable": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "transient": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1861.9,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-07",
+        "stratum": "context",
+        "speaker": "F2",
+        "wav": "5bd23cb7244a76e53c4bba6789a5b61e3747138ca080c1d25bb449922a4b3fcb",
+        "duration": 5402,
+        "reason": null,
+        "passed": 10,
+        "stable": -171.2,
+        "usable": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "transient": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1956.2,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-08",
+      "speaker": "M4",
+      "stratum": "context",
+      "typed": {
+        "reason": null,
+        "passed": 9
+      },
+      "standard": {
+        "id": "say-08",
+        "stratum": "context",
+        "speaker": "M4",
+        "wav": "af10dbeed7f2e46d0a60c0e6aa96dbee10c257b01a9aa6f624c6cf01cf9b19ac",
+        "duration": 3733,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1939.8,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-08",
+        "stratum": "context",
+        "speaker": "M4",
+        "wav": "af10dbeed7f2e46d0a60c0e6aa96dbee10c257b01a9aa6f624c6cf01cf9b19ac",
+        "duration": 3733,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1939.3,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-09",
+      "speaker": "F2",
+      "stratum": "context",
+      "typed": {
+        "reason": null,
+        "passed": 10
+      },
+      "standard": {
+        "id": "say-09",
+        "stratum": "context",
+        "speaker": "F2",
+        "wav": "d63b553e0528819c12e722d0631a8f867ae94cf84ecd1ba9f2e27d80fc93ae77",
+        "duration": 3217,
+        "reason": null,
+        "passed": 10,
+        "stable": 563.2,
+        "usable": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "transient": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1888.9,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-09",
+        "stratum": "context",
+        "speaker": "F2",
+        "wav": "d63b553e0528819c12e722d0631a8f867ae94cf84ecd1ba9f2e27d80fc93ae77",
+        "duration": 3217,
+        "reason": null,
+        "passed": 10,
+        "stable": -39.6,
+        "usable": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "transient": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1820.4,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-10",
+      "speaker": "M4",
+      "stratum": "context",
+      "typed": {
+        "reason": null,
+        "passed": 10
+      },
+      "standard": {
+        "id": "say-10",
+        "stratum": "context",
+        "speaker": "M4",
+        "wav": "2bc32bcdf6f7157f7ed051ac0449ad82e5849ee38a8d747c0f21e2fdc101e9c5",
+        "duration": 5652,
+        "reason": "conditions",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 2054.3,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-10",
+        "stratum": "context",
+        "speaker": "M4",
+        "wav": "2bc32bcdf6f7157f7ed051ac0449ad82e5849ee38a8d747c0f21e2fdc101e9c5",
+        "duration": 5652,
+        "reason": "conditions",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 2003,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-11",
+      "speaker": "F4",
+      "stratum": "measurement",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-11",
+        "stratum": "measurement",
+        "speaker": "F4",
+        "wav": "694a1730c9e7e032092c45ca302962543909aafef3c8ee9bdd2f5bc0347e7e35",
+        "duration": 3502,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1978.6,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-11",
+        "stratum": "measurement",
+        "speaker": "F4",
+        "wav": "694a1730c9e7e032092c45ca302962543909aafef3c8ee9bdd2f5bc0347e7e35",
+        "duration": 3502,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1912.1,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-12",
+      "speaker": "M2",
+      "stratum": "measurement",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-12",
+        "stratum": "measurement",
+        "speaker": "M2",
+        "wav": "d2de94e1b9401f7744e06ddc365e990f5c06aca38e0ca6581ae3ad190c3a2932",
+        "duration": 3808,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1867.7,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-12",
+        "stratum": "measurement",
+        "speaker": "M2",
+        "wav": "d2de94e1b9401f7744e06ddc365e990f5c06aca38e0ca6581ae3ad190c3a2932",
+        "duration": 3808,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1914,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-13",
+      "speaker": "F4",
+      "stratum": "measurement",
+      "typed": {
+        "reason": "target",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-13",
+        "stratum": "measurement",
+        "speaker": "F4",
+        "wav": "49d34e6a61fa13f8fe5cf5ccdaec84438fd52d5fedf43c48932cf31d66ff2bc0",
+        "duration": 4334,
+        "reason": "target",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1652.5,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-13",
+        "stratum": "measurement",
+        "speaker": "F4",
+        "wav": "49d34e6a61fa13f8fe5cf5ccdaec84438fd52d5fedf43c48932cf31d66ff2bc0",
+        "duration": 4334,
+        "reason": "target",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1728.1,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-14",
+      "speaker": "M2",
+      "stratum": "measurement",
+      "typed": {
+        "reason": null,
+        "passed": 11
+      },
+      "standard": {
+        "id": "say-14",
+        "stratum": "measurement",
+        "speaker": "M2",
+        "wav": "cfa57da16f13110ceaa1119359ef514f6f249ebb821803cd0a9fed7447e75394",
+        "duration": 4984,
+        "reason": null,
+        "passed": 11,
+        "stable": 392.3,
+        "usable": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "transient": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1665.7,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-14",
+        "stratum": "measurement",
+        "speaker": "M2",
+        "wav": "cfa57da16f13110ceaa1119359ef514f6f249ebb821803cd0a9fed7447e75394",
+        "duration": 4984,
+        "reason": null,
+        "passed": 11,
+        "stable": -517,
+        "usable": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "transient": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1664.4,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-15",
+      "speaker": "F2",
+      "stratum": "measurement",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-15",
+        "stratum": "measurement",
+        "speaker": "F2",
+        "wav": "2eb2b9c27dcf816552768ea96ca3e4ba2e664a10afdb6db481eb4b89d6b05c58",
+        "duration": 4201,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1807.7,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-15",
+        "stratum": "measurement",
+        "speaker": "F2",
+        "wav": "2eb2b9c27dcf816552768ea96ca3e4ba2e664a10afdb6db481eb4b89d6b05c58",
+        "duration": 4201,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1797.6,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-16",
+      "speaker": "M4",
+      "stratum": "measurement",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-16",
+        "stratum": "measurement",
+        "speaker": "M4",
+        "wav": "a90771a881cd82ee18b85297e1cd814a7f49d98a86514862470a064c39302d3a",
+        "duration": 3908,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1800.7,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-16",
+        "stratum": "measurement",
+        "speaker": "M4",
+        "wav": "a90771a881cd82ee18b85297e1cd814a7f49d98a86514862470a064c39302d3a",
+        "duration": 3908,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1746.8,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-17",
+      "speaker": "F2",
+      "stratum": "measurement",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-17",
+        "stratum": "measurement",
+        "speaker": "F2",
+        "wav": "5841385bd8b84e62425ccedae39992382c0f3f1ead6d7b4c74354f45528dafb2",
+        "duration": 3484,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1852.9,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-17",
+        "stratum": "measurement",
+        "speaker": "F2",
+        "wav": "5841385bd8b84e62425ccedae39992382c0f3f1ead6d7b4c74354f45528dafb2",
+        "duration": 3484,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1860.5,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-18",
+      "speaker": "M4",
+      "stratum": "measurement",
+      "typed": {
+        "reason": null,
+        "passed": 11
+      },
+      "standard": {
+        "id": "say-18",
+        "stratum": "measurement",
+        "speaker": "M4",
+        "wav": "966cc22674c2312f93eff38e903b9b91686e83f11bdc7df4999fd663b18fff12",
+        "duration": 4827,
+        "reason": null,
+        "passed": 11,
+        "stable": -291.3,
+        "usable": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "transient": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1818.3,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-18",
+        "stratum": "measurement",
+        "speaker": "M4",
+        "wav": "966cc22674c2312f93eff38e903b9b91686e83f11bdc7df4999fd663b18fff12",
+        "duration": 4827,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 2191.4,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-19",
+      "speaker": "F4",
+      "stratum": "measurement",
+      "typed": {
+        "reason": "other app",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-19",
+        "stratum": "measurement",
+        "speaker": "F4",
+        "wav": "e4aa93c6e2632fc1bec6550ec5f18cda872cbc9a2aaf6799cd4d8dc85fd1bbd5",
+        "duration": 3898,
+        "reason": "other app",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1927.2,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-19",
+        "stratum": "measurement",
+        "speaker": "F4",
+        "wav": "e4aa93c6e2632fc1bec6550ec5f18cda872cbc9a2aaf6799cd4d8dc85fd1bbd5",
+        "duration": 3898,
+        "reason": "other app",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1780,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-20",
+      "speaker": "M2",
+      "stratum": "measurement",
+      "typed": {
+        "reason": "target",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-20",
+        "stratum": "measurement",
+        "speaker": "M2",
+        "wav": "53586a512177a12c5a5b3e12e489c0f3090eceeafa480f275077919dcfdf05bd",
+        "duration": 4747,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1876.8,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-20",
+        "stratum": "measurement",
+        "speaker": "M2",
+        "wav": "53586a512177a12c5a5b3e12e489c0f3090eceeafa480f275077919dcfdf05bd",
+        "duration": 4747,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1872.3,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-21",
+      "speaker": "F4",
+      "stratum": "multiple",
+      "typed": {
+        "reason": null,
+        "passed": 13
+      },
+      "standard": {
+        "id": "say-21",
+        "stratum": "multiple",
+        "speaker": "F4",
+        "wav": "d551afb35adeba870b9d726b12c81b749eb5809570dd01c7911f1fb8cf1a7e49",
+        "duration": 3806,
+        "reason": "conditions",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1878.2,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-21",
+        "stratum": "multiple",
+        "speaker": "F4",
+        "wav": "d551afb35adeba870b9d726b12c81b749eb5809570dd01c7911f1fb8cf1a7e49",
+        "duration": 3806,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1554.4,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-22",
+      "speaker": "M2",
+      "stratum": "multiple",
+      "typed": {
+        "reason": "other app",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-22",
+        "stratum": "multiple",
+        "speaker": "M2",
+        "wav": "2668b70e2358054f50b9317cee914876e5543fc500aa4e2e247045150ae3e986",
+        "duration": 5076,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1958.3,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-22",
+        "stratum": "multiple",
+        "speaker": "M2",
+        "wav": "2668b70e2358054f50b9317cee914876e5543fc500aa4e2e247045150ae3e986",
+        "duration": 5076,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1947.6,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-23",
+      "speaker": "F2",
+      "stratum": "multiple",
+      "typed": {
+        "reason": null,
+        "passed": 13
+      },
+      "standard": {
+        "id": "say-23",
+        "stratum": "multiple",
+        "speaker": "F2",
+        "wav": "342439e93a5b3c6990f8971e1b0554f583d75d61a44e244a71b5202c14614cb7",
+        "duration": 4844,
+        "reason": null,
+        "passed": 13,
+        "stable": 350.2,
+        "usable": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "transient": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1898.5,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-23",
+        "stratum": "multiple",
+        "speaker": "F2",
+        "wav": "342439e93a5b3c6990f8971e1b0554f583d75d61a44e244a71b5202c14614cb7",
+        "duration": 4844,
+        "reason": null,
+        "passed": 13,
+        "stable": -242.9,
+        "usable": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "transient": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1785.9,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-24",
+      "speaker": "M4",
+      "stratum": "multiple",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-24",
+        "stratum": "multiple",
+        "speaker": "M4",
+        "wav": "1baa6186186e7979a18aedc47f10f15fbc701e1cc2a14c486cb920d5d334f652",
+        "duration": 6090,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 2113.7,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-24",
+        "stratum": "multiple",
+        "speaker": "M4",
+        "wav": "1baa6186186e7979a18aedc47f10f15fbc701e1cc2a14c486cb920d5d334f652",
+        "duration": 6090,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1949.1,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-25",
+      "speaker": "F2",
+      "stratum": "multiple",
+      "typed": {
+        "reason": null,
+        "passed": 13
+      },
+      "standard": {
+        "id": "say-25",
+        "stratum": "multiple",
+        "speaker": "F2",
+        "wav": "12658beeb9ff0c49be2dfb6c6b771f24cbdb4d861e0df6191fbfb481cc2e14c2",
+        "duration": 5289,
+        "reason": "conditions",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1676.9,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-25",
+        "stratum": "multiple",
+        "speaker": "F2",
+        "wav": "12658beeb9ff0c49be2dfb6c6b771f24cbdb4d861e0df6191fbfb481cc2e14c2",
+        "duration": 5289,
+        "reason": null,
+        "passed": 13,
+        "stable": 1742.6,
+        "usable": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "transient": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1742.6,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-26",
+      "speaker": "M4",
+      "stratum": "multiple",
+      "typed": {
+        "reason": null,
+        "passed": 13
+      },
+      "standard": {
+        "id": "say-26",
+        "stratum": "multiple",
+        "speaker": "M4",
+        "wav": "885283784742cc474eb4ea1a8c2d7401dfcc70a7ef95deb5c874d6a25fa6d356",
+        "duration": 5262,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "regressed": true,
+        "done": 1419.4,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-26",
+        "stratum": "multiple",
+        "speaker": "M4",
+        "wav": "885283784742cc474eb4ea1a8c2d7401dfcc70a7ef95deb5c874d6a25fa6d356",
+        "duration": 5262,
+        "reason": null,
+        "passed": 13,
+        "stable": 638,
+        "usable": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "transient": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 926.9,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-27",
+      "speaker": "F4",
+      "stratum": "multiple",
+      "typed": {
+        "reason": null,
+        "passed": 15
+      },
+      "standard": {
+        "id": "say-27",
+        "stratum": "multiple",
+        "speaker": "F4",
+        "wav": "87fdc95a9c22fd47a9688dc85a9f8a2a8246e975ac5945e58d3cc7180a93de2d",
+        "duration": 4986,
+        "reason": "conditions",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "regressed": true,
+        "done": 1638.2,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-27",
+        "stratum": "multiple",
+        "speaker": "F4",
+        "wav": "87fdc95a9c22fd47a9688dc85a9f8a2a8246e975ac5945e58d3cc7180a93de2d",
+        "duration": 4986,
+        "reason": "conditions",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1720.8,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-28",
+      "speaker": "M2",
+      "stratum": "multiple",
+      "typed": {
+        "reason": null,
+        "passed": 17
+      },
+      "standard": {
+        "id": "say-28",
+        "stratum": "multiple",
+        "speaker": "M2",
+        "wav": "6d6b74294ee408df1badbb07e4c7aec9122f777e21a9cc06b9fdc53e68fc8f68",
+        "duration": 6503,
+        "reason": "target",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1694.9,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-28",
+        "stratum": "multiple",
+        "speaker": "M2",
+        "wav": "6d6b74294ee408df1badbb07e4c7aec9122f777e21a9cc06b9fdc53e68fc8f68",
+        "duration": 6503,
+        "reason": "target",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": true,
+        "done": 1430.9,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-29",
+      "speaker": "F4",
+      "stratum": "multiple",
+      "typed": {
+        "reason": "other app",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-29",
+        "stratum": "multiple",
+        "speaker": "F4",
+        "wav": "205f5ac9669adf2ceb03b6079cb425205a76c00d7ac46df8f8246ae20ae53acf",
+        "duration": 5459,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1795.5,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-29",
+        "stratum": "multiple",
+        "speaker": "F4",
+        "wav": "205f5ac9669adf2ceb03b6079cb425205a76c00d7ac46df8f8246ae20ae53acf",
+        "duration": 5459,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1818.3,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-30",
+      "speaker": "M2",
+      "stratum": "multiple",
+      "typed": {
+        "reason": null,
+        "passed": 15
+      },
+      "standard": {
+        "id": "say-30",
+        "stratum": "multiple",
+        "speaker": "M2",
+        "wav": "dcda8e748ebb3a6188d260037a9b1e1787fe1151e1080df5f1721a73adcff7c6",
+        "duration": 5518,
+        "reason": null,
+        "passed": 15,
+        "stable": 469.1,
+        "usable": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "transient": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1801.6,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-30",
+        "stratum": "multiple",
+        "speaker": "M2",
+        "wav": "dcda8e748ebb3a6188d260037a9b1e1787fe1151e1080df5f1721a73adcff7c6",
+        "duration": 5518,
+        "reason": null,
+        "passed": 15,
+        "stable": -29,
+        "usable": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "transient": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "regressed": false,
+        "done": 1751.5,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-31",
+      "speaker": "F2",
+      "stratum": "implicit",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-31",
+        "stratum": "implicit",
+        "speaker": "F2",
+        "wav": "c5ef6019c27c89d02612263f65d31474a74416725c723fcd1dcd35f095d625c4",
+        "duration": 2505,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1981.3,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-31",
+        "stratum": "implicit",
+        "speaker": "F2",
+        "wav": "c5ef6019c27c89d02612263f65d31474a74416725c723fcd1dcd35f095d625c4",
+        "duration": 2505,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1911.3,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-32",
+      "speaker": "M4",
+      "stratum": "implicit",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-32",
+        "stratum": "implicit",
+        "speaker": "M4",
+        "wav": "ec5f1f6724e776e104e9f9ff7aa75d48e67a4dec249d2104ba44859019a20c43",
+        "duration": 5902,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1690.3,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-32",
+        "stratum": "implicit",
+        "speaker": "M4",
+        "wav": "ec5f1f6724e776e104e9f9ff7aa75d48e67a4dec249d2104ba44859019a20c43",
+        "duration": 5902,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1670.1,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-33",
+      "speaker": "F2",
+      "stratum": "implicit",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-33",
+        "stratum": "implicit",
+        "speaker": "F2",
+        "wav": "4599d1f94a09224696535360e0ad761ad14d887021065c0a34a7e4f154b6fe0c",
+        "duration": 3995,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1690.2,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-33",
+        "stratum": "implicit",
+        "speaker": "F2",
+        "wav": "4599d1f94a09224696535360e0ad761ad14d887021065c0a34a7e4f154b6fe0c",
+        "duration": 3995,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1675,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-34",
+      "speaker": "M4",
+      "stratum": "implicit",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-34",
+        "stratum": "implicit",
+        "speaker": "M4",
+        "wav": "19f55abeb07ee0f917c545354af1213ed63b6672c971f330598ca9b003a991a5",
+        "duration": 3563,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1868.4,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-34",
+        "stratum": "implicit",
+        "speaker": "M4",
+        "wav": "19f55abeb07ee0f917c545354af1213ed63b6672c971f330598ca9b003a991a5",
+        "duration": 3563,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1829.9,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-35",
+      "speaker": "F4",
+      "stratum": "implicit",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-35",
+        "stratum": "implicit",
+        "speaker": "F4",
+        "wav": "9def785738fe69b9a52844c09fbcf804cfa409fb00042eb1d363d4ab4b355be2",
+        "duration": 2373,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1692.3,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-35",
+        "stratum": "implicit",
+        "speaker": "F4",
+        "wav": "9def785738fe69b9a52844c09fbcf804cfa409fb00042eb1d363d4ab4b355be2",
+        "duration": 2373,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1721.2,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-36",
+      "speaker": "M2",
+      "stratum": "implicit",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-36",
+        "stratum": "implicit",
+        "speaker": "M2",
+        "wav": "e8bb7fc1decc72218e05e5194b29ca0e481db1906cad5589b382dff17370b4a8",
+        "duration": 3840,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1844.5,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-36",
+        "stratum": "implicit",
+        "speaker": "M2",
+        "wav": "e8bb7fc1decc72218e05e5194b29ca0e481db1906cad5589b382dff17370b4a8",
+        "duration": 3840,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1542.7,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-37",
+      "speaker": "F4",
+      "stratum": "implicit",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-37",
+        "stratum": "implicit",
+        "speaker": "F4",
+        "wav": "51efd89fc9ac163b64d4c61eb8b179625095c20ffa0e666b3e9ea9928c1fefd6",
+        "duration": 2001,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1747,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-37",
+        "stratum": "implicit",
+        "speaker": "F4",
+        "wav": "51efd89fc9ac163b64d4c61eb8b179625095c20ffa0e666b3e9ea9928c1fefd6",
+        "duration": 2001,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1818.2,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-38",
+      "speaker": "M2",
+      "stratum": "implicit",
+      "typed": {
+        "reason": "other app",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-38",
+        "stratum": "implicit",
+        "speaker": "M2",
+        "wav": "0a7f4028c1b0f964b7a23fd663ab552750bac264288d8b188c2864b0328f9ee7",
+        "duration": 3481,
+        "reason": "other app",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1885.3,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-38",
+        "stratum": "implicit",
+        "speaker": "M2",
+        "wav": "0a7f4028c1b0f964b7a23fd663ab552750bac264288d8b188c2864b0328f9ee7",
+        "duration": 3481,
+        "reason": "other app",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1974.3,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-39",
+      "speaker": "F2",
+      "stratum": "implicit",
+      "typed": {
+        "reason": "other app",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-39",
+        "stratum": "implicit",
+        "speaker": "F2",
+        "wav": "a351732f4fc6a077bc1f783382db91c728370a53ddbe8858eadca300e1f80826",
+        "duration": 4535,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1452.2,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-39",
+        "stratum": "implicit",
+        "speaker": "F2",
+        "wav": "a351732f4fc6a077bc1f783382db91c728370a53ddbe8858eadca300e1f80826",
+        "duration": 4535,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1427.8,
+        "early": false,
+        "flush": false
+      }
+    },
+    {
+      "id": "say-40",
+      "speaker": "M4",
+      "stratum": "implicit",
+      "typed": {
+        "reason": "controls",
+        "passed": 0
+      },
+      "standard": {
+        "id": "say-40",
+        "stratum": "implicit",
+        "speaker": "M4",
+        "wav": "c9042969f97037e7255f5f22ffca27060b71be3134ee0b8de91e463b51bb3dc4",
+        "duration": 5485,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1840.2,
+        "early": false,
+        "flush": false
+      },
+      "drafts": {
+        "id": "say-40",
+        "stratum": "implicit",
+        "speaker": "M4",
+        "wav": "c9042969f97037e7255f5f22ffca27060b71be3134ee0b8de91e463b51bb3dc4",
+        "duration": 5485,
+        "reason": "controls",
+        "passed": 0,
+        "stable": null,
+        "usable": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "transient": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "regressed": false,
+        "done": 1773.4,
+        "early": false,
+        "flush": false
+      }
+    }
+  ]
+}
