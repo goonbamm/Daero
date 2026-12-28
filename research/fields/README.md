@@ -92,3 +92,16 @@ PYTHON=python3 node research/math/listen.js research/fields/goals.jsonl "$W/voic
 ```
 
 The [demo recording](sample.mp3) uses [Supertonic 2](https://huggingface.co/Supertone/supertonic-2/tree/75e6727618a02f323c720cba9478152d4bc16ca4), M1, seed 712094 and [timed recognition events](sample.json). It is a development sample, separate from the test cohort. The ZIP includes the Daero MIT license and the WikiSQL notice.
+
+## Verify the archived study
+
+[First results and limitations](RESULTS.md) · [Saved summary](../results/fields/summary.json)
+
+```sh
+npm run report:fields
+# After generating your own output files using this page's commands
+node research/fields/clusters.js "$W/test-text.jsonl" "$W" "$W/test-clusters.jsonl"
+node research/fields/report.js --results="$W" --data="$W" --audio="$W/voice" --write
+```
+
+The direct report verifies the frozen HTML hash. Use the [first test commit](https://github.com/goonbamm/realtime-genapp/tree/d2ba217648bdca1337d714cdfce4f3129da1159a) to build that artifact if using a later revision. The reporting scripts were added after the first measurements.

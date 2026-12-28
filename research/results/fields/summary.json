@@ -1,0 +1,1059 @@
+{
+  "hashes": {
+    "text": "b33f32ff23bf83912cc511c2f05a9196aa5e39e6b5560a371c93160714120ccb",
+    "dom": "c4088df5442cbf4ca7ed382cdf8721308c17e886ba7d8e4b606bbae25c0ef220",
+    "standard": "b2b0eede859853dab4564baa16b13dc4a2323321bca0e27fbf6d7a7d5d7b5b05",
+    "drafts": "b4510e895fdbb999a226e1ba18407817516be545f0645942b9159254785dd593",
+    "ko": "f6c9b636c2b390331b73828baceafb9ebb2434956266a85a3920bf4c8354b50a",
+    "clusters": "6b61d4798121c498a2d2e4ffb4b4f03ec6c68cd339e68e32232d2d73b780296d"
+  },
+  "english": {
+    "total": 15878,
+    "exclusions": {
+      "unmentionedOrAmbiguous": 4672,
+      "column": 3477,
+      "value": 2929,
+      "form": 288
+    },
+    "duplicates": {
+      "primary": 4485,
+      "earlier": 11,
+      "local": 16
+    },
+    "reference": 4512,
+    "by": {
+      "admitted": {
+        "n": 4512,
+        "learned": {
+          "ok": 3521,
+          "steps": 38884,
+          "timing": [
+            3.352,
+            7.174
+          ],
+          "failures": {
+            "conditions": 341,
+            "operation": 431,
+            "target": 206,
+            "no plan": 13
+          }
+        },
+        "nearest": {
+          "ok": 1780,
+          "steps": 18391,
+          "timing": [
+            0.444,
+            1.199
+          ],
+          "failures": {
+            "operation": 1189,
+            "conditions": 963,
+            "target": 507,
+            "no plan": 73
+          }
+        },
+        "paired": {
+          "both": 1703,
+          "wins": 1818,
+          "losses": 77,
+          "neither": 914
+        }
+      },
+      "primary": {
+        "n": 4485,
+        "learned": {
+          "ok": 3496,
+          "steps": 38626,
+          "timing": [
+            3.355,
+            7.182
+          ],
+          "failures": {
+            "conditions": 340,
+            "operation": 430,
+            "target": 206,
+            "no plan": 13
+          }
+        },
+        "nearest": {
+          "ok": 1761,
+          "steps": 18198,
+          "timing": [
+            0.445,
+            1.2
+          ],
+          "failures": {
+            "operation": 1188,
+            "conditions": 958,
+            "target": 505,
+            "no plan": 73
+          }
+        },
+        "paired": {
+          "both": 1685,
+          "wins": 1811,
+          "losses": 76,
+          "neither": 913
+        }
+      },
+      "form": {
+        "n": 2391,
+        "learned": {
+          "ok": 1618,
+          "steps": 18830,
+          "timing": [
+            3.796,
+            7.869
+          ],
+          "failures": {
+            "conditions": 267,
+            "operation": 322,
+            "target": 172,
+            "no plan": 12
+          }
+        },
+        "nearest": {
+          "ok": 413,
+          "steps": 4295,
+          "timing": [
+            0.477,
+            1.368
+          ],
+          "failures": {
+            "operation": 897,
+            "conditions": 650,
+            "target": 372,
+            "no plan": 59
+          }
+        },
+        "paired": {
+          "both": 373,
+          "wins": 1245,
+          "losses": 40,
+          "neither": 733
+        }
+      },
+      "any": {
+        "n": 615,
+        "learned": {
+          "ok": 408,
+          "steps": 4492,
+          "timing": [
+            3.493,
+            7.227
+          ],
+          "failures": {
+            "conditions": 83,
+            "operation": 61,
+            "target": 58,
+            "no plan": 5
+          }
+        },
+        "nearest": {
+          "ok": 161,
+          "steps": 1649,
+          "timing": [
+            0.461,
+            1.112
+          ],
+          "failures": {
+            "operation": 167,
+            "conditions": 146,
+            "target": 128,
+            "no plan": 13
+          }
+        },
+        "paired": {
+          "both": 145,
+          "wins": 263,
+          "losses": 16,
+          "neither": 191
+        }
+      },
+      "all": {
+        "n": 191,
+        "learned": {
+          "ok": 128,
+          "steps": 1319,
+          "timing": [
+            3.498,
+            7.539
+          ],
+          "failures": {
+            "conditions": 25,
+            "operation": 20,
+            "target": 17,
+            "no plan": 1
+          }
+        },
+        "nearest": {
+          "ok": 49,
+          "steps": 483,
+          "timing": [
+            0.462,
+            1.051
+          ],
+          "failures": {
+            "operation": 55,
+            "conditions": 46,
+            "target": 37,
+            "no plan": 4
+          }
+        },
+        "paired": {
+          "both": 47,
+          "wins": 81,
+          "losses": 2,
+          "neither": 61
+        }
+      },
+      "hard": {
+        "n": 350,
+        "learned": {
+          "ok": 195,
+          "steps": 2250,
+          "timing": [
+            3.792,
+            7.547
+          ],
+          "failures": {
+            "conditions": 58,
+            "operation": 48,
+            "target": 45,
+            "no plan": 4
+          }
+        },
+        "nearest": {
+          "ok": 37,
+          "steps": 385,
+          "timing": [
+            0.479,
+            1.112
+          ],
+          "failures": {
+            "operation": 127,
+            "conditions": 88,
+            "target": 89,
+            "no plan": 9
+          }
+        },
+        "paired": {
+          "both": 31,
+          "wins": 164,
+          "losses": 6,
+          "neither": 149
+        }
+      },
+      "list": {
+        "n": 3064,
+        "learned": {
+          "ok": 2564,
+          "steps": 27697,
+          "timing": [
+            3.117,
+            6.413
+          ],
+          "failures": {
+            "conditions": 239,
+            "operation": 86,
+            "target": 168,
+            "no plan": 7
+          }
+        },
+        "nearest": {
+          "ok": 1516,
+          "steps": 15646,
+          "timing": [
+            0.426,
+            1.156
+          ],
+          "failures": {
+            "conditions": 704,
+            "target": 447,
+            "operation": 361,
+            "no plan": 36
+          }
+        },
+        "paired": {
+          "both": 1457,
+          "wins": 1107,
+          "losses": 59,
+          "neither": 441
+        }
+      },
+      "max": {
+        "n": 273,
+        "learned": {
+          "ok": 183,
+          "steps": 2296,
+          "timing": [
+            4.082,
+            7.971
+          ],
+          "failures": {
+            "operation": 59,
+            "target": 12,
+            "conditions": 19
+          }
+        },
+        "nearest": {
+          "ok": 35,
+          "steps": 395,
+          "timing": [
+            0.497,
+            1.247
+          ],
+          "failures": {
+            "operation": 180,
+            "target": 21,
+            "conditions": 34,
+            "no plan": 3
+          }
+        },
+        "paired": {
+          "both": 31,
+          "wins": 152,
+          "losses": 4,
+          "neither": 86
+        }
+      },
+      "min": {
+        "n": 261,
+        "learned": {
+          "ok": 184,
+          "steps": 2261,
+          "timing": [
+            4.049,
+            8.23
+          ],
+          "failures": {
+            "target": 12,
+            "operation": 47,
+            "conditions": 17,
+            "no plan": 1
+          }
+        },
+        "nearest": {
+          "ok": 33,
+          "steps": 383,
+          "timing": [
+            0.502,
+            1.599
+          ],
+          "failures": {
+            "operation": 190,
+            "conditions": 15,
+            "target": 15,
+            "no plan": 8
+          }
+        },
+        "paired": {
+          "both": 31,
+          "wins": 153,
+          "losses": 2,
+          "neither": 75
+        }
+      },
+      "count": {
+        "n": 503,
+        "learned": {
+          "ok": 356,
+          "steps": 3659,
+          "timing": [
+            3.575,
+            8.462
+          ],
+          "failures": {
+            "conditions": 50,
+            "operation": 94,
+            "no plan": 3
+          }
+        },
+        "nearest": {
+          "ok": 131,
+          "steps": 1216,
+          "timing": [
+            0.448,
+            1.171
+          ],
+          "failures": {
+            "operation": 195,
+            "conditions": 163,
+            "no plan": 14
+          }
+        },
+        "paired": {
+          "both": 124,
+          "wins": 232,
+          "losses": 7,
+          "neither": 140
+        }
+      },
+      "sum": {
+        "n": 184,
+        "learned": {
+          "ok": 77,
+          "steps": 1025,
+          "timing": [
+            4.468,
+            8.98
+          ],
+          "failures": {
+            "operation": 97,
+            "target": 3,
+            "conditions": 7
+          }
+        },
+        "nearest": {
+          "ok": 15,
+          "steps": 180,
+          "timing": [
+            0.489,
+            1.317
+          ],
+          "failures": {
+            "target": 11,
+            "operation": 131,
+            "no plan": 5,
+            "conditions": 22
+          }
+        },
+        "paired": {
+          "both": 14,
+          "wins": 63,
+          "losses": 1,
+          "neither": 106
+        }
+      },
+      "mean": {
+        "n": 200,
+        "learned": {
+          "ok": 132,
+          "steps": 1688,
+          "timing": [
+            4.187,
+            7.936
+          ],
+          "failures": {
+            "operation": 47,
+            "conditions": 8,
+            "target": 11,
+            "no plan": 2
+          }
+        },
+        "nearest": {
+          "ok": 31,
+          "steps": 378,
+          "timing": [
+            0.497,
+            1.52
+          ],
+          "failures": {
+            "operation": 131,
+            "conditions": 20,
+            "no plan": 7,
+            "target": 11
+          }
+        },
+        "paired": {
+          "both": 28,
+          "wins": 104,
+          "losses": 3,
+          "neither": 65
+        }
+      },
+      "conditions1": {
+        "n": 3233,
+        "learned": {
+          "ok": 2569,
+          "steps": 25581,
+          "timing": [
+            2.934,
+            5.547
+          ],
+          "failures": {
+            "conditions": 231,
+            "operation": 259,
+            "target": 167,
+            "no plan": 7
+          }
+        },
+        "nearest": {
+          "ok": 1581,
+          "steps": 15738,
+          "timing": [
+            0.415,
+            1.104
+          ],
+          "failures": {
+            "operation": 685,
+            "conditions": 586,
+            "target": 357,
+            "no plan": 24
+          }
+        },
+        "paired": {
+          "both": 1510,
+          "wins": 1059,
+          "losses": 71,
+          "neither": 593
+        }
+      },
+      "conditions2": {
+        "n": 1053,
+        "learned": {
+          "ok": 794,
+          "steps": 10764,
+          "timing": [
+            4.613,
+            8.181
+          ],
+          "failures": {
+            "conditions": 87,
+            "operation": 134,
+            "no plan": 5,
+            "target": 33
+          }
+        },
+        "nearest": {
+          "ok": 172,
+          "steps": 2321,
+          "timing": [
+            0.511,
+            1.487
+          ],
+          "failures": {
+            "operation": 412,
+            "target": 125,
+            "conditions": 320,
+            "no plan": 24
+          }
+        },
+        "paired": {
+          "both": 167,
+          "wins": 627,
+          "losses": 5,
+          "neither": 254
+        }
+      },
+      "conditions3": {
+        "n": 199,
+        "learned": {
+          "ok": 133,
+          "steps": 2281,
+          "timing": [
+            6.329,
+            11.12
+          ],
+          "failures": {
+            "conditions": 22,
+            "operation": 37,
+            "target": 6,
+            "no plan": 1
+          }
+        },
+        "nearest": {
+          "ok": 8,
+          "steps": 139,
+          "timing": [
+            0.533,
+            1.408
+          ],
+          "failures": {
+            "operation": 91,
+            "conditions": 52,
+            "target": 23,
+            "no plan": 25
+          }
+        },
+        "paired": {
+          "both": 8,
+          "wins": 125,
+          "losses": 0,
+          "neither": 66
+        }
+      }
+    },
+    "ui": {
+      "browser": "156.0.8078.79",
+      "n": 100,
+      "differences": [],
+      "ok": 80,
+      "steps": 852,
+      "sync": [
+        13.4,
+        27.3
+      ],
+      "frames": [
+        25,
+        42.1
+      ]
+    },
+    "targets": {
+      "coverage": true,
+      "primary": true,
+      "hard": true,
+      "wins": true,
+      "timing": true,
+      "agreement": true
+    },
+    "passed": true,
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "node": "v24.22.3"
+  },
+  "uncertainty": {
+    "seed": 62170,
+    "iterations": 2000,
+    "primary": {
+      "tables": 2399,
+      "learned": [
+        76.423,
+        79.425
+      ],
+      "nearest": [
+        37.483,
+        41
+      ],
+      "delta": [
+        37.005,
+        40.442
+      ]
+    },
+    "hard": {
+      "tables": 239,
+      "learned": [
+        49.848,
+        61.404
+      ],
+      "nearest": [
+        7.008,
+        14.368
+      ],
+      "delta": [
+        39.169,
+        51.136
+      ]
+    }
+  },
+  "korean": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "browser": "156.0.8078.79",
+    "overall": {
+      "n": 40,
+      "typed": 28,
+      "standard": [
+        10,
+        14,
+        19,
+        20
+      ],
+      "drafts": [
+        13,
+        22,
+        23,
+        23
+      ]
+    },
+    "by": {
+      "equality": {
+        "n": 10,
+        "typed": 9,
+        "standard": [
+          5,
+          7,
+          6,
+          6
+        ],
+        "drafts": [
+          6,
+          7,
+          7,
+          7
+        ]
+      },
+      "threshold": {
+        "n": 10,
+        "typed": 8,
+        "standard": [
+          1,
+          4,
+          6,
+          7
+        ],
+        "drafts": [
+          4,
+          7,
+          8,
+          8
+        ]
+      },
+      "combined": {
+        "n": 10,
+        "typed": 10,
+        "standard": [
+          3,
+          3,
+          6,
+          6
+        ],
+        "drafts": [
+          2,
+          7,
+          7,
+          7
+        ]
+      },
+      "conversational": {
+        "n": 10,
+        "typed": 1,
+        "standard": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "drafts": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "pairedChanges": [
+      {
+        "both": 8,
+        "wins": 5,
+        "losses": 2,
+        "neither": 25
+      },
+      {
+        "both": 12,
+        "wins": 10,
+        "losses": 2,
+        "neither": 16
+      },
+      {
+        "both": 18,
+        "wins": 5,
+        "losses": 1,
+        "neither": 16
+      },
+      {
+        "both": 19,
+        "wins": 4,
+        "losses": 1,
+        "neither": 16
+      }
+    ],
+    "typedDisagreements": [],
+    "typedFrames": [
+      22.1,
+      45.6
+    ],
+    "standard": {
+      "counts": [
+        10,
+        14,
+        19,
+        20
+      ],
+      "stable": [
+        211.6,
+        1681.4
+      ],
+      "done": [
+        1811.6,
+        1986.1
+      ],
+      "lateLosses": [
+        "fld-01",
+        "fld-27"
+      ],
+      "browser": 20,
+      "disagreements": [],
+      "steps": 225,
+      "failures": {
+        "target": 7,
+        "conditions": 5,
+        "operation": 2,
+        "not visible": 6
+      }
+    },
+    "drafts": {
+      "counts": [
+        13,
+        22,
+        23,
+        23
+      ],
+      "stable": [
+        -14.4,
+        1699.7
+      ],
+      "done": [
+        1752.6,
+        2036.9
+      ],
+      "lateLosses": [],
+      "browser": 23,
+      "disagreements": [],
+      "steps": 262,
+      "failures": {
+        "target": 5,
+        "conditions": 4,
+        "operation": 2,
+        "not visible": 6
+      }
+    },
+    "targets": {
+      "typed": false,
+      "early": true,
+      "late": false,
+      "beatsStandard": true
+    },
+    "passed": false,
+    "ids": [
+      [
+        "fld-01",
+        1,
+        "1100",
+        "1111"
+      ],
+      [
+        "fld-02",
+        1,
+        "1111",
+        "1111"
+      ],
+      [
+        "fld-03",
+        0,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-04",
+        1,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-05",
+        1,
+        "1111",
+        "1111"
+      ],
+      [
+        "fld-06",
+        1,
+        "1111",
+        "1111"
+      ],
+      [
+        "fld-07",
+        1,
+        "0111",
+        "0111"
+      ],
+      [
+        "fld-08",
+        1,
+        "1111",
+        "1111"
+      ],
+      [
+        "fld-09",
+        1,
+        "0111",
+        "1111"
+      ],
+      [
+        "fld-10",
+        1,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-11",
+        0,
+        "1111",
+        "1111"
+      ],
+      [
+        "fld-12",
+        1,
+        "0001",
+        "1111"
+      ],
+      [
+        "fld-13",
+        1,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-14",
+        0,
+        "0111",
+        "0111"
+      ],
+      [
+        "fld-15",
+        1,
+        "0000",
+        "1111"
+      ],
+      [
+        "fld-16",
+        1,
+        "0011",
+        "1111"
+      ],
+      [
+        "fld-17",
+        1,
+        "0011",
+        "0111"
+      ],
+      [
+        "fld-18",
+        1,
+        "0111",
+        "0111"
+      ],
+      [
+        "fld-19",
+        1,
+        "0111",
+        "0011"
+      ],
+      [
+        "fld-20",
+        1,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-21",
+        1,
+        "0111",
+        "0111"
+      ],
+      [
+        "fld-22",
+        1,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-23",
+        1,
+        "1011",
+        "0111"
+      ],
+      [
+        "fld-24",
+        1,
+        "0011",
+        "0111"
+      ],
+      [
+        "fld-25",
+        1,
+        "0000",
+        "0111"
+      ],
+      [
+        "fld-26",
+        1,
+        "0011",
+        "1111"
+      ],
+      [
+        "fld-27",
+        1,
+        "0000",
+        "0111"
+      ],
+      [
+        "fld-28",
+        1,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-29",
+        1,
+        "1111",
+        "1111"
+      ],
+      [
+        "fld-30",
+        1,
+        "1111",
+        "0000"
+      ],
+      [
+        "fld-31",
+        0,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-32",
+        0,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-33",
+        0,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-34",
+        0,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-35",
+        0,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-36",
+        0,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-37",
+        1,
+        "1011",
+        "1111"
+      ],
+      [
+        "fld-38",
+        0,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-39",
+        0,
+        "0000",
+        "0000"
+      ],
+      [
+        "fld-40",
+        0,
+        "0000",
+        "0000"
+      ]
+    ]
+  }
+}
