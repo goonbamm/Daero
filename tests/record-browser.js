@@ -125,6 +125,30 @@ try {
   }
   assert.deepEqual(await verify(page, english, false), { reason: null, passed: 14 })
 
+  const interpretation = page.locator('#interpretation')
+  assert.equal(await interpretation.isVisible(), false)
+  await page.click('#other')
+  await page.locator('#rules').getByRole('button', { name: '비 오는 날', exact: true }).click()
+  await page.click('#other')
+  assert.match(await interpretation.innerText(), /날씨 = 비/)
+  assert.match(await interpretation.innerText(), /수치 항목 → 걸음 수/)
+  await field('입력 걸음 수').fill('8400')
+  await button('기록').click()
+  const output = root.locator('output').first()
+  assert.equal(await output.innerText(), '8,400')
+  await field('일치 날씨').fill('눈')
+  assert.equal(await output.innerText(), '—')
+  assert.match(await interpretation.innerText(), /날씨 = 비/)
+  await page.click('#follow')
+  assert.match(await modal.innerText(), /문장에서 추정한 항목/)
+  await page.keyboard.press('Escape')
+  await page.setViewportSize({ width: 320, height: 820 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+  await audit()
+  await page.setViewportSize({ width: 1280, height: 820 })
+  await ask('What is the average depth where coating is amber and diameter is greater than 8?')
+  assert.equal(await interpretation.isVisible(), false)
+
   const rows = readRows('research/fields/goals.jsonl')
   let passed = 0,
     steps = 0

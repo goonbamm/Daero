@@ -1,4 +1,5 @@
-import { records } from './field-engine.js'
+import { records, recordProgram } from './field-engine.js'
+import { expandRecord, focus } from './phrases.js'
 import { missingCapability, mentionsMedication } from './capabilities.js'
 import { createQuantityPlanner } from './quantities.js'
 import { valid, markProposal, proposalFor } from './schema.js'
@@ -12,7 +13,7 @@ const relation =
 
 // This planner can construct a blank editable log. It has no access to
 // a pre-existing database, device sensors, files or third-party services.
-function candidate(text) {
+function candidate(text, implied = false) {
   if (
     typeof text !== 'string' ||
     text.length > 256 ||
@@ -32,14 +33,17 @@ function candidate(text) {
       )
     )
   const raw = text.replace(/\s/g, '')
+  // An introduction can explain why a user is comparing records.
+  // A request for a comparison itself requires a different planner.
+  if ((implied ? focus(text).replace(/\s/g, '') : raw).includes('비교')) return false
   // An attached noun ending in 약 alone is ambiguous. Keep explicit
   // medication requests with the medical capability check above.
   return (
-    predicates.test(text) &&
+    (implied || predicates.test(text)) &&
     !text
       .split(/\s+/)
       .some((word) => mentionsMedication(word) && !/[가-힣]약[이가은는]/.test(word)) &&
-    !/(?:최대몇|최소몇|어느|비교|나눠|나누|차이|이거나|또는|평균.*(?:제일|가장)|(?:가장|제일).*평균|어디|어떤|누구|선택해|비율|정렬|각각|순위|마다|[가-힣]별로|바꿔|고쳐|추가해|취소|삭제|제거|수정해|대신|알림|타이머|카운터|체크리스트|버튼|계산기|켜줘|자동|카메라|인식해|연동|실시간|가져와|불러와|송금|결제해|전송|보내줘|문자보내|진단|혈압|인슐린|처방|복용|투약|약물|복약|약품|비밀번호)/.test(
+    !/(?:최대몇|최소몇|어느|나눠|나누|차이|이거나|또는|평균.*(?:제일|가장)|(?:가장|제일).*평균|어디|어떤|누구|선택해|비율|정렬|각각|순위|마다|[가-힣]별로|바꿔|고쳐|추가해|취소|삭제|제거|수정해|대신|알림|타이머|카운터|체크리스트|버튼|계산기|켜줘|자동|카메라|인식해|연동|실시간|가져와|불러와|송금|결제해|전송|보내줘|문자보내|진단|혈압|인슐린|처방|복용|투약|약물|복약|약품|비밀번호)/.test(
       raw
     )
   )
@@ -89,28 +93,44 @@ function explicit(app) {
   })
 }
 
-/** Create a private, bounded record keeper from a question. Metadata
- * describes the generated defaults. User-entered rows stay in the VM. */
-export function designRecords(text) {
+function explicitDesign(text) {
   if (!candidate(text)) return null
   const parsed = records(text)
   if (!parsed || !explicit(parsed)) return null
-  const { source, query, summary, penalty } = parsed
+  return asDesign(parsed, Math.exp(-parsed.penalty / 2))
+}
+
+function asDesign({ source, query, summary }, score, interpretation) {
   const where = Object.freeze(query.where.map((c) => Object.freeze({ ...c })))
   return Object.freeze({
     source,
     caption: summary,
     query: Object.freeze({ ...query, where }),
-    score: Math.exp(-penalty / 2),
+    score,
+    ...(interpretation ? { interpretation } : {}),
     features: Object.freeze([tag, 'records:' + query.op]),
     examples: Object.freeze([]),
     isolated: true,
   })
 }
 
+/** Create a private, bounded record keeper from a question. Metadata
+ * describes the generated defaults. User-entered rows stay in the VM. */
+export function designRecords(text, { infer = false } = {}) {
+  const direct = explicitDesign(text)
+  if (!infer || !candidate(text, true) || !korean.test(text)) return direct
+  const inferred = expandRecord(text, explicitDesign, direct)
+  if (!inferred) return direct
+  // The tagger never inserts source. Compile the restored fields from
+  // scratch, including the regular field, type and program limits.
+  const { query, score, interpretation } = inferred
+  const compiled = recordProgram('', query, true)
+  return compiled ? asDesign(compiled, score, interpretation) : direct
+}
+
 /** Add record questions to a quantity-aware catalog. Explicit tools,
  * authored programs, aliases and ongoing edits have priority. */
-export function createRecordPlanner(markdown = '') {
+export function createRecordPlanner(markdown = '', { infer = false } = {}) {
   const base = createQuantityPlanner(markdown)
   const wrap =
     (planner) =>
@@ -129,7 +149,7 @@ export function createRecordPlanner(markdown = '') {
         )
           return prior
       } else if (!valid(previous)) return null
-      const goal = designRecords(text)
+      const goal = designRecords(text, { infer })
       return goal ? markProposal([{ type: 'program', source: goal.source }], goal) : prior
     }
   return Object.freeze({
@@ -138,7 +158,7 @@ export function createRecordPlanner(markdown = '') {
     interimPlanner: wrap(base.interimPlanner),
     guard: (text, next, previous = []) =>
       proposalFor(next)?.features.includes(tag)
-        ? candidate(text) && !/[0-9<>=]$/.test(text.trim())
+        ? candidate(text, infer) && !/[0-9<>=]$/.test(text.trim())
         : base.guard(text, next, previous),
   })
 }

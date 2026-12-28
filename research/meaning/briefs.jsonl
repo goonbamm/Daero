@@ -1,0 +1,40 @@
+{"id":"read-01","stratum":"literal","situation":"도서관에서 꾸준히 빌린 잡지","unit":"","query":{"op":"mean","target":"대여 일수","where":[{"column":"분야","cmp":"=","value":"과학"}]}}
+{"id":"read-02","stratum":"literal","situation":"태권도장에서 급수별로 치른 심사","unit":"","query":{"op":"max","target":"총점","where":[{"column":"급수","cmp":"=","value":"초급"}]}}
+{"id":"read-03","stratum":"literal","situation":"기차역에서 팔았던 승차권","unit":"","query":{"op":"min","target":"운임","where":[{"column":"좌석","cmp":"=","value":"특실"}]}}
+{"id":"read-04","stratum":"literal","situation":"내가 만든 수제 양초","unit":"","query":{"op":"list","target":"향","where":[{"column":"모양","cmp":"=","value":"별"}]}}
+{"id":"read-05","stratum":"literal","situation":"외국에 보낸 엽서","unit":"","query":{"op":"count","target":null,"where":[{"column":"나라","cmp":"=","value":"멕시코"}]}}
+{"id":"read-06","stratum":"literal","situation":"동아리에서 빌려 쓴 악기","unit":"","query":{"op":"sum","target":"대여료","where":[{"column":"종류","cmp":"=","value":"피아노"}]}}
+{"id":"read-07","stratum":"literal","situation":"우리 농장에서 수확한 토마토","unit":"","query":{"op":"min","target":"중량","where":[{"column":"품종","cmp":"=","value":"대추"}]}}
+{"id":"read-08","stratum":"literal","situation":"배드민턴 동호회의 참가자","unit":"","query":{"op":"list","target":"이름","where":[{"column":"조","cmp":"=","value":"바다"}]}}
+{"id":"read-09","stratum":"literal","situation":"내가 다닌 치과의 예약","unit":"","query":{"op":"mean","target":"대기 시간","where":[{"column":"요일","cmp":"=","value":"화요일"}]}}
+{"id":"read-10","stratum":"literal","situation":"우리 집 수족관의 물고기","unit":"","query":{"op":"count","target":null,"where":[{"column":"어항","cmp":"=","value":"창가"}]}}
+{"id":"read-11","stratum":"numeric","situation":"아파트에서 이용한 택배","unit":"킬로그램","query":{"op":"sum","target":"요금","where":[{"column":"무게","cmp":">=","value":"5"}]}}
+{"id":"read-12","stratum":"numeric","situation":"주말마다 본 전시회","unit":"원","query":{"op":"mean","target":"관람 시간","where":[{"column":"입장료","cmp":"<","value":"8000"}]}}
+{"id":"read-13","stratum":"numeric","situation":"폐목재를 활용한 화분","unit":"센티미터","query":{"op":"count","target":null,"where":[{"column":"지름","cmp":"<=","value":"20"}]}}
+{"id":"read-14","stratum":"numeric","situation":"기부한 겨울옷 상자","unit":"벌","query":{"op":"list","target":"보관 장소","where":[{"column":"수량","cmp":">","value":"6"}]}}
+{"id":"read-15","stratum":"numeric","situation":"펜션에서 잤던 여행","unit":"명","query":{"op":"max","target":"숙박비","where":[{"column":"인원","cmp":">=","value":"4"}]}}
+{"id":"read-16","stratum":"numeric","situation":"직접 재 본 지하철 환승","unit":"분","query":{"op":"min","target":"이동 거리","where":[{"column":"소요 시간","cmp":"<","value":"15"}]}}
+{"id":"read-17","stratum":"numeric","situation":"독서 토론에 쓴 책","unit":"페이지","query":{"op":"count","target":null,"where":[{"column":"분량","cmp":">","value":"300"}]}}
+{"id":"read-18","stratum":"numeric","situation":"야구 연습을 한 날","unit":"도","query":{"op":"mean","target":"타율","where":[{"column":"기온","cmp":">=","value":"12"}]}}
+{"id":"read-19","stratum":"numeric","situation":"음식점에서 주문한 메뉴","unit":"점","query":{"op":"list","target":"메뉴명","where":[{"column":"평점","cmp":">=","value":"3.5"}]}}
+{"id":"read-20","stratum":"numeric","situation":"저금통에 모아 둔 동전","unit":"개","query":{"op":"sum","target":"금액","where":[{"column":"개수","cmp":"<=","value":"50"}]}}
+{"id":"read-21","stratum":"modifier","situation":"내가 이용했던 완행열차","unit":"","query":{"op":"min","target":"운행 시간","where":[{"column":"도착지","cmp":"=","value":"여수"}]}}
+{"id":"read-22","stratum":"modifier","situation":"내가 산 차와 과일","unit":"","query":{"op":"mean","target":"가격","where":[{"column":"원산지","cmp":"=","value":"이탈리아"}]}}
+{"id":"read-23","stratum":"modifier","situation":"책방에서 종종 산 물건","unit":"","query":{"op":"sum","target":"금액","where":[{"column":"결제 수단","cmp":"=","value":"카드"}]}}
+{"id":"read-24","stratum":"modifier","situation":"동네 빵집을 하며 받은 주문","unit":"","query":{"op":"count","target":null,"where":[{"column":"주문 방식","cmp":"=","value":"배달"}]}}
+{"id":"read-25","stratum":"modifier","situation":"야외에서 자전거를 탄 날","unit":"","query":{"op":"mean","target":"속도","where":[{"column":"날씨","cmp":"=","value":"눈"}]}}
+{"id":"read-26","stratum":"modifier","situation":"캠핑을 갈 때 챙길 가방","unit":"","query":{"op":"list","target":"이름","where":[{"column":"색상","cmp":"=","value":"노랑"}]}}
+{"id":"read-27","stratum":"modifier","situation":"집을 떠나면서 탄 버스","unit":"","query":{"op":"max","target":"이동 시간","where":[{"column":"출발지","cmp":"=","value":"광주"}]}}
+{"id":"read-28","stratum":"modifier","situation":"우리 동아리 회원","unit":"","query":{"op":"count","target":null,"where":[{"column":"회원 구분","cmp":"=","value":"유료"}]}}
+{"id":"read-29","stratum":"modifier","situation":"공원에서 산책한 날","unit":"","query":{"op":"max","target":"걸음 수","where":[{"column":"요일","cmp":"=","value":"목요일"}]}}
+{"id":"read-30","stratum":"modifier","situation":"가게에 맡긴 가전제품","unit":"","query":{"op":"list","target":"모델명","where":[{"column":"상태","cmp":"=","value":"수리 중"}]}}
+{"id":"read-31","stratum":"combined","situation":"중고로 산 소파","unit":"센티미터","query":{"op":"min","target":"가격","where":[{"column":"색상","cmp":"=","value":"파랑"},{"column":"길이","cmp":">=","value":"120"}]}}
+{"id":"read-32","stratum":"combined","situation":"직접 운영하는 대관 시설의 예약","unit":"명","query":{"op":"sum","target":"이용료","where":[{"column":"지점","cmp":"=","value":"홍대"},{"column":"인원","cmp":">","value":"5"}]}}
+{"id":"read-33","stratum":"combined","situation":"내가 좋아하는 단편 영화","unit":"분","query":{"op":"list","target":"제목","where":[{"column":"장르","cmp":"=","value":"코미디"},{"column":"길이","cmp":"<=","value":"25"}]}}
+{"id":"read-34","stratum":"combined","situation":"가족과 여행하며 탄 배","unit":"","query":{"op":"mean","target":"요금","where":[{"column":"출발지","cmp":"=","value":"부산"},{"column":"도착지","cmp":"=","value":"거제"}]}}
+{"id":"read-35","stratum":"combined","situation":"내가 길러 본 허브","unit":"시간","query":{"op":"max","target":"높이","where":[{"column":"종류","cmp":"=","value":"민트"},{"column":"일조 시간","cmp":"<","value":"7"}]}}
+{"id":"read-36","stratum":"combined","situation":"학교 팀 프로젝트의 과제들","unit":"","query":{"op":"count","target":null,"where":[{"column":"상태","cmp":"=","value":"진행 중"},{"column":"담당자","cmp":"=","value":"다희"}]}}
+{"id":"read-37","stratum":"combined","situation":"내 통장으로 받은 입금 내역","unit":"","query":{"op":"sum","target":"금액","where":[{"column":"요일","cmp":"=","value":"금요일"},{"column":"유형","cmp":"=","value":"급여"}]}}
+{"id":"read-38","stratum":"combined","situation":"일일 요가 수업의 출석 기록","unit":"회","query":{"op":"list","target":"이름","where":[{"column":"반","cmp":"=","value":"기초"},{"column":"출석 횟수","cmp":">=","value":"5"}]}}
+{"id":"read-39","stratum":"combined","situation":"식당에서 받은 주문","unit":"개","query":{"op":"mean","target":"준비 시간","where":[{"column":"주문 방식","cmp":"=","value":"포장"},{"column":"수량","cmp":">","value":"3"}]}}
+{"id":"read-40","stratum":"combined","situation":"주차장에서 나간 차","unit":"시간","query":{"op":"count","target":null,"where":[{"column":"종류","cmp":"=","value":"승용차"},{"column":"결제 수단","cmp":"=","value":"현금"},{"column":"주차 시간","cmp":"<","value":"2"}]}}

@@ -10,6 +10,7 @@ import { snapshot, confirmPage } from './screen.js'
 
 const [goals, out] = process.argv.slice(2)
 if (!out) throw Error('Usage: node research/conversation/play.js QUESTIONS OUTPUT')
+const infer = process.argv.includes('--infer')
 const rows = readRows(goals)
 const html = await readFile('dist/index.html', 'utf8')
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
@@ -35,12 +36,13 @@ try {
     }, request)
     const screen = await page.evaluate(snapshot)
     assert.equal(screen.text, request)
-    const { source, actions } = await confirmPage(page, query, screen)
+    const { source, actions } = await confirmPage(page, query, screen, { infer })
     logs.push({ id, sync: ms(timing[0]), frames: ms(timing[1]), screen, source, ...actions })
   }
   assert.deepEqual(issues, [])
   const header = {
     kind: 'main-records',
+    ...(infer ? { infer } : {}),
     chromium: browser.version(),
     cpu: cpus()[0].model,
     html: digest(html),

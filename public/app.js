@@ -95,6 +95,7 @@ const ideas = [
     '공방에서 컵을 8개씩 넣어 6상자 포장했어요. 그중 5개가 깨졌다면 온전한 컵은 몇 개일까요?',
   ],
   ['tracker', '상품 조회', '파란 제품 중 재고가 열 개 미만인 상품의 이름을 보고 싶어.'],
+  ['wave', '비 오는 날', '비 오는 날에 내가 평균 몇 걸음이나 걸었을까?'],
   ['wave', '온실 습도', '온실별로 습도가 가장 일정한 곳을 찾고 싶어'],
   [
     'spark',
@@ -361,6 +362,15 @@ function paint(specs, start = performance.now(), measure = true) {
       : '추정한 계산식 · 확인 필요'
   const records = design?.features.includes('learned:records')
   if (records) $('#route').textContent = '직접 입력하는 기록장 · 조건 확인'
+  const interpretation = $('#interpretation')
+  const notes = design?.interpretation ?? []
+  interpretation.hidden = !notes.length
+  if (notes.length)
+    interpretation.replaceChildren(
+      el('strong', null, '처음 해석한 조건'),
+      ...notes.map((line) => el('span', null, line))
+    )
+  else interpretation.replaceChildren()
   const ledger = specs.find((s) => s.type === 'tracker')
   const canLink = ledger?.fields.some(
     (f) => f.label === '금액' && f.kind === 'number' && (!f.unit || f.unit === '원')
@@ -1468,6 +1478,11 @@ function explainGoal(design) {
   list('할 수 있는 일', ['button', 'list', 'grid'])
   list('자동으로 계산하는 값', ['show', 'meter', 'chart', 'table'])
   if (design.features.includes('learned:records')) {
+    if (design.interpretation?.length) {
+      const evidence = el('ul', 'design-steps')
+      for (const note of design.interpretation) evidence.append(el('li', null, note))
+      groups.push(el('h3', null, '문장에서 추정한 항목'), evidence)
+    }
     const rules = el('ul', 'design-steps')
     const operators = { '=': '일치', '>': '초과', '<': '미만', '>=': '이상', '<=': '이하' }
     for (const { column, cmp, value } of design.query.where)

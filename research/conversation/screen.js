@@ -70,7 +70,7 @@ function exercise({ row, filters, steps, ko }) {
   })
 }
 
-export function inspect(expected, screen, ko = true) {
+export function inspect(expected, screen, ko = true, options) {
   if (
     !screen?.fields?.length ||
     screen.fields.some((f) => !f.visible) ||
@@ -78,7 +78,7 @@ export function inspect(expected, screen, ko = true) {
     !screen.buttons.includes(ko ? '기록' : 'Add')
   )
     return { reason: 'controls' }
-  const app = designRecords(screen.text)
+  const app = designRecords(screen.text, options)
   if (!app || app.caption !== screen.title) return { reason: 'other app' }
   const target = ko ? align(expected, app.query) : expected
   const reason = mismatch(target, app.query)
@@ -90,9 +90,9 @@ export function inspect(expected, screen, ko = true) {
   }
 }
 
-export async function verify(page, expected, ko = true, screen = null) {
+export async function verify(page, expected, ko = true, screen = null, options) {
   screen ??= await page.evaluate(snapshot)
-  const { reason, target, bindings } = inspect(expected, screen, ko)
+  const { reason, target, bindings } = inspect(expected, screen, ko, options)
   if (reason) return { reason, passed: 0 }
   const plan = probes(target)
   const steps = plan.map(({ action, args }) => ({ action, args }))
@@ -107,8 +107,8 @@ export async function verify(page, expected, ko = true, screen = null) {
 
 // Read the program through the same dialog a user can open. Evaluate
 // expected actions only after measuring the rendered screen.
-export async function confirmPage(page, expected, screen) {
-  const { reason, app } = inspect(expected, screen)
+export async function confirmPage(page, expected, screen, options) {
+  const { reason, app } = inspect(expected, screen, true, options)
   if (reason) return { source: null, actions: { reason, passed: 0 } }
   const source = await page.evaluate(() => {
     document.querySelector('#code').click()
@@ -119,7 +119,7 @@ export async function confirmPage(page, expected, screen) {
   })
   if (source !== app.source) return { source, actions: { reason: 'actual program', passed: 0 } }
   try {
-    return { source, actions: await verify(page, expected, true, screen) }
+    return { source, actions: await verify(page, expected, true, screen, options) }
   } catch (e) {
     // Do not discard this attempt or continue grading partial data.
     if (

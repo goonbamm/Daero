@@ -109,3 +109,12 @@ if (book) {
 }
 // @ts-expect-error Pass a request string, not a query object.
 designRecords({ op: 'count' })
+
+const implicit = designRecords('비 오는 날에 내가 평균 몇 걸음이나 걸었을까?', { infer: true })
+createSession(createRecordPlanner('', { infer: true }))
+if (implicit?.interpretation) {
+  // @ts-expect-error Initial assumptions are read-only.
+  implicit.interpretation.push('changed')
+}
+// @ts-expect-error Inference requires a boolean.
+designRecords('rain', { infer: 'yes' })

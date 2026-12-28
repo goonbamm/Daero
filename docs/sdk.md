@@ -6,7 +6,7 @@ ES modules, no runtime dependencies. The root entry point is headless. The optio
 
 ## Record books
 
-The main demo uses `createRecordPlanner()`. The `realtime-genapp/records` entry adds Korean and English data-entry questions to the quantity-aware catalog. The regular `createPlanner()` and `createQuantityPlanner()` stay available without the record models. For a dedicated input, `designRecords(text)` returns a frozen `RecordDesign` or `null`. The optional Markdown catalog, session and browser mount use the same interfaces as the other planners.
+The main demo uses `createRecordPlanner('', { infer: true })`. The `realtime-genapp/records` entry adds Korean and English data-entry questions to the quantity-aware catalog. The regular `createPlanner()` and `createQuantityPlanner()` stay available without the record models. For a dedicated input, `designRecords(text)` returns a frozen `RecordDesign` or `null`. The optional Markdown catalog, session and browser mount use the same interfaces as the other planners.
 
 ```js
 import {createMachine, createSession} from 'realtime-genapp'
@@ -31,6 +31,8 @@ if (book && state.design?.source === book.source) {
   console.log(result()) // 15
 }
 ```
+
+For Korean requests, pass `{ infer: true }` to `designRecords` or as the second argument to `createRecordPlanner` to infer some unnamed attributes. The default is off in the SDK. For example, `designRecords('비 오는 날에 내가 평균 몇 걸음이나 걸었을까?', { infer: true })` suggests the mean of 걸음 수 filtered by 날씨 = 비. Display the optional read-only `interpretation` lines alongside the initial filters. These describe how the original sentence was interpreted. Edits affect the live inputs only. A short set of language rules supplies candidate properties and measurement units to the existing parser. Unit annotations do not convert values. Other wording, negation and omitted context can lead to incomplete or incorrect books.
 
 `query` describes initial conditions only. A count uses a null target. Each of one to three distinct filters has a column, a comparison and a string literal. Numeric literals become editable numbers. The filter and new row share initial values but can be edited independently. The score is a decoding heuristic. Verify the proposed labels, operations and boundaries, especially for spoken names. The model cannot fetch data. Each independent request starts a new, empty book with room for 100 records. When you render it, let the user see and change the filters. Do not persist a generated program without considering that its field names and defaults can contain user data.
 

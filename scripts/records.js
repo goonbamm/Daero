@@ -14,6 +14,7 @@ const source = [
   "import phrases from '../fields/phrases.bin'",
   "import {unpack} from '../fields/model.js'",
   "import {language} from '../fields/design.js'",
+  "export {program as recordProgram} from '../fields/design.js'",
   "import {propose} from './infer.js'",
   'const models={}',
   'const read=data=>unpack(Uint8Array.from(atob(data),x=>x.charCodeAt(0)))',

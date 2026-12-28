@@ -365,6 +365,27 @@ h1 {
 #expand {
   order: 2;
 }
+#interpretation:not([hidden]) {
+  display: flex;
+  gap: 6px 16px;
+  padding: 11px 15px;
+  border: 1px solid #dbe4fb;
+  background: #f5f8ff;
+  color: #3a527a;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 12px;
+  border-radius: 13px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+#interpretation strong {
+  color: #214fc1;
+  font-size: 13px;
+  font-weight: 650;
+}
 #surface {
   display: block;
 }

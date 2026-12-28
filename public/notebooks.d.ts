@@ -5,7 +5,13 @@ export interface RecordCondition {
   /** Copied literal or normalized numeric threshold. */
   readonly value: string
 }
+export interface RecordOptions {
+  /** Expand implicit Korean properties and comparison phrases. Defaults to false. */
+  readonly infer?: boolean
+}
 export interface RecordDesign extends GoalDesign {
+  /** Readable assumptions at design time, independent of subsequent edits. */
+  readonly interpretation?: readonly string[]
   readonly isolated: true
   /** Initial interpretation of this request. Does not include entered rows. */
   readonly query: {
@@ -14,5 +20,8 @@ export interface RecordDesign extends GoalDesign {
     readonly where: readonly RecordCondition[]
   }
 }
-export function designRecords(text: string): RecordDesign | null
-export function createRecordPlanner(markdown?: string): ReturnType<typeof createPlanner>
+export function designRecords(text: string, options?: RecordOptions): RecordDesign | null
+export function createRecordPlanner(
+  markdown?: string,
+  options?: RecordOptions
+): ReturnType<typeof createPlanner>
