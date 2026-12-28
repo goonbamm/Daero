@@ -1,0 +1,892 @@
+{
+  "prior": "abc9d51e77ad6ffb0206cc6ed799e4ce18dafd7af462642bae2a31966e05251e",
+  "files": {
+    "public/activities.js": "bf58422b71711cd0dc9b561d867551d1f04f4ed832139a375c21b4f087161354",
+    "public/activity.js": "00fa003d7c9589ddd45a8c4949d8fdc24782b661c8b04c85d5d1c134f844a727",
+    "public/amounts.js": "60ecf0cb218a7b4052480e07c6ad4260e2263b4abc72fb79ae538bad02ab7336",
+    "public/anticipate-stream.js": "1b2120af982c1d22283d0b65f342bd7db67bb9e669b13b5a7e1cffa0cca01ebb",
+    "public/app.js": "d995845c938d68b64873cd42e0e3bd9103921f990b023e64acd2171e91f32e90",
+    "public/arithmetic.js": "099b70960fd906267a92bced94eb5f7828e4236461c1951d601610dae5ff11e1",
+    "public/attributes.js": "bcfb32baee21e3006eab646a9b96096a4425e64a1e173e908092e7b6a8a71bf3",
+    "public/batches.js": "0c93fe0843ff547da61793134cb397ddaa0880910d7b6afd7465b021430f8158",
+    "public/book.js": "75a64332ed1f73d0487aabb620ea50b9a41855af2d9c59f7b576aef3e4d4c921",
+    "public/browser.js": "bbcef9e7c617c7695661a9a59e4175fc7cd4e4a86d53ed17645a8ecc8bbb5644",
+    "public/capabilities.js": "5f40abf0088725118192b36d4105fac929440b3fa2952a4060bb3ae45fbfde74",
+    "public/charges.js": "72bb8629ded29d3dd08526a99faa4626f4ac0e136c664c52a9a99511be471bf2",
+    "public/columns.js": "4a00683dd4e31d8632a616edd741743c4a89badf530d12f5f736eac61e62f005",
+    "public/conversion.js": "c2a1a1c9c436823528afa6305443974deb264b154a05a030f40ef9bd3103d303",
+    "public/durations.js": "8faa4c3aa41903d817dea8ae0c1960d59020adea8b3a5ba7963f05f8d35e78d7",
+    "public/effect-roles.js": "511f18f560a1ba24088e96c6533d76d59fe8514ff835aff8e65023e03af71a35",
+    "public/effect-weights.js": "56c167e05febb00c49f8d80a810ed271d3126b3b863e1ef073941caba6693c50",
+    "public/effects.js": "74b81d39bf9a78100c6b24919665a2899fc52fa22fdff2800ec55302f313b019",
+    "public/equations.js": "ed07a25243b19e2a5a17c3bca071292cdf171a17e6b0148b4589267ee3d2f942",
+    "public/expr.js": "c0410c35f6c28c9a7e4fece5acd8789f5e8dba82ff86ca4ed9f8cc50321888ab",
+    "public/field-engine.js": "410ff46f4e7ac43f2579875aef1cfb93ba6055ea1b40a67fd085c18b3569aef5",
+    "public/flow-compiler.js": "c672d0519e578a11fe5bdb844486c86c9caea0c1dc84b2a7f99fd7f8da20f0be",
+    "public/flow-ops.js": "d976781cc210c34686a18cb4629df59c9a4edc10706014dbf578b95fbd7b6569",
+    "public/flow-weights.js": "abe6cdb86a7f8cc2112f5911a404ffefb0a562aec8aea982fc7008944f2a646c",
+    "public/flow.js": "db8b3b0ee06c22f12b051585913b3e54943081790e4c5596124a476cd376e08e",
+    "public/formula.js": "78fde2a7d9a2c21437ae56dd5f660d44317a4edf1786352017ad3de6c9f395fd",
+    "public/geometry.js": "7c330d9274094b2965f1510d400d7a8ef6f42f816f9b2a90a899e88ae930de83",
+    "public/goal-weights.js": "f3d8bc06ea702697a7a9693231ca40b130ebcf6390e945e17972042f200562f6",
+    "public/goals.js": "fc92c296396cebcdac74b1332f788d6126804619b4400e731b61654b363aebf1",
+    "public/graph-events.js": "cfcc459fa1bc03564df6788ce4580ead3239cd1152b420bbb0f133cb7d9547de",
+    "public/graph-formula.js": "ae086bdd3100a2a293f4d7d4a825e645ca3e3b8d58f6ceafb23db9a4388f2f39",
+    "public/graph-net.js": "48ac2d054345c432f3a68237d58583aa5da04a35a8b791a0a15cab846f413eb5",
+    "public/graph-rows.js": "16fa4fea3c137ab5ba1fb5a827dcafbb0f81f220c7120d35931cf6bc4b298351",
+    "public/graph-weights.js": "d5fecda279b39286d1a313f48e657b8bd1a2e239cdac4b4766727f9c4bac11c9",
+    "public/graph.js": "0eddb2f5c69c1fe44feae1bd5d8ae2e3fd2630e15b04fa4f4a8a5657757e01bf",
+    "public/ground.js": "89e875a450f10f021fe28071525cba504fe0bf7e40a8d7e43aa75444077a05f9",
+    "public/icons.js": "945761b58c678f2518005689bb6878329b3ceb9c440d70abbd6517d1bfd7e4e2",
+    "public/index.js": "d80abae4857196b80e25e14a625536e2ac7d04aa1c6e12d37551af9086ab7635",
+    "public/induce.js": "105ffad4bd6e8d9b6fa563a5d279142a5ad50f3e41c96ea7a0052216e42c9677",
+    "public/intensity.js": "c455e94e8311d507036d9353b1d9aa2df4f711547d66606734682f133b7a3e62",
+    "public/intent-planner.js": "796d07dbccdf151f55dfe7b3c0d986dd8d2e42103c8419acf24f507437c7f2ec",
+    "public/intent-record-weights.js": "9dbffe6752fc6be058104766df16174505bb52f8725f103ed018a66550da0d9b",
+    "public/intent-records.js": "1401ae58a1677a7b2d8cdb97a9022c4aecdcb0e94dbb8d612ef3e35072f83b9b",
+    "public/intent.js": "b03b7460d51dd714193e4a4b2ede2eabad7826ade7d3758a13895ae982749d8a",
+    "public/judge.js": "cae02b7b2ee55b561f2f4cf53fd2a9cab5c04d5d93295a1bd34d0bd858023606",
+    "public/lab.js": "0284dabe039e32da64ed6ccba1fb96effe4c9599eb58ea8902ca477ab0c5ff1d",
+    "public/landscape.js": "fc8fb148ba8ccf5b655057de9e1949fecf57f56170b44c9329a0406263756986",
+    "public/lines.js": "6f16bcf9ddd1eb13ae29cc6799ff647ed0ee1ce09859ea1c5d7f76823c9082f6",
+    "public/measure-weights.js": "e4ac2d5f2400a1f3712be4bccd6e78a4add49b4a2c95f1148997c062303e96ca",
+    "public/measures.js": "13d863f862d87c2fe22162d4ad2128a59847b9f69fbd987ba7e21d075361ab09",
+    "public/money.js": "d9e7fe825f4a056ce3b4c409dbbb22174f0d351fc01d136da09e835a5702c939",
+    "public/motion.js": "6c132a52e5d7e1840b407d15088f917255b0322b5a252e11619b0e86092e6e74",
+    "public/notebooks.js": "7c6bfcd1c7667e9bf6e4dacdbe017e3e8e027faed780b938126c0f41400ed1f2",
+    "public/numbers.js": "7e4af9d5fdc6c57a8ba2c8da55c0573fef1fc94b0abbedebf70fdd330b3eb17c",
+    "public/objectives.js": "b4dfbba0eb6f4d5fbef2a14d257cb0a6b0647106df043130125b48764b0f2796",
+    "public/observed-rates.js": "f969b73f5ef841cc48d0ae671b70aabf1ce227205cdadc1b7b448b86a48834ec",
+    "public/outline-review.js": "1dbeb5620e49fb16990c330c455a01d4006f3425367b0d30b2ccff134458319d",
+    "public/outline.js": "7e8b1c85a966ba2dde8981bf63f54bb76c54667f4bed9f12e4f4c473add6a773",
+    "public/partition.js": "d0f0bf5334ef906706224eb2ae2bcc69d70a3d2f1f5564a3238a3d10d482ad6b",
+    "public/phrases.js": "fffb8ae1c05fd47273db889dda3277f967949b193e757dab73db2361703f81a4",
+    "public/plan.js": "fc6ade6338e1328dae91ec8b1f3f8bcc4bf237fd7eab8cbcfe83c6fd2adfb0af",
+    "public/portable.js": "03af136cdde9e87eaba4e2c331526b580dac692b5ea28088798b3a83fa1511f7",
+    "public/prefill.js": "c584d3eee9cabff75370d35d390255c338fad9640ea6a9f80638aad81e1af807",
+    "public/process-view.js": "f7ea2d2a1c7fd6484d75ca485f05e74e102e1a8f9ca01294ccc267796be12d03",
+    "public/program-stream.js": "ececbd180c6280a675aec4e6775dc10170b51ec95366476b7fb8d6a566ed3eb3",
+    "public/program-view.js": "d48e98064a4085c77801bf1ddc0a9ce2225ede6eaae329c60a5bd340469d0230",
+    "public/program.js": "8beb03500edda73421d0c1dff8781879e47595a0a14e53dea134ee8f41986434",
+    "public/purpose.js": "f1193cc2bc2763f4f54fb2ce1e5fde3ca50209753fe8904f2d5c453797269116",
+    "public/quantities.js": "49d040d066ab537213959c329f8dbdfc38269763f93a6f55fe12eaf0e7b7dcf6",
+    "public/query.js": "a697325411db5d65255fd03f216c070ba210daef58822dce9a6d88488ae84f05",
+    "public/question-review.js": "3c3678d230fca262b511b77b88029d16e144667d80af1a5c56184db87f912280",
+    "public/questions.js": "1f9f5ae5e38131626699c1ebf045ca968e164d907bc608dacdd72819e4f090f1",
+    "public/recipes.js": "59e46ba41cb394df9fcb802adfc0a132ea0ba742b6d5b5b42351bf69610e4474",
+    "public/record-review.js": "674a105206a3f3a9215f2cb104d6ce6659992be9895290ed3d2e40c83690202a",
+    "public/records.js": "ce7ff9fc7495744dc73b81669d6cc9a150e948e8f887d601034049fe1507081f",
+    "public/relations.js": "b6205a8c3a82cf90d28214f2330326dc8b9c700905000f74f0235365a8576c16",
+    "public/resident.js": "212becce51441231570b03f73291ebe3133f2cfc44f1efdf65c64e9af2c15538",
+    "public/role-terms.js": "753c9a385ce400d5dc77c69d29a5104fb7e11a61ed8248beea74d20f8e646099",
+    "public/schema.js": "cf34663466705775868bf80b59cc0ae5e7a4b626d6e68842a71a9964e609c8d5",
+    "public/semantic-features.js": "6eb15e8233be8ada52fc29c043c171d58a6f6a75ad9b42726753eec29ab00df4",
+    "public/semantic-weights.js": "f2ca350eb2d894367847e498a44403ac7828369eaef791d156d0a826962ac5a1",
+    "public/semantic.js": "f817d6682aca5802073f0741880d27cbbd464e26ee21f9689da96cca07c6d6d6",
+    "public/session.js": "0331f4ecde471105644a0029de82726984b491b823c1a322df9a61e87219ef81",
+    "public/signal-weights.js": "701f8ed82323739a4f2ce43932f4a2ec922b9edf67e26d652683c5d1f4c8c4f0",
+    "public/slot-weights.js": "8744739368f17ee40e3826519cde734da524392713475116c4abd2f20fdece4f",
+    "public/slots.js": "7244693283088074dd7162643eb2c303e381787bf290b1d35bd3f4a0d38c5db0",
+    "public/spans.js": "312aa334a3ba4805f16e2b9aaa50db78420a79440d7cbf259c090c08fd4ba93d",
+    "public/spatial-rates.js": "f2fae16d3f94afa931f91b2199f7aae15a80e8898b39ee7a82f97eeb6145fbe4",
+    "public/spatial.js": "38f44cf69c29c913ec05a602621a1b6c38a003b5abd283d4ef29f34e6dcb6c0d",
+    "public/speech-clock.js": "2dd566a5b74592d4347b0d1ede39bf27c3fc5cd8cf2fab71b21f56d1723aecb0",
+    "public/synthesis.js": "fbe1c73032b2e9df05c94451feaed783cb3888d02a95bb5357933ab13afd3a6a",
+    "public/terms.js": "9df1ac4bf0abc134d7903c4a180b70614c9841cc643ef2bb3c81985db0a94c17",
+    "public/tiny-weights.js": "0718c3701f56ef8a9756121cddebbec2a79ec50c92db6531d409184731503d17",
+    "public/tiny.js": "d58a39316a36023fa9f3b6cf9c0dec6eb3b80a82433e77440a208ad3de5ed055",
+    "public/traces.js": "86821e5a7416adb1704ecb82d314e86ba47c00af1f2eb52340ea6ae003a8c0b0",
+    "public/transformer-compiler.js": "da7dd434c710f303b33d588d666e3bbdc81e1790bdcd021a14315af544950917",
+    "public/transformer-net.js": "c5cf6b57137eb244c73ca1f6369cb24555509fe928838c2cb6254e6c42c076ed",
+    "public/transformer-weights.js": "625650c989c58895fa6e61c484cbad9c53ee40c8ce0f41f94d85ca08132e9297",
+    "public/transformer.js": "10458e4cee757dffdb846eb81c5e3555f9072f23248a343213ea146a0468909e",
+    "public/units.js": "3d2d2fd9f5b276e3c03aa90e0876690b8151cfaf4f0543de082015f90a52e015",
+    "public/utterances.js": "ac5dcdee3fe2e89f6444910602342f08330f2e68b5f1fc2be7861c6334460ab9",
+    "public/validation.js": "e8ff55d3014801e2d8545080f26ca4e7568b1c8a547ebaedec6d8dd0f99dd367",
+    "public/widgets.js": "d8b07c89e444712de79b5e9f868405c12e5bf28b90b65114cc0c40ac58926f79",
+    "public/wiring-compiler.js": "b77233e0ea820212d37b7a0472a7ed8db38e6a4cd8f6049daabee0bc82587630",
+    "public/wiring-net.js": "d5b0bf2ae1ae7f6cf93c4d6f359fc4f5db040277bfbaf1fa543e4432e1e36864",
+    "public/wiring-weights.js": "be2a22897dac92e11c32eeb649057271710164977a7bac7132fe1d750117c4eb",
+    "public/wiring.js": "4bbc655c3d8a552b22ebdf064839cadda5a8f886a289ecf7db3e0586a1eb64d2",
+    "public/word-engine.js": "976ab0b0977b646f30bea756d3e1c62f7da8f7deda0fe3693a4521c16a4d5a70",
+    "research/comparison/six/overlap.py": "75f6a195c3b8ab35c3054bf58ab326620c58744ff9e65b25cdf31280f3d47f0c",
+    "research/flow/augment.py": "2f0533958dc1e5968621cdb6730e60898b332b0118576fe7b697df9455876b61",
+    "research/flow/colloquial.json": "e92ff47a50af56c566fb3995c0e80560fe1127aa776f339078abe47b15022ff6",
+    "research/flow/data.py": "0e8193e8e688041ab17c65b62200f3b222c8f1d5a390af55703aba1dcc97f3f1",
+    "research/flow/pilot.json": "9dc58e5b20b6583bd7e929d7d7b24a430bbff122702b07daaecfc88568f6677d",
+    "research/flow/reading.json": "b9fcd09799114d34b427faae9c8322c0239487cfc858aba6344548ce2518292f",
+    "research/flow/review.json": "c00bb72d53ab3b0b6159aca216418f4a15bf9fe57f2c828a5dc1d9591e0ec5e4",
+    "research/scale/factors/PROTOCOL.ko.md": "8e7ed2dd179956e2e262d672a28ddebfc62f2ec4d6bdefafc23db37205a176a1",
+    "research/scale/factors/analyze.py": "e1c0823ca3383da30f7876c91b9967497139c9b516e7fbbe45af64b5d8124370",
+    "research/scale/factors/controls.json": "68e42267d4265ff4ccb705c76b22d04fc76446af5948c11a3fc40ab819334622",
+    "research/scale/factors/examples.py": "018258dcf774efb2aa4055e77ea5f92fac11562bcecd30f67ec15ea1123b6383",
+    "research/scale/factors/fit.mjs": "cb4de8d8acb396ef2108b573204f3afcfaaa590fb586c500623f307c101fd6ac",
+    "research/scale/factors/goals.json": "65ac4cd39fccd2bccb024f5a73983d4a32a3519722156269f1cfb3bb87dc8555",
+    "research/scale/factors/load.mjs": "8e70e60db404e1014310f8d0d3651957f26323e7823a40f12f99c50f48c33206",
+    "research/scale/factors/model/corpus.json.gz": "135db8671afb408a7ff547f217dd424d6984b0bb2447b36cf4869d958b1f3869",
+    "research/scale/factors/model/plus.json.gz": "9403947d6b5bc2f2d4029e0270a7e7f88a4a9dd61a9b984d308cce7b4a5e658f",
+    "research/scale/factors/model/training.json": "83a370f38b1956d3f885d7cd8feed63ea9595edf2515f4b3bd26d7db97368640",
+    "research/scale/factors/overlap.json": "acad60fc8b3182aae49d6d1cdacb1cd757a92876f67c88fe50b235ce2e80506e",
+    "research/scale/factors/phrases.json": "71e76983e442abd4ca8d227c280112f13a212e8f3880adf7e311c2d1988f4c55",
+    "research/scale/factors/prepare.py": "16b34e65c5afe2c91f00dc2039b0eaaff843d138b84af126badf8eca52c2226d",
+    "research/scale/factors/reader.js": "a22aaa51f68547f1e1c30e09639d4a8cf08fd9d265542f407285a2e07f81046c",
+    "research/scale/factors/test-reader.mjs": "be8394740ba466ba69dfc00373aef001c6ab825963c7532715f9fc2c62b78994",
+    "research/scale/factors/trial.mjs": "cabd25de24480e0c47687387c8eaac8e2de582553d5276f4ce032d6ff3841dfe",
+    "research/scale/generate.py": "4e5fae43d37e5a58ce434ee3c661fb92bbc9fbe5e9cf5b764330d390f563d881",
+    "research/scale/projection/attach.mjs": "ca15b3112fed0902b804346ddf7afc76768c60733b8e43e1f27d37976a1cf639",
+    "research/scale/projection/design.py": "e3debcaacff2df06b14939472540fef1b3d082423338bafacbc260f41d746fd3",
+    "research/scale/projection/goals.json": "20de3b20f20442b5e46c4869fdda65ca0453723956ace0fd885a28b5a827cace",
+    "research/scale/projection/judge.mjs": "8b9b7226cf88c8cf09a1d35484d46ec48e525dc0dcc30c3b1cd766b2098dd092",
+    "research/scale/projection/lock.json": "ce727b3abede2ab5eed0ed25b24bbdf84f4f3dd7b3671be2dc0309b32a6c5b43",
+    "research/scale/projection/overlap.json": "52ec539896da00e56682c29bd2302725354f68e3e5b8fc13bf5d25a7fb74e72c",
+    "research/scale/projection/pair.mjs": "cc1346de9b2a38a9142b670f5af3af41c510c8deac3c0d330d62ca47e63ddc53",
+    "research/scale/projection/project.js": "4df771da30f044a46b195262cb39c0796591088f53dc37b51c9c8b6bd80b5139",
+    "research/scale/factors/lock.json": "abc9d51e77ad6ffb0206cc6ed799e4ce18dafd7af462642bae2a31966e05251e",
+    "research/scale/local/PROTOCOL.ko.md": "ce803866158b3cb7d7365a6c7edca09ec5f99caf0cf79113b47275715d676ee1",
+    "research/scale/local/calibrate.mjs": "06352ce8fcdaca8009811d7b65fdc62bf016ebdf65c46c36bc4e4e27f190c5b1",
+    "research/scale/local/controls.json": "68e42267d4265ff4ccb705c76b22d04fc76446af5948c11a3fc40ab819334622",
+    "research/scale/local/fit.mjs": "325de486ca34cc03bec5c155d4641b707fb70d0da78584e4b71ebf42e20c452b",
+    "research/scale/local/goals.json": "97d0528b99e767eed6ec370e933a6f1ab8c8317ad2981cf2b35bd66d6acb9bf8",
+    "research/scale/local/load.mjs": "137438f31d4c6c3a431e7ebbac9897789efcc925ee507370850bca7c0ba51ed6",
+    "research/scale/local/local-phrases.json": "1efb81201f8e7faf7be4ec8d30f7dfacda19f779c9b4def27f31b9e5b4a6356f",
+    "research/scale/local/model/aligned.json.gz": "ebc5dea6765c96d70e6407514121fc3ce3b820f883be0e7fe902ae0c64bbb596",
+    "research/scale/local/model/calibration.json": "11fe399715ab43f1763155a10197af2f2fa38429a6d664fab0c43d3191fc1cee",
+    "research/scale/local/model/pooled.json.gz": "734cd940fddca0175ab3d16928576b0edaa891c825c6c3e6c353de83da1264bc",
+    "research/scale/local/model/training.json": "84f46bb633e9bc6071ad3e448eca59fc37b7464aaf7bf5da6c0cd0a222f05a2a",
+    "research/scale/local/overlap.json": "44fe4b3d5d0553c5d62c3940c52ba45370188dff1645af5a63f6485e06edefed",
+    "research/scale/local/positions.js": "a4f569738518828819bc753d478fde93b961b81d2343d08de36e3f353ae4a392",
+    "research/scale/local/report.py": "bd663d04e906bb6d269868a85159aabbcc5d7323ac25de911425a00725fb9555",
+    "research/scale/local/study.py": "baae99a9cf5233e100fed2346d9859a083334194faca558b174575964721441f",
+    "research/scale/local/test.mjs": "a1ce68deb16e9a21ec94b760bef12b46cf7d5465b3752c79b62804e190aa2ca7",
+    "research/scale/local/trial.mjs": "7938447367bd1e4716b67e5f2af39b57695cd2017985708afd5dd030e0d62c48"
+  },
+  "seed": 9901,
+  "schedule": [
+    [
+      "M15",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M18",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "L29",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "L21",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "L28",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "M23",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "L26",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L37",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "M30",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L08",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "L39",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "M32",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L22",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L11",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "L07",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "L12",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "M13",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "L34",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "L32",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L10",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "L05",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "M24",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "M08",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "M36",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L14",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "L27",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "M20",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "M35",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "L04",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L17",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "M38",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "M29",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M17",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "L35",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "L15",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M03",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "M09",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L19",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M37",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "L20",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "L30",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "L02",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M31",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "M33",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "M34",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M39",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L25",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "M27",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L31",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M01",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M12",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "L06",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "M04",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "M10",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L13",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "M16",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M22",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L16",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "M21",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M05",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "L38",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "M19",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M40",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "M14",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "M26",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "L03",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "M11",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "L09",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "L33",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L18",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "L24",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "M06",
+      [
+        "plus",
+        "pooled",
+        "published",
+        "aligned"
+      ]
+    ],
+    [
+      "L01",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "M28",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M02",
+      [
+        "aligned",
+        "published",
+        "pooled",
+        "plus"
+      ]
+    ],
+    [
+      "L40",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M25",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "M07",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ],
+    [
+      "L36",
+      [
+        "pooled",
+        "aligned",
+        "plus",
+        "published"
+      ]
+    ],
+    [
+      "L23",
+      [
+        "published",
+        "plus",
+        "aligned",
+        "pooled"
+      ]
+    ]
+  ],
+  "arms": [
+    "published",
+    "plus",
+    "pooled",
+    "aligned"
+  ]
+}

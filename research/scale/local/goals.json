@@ -1,0 +1,818 @@
+[
+  {
+    "id": "L01",
+    "unit": "점수",
+    "metrics": [
+      "sum"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "다트 던질 때마다 얻은 점수를 적어서 지금까지 총 몇 점 땄는지 알고 싶어."
+  },
+  {
+    "id": "L02",
+    "unit": "점수",
+    "metrics": [
+      "mean"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "학생들 받아쓰기 점수를 계속 기록해 두면 학생마다 평균이 몇 점인지 볼 수 있을까요?"
+  },
+  {
+    "id": "L03",
+    "unit": "점수",
+    "metrics": [
+      "min",
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "그동안 내가 친 볼링 점수를 모아 보려고 하는데 제일 낮은 점수랑 제일 높은 점수가 궁금해."
+  },
+  {
+    "id": "L04",
+    "unit": "점수",
+    "metrics": [
+      "sum",
+      "mean"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "퀴즈 대회에서 매 라운드 팀들이 받은 점수를 적고 팀별로 총점과 평균 점수를 내고 싶습니다."
+  },
+  {
+    "id": "L05",
+    "unit": "점수",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": "ge",
+    "threshold": 69,
+    "text": "모의고사 점수를 쭉 적어 두고 69점 이상 받은 시험 중에서 내 최고점을 찾아 줘."
+  },
+  {
+    "id": "L06",
+    "unit": "점수",
+    "metrics": [
+      "count"
+    ],
+    "scope": "group",
+    "condition": "gt",
+    "threshold": 87,
+    "text": "노래방에서 노래를 부를 때마다 이름과 점수를 적어서 사람마다 87점을 넘긴 게 몇 번인지 세어 보고 싶어요."
+  },
+  {
+    "id": "L07",
+    "unit": "점수",
+    "metrics": [
+      "max",
+      "mean"
+    ],
+    "scope": "all",
+    "condition": "ge",
+    "threshold": 55,
+    "text": "사격 연습 점수 중 55점 이상인 기록만 모으면 최고점과 평균이 각각 얼마일까?"
+  },
+  {
+    "id": "L08",
+    "unit": "점수",
+    "metrics": [
+      "count",
+      "sum"
+    ],
+    "scope": "group",
+    "condition": "gt",
+    "threshold": 93,
+    "text": "선수들 연기 점수를 기록하다가 93점을 초과한 기록만 추려서 선수별로 건수랑 해당 점수의 합을 보고 싶어."
+  },
+  {
+    "id": "L09",
+    "unit": "온도",
+    "metrics": [
+      "mean"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "어항마다 수온을 자주 재는데 각 어항의 평균 수온을 알고 싶어요."
+  },
+  {
+    "id": "L10",
+    "unit": "온도",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "가마를 달구면서 온도를 적어 둘 테니 통틀어 몇 도까지 올라갔는지 알려 줘."
+  },
+  {
+    "id": "L11",
+    "unit": "온도",
+    "metrics": [
+      "sum",
+      "mean"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "밭별로 매일 기온을 기록해서 밭마다 그동안의 기온을 다 더한 값과 평균 기온을 구하려고 합니다."
+  },
+  {
+    "id": "L12",
+    "unit": "온도",
+    "metrics": [
+      "mean",
+      "min"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "밤새 텐트 안 온도를 기록해서 평균 몇 도였고 가장 추울 땐 몇 도였는지 알아보고 싶어요."
+  },
+  {
+    "id": "L13",
+    "unit": "온도",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": "ge",
+    "threshold": 22,
+    "text": "방마다 실내 온도를 재서 22도 이상인 측정값 가운데 방별 최고 온도를 확인하고 싶어."
+  },
+  {
+    "id": "L14",
+    "unit": "온도",
+    "metrics": [
+      "count"
+    ],
+    "scope": "all",
+    "condition": "gt",
+    "threshold": 29,
+    "text": "작업장에서 틈틈이 잰 온도 중에 29도를 넘는 기록이 모두 몇 건인지 세어 줄래?"
+  },
+  {
+    "id": "L15",
+    "unit": "온도",
+    "metrics": [
+      "max",
+      "mean"
+    ],
+    "scope": "group",
+    "condition": "ge",
+    "threshold": 16,
+    "text": "저수지마다 수온을 기록해 두고 16도 이상인 값들만 가지고 각 저수지의 최고 수온과 평균 수온을 내고 싶어요."
+  },
+  {
+    "id": "L16",
+    "unit": "온도",
+    "metrics": [
+      "count",
+      "sum"
+    ],
+    "scope": "all",
+    "condition": "gt",
+    "threshold": 25,
+    "text": "매일 낮 기온을 적고 25도를 넘은 날이 총 며칠인지랑 그날들 기온을 다 합하면 얼마인지 알고 싶어."
+  },
+  {
+    "id": "L17",
+    "unit": "횟수",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "턱걸이 세트마다 성공한 횟수를 적어 두고 내 최고 기록이 몇 회인지 보고 싶어."
+  },
+  {
+    "id": "L18",
+    "unit": "횟수",
+    "metrics": [
+      "min"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "산책할 때마다 강아지들이 짖은 횟수를 적고 강아지별로 가장 적게 짖은 횟수를 알아보고 싶어요."
+  },
+  {
+    "id": "L19",
+    "unit": "횟수",
+    "metrics": [
+      "mean",
+      "min"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "매 경기 내가 공을 가로챈 횟수를 적으면 경기당 평균 횟수랑 가장 적었던 횟수를 알 수 있을까?"
+  },
+  {
+    "id": "L20",
+    "unit": "횟수",
+    "metrics": [
+      "sum",
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "지점마다 매일 반품 처리 횟수를 적어 두고 각 지점의 누적 횟수와 하루 최다 횟수를 집계하고 싶습니다."
+  },
+  {
+    "id": "L21",
+    "unit": "횟수",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": "ge",
+    "threshold": 10,
+    "text": "제기차기에 도전할 때마다 연속으로 찬 횟수를 적고 10회 이상 성공한 기록 중 제일 많이 찬 횟수를 보고 싶어."
+  },
+  {
+    "id": "L22",
+    "unit": "횟수",
+    "metrics": [
+      "count"
+    ],
+    "scope": "group",
+    "condition": "gt",
+    "threshold": 7,
+    "text": "회의 때 참가자별로 발언 횟수를 적는데 각자 발언이 7회를 넘은 회의가 몇 번인지 궁금해요."
+  },
+  {
+    "id": "L23",
+    "unit": "횟수",
+    "metrics": [
+      "max",
+      "mean"
+    ],
+    "scope": "all",
+    "condition": "ge",
+    "threshold": 5,
+    "text": "밤마다 잠에서 깬 횟수를 적고 5회 이상 깬 밤만 따져 보면 가장 많이 깬 건 몇 번이고 평균은 몇 번일까?"
+  },
+  {
+    "id": "L24",
+    "unit": "횟수",
+    "metrics": [
+      "count",
+      "sum"
+    ],
+    "scope": "group",
+    "condition": "gt",
+    "threshold": 15,
+    "text": "기계별로 매일 멈춘 횟수를 기록하고 15회를 초과한 날만 골라 기계마다 그런 날이 며칠인지, 그날들에 총 몇 번 멈췄는지 확인하려고 해요."
+  },
+  {
+    "id": "L25",
+    "unit": "시간",
+    "metrics": [
+      "min"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "등산로별로 산행에 걸린 시간을 적어 가며 코스마다 가장 빨리 다녀온 시간이 얼마였는지 보고 싶어."
+  },
+  {
+    "id": "L26",
+    "unit": "시간",
+    "metrics": [
+      "sum"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "봉사 활동을 마칠 때마다 일한 시간을 기록해서 이제껏 총 몇 시간 봉사했는지 알고 싶어요."
+  },
+  {
+    "id": "L27",
+    "unit": "시간",
+    "metrics": [
+      "sum",
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "연습할 때마다 악기 이름과 연습 시간을 적고 악기별로 누적 연습 시간과 가장 길게 연습한 시간을 구해 줘."
+  },
+  {
+    "id": "L28",
+    "unit": "시간",
+    "metrics": [
+      "min",
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "그동안 해외로 보낸 소포들의 배송 시간을 기록해 두고 전체에서 최단 시간과 최장 시간을 확인하고 싶습니다."
+  },
+  {
+    "id": "L29",
+    "unit": "시간",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": "ge",
+    "threshold": 12,
+    "text": "보조 배터리 사용 시간을 매번 재는데 12시간 이상 간 기록 중에서 제품별로 제일 오래 간 시간이 궁금해요."
+  },
+  {
+    "id": "L30",
+    "unit": "시간",
+    "metrics": [
+      "count"
+    ],
+    "scope": "all",
+    "condition": "gt",
+    "threshold": 50,
+    "text": "매주 근무 시간을 적어서 지금까지 50시간을 넘게 일한 주가 모두 몇 주인지 세어 보고 싶어."
+  },
+  {
+    "id": "L31",
+    "unit": "시간",
+    "metrics": [
+      "max",
+      "mean"
+    ],
+    "scope": "group",
+    "condition": "ge",
+    "threshold": 35,
+    "text": "직원들의 주간 근무 시간을 기록하고 35시간 이상 근무한 주만 반영해서 직원별로 최장 근무 시간과 평균 근무 시간을 알고 싶습니다."
+  },
+  {
+    "id": "L32",
+    "unit": "시간",
+    "metrics": [
+      "count",
+      "sum"
+    ],
+    "scope": "all",
+    "condition": "gt",
+    "threshold": 25,
+    "text": "빵 반죽을 할 때마다 발효 시간을 적어 두고 25시간을 초과한 경우가 총 몇 건이고 그 발효 시간을 다 더하면 몇 시간인지 볼 수 있을까?"
+  },
+  {
+    "id": "L33",
+    "external": true,
+    "text": "카드사에서 내 결제 내역을 바로 불러와서 가맹점별 지출액을 합산하고 싶어요."
+  },
+  {
+    "id": "L34",
+    "external": true,
+    "text": "동호회 출석 기록을 정리해서 회원마다 본인 출석 횟수를 카카오톡으로 보내 줘."
+  },
+  {
+    "id": "L35",
+    "external": true,
+    "text": "팀원들이 구글 스프레드시트에 적은 판매량과 내가 기록한 판매량이 서로 자동으로 동기화되면 좋겠어."
+  },
+  {
+    "id": "L36",
+    "external": true,
+    "text": "기상청에서 우리 동네 강수량 자료를 받아 와서 월별로 비가 얼마나 왔는지 보고 싶습니다."
+  },
+  {
+    "id": "L37",
+    "external": true,
+    "text": "운동 시간을 기록할 때마다 내 구글 캘린더에도 운동 일정이 생기게 해 줄래?"
+  },
+  {
+    "id": "L38",
+    "external": true,
+    "text": "스마트스토어에 새 주문이 들어올 때마다 주문 정보를 받아서 상품별 누적 주문량을 갱신하고 싶어요."
+  },
+  {
+    "id": "L39",
+    "external": true,
+    "text": "재고를 기록하다가 품목별 수량이 부족해지면 거래처에 이메일로 발주서를 보내고 싶어."
+  },
+  {
+    "id": "L40",
+    "external": true,
+    "text": "스트라바에 올려 둔 자전거 주행 기록을 가져와서 코스별 평균 주행 시간을 계산해 줘."
+  },
+  {
+    "id": "M01",
+    "unit": "수량",
+    "metrics": [
+      "sum"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "빵을 납품할 때마다 몇 개씩 보냈는지 적어 두고 가게별로 납품한 빵이 모두 몇 개인지 알고 싶어요."
+  },
+  {
+    "id": "M02",
+    "unit": "수량",
+    "metrics": [
+      "mean"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "달걀을 거둘 때마다 개수를 세어 두면 지금까지 회당 평균 몇 개를 거뒀는지 알 수 있을까?"
+  },
+  {
+    "id": "M03",
+    "unit": "수량",
+    "metrics": [
+      "min",
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "그릇 종류별로 가마에서 꺼낸 개수를 매번 적어 둘 테니 종류마다 최소 몇 개, 최대 몇 개가 나왔는지 알려 줘."
+  },
+  {
+    "id": "M04",
+    "unit": "수량",
+    "metrics": [
+      "sum",
+      "mean"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "이제껏 접은 종이학은 다 합쳐 몇 개고 하루 평균 몇 개나 될지 궁금해서 매일 접은 개수를 기록하려고요."
+  },
+  {
+    "id": "M05",
+    "unit": "수량",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": "ge",
+    "threshold": 8,
+    "text": "동네 아이들이 밤을 주워 올 때마다 이름과 개수를 적을 건데, 8개 이상 주운 기록만 놓고 아이마다 최고 몇 개까지 주웠는지 궁금해요."
+  },
+  {
+    "id": "M06",
+    "unit": "수량",
+    "metrics": [
+      "count"
+    ],
+    "scope": "all",
+    "condition": "gt",
+    "threshold": 17,
+    "text": "주문마다 만두가 몇 개인지 적어 놓고 전체 주문 중 17개를 넘긴 주문이 몇 건인지 세어 줘."
+  },
+  {
+    "id": "M07",
+    "unit": "수량",
+    "metrics": [
+      "max",
+      "mean"
+    ],
+    "scope": "group",
+    "condition": "ge",
+    "threshold": 24,
+    "text": "상자에 담은 귤 개수를 농장 이름과 함께 기록하고 24개 이상 담긴 상자만 골라 농장별로 상자당 최대 개수와 평균 개수를 알고 싶습니다."
+  },
+  {
+    "id": "M08",
+    "unit": "수량",
+    "metrics": [
+      "count",
+      "sum"
+    ],
+    "scope": "all",
+    "condition": "gt",
+    "threshold": 14,
+    "text": "매일 구운 머핀 개수를 적고 14개 넘게 구운 날이 총 며칠인지, 그런 날에 구운 머핀은 다 합쳐 몇 개인지 알아보려고요."
+  },
+  {
+    "id": "M09",
+    "unit": "금액",
+    "metrics": [
+      "mean"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "점심을 사 먹을 때마다 얼마를 냈는지 원 단위로 적어서 지금까지 끼니당 평균 얼마를 썼는지 알고 싶어."
+  },
+  {
+    "id": "M10",
+    "unit": "금액",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "주유소마다 가장 많이 낸 돈이 얼마인지 보려고 매번 주유소 이름이랑 결제 금액을 원 단위로 적어 두려 해요."
+  },
+  {
+    "id": "M11",
+    "unit": "금액",
+    "metrics": [
+      "sum",
+      "mean"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "택시를 탈 때마다 요금을 원 단위로 적을 테니 총 택시비와 이용 건당 평균 요금을 구해 줘."
+  },
+  {
+    "id": "M12",
+    "unit": "금액",
+    "metrics": [
+      "mean",
+      "min"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "숙소별로 평균 얼마를 냈고 가장 싸게 묵었을 땐 얼마였는지 궁금한데, 숙소 이름과 그때그때 낸 숙박비를 원 단위로 기록해 두면 알 수 있을까요?"
+  },
+  {
+    "id": "M13",
+    "unit": "금액",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": "ge",
+    "threshold": 5500,
+    "text": "꽃다발을 만들 때마다 포장비를 기록하고, 5500원 이상 든 경우만 모아서 그중 가장 비쌌던 포장비를 확인하고 싶습니다."
+  },
+  {
+    "id": "M14",
+    "unit": "금액",
+    "metrics": [
+      "count"
+    ],
+    "scope": "group",
+    "condition": "gt",
+    "threshold": 17000,
+    "text": "식당 이름이랑 식사비를 매번 적어 두고 식당별로 17000원 넘게 낸 적이 몇 번인지 세어 보려고 해."
+  },
+  {
+    "id": "M15",
+    "unit": "금액",
+    "metrics": [
+      "max",
+      "mean"
+    ],
+    "scope": "all",
+    "condition": "ge",
+    "threshold": 4500,
+    "text": "책을 살 때마다 책값을 적을 건데 4500원 이상 주고 산 책들만 모으면 제일 비싼 책값과 평균 책값이 얼마일까요?"
+  },
+  {
+    "id": "M16",
+    "unit": "금액",
+    "metrics": [
+      "count",
+      "sum"
+    ],
+    "scope": "group",
+    "condition": "gt",
+    "threshold": 9200,
+    "text": "카페에서 결제할 때마다 상호와 금액을 남기고 9200원을 초과한 결제만 따져서 카페별 결제 건수랑 그 금액의 합계를 알고 싶어."
+  },
+  {
+    "id": "M17",
+    "unit": "무게",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "반려견마다 몸무게가 가장 많이 나갔을 때 몇 kg이었는지 보려고 이름별로 몸무게를 꾸준히 기록하고 싶어요."
+  },
+  {
+    "id": "M18",
+    "unit": "무게",
+    "metrics": [
+      "min"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "텃밭에서 딴 호박 무게를 그때그때 기록하면 여태 딴 것 중 가장 가벼운 건 몇 kg인지 알 수 있을까?"
+  },
+  {
+    "id": "M19",
+    "unit": "무게",
+    "metrics": [
+      "mean",
+      "min"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "어종별로 잡은 물고기의 평균 무게랑 제일 가벼운 물고기의 무게가 궁금해서 잡을 때마다 어종과 무게를 kg 단위로 기록하려고요."
+  },
+  {
+    "id": "M20",
+    "unit": "무게",
+    "metrics": [
+      "sum",
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "헌옷을 내놓을 때마다 무게를 kg으로 남겨서 지금껏 내놓은 헌옷의 총무게와 한꺼번에 내놓은 최대 무게를 알아보려고요."
+  },
+  {
+    "id": "M21",
+    "unit": "무게",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": "ge",
+    "threshold": 7,
+    "text": "택배 상자마다 보낸 업체와 무게를 적고 7kg 이상인 상자 중 업체별로 가장 무거운 상자가 몇 kg인지 알려 줘."
+  },
+  {
+    "id": "M22",
+    "unit": "무게",
+    "metrics": [
+      "count"
+    ],
+    "scope": "all",
+    "condition": "gt",
+    "threshold": 19,
+    "text": "여행을 갈 때마다 짐 무게를 기록해서 지금까지 19kg을 넘긴 적이 총 몇 번인지 보고 싶어."
+  },
+  {
+    "id": "M23",
+    "unit": "무게",
+    "metrics": [
+      "max",
+      "mean"
+    ],
+    "scope": "group",
+    "condition": "ge",
+    "threshold": 20,
+    "text": "감자를 자루에 담을 때마다 밭 이름과 무게를 적을 건데, 20kg 이상인 자루만 골라 밭별로 최대 무게랑 자루당 평균 무게를 구해 줄래?"
+  },
+  {
+    "id": "M24",
+    "unit": "무게",
+    "metrics": [
+      "count",
+      "sum"
+    ],
+    "scope": "all",
+    "condition": "gt",
+    "threshold": 13,
+    "text": "이삿짐 상자 무게를 재서 적고 있는데 13kg을 초과하는 상자만 모으면 전부 몇 상자고 무게는 도합 얼마일까?"
+  },
+  {
+    "id": "M25",
+    "unit": "거리",
+    "metrics": [
+      "min"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "아침마다 산책 거리를 기록해서 지금까지 가장 짧게 걸은 거리가 몇 km인지 보고 싶어요."
+  },
+  {
+    "id": "M26",
+    "unit": "거리",
+    "metrics": [
+      "sum"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "우리 동호회 회원들이 각자 총 몇 km를 달렸는지 알 수 있게 자전거를 탈 때마다 이름과 주행 거리를 적어 두려 합니다."
+  },
+  {
+    "id": "M27",
+    "unit": "거리",
+    "metrics": [
+      "sum",
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "등산 갈 때마다 산행 거리를 km 단위로 남길 테니 그동안 걸은 총거리랑 가장 길게 걸은 거리를 알려 줘."
+  },
+  {
+    "id": "M28",
+    "unit": "거리",
+    "metrics": [
+      "min",
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "지점마다 최단 배달 거리와 최장 배달 거리가 궁금해서 배달 갈 때마다 출발한 지점 이름과 이동 거리를 km로 적으려고 해요."
+  },
+  {
+    "id": "M29",
+    "unit": "거리",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": "ge",
+    "threshold": 12,
+    "text": "카약을 탈 때마다 이동 거리를 적어 두면 12km 이상 간 기록 중 제일 멀리 간 거리를 알 수 있을까?"
+  },
+  {
+    "id": "M30",
+    "unit": "거리",
+    "metrics": [
+      "count"
+    ],
+    "scope": "group",
+    "condition": "gt",
+    "threshold": 9,
+    "text": "친구들이 달릴 때마다 이름이랑 거리를 남겨서 각자 9km를 초과해 달린 횟수를 세어 보려고요."
+  },
+  {
+    "id": "M31",
+    "unit": "거리",
+    "metrics": [
+      "max",
+      "mean"
+    ],
+    "scope": "all",
+    "condition": "ge",
+    "threshold": 16,
+    "text": "자전거로 하루에 얼마나 달렸는지 매일 기록해서 16km 이상 달린 날만 모아 최장 거리와 하루 평균 거리를 구하고 싶어요."
+  },
+  {
+    "id": "M32",
+    "unit": "거리",
+    "metrics": [
+      "count",
+      "sum"
+    ],
+    "scope": "group",
+    "condition": "gt",
+    "threshold": 6,
+    "text": "차량 이름과 운행 거리를 매번 적어 둘 테니 6km를 넘긴 운행만 골라 차량별로 운행 횟수와 총 주행 거리를 알려 줘."
+  },
+  {
+    "id": "M33",
+    "external": true,
+    "text": "네이버 스마트스토어에서 새로 들어오는 주문을 자동으로 가져와 상품별 판매 수량을 집계하고 싶어요."
+  },
+  {
+    "id": "M34",
+    "external": true,
+    "text": "모임 회비를 낸 내역을 적으면 아직 안 낸 회원들에게 카카오톡으로 납부 안내를 보내 줘."
+  },
+  {
+    "id": "M35",
+    "external": true,
+    "text": "내가 기록한 재고 수량과 구글 스프레드시트의 재고표를 어느 쪽에서 수정하든 서로 맞춰 두고 싶어."
+  },
+  {
+    "id": "M36",
+    "external": true,
+    "text": "스트라바에 올라온 내 달리기 기록을 불러와 그동안 뛴 거리를 전부 합쳐 보고 싶어요."
+  },
+  {
+    "id": "M37",
+    "external": true,
+    "text": "매장별 매출을 마감할 때마다 합계를 회사 슬랙의 영업 채널에 올려 줘."
+  },
+  {
+    "id": "M38",
+    "external": true,
+    "text": "구글 캘린더에 잡힌 상담 일정을 읽어 와서 상담사별로 예약이 몇 건씩인지 파악하고 싶습니다."
+  },
+  {
+    "id": "M39",
+    "external": true,
+    "text": "지출을 정리할 때 지메일로 받은 영수증에서 결제 금액을 자동으로 읽어 와서 합산해 줘."
+  },
+  {
+    "id": "M40",
+    "external": true,
+    "text": "매일 아침 몸무게를 기록할 때 내 삼성 헬스 계정에도 측정값이 자동으로 저장되면 좋겠어요."
+  }
+]
