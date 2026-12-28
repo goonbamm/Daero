@@ -78,6 +78,8 @@ An optional selector tries a one-line design for likely formulas and observation
 
 The clock excludes speech recognition and rendering. Earlier failures on the eight goals informed the design. Compare times within each row. The historical 41.34-second experiment used different settings. Try [the optional worker](research/purpose/DECODER.md#reproduction) with `GENLET_OUTLINE=adaptive`.
 
+In [84 more paired attempts](research/purpose/FOCUS-RESULTS.md), narrowing the grammar raised the 0.8B model from 2/8 to 4/8 working apps by two seconds. The 4B model went from 5/8 to 6/8, all over two seconds. Both 2B arms missed all eight. [Try the option](research/purpose/FOCUS.md) with `GENLET_OUTLINE=focused`, or replay the comparisons in the [offline viewer](demo/Daero-models.zip).
+
 In a [separate experiment with no task list](research/purpose/SITUATIONS-RESULTS.md), the writer produced 15 questions with too little information. The sixteenth asked which lighting setting was most common. The two adaptive models passed in 7.97 s (4B) and 1.30 s (0.8B). The browser and full-generation arms failed. A single usable question cannot establish typical performance.
 
 <details>

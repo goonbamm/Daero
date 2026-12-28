@@ -41,3 +41,9 @@ node research/purpose/focus-report.js --prefix="$out/pair"
 ```
 
 The full-attention model can additionally use the existing private disk cache for fixed prefixes on supported systems. Verify the model interface using `node --test tests/local-model.test.js`. With the Qwen3 4B vocabulary, `GENLET_TEST_GGUF="$FOUR" "$GENLET_PYTHON" examples/model/test_greedy.py` checks the restricted grammars in both CPU samplers.
+
+## Outcome
+
+[All 84 pairs](FOCUS-RESULTS.md) are available with timings and raw worker outputs. The 0.8B model solved 4/8 additional requests within two seconds with the focused grammar and 2/8 without it. The 4B model completed one more working app, a list of unfinished items, at 2.35 seconds. Neither the 2B nor the 4B worker passed an additional request within two seconds. On the original twenty, only two calls per model entered a restricted grammar. Only one additional request passed, on 0.8B. This is an opt-in experiment on familiar requests.
+
+Run `node research/purpose/focus-report.js --check` to replay the attempts, or add `--sources` in a checkout with the generator revision available. In the [offline viewer](../../demo/Daero-models.zip) choose 문법 제한 to compare adaptive and focused responses side by side.

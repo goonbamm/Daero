@@ -42,7 +42,7 @@ try {
   await page.setContent(await readFile('dist/Daero-models.html', 'utf8'))
   const { runs } = JSON.parse(await page.textContent('#runs'))
   const pairs = runs.reduce((n, r) => n + r.cases.length, 0)
-  assert.ok(pairs >= 172)
+  assert.ok(pairs >= 284)
   assert.equal(new Set(runs.map((r) => r.file)).size, runs.length)
   for (const r of runs) {
     assert.equal(r.cases.length, { classic: 20, extra: 8, situations: 16 }[r.group])
