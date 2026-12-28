@@ -1,0 +1,40 @@
+{"id":"c01","stratum":"literal","request":"뜨개질 기록에서 실 종류가 모헤어인 것만 골라서 작품 이름을 쭉 보여 줄래?","query":{"op":"list","target":"작품 이름","where":[{"column":"실 종류","cmp":"=","value":"모헤어"}]}}
+{"id":"c02","stratum":"literal","request":"사과를 사 올 때마다 당도를 재고 있어. 품종이 홍로인 사과는 평균 당도가 얼마나 돼?","query":{"op":"mean","target":"당도","where":[{"column":"품종","cmp":"=","value":"홍로"}]}}
+{"id":"c03","stratum":"literal","request":"필름 맡길 때마다 쓴 돈을 적어 놨거든. 현상소가 빛방인 내역만 모으면 스캔 비용으로 총 얼마를 썼지?","query":{"op":"sum","target":"스캔 비용","where":[{"column":"현상소","cmp":"=","value":"빛방"}]}}
+{"id":"c04","stratum":"literal","request":"내 탐조 일지에 관찰 장소가 밤섬으로 적힌 기록이 몇 건이나 있는지 궁금해.","query":{"op":"count","target":null,"where":[{"column":"관찰 장소","cmp":"=","value":"밤섬"}]}}
+{"id":"c05","stratum":"literal","request":"리듬 게임 하면서 적어 둔 점수 중에 제일 높은 게 몇 점이더라? 난이도가 보통인 판만 따져서.","query":{"op":"max","target":"점수","where":[{"column":"난이도","cmp":"=","value":"보통"}]}}
+{"id":"c06","stratum":"numeric","request":"자전거로 멀리 나가면 밥값이 꽤 들더라고. 주행 거리가 50km 이상인 날의 식비를 다 더해 줘.","query":{"op":"sum","target":"식비","where":[{"column":"주행 거리","cmp":">=","value":"50"}]}}
+{"id":"c07","stratum":"numeric","request":"내가 재 본 소음이 70데시벨을 넘었던 카페 이름만 모아 볼 수 있을까? 다음엔 피하려고.","query":{"op":"list","target":"카페 이름","where":[{"column":"소음","cmp":">","value":"70"}]}}
+{"id":"c08","stratum":"numeric","request":"빵 구울 때 발효 시간이 평균 몇 분이었어? 반죽 온도가 24도보다 낮았을 때 말이야.","query":{"op":"mean","target":"발효 시간","where":[{"column":"반죽 온도","cmp":"<","value":"24"}]}}
+{"id":"c09","stratum":"numeric","request":"도예 수업에서 만든 그릇들 중 입구 지름이 12cm 이하인 건 몇 개야?","query":{"op":"count","target":null,"where":[{"column":"입구 지름","cmp":"<=","value":"12"}]}}
+{"id":"c10","stratum":"numeric","request":"무선 비행기를 날린 기록을 보니 바람 센 날도 꽤 있었네. 풍속이 초속 5m를 넘었을 때 최장 비행 시간이 얼마야?","query":{"op":"max","target":"비행 시간","where":[{"column":"풍속","cmp":">","value":"5"}]}}
+{"id":"c11","stratum":"implicit","request":"정원에 벌이 날아올 때마다 기록했어. 뒤영벌은 총 몇 번이나 봤지?","query":{"op":"count","target":null,"where":[{"column":"벌 종류","cmp":"=","value":"뒤영벌"}]}}
+{"id":"c12","stratum":"implicit","request":"동생이랑 본 연극 제목 좀 모아 줘. 같은 걸 또 예매할까 봐.","query":{"op":"list","target":"연극 제목","where":[{"column":"동행인","cmp":"=","value":"동생"}]}}
+{"id":"c13","stratum":"implicit","request":"출근길에 걸리는 시간을 매일 적고 있거든. 지하철로 다닌 날은 평균 통근 시간이 몇 분이야?","query":{"op":"mean","target":"통근 시간","where":[{"column":"교통수단","cmp":"=","value":"지하철"}]}}
+{"id":"c14","stratum":"implicit","request":"현금으로 낸 주차비만 싹 더하면 얼마쯤 돼?","query":{"op":"sum","target":"주차비","where":[{"column":"결제 수단","cmp":"=","value":"현금"}]}}
+{"id":"c15","stratum":"implicit","request":"내가 온실에서 키운 해바라기 중 제일 큰 건 키가 몇 cm까지 자랐어?","query":{"op":"max","target":"키","where":[{"column":"재배 장소","cmp":"=","value":"온실"}]}}
+{"id":"c16","stratum":"combined","request":"별 사진을 정리 중인데 렌즈 종류가 망원이고 노출 시간이 10초 이상인 사진들 파일명이 필요해.","query":{"op":"list","target":"파일명","where":[{"column":"렌즈 종류","cmp":"=","value":"망원"},{"column":"노출 시간","cmp":">=","value":"10"}]}}
+{"id":"c17","stratum":"combined","request":"배달비를 3000원 넘게 낸 주문 중에서 음식 종류가 중식인 것만 보면 평균 결제 금액이 얼마였지?","query":{"op":"mean","target":"결제 금액","where":[{"column":"배달비","cmp":">","value":"3000"},{"column":"음식 종류","cmp":"=","value":"중식"}]}}
+{"id":"c18","stratum":"combined","request":"강아지 산책 일지에서 최저 기온이 0도 미만인데도 산책 시간이 30분을 넘은 날이 며칠이나 돼?","query":{"op":"count","target":null,"where":[{"column":"최저 기온","cmp":"<","value":"0"},{"column":"산책 시간","cmp":">","value":"30"}]}}
+{"id":"c19","stratum":"combined","request":"통영에서 잡은 감성돔 중 무게가 1kg 이상인 녀석들 있잖아. 그중 제일 짧은 놈의 몸길이가 몇 cm였어?","query":{"op":"min","target":"몸길이","where":[{"column":"낚시 장소","cmp":"=","value":"통영"},{"column":"어종","cmp":"=","value":"감성돔"},{"column":"무게","cmp":">=","value":"1"}]}}
+{"id":"c20","stratum":"combined","request":"직접 만든 가방들 재료비를 합산해 보고 싶어. 안감이 면이고 지퍼 길이가 25cm 이상인 가방만 포함해 줘.","query":{"op":"sum","target":"재료비","where":[{"column":"안감","cmp":"=","value":"면"},{"column":"지퍼 길이","cmp":">=","value":"25"}]}}
+{"id":"d01","stratum":"literal","request":"무대 감독으로 일한 이력을 정리 중이야. 공연장이 다온소극장인 건들만 골라서 공연명을 쭉 알려줄래?","query":{"op":"list","target":"공연명","where":[{"column":"공연장","cmp":"=","value":"다온소극장"}]}}
+{"id":"d02","stratum":"literal","request":"내 제빵 노트에서 밀가루 종류가 강력분인 경우엔 발효 시간이 평균 얼마나 돼?","query":{"op":"mean","target":"발효 시간","where":[{"column":"밀가루 종류","cmp":"=","value":"강력분"}]}}
+{"id":"d03","stratum":"literal","request":"우리 배드민턴 모임에서 경기 방식이 혼합복식인 건 지금까지 몇 판이었지?","query":{"op":"count","target":null,"where":[{"column":"경기 방식","cmp":"=","value":"혼합복식"}]}}
+{"id":"d04","stratum":"literal","request":"장터에서 번 돈을 정산하려고요. 결제 수단이 현금인 건만 모으면 총 판매액이 얼마인가요?","query":{"op":"sum","target":"판매액","where":[{"column":"결제 수단","cmp":"=","value":"현금"}]}}
+{"id":"d05","stratum":"literal","request":"재봉 연습하면서 재단 시간이 제일 짧았을 때가 몇 분이었더라? 원단이 린넨인 작업 중에서 말이야.","query":{"op":"min","target":"재단 시간","where":[{"column":"원단","cmp":"=","value":"린넨"}]}}
+{"id":"d06","stratum":"numeric","request":"영화 감상 일지에 적어 둔 것 중 상영 시간이 150분 넘는 영화들 제목이 뭐였지?","query":{"op":"list","target":"제목","where":[{"column":"상영 시간","cmp":">","value":"150"}]}}
+{"id":"d07","stratum":"numeric","request":"텃밭에서 딴 토마토를 하나씩 달아 봤거든. 무게가 300g 이상인 게 몇 개나 돼?","query":{"op":"count","target":null,"where":[{"column":"무게","cmp":">=","value":"300"}]}}
+{"id":"d08","stratum":"numeric","request":"다이빙 기록 좀 봐줘. 수심이 15m 이하였을 때 시야 거리는 평균 몇 m였어?","query":{"op":"mean","target":"시야 거리","where":[{"column":"수심","cmp":"<=","value":"15"}]}}
+{"id":"d09","stratum":"numeric","request":"자전거 여행 때 하루 주행 거리가 80km를 넘긴 날 중에 숙박비를 제일 적게 낸 날은 얼마 냈어?","query":{"op":"min","target":"숙박비","where":[{"column":"하루 주행 거리","cmp":">","value":"80"}]}}
+{"id":"d10","stratum":"numeric","request":"도예 수업 예산을 다시 짜려고 해. 수강 인원이 6명 미만인 수업에서 재료비는 최대 얼마까지 들었지?","query":{"op":"max","target":"재료비","where":[{"column":"수강 인원","cmp":"<","value":"6"}]}}
+{"id":"d11","stratum":"implicit","request":"다음 달에 통영에 또 가려고요. 전에 통영에서 묵었던 숙소 이름들을 알려 주세요.","query":{"op":"list","target":"숙소 이름","where":[{"column":"지역","cmp":"=","value":"통영"}]}}
+{"id":"d12","stratum":"implicit","request":"내 꽃집에서 팔린 노란색 꽃다발은 평균 판매 가격이 얼마였어요?","query":{"op":"mean","target":"판매 가격","where":[{"column":"색상","cmp":"=","value":"노란색"}]}}
+{"id":"d13","stratum":"implicit","request":"그동안 합주 때 내가 드럼을 친 적이 다 해서 몇 번이지?","query":{"op":"count","target":null,"where":[{"column":"담당 악기","cmp":"=","value":"드럼"}]}}
+{"id":"d14","stratum":"implicit","request":"용돈 기입장 보니까 교통비로 꽤 썼네. 교통비로 나간 금액을 다 합치면 얼마야?","query":{"op":"sum","target":"금액","where":[{"column":"지출 항목","cmp":"=","value":"교통비"}]}}
+{"id":"d15","stratum":"implicit","request":"바다낚시 다니면서 내가 잡은 참돔 중에 길이가 제일 긴 녀석은 몇 cm였더라?","query":{"op":"max","target":"길이","where":[{"column":"어종","cmp":"=","value":"참돔"}]}}
+{"id":"d16","stratum":"combined","request":"온라인 주문 내역에서 배송 상태가 반송이고 운임이 4000원 이상인 건의 송장 번호를 모아 주세요.","query":{"op":"list","target":"송장 번호","where":[{"column":"배송 상태","cmp":"=","value":"반송"},{"column":"운임","cmp":">=","value":"4000"}]}}
+{"id":"d17","stratum":"combined","request":"우리 동아리가 만든 단편 중에 제작비가 300000원 미만이면서 촬영 일수도 5일 이하인 작품이 몇 편이나 돼?","query":{"op":"count","target":null,"where":[{"column":"제작비","cmp":"<","value":"300000"},{"column":"촬영 일수","cmp":"<=","value":"5"}]}}
+{"id":"d18","stratum":"combined","request":"내 번역 일감 중에 원문 언어가 스페인어이고 분야가 관광인 의뢰만 따지면 번역료 합계가 얼마지?","query":{"op":"sum","target":"번역료","where":[{"column":"원문 언어","cmp":"=","value":"스페인어"},{"column":"분야","cmp":"=","value":"관광"}]}}
+{"id":"d19","stratum":"combined","request":"보호소 봉사 일지를 보니 산책 시간이 들쭉날쭉하네. 견종이 진돗개고 나이가 5살 넘는 애들은 평균 몇 분씩 산책했어?","query":{"op":"mean","target":"산책 시간","where":[{"column":"견종","cmp":"=","value":"진돗개"},{"column":"나이","cmp":">","value":"5"}]}}
+{"id":"d20","stratum":"combined","request":"내 수영 훈련 기록 중 영법은 접영, 거리는 50m, 출발 방식은 다이빙인 경우에 가장 짧은 완주 시간은 몇 초야?","query":{"op":"min","target":"완주 시간","where":[{"column":"영법","cmp":"=","value":"접영"},{"column":"거리","cmp":"=","value":"50"},{"column":"출발 방식","cmp":"=","value":"다이빙"}]}}

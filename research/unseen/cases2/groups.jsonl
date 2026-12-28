@@ -1,0 +1,20 @@
+{"id":"h01","stratum":"single","request":"집에서 원두를 볶을 때마다 써 둔 기록이 있어. 원두 산지별로 첫 팝까지 걸린 시간은 평균 몇 초였어?","by":["원두 산지"],"metrics":[{"op":"mean","field":"첫 팝까지 걸린 시간"}]}
+{"id":"h02","stratum":"single","request":"물새 한 마리를 볼 때마다 관찰 일지에 한 줄씩 적었어. 내가 관찰 장소별로 총 몇 마리씩 봤지?","by":["관찰 장소"],"metrics":[{"op":"count","field":null}]}
+{"id":"h03","stratum":"single","request":"자전거를 탈 때마다 내가 적어 놓은 누적 상승 고도를 코스별로 다 더하면 몇 미터씩 돼?","by":["코스"],"metrics":[{"op":"sum","field":"누적 상승 고도"}]}
+{"id":"h04","stratum":"single","request":"내가 만든 사발마다 무게를 재서 적어 뒀는데, 흙 종류별로 가장 가벼운 사발은 몇 그램이었지?","by":["흙 종류"],"metrics":[{"op":"min","field":"무게"}]}
+{"id":"h05","stratum":"single","request":"내 클라이밍 훈련 일지에서 홀드 모양마다 가장 오래 버틴 시간이 궁금해.","by":["홀드 모양"],"metrics":[{"op":"max","field":"버틴 시간"}]}
+{"id":"h06","stratum":"multiple","request":"내가 발송 내역에 적어 둔 배송비랑 포장비를 각각 다 더하면 택배사마다 얼마씩이야?","by":["택배사"],"metrics":[{"op":"sum","field":"배송비"},{"op":"sum","field":"포장비"}]}
+{"id":"h07","stratum":"multiple","request":"집에서 수조마다 수온을 기록해 왔거든. 수조 이름별로 수온이 가장 낮을 때랑 가장 높을 때 각각 몇 도였어?","by":["수조 이름"],"metrics":[{"op":"min","field":"수온"},{"op":"max","field":"수온"}]}
+{"id":"h08","stratum":"multiple","request":"내가 뜬 목도리 한 장당 한 줄로 작업 일지를 썼어. 뜨개 기법별로 몇 장씩 떴고 평균 작업 시간은 어느 정도였지?","by":["뜨개 기법"],"metrics":[{"op":"count","field":null},{"op":"mean","field":"작업 시간"}]}
+{"id":"h09","stratum":"multiple","request":"내 텃밭 일지에서 토마토 품종별 수확량을 알고 싶어. 총 몇 킬로씩 땄고 한 번에 가장 많이 딴 양은 각각 몇 킬로야?","by":["토마토 품종"],"metrics":[{"op":"sum","field":"수확량"},{"op":"max","field":"수확량"}]}
+{"id":"h10","stratum":"multiple","request":"내가 연주를 녹음할 때마다 측정해 둔 배경 소음은 녹음실마다 평균 몇 데시벨이고 최저 몇 데시벨이었어?","by":["녹음실"],"metrics":[{"op":"mean","field":"배경 소음"},{"op":"min","field":"배경 소음"}]}
+{"id":"h11","stratum":"tuple","request":"내가 발효 실험을 하면서 기록한 반죽 부피를 밀가루 종류와 효모 종류 조합별로 평균 내면 얼마야?","by":["밀가루 종류","효모 종류"],"metrics":[{"op":"mean","field":"반죽 부피"}]}
+{"id":"h12","stratum":"tuple","request":"중고 책을 팔면서 내가 적어 둔 내역이야. 거래 플랫폼별로 각 도서 분야에서 판매 금액 합계가 얼마인지 알고 싶어.","by":["거래 플랫폼","도서 분야"],"metrics":[{"op":"sum","field":"판매 금액"}]}
+{"id":"h13","stratum":"tuple","request":"내 낚시 일지엔 잡은 물고기 한 마리당 한 줄씩 적혀 있어. 낚시터와 미끼 종류의 조합마다 몇 마리씩 잡았을까?","by":["낚시터","미끼 종류"],"metrics":[{"op":"count","field":null}]}
+{"id":"h14","stratum":"tuple","request":"내 프리다이빙 훈련 기록에서 수영장 이름과 핀 종류가 같은 것끼리 보면 잠영 거리가 가장 길었던 건 각각 몇 미터야?","by":["수영장 이름","핀 종류"],"metrics":[{"op":"max","field":"잠영 거리"}]}
+{"id":"h15","stratum":"tuple","request":"출근할 때마다 내가 적어 둔 대기 시간의 최솟값을 정류장 이름과 버스 노선 조합별로 알고 싶어.","by":["정류장 이름","버스 노선"],"metrics":[{"op":"min","field":"대기 시간"}]}
+{"id":"h16","stratum":"ranking","request":"내가 쓴 여행 가계부에서 도시별 지출액 합계를 큰 순서대로 알려줘.","by":["도시"],"metrics":[{"op":"sum","field":"지출액"}],"order":{"metric":0,"direction":"desc"}}
+{"id":"h17","stratum":"ranking","request":"내 연습 일지를 보고 줄넘기 기술별로 평균 실수 횟수가 적은 순서대로 알려줄래?","by":["줄넘기 기술"],"metrics":[{"op":"mean","field":"실수 횟수"}],"order":{"metric":0,"direction":"asc"}}
+{"id":"h18","stratum":"ranking","request":"내가 영화 한 편 볼 때마다 감상 일지에 한 줄씩 남겼어. 상영관별로 몇 편씩 봤는지 많이 본 순서로 알려줘.","by":["상영관"],"metrics":[{"op":"count","field":null}],"order":{"metric":0,"direction":"desc"}}
+{"id":"h19","stratum":"ranking","request":"종이비행기를 날릴 때마다 비행 거리를 적어 뒀어. 접기 방식별로 내 최고 기록이 몇 미터인지 멀리 날아간 순서로 알고 싶어.","by":["접기 방식"],"metrics":[{"op":"max","field":"비행 거리"}],"order":{"metric":0,"direction":"desc"}}
+{"id":"h20","stratum":"ranking","request":"내 5km 달리기 일지에서 러닝화 모델별로 가장 짧은 완주 시간을 찾아서 빠른 순으로 알려줘.","by":["러닝화 모델"],"metrics":[{"op":"min","field":"완주 시간"}],"order":{"metric":0,"direction":"asc"}}

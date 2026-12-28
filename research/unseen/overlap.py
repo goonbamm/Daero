@@ -6,12 +6,16 @@ This can detect exact copies. It cannot exclude semantic or structural overlap.
 import json
 import re
 import subprocess
+import sys
 import tarfile
 import unicodedata
 from collections import Counter
 from pathlib import Path
 
-REVISION = "6128a0157c5468fc11f7a5b476aec412d48cd3aa"
+assert sys.argv[1:] in ([], ["second"])
+SECOND = bool(sys.argv[1:])
+REVISION = ("d58cf00e0a405128ddd2512bf29686f2ee1fc9c5" if SECOND else
+            "6128a0157c5468fc11f7a5b476aec412d48cd3aa")
 ROOT = Path(__file__).parent
 
 
@@ -20,7 +24,7 @@ def normalize(text):
 
 
 def main():
-    rows = [json.loads(line) for case in sorted((ROOT / "cases").glob("*.jsonl"))
+    rows = [json.loads(line) for case in sorted((ROOT / ("cases2" if SECOND else "cases")).glob("*.jsonl"))
             for line in case.read_text().splitlines()]
     names = [normalize(row["request"]) for row in rows]
     assert len(rows) == 72 and all(names)
