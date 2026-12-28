@@ -1,0 +1,351 @@
+[
+  {
+    "id": "pair-01",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "MAX",
+            "SUM"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "MAX",
+        "SUM"
+      ]
+    ],
+    "structureMatches": 0,
+    "logicMatches": 0,
+    "novel": true
+  },
+  {
+    "id": "pair-02",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "MEAN",
+            "MIN"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "MEAN",
+        "MIN"
+      ]
+    ],
+    "structureMatches": 0,
+    "logicMatches": 0,
+    "novel": true
+  },
+  {
+    "id": "pair-03",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "GE",
+            "SUM"
+          ]
+        ],
+        [
+          "T",
+          [
+            "GROUP"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "GE",
+        "GROUP",
+        "SUM"
+      ]
+    ],
+    "structureMatches": 0,
+    "logicMatches": 0,
+    "novel": true
+  },
+  {
+    "id": "pair-04",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          [
+            "UNIQUE"
+          ]
+        ]
+      ],
+      [
+        "DONE"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "DONE",
+        "UNIQUE"
+      ]
+    ],
+    "structureMatches": 0,
+    "logicMatches": 0,
+    "novel": true
+  },
+  {
+    "id": "pair-05",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "DELTA",
+            "MEAN"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "DELTA",
+        "MEAN"
+      ]
+    ],
+    "structureMatches": 0,
+    "logicMatches": 0,
+    "novel": true
+  },
+  {
+    "id": "pair-06",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          [
+            "UNIQUE"
+          ]
+        ]
+      ],
+      [
+        "COUNT",
+        "PICK"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "COUNT",
+        "PICK",
+        "UNIQUE"
+      ]
+    ],
+    "structureMatches": 393,
+    "logicMatches": 393,
+    "novel": false
+  },
+  {
+    "id": "pair-07",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          [
+            "ASC",
+            "UNIQUE"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "ASC",
+        "UNIQUE"
+      ]
+    ],
+    "structureMatches": 0,
+    "logicMatches": 0,
+    "novel": true
+  },
+  {
+    "id": "pair-08",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "MIN"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "MIN"
+      ]
+    ],
+    "structureMatches": 726,
+    "logicMatches": 726,
+    "novel": false
+  },
+  {
+    "id": "pair-09",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "MEAN",
+            "TARGET"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "MEAN",
+        "TARGET"
+      ]
+    ],
+    "structureMatches": 0,
+    "logicMatches": 0,
+    "novel": true
+  },
+  {
+    "id": "pair-10",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "D",
+          [
+            "DESC"
+          ]
+        ],
+        [
+          "T",
+          []
+        ]
+      ],
+      [
+        "DONE"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "DESC",
+        "DONE"
+      ]
+    ],
+    "structureMatches": 0,
+    "logicMatches": 0,
+    "novel": true
+  },
+  {
+    "id": "pair-11",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "LE",
+            "MAX"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "LE",
+        "MAX"
+      ]
+    ],
+    "structureMatches": 0,
+    "logicMatches": 0,
+    "novel": true
+  },
+  {
+    "id": "pair-12",
+    "overlap": false,
+    "shape": [
+      "CALC",
+      [
+        [
+          "N",
+          [
+            "REF0"
+          ]
+        ],
+        [
+          "N",
+          [
+            "REF1"
+          ]
+        ]
+      ],
+      [
+        "REF",
+        "REF",
+        "MUL",
+        "CEIL",
+        "SHOW"
+      ]
+    ],
+    "logic": [
+      "CALC",
+      [
+        "CEIL",
+        "MUL"
+      ]
+    ],
+    "structureMatches": 0,
+    "logicMatches": 0,
+    "novel": true
+  }
+]

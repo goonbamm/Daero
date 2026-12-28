@@ -1,0 +1,1590 @@
+{
+  "scope": "Supplementary developer-authored controls, not blind. First browser programs replayed in VM. Label issues and unverified effects fail.",
+  "goals": "6395fd7d0b913f0fa163f372c00c397ade8aa4a5303213fad1c6538a23c0ed5b",
+  "goalsFileVerified": true,
+  "html": [
+    "0bc96d0e85b3bf6c96e2a221b461ff9c203668babdaa4c8ce9f864fdb846830a",
+    "0d625787db42bbc40fca2418be16bb4bdacc4391a70fc3a6e775151b41b69ce7",
+    "70afc7daa12c128c30735da493de1f7874b9ab8e24f8505873368d712b5b71cf"
+  ],
+  "summary": [
+    {
+      "arm": "baseline",
+      "n": 12,
+      "passed": 1,
+      "ids": [
+        "pair-02"
+      ],
+      "transformerPasses": [],
+      "gruPasses": []
+    },
+    {
+      "arm": "GRU",
+      "n": 12,
+      "passed": 1,
+      "ids": [
+        "pair-02"
+      ],
+      "transformerPasses": [],
+      "gruPasses": []
+    },
+    {
+      "arm": "Transformer",
+      "n": 12,
+      "passed": 5,
+      "ids": [
+        "pair-02",
+        "pair-03",
+        "pair-04",
+        "pair-05",
+        "pair-09"
+      ],
+      "transformerPasses": [
+        "pair-02",
+        "pair-03",
+        "pair-04",
+        "pair-05",
+        "pair-09"
+      ],
+      "gruPasses": []
+    }
+  ],
+  "results": [
+    {
+      "id": "pair-01",
+      "pair": [
+        "SUM",
+        "MAX"
+      ],
+      "arm": "baseline",
+      "j": 0,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one show matching /최대|최댓/\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "강수량",
+          "actual": "수량"
+        }
+      ],
+      "trace": [
+        {
+          "set": "수량",
+          "value": 6
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "수량",
+          "value": 2
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "합계 수량",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "id": "pair-01",
+      "pair": [
+        "SUM",
+        "MAX"
+      ],
+      "arm": "GRU",
+      "j": 1,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one show matching /최대|최댓/\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "강수량",
+          "actual": "수량"
+        }
+      ],
+      "trace": [
+        {
+          "set": "수량",
+          "value": 6
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "수량",
+          "value": 2
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "합계 수량",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "id": "pair-01",
+      "pair": [
+        "SUM",
+        "MAX"
+      ],
+      "arm": "Transformer",
+      "j": 2,
+      "route": "Transformer · 결과 확인",
+      "passed": false,
+      "failure": null,
+      "labelIssues": [
+        {
+          "expected": "강수량",
+          "actual": "수량"
+        }
+      ],
+      "trace": [
+        {
+          "set": "수량",
+          "value": 6
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "수량",
+          "value": 2
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "수량 합계",
+          "value": 8
+        },
+        {
+          "read": "수량 최대",
+          "value": 6
+        },
+        {
+          "set": "수량",
+          "value": 7
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "수량 합계",
+          "value": 15
+        },
+        {
+          "read": "수량 최대",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "id": "pair-02",
+      "pair": [
+        "MEAN",
+        "MIN"
+      ],
+      "arm": "baseline",
+      "j": 2,
+      "route": "목적에서 설계",
+      "passed": true,
+      "failure": null,
+      "labelIssues": [],
+      "trace": [
+        {
+          "set": "측정값",
+          "value": 6
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "set": "측정값",
+          "value": 2
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "read": "평균",
+          "value": 4
+        },
+        {
+          "read": "최소",
+          "value": 2
+        },
+        {
+          "set": "측정값",
+          "value": 7
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "read": "평균",
+          "value": 5
+        },
+        {
+          "read": "최소",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "pair-02",
+      "pair": [
+        "MEAN",
+        "MIN"
+      ],
+      "arm": "GRU",
+      "j": 0,
+      "route": "목적에서 설계",
+      "passed": true,
+      "failure": null,
+      "labelIssues": [],
+      "trace": [
+        {
+          "set": "측정값",
+          "value": 6
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "set": "측정값",
+          "value": 2
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "read": "평균",
+          "value": 4
+        },
+        {
+          "read": "최소",
+          "value": 2
+        },
+        {
+          "set": "측정값",
+          "value": 7
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "read": "평균",
+          "value": 5
+        },
+        {
+          "read": "최소",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "pair-02",
+      "pair": [
+        "MEAN",
+        "MIN"
+      ],
+      "arm": "Transformer",
+      "j": 1,
+      "route": "Transformer · 결과 확인",
+      "passed": true,
+      "failure": null,
+      "labelIssues": [],
+      "trace": [
+        {
+          "set": "염도",
+          "value": 6
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "염도",
+          "value": 2
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "염도 평균",
+          "value": 4
+        },
+        {
+          "read": "염도 최소",
+          "value": 2
+        },
+        {
+          "set": "염도",
+          "value": 7
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "염도 평균",
+          "value": 5
+        },
+        {
+          "read": "염도 최소",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "pair-03",
+      "pair": [
+        "GROUP",
+        "GE"
+      ],
+      "arm": "baseline",
+      "j": 1,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      '동',\n+     21\n-     17\n    ],\n    [\n      '서',\n      25\n    ]\n",
+      "labelIssues": [
+        {
+          "expected": "어획량",
+          "actual": "보고"
+        }
+      ],
+      "trace": [
+        {
+          "set": "항구",
+          "value": "동"
+        },
+        {
+          "set": "보고",
+          "value": 17
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "항구",
+          "value": "동"
+        },
+        {
+          "set": "보고",
+          "value": 4
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "항구",
+          "value": "서"
+        },
+        {
+          "set": "보고",
+          "value": 25
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "항목별 결과",
+          "headers": [
+            "항구",
+            "합계 보고"
+          ],
+          "value": [
+            [
+              "동",
+              21
+            ],
+            [
+              "서",
+              25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pair-03",
+      "pair": [
+        "GROUP",
+        "GE"
+      ],
+      "arm": "GRU",
+      "j": 2,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      '동',\n+     21\n-     17\n    ],\n    [\n      '서',\n      25\n    ]\n",
+      "labelIssues": [
+        {
+          "expected": "어획량",
+          "actual": "보고"
+        }
+      ],
+      "trace": [
+        {
+          "set": "항구",
+          "value": "동"
+        },
+        {
+          "set": "보고",
+          "value": 17
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "항구",
+          "value": "동"
+        },
+        {
+          "set": "보고",
+          "value": 4
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "항구",
+          "value": "서"
+        },
+        {
+          "set": "보고",
+          "value": 25
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "항목별 결과",
+          "headers": [
+            "항구",
+            "합계 보고"
+          ],
+          "value": [
+            [
+              "동",
+              21
+            ],
+            [
+              "서",
+              25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pair-03",
+      "pair": [
+        "GROUP",
+        "GE"
+      ],
+      "arm": "Transformer",
+      "j": 0,
+      "route": "Transformer · 결과 확인",
+      "passed": true,
+      "failure": null,
+      "labelIssues": [],
+      "trace": [
+        {
+          "set": "항구",
+          "value": "동"
+        },
+        {
+          "set": "항구별로어획량",
+          "value": 17
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "항구",
+          "value": "동"
+        },
+        {
+          "set": "항구별로어획량",
+          "value": 4
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "항구",
+          "value": "서"
+        },
+        {
+          "set": "항구별로어획량",
+          "value": 25
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "그룹별 비교",
+          "headers": [
+            "항구",
+            "항구별로어획량 합계"
+          ],
+          "value": [
+            [
+              "동",
+              17
+            ],
+            [
+              "서",
+              25
+            ]
+          ]
+        },
+        {
+          "set": "항구별로어획량_하한",
+          "value": 4
+        },
+        {
+          "read": "그룹별 비교",
+          "headers": [
+            "항구",
+            "항구별로어획량 합계"
+          ],
+          "value": [
+            [
+              "동",
+              21
+            ],
+            [
+              "서",
+              25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pair-04",
+      "pair": [
+        "UNIQUE",
+        "DONE"
+      ],
+      "arm": "baseline",
+      "j": 0,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one list matching /완료|체크/\n\n0 !== 1\n",
+      "labelIssues": [],
+      "trace": [
+        {
+          "set": "이름",
+          "value": "가"
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "이름",
+          "value": "나"
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "이름",
+          "value": "가"
+        },
+        {
+          "press": "추가",
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "id": "pair-04",
+      "pair": [
+        "UNIQUE",
+        "DONE"
+      ],
+      "arm": "GRU",
+      "j": 1,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one list matching /완료|체크/\n\n0 !== 1\n",
+      "labelIssues": [],
+      "trace": [
+        {
+          "set": "이름",
+          "value": "가"
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "이름",
+          "value": "나"
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "이름",
+          "value": "가"
+        },
+        {
+          "press": "추가",
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "id": "pair-04",
+      "pair": [
+        "UNIQUE",
+        "DONE"
+      ],
+      "arm": "Transformer",
+      "j": 2,
+      "route": "Transformer · 결과 확인",
+      "passed": true,
+      "failure": null,
+      "labelIssues": [],
+      "trace": [
+        {
+          "set": "심부름",
+          "value": "가"
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "심부름",
+          "value": "나"
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "심부름",
+          "value": "가"
+        },
+        {
+          "press": "추가",
+          "accepted": false
+        },
+        {
+          "read": "완료 전환",
+          "value": [
+            [
+              "○",
+              "가"
+            ],
+            [
+              "○",
+              "나"
+            ]
+          ]
+        },
+        {
+          "press": "완료 전환",
+          "index": 1,
+          "accepted": true
+        },
+        {
+          "read": "완료 전환",
+          "value": [
+            [
+              "○",
+              "가"
+            ],
+            [
+              "✓",
+              "나"
+            ]
+          ]
+        },
+        {
+          "press": "완료 전환",
+          "index": 1,
+          "accepted": true
+        },
+        {
+          "read": "완료 전환",
+          "value": [
+            [
+              "○",
+              "가"
+            ],
+            [
+              "○",
+              "나"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pair-05",
+      "pair": [
+        "DELTA",
+        "MEAN"
+      ],
+      "arm": "baseline",
+      "j": 2,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one show matching /직전|이전|증감|차이/\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "유속",
+          "actual": "수량"
+        }
+      ],
+      "trace": [
+        {
+          "set": "수량",
+          "value": 6
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "set": "수량",
+          "value": 2
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "read": "평균",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "pair-05",
+      "pair": [
+        "DELTA",
+        "MEAN"
+      ],
+      "arm": "GRU",
+      "j": 0,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one show matching /직전|이전|증감|차이/\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "유속",
+          "actual": "수량"
+        }
+      ],
+      "trace": [
+        {
+          "set": "수량",
+          "value": 6
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "set": "수량",
+          "value": 2
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "read": "평균",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "pair-05",
+      "pair": [
+        "DELTA",
+        "MEAN"
+      ],
+      "arm": "Transformer",
+      "j": 1,
+      "route": "Transformer · 결과 확인",
+      "passed": true,
+      "failure": null,
+      "labelIssues": [],
+      "trace": [
+        {
+          "set": "유속",
+          "value": 6
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "유속",
+          "value": 2
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "유속 평균",
+          "value": 4
+        },
+        {
+          "read": "유속 직전과 차이",
+          "value": -4
+        },
+        {
+          "set": "유속",
+          "value": 7
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "유속 평균",
+          "value": 5
+        },
+        {
+          "read": "유속 직전과 차이",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "pair-06",
+      "pair": [
+        "DISTINCT",
+        "PICK"
+      ],
+      "arm": "baseline",
+      "j": 1,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one button matching /추첨|뽑기|무작위/\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "별명",
+          "actual": "내용"
+        }
+      ],
+      "trace": []
+    },
+    {
+      "id": "pair-06",
+      "pair": [
+        "DISTINCT",
+        "PICK"
+      ],
+      "arm": "GRU",
+      "j": 2,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one button matching /추첨|뽑기|무작위/\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "별명",
+          "actual": "내용"
+        }
+      ],
+      "trace": []
+    },
+    {
+      "id": "pair-06",
+      "pair": [
+        "DISTINCT",
+        "PICK"
+      ],
+      "arm": "Transformer",
+      "j": 0,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one button matching /추첨|뽑기|무작위/\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "별명",
+          "actual": "내용"
+        }
+      ],
+      "trace": []
+    },
+    {
+      "id": "pair-07",
+      "pair": [
+        "ASC",
+        "UNIQUE"
+      ],
+      "arm": "baseline",
+      "j": 0,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "No unambiguous input for 개강일\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "강좌",
+          "actual": "이름"
+        }
+      ],
+      "trace": []
+    },
+    {
+      "id": "pair-07",
+      "pair": [
+        "ASC",
+        "UNIQUE"
+      ],
+      "arm": "GRU",
+      "j": 1,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "No unambiguous input for 개강일\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "강좌",
+          "actual": "이름"
+        }
+      ],
+      "trace": []
+    },
+    {
+      "id": "pair-07",
+      "pair": [
+        "ASC",
+        "UNIQUE"
+      ],
+      "arm": "Transformer",
+      "j": 2,
+      "route": "Transformer · 결과 확인",
+      "passed": false,
+      "failure": "No unambiguous input for 개강일\n\n0 !== 1\n",
+      "labelIssues": [],
+      "trace": []
+    },
+    {
+      "id": "pair-08",
+      "pair": [
+        "COUNT",
+        "MIN"
+      ],
+      "arm": "baseline",
+      "j": 2,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one show matching /최소|최솟/\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "진폭",
+          "actual": "수량"
+        }
+      ],
+      "trace": [
+        {
+          "set": "수량",
+          "value": 6
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "수량",
+          "value": 2
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "id": "pair-08",
+      "pair": [
+        "COUNT",
+        "MIN"
+      ],
+      "arm": "GRU",
+      "j": 0,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one show matching /최소|최솟/\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "진폭",
+          "actual": "수량"
+        }
+      ],
+      "trace": [
+        {
+          "set": "수량",
+          "value": 6
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "수량",
+          "value": 2
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "id": "pair-08",
+      "pair": [
+        "COUNT",
+        "MIN"
+      ],
+      "arm": "Transformer",
+      "j": 1,
+      "route": "Transformer · 결과 확인",
+      "passed": false,
+      "failure": "Expected one show matching /개수|갯수|항목수|기록수|건수|횟수/\n\n0 !== 1\n",
+      "labelIssues": [],
+      "trace": [
+        {
+          "set": "진폭",
+          "value": 6
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "진폭",
+          "value": 2
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "진폭 최소",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "pair-09",
+      "pair": [
+        "TARGET",
+        "MEAN"
+      ],
+      "arm": "baseline",
+      "j": 1,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one show matching /평균/\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "생산량",
+          "actual": "저축액_원"
+        }
+      ],
+      "trace": [
+        {
+          "set": "저축액_원",
+          "value": 3
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "저축액_원",
+          "value": 9
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "id": "pair-09",
+      "pair": [
+        "TARGET",
+        "MEAN"
+      ],
+      "arm": "GRU",
+      "j": 2,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected one show matching /평균/\n\n0 !== 1\n",
+      "labelIssues": [
+        {
+          "expected": "생산량",
+          "actual": "저축액_원"
+        }
+      ],
+      "trace": [
+        {
+          "set": "저축액_원",
+          "value": 3
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "저축액_원",
+          "value": 9
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "id": "pair-09",
+      "pair": [
+        "TARGET",
+        "MEAN"
+      ],
+      "arm": "Transformer",
+      "j": 0,
+      "route": "Transformer · 결과 확인",
+      "passed": true,
+      "failure": null,
+      "labelIssues": [],
+      "trace": [
+        {
+          "set": "생산량",
+          "value": 3
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "생산량",
+          "value": 9
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "생산량 평균",
+          "value": 6
+        },
+        {
+          "read": "생산량 목표까지",
+          "value": 18
+        },
+        {
+          "read": "생산량 달성률",
+          "value": 0.4
+        },
+        {
+          "set": "생산량",
+          "value": 12
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "생산량 평균",
+          "value": 8
+        },
+        {
+          "read": "생산량 목표까지",
+          "value": 6
+        },
+        {
+          "read": "생산량 달성률",
+          "value": 0.8
+        }
+      ]
+    },
+    {
+      "id": "pair-10",
+      "pair": [
+        "DESC",
+        "DONE"
+      ],
+      "arm": "baseline",
+      "j": 0,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "No unambiguous input for 의뢰\n\n0 !== 1\n",
+      "labelIssues": [],
+      "trace": []
+    },
+    {
+      "id": "pair-10",
+      "pair": [
+        "DESC",
+        "DONE"
+      ],
+      "arm": "GRU",
+      "j": 1,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "No unambiguous input for 의뢰\n\n0 !== 1\n",
+      "labelIssues": [],
+      "trace": []
+    },
+    {
+      "id": "pair-10",
+      "pair": [
+        "DESC",
+        "DONE"
+      ],
+      "arm": "Transformer",
+      "j": 2,
+      "route": "Transformer · 결과 확인",
+      "passed": false,
+      "failure": null,
+      "labelIssues": [
+        {
+          "expected": "의뢰",
+          "actual": "와접"
+        },
+        {
+          "expected": "접수일",
+          "actual": "일"
+        }
+      ],
+      "trace": [
+        {
+          "set": "와접",
+          "value": "나"
+        },
+        {
+          "set": "일",
+          "value": "2028-02-09"
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "와접",
+          "value": "가"
+        },
+        {
+          "set": "일",
+          "value": "2028-03-15"
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "set": "와접",
+          "value": "다"
+        },
+        {
+          "set": "일",
+          "value": "2028-03-02"
+        },
+        {
+          "press": "추가",
+          "accepted": true
+        },
+        {
+          "read": "완료 전환",
+          "value": [
+            [
+              "○",
+              "가",
+              "2028-03-15"
+            ],
+            [
+              "○",
+              "다",
+              "2028-03-02"
+            ],
+            [
+              "○",
+              "나",
+              "2028-02-09"
+            ]
+          ]
+        },
+        {
+          "press": "완료 전환",
+          "index": 0,
+          "accepted": true
+        },
+        {
+          "read": "완료 전환",
+          "value": [
+            [
+              "✓",
+              "가",
+              "2028-03-15"
+            ],
+            [
+              "○",
+              "다",
+              "2028-03-02"
+            ],
+            [
+              "○",
+              "나",
+              "2028-02-09"
+            ]
+          ]
+        },
+        {
+          "press": "완료 전환",
+          "index": 0,
+          "accepted": true
+        },
+        {
+          "read": "완료 전환",
+          "value": [
+            [
+              "○",
+              "가",
+              "2028-03-15"
+            ],
+            [
+              "○",
+              "다",
+              "2028-03-02"
+            ],
+            [
+              "○",
+              "나",
+              "2028-02-09"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pair-11",
+      "pair": [
+        "LE",
+        "MAX"
+      ],
+      "arm": "baseline",
+      "j": 2,
+      "route": "",
+      "passed": false,
+      "failure": "Declined",
+      "labelIssues": [],
+      "trace": []
+    },
+    {
+      "id": "pair-11",
+      "pair": [
+        "LE",
+        "MAX"
+      ],
+      "arm": "GRU",
+      "j": 0,
+      "route": "실험 모델 · 결과 확인",
+      "passed": false,
+      "failure": "Expected values to be strictly equal:\n\n42 !== 23\n",
+      "labelIssues": [
+        {
+          "expected": "탁도",
+          "actual": "기온"
+        }
+      ],
+      "trace": [
+        {
+          "set": "기온",
+          "value": 14
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "set": "기온",
+          "value": 23
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "set": "기온",
+          "value": 42
+        },
+        {
+          "press": "기록",
+          "accepted": true
+        },
+        {
+          "read": "최대",
+          "value": 42
+        }
+      ]
+    },
+    {
+      "id": "pair-11",
+      "pair": [
+        "LE",
+        "MAX"
+      ],
+      "arm": "Transformer",
+      "j": 1,
+      "route": "",
+      "passed": false,
+      "failure": "Declined",
+      "labelIssues": [],
+      "trace": []
+    },
+    {
+      "id": "pair-12",
+      "pair": [
+        "MUL",
+        "CEIL"
+      ],
+      "arm": "baseline",
+      "j": 1,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected values to be strictly equal:\n\n13.2 !== 14\n",
+      "labelIssues": [],
+      "trace": [
+        {
+          "set": "시급_원",
+          "value": 11
+        },
+        {
+          "set": "근무_시간",
+          "value": 1.2
+        },
+        {
+          "read": "급여 · 원",
+          "value": 13.2
+        }
+      ]
+    },
+    {
+      "id": "pair-12",
+      "pair": [
+        "MUL",
+        "CEIL"
+      ],
+      "arm": "GRU",
+      "j": 2,
+      "route": "목적에서 설계",
+      "passed": false,
+      "failure": "Expected values to be strictly equal:\n\n13.2 !== 14\n",
+      "labelIssues": [],
+      "trace": [
+        {
+          "set": "시급_원",
+          "value": 11
+        },
+        {
+          "set": "근무_시간",
+          "value": 1.2
+        },
+        {
+          "read": "급여 · 원",
+          "value": 13.2
+        }
+      ]
+    },
+    {
+      "id": "pair-12",
+      "pair": [
+        "MUL",
+        "CEIL"
+      ],
+      "arm": "Transformer",
+      "j": 0,
+      "route": "Transformer · 결과 확인",
+      "passed": false,
+      "failure": null,
+      "labelIssues": [
+        {
+          "expected": "시급",
+          "actual": "시급과근무량"
+        }
+      ],
+      "trace": [
+        {
+          "set": "시급과근무량",
+          "value": 11
+        },
+        {
+          "set": "근무량",
+          "value": 1.2
+        },
+        {
+          "read": "결과",
+          "value": 14
+        },
+        {
+          "set": "시급과근무량",
+          "value": 17
+        },
+        {
+          "set": "근무량",
+          "value": 2.25
+        },
+        {
+          "read": "결과",
+          "value": 39
+        },
+        {
+          "set": "시급과근무량",
+          "value": 17
+        },
+        {
+          "set": "근무량",
+          "value": 2
+        },
+        {
+          "read": "결과",
+          "value": 34
+        }
+      ]
+    }
+  ]
+}

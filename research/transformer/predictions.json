@@ -1,0 +1,1360 @@
+[
+  {
+    "id": "A01",
+    "text": "넷이서 놀러 왔는데 저녁은 다 같이 먹고 술은 두 명만 마셨어. 각자 먼저 낸 돈까지 따져서 마지막에 누가 누구한테 얼마 보내면 되는지 알고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "저녁"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      8,
+      9,
+      "UNIQUE",
+      "I0",
+      "END"
+    ],
+    "minimum": 0.401789827459671,
+    "score": 0.7846579795724146,
+    "source": "app 저녁 기록\ntext 저녁 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(저녁)!=\"\"&&find(_rows,it[0]==trim(저녁))<0 => _rows = append(_rows,[trim(저녁)]); 저녁 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "A02",
+    "text": "집에 남은 버터를 다 써서 쿠키를 구우려고 해. 원래 레시피에서 다른 재료를 얼마나 늘리거나 줄여야 하고 쿠키는 몇 개쯤 나올지 보고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "써서쿠키를구"
+        },
+        {
+          "kind": "num",
+          "name": "키를구우려고해원래레시피"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GROUP",
+          "index": 0
+        },
+        {
+          "op": "COUNT"
+        },
+        {
+          "op": "CHART",
+          "index": 1
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      8,
+      13,
+      "N",
+      11,
+      22,
+      "GROUP",
+      "I0",
+      "COUNT",
+      "CHART",
+      "I1",
+      "END"
+    ],
+    "minimum": 0.000002237188276021365,
+    "score": 0.27431989061888357,
+    "source": "app 써서쿠키를구 · 키를구우려고해원래레시피 기록\ntext 써서쿠키를구 = \"\"\nnum 키를구우려고해원래레시피 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(써서쿠키를구)!=\"\" => _rows = append(_rows,[trim(써서쿠키를구),키를구우려고해원래레시피]); 써서쿠키를구 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlet _groups = groupBy(map(_selected,concat([it[0]],it)),1)\nlet _table = map(_groups,[it[0][0],len(it)])\ntable 그룹별 비교 = [\"써서쿠키를구\",\"개수\"],_table\nchart 키를구우려고해원래레시피 변화 = map(_selected,it[1])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": false
+  },
+  {
+    "id": "A03",
+    "text": "토요일에 세 친구가 함께 한 시간 동안 합주할 수 있는 시간을 찾고 싶어. 다들 중간에 다른 약속이 있어서 되는 시간이 두세 번으로 나뉘어 있어.",
+    "ir": {
+      "mode": "COUNTER",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "시간동안합주할수있는시간"
+        },
+        {
+          "kind": "num",
+          "name": "시간동"
+        }
+      ],
+      "ops": []
+    },
+    "tokens": [
+      "COUNTER",
+      "N",
+      11,
+      22,
+      "N",
+      11,
+      13,
+      "END"
+    ],
+    "minimum": 0.02006006800275489,
+    "score": 0.5181816433542699,
+    "source": "app 시간동안합주할수있는시간 · 시간동 카운터\nstate 시간동안합주할수있는시간 = 0\nbutton 시간동안합주할수있는시간 추가 => 시간동안합주할수있는시간 += 1\nbutton 시간동안합주할수있는시간 취소 if 시간동안합주할수있는시간>0 => 시간동안합주할수있는시간 -= 1\nshow 시간동안합주할수있는시간 = 시간동안합주할수있는시간\nstate 시간동 = 0\nbutton 시간동 추가 => 시간동 += 1\nbutton 시간동 취소 if 시간동>0 => 시간동 -= 1\nshow 시간동 = 시간동",
+    "accepted": false
+  },
+  {
+    "id": "A04",
+    "text": "오늘 외울 일본어 단어가 열 개쯤 돼. 우리말 뜻을 보고 일본어를 떠올려 본 다음 헷갈린 것만 모아서 전부 맞힐 때까지 다시 연습하고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "단어"
+        },
+        {
+          "kind": "num",
+          "name": "연습하고싶"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GROUP",
+          "index": 0
+        },
+        {
+          "op": "DELTA",
+          "index": 1
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      7,
+      8,
+      "N",
+      48,
+      52,
+      "GROUP",
+      "I0",
+      "DELTA",
+      "I1",
+      "END"
+    ],
+    "minimum": 0.00001735984249504894,
+    "score": 0.3409106712121323,
+    "source": "app 단어 · 연습하고싶 기록\ntext 단어 = \"\"\nnum 연습하고싶 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(단어)!=\"\" => _rows = append(_rows,[trim(단어),연습하고싶]); 단어 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlet _groups = groupBy(map(_selected,concat([it[0]],it)),1)\nlet _table = map(_groups,[it[0][0],len(it)<2?0:it[-1][2]-it[-2][2]])\ntable 그룹별 비교 = [\"단어\",\"연습하고싶 직전과 차이\"],_table\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": false
+  },
+  {
+    "id": "A05",
+    "text": "친구랑 탁구 단판을 치면서 점수랑 다음 서브 차례를 자꾸 헷갈려. 11점 경기인데 듀스까지 가도 누가 이겼는지 바로 알고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "구단"
+        },
+        {
+          "kind": "num",
+          "name": "점수"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GROUP",
+          "index": 0
+        },
+        {
+          "op": "LE",
+          "index": 1,
+          "value": 11
+        },
+        {
+          "op": "DELTA",
+          "index": 1
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      4,
+      5,
+      "N",
+      11,
+      12,
+      "GROUP",
+      "I0",
+      "LE",
+      "I1",
+      26,
+      "DELTA",
+      "I1",
+      "END"
+    ],
+    "minimum": 0.6590114214517037,
+    "score": 0.8955982560291283,
+    "source": "app 구단 · 점수 기록\ntext 구단 = \"\"\nnum 점수 = 0\nstate _rows = []\nnum 점수_상한 = 11\nbutton 추가 if len(_rows)<256&&trim(구단)!=\"\" => _rows = append(_rows,[trim(구단),점수]); 구단 = \"\"\nlet _indices = filter(range(len(_rows)),_rows[it][1]<=점수_상한)\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlet _groups = groupBy(map(_selected,concat([it[0]],it)),1)\nlet _table = map(_groups,[it[0][0],len(it)<2?0:it[-1][2]-it[-2][2]])\ntable 그룹별 비교 = [\"구단\",\"점수 직전과 차이\"],_table\ntable 선택한 기록 = [\"구단\",\"점수\"],_selected\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "A06",
+    "text": "뜨개질하다가 몇 단까지 떴는지 자꾸 까먹어. 오늘 목표까지 몇 단 남았는지 세면서 네 단마다 무늬를 바꿀 때도 놓치지 않고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "목표까지몇단남았"
+        },
+        {
+          "kind": "num",
+          "name": "떴는지자꾸까먹"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GROUP",
+          "index": 0
+        },
+        {
+          "op": "COUNT"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      20,
+      27,
+      "N",
+      10,
+      16,
+      "GROUP",
+      "I0",
+      "COUNT",
+      "END"
+    ],
+    "minimum": 0.00823253491374209,
+    "score": 0.4391997326438768,
+    "source": "app 목표까지몇단남았 · 떴는지자꾸까먹 기록\ntext 목표까지몇단남았 = \"\"\nnum 떴는지자꾸까먹 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(목표까지몇단남았)!=\"\" => _rows = append(_rows,[trim(목표까지몇단남았),떴는지자꾸까먹]); 목표까지몇단남았 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlet _groups = groupBy(map(_selected,concat([it[0]],it)),1)\nlet _table = map(_groups,[it[0][0],len(it)])\ntable 그룹별 비교 = [\"목표까지몇단남았\",\"개수\"],_table\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": false
+  },
+  {
+    "id": "A07",
+    "text": "원룸에 놓을 책상을 사기 전에 침대랑 책장을 조금씩 옮겨 보면서 어디에 들어갈지 가늠하고 싶어. 가구를 옆으로 돌려 놨을 때 서로 겹치거나 벽 밖으로 나가는지도 궁금해.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "책상을사"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      5,
+      8,
+      "UNIQUE",
+      "I0",
+      "END"
+    ],
+    "minimum": 0.38461499963421064,
+    "score": 0.816319287073076,
+    "source": "app 책상을사 기록\ntext 책상을사 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(책상을사)!=\"\"&&find(_rows,it[0]==trim(책상을사))<0 => _rows = append(_rows,[trim(책상을사)]); 책상을사 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "A08",
+    "text": "오늘 면접에서 쓸 1분 자기소개를 몇 번 연습해 보고 싶어. 시간을 직접 재면서 어느 때가 1분에 제일 가까웠는지 비교하려고 해.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "분자"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GE",
+          "index": 0,
+          "value": 1
+        },
+        {
+          "op": "MAX",
+          "index": 0
+        },
+        {
+          "op": "COUNT"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "N",
+      8,
+      9,
+      "GE",
+      "I0",
+      7,
+      "MAX",
+      "I0",
+      "COUNT",
+      "END"
+    ],
+    "minimum": 0.47070846134050814,
+    "score": 0.8112500510869864,
+    "source": "app 분자 기록\nnum 분자 = 0\nstate _rows = []\nnum 분자_하한 = 1\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[분자])\nlet _indices = filter(range(len(_rows)),_rows[it][0]>=분자_하한)\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nshow 분자 최대 = len(_selected)>0?max(map(_selected,it[0])):0\nshow 개수 = len(_selected)\ntable 선택한 기록 = [\"분자\"],_selected\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "A09",
+    "text": "아이 생일 보물찾기에서 쓸 짧은 암호 문구를 만들고 싶어. 내가 정한 기호를 한글 한 글자씩에 대응시켜서 같은 글자는 늘 같은 기호로 나오게 하고, 나중에 답도 대조해 보고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "문구"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      15,
+      16,
+      "UNIQUE",
+      "I0",
+      "END"
+    ],
+    "minimum": 0.00009518719119870208,
+    "score": 0.21874252998362576,
+    "source": "app 문구 기록\ntext 문구 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(문구)!=\"\"&&find(_rows,it[0]==trim(문구))<0 => _rows = append(_rows,[trim(문구)]); 문구 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": false
+  },
+  {
+    "id": "A10",
+    "text": "동네 장터에서 직접 만든 비누를 팔고 있어. 종류별로 몇 개씩 남았는지랑 오늘 현금과 계좌 이체로 각각 얼마 받았는지 알고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "종류"
+        },
+        {
+          "kind": "num",
+          "name": "비"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GROUP",
+          "index": 0
+        },
+        {
+          "op": "COUNT"
+        },
+        {
+          "op": "DELTA",
+          "index": 1
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      17,
+      18,
+      "N",
+      10,
+      10,
+      "GROUP",
+      "I0",
+      "COUNT",
+      "DELTA",
+      "I1",
+      "END"
+    ],
+    "minimum": 0.6455752354641027,
+    "score": 0.9179385197888889,
+    "source": "app 종류 · 비 기록\ntext 종류 = \"\"\nnum 비 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(종류)!=\"\" => _rows = append(_rows,[trim(종류),비]); 종류 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlet _groups = groupBy(map(_selected,concat([it[0]],it)),1)\nlet _table = map(_groups,[it[0][0],len(it),len(it)<2?0:it[-1][2]-it[-2][2]])\ntable 그룹별 비교 = [\"종류\",\"개수\",\"비 직전과 차이\"],_table\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "A11",
+    "text": "독서 모임에서 오늘 이야기할 질문을 각자 하나씩 냈어. 어떤 순서로 다룰지 무작위로 하나씩 뽑되 한 번 나온 질문은 이번 모임에서 또 나오지 않았으면 해.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "질문"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        },
+        {
+          "op": "SHUFFLE"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      12,
+      13,
+      "UNIQUE",
+      "I0",
+      "SHUFFLE",
+      "END"
+    ],
+    "minimum": 0.0008548391427222657,
+    "score": 0.4119238798279477,
+    "source": "app 질문 기록\ntext 질문 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(질문)!=\"\"&&find(_rows,it[0]==trim(질문))<0 => _rows = append(_rows,[trim(질문)]); 질문 = \"\"\nbutton 섞기 if len(_rows)>1 => _rows = shuffle(_rows)\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": false
+  },
+  {
+    "id": "A12",
+    "text": "이사 갈 집 후보를 놓고 월세, 출근 시간, 채광 중 뭘 더 중요하게 보느냐에 따라 내 선택이 달라지는지 궁금해. 각 조건에 대한 만족도는 내가 집마다 10점 만점으로 매길게.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "근"
+        },
+        {
+          "kind": "num",
+          "name": "길게"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GROUP",
+          "index": 0
+        },
+        {
+          "op": "LE",
+          "index": 1,
+          "value": 10
+        },
+        {
+          "op": "SUM",
+          "index": 1
+        },
+        {
+          "op": "DELTA",
+          "index": 1
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      12,
+      12,
+      "N",
+      64,
+      65,
+      "GROUP",
+      "I0",
+      "LE",
+      "I1",
+      57,
+      "SUM",
+      "I1",
+      "DELTA",
+      "I1",
+      "END"
+    ],
+    "minimum": 0.0027223152611545822,
+    "score": 0.5199415994528064,
+    "source": "app 근 · 길게 기록\ntext 근 = \"\"\nnum 길게 = 0\nstate _rows = []\nnum 길게_상한 = 10\nbutton 추가 if len(_rows)<256&&trim(근)!=\"\" => _rows = append(_rows,[trim(근),길게]); 근 = \"\"\nlet _indices = filter(range(len(_rows)),_rows[it][1]<=길게_상한)\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlet _groups = groupBy(map(_selected,concat([it[0]],it)),1)\nlet _table = map(_groups,[it[0][0],len(it)>0?sum(map(it,it[2])):0,len(it)<2?0:it[-1][2]-it[-2][2]])\ntable 그룹별 비교 = [\"근\",\"길게 합계\",\"길게 직전과 차이\"],_table\ntable 선택한 기록 = [\"근\",\"길게\"],_selected\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": false
+  },
+  {
+    "id": "B01",
+    "text": "민지랑 현우랑 셋이 저녁을 먹고 나랑 현우만 택시를 탔어. 각자 먼저 낸 돈이 있어서 자기 몫을 빼고 누구한테 얼마씩 보내면 되는지 정리하고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "저녁을먹"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      8,
+      11,
+      "UNIQUE",
+      "I0",
+      "END"
+    ],
+    "minimum": 0.5029356890111449,
+    "score": 0.7810724435779512,
+    "source": "app 저녁을먹 기록\ntext 저녁을먹 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(저녁을먹)!=\"\"&&find(_rows,it[0]==trim(저녁을먹))<0 => _rows = append(_rows,[trim(저녁을먹)]); 저녁을먹 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "B02",
+    "text": "친구들한테 나눠 줄 쿠키를 평소보다 많이 구우려고 해. 원래 레시피를 원하는 개수에 맞춰 늘려 보고, 밀가루가 부족하면 남은 양으로 몇 개까지 만들 수 있을지도 알고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "테나눠줄쿠"
+        },
+        {
+          "kind": "num",
+          "name": "평소보"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GROUP",
+          "index": 0
+        },
+        {
+          "op": "MAX",
+          "index": 1
+        },
+        {
+          "op": "COUNT"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      4,
+      8,
+      "N",
+      11,
+      13,
+      "GROUP",
+      "I0",
+      "MAX",
+      "I1",
+      "COUNT",
+      "END"
+    ],
+    "minimum": 0.0027729621819828605,
+    "score": 0.5592623030642736,
+    "source": "app 테나눠줄쿠 · 평소보 기록\ntext 테나눠줄쿠 = \"\"\nnum 평소보 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(테나눠줄쿠)!=\"\" => _rows = append(_rows,[trim(테나눠줄쿠),평소보]); 테나눠줄쿠 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlet _groups = groupBy(map(_selected,concat([it[0]],it)),1)\nlet _table = map(_groups,[it[0][0],len(it)>0?max(map(it,it[2])):0,len(it)])\ntable 그룹별 비교 = [\"테나눠줄쿠\",\"평소보 최대\",\"개수\"],_table\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": false
+  },
+  {
+    "id": "B03",
+    "text": "우리 집은 보드게임을 세 판 하고 각자 제일 못한 한 판을 빼서 우승자를 정해. 마이너스 점수도 나오고 공동 우승도 있어서 마지막에 헷갈리지 않게 계산하고 싶어.",
+    "ir": {
+      "mode": "COUNTER",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "드게임을세판하고각자"
+        },
+        {
+          "kind": "num",
+          "name": "일"
+        }
+      ],
+      "ops": []
+    },
+    "tokens": [
+      "COUNTER",
+      "N",
+      5,
+      14,
+      "N",
+      16,
+      16,
+      "END"
+    ],
+    "minimum": 0.3592834896631925,
+    "score": 0.7142276566578627,
+    "source": "app 드게임을세판하고각자 · 일 카운터\nstate 드게임을세판하고각자 = 0\nbutton 드게임을세판하고각자 추가 => 드게임을세판하고각자 += 1\nbutton 드게임을세판하고각자 취소 if 드게임을세판하고각자>0 => 드게임을세판하고각자 -= 1\nshow 드게임을세판하고각자 = 드게임을세판하고각자\nstate 일 = 0\nbutton 일 추가 => 일 += 1\nbutton 일 취소 if 일>0 => 일 -= 1\nshow 일 = 일",
+    "accepted": true
+  },
+  {
+    "id": "B04",
+    "text": "캠핑 짐을 쌀 때 비가 오거나 차에서 잘 때만 필요한 물건들이 있어. 계획이 막판에 바뀌어도 이번에 챙겨야 할 것 중 아직 안 싼 게 뭔지 알고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "캠핑짐을쌀때비"
+        },
+        {
+          "kind": "num",
+          "name": "판에바뀌어도"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GROUP",
+          "index": 0
+        },
+        {
+          "op": "DELTA",
+          "index": 1
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      0,
+      6,
+      "N",
+      30,
+      35,
+      "GROUP",
+      "I0",
+      "DELTA",
+      "I1",
+      "END"
+    ],
+    "minimum": 0.001892261739874489,
+    "score": 0.42117203073382503,
+    "source": "app 캠핑짐을쌀때비 · 판에바뀌어도 기록\ntext 캠핑짐을쌀때비 = \"\"\nnum 판에바뀌어도 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(캠핑짐을쌀때비)!=\"\" => _rows = append(_rows,[trim(캠핑짐을쌀때비),판에바뀌어도]); 캠핑짐을쌀때비 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlet _groups = groupBy(map(_selected,concat([it[0]],it)),1)\nlet _table = map(_groups,[it[0][0],len(it)<2?0:it[-1][2]-it[-2][2]])\ntable 그룹별 비교 = [\"캠핑짐을쌀때비\",\"판에바뀌어도 직전과 차이\"],_table\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": false
+  },
+  {
+    "id": "B05",
+    "text": "첫차 타러 가는 날엔 역에 도착해야 하는 시각부터 거꾸로 계산해서 알람을 맞춰. 씻고 짐 챙기고 걸어가는 데 걸리는 시간을 바꿔 가며 몇 시에 일어나고 언제 집을 나설지 정하고 싶어.",
+    "ir": {
+      "mode": "CALC",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "타러가는날엔역"
+        },
+        {
+          "kind": "num",
+          "name": "착해야하는시각부터거꾸"
+        }
+      ],
+      "ops": [
+        {
+          "op": "REF",
+          "index": 0
+        },
+        {
+          "op": "REF",
+          "index": 1
+        },
+        {
+          "op": "DIV"
+        },
+        {
+          "op": "CONST",
+          "value": 100
+        },
+        {
+          "op": "MUL"
+        },
+        {
+          "op": "SHOW"
+        }
+      ]
+    },
+    "tokens": [
+      "CALC",
+      "N",
+      2,
+      8,
+      "N",
+      11,
+      21,
+      "REF",
+      "I0",
+      "REF",
+      "I1",
+      "DIV",
+      "HUNDRED",
+      "MUL",
+      "SHOW",
+      "END"
+    ],
+    "minimum": 0.009097848784131748,
+    "score": 0.7135564629680894,
+    "source": "app 타러가는날엔역 · 착해야하는시각부터거꾸 계산\nnum 타러가는날엔역 = 1\nnum 착해야하는시각부터거꾸 = 1\nlet _v2 = 착해야하는시각부터거꾸==0?\"—\":타러가는날엔역/착해야하는시각부터거꾸\nlet _v4 = _v2==\"—\"?\"—\":_v2*100\nshow 결과 = _v4",
+    "accepted": false
+  },
+  {
+    "id": "B06",
+    "text": "내일 영어 단어 시험이라 오늘 헷갈린 단어만 모아서 뜻을 보고 철자를 써 보고 싶어. 한 번에 맞힌 건 빼고 틀린 것만 다 맞을 때까지 다시 연습할래.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "단어"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        },
+        {
+          "op": "FIRST"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      4,
+      5,
+      "UNIQUE",
+      "I0",
+      "FIRST",
+      "END"
+    ],
+    "minimum": 0.6008417556016798,
+    "score": 0.8920791486955979,
+    "source": "app 단어 기록\ntext 단어 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(단어)!=\"\"&&find(_rows,it[0]==trim(단어))<0 => _rows = append(_rows,[trim(단어)]); 단어 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nstate _turn = 0\nbutton 다음 if len(_selected)>0 => _turn = (_turn+1)%len(_selected)\nshow 현재 차례 = len(_selected)>0?_selected[_turn%len(_selected)]:\"—\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "B07",
+    "text": "목도리를 뜨는데 겉뜨기 몇 단, 안뜨기 몇 단을 한 묶음으로 계속 반복하다 보니 중간에 자꾸 헷갈려. 한 단씩 뜰 때마다 다음에 뭘 할지 알고 싶고 잘못 센 단은 되돌리고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "목도리를뜨는데겉뜨기"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        },
+        {
+          "op": "COUNT"
+        },
+        {
+          "op": "FIRST"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      0,
+      9,
+      "UNIQUE",
+      "I0",
+      "COUNT",
+      "FIRST",
+      "END"
+    ],
+    "minimum": 0.37566599424447755,
+    "score": 0.802730412155314,
+    "source": "app 목도리를뜨는데겉뜨기 기록\ntext 목도리를뜨는데겉뜨기 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(목도리를뜨는데겉뜨기)!=\"\"&&find(_rows,it[0]==trim(목도리를뜨는데겉뜨기))<0 => _rows = append(_rows,[trim(목도리를뜨는데겉뜨기)]); 목도리를뜨는데겉뜨기 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nstate _turn = 0\nbutton 다음 if len(_selected)>0 => _turn = (_turn+1)%len(_selected)\nshow 현재 차례 = len(_selected)>0?_selected[_turn%len(_selected)]:\"—\"\nshow 개수 = len(_selected)\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "B08",
+    "text": "오늘 보고 온 원룸 중에 보증금 한도 안에서 출근이 너무 오래 걸리지 않는 집을 추리려고 해. 월세랑 관리비를 합쳐 싼 순서로 보고, 비용이 같으면 회사에 더 빨리 갈 수 있는 집을 고르고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "비용"
+        }
+      ],
+      "ops": [
+        {
+          "op": "SUM",
+          "index": 0
+        },
+        {
+          "op": "CHART",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "N",
+      51,
+      52,
+      "SUM",
+      "I0",
+      "CHART",
+      "I0",
+      "END"
+    ],
+    "minimum": 0.2327321293009888,
+    "score": 0.661324816488069,
+    "source": "app 비용 기록\nnum 비용 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[비용])\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nshow 비용 합계 = len(_selected)>0?sum(map(_selected,it[0])):0\nchart 비용 변화 = map(_selected,it[0])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": false
+  },
+  {
+    "id": "B09",
+    "text": "복식 배드민턴을 네 명이 돌아가며 치려고 해. 같은 사람이랑 두 번 짝이 되지 않게 전부 한 번씩 파트너를 해 보고, 어디까지 쳤는지 쉬는 시간마다 확인하고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "복식"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        },
+        {
+          "op": "FIRST"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      0,
+      1,
+      "UNIQUE",
+      "I0",
+      "FIRST",
+      "END"
+    ],
+    "minimum": 0.5059204241831102,
+    "score": 0.843000020155959,
+    "source": "app 복식 기록\ntext 복식 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(복식)!=\"\"&&find(_rows,it[0]==trim(복식))<0 => _rows = append(_rows,[trim(복식)]); 복식 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nstate _turn = 0\nbutton 다음 if len(_selected)>0 => _turn = (_turn+1)%len(_selected)\nshow 현재 차례 = len(_selected)>0?_selected[_turn%len(_selected)]:\"—\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "B10",
+    "text": "친구들이랑 합주실을 두 시간 연속으로 빌리고 싶은데 다들 가능한 시간이 조금씩 달라. 각자 되는 시간을 여러 개 받아서 전원이 모일 수 있는 구간을 전부 찾고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "연속"
+        }
+      ],
+      "ops": [
+        {
+          "op": "SUM",
+          "index": 0
+        },
+        {
+          "op": "DELTA",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "N",
+      12,
+      13,
+      "SUM",
+      "I0",
+      "DELTA",
+      "I0",
+      "END"
+    ],
+    "minimum": 0.004458060580038807,
+    "score": 0.4628462403540397,
+    "source": "app 연속 기록\nnum 연속 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[연속])\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nshow 연속 합계 = len(_selected)>0?sum(map(_selected,it[0])):0\nshow 연속 직전과 차이 = len(_selected)<2?0:_selected[-1][0]-_selected[-2][0]\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": false
+  },
+  {
+    "id": "B11",
+    "text": "십자수로 작은 나비를 놓으려고 하는데 왼쪽 날개만 짜 보면 오른쪽은 좌우 대칭으로 어떻게 나올지 보고 싶어. 가운데 몸통은 한 줄만 두고 실 색깔별로 총 몇 땀인지도 세고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "통은한줄만두고실색깔"
+        },
+        {
+          "kind": "num",
+          "name": "깔별로총몇땀인지도"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GROUP",
+          "index": 0
+        },
+        {
+          "op": "MIN",
+          "index": 1
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      48,
+      57,
+      "N",
+      57,
+      65,
+      "GROUP",
+      "I0",
+      "MIN",
+      "I1",
+      "END"
+    ],
+    "minimum": 0.141963038261969,
+    "score": 0.5476773074476915,
+    "source": "app 통은한줄만두고실색깔 · 깔별로총몇땀인지도 기록\ntext 통은한줄만두고실색깔 = \"\"\nnum 깔별로총몇땀인지도 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(통은한줄만두고실색깔)!=\"\" => _rows = append(_rows,[trim(통은한줄만두고실색깔),깔별로총몇땀인지도]); 통은한줄만두고실색깔 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlet _groups = groupBy(map(_selected,concat([it[0]],it)),1)\nlet _table = map(_groups,[it[0][0],len(it)>0?min(map(it,it[2])):0])\ntable 그룹별 비교 = [\"통은한줄만두고실색깔\",\"깔별로총몇땀인지도 최소\"],_table\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": false
+  },
+  {
+    "id": "B12",
+    "text": "글쓰기 모임에서 한글 다섯 자, 일곱 자, 다섯 자로 이어지는 세 줄 시를 쓰고 있어. 띄어쓰기나 문장 부호는 빼고 어느 줄을 얼마나 더 쓰거나 줄여야 할지 퇴고하면서 확인하고 싶어.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "글쓰기"
+        }
+      ],
+      "ops": []
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      0,
+      2,
+      "END"
+    ],
+    "minimum": 0.43236781137702024,
+    "score": 0.7072233625787323,
+    "source": "app 글쓰기 기록\ntext 글쓰기 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(글쓰기)!=\"\" => _rows = append(_rows,[trim(글쓰기)]); 글쓰기 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "S01",
+    "text": "우리 밥값 똑같이 나눠 내면 얼마씩이야?",
+    "ir": {
+      "mode": "CALC",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "총액"
+        },
+        {
+          "kind": "num",
+          "name": "인원"
+        }
+      ],
+      "ops": [
+        {
+          "op": "REF",
+          "index": 0
+        },
+        {
+          "op": "REF",
+          "index": 1
+        },
+        {
+          "op": "DIV"
+        },
+        {
+          "op": "SHOW"
+        }
+      ]
+    },
+    "tokens": [
+      "CALC",
+      "N:총액",
+      "N:인원",
+      "REF",
+      "I0",
+      "REF",
+      "I1",
+      "DIV",
+      "SHOW",
+      "END"
+    ],
+    "minimum": 0.9501421344863619,
+    "score": 0.9946880764023276,
+    "source": "app 총액 · 인원 계산\nnum 총액 = 1\nnum 인원 = 1\nlet _v2 = 인원==0?\"—\":총액/인원\nshow 결과 = _v2",
+    "accepted": true
+  },
+  {
+    "id": "S02",
+    "text": "오늘 설거지할 사람 한 명만 뽑아 줘.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "사람"
+        }
+      ],
+      "ops": [
+        {
+          "op": "PICK"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      6,
+      7,
+      "PICK",
+      "END"
+    ],
+    "minimum": 0.9888050952954647,
+    "score": 0.9979437521877264,
+    "source": "app 사람 기록\ntext 사람 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(사람)!=\"\" => _rows = append(_rows,[trim(사람)]); 사람 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nstate _picked = []\nbutton 추첨 if len(_selected)>0 => _picked = pick(_selected)\nshow 추첨 결과 = _picked\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "S03",
+    "text": "뜨개질 몇 단 떴는지 세고 싶어.",
+    "ir": {
+      "mode": "COUNTER",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "질몇단떴"
+        }
+      ],
+      "ops": []
+    },
+    "tokens": [
+      "COUNTER",
+      "N",
+      2,
+      5,
+      "END"
+    ],
+    "minimum": 0.92843553387911,
+    "score": 0.9729753595913117,
+    "source": "app 질몇단떴 카운터\nstate 질몇단떴 = 0\nbutton 질몇단떴 추가 => 질몇단떴 += 1\nbutton 질몇단떴 취소 if 질몇단떴>0 => 질몇단떴 -= 1\nshow 질몇단떴 = 질몇단떴",
+    "accepted": true
+  },
+  {
+    "id": "S04",
+    "text": "장 볼 거 적어 놓고 산 건 지우게 해 줘.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "장볼"
+        }
+      ],
+      "ops": [
+        {
+          "op": "DONE"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      0,
+      1,
+      "DONE",
+      "END"
+    ],
+    "minimum": 0.7045517007415812,
+    "score": 0.9022747909552103,
+    "source": "app 장볼 기록\ntext 장볼 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(장볼)!=\"\" => _rows = append(_rows,[trim(장볼),false]); 장볼 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,slice(_rows[it],0,1))\nlet _ids = _indices\nlist 완료 전환 = map(_ids,concat([_rows[it][1]?\"✓\":\"○\"],slice(_rows[it],0,1))) => _rows = set(_rows,_ids[i],set(_rows[_ids[i]],1,!_rows[_ids[i]][1]))\nlist 입력 기록 · 누르면 삭제 = map(_rows,slice(it,0,1)) => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "S05",
+    "text": "우리 강아지 태어난 지 며칠 됐는지 알고 싶어.",
+    "accepted": false
+  },
+  {
+    "id": "S06",
+    "text": "나랑 끝말잇기 말고 가위바위보 하자.",
+    "accepted": false
+  },
+  {
+    "id": "S07",
+    "text": "이거 할인받으면 얼마에 사는 거야?",
+    "ir": {
+      "mode": "CALC",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "정가"
+        },
+        {
+          "kind": "num",
+          "name": "할인율"
+        }
+      ],
+      "ops": [
+        {
+          "op": "REF",
+          "index": 0
+        },
+        {
+          "op": "CONST",
+          "value": 1
+        },
+        {
+          "op": "REF",
+          "index": 1
+        },
+        {
+          "op": "CONST",
+          "value": 100
+        },
+        {
+          "op": "DIV"
+        },
+        {
+          "op": "SUB"
+        },
+        {
+          "op": "MUL"
+        },
+        {
+          "op": "SHOW"
+        }
+      ]
+    },
+    "tokens": [
+      "CALC",
+      "N:정가",
+      "N:할인율",
+      "REF",
+      "I0",
+      "ONE",
+      "REF",
+      "I1",
+      "HUNDRED",
+      "DIV",
+      "SUB",
+      "MUL",
+      "SHOW",
+      "END"
+    ],
+    "minimum": 0.6579370414174607,
+    "score": 0.9700846117181393,
+    "source": "app 정가 · 할인율 계산\nnum 정가 = 1\nnum 할인율 = 1\nlet _v4 = 100==0?\"—\":할인율/100\nlet _v5 = _v4==\"—\"?\"—\":1-_v4\nlet _v6 = _v5==\"—\"?\"—\":정가*_v5\nshow 결과 = _v6",
+    "accepted": true
+  },
+  {
+    "id": "S08",
+    "text": "내가 쓴 글 공백 빼고 몇 자야?",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "글"
+        }
+      ],
+      "ops": [
+        {
+          "op": "DISTINCT",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      3,
+      3,
+      "DISTINCT",
+      "I0",
+      "END"
+    ],
+    "minimum": 0.7626260217824272,
+    "score": 0.9616200986908088,
+    "source": "app 글 기록\ntext 글 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(글)!=\"\" => _rows = append(_rows,[trim(글)]); 글 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nshow 글 고유 개수 = len(unique(map(_selected,it[0])))\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "S09",
+    "text": "오븐 온도 화씨로 된 거 섭씨로 바꿔 줘.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "온도화"
+        }
+      ],
+      "ops": []
+    },
+    "tokens": [
+      "LOG",
+      "N",
+      2,
+      4,
+      "END"
+    ],
+    "minimum": 0.5318304906353764,
+    "score": 0.8571115998593176,
+    "source": "app 온도화 기록\nnum 온도화 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[온도화])\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": true
+  },
+  {
+    "id": "S10",
+    "text": "배드민턴 치는데 양쪽 점수 좀 기록해 줘.",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "배드"
+        },
+        {
+          "kind": "num",
+          "name": "점수"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GROUP",
+          "index": 0
+        },
+        {
+          "op": "COUNT"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      0,
+      1,
+      "N",
+      9,
+      10,
+      "GROUP",
+      "I0",
+      "COUNT",
+      "END"
+    ],
+    "minimum": 0.0055664134524233315,
+    "score": 0.5923504890587614,
+    "source": "app 배드 · 점수 기록\ntext 배드 = \"\"\nnum 점수 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(배드)!=\"\" => _rows = append(_rows,[trim(배드),점수]); 배드 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlet _groups = groupBy(map(_selected,concat([it[0]],it)),1)\nlet _table = map(_groups,[it[0][0],len(it)])\ntable 그룹별 비교 = [\"배드\",\"개수\"],_table\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)",
+    "accepted": false
+  },
+  {
+    "id": "S11",
+    "text": "지금 읽는 책 몇 퍼센트 읽었나 볼래.",
+    "ir": {
+      "mode": "CALC",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "부분"
+        },
+        {
+          "kind": "num",
+          "name": "전체"
+        }
+      ],
+      "ops": [
+        {
+          "op": "REF",
+          "index": 0
+        },
+        {
+          "op": "REF",
+          "index": 1
+        },
+        {
+          "op": "DIV"
+        },
+        {
+          "op": "CONST",
+          "value": 100
+        },
+        {
+          "op": "MUL"
+        },
+        {
+          "op": "SHOW"
+        }
+      ]
+    },
+    "tokens": [
+      "CALC",
+      "N:부분",
+      "N:전체",
+      "REF",
+      "I0",
+      "REF",
+      "I1",
+      "DIV",
+      "HUNDRED",
+      "MUL",
+      "SHOW",
+      "END"
+    ],
+    "minimum": 0.9877845909204926,
+    "score": 0.998825557327529,
+    "source": "app 부분 · 전체 계산\nnum 부분 = 1\nnum 전체 = 1\nlet _v2 = 전체==0?\"—\":부분/전체\nlet _v4 = _v2==\"—\"?\"—\":_v2*100\nshow 결과 = _v4",
+    "accepted": true
+  },
+  {
+    "id": "S12",
+    "text": "우리 애 구구단 연습 좀 시켜 줘.",
+    "accepted": false
+  }
+]

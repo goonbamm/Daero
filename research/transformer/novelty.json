@@ -1,0 +1,986 @@
+[
+  {
+    "id": "A01",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          [
+            "UNIQUE"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "UNIQUE"
+      ]
+    ],
+    "structureMatches": 1119,
+    "logicMatches": 1119,
+    "novel": false
+  },
+  {
+    "id": "A02",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          []
+        ],
+        [
+          "T",
+          [
+            "GROUP"
+          ]
+        ]
+      ],
+      [
+        "COUNT"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "COUNT",
+        "GROUP"
+      ]
+    ],
+    "structureMatches": 1171,
+    "logicMatches": 1171,
+    "novel": false
+  },
+  {
+    "id": "A03",
+    "overlap": false,
+    "shape": [
+      "COUNTER",
+      [
+        [
+          "N",
+          []
+        ],
+        [
+          "N",
+          []
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "COUNTER",
+      []
+    ],
+    "structureMatches": 2475,
+    "logicMatches": 3228,
+    "novel": false
+  },
+  {
+    "id": "A04",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "DELTA"
+          ]
+        ],
+        [
+          "T",
+          [
+            "GROUP"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "DELTA",
+        "GROUP"
+      ]
+    ],
+    "structureMatches": 539,
+    "logicMatches": 539,
+    "novel": false
+  },
+  {
+    "id": "A05",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "DELTA",
+            "LE"
+          ]
+        ],
+        [
+          "T",
+          [
+            "GROUP"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "DELTA",
+        "GROUP",
+        "LE"
+      ]
+    ],
+    "structureMatches": 90,
+    "logicMatches": 90,
+    "novel": false
+  },
+  {
+    "id": "A06",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          []
+        ],
+        [
+          "T",
+          [
+            "GROUP"
+          ]
+        ]
+      ],
+      [
+        "COUNT"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "COUNT",
+        "GROUP"
+      ]
+    ],
+    "structureMatches": 1171,
+    "logicMatches": 1171,
+    "novel": false
+  },
+  {
+    "id": "A07",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          [
+            "UNIQUE"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "UNIQUE"
+      ]
+    ],
+    "structureMatches": 1119,
+    "logicMatches": 1119,
+    "novel": false
+  },
+  {
+    "id": "A08",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "GE",
+            "MAX"
+          ]
+        ]
+      ],
+      [
+        "COUNT"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "COUNT",
+        "GE",
+        "MAX"
+      ]
+    ],
+    "structureMatches": 30,
+    "logicMatches": 30,
+    "novel": false
+  },
+  {
+    "id": "A09",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          [
+            "UNIQUE"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "UNIQUE"
+      ]
+    ],
+    "structureMatches": 1119,
+    "logicMatches": 1119,
+    "novel": false
+  },
+  {
+    "id": "A10",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "DELTA"
+          ]
+        ],
+        [
+          "T",
+          [
+            "GROUP"
+          ]
+        ]
+      ],
+      [
+        "COUNT"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "COUNT",
+        "DELTA",
+        "GROUP"
+      ]
+    ],
+    "structureMatches": 142,
+    "logicMatches": 142,
+    "novel": false
+  },
+  {
+    "id": "A11",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          [
+            "UNIQUE"
+          ]
+        ]
+      ],
+      [
+        "SHUFFLE"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "SHUFFLE",
+        "UNIQUE"
+      ]
+    ],
+    "structureMatches": 552,
+    "logicMatches": 552,
+    "novel": false
+  },
+  {
+    "id": "A12",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "DELTA",
+            "LE",
+            "SUM"
+          ]
+        ],
+        [
+          "T",
+          [
+            "GROUP"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "DELTA",
+        "GROUP",
+        "LE",
+        "SUM"
+      ]
+    ],
+    "structureMatches": 25,
+    "logicMatches": 25,
+    "novel": false
+  },
+  {
+    "id": "B01",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          [
+            "UNIQUE"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "UNIQUE"
+      ]
+    ],
+    "structureMatches": 1119,
+    "logicMatches": 1119,
+    "novel": false
+  },
+  {
+    "id": "B02",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "MAX"
+          ]
+        ],
+        [
+          "T",
+          [
+            "GROUP"
+          ]
+        ]
+      ],
+      [
+        "COUNT"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "COUNT",
+        "GROUP",
+        "MAX"
+      ]
+    ],
+    "structureMatches": 147,
+    "logicMatches": 147,
+    "novel": false
+  },
+  {
+    "id": "B03",
+    "overlap": false,
+    "shape": [
+      "COUNTER",
+      [
+        [
+          "N",
+          []
+        ],
+        [
+          "N",
+          []
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "COUNTER",
+      []
+    ],
+    "structureMatches": 2475,
+    "logicMatches": 3228,
+    "novel": false
+  },
+  {
+    "id": "B04",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "DELTA"
+          ]
+        ],
+        [
+          "T",
+          [
+            "GROUP"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "DELTA",
+        "GROUP"
+      ]
+    ],
+    "structureMatches": 539,
+    "logicMatches": 539,
+    "novel": false
+  },
+  {
+    "id": "B05",
+    "overlap": false,
+    "shape": [
+      "CALC",
+      [
+        [
+          "N",
+          [
+            "REF0"
+          ]
+        ],
+        [
+          "N",
+          [
+            "REF1"
+          ]
+        ]
+      ],
+      [
+        "REF",
+        "REF",
+        "DIV",
+        "CONST",
+        "MUL",
+        "SHOW"
+      ]
+    ],
+    "logic": [
+      "CALC",
+      [
+        "DIV",
+        "MUL"
+      ]
+    ],
+    "structureMatches": 1120,
+    "logicMatches": 1120,
+    "novel": false
+  },
+  {
+    "id": "B06",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          [
+            "UNIQUE"
+          ]
+        ]
+      ],
+      [
+        "FIRST"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "FIRST",
+        "UNIQUE"
+      ]
+    ],
+    "structureMatches": 582,
+    "logicMatches": 582,
+    "novel": false
+  },
+  {
+    "id": "B07",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          [
+            "UNIQUE"
+          ]
+        ]
+      ],
+      [
+        "COUNT",
+        "FIRST"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "COUNT",
+        "FIRST",
+        "UNIQUE"
+      ]
+    ],
+    "structureMatches": 235,
+    "logicMatches": 235,
+    "novel": false
+  },
+  {
+    "id": "B08",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "SUM"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "SUM"
+      ]
+    ],
+    "structureMatches": 2056,
+    "logicMatches": 2056,
+    "novel": false
+  },
+  {
+    "id": "B09",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          [
+            "UNIQUE"
+          ]
+        ]
+      ],
+      [
+        "FIRST"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "FIRST",
+        "UNIQUE"
+      ]
+    ],
+    "structureMatches": 582,
+    "logicMatches": 582,
+    "novel": false
+  },
+  {
+    "id": "B10",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "DELTA",
+            "SUM"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "DELTA",
+        "SUM"
+      ]
+    ],
+    "structureMatches": 215,
+    "logicMatches": 215,
+    "novel": false
+  },
+  {
+    "id": "B11",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          [
+            "MIN"
+          ]
+        ],
+        [
+          "T",
+          [
+            "GROUP"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "GROUP",
+        "MIN"
+      ]
+    ],
+    "structureMatches": 511,
+    "logicMatches": 511,
+    "novel": false
+  },
+  {
+    "id": "B12",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          []
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      []
+    ],
+    "structureMatches": 2052,
+    "logicMatches": 7597,
+    "novel": false
+  },
+  {
+    "id": "S01",
+    "overlap": false,
+    "shape": [
+      "CALC",
+      [
+        [
+          "N",
+          [
+            "REF0"
+          ]
+        ],
+        [
+          "N",
+          [
+            "REF1"
+          ]
+        ]
+      ],
+      [
+        "REF",
+        "REF",
+        "DIV",
+        "SHOW"
+      ]
+    ],
+    "logic": [
+      "CALC",
+      [
+        "DIV"
+      ]
+    ],
+    "structureMatches": 1851,
+    "logicMatches": 1851,
+    "novel": false
+  },
+  {
+    "id": "S02",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          []
+        ]
+      ],
+      [
+        "PICK"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "PICK"
+      ]
+    ],
+    "structureMatches": 1434,
+    "logicMatches": 1434,
+    "novel": false
+  },
+  {
+    "id": "S03",
+    "overlap": false,
+    "shape": [
+      "COUNTER",
+      [
+        [
+          "N",
+          []
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "COUNTER",
+      []
+    ],
+    "structureMatches": 753,
+    "logicMatches": 3228,
+    "novel": false
+  },
+  {
+    "id": "S04",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          []
+        ]
+      ],
+      [
+        "DONE"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "DONE"
+      ]
+    ],
+    "structureMatches": 1127,
+    "logicMatches": 1127,
+    "novel": false
+  },
+  {
+    "id": "S05",
+    "overlap": false
+  },
+  {
+    "id": "S06",
+    "overlap": false
+  },
+  {
+    "id": "S07",
+    "overlap": false,
+    "shape": [
+      "CALC",
+      [
+        [
+          "N",
+          [
+            "REF0"
+          ]
+        ],
+        [
+          "N",
+          [
+            "REF2"
+          ]
+        ]
+      ],
+      [
+        "REF",
+        "CONST",
+        "REF",
+        "CONST",
+        "DIV",
+        "SUB",
+        "MUL",
+        "SHOW"
+      ]
+    ],
+    "logic": [
+      "CALC",
+      [
+        "DIV",
+        "MUL",
+        "SUB"
+      ]
+    ],
+    "structureMatches": 1189,
+    "logicMatches": 1189,
+    "novel": false
+  },
+  {
+    "id": "S08",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "T",
+          [
+            "DISTINCT"
+          ]
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      [
+        "DISTINCT"
+      ]
+    ],
+    "structureMatches": 732,
+    "logicMatches": 732,
+    "novel": false
+  },
+  {
+    "id": "S09",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          []
+        ]
+      ],
+      []
+    ],
+    "logic": [
+      "LOG",
+      []
+    ],
+    "structureMatches": 2235,
+    "logicMatches": 7597,
+    "novel": false
+  },
+  {
+    "id": "S10",
+    "overlap": false,
+    "shape": [
+      "LOG",
+      [
+        [
+          "N",
+          []
+        ],
+        [
+          "T",
+          [
+            "GROUP"
+          ]
+        ]
+      ],
+      [
+        "COUNT"
+      ]
+    ],
+    "logic": [
+      "LOG",
+      [
+        "COUNT",
+        "GROUP"
+      ]
+    ],
+    "structureMatches": 1171,
+    "logicMatches": 1171,
+    "novel": false
+  },
+  {
+    "id": "S11",
+    "overlap": false,
+    "shape": [
+      "CALC",
+      [
+        [
+          "N",
+          [
+            "REF0"
+          ]
+        ],
+        [
+          "N",
+          [
+            "REF1"
+          ]
+        ]
+      ],
+      [
+        "REF",
+        "REF",
+        "DIV",
+        "CONST",
+        "MUL",
+        "SHOW"
+      ]
+    ],
+    "logic": [
+      "CALC",
+      [
+        "DIV",
+        "MUL"
+      ]
+    ],
+    "structureMatches": 1120,
+    "logicMatches": 1120,
+    "novel": false
+  },
+  {
+    "id": "S12",
+    "overlap": false
+  }
+]

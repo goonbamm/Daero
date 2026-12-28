@@ -9,3 +9,15 @@ node scripts/build.js --transformer --prewarm
 ```
 
 Use the [same benchmark](timing.md) with `dist/Daero-warm.html` as C. The SHA-256 of this HTML is `16b47ea01fcf1c40a1ec719ac16cbb591f45c4a57237b0e59d1b33f860272a88`.
+
+## Result
+
+[All observations](warm-runs.jsonl) · [Summary](warm-summary.json) · [Output comparison](audit.json)
+
+| Replayed 24 goals | Baseline | GRU | Prewarmed Transformer |
+| --- | ---: | ---: | ---: |
+| Second frame median | 50.75 ms | 51.25 ms | 56.70 ms |
+| Second frame p95 | 97.7 ms | 101.1 ms | 135.8 ms |
+| Median load | 376.7 ms | 460.6 ms | 475.8 ms |
+
+All 144 output comparisons matched, including the arms with no change. The median difference between C and A was +5.95 ms and p95 difference +38.1 ms. Both exceeded the target. The median paired difference was +4.95 ms. The original C and warmed C were measured in separate runs, so we cannot isolate the cause of any change between them. No rollout.

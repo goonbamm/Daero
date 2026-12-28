@@ -1,6 +1,6 @@
 # Daero
 
-[Experimental small language model · results and offline build](research/tiny/README.md)
+[Pointer Transformer · three-way comparison and offline demo](research/transformer/README.md) · [Previous GRU study](research/tiny/README.md)
 
 **Describe a goal by voice or text. Daero builds a small, interactive app in your browser as the words come in.**
 

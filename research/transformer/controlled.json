@@ -1,0 +1,799 @@
+[
+  {
+    "id": "pair-01",
+    "text": "강수량 기록해서 합계와 최댓값 보고 싶어",
+    "pair": [
+      "SUM",
+      "MAX"
+    ],
+    "expected": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "name": "강수량",
+          "kind": "num"
+        }
+      ],
+      "ops": [
+        {
+          "op": "SUM",
+          "index": 0
+        },
+        {
+          "op": "MAX",
+          "index": 0
+        }
+      ]
+    },
+    "gold": false,
+    "passed": false,
+    "reason": "Different fields, bindings, literals or operators\n+ actual - expected\n\n  {\n    fields: [\n      {\n        kind: 'num',\n+       name: '수량'\n-       name: '강수량'\n      }\n    ],\n    mode: 'LOG',\n    ops: [\n      {\n",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "수량"
+        }
+      ],
+      "ops": [
+        {
+          "op": "SUM",
+          "index": 0
+        },
+        {
+          "op": "MAX",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "N",
+      1,
+      2,
+      "SUM",
+      "I0",
+      "MAX",
+      "I0",
+      "END"
+    ],
+    "source": "app 수량 기록\nnum 수량 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[수량])\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nshow 수량 합계 = len(_selected)>0?sum(map(_selected,it[0])):0\nshow 수량 최대 = len(_selected)>0?max(map(_selected,it[0])):0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+  },
+  {
+    "id": "pair-02",
+    "text": "염도 측정해서 평균과 최솟값 알려줘",
+    "pair": [
+      "MEAN",
+      "MIN"
+    ],
+    "expected": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "name": "염도",
+          "kind": "num"
+        }
+      ],
+      "ops": [
+        {
+          "op": "MEAN",
+          "index": 0
+        },
+        {
+          "op": "MIN",
+          "index": 0
+        }
+      ]
+    },
+    "gold": false,
+    "passed": true,
+    "reason": null,
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "염도"
+        }
+      ],
+      "ops": [
+        {
+          "op": "MEAN",
+          "index": 0
+        },
+        {
+          "op": "MIN",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "N",
+      0,
+      1,
+      "MEAN",
+      "I0",
+      "MIN",
+      "I0",
+      "END"
+    ],
+    "source": "app 염도 기록\nnum 염도 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[염도])\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nshow 염도 평균 = len(_selected)>0?mean(map(_selected,it[0])):0\nshow 염도 최소 = len(_selected)>0?min(map(_selected,it[0])):0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+  },
+  {
+    "id": "pair-03",
+    "text": "항구별로 어획량 기록해서 17 이상인 것만 합계 보고 싶어",
+    "pair": [
+      "GROUP",
+      "GE"
+    ],
+    "expected": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "name": "항구",
+          "kind": "text"
+        },
+        {
+          "name": "어획량",
+          "kind": "num"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GROUP",
+          "index": 0
+        },
+        {
+          "op": "GE",
+          "index": 1,
+          "value": 17
+        },
+        {
+          "op": "SUM",
+          "index": 1
+        }
+      ]
+    },
+    "gold": false,
+    "passed": false,
+    "reason": "Different fields, bindings, literals or operators\n+ actual - expected\n... Skipped lines\n\n  {\n    fields: [\n      {\n        kind: 'text',\n        name: '항구'\n...\n        kind: 'num',\n+       name: '항구별로어획량'\n-       name: '어획량'\n      }\n    ],\n    mode: 'LOG',\n    ops: [\n      {\n",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "항구"
+        },
+        {
+          "kind": "num",
+          "name": "항구별로어획량"
+        }
+      ],
+      "ops": [
+        {
+          "op": "GROUP",
+          "index": 0
+        },
+        {
+          "op": "GE",
+          "index": 1,
+          "value": 17
+        },
+        {
+          "op": "SUM",
+          "index": 1
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      0,
+      1,
+      "N",
+      0,
+      6,
+      "GROUP",
+      "I0",
+      "GE",
+      "I1",
+      11,
+      "SUM",
+      "I1",
+      "END"
+    ],
+    "source": "app 항구 · 항구별로어획량 기록\ntext 항구 = \"\"\nnum 항구별로어획량 = 0\nstate _rows = []\nnum 항구별로어획량_하한 = 17\nbutton 추가 if len(_rows)<256&&trim(항구)!=\"\" => _rows = append(_rows,[trim(항구),항구별로어획량]); 항구 = \"\"\nlet _indices = filter(range(len(_rows)),_rows[it][1]>=항구별로어획량_하한)\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nlet _groups = groupBy(map(_selected,concat([it[0]],it)),1)\nlet _table = map(_groups,[it[0][0],len(it)>0?sum(map(it,it[2])):0])\ntable 그룹별 비교 = [\"항구\",\"항구별로어획량 합계\"],_table\ntable 선택한 기록 = [\"항구\",\"항구별로어획량\"],_selected\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+  },
+  {
+    "id": "pair-04",
+    "text": "심부름 적고 중복 없이 완료 체크하고 싶어",
+    "pair": [
+      "UNIQUE",
+      "DONE"
+    ],
+    "expected": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "name": "심부름",
+          "kind": "text"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        },
+        {
+          "op": "DONE"
+        }
+      ]
+    },
+    "gold": false,
+    "passed": true,
+    "reason": null,
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "심부름"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        },
+        {
+          "op": "DONE"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      0,
+      2,
+      "UNIQUE",
+      "I0",
+      "DONE",
+      "END"
+    ],
+    "source": "app 심부름 기록\ntext 심부름 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(심부름)!=\"\"&&find(_rows,it[0]==trim(심부름))<0 => _rows = append(_rows,[trim(심부름),false]); 심부름 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,slice(_rows[it],0,1))\nlet _ids = _indices\nlist 완료 전환 = map(_ids,concat([_rows[it][1]?\"✓\":\"○\"],slice(_rows[it],0,1))) => _rows = set(_rows,_ids[i],set(_rows[_ids[i]],1,!_rows[_ids[i]][1]))\nlist 입력 기록 · 누르면 삭제 = map(_rows,slice(it,0,1)) => _rows = remove(_rows,i)"
+  },
+  {
+    "id": "pair-05",
+    "text": "유속 측정해서 평균과 직전과 차이 보고 싶어",
+    "pair": [
+      "DELTA",
+      "MEAN"
+    ],
+    "expected": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "name": "유속",
+          "kind": "num"
+        }
+      ],
+      "ops": [
+        {
+          "op": "MEAN",
+          "index": 0
+        },
+        {
+          "op": "DELTA",
+          "index": 0
+        }
+      ]
+    },
+    "gold": false,
+    "passed": true,
+    "reason": null,
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "유속"
+        }
+      ],
+      "ops": [
+        {
+          "op": "MEAN",
+          "index": 0
+        },
+        {
+          "op": "DELTA",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "N",
+      0,
+      1,
+      "MEAN",
+      "I0",
+      "DELTA",
+      "I0",
+      "END"
+    ],
+    "source": "app 유속 기록\nnum 유속 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[유속])\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nshow 유속 평균 = len(_selected)>0?mean(map(_selected,it[0])):0\nshow 유속 직전과 차이 = len(_selected)<2?0:_selected[-1][0]-_selected[-2][0]\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+  },
+  {
+    "id": "pair-06",
+    "text": "별명 모아서 서로 다른 개수 보고 무작위로 하나 골라줘",
+    "pair": [
+      "DISTINCT",
+      "PICK"
+    ],
+    "expected": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "name": "별명",
+          "kind": "text"
+        }
+      ],
+      "ops": [
+        {
+          "op": "DISTINCT",
+          "index": 0
+        },
+        {
+          "op": "PICK"
+        }
+      ]
+    },
+    "gold": false,
+    "passed": false,
+    "reason": "Different fields, bindings, literals or operators\n+ actual - expected\n\n  {\n    fields: [\n      {\n        kind: 'text',\n+       name: '른개수'\n-       name: '별명'\n      }\n    ],\n    mode: 'LOG',\n    ops: [\n      {\n        index: 0,\n+       op: 'UNIQUE'\n-       op: 'DISTINCT'\n      },\n      {\n+       op: 'COUNT'\n+     },\n+     {\n        op: 'PICK'\n      }\n    ]\n  }\n",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "른개수"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        },
+        {
+          "op": "COUNT"
+        },
+        {
+          "op": "PICK"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      8,
+      10,
+      "UNIQUE",
+      "I0",
+      "COUNT",
+      "PICK",
+      "END"
+    ],
+    "source": "app 른개수 기록\ntext 른개수 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(른개수)!=\"\"&&find(_rows,it[0]==trim(른개수))<0 => _rows = append(_rows,[trim(른개수)]); 른개수 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nstate _picked = []\nbutton 추첨 if len(_selected)>0 => _picked = pick(_selected)\nshow 추첨 결과 = _picked\nshow 개수 = len(_selected)\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+  },
+  {
+    "id": "pair-07",
+    "text": "강좌와 개강일 적고 중복 없이 빠른 순으로 보고 싶어",
+    "pair": [
+      "ASC",
+      "UNIQUE"
+    ],
+    "expected": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "name": "강좌",
+          "kind": "text"
+        },
+        {
+          "name": "개강일",
+          "kind": "date"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        },
+        {
+          "op": "ASC",
+          "index": 1
+        }
+      ]
+    },
+    "gold": false,
+    "passed": false,
+    "reason": "Different fields, bindings, literals or operators\n+ actual - expected\n... Skipped lines\n\n  {\n    fields: [\n      {\n        kind: 'text',\n        name: '강좌'\n      },\n-     {\n-       kind: 'date',\n-       name: '개강일'\n-     }\n    ],\n    mode: 'LOG',\n    ops: [\n      {\n        index: 0,\n...\n      {\n+       index: 0,\n-       index: 1,\n        op: 'ASC'\n      }\n    ]\n  }\n",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "강좌"
+        }
+      ],
+      "ops": [
+        {
+          "op": "UNIQUE",
+          "index": 0
+        },
+        {
+          "op": "ASC",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      0,
+      1,
+      "UNIQUE",
+      "I0",
+      "ASC",
+      "I0",
+      "END"
+    ],
+    "source": "app 강좌 기록\ntext 강좌 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(강좌)!=\"\"&&find(_rows,it[0]==trim(강좌))<0 => _rows = append(_rows,[trim(강좌)]); 강좌 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _rank = sort(unique(map(_rows,it[0])))\nlet _ids = map(orderBy(map(_indices,[index(_rank,_rows[it][0]),it]),0,false),it[1])\ntable 선택한 기록 = [\"강좌\"],map(_ids,_rows[it])\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+  },
+  {
+    "id": "pair-08",
+    "text": "진폭 기록하고 최솟값과 개수 보여줘",
+    "pair": [
+      "COUNT",
+      "MIN"
+    ],
+    "expected": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "name": "진폭",
+          "kind": "num"
+        }
+      ],
+      "ops": [
+        {
+          "op": "MIN",
+          "index": 0
+        },
+        {
+          "op": "COUNT"
+        }
+      ]
+    },
+    "gold": false,
+    "passed": false,
+    "reason": "Different fields, bindings, literals or operators\n+ actual - expected\n... Skipped lines\n\n  {\n    fields: [\n      {\n        kind: 'num',\n        name: '진폭'\n...\n      },\n-     {\n-       op: 'COUNT'\n-     }\n    ]\n  }\n",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "진폭"
+        }
+      ],
+      "ops": [
+        {
+          "op": "MIN",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "N",
+      0,
+      1,
+      "MIN",
+      "I0",
+      "END"
+    ],
+    "source": "app 진폭 기록\nnum 진폭 = 0\nstate _rows = []\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[진폭])\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nshow 진폭 최소 = len(_selected)>0?min(map(_selected,it[0])):0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+  },
+  {
+    "id": "pair-09",
+    "text": "생산량 기록해서 평균이랑 목표 30까지 남은 양도 보고 싶어",
+    "pair": [
+      "TARGET",
+      "MEAN"
+    ],
+    "expected": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "name": "생산량",
+          "kind": "num"
+        }
+      ],
+      "ops": [
+        {
+          "op": "MEAN",
+          "index": 0
+        },
+        {
+          "op": "TARGET",
+          "index": 0,
+          "value": 30
+        }
+      ]
+    },
+    "gold": false,
+    "passed": true,
+    "reason": null,
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "생산량"
+        }
+      ],
+      "ops": [
+        {
+          "op": "MEAN",
+          "index": 0
+        },
+        {
+          "op": "TARGET",
+          "index": 0,
+          "value": 30
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "N",
+      0,
+      2,
+      "MEAN",
+      "I0",
+      "TARGET",
+      "I0",
+      13,
+      "END"
+    ],
+    "source": "app 생산량 기록\nnum 생산량 = 0\nstate _rows = []\nnum 목표 = 30\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[생산량])\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nshow 생산량 평균 = len(_selected)>0?mean(map(_selected,it[0])):0\nshow 생산량 목표까지 = 목표-sum(map(_selected,it[0]))\nmeter 생산량 달성률 = 목표>0?sum(map(_selected,it[0]))/목표:0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+  },
+  {
+    "id": "pair-10",
+    "text": "의뢰와 접수일 기록하고 최근 순으로 완료 체크하고 싶어",
+    "pair": [
+      "DESC",
+      "DONE"
+    ],
+    "expected": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "name": "의뢰",
+          "kind": "text"
+        },
+        {
+          "name": "접수일",
+          "kind": "date"
+        }
+      ],
+      "ops": [
+        {
+          "op": "DESC",
+          "index": 1
+        },
+        {
+          "op": "DONE"
+        }
+      ]
+    },
+    "gold": false,
+    "passed": false,
+    "reason": "Different fields, bindings, literals or operators\n+ actual - expected\n\n  {\n    fields: [\n      {\n        kind: 'text',\n+       name: '와접'\n-       name: '의뢰'\n      },\n      {\n        kind: 'date',\n+       name: '일'\n-       name: '접수일'\n      }\n    ],\n    mode: 'LOG',\n    ops: [\n      {\n",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "text",
+          "name": "와접"
+        },
+        {
+          "kind": "date",
+          "name": "일"
+        }
+      ],
+      "ops": [
+        {
+          "op": "DESC",
+          "index": 1
+        },
+        {
+          "op": "DONE"
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "T",
+      2,
+      3,
+      "D",
+      5,
+      5,
+      "DESC",
+      "I1",
+      "DONE",
+      "END"
+    ],
+    "source": "app 와접 · 일 기록\ntext 와접 = \"\"\ndate 일 = \"\"\nstate _rows = []\nbutton 추가 if len(_rows)<256&&trim(와접)!=\"\"&&일!=\"\" => _rows = append(_rows,[trim(와접),일,false]); 와접 = \"\"\nlet _indices = range(len(_rows))\nlet _selected = map(_indices,slice(_rows[it],0,2))\nlet _ids = map(orderBy(map(_indices,[dayNumber(_rows[it][1]),it]),0,true),it[1])\nlist 완료 전환 = map(_ids,concat([_rows[it][2]?\"✓\":\"○\"],slice(_rows[it],0,2))) => _rows = set(_rows,_ids[i],set(_rows[_ids[i]],2,!_rows[_ids[i]][2]))\nlist 입력 기록 · 누르면 삭제 = map(_rows,slice(it,0,2)) => _rows = remove(_rows,i)"
+  },
+  {
+    "id": "pair-11",
+    "text": "탁도 기록해서 23 이하인 것만 최댓값 알고 싶어",
+    "pair": [
+      "LE",
+      "MAX"
+    ],
+    "expected": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "name": "탁도",
+          "kind": "num"
+        }
+      ],
+      "ops": [
+        {
+          "op": "LE",
+          "index": 0,
+          "value": 23
+        },
+        {
+          "op": "MAX",
+          "index": 0
+        }
+      ]
+    },
+    "gold": false,
+    "passed": false,
+    "reason": "Different fields, bindings, literals or operators\n+ actual - expected\n\n  {\n    fields: [\n      {\n        kind: 'num',\n+       name: '기'\n-       name: '탁도'\n      }\n    ],\n    mode: 'LOG',\n    ops: [\n      {\n",
+    "ir": {
+      "mode": "LOG",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "기"
+        }
+      ],
+      "ops": [
+        {
+          "op": "LE",
+          "index": 0,
+          "value": 23
+        },
+        {
+          "op": "MAX",
+          "index": 0
+        }
+      ]
+    },
+    "tokens": [
+      "LOG",
+      "N",
+      2,
+      2,
+      "LE",
+      "I0",
+      6,
+      "MAX",
+      "I0",
+      "END"
+    ],
+    "source": "app 기 기록\nnum 기 = 0\nstate _rows = []\nnum 기_상한 = 23\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[기])\nlet _indices = filter(range(len(_rows)),_rows[it][0]<=기_상한)\nlet _selected = map(_indices,_rows[it])\nlet _ids = _indices\nshow 기 최대 = len(_selected)>0?max(map(_selected,it[0])):0\ntable 선택한 기록 = [\"기\"],_selected\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+  },
+  {
+    "id": "pair-12",
+    "text": "시급과 근무량 곱한 값 올림해서 바로 계산해줘",
+    "pair": [
+      "MUL",
+      "CEIL"
+    ],
+    "expected": {
+      "mode": "CALC",
+      "fields": [
+        {
+          "name": "시급",
+          "kind": "num"
+        },
+        {
+          "name": "근무량",
+          "kind": "num"
+        }
+      ],
+      "ops": [
+        {
+          "op": "REF",
+          "index": 0
+        },
+        {
+          "op": "REF",
+          "index": 1
+        },
+        {
+          "op": "MUL"
+        },
+        {
+          "op": "CEIL"
+        },
+        {
+          "op": "SHOW"
+        }
+      ]
+    },
+    "gold": false,
+    "passed": false,
+    "reason": "Different fields, bindings, literals or operators\n+ actual - expected\n\n  {\n    fields: [\n      {\n        kind: 'num',\n+       name: '시급과근무량'\n-       name: '시급'\n      },\n      {\n        kind: 'num',\n        name: '근무량'\n      }\n",
+    "ir": {
+      "mode": "CALC",
+      "fields": [
+        {
+          "kind": "num",
+          "name": "시급과근무량"
+        },
+        {
+          "kind": "num",
+          "name": "근무량"
+        }
+      ],
+      "ops": [
+        {
+          "op": "REF",
+          "index": 0
+        },
+        {
+          "op": "REF",
+          "index": 1
+        },
+        {
+          "op": "MUL"
+        },
+        {
+          "op": "CEIL"
+        },
+        {
+          "op": "SHOW"
+        }
+      ]
+    },
+    "tokens": [
+      "CALC",
+      "N",
+      0,
+      5,
+      "N",
+      3,
+      5,
+      "REF",
+      "I0",
+      "REF",
+      "I1",
+      "MUL",
+      "CEIL",
+      "SHOW",
+      "END"
+    ],
+    "source": "app 시급과근무량 · 근무량 계산\nnum 시급과근무량 = 1\nnum 근무량 = 1\nlet _v2 = 시급과근무량*근무량\nlet _v3 = _v2==\"—\"?\"—\":ceil(_v2)\nshow 결과 = _v3"
+  }
+]

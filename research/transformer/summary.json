@@ -1,0 +1,128 @@
+{
+  "browser": "156.0.8078.79",
+  "goals": 24,
+  "bytes": [
+    3693310,
+    4455536,
+    4086057
+  ],
+  "measures": [
+    {
+      "arm": "baseline",
+      "n": 48,
+      "load": {
+        "median": 391.87,
+        "p95": 526.981
+      },
+      "sync": {
+        "median": 36.3,
+        "p95": 92.1
+      },
+      "ms": {
+        "median": 50.2,
+        "p95": 103
+      },
+      "declinedFirst": [
+        "A01",
+        "A05",
+        "A09",
+        "A12",
+        "B05",
+        "B06",
+        "B07"
+      ],
+      "transformerFirst": [],
+      "gruFirst": [],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    },
+    {
+      "arm": "GRU",
+      "n": 48,
+      "load": {
+        "median": 451.624,
+        "p95": 673.288
+      },
+      "sync": {
+        "median": 42.9,
+        "p95": 100.3
+      },
+      "ms": {
+        "median": 54.45,
+        "p95": 114.3
+      },
+      "declinedFirst": [
+        "A01",
+        "A09",
+        "A12",
+        "B06"
+      ],
+      "transformerFirst": [],
+      "gruFirst": [
+        "A05",
+        "B05",
+        "B07"
+      ],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    },
+    {
+      "arm": "Transformer",
+      "n": 48,
+      "load": {
+        "median": 433.816,
+        "p95": 602.183
+      },
+      "sync": {
+        "median": 52.2,
+        "p95": 108.7
+      },
+      "ms": {
+        "median": 68.7,
+        "p95": 119.3
+      },
+      "declinedFirst": [
+        "A09",
+        "A12",
+        "B05"
+      ],
+      "transformerFirst": [
+        "A01",
+        "A05",
+        "A10",
+        "B06",
+        "B07"
+      ],
+      "gruFirst": [],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    }
+  ],
+  "deltas": [
+    {
+      "reference": "baseline",
+      "compared": "GRU",
+      "medianMs": 4.25,
+      "p95Ms": 11.3,
+      "medianPairedMs": 3.3
+    },
+    {
+      "reference": "baseline",
+      "compared": "Transformer",
+      "medianMs": 18.5,
+      "p95Ms": 16.3,
+      "medianPairedMs": 17.6
+    },
+    {
+      "reference": "GRU",
+      "compared": "Transformer",
+      "medianMs": 14.25,
+      "p95Ms": 5,
+      "medianPairedMs": 14.3
+    }
+  ],
+  "changedOnRepeat": []
+}
