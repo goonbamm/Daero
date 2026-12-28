@@ -120,3 +120,21 @@ test('untrusted conditions cannot inject a VM expression, redefine an input or c
   ])
     assert.equal(composeGoal(text), null)
 })
+
+test('a direct threshold result must not become a query on saved observations', () => {
+  const request =
+    '내가 도서관에 가서 실내 온도가 20도가 넘는 걸 보고, 그게 나한테 너무 덥다고 느껴졌을 때, 내가 그게 사실인지 바로 확인하고 싶은 거야.'
+  for (const plan of [planner.interimPlanner, planner.planner]) {
+    const design = proposalFor(plan(request))
+    assert.ok(design.features.includes('op:show'))
+    const vm = createMachine(design.source)
+    for (const [value, expected] of [
+      [19, '해당 없음'],
+      [20, '해당 없음'],
+      [21, '해당'],
+    ]) {
+      vm.set('온도_도', value)
+      assert.equal(vm.view.find((v) => v.kind === 'show').value, expected)
+    }
+  }
+})

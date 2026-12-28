@@ -144,6 +144,9 @@ export function createIntentPlanner(markdown = '') {
     )
       return prior
     if (previous.length && /추가해|바꿔|지워|변경해|대신/.test(text)) return prior
+    // A direct calculation or predicate already has an input and an
+    // immediate result. Its comparison is not a filter on stored rows.
+    if (current?.features.includes('op:show')) return prior
     const composed = composeGoal(text)
     if (composed && preferGroup(text, composed, current)) return tag(composed)
     if (
