@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>문장 계산기 평가 · Daero</title>
+    <style>
+      /* BASE */
+    </style>
+    <style>
+      /* REVIEW */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <img alt="" width="26" height="26" src="data:image/svg+xml;base64,LOGO_DATA" />Daero
+          <span>실험 결과</span>
+        </div>
+        <button id="help-open">평가 방법</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="top title">
+        <div>
+          <h1>숫자를 바꿔도 맞을까요?</h1>
+          <p>글로 입력한 문항의 통과 수와 생성 시간입니다.</p>
+        </div>
+        <label
+          >비교할 문항<select id="filter">
+            <option value="all">중복 제외 전체</option>
+            <option value="new">학습에 없던 식 구조</option>
+            <option value="silent">직접적인 연산 표현 없음</option>
+            <option value="voice">음성으로도 시도</option>
+            <option value="numbers">음성에서 수량 불일치</option>
+            <option value="spokenMiss">글만 성공</option>
+            <option value="spokenWin">음성만 성공</option>
+            <option value="miss">모델의 첫 식이 틀림</option>
+            <option value="extra">다른 후보에서만 맞음</option>
+            <option value="win">검색 실패 · 모델 성공</option>
+            <option value="loss">검색 성공 · 모델 실패</option>
+          </select></label
+        >
+      </div>
+      <div id="scoreboard">
+        <div class="score">
+          <span>기존 Daero</span><strong id="legacy-score"></strong><small id="legacy-time"></small>
+        </div>
+        <div class="score">
+          <span>유사 문항 검색</span><strong id="nearest-score"></strong
+          ><small id="nearest-time"></small>
+        </div>
+        <div class="score primary-score">
+          <span>수량 관계 모델</span><strong id="learned-score"></strong
+          ><small id="learned-time"></small>
+        </div>
+      </div>
+      <p id="voice-summary" aria-live="polite"></p>
+      <section class="question" aria-label="수량 편집과 결과 비교">
+        <div class="nav top">
+          <div class="row">
+            <label for="case">문항</label
+            ><select id="case"></select
+            ><span id="position"></span>
+          </div>
+          <div class="row"><button id="prev">← 이전</button><button id="next">다음 →</button></div>
+        </div>
+        <div class="top kind">
+          <p id="group-label"></p>
+          <button id="restore">값 초기화</button>
+        </div>
+        <div id="sentence"></div>
+        <div id="outcomes" aria-live="polite">
+          <article>
+            <h2>정답 식</h2>
+            <strong id="ref-number"></strong>
+            <p id="ref-expression"></p>
+          </article>
+          <article>
+            <h2>검색 <span id="near-mark"></span></h2>
+            <strong id="near-number"></strong>
+            <p id="near-expression"></p>
+          </article>
+          <article>
+            <h2>모델 <span id="pred-mark"></span></h2>
+            <strong id="pred-number"></strong>
+            <p id="pred-expression"></p>
+          </article>
+        </div>
+        <p id="explain"></p>
+        <details id="more">
+          <summary>다른 후보와 생성 시간</summary>
+          <div id="additional"></div>
+          <p id="screen"></p>
+        </details>
+      </section>
+      <section id="voice" hidden>
+        <div class="top">
+          <h2>음성 인식 과정</h2>
+          <span id="v-state"></span>
+        </div>
+        <p>실제 브라우저에 표시된 문장과 수량입니다. 위에서 편집한 숫자는 반영하지 않습니다.</p>
+        <div class="top scrub">
+          <label for="time">발화 종료 기준</label><output id="when" for="time"></output>
+        </div>
+        <input type="range" id="time" min="0" step="0.1" />
+        <div class="top presets">
+          <button id="end">종료 시점</button><button id="soon">+250ms</button
+          ><button id="late">+2초</button><button id="final">마지막</button>
+        </div>
+        <p id="speech-text"></p>
+        <div id="speech-data"></div>
+      </section>
+      <footer>
+        기록된 첫 식만 채점합니다. 다른 값을 넣어 답이 우연히 같아져도 판정은 바뀌지 않습니다.
+      </footer>
+    </main>
+    <dialog id="method" aria-labelledby="method-title">
+      <div class="top">
+        <h2 id="method-title">평가 방법</h2>
+        <form method="dialog"><button>닫기</button></form>
+      </div>
+      <p id="sample-note"></p>
+      <p>
+        ‘학습에 없던 식 구조’는 숫자를 등장 순서에 따른 변수로 바꿔 비교합니다. 연산 표현 여부는
+        더하기, 곱하기 등의 정해진 어휘로 나눴습니다.
+      </p>
+      <p>
+        검색은 글자 세 개씩 묶어 가장 비슷한 학습 문장을 찾고, 그 식에 새 값을 넣습니다. 수량 관계
+        모델은 수가 두 개씩 만나는 연산을 추정하고 식을 조립합니다.
+      </p>
+      <p>
+        세 방식 모두 처음 나온 답과 입력란을 바꾼 결과가 맞아야 합니다. 검색과 모델은 식의 동등성도
+        확인합니다. 기존 해석기는 전용 도구를 포함해 조작 기준만 적용했습니다.
+      </p>
+      <p>
+        상단의 시간은 준비된 Node.js에서 5회씩 측정한 생성 시간의 중앙값입니다. 음성 인식과 화면
+        표시는 제외했습니다. 실패한 시도도 포함합니다. 아래 음성 기록은 별도 합성 음성 40건에만
+        있습니다.
+      </p>
+      <p>
+        입력값은 이 페이지에서만 편집합니다. 바꾼 값은 계산 관계를 검증하기 위한 것으로 원래
+        이야기에서 불가능한 상황이 될 수도 있습니다.
+      </p>
+      <details>
+        <summary>출처와 라이선스</summary>
+        <pre>LICENSES_TEXT</pre>
+      </details>
+    </dialog>
+    <script id="results" type="application/json">
+      RECORDS_TEXT
+    </script>
+    <script>
+      /* LOGIC */
+    </script>
+  </body>
+</html>
