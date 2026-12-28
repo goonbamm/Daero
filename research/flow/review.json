@@ -1,0 +1,2567 @@
+{
+  "passGate": true,
+  "accepted": 126,
+  "total": 128,
+  "items": [
+    {
+      "row": 0,
+      "graph": 30,
+      "text": "접수된 주문을 통틀어 배달에 걸린 가장 짧은 시간을 알고 싶어.",
+      "expected": [
+        "시간",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "시간",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 1,
+      "graph": 26,
+      "text": "모든 수리 건을 통틀어 한 건에 평균 얼마나 걸려?",
+      "expected": [
+        "시간",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "시간",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 2,
+      "graph": 32,
+      "text": "이삿짐을 다 싸고 보니 우리 짐이 전부 몇 상자야?",
+      "expected": [
+        "수량",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "수량",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 3,
+      "graph": 15,
+      "text": "아이들마다 받아쓰기에서 제일 낮게 받은 점수가 몇 점이었지?",
+      "expected": [
+        "점수",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "점수",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 4,
+      "graph": 20,
+      "text": "우리 반 멀리뛰기 기록 중 제일 멀리 뛴 거리가 얼마야?",
+      "expected": [
+        "거리",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "거리",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 5,
+      "graph": 47,
+      "text": "학생마다 얼음물 실험에서 잰 수온이 최저 몇 도까지 내려갔어?",
+      "expected": [
+        "온도",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "온도",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 6,
+      "graph": 3,
+      "text": "단골손님마다 한 번에 결제하는 금액이 평균 얼마인지 알고 싶어.",
+      "expected": [
+        "금액",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "금액",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 7,
+      "graph": 33,
+      "text": "도서관 회원들이 각자 지금까지 빌린 책은 모두 몇 권이야?",
+      "expected": [
+        "수량",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "수량",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 8,
+      "graph": 38,
+      "text": "들어온 도시락 주문을 통틀어 가장 적은 주문 수량이 궁금해.",
+      "expected": [
+        "수량",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "수량",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 9,
+      "graph": 6,
+      "text": "우리가 묵은 숙소 중 가장 저렴했던 곳의 숙박비가 얼마였지?",
+      "expected": [
+        "금액",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "금액",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 10,
+      "graph": 22,
+      "text": "우리가 답사한 등산로 중 가장 짧은 코스는 몇 킬로야?",
+      "expected": [
+        "거리",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "거리",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 11,
+      "graph": 62,
+      "text": "우리 팀이 한 경기에서 실수를 가장 적게 한 게 몇 번이지?",
+      "expected": [
+        "횟수",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "횟수",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 12,
+      "graph": 34,
+      "text": "빵집 전체 주문을 보면 보통 한 건에 평균 몇 개씩 팔려?",
+      "expected": [
+        "수량",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "수량",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 13,
+      "graph": 49,
+      "text": "등산 갈 때 각자 짊어질 짐의 총무게가 궁금해.",
+      "expected": [
+        "무게",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "무게",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 14,
+      "graph": 29,
+      "text": "가족들이 각자 가장 오래 잤을 때 몇 시간씩 잤어?",
+      "expected": [
+        "시간",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "시간",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 15,
+      "graph": 38,
+      "text": "오늘 포장한 봉지 중 사탕이 가장 적게 든 건 몇 개야?",
+      "expected": [
+        "수량",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "수량",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 16,
+      "graph": 11,
+      "text": "다트 모임에서 친구들이 각자 한 판에 평균 몇 점을 내?",
+      "expected": [
+        "점수",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "점수",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 17,
+      "graph": 37,
+      "text": "아이들이 각자 소풍에서 가장 많이 주워 온 도토리 개수가 궁금해.",
+      "expected": [
+        "수량",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "수량",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 18,
+      "graph": 52,
+      "text": "우리가 옮길 상자 중 제일 무거운 건 몇 킬로야?",
+      "expected": [
+        "무게",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "무게",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 19,
+      "graph": 4,
+      "text": "후원금 내역을 통틀어 가장 큰 기부 금액이 궁금해.",
+      "expected": [
+        "금액",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "금액",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 20,
+      "graph": 35,
+      "text": "아이들은 각자 한 끼에 만두를 평균 몇 개씩 먹어?",
+      "expected": [
+        "수량",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "수량",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 21,
+      "graph": 58,
+      "text": "전체 경기 기록을 보면 한 경기 평균 반칙이 몇 번 나와?",
+      "expected": [
+        "횟수",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "횟수",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 22,
+      "graph": 50,
+      "text": "택배비를 가늠하려고 전체 소포의 개당 평균 무게를 알고 싶어.",
+      "expected": [
+        "무게",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "무게",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 23,
+      "graph": 40,
+      "text": "텃밭 작물의 생장을 살피려고 매일 잰 기온의 총합을 알고 싶어.",
+      "expected": [
+        "온도",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "온도",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 24,
+      "graph": 42,
+      "text": "난방이 잘되는지 집 안에서 잰 온도의 전체 평균이 궁금해.",
+      "expected": [
+        "온도",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "온도",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 25,
+      "graph": 17,
+      "text": "마라톤 연습하면서 각자 지금까지 얼마나 달렸는지 총거리가 궁금해.",
+      "expected": [
+        "거리",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "거리",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 26,
+      "graph": 37,
+      "text": "참가자마다 한 번에 가장 많이 잡은 물고기가 몇 마리야?",
+      "expected": [
+        "수량",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "수량",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 27,
+      "graph": 44,
+      "text": "캠핑장에서 모두가 재 본 기온 중 가장 높았던 게 몇 도야?",
+      "expected": [
+        "온도",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "온도",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 28,
+      "graph": 57,
+      "text": "모임 출석부를 보니 각자 지금까지 몇 번씩 나왔어?",
+      "expected": [
+        "횟수",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "횟수",
+        "count",
+        "group",
+        "2,1",
+        "3,1"
+      ],
+      "accepted": false
+    },
+    {
+      "row": 29,
+      "graph": 24,
+      "text": "센터에 보고할 봉사자 전원의 누적 봉사 시간이 궁금해.",
+      "expected": [
+        "시간",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "시간",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 30,
+      "graph": 21,
+      "text": "야구부원마다 공을 가장 멀리 던졌을 때 몇 미터나 나갔어?",
+      "expected": [
+        "거리",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "거리",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 31,
+      "graph": 2,
+      "text": "우리 가게 전체 주문의 건당 평균 결제액이 궁금해.",
+      "expected": [
+        "금액",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "금액",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 32,
+      "graph": 14,
+      "text": "이번 수학 시험에서 반 전체 최저점은 몇 점이었어?",
+      "expected": [
+        "점수",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "점수",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 33,
+      "graph": 59,
+      "text": "선수들이 각자 경기마다 평균 몇 번씩 슛을 던져?",
+      "expected": [
+        "횟수",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "횟수",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 34,
+      "graph": 59,
+      "text": "학생별로 수업 한 번에 손을 드는 횟수가 평균 얼마인지 궁금해.",
+      "expected": [
+        "횟수",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "횟수",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 35,
+      "graph": 17,
+      "text": "교통비 정산에 필요한 기사별 누적 주행 거리를 알고 싶어.",
+      "expected": [
+        "거리",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "거리",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 36,
+      "graph": 27,
+      "text": "팀원들이 각자 출근길에 평균 몇 분씩 쓰는지 알고 싶어.",
+      "expected": [
+        "시간",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "시간",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 37,
+      "graph": 46,
+      "text": "대원들이 산에서 측정한 기온 중 최저 기온은 몇 도야?",
+      "expected": [
+        "온도",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "온도",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 38,
+      "graph": 21,
+      "text": "친구들이 각자 하루에 걸어 본 가장 긴 거리가 궁금해.",
+      "expected": [
+        "거리",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "거리",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 39,
+      "graph": 18,
+      "text": "산책 모임 전체 기록에서 한 번에 걷는 평균 거리가 궁금해.",
+      "expected": [
+        "거리",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "거리",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 40,
+      "graph": 16,
+      "text": "우리 팀이 자전거로 달린 총거리를 여행기에 남기고 싶어.",
+      "expected": [
+        "거리",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "거리",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 41,
+      "graph": 55,
+      "text": "여행객마다 부친 짐 중 제일 가벼운 게 몇 킬로였어?",
+      "expected": [
+        "무게",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "무게",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 42,
+      "graph": 63,
+      "text": "아이들마다 낭독할 때 가장 적게 더듬은 게 몇 번이었어?",
+      "expected": [
+        "횟수",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "횟수",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 43,
+      "graph": 10,
+      "text": "우리 동호회 볼링 기록을 통틀어 한 게임 평균 몇 점이야?",
+      "expected": [
+        "점수",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "점수",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 44,
+      "graph": 62,
+      "text": "전체 운전 연습 기록 중 시동을 가장 적게 꺼뜨린 횟수가 궁금해.",
+      "expected": [
+        "횟수",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "횟수",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 45,
+      "graph": 48,
+      "text": "비행기에 부칠 우리 일행의 짐이 다 합쳐 몇 킬로지?",
+      "expected": [
+        "무게",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "무게",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 46,
+      "graph": 35,
+      "text": "단골마다 한 번에 사 가는 달걀이 평균 몇 알인지 궁금해.",
+      "expected": [
+        "수량",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "수량",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 47,
+      "graph": 54,
+      "text": "수확한 감자 중 제일 가벼운 감자가 몇 그램인지 궁금해.",
+      "expected": [
+        "무게",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "무게",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 48,
+      "graph": 29,
+      "text": "선수별로 물속에서 가장 오래 숨을 참은 시간이 궁금해.",
+      "expected": [
+        "시간",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "시간",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 49,
+      "graph": 48,
+      "text": "이웃들이 모은 폐지의 전체 무게를 재활용 행사에 알리고 싶어.",
+      "expected": [
+        "무게",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "무게",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 50,
+      "graph": 43,
+      "text": "바리스타마다 커피를 내릴 때 쓰는 물의 평균 온도는 몇 도야?",
+      "expected": [
+        "온도",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "온도",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 51,
+      "graph": 42,
+      "text": "모든 관측 기록을 통틀어 해수욕장 수온이 평균 몇 도였어?",
+      "expected": [
+        "온도",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "온도",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 52,
+      "graph": 5,
+      "text": "회원별로 지금껏 받은 상금 중 가장 큰 금액을 알고 싶어.",
+      "expected": [
+        "금액",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "금액",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 53,
+      "graph": 33,
+      "text": "간식을 나눠 주려고 아이들마다 신청한 빵이 총 몇 개인지 궁금해.",
+      "expected": [
+        "수량",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "수량",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 54,
+      "graph": 7,
+      "text": "친구들이 각자 항공권을 제일 싸게 샀을 때 얼마씩 냈는지 궁금해.",
+      "expected": [
+        "금액",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "금액",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 55,
+      "graph": 30,
+      "text": "우리 수영 대회에서 가장 빠른 완주 기록은 몇 초야?",
+      "expected": [
+        "시간",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "시간",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 56,
+      "graph": 14,
+      "text": "우리 공연에 들어온 평점 중 가장 낮은 점수가 궁금해.",
+      "expected": [
+        "점수",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "점수",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 57,
+      "graph": 50,
+      "text": "우리가 구운 식빵은 한 덩이에 평균 몇 그램이야?",
+      "expected": [
+        "무게",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "무게",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 58,
+      "graph": 27,
+      "text": "아이들마다 숙제를 끝내는 데 평균 얼마나 걸리는지 궁금해.",
+      "expected": [
+        "시간",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "시간",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 59,
+      "graph": 5,
+      "text": "가족들이 각자 택시비로 한 번에 가장 많이 낸 게 얼마야?",
+      "expected": [
+        "금액",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "금액",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 60,
+      "graph": 39,
+      "text": "회원들이 각자 가장 적게 빌렸을 때 책을 몇 권씩 빌렸지?",
+      "expected": [
+        "수량",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "수량",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 61,
+      "graph": 40,
+      "text": "학급 날씨 일지에 적힌 기온을 전부 더하면 몇 도야?",
+      "expected": [
+        "온도",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "온도",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 62,
+      "graph": 45,
+      "text": "아이마다 열이 가장 많이 났을 때 체온이 몇 도였어?",
+      "expected": [
+        "온도",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "온도",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 63,
+      "graph": 31,
+      "text": "육상부원마다 결승선을 가장 빨리 통과한 기록이 몇 초인지 궁금해.",
+      "expected": [
+        "시간",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "시간",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 64,
+      "graph": 2,
+      "text": "다들 모아 온 영수증을 통틀어 장당 평균 금액이 얼마지?",
+      "expected": [
+        "금액",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "금액",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 65,
+      "graph": 55,
+      "text": "선수마다 계체량 때 기록한 가장 낮은 몸무게가 궁금해.",
+      "expected": [
+        "무게",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "무게",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 66,
+      "graph": 4,
+      "text": "우리 여행 경비 중에 한 번에 가장 크게 쓴 돈이 얼마야?",
+      "expected": [
+        "금액",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "금액",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 67,
+      "graph": 61,
+      "text": "회원마다 매달려서 턱걸이를 가장 많이 한 게 몇 번이야?",
+      "expected": [
+        "횟수",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "횟수",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 68,
+      "graph": 25,
+      "text": "합주를 앞두고 각자 연습에 들인 전체 시간을 알고 싶어.",
+      "expected": [
+        "시간",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "시간",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 69,
+      "graph": 47,
+      "text": "캠핑을 다니면서 각자 겪어 본 가장 낮은 기온이 궁금해.",
+      "expected": [
+        "온도",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "온도",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 70,
+      "graph": 9,
+      "text": "시상식에 쓸 참가자별 최종 합산 점수를 알고 싶어.",
+      "expected": [
+        "점수",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "점수",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 71,
+      "graph": 19,
+      "text": "각자 자전거로 출근할 때 한 번에 가는 평균 거리는 얼마야?",
+      "expected": [
+        "거리",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "거리",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 72,
+      "graph": 51,
+      "text": "우리 식구들이 각자 아침에 잰 몸무게가 평균 몇 킬로야?",
+      "expected": [
+        "무게",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "무게",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 73,
+      "graph": 16,
+      "text": "기부 걷기 행사에서 참가자들이 걸은 거리가 다 합쳐 몇 킬로야?",
+      "expected": [
+        "거리",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "거리",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 74,
+      "graph": 32,
+      "text": "단체 주문을 넣으려면 다들 신청한 티셔츠가 총 몇 벌이지?",
+      "expected": [
+        "수량",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "수량",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 75,
+      "graph": 0,
+      "text": "바자회에서 물건을 팔아 다 같이 번 돈이 총 얼마야?",
+      "expected": [
+        "금액",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "금액",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 76,
+      "graph": 12,
+      "text": "우리 학교 모의고사 성적 중 가장 높은 점수가 궁금해.",
+      "expected": [
+        "점수",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "점수",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 77,
+      "graph": 46,
+      "text": "화초가 걱정되는데 베란다 온도가 가장 낮을 때 몇 도였지?",
+      "expected": [
+        "온도",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "온도",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 78,
+      "graph": 0,
+      "text": "여행 정산하려고 다들 쓴 돈이 전부 얼마인지 알고 싶어.",
+      "expected": [
+        "금액",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "금액",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 79,
+      "graph": 54,
+      "text": "우리 반이 만든 모형 중 가장 가벼운 건 몇 그램이야?",
+      "expected": [
+        "무게",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "무게",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 80,
+      "graph": 1,
+      "text": "장 본 돈을 돌려주려는데 각자 쓴 금액이 총 얼마야?",
+      "expected": [
+        "금액",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "금액",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 81,
+      "graph": 11,
+      "text": "학생마다 쪽지 시험에서 평균 몇 점씩 받는지 알고 싶어.",
+      "expected": [
+        "점수",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "점수",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 82,
+      "graph": 3,
+      "text": "친구들이 각자 점심 한 끼에 평균 얼마씩 쓰는지 궁금해.",
+      "expected": [
+        "금액",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "금액",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 83,
+      "graph": 8,
+      "text": "퀴즈 대회에서 우리 팀이 다 같이 얻은 점수가 총 몇 점이야?",
+      "expected": [
+        "점수",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "점수",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 84,
+      "graph": 22,
+      "text": "대회 전체 투창 기록 중 가장 짧은 거리를 알고 싶어.",
+      "expected": [
+        "거리",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "거리",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 85,
+      "graph": 19,
+      "text": "회원마다 수영하러 올 때 평균 몇 미터씩 헤엄치는지 궁금해.",
+      "expected": [
+        "거리",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "거리",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 86,
+      "graph": 13,
+      "text": "선수마다 역대 가장 높은 심사 점수가 얼마였는지 알고 싶어.",
+      "expected": [
+        "점수",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "점수",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 87,
+      "graph": 36,
+      "text": "지금껏 받은 케이크 주문 중 가장 많은 게 몇 개였지?",
+      "expected": [
+        "수량",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "수량",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 88,
+      "graph": 25,
+      "text": "급여를 정산하려는데 직원마다 일한 시간이 총 얼마나 되지?",
+      "expected": [
+        "시간",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "시간",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 89,
+      "graph": 58,
+      "text": "우리 반 발표를 통틀어 발표당 평균 질문 횟수가 궁금해.",
+      "expected": [
+        "횟수",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "횟수",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 90,
+      "graph": 41,
+      "text": "과학 숙제로 학생마다 관찰한 수온을 모두 더한 값이 필요해.",
+      "expected": [
+        "온도",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "온도",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 91,
+      "graph": 20,
+      "text": "택시 운행 일지를 통틀어 가장 길었던 운행 거리가 궁금해.",
+      "expected": [
+        "거리",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "거리",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 92,
+      "graph": 63,
+      "text": "친구마다 미니 골프에서 공을 가장 적게 친 게 몇 번이야?",
+      "expected": [
+        "횟수",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "횟수",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 93,
+      "graph": 57,
+      "text": "운동 일지에 적힌 회원별 팔굽혀펴기 누적 횟수가 궁금해.",
+      "expected": [
+        "횟수",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "횟수",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 94,
+      "graph": 24,
+      "text": "축제 준비에 다들 들인 시간이 합쳐서 얼마나 돼?",
+      "expected": [
+        "시간",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "시간",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 95,
+      "graph": 18,
+      "text": "배달 경로를 통틀어 한 건에 평균 몇 킬로를 가는 거야?",
+      "expected": [
+        "거리",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "거리",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 96,
+      "graph": 26,
+      "text": "우리 매장에 온 손님들의 전체 평균 대기 시간이 궁금해.",
+      "expected": [
+        "시간",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "시간",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 97,
+      "graph": 34,
+      "text": "다 함께 딴 귤이 한 바구니에 평균 몇 개나 돼?",
+      "expected": [
+        "수량",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "수량",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 98,
+      "graph": 52,
+      "text": "낚시 대회에서 잡힌 물고기 중 가장 무거운 녀석의 무게가 궁금해.",
+      "expected": [
+        "무게",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "무게",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 99,
+      "graph": 12,
+      "text": "오락실에 남은 기록 중 최고 점수가 몇 점이야?",
+      "expected": [
+        "점수",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "점수",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 100,
+      "graph": 45,
+      "text": "제빵 수업에서 수강생별로 기록한 가장 높은 반죽 온도가 궁금해.",
+      "expected": [
+        "온도",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "온도",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 101,
+      "graph": 8,
+      "text": "반 대항전에 제출할 우리 반 전체 누적 점수가 궁금해.",
+      "expected": [
+        "점수",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "점수",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 102,
+      "graph": 1,
+      "text": "회비 장부를 맞춰 보게 회원마다 지금까지 얼마씩 냈는지 궁금해.",
+      "expected": [
+        "금액",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "금액",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 103,
+      "graph": 43,
+      "text": "가족들이 평소 각자 체온이 평균 몇 도인지 궁금해.",
+      "expected": [
+        "온도",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "온도",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 104,
+      "graph": 10,
+      "text": "시험 난이도가 어땠는지 전체 답안지의 평균 점수가 궁금해.",
+      "expected": [
+        "점수",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "actual": [
+        "점수",
+        "mean",
+        "all",
+        "8",
+        "6"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 105,
+      "graph": 51,
+      "text": "제빵사들이 각자 만드는 빵의 개당 평균 무게가 궁금해.",
+      "expected": [
+        "무게",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "actual": [
+        "무게",
+        "mean",
+        "group",
+        "6,12",
+        "4,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 106,
+      "graph": 28,
+      "text": "우리 식당에서 손님이 가장 오래 기다린 시간이 얼마나 돼?",
+      "expected": [
+        "시간",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "시간",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 107,
+      "graph": 7,
+      "text": "가족 각자가 받아 본 용돈 중 가장 적은 금액은 얼마야?",
+      "expected": [
+        "금액",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "금액",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 108,
+      "graph": 53,
+      "text": "친구들이 각자 헬스장에서 들어 본 가장 무거운 바벨은 몇 킬로야?",
+      "expected": [
+        "무게",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "무게",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 109,
+      "graph": 13,
+      "text": "노래방에서 친구들 각자가 받은 최고 점수는 몇 점이야?",
+      "expected": [
+        "점수",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "점수",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 110,
+      "graph": 44,
+      "text": "배송 중 기록된 냉장고 내부 온도가 최고 몇 도까지 올랐어?",
+      "expected": [
+        "온도",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "온도",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 111,
+      "graph": 49,
+      "text": "체험 농장에서 참가자들이 저마다 따 온 사과가 모두 몇 킬로씩이야?",
+      "expected": [
+        "무게",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "무게",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 112,
+      "graph": 23,
+      "text": "선수들이 각자 가장 짧게 뛴 멀리뛰기 기록은 몇 미터야?",
+      "expected": [
+        "거리",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "거리",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 113,
+      "graph": 6,
+      "text": "가게 전체 판매 내역에서 가장 작은 결제 금액이 궁금해.",
+      "expected": [
+        "금액",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "actual": [
+        "금액",
+        "min",
+        "all",
+        "4",
+        "0"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 114,
+      "graph": 56,
+      "text": "도움이 얼마나 필요했는지 전체 구조 요청 횟수를 알고 싶어.",
+      "expected": [
+        "횟수",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "횟수",
+        "count",
+        "all",
+        "3",
+        "4"
+      ],
+      "accepted": false
+    },
+    {
+      "row": 115,
+      "graph": 60,
+      "text": "우리 반 줄넘기 기록을 통틀어 연속으로 가장 많이 뛴 게 몇 번이야?",
+      "expected": [
+        "횟수",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "횟수",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 116,
+      "graph": 53,
+      "text": "농부들이 각자 수확한 호박 중 제일 무거운 것의 무게가 궁금해.",
+      "expected": [
+        "무게",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "무게",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 117,
+      "graph": 23,
+      "text": "배달원마다 가장 가까운 곳에 배달했을 때 이동한 거리가 궁금해.",
+      "expected": [
+        "거리",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "거리",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 118,
+      "graph": 28,
+      "text": "모든 녹음 파일 중 가장 긴 건 몇 분짜리야?",
+      "expected": [
+        "시간",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "시간",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 119,
+      "graph": 15,
+      "text": "볼링 대회에서 선수별로 가장 부진했던 판의 점수가 궁금해.",
+      "expected": [
+        "점수",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "점수",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 120,
+      "graph": 41,
+      "text": "텃밭 회원들이 각자 기록한 기온의 합은 몇 도씩이야?",
+      "expected": [
+        "온도",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "온도",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 121,
+      "graph": 31,
+      "text": "친구들 각자가 퍼즐을 가장 빨리 풀었을 때 얼마나 걸렸어?",
+      "expected": [
+        "시간",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "시간",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 122,
+      "graph": 9,
+      "text": "보드게임이 끝났는데 참가자마다 따낸 점수가 총 몇 점이지?",
+      "expected": [
+        "점수",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "actual": [
+        "점수",
+        "sum",
+        "group",
+        "12,12",
+        "12,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 123,
+      "graph": 60,
+      "text": "지금껏 열린 공연 중 앙코르가 가장 많았을 때 몇 번이었지?",
+      "expected": [
+        "횟수",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "횟수",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 124,
+      "graph": 36,
+      "text": "모두가 채운 상자 중 사과가 제일 많이 든 건 몇 개야?",
+      "expected": [
+        "수량",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "actual": [
+        "수량",
+        "max",
+        "all",
+        "12",
+        "12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 125,
+      "graph": 39,
+      "text": "농장 주인마다 수확량이 제일 적었던 날 딸기가 몇 상자였어?",
+      "expected": [
+        "수량",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "actual": [
+        "수량",
+        "min",
+        "group",
+        "4,12",
+        "0,12"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 126,
+      "graph": 56,
+      "text": "우리 반 아이들이 줄넘기를 다 합쳐 몇 번 뛰었어?",
+      "expected": [
+        "횟수",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "actual": [
+        "횟수",
+        "sum",
+        "all",
+        "24",
+        "24"
+      ],
+      "accepted": true
+    },
+    {
+      "row": 127,
+      "graph": 61,
+      "text": "선수들이 각자 한 경기에서 성공시킨 최다 도루 횟수가 궁금해.",
+      "expected": [
+        "횟수",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "actual": [
+        "횟수",
+        "max",
+        "group",
+        "8,12",
+        "8,12"
+      ],
+      "accepted": true
+    }
+  ]
+}
