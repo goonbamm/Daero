@@ -1,5 +1,8 @@
 // Markdown projections of checked records. Never compare one clock to the other.
-import { modelStats, renderStats, names } from './stats.js'
+import { modelStats, renderStats, names as runtimeNames } from './stats.js'
+
+// Current name in Markdown. Preserve the archived renderer and its raw records.
+const names = { ...runtimeNames, genlet: 'Daero' }
 
 function table(head, rows) {
   const line = (r) => '| ' + r.join(' | ') + ' |'
