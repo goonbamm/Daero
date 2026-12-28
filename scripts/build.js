@@ -3,7 +3,10 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 
 const transformer = process.argv.includes('--transformer')
 const graph = process.argv.includes('--graph')
-if (graph && (transformer || process.argv.includes('--tiny'))) throw Error('Select one experiment')
+const wiring = process.argv.includes('--wiring')
+const experiment = process.argv.includes('--tiny')
+if ([transformer, graph, wiring, experiment].filter(Boolean).length > 1)
+  throw Error('Select one experiment')
 const prewarm = process.argv.includes('--prewarm')
 if (prewarm && !transformer) throw Error('--prewarm requires --transformer')
 const file = (name) => new URL('../public/' + name, import.meta.url)
@@ -15,11 +18,11 @@ async function bundle(entry, format, define = {}) {
     inject:
       entry !== 'app.js'
         ? []
-        : graph
-          ? ['public/graph.js']
+        : graph || wiring
+          ? [wiring ? 'public/wiring.js' : 'public/graph.js']
           : transformer
             ? [prewarm ? 'research/transformer/prewarm.js' : 'public/transformer.js']
-            : process.argv.includes('--tiny')
+            : experiment
               ? ['public/tiny.js']
               : [],
     entryPoints: ['public/' + entry],
@@ -35,12 +38,11 @@ async function bundle(entry, format, define = {}) {
 }
 
 const viewer = await bundle('widgets.js', 'esm')
-const experiment = process.argv.includes('--tiny')
-if (transformer && experiment) throw Error('Select one experiment')
 const script = await bundle('app.js', 'iife', {
   GENLET_VIEWER: JSON.stringify(viewer),
   GRAPH_BUILD: JSON.stringify(graph),
-  ...(transformer || graph ? {} : { withTransformer: 'undefined' }),
+  WIRING_BUILD: wiring ? 'true' : 'undefined',
+  ...(transformer || graph || wiring ? {} : { withTransformer: 'undefined' }),
   ...(experiment ? {} : { TINY_PLANNER: 'undefined' }),
 })
 const logo = await data('logo.svg', 'image/svg+xml')
@@ -69,14 +71,16 @@ if (!html.includes('id="widget-css"') || html.includes('src="./') || !html.inclu
   throw new Error('The static build has unresolved resources')
 }
 await mkdir('dist', { recursive: true })
-const target = graph
-  ? 'dist/Daero-graph.html'
-  : transformer
-    ? prewarm
-      ? 'dist/Daero-warm.html'
-      : 'dist/Daero-transformer.html'
-    : experiment
-      ? 'dist/Daero-tiny.html'
-      : 'dist/index.html'
+const target = wiring
+  ? 'dist/Daero-wiring.html'
+  : graph
+    ? 'dist/Daero-graph.html'
+    : transformer
+      ? prewarm
+        ? 'dist/Daero-warm.html'
+        : 'dist/Daero-transformer.html'
+      : experiment
+        ? 'dist/Daero-tiny.html'
+        : 'dist/index.html'
 await writeFile(target, html)
 console.log(target, Buffer.byteLength(html), 'bytes')
