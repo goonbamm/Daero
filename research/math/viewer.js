@@ -2,6 +2,7 @@ import { build } from 'esbuild'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { audit, pass, saved } from './audit.js'
+import { observations } from './paired-view.js'
 
 const path = (f) => new URL(f, import.meta.url)
 const read = (f) => readFileSync(path(f), 'utf8')
@@ -46,6 +47,7 @@ const records = JSON.stringify({
   total: info.total,
   qualified: info.qualified,
   voiceCount: voices.size,
+  pairs: observations(),
 })
   .replaceAll('<', '\\u003c')
   .replaceAll('>', '\\u003e')
@@ -66,7 +68,8 @@ const notices = (read('../../LICENSE') + '\n\nDMath\n' + read('DMATH-LICENSE'))
 const layout = read('lab.css')
 const html = read('review.html')
   .replace('/* BASE */', () => layout)
-  .replace('/* REVIEW */', () => read('review.css'))
+  .replace('/* REVIEW */', () => read('review.css') + '\n' + read('paired.css'))
+  .replace('PAIRED_VIEW', () => read('paired.html'))
   .replace('LOGO_DATA', () => readFileSync(path('../../public/logo.svg')).toString('base64'))
   .replace('RECORDS_TEXT', () => records)
   .replace('LICENSES_TEXT', () => notices)

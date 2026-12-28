@@ -26,99 +26,112 @@
       </div>
     </header>
     <main class="wrap">
-      <div class="top title">
-        <div>
-          <h1>숫자를 바꿔도 맞을까요?</h1>
-          <p>글로 입력한 문항의 통과 수와 생성 시간입니다.</p>
-        </div>
-        <label
-          >비교할 문항<select id="filter">
-            <option value="all">중복 제외 전체</option>
-            <option value="new">학습에 없던 식 구조</option>
-            <option value="silent">직접적인 연산 표현 없음</option>
-            <option value="voice">음성으로도 시도</option>
-            <option value="numbers">음성에서 수량 불일치</option>
-            <option value="spokenMiss">글만 성공</option>
-            <option value="spokenWin">음성만 성공</option>
-            <option value="miss">모델의 첫 식이 틀림</option>
-            <option value="extra">다른 후보에서만 맞음</option>
-            <option value="win">검색 실패 · 모델 성공</option>
-            <option value="loss">검색 성공 · 모델 실패</option>
-          </select></label
-        >
+      <div id="modes" role="group" aria-label="비교 방식">
+        <button id="text-mode" aria-pressed="true">글로 계산하기</button>
+        <button id="audio-mode" aria-pressed="false">음성 비교</button>
       </div>
-      <div id="scoreboard">
-        <div class="score">
-          <span>기존 Daero</span><strong id="legacy-score"></strong><small id="legacy-time"></small>
-        </div>
-        <div class="score">
-          <span>유사 문항 검색</span><strong id="nearest-score"></strong
-          ><small id="nearest-time"></small>
-        </div>
-        <div class="score primary-score">
-          <span>수량 관계 모델</span><strong id="learned-score"></strong
-          ><small id="learned-time"></small>
-        </div>
-      </div>
-      <p id="voice-summary" aria-live="polite"></p>
-      <section class="question" aria-label="수량 편집과 결과 비교">
-        <div class="nav top">
-          <div class="row">
-            <label for="case">문항</label
-            ><select id="case"></select
-            ><span id="position"></span>
+      PAIRED_VIEW
+      <div id="text-panel">
+        <div class="top title">
+          <div>
+            <h1>숫자를 바꿔도 맞을까요?</h1>
+            <p>글로 입력한 문항의 통과 수와 생성 시간입니다.</p>
           </div>
-          <div class="row"><button id="prev">← 이전</button><button id="next">다음 →</button></div>
+          <label
+            >비교할 문항<select id="filter">
+              <option value="all">중복 제외 전체</option>
+              <option value="new">학습에 없던 식 구조</option>
+              <option value="silent">직접적인 연산 표현 없음</option>
+              <option value="voice">음성으로도 시도</option>
+              <option value="numbers">음성에서 수량 불일치</option>
+              <option value="spokenMiss">글만 성공</option>
+              <option value="spokenWin">음성만 성공</option>
+              <option value="miss">모델의 첫 식이 틀림</option>
+              <option value="extra">다른 후보에서만 맞음</option>
+              <option value="win">검색 실패 · 모델 성공</option>
+              <option value="loss">검색 성공 · 모델 실패</option>
+            </select></label
+          >
         </div>
-        <div class="top kind">
-          <p id="group-label"></p>
-          <button id="restore">값 초기화</button>
+        <div id="scoreboard">
+          <div class="score">
+            <span>기존 Daero</span><strong id="legacy-score"></strong
+            ><small id="legacy-time"></small>
+          </div>
+          <div class="score">
+            <span>유사 문항 검색</span><strong id="nearest-score"></strong
+            ><small id="nearest-time"></small>
+          </div>
+          <div class="score primary-score">
+            <span>수량 관계 모델</span><strong id="learned-score"></strong
+            ><small id="learned-time"></small>
+          </div>
         </div>
-        <div id="sentence"></div>
-        <div id="outcomes" aria-live="polite">
-          <article>
-            <h2>정답 식</h2>
-            <strong id="ref-number"></strong>
-            <p id="ref-expression"></p>
-          </article>
-          <article>
-            <h2>검색 <span id="near-mark"></span></h2>
-            <strong id="near-number"></strong>
-            <p id="near-expression"></p>
-          </article>
-          <article>
-            <h2>모델 <span id="pred-mark"></span></h2>
-            <strong id="pred-number"></strong>
-            <p id="pred-expression"></p>
-          </article>
-        </div>
-        <p id="explain"></p>
-        <details id="more">
-          <summary>다른 후보와 생성 시간</summary>
-          <div id="additional"></div>
-          <p id="screen"></p>
-        </details>
-      </section>
-      <section id="voice" hidden>
-        <div class="top">
-          <h2>음성 인식 과정</h2>
-          <span id="v-state"></span>
-        </div>
-        <p>실제 브라우저에 표시된 문장과 수량입니다. 위에서 편집한 숫자는 반영하지 않습니다.</p>
-        <div class="top scrub">
-          <label for="time">발화 종료 기준</label><output id="when" for="time"></output>
-        </div>
-        <input type="range" id="time" min="0" step="0.1" />
-        <div class="top presets">
-          <button id="end">종료 시점</button><button id="soon">+250ms</button
-          ><button id="late">+2초</button><button id="final">마지막</button>
-        </div>
-        <p id="speech-text"></p>
-        <div id="speech-data"></div>
-      </section>
-      <footer>
-        기록된 첫 식만 채점합니다. 다른 값을 넣어 답이 우연히 같아져도 판정은 바뀌지 않습니다.
-      </footer>
+        <p id="voice-summary" aria-live="polite"></p>
+        <section class="question" aria-label="수량 편집과 결과 비교">
+          <div class="nav top">
+            <div class="row">
+              <label for="case">문항</label
+              ><select id="case"></select
+              ><span id="position"></span>
+            </div>
+            <div class="row">
+              <button id="prev">← 이전</button><button id="next">다음 →</button>
+            </div>
+          </div>
+          <div class="top kind">
+            <p id="group-label"></p>
+            <div class="row">
+              <button id="compare-voice" hidden>음성 비교</button>
+              <button id="restore">값 초기화</button>
+            </div>
+          </div>
+          <div id="sentence"></div>
+          <div id="outcomes" aria-live="polite">
+            <article>
+              <h2>정답 식</h2>
+              <strong id="ref-number"></strong>
+              <p id="ref-expression"></p>
+            </article>
+            <article>
+              <h2>검색 <span id="near-mark"></span></h2>
+              <strong id="near-number"></strong>
+              <p id="near-expression"></p>
+            </article>
+            <article>
+              <h2>모델 <span id="pred-mark"></span></h2>
+              <strong id="pred-number"></strong>
+              <p id="pred-expression"></p>
+            </article>
+          </div>
+          <p id="explain"></p>
+          <details id="more">
+            <summary>다른 후보와 생성 시간</summary>
+            <div id="additional"></div>
+            <p id="screen"></p>
+          </details>
+        </section>
+        <section id="voice" hidden>
+          <div class="top">
+            <h2>음성 인식 과정</h2>
+            <span id="v-state"></span>
+          </div>
+          <p>실제 브라우저에 표시된 문장과 수량입니다. 위에서 편집한 숫자는 반영하지 않습니다.</p>
+          <div class="top scrub">
+            <label for="time">발화 종료 기준</label><output id="when" for="time"></output>
+          </div>
+          <input type="range" id="time" min="0" step="0.1" />
+          <div class="top presets">
+            <button id="end">종료 시점</button><button id="soon">+250ms</button
+            ><button id="late">+2초</button><button id="final">마지막</button>
+          </div>
+          <p id="speech-text"></p>
+          <div id="speech-data"></div>
+        </section>
+        <footer>
+          기록된 첫 식만 채점합니다. 다른 값을 넣어 답이 우연히 같아져도 판정은 바뀌지 않습니다.
+        </footer>
+      </div>
     </main>
     <dialog id="method" aria-labelledby="method-title">
       <div class="top">
@@ -140,8 +153,18 @@
       </p>
       <p>
         상단의 시간은 준비된 Node.js에서 5회씩 측정한 생성 시간의 중앙값입니다. 음성 인식과 화면
-        표시는 제외했습니다. 실패한 시도도 포함합니다. 아래 음성 기록은 별도 합성 음성 40건에만
-        있습니다.
+        표시는 제외했습니다. 실패한 시도도 포함합니다. 글 화면 아래의 음성 기록은 첫 시험의 합성
+        음성 40건에만 있습니다.
+      </p>
+      <p>
+        음성 비교 화면에는 두 묶음이 있습니다. 기존 40건은 첫 결과를 본 뒤 개선한 방식으로 다시
+        검사했습니다. 다음 40건은 글로만 평가했던 문장을 처음 합성해 두 방식으로 비교했습니다. 두
+        묶음 모두 사람의 목소리로 검사한 결과는 아닙니다.
+      </p>
+      <p>
+        숫자 보조는 계산에 필요한 수량과 단어를 별도로 인식합니다. 원문과 다른 수량에는 점선을
+        표시합니다. 기타 오류에는 연산 선택, 인식 실패 등이 포함됩니다. 성공 시각은 마지막까지
+        정답이 유지된 첫 화면을 말끝 기준으로 쟀습니다. 음수는 말이 끝나기 전입니다.
       </p>
       <p>
         입력값은 이 페이지에서만 편집합니다. 바꾼 값은 계산 관계를 검증하기 위한 것으로 원래

@@ -169,7 +169,119 @@ try {
     })
     assert.deepEqual(lookup.get(row.id), expected, row.id)
   }
+  const supplement = async (name) =>
+    (await readFile('research/results/math/ear-' + name + '.jsonl', 'utf8'))
+      .trim()
+      .split('\n')
+      .slice(1)
+      .map(JSON.parse)
+  await click('audio-mode')
+  assert.ok(await p.locator('#comparison').isVisible())
+  await sizes()
+  await check()
+  const pairs = [
+    ['fresh', await supplement('ordinary'), await supplement('numeric')],
+    ['replay', voice, await supplement('repeat')],
+  ]
+  let observationsCompared = 0
+  for (const [name, ordinary, numeric] of pairs) {
+    await p.selectOption('#audio-set', name)
+    await p.selectOption('#paired-filter', 'all')
+    const details = await p.evaluate(() => {
+      const $ = (id) => document.getElementById(id)
+      const choices = $('paired-case')
+      const selected = [...choices.options].map((o) => {
+        o.selected = true
+        choices.dispatchEvent(new Event('change'))
+        return {
+          id: o.value,
+          request: $('paired-request').textContent,
+          samples: [...$('paired-presets').querySelectorAll('button')].map((button) => {
+            button.click()
+            return ['ordinary', 'numeric'].map((mode) => ({
+              shown: $(mode + '-text').textContent,
+              inputs: [...$(mode + '-values').children].map((x) => x.firstChild.textContent),
+              result: $(mode + '-result')
+                .textContent.split(' = ')
+                .at(-1),
+              pass: $(mode + '-state').textContent === '성공',
+            }))
+          }),
+        }
+      })
+      const totals = [...$('paired-counts').rows].map((row) =>
+        [...row.cells].slice(1).map((td) => Number(td.textContent))
+      )
+      return { selected, totals }
+    })
+    assert.equal(details.selected.length, 40)
+    const counts = [
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+    ]
+    for (const [i, detail] of details.selected.entries()) {
+      const row = rows.find((r) => r.id === detail.id)
+      assert.equal(detail.request, row.request)
+      for (const [j, log] of [ordinary[i], numeric[i]].entries()) {
+        assert.equal(detail.id, log.id)
+        const end = Math.min(log.duration, log.ended ?? Infinity)
+        const last = log.frames.at(-1)
+        for (const [k, offset] of [0, 250, 2000, Infinity].entries()) {
+          const item = detail.samples[k][j]
+          const frame = log.frames.findLast((f) => f.at <= end + offset + 1e-6)
+          assert.equal(item.shown, frame?.text || '아직 인식한 문장이 없습니다.')
+          const controls = frame?.controls ?? []
+          const expected = Array.from(
+            { length: Math.max(controls.length, row.values.length) },
+            (_, n) => String(controls[n] ?? '–')
+          )
+          assert.deepEqual(item.inputs, expected)
+          assert.equal(
+            item.result,
+            controls.length ? String(frame.answer) : '계산기가 아직 없습니다.'
+          )
+          if (item.pass) {
+            assert.equal(frame.source, last.source)
+            assert.deepEqual(frame.controls, row.values)
+            counts[j][k]++
+          }
+          observationsCompared++
+        }
+      }
+    }
+    assert.deepEqual(details.totals, counts)
+    for (const f of await p
+      .locator('#paired-filter option:enabled')
+      .evaluateAll((os) => os.map((o) => o.value))) {
+      await p.selectOption('#paired-filter', f)
+      const n = await p.locator('#paired-case option').count()
+      assert.ok(n > 0 && n <= 40)
+      if (n > 1) {
+        const first = await p.inputValue('#paired-case')
+        await click('paired-prev')
+        assert.notEqual(await p.inputValue('#paired-case'), first)
+        await click('paired-next')
+        assert.equal(await p.inputValue('#paired-case'), first)
+      }
+    }
+  }
+  await p.selectOption('#paired-filter', 'all')
+  await p.locator('#paired-time').fill('-50')
+  assert.equal(await get('paired-when'), '-50 ms')
+  const id = await p.inputValue('#paired-case')
+  await click('read-case')
+  assert.equal(await p.inputValue('#case'), id)
+  await click('compare-voice')
+  assert.equal(await p.inputValue('#paired-case'), id)
+  assert.equal(await p.inputValue('#audio-set'), 'replay')
+  if (await p.locator('#paired-words').isVisible()) await p.locator('#paired-words summary').click()
+  await sizes()
+  await check()
+  await click('text-mode')
+  assert.ok(await p.locator('#comparison').isHidden())
+  assert.equal(observationsCompared, 640)
   assert.deepEqual(errors, [])
+  console.log('Matched all 640 paired timeline observations')
   console.log(
     'DMath explorer offline · ' +
       rows.length +

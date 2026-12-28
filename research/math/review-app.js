@@ -1,6 +1,8 @@
+import { pairedView } from './paired-app.js'
 import { reduce } from './tree.js'
 const $ = (id) => document.getElementById(id)
-const { rows, total, qualified, voiceCount } = JSON.parse($('results').textContent)
+const { rows, total, qualified, voiceCount, pairs } = JSON.parse($('results').textContent)
+const compared = new Set([...pairs.fresh, ...pairs.replay].map((r) => r.id))
 const filter = $('filter'),
   pick = $('case'),
   time = $('time')
@@ -139,6 +141,7 @@ function select() {
     ' ms · ' +
     (active.edits ? '입력 ' + active.edits + '회 변경 확인' : '화면 검사 실패')
   $('more').open = false
+  $('compare-voice').hidden = !compared.has(active.id)
   $('voice').hidden = !active.voice
   if (active.voice) {
     const v = active.voice
@@ -215,4 +218,16 @@ for (const [id, offset] of [
     time.value = offset === null ? time.max : active.voice.end + offset
     speak()
   }
+pairedView({
+  rows,
+  pairs,
+  evaluate,
+  openText(id) {
+    filter.value = 'all'
+    refresh()
+    pick.value = id
+    select()
+  },
+  activeText: () => active.id,
+})
 refresh()

@@ -1,0 +1,95 @@
+<section id="comparison" aria-labelledby="speech-title" hidden>
+  <div class="top title">
+    <div>
+      <h1 id="speech-title">말이 끝날 때 쓸 수 있었나요?</h1>
+      <p>같은 녹음을 두 방식으로 들려주고, 값을 바꿔도 맞는 앱을 셌습니다.</p>
+    </div>
+    <label
+      >비교할 합성 음성
+      <select id="audio-set">
+        <option value="fresh">새 녹음 40건 · 교차 비교</option>
+        <option value="replay">기존 녹음 40건 · 재시험</option>
+      </select>
+    </label>
+  </div>
+  <p id="study-note"></p>
+  <div id="paired-score" class="question">
+    <table aria-label="시점별로 성공한 앱 수">
+      <thead>
+        <tr>
+          <th scope="col">인식 방식</th>
+          <th scope="col">말끝</th>
+          <th scope="col">+250ms</th>
+          <th scope="col">+2초</th>
+          <th scope="col">최종</th>
+        </tr>
+      </thead>
+      <tbody id="paired-counts"></tbody>
+    </table>
+    <p id="paired-stats" role="status"></p>
+  </div>
+  <div class="question" id="paired-detail">
+    <div class="top nav">
+      <div class="row">
+        <label for="paired-filter">결과</label>
+        <select id="paired-filter">
+          <option value="all">전체</option>
+          <option value="gain">새로 성공</option>
+          <option value="loss">새로 실패</option>
+          <option value="both">둘 다 성공</option>
+          <option value="neither">둘 다 실패</option>
+          <option value="digits">수량 불일치</option>
+          <option value="formula">수량 일치 · 식 오류</option>
+          <option value="late">성공했지만 250ms 초과</option>
+          <option value="earlier">말끝까지 새로 성공</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="paired-case">문항</label>
+        <select id="paired-case"></select>
+        <button id="paired-prev" aria-label="이전 음성 문항">←</button>
+        <button id="paired-next" aria-label="다음 음성 문항">→</button>
+      </div>
+    </div>
+    <div class="top kind">
+      <span id="paired-origin"></span><button id="read-case">글로 편집하기 ↗</button>
+    </div>
+    <p id="paired-request"></p>
+    <p id="paired-reference"></p>
+    <div class="top scrub">
+      <label for="paired-time">발화 종료 기준</label>
+      <output id="paired-when" for="paired-time"></output>
+    </div>
+    <input type="range" id="paired-time" step="0.1" />
+    <div class="row presets" id="paired-presets" role="group" aria-label="비교 시점">
+      <button data-point="0">말끝</button>
+      <button data-point="250">+250ms</button>
+      <button data-point="2000">+2초</button>
+      <button data-point="final">마지막</button>
+    </div>
+    <div class="paired-panels">
+      <article id="panel-ordinary">
+        <h2>기존 인식 <span id="ordinary-state"></span></h2>
+        <p id="ordinary-text"></p>
+        <div id="ordinary-values" class="tokens"></div>
+        <p id="ordinary-result" class="reading-result"></p>
+        <p id="ordinary-reason" class="reading-reason"></p>
+      </article>
+      <article id="panel-numeric">
+        <h2>숫자 보조 <span id="numeric-state"></span></h2>
+        <p id="numeric-text"></p>
+        <div id="numeric-values" class="tokens"></div>
+        <p id="numeric-result" class="reading-result"></p>
+        <p id="numeric-reason" class="reading-reason"></p>
+      </article>
+    </div>
+    <details id="paired-words">
+      <summary>숫자 보조가 함께 받은 일반 받아쓰기</summary>
+      <p id="parallel-words"></p>
+    </details>
+    <p id="paired-note">
+      시점별 화면 기록입니다. 마지막까지 정답이 유지되고 조작 검사를 통과한 시점부터 성공입니다.
+      숫자 보조가 읽은 …는 빠진 말입니다.
+    </p>
+  </div>
+</section>

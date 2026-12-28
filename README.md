@@ -10,7 +10,9 @@ Daero comes from the Korean phrase *말하는 대로*, “as you say it.” Prev
 
 [On the external DMath test](research/math/RESULTS.md), 254 of 2,079 questions passed the arithmetic and deduplication filters. **199** first attempts survived input changes, compared with **104** for nearest-example retrieval. The model solved **5 of 15** with unseen formula structures. In 40 synthetic speech trials, **14** worked by speech end, **16** by +250 ms and **17** by +2 s. The everyday goals below use a separate sample.
 
-[Change the quantities in all 254 questions](demo/Daero-math-results.zip?raw=true). The offline viewer compares the reference, retrieval and learned formulas side by side. Use the timeline to inspect what the browser showed during each of the 40 speech trials.
+**[Paired speech test](research/math/EAR-RESULTS.md)** · On 40 newly synthesized recordings of previously evaluated text, a small model for numeric cues increased usable apps **from 15 to 31 by speech end, 16 to 31 by +250 ms, and 20 to 33 by +2 s**. This measures the Korean arithmetic path with local ASR. [Plan and reproduction](research/math/EAR-PLAN.md).
+
+[Inspect the 254 questions and 80 audio pairs](demo/Daero-math-results.zip?raw=true). Select **음성 비교** to compare the two live timelines. The first 40 recordings are exposed retests. Select **글로 편집하기** to change quantities in the reference, retrieval and learned formulas.
 
 The [main demo](demo/Daero.zip?raw=true) now recognizes these questions automatically. Choose **더 보기 → 컵 포장** or type “컵 8개씩 여섯 상자 중 5개가 깨졌다면 몇 개?” Change the box count from 6 to 7 and the answer goes from 43 to 51. [Use this planner in your app](docs/sdk.md#optional-korean-word-problems).
 
