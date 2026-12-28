@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "training": {
+    "rows": 12288,
+    "rejected": 54,
+    "programs": 12234,
+    "uniqueTargets": 4193,
+    "compiled": 12234,
+    "compiledUnique": 4193,
+    "failures": 0,
+    "failuresUnique": 0,
+    "failedExamples": [],
+    "structures": 1108,
+    "logics": 974,
+    "vmStructures": 1051,
+    "vmLogics": 642,
+    "minimalStructures": 1344,
+    "withheld": [
+      {
+        "id": "W1",
+        "a": "lo",
+        "b": "mean",
+        "left": 237,
+        "right": 2158,
+        "both": 0
+      },
+      {
+        "id": "W2",
+        "a": "ge",
+        "b": "max",
+        "left": 946,
+        "right": 2436,
+        "both": 0
+      },
+      {
+        "id": "W3",
+        "a": "mul",
+        "b": "min",
+        "left": 424,
+        "right": 2588,
+        "both": 0
+      },
+      {
+        "id": "W4",
+        "a": "gt",
+        "b": "count",
+        "left": 626,
+        "right": 2074,
+        "both": 0
+      },
+      {
+        "id": "F1",
+        "a": "two",
+        "b": "max",
+        "left": 1103,
+        "right": 2436,
+        "both": 0
+      },
+      {
+        "id": "F2",
+        "a": "two",
+        "b": "count",
+        "left": 1103,
+        "right": 2074,
+        "both": 0
+      },
+      {
+        "id": "F3",
+        "a": "leaders",
+        "b": "mean",
+        "left": 1011,
+        "right": 2158,
+        "both": 0
+      },
+      {
+        "id": "F4",
+        "a": "leaders",
+        "b": "min",
+        "left": 1011,
+        "right": 2588,
+        "both": 0
+      }
+    ],
+    "withheldVerified": true
+  },
+  "replay": {
+    "samples": {
+      "insert": 1356,
+      "append": 31,
+      "calculate": 63,
+      "toggle": 12,
+      "increase": 42
+    },
+    "failedRows": []
+  }
+}
