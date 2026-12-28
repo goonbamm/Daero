@@ -1,0 +1,722 @@
+[
+  {
+    "id": "G01",
+    "unit": "금액",
+    "metrics": [
+      "sum"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "빵집에 갈 때마다 쓴 금액을 원 단위로 적고, 지금껏 전부 얼마를 썼는지 보고 싶어."
+  },
+  {
+    "id": "G02",
+    "unit": "금액",
+    "metrics": [
+      "mean"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "장 볼 때 결제한 금액을 원으로 기록해 두고 가게별로 평균 결제 금액을 알고 싶어요."
+  },
+  {
+    "id": "G03",
+    "unit": "금액",
+    "metrics": [
+      "min"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "택시를 탈 때마다 요금을 원 단위로 남겨서 여태 낸 요금 중 가장 적은 금액을 확인하고 싶다."
+  },
+  {
+    "id": "G04",
+    "unit": "금액",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "간식값을 원 단위로 적어 두면 간식 종류별로 제일 비싸게 산 금액을 볼 수 있으면 좋겠어."
+  },
+  {
+    "id": "G05",
+    "unit": "금액",
+    "metrics": [
+      "min",
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "중고 물건을 팔 때 받은 금액을 원으로 남기고 전체 거래 중 최저 금액과 최고 금액이 궁금해요."
+  },
+  {
+    "id": "G06",
+    "unit": "금액",
+    "metrics": [
+      "sum",
+      "mean"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "동아리 회비를 받을 때마다 낸 사람 이름과 금액을 원 단위로 적고 각자 낸 총액과 납부 건당 평균 금액을 보고 싶어."
+  },
+  {
+    "id": "G07",
+    "unit": "금액",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": "ge",
+    "threshold": 7000,
+    "text": "배달비를 매번 원 단위로 기록하고 전체 기록에서 7000원 이상인 배달비 중 최고액만 알고 싶어요."
+  },
+  {
+    "id": "G08",
+    "unit": "금액",
+    "metrics": [
+      "count"
+    ],
+    "scope": "group",
+    "condition": "gt",
+    "threshold": 15000,
+    "text": "식당에서 계산한 금액을 원으로 남길 때 식당별로 15000원을 초과한 결제가 몇 건인지 세어 보고 싶어."
+  },
+  {
+    "id": "G09",
+    "unit": "수량",
+    "metrics": [
+      "sum"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "텃밭에서 수확할 때마다 채소 종류와 수량을 개 단위로 적어서 종류별로 총 몇 개 땄는지 알고 싶어요."
+  },
+  {
+    "id": "G10",
+    "unit": "수량",
+    "metrics": [
+      "mean"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "쿠키를 구울 때마다 몇 개 나왔는지 기록해 두고 전체 기록을 통틀어 한 번에 평균 몇 개를 굽는지 궁금해."
+  },
+  {
+    "id": "G11",
+    "unit": "수량",
+    "metrics": [
+      "min"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "작업자가 포장한 상자 수를 매번 개 단위로 남기고 작업자별로 가장 적게 포장한 게 몇 개인지 보고 싶다."
+  },
+  {
+    "id": "G12",
+    "unit": "수량",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "산책할 때마다 주운 쓰레기가 몇 개인지 적어 두고 전체 기록에서 한 번에 가장 많이 주운 게 몇 개인지 알고 싶어요."
+  },
+  {
+    "id": "G13",
+    "unit": "수량",
+    "metrics": [
+      "min",
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "동네 청소 때 모은 빈 병이 몇 개인지 장소별로 기록하고 장소마다 최소 몇 개, 최대 몇 개였는지 보고 싶어."
+  },
+  {
+    "id": "G14",
+    "unit": "수량",
+    "metrics": [
+      "sum",
+      "mean"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "뜨개 모임이 끝날 때마다 완성한 수세미가 몇 개인지 적어서 전체 합계와 모임당 평균 개수를 확인하고 싶어요."
+  },
+  {
+    "id": "G15",
+    "unit": "수량",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": "ge",
+    "threshold": 12,
+    "text": "가게마다 그때그때 입고된 화분이 몇 개인지 남기고, 12개 이상 들어온 기록 중 가게별 최대 입고 개수만 보고 싶어."
+  },
+  {
+    "id": "G16",
+    "unit": "수량",
+    "metrics": [
+      "count"
+    ],
+    "scope": "all",
+    "condition": "gt",
+    "threshold": 20,
+    "text": "퍼즐을 하면서 매번 맞춘 조각 수를 개 단위로 적고 전체 기록에서 20개를 넘긴 경우가 몇 번인지 궁금합니다."
+  },
+  {
+    "id": "G17",
+    "unit": "시간",
+    "metrics": [
+      "sum"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "자전거 탈 때마다 달린 시간을 분으로 적어서 지금까지 총 몇 분을 달렸는지 보고 싶어."
+  },
+  {
+    "id": "G18",
+    "unit": "시간",
+    "metrics": [
+      "mean"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "출근길에 걸린 시간을 분 단위로 재서 남기고 교통수단별로 평균 몇 분 걸리는지 알고 싶어요."
+  },
+  {
+    "id": "G19",
+    "unit": "시간",
+    "metrics": [
+      "min"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "설거지에 몇 분 걸렸는지 매번 적어 두고 모든 기록 중 제일 짧은 시간을 확인하고 싶어."
+  },
+  {
+    "id": "G20",
+    "unit": "시간",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "도서관에서 공부한 시간을 매번 분 단위로 남겨서 과목별로 가장 오래 공부한 게 몇 분인지 보고 싶다."
+  },
+  {
+    "id": "G21",
+    "unit": "시간",
+    "metrics": [
+      "min",
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "반죽을 발효할 때마다 걸린 시간을 분으로 기록하고 전체 기록에서 가장 짧은 시간과 가장 긴 시간을 알고 싶습니다."
+  },
+  {
+    "id": "G22",
+    "unit": "시간",
+    "metrics": [
+      "sum",
+      "mean"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "게임을 할 때마다 플레이 시간을 분 단위로 적고 게임 제목별로 누적 시간과 회당 평균 시간을 보고 싶어."
+  },
+  {
+    "id": "G23",
+    "unit": "시간",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": "ge",
+    "threshold": 30,
+    "text": "낮잠을 몇 분 잤는지 매번 남기고 지금까지 30분 이상 잔 기록 가운데 가장 긴 시간이 몇 분인지 궁금해요."
+  },
+  {
+    "id": "G24",
+    "unit": "시간",
+    "metrics": [
+      "count"
+    ],
+    "scope": "group",
+    "condition": "gt",
+    "threshold": 45,
+    "text": "친구들과 보드게임을 할 때마다 걸린 시간을 분으로 적어서 게임별로 45분을 초과한 판이 몇 판인지 알고 싶어."
+  },
+  {
+    "id": "G25",
+    "unit": "온도",
+    "metrics": [
+      "sum"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "온실마다 잰 온도를 °C로 기록해 두고 각 온실의 온도 측정값을 모두 더한 값을 보고 싶어."
+  },
+  {
+    "id": "G26",
+    "unit": "온도",
+    "metrics": [
+      "mean"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "커피를 내릴 때마다 물 온도를 °C로 남겨서 전체 측정값의 평균 온도를 알고 싶습니다."
+  },
+  {
+    "id": "G27",
+    "unit": "온도",
+    "metrics": [
+      "min"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "캠핑장에 갈 때마다 기온을 °C로 적고 캠핑장별로 가장 낮았던 기온이 궁금해요."
+  },
+  {
+    "id": "G28",
+    "unit": "온도",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "오븐을 예열할 때 측정한 온도를 매번 °C로 기록하고 지금껏 가장 높았던 온도를 보고 싶어."
+  },
+  {
+    "id": "G29",
+    "unit": "온도",
+    "metrics": [
+      "min",
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "어항 수온을 수시로 °C 단위로 남기고 어항마다 최저 수온과 최고 수온을 확인하고 싶어요."
+  },
+  {
+    "id": "G30",
+    "unit": "온도",
+    "metrics": [
+      "sum",
+      "mean"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "실내 온도를 잴 때마다 °C로 적어 두면 전체 측정값의 합계와 평균을 볼 수 있으면 좋겠어."
+  },
+  {
+    "id": "G31",
+    "unit": "온도",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": "ge",
+    "threshold": 18,
+    "text": "방마다 온도를 °C로 기록하면서 18°C 이상인 측정값 중 방별로 가장 높은 온도만 알고 싶어요."
+  },
+  {
+    "id": "G32",
+    "unit": "온도",
+    "metrics": [
+      "count"
+    ],
+    "scope": "all",
+    "condition": "gt",
+    "threshold": 26,
+    "text": "산책 나갈 때마다 바깥 기온을 °C로 남기고 전체 기록 중 26°C를 넘은 게 몇 번인지 보고 싶다."
+  },
+  {
+    "id": "H01",
+    "unit": "거리",
+    "metrics": [
+      "sum"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "자전거 탈 때마다 달린 거리를 km로 남겨서 지금까지 총 몇 km를 탔는지 알고 싶어."
+  },
+  {
+    "id": "H02",
+    "unit": "거리",
+    "metrics": [
+      "mean"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "등산할 때 걸은 거리(km)를 기록해 두고 산 이름별로 평균 거리를 보고 싶어요."
+  },
+  {
+    "id": "H03",
+    "unit": "거리",
+    "metrics": [
+      "min"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "배달마다 이동한 거리를 km로 적어 둘 건데, 전체 배달 중 가장 짧은 거리가 궁금해."
+  },
+  {
+    "id": "H04",
+    "unit": "거리",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "동호회에서 달리기 기록을 모아 회원 이름별로 최장 거리(km)를 확인하고 싶습니다."
+  },
+  {
+    "id": "H05",
+    "unit": "거리",
+    "metrics": [
+      "min",
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "카약을 탈 때마다 이동 거리(km)를 재고 있어. 지금까지 가장 짧게 간 거리랑 가장 길게 간 거리를 알고 싶어."
+  },
+  {
+    "id": "H06",
+    "unit": "거리",
+    "metrics": [
+      "sum",
+      "mean"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "영업 차량의 운행 거리를 km로 기록해서 차량별로 누적 거리와 운행당 평균 거리를 보고 싶어요."
+  },
+  {
+    "id": "H07",
+    "unit": "거리",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": "ge",
+    "threshold": 8,
+    "text": "트레킹 거리를 km로 남기면서 8km 이상 걸은 기록 중 제일 긴 거리만 보고 싶어."
+  },
+  {
+    "id": "H08",
+    "unit": "거리",
+    "metrics": [
+      "count"
+    ],
+    "scope": "group",
+    "condition": "gt",
+    "threshold": 16,
+    "text": "드론 비행 거리(km)를 기록해서 기체 이름별로 16km를 넘긴 비행이 몇 건인지 알고 싶습니다."
+  },
+  {
+    "id": "H09",
+    "unit": "무게",
+    "metrics": [
+      "sum"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "텃밭에서 수확할 때마다 무게를 kg으로 적고 작물별로 총 몇 kg을 거뒀는지 보고 싶어."
+  },
+  {
+    "id": "H10",
+    "unit": "무게",
+    "metrics": [
+      "mean"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "택배를 보낼 때마다 상자 무게(kg)를 적어 두고 전체 평균 무게를 알고 싶어요."
+  },
+  {
+    "id": "H11",
+    "unit": "무게",
+    "metrics": [
+      "min"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "보호소 강아지들 몸무게를 kg으로 기록 중이야. 이름별로 가장 가벼웠을 때의 몸무게가 궁금해."
+  },
+  {
+    "id": "H12",
+    "unit": "무게",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "낚시로 잡은 물고기 무게를 기록하면서 통틀어 제일 무거운 게 몇 kg이었는지 알고 싶습니다."
+  },
+  {
+    "id": "H13",
+    "unit": "무게",
+    "metrics": [
+      "min",
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "반죽을 만들 때마다 무게(kg)를 재서 빵 종류별로 최소 무게와 최대 무게를 확인하고 싶어요."
+  },
+  {
+    "id": "H14",
+    "unit": "무게",
+    "metrics": [
+      "sum",
+      "mean"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "해변 청소 때마다 주운 쓰레기 무게를 kg으로 남기고 전체 누적 무게랑 회당 평균 무게를 보고 싶어."
+  },
+  {
+    "id": "H15",
+    "unit": "무게",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": "ge",
+    "threshold": 10,
+    "text": "원두 자루 무게를 기록하는데, 10kg 이상인 자루들만 놓고 산지별 최대 무게를 알고 싶어요."
+  },
+  {
+    "id": "H16",
+    "unit": "무게",
+    "metrics": [
+      "count"
+    ],
+    "scope": "all",
+    "condition": "gt",
+    "threshold": 25,
+    "text": "여행 갈 때 부친 짐의 무게를 kg으로 남겨서 25kg을 초과한 기록이 총 몇 건인지 보고 싶어."
+  },
+  {
+    "id": "H17",
+    "unit": "점수",
+    "metrics": [
+      "sum"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "다트 게임을 할 때마다 점수를 적고 지금까지 합쳐서 몇 점 땄는지 알고 싶어."
+  },
+  {
+    "id": "H18",
+    "unit": "점수",
+    "metrics": [
+      "mean"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "학교 쪽지시험 점수를 모아서 과목별로 평균 몇 점인지 보고 싶어요."
+  },
+  {
+    "id": "H19",
+    "unit": "점수",
+    "metrics": [
+      "min"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "노래방에서 받은 점수를 쭉 적어 볼래. 통틀어 가장 낮은 게 몇 점이었는지 궁금해."
+  },
+  {
+    "id": "H20",
+    "unit": "점수",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "볼링 모임에서 매 경기 점수를 기록해 선수 이름별로 최고 몇 점까지 나왔는지 보고 싶습니다."
+  },
+  {
+    "id": "H21",
+    "unit": "점수",
+    "metrics": [
+      "min",
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "커피 시음 점수를 남기면서 전체 평가 중 최저 몇 점, 최고 몇 점이었는지 알고 싶어요."
+  },
+  {
+    "id": "H22",
+    "unit": "점수",
+    "metrics": [
+      "sum",
+      "mean"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "퀴즈 대회에서 받은 점수를 계속 적어 두고 팀별 총점과 평균 점수를 보고 싶어."
+  },
+  {
+    "id": "H23",
+    "unit": "점수",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": "ge",
+    "threshold": 60,
+    "text": "모의고사 점수를 기록할 건데 60점 이상 받은 성적 중 최고점만 궁금해요."
+  },
+  {
+    "id": "H24",
+    "unit": "점수",
+    "metrics": [
+      "count"
+    ],
+    "scope": "group",
+    "condition": "gt",
+    "threshold": 80,
+    "text": "보드게임 점수를 기록해 두고 게임 이름별로 80점을 넘긴 판이 몇 판인지 알고 싶어."
+  },
+  {
+    "id": "H25",
+    "unit": "횟수",
+    "metrics": [
+      "sum"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "헬스장에서 세트마다 반복 횟수를 적어서 운동 종목별로 총 몇 회 했는지 확인하고 싶어요."
+  },
+  {
+    "id": "H26",
+    "unit": "횟수",
+    "metrics": [
+      "mean"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "연습할 때마다 제기를 연속으로 몇 번 찼는지 적고 있어. 전체 평균 횟수가 궁금해."
+  },
+  {
+    "id": "H27",
+    "unit": "횟수",
+    "metrics": [
+      "min"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "공연 연습 때 대사를 틀린 횟수를 남겨서 배우별로 가장 적게 틀린 게 몇 번인지 보고 싶어."
+  },
+  {
+    "id": "H28",
+    "unit": "횟수",
+    "metrics": [
+      "max"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "돌을 던질 때마다 물수제비가 몇 번 튀었는지 기록하고 역대 최다 횟수를 알고 싶습니다."
+  },
+  {
+    "id": "H29",
+    "unit": "횟수",
+    "metrics": [
+      "min",
+      "max"
+    ],
+    "scope": "group",
+    "condition": null,
+    "threshold": null,
+    "text": "산책 중에 짖은 횟수를 적어 두고 강아지 이름별로 최소 몇 번, 최대 몇 번 짖었는지 보고 싶어."
+  },
+  {
+    "id": "H30",
+    "unit": "횟수",
+    "metrics": [
+      "sum",
+      "mean"
+    ],
+    "scope": "all",
+    "condition": null,
+    "threshold": null,
+    "text": "발표할 때마다 ‘음’이라고 한 횟수를 기록해서 총 몇 번인지, 발표당 평균 몇 번인지 알고 싶어요."
+  },
+  {
+    "id": "H31",
+    "unit": "횟수",
+    "metrics": [
+      "max"
+    ],
+    "scope": "group",
+    "condition": "ge",
+    "threshold": 5,
+    "text": "줄넘기 연습 기록을 모아서 연속 5회 이상 성공한 기록 중 학생별 최고 횟수만 보고 싶어요."
+  },
+  {
+    "id": "H32",
+    "unit": "횟수",
+    "metrics": [
+      "count"
+    ],
+    "scope": "all",
+    "condition": "gt",
+    "threshold": 12,
+    "text": "배드민턴 랠리마다 셔틀콕을 몇 번 주고받았는지 적고 12번을 넘긴 랠리가 모두 몇 건인지 알고 싶어."
+  }
+]
