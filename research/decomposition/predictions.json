@@ -1,0 +1,773 @@
+[
+  {
+    "id": "A01",
+    "text": "친구들이랑 밥 먹고 내가 한꺼번에 계산했어. 각자 시킨 건 각자 내고, 같이 먹은 요리는 그걸 먹은 사람끼리만 똑같이 나눠서 내가 누구한테 얼마씩 받으면 되는지 알고 싶어."
+  },
+  {
+    "id": "A02",
+    "text": "등산하다가 지금부터 얼마나 더 올라가도 될지 판단하고 싶어. 내려올 때는 올라간 전체 시간의 절반이 걸린다고 보고, 출발 시각과 지금 시각, 내가 정한 일몰 시각을 기준으로 해 지기 30분 전까지 출발점에 돌아오려면 몇 시에 발길을 돌려야 하는지도 알고 싶어.",
+    "graph": {
+      "numbers": {
+        "goal": 30
+      },
+      "state": [
+        "counter"
+      ],
+      "condition": [],
+      "calculation": [
+        "progress"
+      ],
+      "action": [
+        "increase"
+      ]
+    },
+    "source": "app 목표 달성\nnum 시작값 = 0\nnum 목표 = 30\nnum 증감폭 = 1\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = _가\nlet _가능 = (목표>0)&&(_증감폭>=0.00000001)\nbutton 추가 if _가능 => _값 = [round(_가+_증감폭,8),_증감폭,_시작]\nalert !(목표>0) => \"목표는 0보다 커야 합니다.\"\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nshow 현재 값 = _가\nmeter 진행률 = 목표>0?_가/목표:0",
+    "confidence": 0.9736657467420743,
+    "family": "counter"
+  },
+  {
+    "id": "A03",
+    "text": "집에서 만든 잼을 선물하려는데 큰 병부터 가득 채우고 남은 잼은 작은 병에 담고 싶어. 두 종류 다 집에 있는 병 수만큼만 쓰면 선물할 수 있는 꽉 찬 병이 각각 몇 개고 내가 먹을 잼은 몇 그램 남을까?",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "counter"
+      ],
+      "condition": [],
+      "calculation": [],
+      "action": [
+        "increase"
+      ]
+    },
+    "source": "app 수량 관리\nnum 시작값 = 0\nnum 증감폭 = 1\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = _가\nlet _가능 = (_증감폭>=0.00000001)\nbutton 추가 if _가능 => _값 = [round(_가+_증감폭,8),_증감폭,_시작]\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nshow 현재 값 = _가",
+    "confidence": 0.9982500473801561,
+    "family": "counter"
+  },
+  {
+    "id": "A04",
+    "text": "오늘 헷갈린 한자랑 뜻을 직접 짝지어 적어 두고 한자만 보고 뜻을 맞혀 보고 싶어. 한 바퀴 다 풀면 처음에 틀린 것만 다시 풀고, 두 번 다 틀린 한자가 뭔지 알고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name",
+        "done"
+      ],
+      "condition": [
+        "pending"
+      ],
+      "calculation": [],
+      "action": [
+        "append",
+        "toggle"
+      ]
+    },
+    "source": "app 항목 기록\ntext 항목 = \"\"\nstate _rows = slice([\"항목\",\"완료\"],0,0)\nlet _values = map(_rows,1)\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\" => _rows = append(_rows,[trim(항목),false]); 항목 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,slice(it,0,1))\nlet _ids = filter(range(len(_rows)),!_rows[it][1])\nlet _selected = map(_ids,_values[it])\ntable 선택한 기록 = [\"항목\"],map(_ids,_display[it])\nlist 완료 전환 = map(_history,[_rows[it][1]?\"✓\":\"○\"]+_display[it]) => _rows = set(_rows,_history[i],set(_rows[_history[i]],1,!_rows[_history[i]][1]))\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.9674383621228476,
+    "family": "rows"
+  },
+  {
+    "id": "A05",
+    "text": "공항에서 짐을 다시 싸야 해서 빈 가방 무게랑 안에 든 물건별 무게를 적어 보려고 해. 물건을 위탁 가방에서 기내 가방으로 옮기면 두 가방이 각각 내가 정한 한도를 얼마나 넘거나 밑도는지 바로 알고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name",
+        "value",
+        "group"
+      ],
+      "condition": [
+        "upper"
+      ],
+      "calculation": [
+        "groupBy"
+      ],
+      "action": [
+        "append"
+      ]
+    },
+    "source": "app 항목 · 값 · 분류 기록\ntext 항목 = \"\"\nnum 값 = 0\ntext 분류 = \"\"\nnum 상한 = 100\nstate _rows = slice([\"항목\",\"값\",\"분류\"],0,0)\nlet _values = map(_rows,it[1])\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\"&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목),값,trim(분류)]); 항목 = \"\"; 분류 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,it)\nlet _ids = filter(range(len(_rows)),_values[it]<=상한)\nlet _selected = map(_ids,_values[it])\nlet _groups = groupBy(map(_ids,[_rows[it][2],_values[it]]),1)\nlet _summary = map(_groups,[it[0][0],len(it)])\ntable 분류별 집계 = [\"분류\",\"개수\"],_summary\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.8903192569527436,
+    "family": "rows"
+  },
+  {
+    "id": "A06",
+    "text": "이번 토요일에 친구들이랑 방 탈출을 하려고 각자 가능한 시간대를 전부 받아 놨어. 다 같이 되는 구간 중에 한 판을 끝까지 할 수 있는 구간만 추려서 구간마다 늦어도 몇 시까지 시작해야 하는지 보고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name"
+      ],
+      "condition": [
+        "pending"
+      ],
+      "calculation": [
+        "sum"
+      ],
+      "action": [
+        "append"
+      ]
+    },
+    "source": "app 항목 · 값 기록\ntext 항목 = \"\"\nnum 값 = 0\nstate _rows = slice([\"항목\",\"값\",\"완료\"],0,0)\nlet _values = map(_rows,it[1])\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\" => _rows = append(_rows,[trim(항목),값,false]); 항목 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,slice(it,0,2))\nlet _ids = filter(range(len(_rows)),!_rows[it][2])\nlet _selected = map(_ids,_values[it])\nshow 합계 = sum(_selected)\ntable 선택한 기록 = [\"항목\",\"값\"],map(_ids,_display[it])\nlist 완료 전환 = map(_history,[_rows[it][2]?\"✓\":\"○\"]+_display[it]) => _rows = set(_rows,_history[i],set(_rows[_history[i]],2,!_rows[_history[i]][2]))\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.8950945798918373,
+    "family": "rows"
+  },
+  {
+    "id": "A07",
+    "text": "발품 팔아 본 원룸 중에 보증금이 내 예산 안에 들고 회사까지 걸어서 갈 만한 곳만 비교하고 싶어. 내가 정한 도보 시간 안에 드는 집들 중 월세랑 관리비를 합쳐서 매달 가장 적게 드는 곳과 그 금액이 궁금해.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name",
+        "value",
+        "extra"
+      ],
+      "condition": [],
+      "calculation": [
+        "min",
+        "progress",
+        "plus"
+      ],
+      "action": [
+        "append"
+      ]
+    },
+    "source": "app 항목 · 값 · 추가값 기록\ntext 항목 = \"\"\nnum 값 = 0\nnum 추가값 = 0\nnum 목표 = 100\nstate _rows = slice([\"항목\",\"값\",\"추가값\"],0,0)\nlet _values = map(_rows,(it[1]+it[2]))\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\" => _rows = append(_rows,[trim(항목),값,추가값]); 항목 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,it+[_values[i]])\nlet _ids = range(len(_rows))\nlet _selected = map(_ids,_values[it])\nalert 목표<=0 => \"목표를 0보다 크게 설정하세요.\"\nshow 최소 = len(_selected)?min(_selected):0\nmeter 달성률 = 목표>0?sum(_selected)/목표:0\ntable 선택한 기록 = [\"항목\",\"값\",\"추가값\",\"계산값\"],map(_ids,_display[it])\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.9007308001551514,
+    "family": "rows"
+  },
+  {
+    "id": "A08",
+    "text": "독서 모임에서 각자 읽고 싶은 책을 1순위랑 2순위로 받았는데 모임에서 이미 읽은 책이 섞였어. 읽은 책은 후보에서 빼고 각자 남아 있는 선택 중 가장 앞선 책에 한 표씩 줬을 때 공동 1등까지 포함해서 어떤 책이 몇 표로 뽑히는지 알고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name",
+        "value"
+      ],
+      "condition": [],
+      "calculation": [
+        "min"
+      ],
+      "action": [
+        "append"
+      ]
+    },
+    "source": "app 항목 · 값 기록\ntext 항목 = \"\"\nnum 값 = 0\nstate _rows = slice([\"항목\",\"값\"],0,0)\nlet _values = map(_rows,it[1])\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\" => _rows = append(_rows,[trim(항목),값]); 항목 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,it)\nlet _ids = range(len(_rows))\nlet _selected = map(_ids,_values[it])\nshow 최소 = len(_selected)?min(_selected):0\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.8972746250354758,
+    "family": "rows"
+  },
+  {
+    "id": "A09",
+    "text": "동생이랑 종이비행기 날리기 대결을 하는데 각자 세 번 날려서 제일 짧은 기록 하나를 빼고 나머지 두 거리의 합으로 승부를 내기로 했어. 기록을 잘못 쟀을 때 다시 적으면 누가 몇 센티미터 차이로 앞서는지 알고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "counter",
+        "history",
+        "phase"
+      ],
+      "condition": [],
+      "calculation": [],
+      "action": [
+        "increase"
+      ]
+    },
+    "source": "app 단계별 진행\nnum 시작값 = 0\nnum 증감폭 = 1\ntext 첫단계 = \"첫 단계\"\ntext 둘째단계 = \"둘째 단계\"\nnum 첫단계길이 = 3\nnum 둘째단계길이 = 2\nlet _간격유효 = 첫단계길이>0&&첫단계길이==floor(첫단계길이)&&둘째단계길이>0&&둘째단계길이==floor(둘째단계길이)\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = _가\nstate _기록 = []\nlet _주기 = 첫단계길이+둘째단계길이\nlet _위치 = _간격유효?(_합%_주기+_주기)%_주기:0\nlet _가능 = (_간격유효)&&(_증감폭>=0.00000001)\nbutton 추가 if _가능 => _값 = [round(_가+_증감폭,8),_증감폭,_시작]; _기록 = append(slice(_기록,-255),[\"추가\",+_증감폭,_가])\nalert !(_간격유효) => \"간격과 단계 길이는 1 이상의 정수로 입력하세요.\"\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nshow 현재 값 = _가\nshow 현재 단계 = !_간격유효?\"—\":_위치<첫단계길이?첫단계:둘째단계\nshow 단계 변경까지 = _간격유효?(_위치<첫단계길이?첫단계길이:_주기)-_위치:\"—\"\ntable 최근 변경 기록 = [\"동작\",\"변경량\",\"변경 후\"],_기록",
+    "confidence": 0.8751933190080731,
+    "family": "counter"
+  },
+  {
+    "id": "A10",
+    "text": "동아리 연극에서 한 배우가 여러 장면에 나오는데 중간에 옷 갈아입을 시간이 모자랄까 봐 걱정돼. 장면별 길이랑 그 배우가 나올 때 입는 옷을 적으면 옷을 바꿔야 하는 출연 사이에 내가 정한 환복 시간보다 몇 분씩 모자라는지 짚어 줬으면 해.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "counter"
+      ],
+      "condition": [],
+      "calculation": [],
+      "action": [
+        "increase"
+      ]
+    },
+    "source": "app 수량 관리\nnum 시작값 = 0\nnum 증감폭 = 1\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = _가\nlet _가능 = (_증감폭>=0.00000001)\nbutton 추가 if _가능 => _값 = [round(_가+_증감폭,8),_증감폭,_시작]\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nshow 현재 값 = _가",
+    "confidence": 0.9875010652545719,
+    "family": "counter"
+  },
+  {
+    "id": "A11",
+    "text": "베란다에 심은 씨앗이 품종마다 개수가 달라서 싹이 잘 난 순서대로 비교하고 싶어. 처음 심은 개수랑 지금까지 싹튼 개수를 품종별로 적고, 아직 내 목표 발아율에 못 미친 건 몇 개가 더 싹터야 목표를 채우는지도 알고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name",
+        "group",
+        "units",
+        "done"
+      ],
+      "condition": [
+        "pending"
+      ],
+      "calculation": [
+        "count",
+        "groupBy",
+        "product"
+      ],
+      "action": [
+        "append",
+        "toggle"
+      ]
+    },
+    "source": "app 항목 · 값 · 분류 · 수량 기록\ntext 항목 = \"\"\nnum 값 = 0\ntext 분류 = \"\"\nnum 수량 = 1\nstate _rows = slice([\"항목\",\"값\",\"분류\",\"수량\",\"완료\"],0,0)\nlet _values = map(_rows,it[1]*it[3])\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\"&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목),값,trim(분류),수량,false]); 항목 = \"\"; 분류 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,slice(it,0,4)+[_values[i]])\nlet _ids = filter(range(len(_rows)),!_rows[it][4])\nlet _selected = map(_ids,_values[it])\nlet _groups = groupBy(map(_ids,[_rows[it][2],_values[it]]),1)\nlet _summary = map(_groups,[it[0][0],len(it)])\ntable 분류별 집계 = [\"분류\",\"개수\"],_summary\nlist 완료 전환 = map(_history,[_rows[it][4]?\"✓\":\"○\"]+_display[it]) => _rows = set(_rows,_history[i],set(_rows[_history[i]],4,!_rows[_history[i]][4]))\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.9921900135134364,
+    "family": "rows"
+  },
+  {
+    "id": "A12",
+    "text": "캠핑 때 해 먹을 메뉴마다 필요한 재료와 양을 적어 두고 그중 몇 가지를 골라 장을 보려고 해. 고른 메뉴들에 같이 들어가는 재료는 합치고 집에 있는 양만큼 빼서 실제로 더 살 것과 양만 알고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name",
+        "group",
+        "extra"
+      ],
+      "condition": [],
+      "calculation": [
+        "groupBy",
+        "product",
+        "plus"
+      ],
+      "action": [
+        "append",
+        "pick"
+      ]
+    },
+    "source": "app 항목 · 값 · 분류 · 수량 · 추가값 기록\ntext 항목 = \"\"\nnum 값 = 0\ntext 분류 = \"\"\nnum 수량 = 1\nnum 추가값 = 0\nstate _rows = slice([\"항목\",\"값\",\"분류\",\"수량\",\"추가값\"],0,0)\nlet _values = map(_rows,(it[1]+it[4])*it[3])\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\"&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목),값,trim(분류),수량,추가값]); 항목 = \"\"; 분류 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,it+[_values[i]])\nlet _ids = range(len(_rows))\nlet _selected = map(_ids,_values[it])\nstate _picked = []\nbutton 추첨 if len(_ids)>0 => _picked = _display[pick(_ids)]\nshow 추첨 결과 = _picked\nlet _groups = groupBy(map(_ids,[_rows[it][2],_values[it]]),1)\nlet _summary = map(_groups,[it[0][0],len(it)])\ntable 분류별 집계 = [\"분류\",\"개수\"],_summary\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.8847545305472395,
+    "family": "rows"
+  },
+  {
+    "id": "B01",
+    "text": "아이스커피를 여러 잔 한꺼번에 내리는데, 얼음이 다 녹았을 때도 내가 정한 원두와 물의 무게 비율을 맞추고 싶어. 한 잔에 쓸 원두랑 얼음 무게를 기준으로 몇 잔 내릴 때 원두를 총 몇 그램 갈고 뜨거운 물을 몇 그램 부어야 하는지 알고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "counter"
+      ],
+      "condition": [],
+      "calculation": [
+        "balance"
+      ],
+      "action": [
+        "increase",
+        "decrease"
+      ]
+    },
+    "source": "app 목표 달성\nnum 시작값 = 0\nnum 목표 = 100\nnum 증감폭 = 1\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = _가\nlet _가능 = (목표>0)&&(_증감폭>=0.00000001)\nbutton 추가 if _가능 => _값 = [round(_가+_증감폭,8),_증감폭,_시작]\nbutton 차감 if _가능 => _값 = [round(_가-_증감폭,8),_증감폭,_시작]\nalert !(목표>0) => \"목표는 0보다 커야 합니다.\"\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nshow 현재 값 = _가\nshow 목표까지 = max(0,round(목표-_가,8))",
+    "confidence": 0.8966313401184695,
+    "family": "counter"
+  },
+  {
+    "id": "B02",
+    "text": "친구들이랑 여행하면서 공동 경비를 각자 조금씩 먼저 냈어. 각자 낸 돈을 합쳐 똑같이 나누면 한 사람 몫이 얼마이고, 정산할 때 누가 누구한테 얼마를 보내면 되는지 알고 싶어."
+  },
+  {
+    "id": "B03",
+    "text": "독서 모임까지 책을 다 읽고 싶은데 읽을 수 있는 날이 들쭉날쭉해요. 다 읽은 마지막 쪽과 남은 독서 날짜를 적으면 남은 쪽을 최대한 고르게 나눠서 날짜별로 몇 쪽부터 몇 쪽까지 읽을지 정해 주세요. 한 쪽씩 더 읽어야 하는 날은 앞에 몰아 주세요.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name",
+        "group",
+        "date"
+      ],
+      "condition": [],
+      "calculation": [
+        "groupBy"
+      ],
+      "action": [
+        "append",
+        "draw"
+      ]
+    },
+    "source": "app 항목 · 분류 · 날짜 기록\ntext 항목 = \"\"\ntext 분류 = \"\"\ndate 날짜 = \"\"\nstate _rows = slice([\"항목\",\"분류\",\"날짜\",\"추첨\"],0,0)\nlet _values = map(_rows,1)\nstate _used = slice([\"항목\",\"분류\",\"날짜\",\"추첨\"],0,0)\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\"&&trim(분류)!=\"\"&&날짜!=\"\" => _used = append(_used,false); _rows = append(_rows,[trim(항목),trim(분류),날짜]); 항목 = \"\"; 분류 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,it)\nlet _ids = range(len(_rows))\nlet _selected = map(_ids,_values[it])\nstate _picked = []\nstate _ticket = -1\nlet _pool = filter(_ids,!_used[it])\nbutton 중복 없이 추첨 if len(_pool)>0 => _ticket = pick(_pool); _picked = _display[_ticket]; _used = set(_used,_ticket,true)\nbutton 추첨 초기화 if includes(_used,true) => _used = repeat(false,len(_rows)); _picked = []\nshow 추첨 결과 = _picked\nlet _groups = groupBy(map(_ids,[_rows[it][1],_values[it]]),1)\nlet _summary = map(_groups,[it[0][0],len(it)])\ntable 분류별 집계 = [\"분류\",\"개수\"],_summary\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _used = remove(_used,_history[i]); _rows = remove(_rows,_history[i])",
+    "confidence": 0.9179514098040611,
+    "family": "rows"
+  },
+  {
+    "id": "B04",
+    "text": "폭이 제각각인 액자들을 정해 둔 순서대로 벽 한 줄에 걸려고 해요. 양 끝 여백이랑 액자 사이 간격이 모두 같아지려면 몇 센티미터씩 띄우고 벽 왼쪽 끝에서 몇 센티미터마다 각 액자의 왼쪽 모서리를 표시해야 할까요?",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name",
+        "group"
+      ],
+      "condition": [],
+      "calculation": [
+        "groupBy"
+      ],
+      "action": [
+        "append",
+        "toggle"
+      ]
+    },
+    "source": "app 항목 · 분류 기록\ntext 항목 = \"\"\ntext 분류 = \"\"\nstate _rows = slice([\"항목\",\"분류\",\"완료\"],0,0)\nlet _values = map(_rows,1)\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\"&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목),trim(분류),false]); 항목 = \"\"; 분류 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,slice(it,0,2))\nlet _ids = range(len(_rows))\nlet _selected = map(_ids,_values[it])\nlet _groups = groupBy(map(_ids,[_rows[it][1],_values[it]]),1)\nlet _summary = map(_groups,[it[0][0],len(it)])\ntable 분류별 집계 = [\"분류\",\"개수\"],_summary\nlist 완료 전환 = map(_history,[_rows[it][2]?\"✓\":\"○\"]+_display[it]) => _rows = set(_rows,_history[i],set(_rows[_history[i]],2,!_rows[_history[i]][2]))\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.9373429076625879,
+    "family": "rows"
+  },
+  {
+    "id": "B05",
+    "text": "비행기 타기 전에 짐을 기내용이랑 위탁용으로 나눠 싸고 있어. 가방 자체 무게까지 포함해서 어느 쪽이 내 수하물 한도를 얼마나 넘거나 밑도는지, 물건을 다른 쪽으로 옮기면 두 가방이 다 한도 안에 들어오는지 확인하고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "counter"
+      ],
+      "condition": [],
+      "calculation": [],
+      "action": [
+        "increase"
+      ]
+    },
+    "source": "app 수량 관리\nnum 시작값 = 0\nnum 증감폭 = 1\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = _가\nlet _가능 = (_증감폭>=0.00000001)\nbutton 추가 if _가능 => _값 = [round(_가+_증감폭,8),_증감폭,_시작]\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nshow 현재 값 = _가",
+    "confidence": 0.9553071301599181,
+    "family": "counter"
+  },
+  {
+    "id": "B06",
+    "text": "동아리 공연 순서를 짜면서 각 팀에 몇 시에 무대에 오르면 되는지 알려 주고 싶어요. 첫 공연 시작 시각부터 팀별 공연 시간과 팀 사이의 고정 장비 교체 시간을 감안해서 대관 종료 시각까지 얼마나 남거나 모자라는지도 알고 싶어요.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "group"
+      ],
+      "condition": [],
+      "calculation": [
+        "groupBy",
+        "plus"
+      ],
+      "action": [
+        "append",
+        "shuffle"
+      ]
+    },
+    "source": "app 값 · 분류 · 추가값 기록\nnum 값 = 0\ntext 분류 = \"\"\nnum 추가값 = 0\nstate _rows = slice([\"값\",\"분류\",\"추가값\",\"순서\"],0,0)\nlet _values = map(_rows,(it[0]+it[2]))\nstate _order = slice([\"값\",\"분류\",\"추가값\",\"순서\"],0,0)\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _order = append(_order,len(_rows)); _rows = append(_rows,[값,trim(분류),추가값]); 분류 = \"\"\nbutton 섞기 if len(_rows)>1 => _order = shuffle(_order)\nlet _history = _order\nlet _display = map(_rows,it+[_values[i]])\nlet _ids = range(len(_rows))\nlet _selected = map(_ids,_values[it])\nlet _groups = groupBy(map(_ids,[_rows[it][1],_values[it]]),1)\nlet _summary = map(_groups,[it[0][0],len(it)])\ntable 분류별 집계 = [\"분류\",\"개수\"],_summary\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i]); _order = map(remove(_order,i),it>_history[row]?it-1:it)",
+    "confidence": 0.9398018030797949,
+    "family": "rows"
+  },
+  {
+    "id": "B07",
+    "text": "집에 남은 왁스랑 향료로 같은 크기의 향초를 최대한 많이 만들고 싶어요. 향초 한 개에 각각 얼마나 넣을지 정하면 온전한 향초가 몇 개 나오고 다 만들고 나서 두 재료가 얼마나 남을지 궁금해요.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name"
+      ],
+      "condition": [
+        "unique"
+      ],
+      "calculation": [],
+      "action": [
+        "append"
+      ]
+    },
+    "source": "app 항목 기록\ntext 항목 = \"\"\nstate _rows = slice([\"항목\"],0,0)\nlet _values = map(_rows,1)\nlet _duplicate = find(_rows,it[0]==trim(항목))>=0\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\"&&!_duplicate => _rows = append(_rows,[trim(항목)]); 항목 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,it)\nlet _ids = range(len(_rows))\nlet _selected = map(_ids,_values[it])\nalert _duplicate => \"이미 등록한 항목입니다.\"\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.9718815707499633,
+    "family": "rows"
+  },
+  {
+    "id": "B08",
+    "text": "친구랑 둘이 영화 한 편을 고르려고 각자 보고 싶은 작품을 적어 뒀어. 둘 다 보고 싶어 하는 영화 중에 어느 한 명이라도 이미 본 건 빼고, 오늘 둘이 볼 수 있는 시간 안에 끝나는 것만 추려 줬으면 해.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "counter"
+      ],
+      "condition": [],
+      "calculation": [],
+      "action": [
+        "increase"
+      ]
+    },
+    "source": "app 수량 관리\nnum 시작값 = 0\nnum 증감폭 = 1\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = _가\nlet _가능 = (_증감폭>=0.00000001)\nbutton 추가 if _가능 => _값 = [round(_가+_증감폭,8),_증감폭,_시작]\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nshow 현재 값 = _가",
+    "confidence": 0.7613156593645569,
+    "family": "counter"
+  },
+  {
+    "id": "B09",
+    "text": "영어 과외를 잡으려고 선생님과 내가 같은 날 비는 시간대를 서로 받아 적었어. 둘 다 비는 시간 중에 수업 한 번을 끊김 없이 할 수 있는 구간만 찾고, 구간마다 늦어도 몇 시에 시작해야 하는지 알고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "counter",
+        "opponent"
+      ],
+      "condition": [],
+      "calculation": [],
+      "action": [
+        "increase",
+        "decrease",
+        "scoreOther"
+      ]
+    },
+    "source": "app 점수판\nnum 시작값 = 0\nnum 증감폭 = 1\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _나 = len(_값)?_값[1]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = round(_가+_나,8)\nlet _가능 = (_증감폭>=0.00000001)\nbutton 가 득점 if _가능 => _값 = [round(_가+_증감폭,8),_나,_증감폭,_시작]\nbutton 나 득점 if _가능 => _값 = [_가,round(_나+_증감폭,8),_증감폭,_시작]\nbutton 가 차감 if _가능 => _값 = [round(_가-_증감폭,8),_나,_증감폭,_시작]\nbutton 나 차감 if _가능 => _값 = [_가,round(_나-_증감폭,8),_증감폭,_시작]\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nshow 가 점수 = _가\nshow 나 점수 = _나",
+    "confidence": 0.8957409027542445,
+    "family": "counter"
+  },
+  {
+    "id": "B10",
+    "text": "냉장고에 있는 걸로 오늘 저녁 메뉴를 고르고 싶어요. 제가 적어 둔 요리별 필수 재료를 전부 갖춘 요리만 추리고, 그중 오늘까지 써야 한다고 표시한 재료를 더 여러 종류 쓸 수 있는 요리부터 보고 싶어요.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name",
+        "value",
+        "group",
+        "done"
+      ],
+      "condition": [],
+      "calculation": [
+        "sum",
+        "groupBy"
+      ],
+      "action": [
+        "append",
+        "toggle",
+        "draw"
+      ]
+    },
+    "source": "app 항목 · 값 · 분류 기록\ntext 항목 = \"\"\nnum 값 = 0\ntext 분류 = \"\"\nstate _rows = slice([\"항목\",\"값\",\"분류\",\"완료\",\"추첨\"],0,0)\nlet _values = map(_rows,it[1])\nstate _used = slice([\"항목\",\"값\",\"분류\",\"완료\",\"추첨\"],0,0)\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\"&&trim(분류)!=\"\" => _used = append(_used,false); _rows = append(_rows,[trim(항목),값,trim(분류),false]); 항목 = \"\"; 분류 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,slice(it,0,3))\nlet _ids = range(len(_rows))\nlet _selected = map(_ids,_values[it])\nstate _picked = []\nstate _ticket = -1\nlet _pool = filter(_ids,!_used[it])\nbutton 중복 없이 추첨 if len(_pool)>0 => _ticket = pick(_pool); _picked = _display[_ticket]; _used = set(_used,_ticket,true)\nbutton 추첨 초기화 if includes(_used,true) => _used = repeat(false,len(_rows)); _picked = []\nshow 추첨 결과 = _picked\nlet _groups = groupBy(map(_ids,[_rows[it][2],_values[it]]),1)\nlet _summary = map(_groups,[it[0][0],sum(map(it,it[1]))])\ntable 분류별 집계 = [\"분류\",\"합계\"],_summary\nlist 완료 전환 = map(_history,[_rows[it][3]?\"✓\":\"○\"]+_display[it]) => _rows = set(_rows,_history[i],set(_rows[_history[i]],3,!_rows[_history[i]][3]))\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _used = remove(_used,_history[i]); _rows = remove(_rows,_history[i])",
+    "confidence": 0.9575642150344779,
+    "family": "rows"
+  },
+  {
+    "id": "B11",
+    "text": "친구들끼리 풋살 리그를 하는데 경기별 점수를 가지고 지금 어느 팀이 앞서는지 알고 싶어요. 이기면 3점, 비기면 1점, 지면 0점으로 승점을 합치고 승점이 같을 때는 골 득실 차가 큰 팀을 앞에 놓아 주세요.",
+    "graph": {
+      "numbers": {
+        "goal": 3
+      },
+      "state": [
+        "counter",
+        "opponent"
+      ],
+      "condition": [
+        "victory"
+      ],
+      "calculation": [
+        "gap",
+        "winner"
+      ],
+      "action": [
+        "increase",
+        "scoreOther"
+      ]
+    },
+    "source": "app 점수판\nnum 시작값 = 0\nnum 목표 = 3\nnum 증감폭 = 1\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _나 = len(_값)?_값[1]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = round(_가+_나,8)\nlet _차 = round(abs(_가-_나),8)\nlet _선두 = _가==_나?\"동점\":_가>_나?\"가\":\"나\"\nlet _종료 = 목표>0&&max(_가,_나)>=목표&&_차>0\nlet _가능 = (목표>0)&&(_증감폭>=0.00000001)&&!_종료\nbutton 가 득점 if _가능 => _값 = [round(_가+_증감폭,8),_나,_증감폭,_시작]\nbutton 나 득점 if _가능 => _값 = [_가,round(_나+_증감폭,8),_증감폭,_시작]\nalert !(목표>0) => \"목표는 0보다 커야 합니다.\"\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nalert _종료 => _선두+\" 승리\"\nshow 가 점수 = _가\nshow 나 점수 = _나\nshow 점수 차이 = _차\nshow 승자 = _종료?_선두:\"미정\"\nshow 현재 선두 = _선두",
+    "confidence": 0.9932408458854328,
+    "family": "counter"
+  },
+  {
+    "id": "B12",
+    "text": "뜨개질하면서 지금까지 뜬 단을 세고, 몇 단마다 한 번씩 코를 늘리기로 한 걸 놓치지 않고 싶어. 첫 늘림을 한 주기만큼 뜬 뒤에 하고 정해 둔 횟수까지만 반복할 때, 지금까지 몇 번 늘렸어야 하고 다음은 몇 단에서 늘리면 되는지 알고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "counter",
+        "phase"
+      ],
+      "condition": [],
+      "calculation": [
+        "period"
+      ],
+      "action": [
+        "increase",
+        "decrease"
+      ]
+    },
+    "source": "app 단계별 진행\nnum 시작값 = 0\nnum 증감폭 = 1\nnum 알림간격 = 5\ntext 첫단계 = \"첫 단계\"\ntext 둘째단계 = \"둘째 단계\"\nnum 첫단계길이 = 3\nnum 둘째단계길이 = 2\nlet _간격유효 = 알림간격>0&&알림간격==floor(알림간격)&&첫단계길이>0&&첫단계길이==floor(첫단계길이)&&둘째단계길이>0&&둘째단계길이==floor(둘째단계길이)\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = _가\nlet _남은간격 = _간격유효?round(알림간격-(_합%알림간격+알림간격)%알림간격,8):0\nlet _주기 = 첫단계길이+둘째단계길이\nlet _위치 = _간격유효?(_합%_주기+_주기)%_주기:0\nlet _가능 = (_간격유효)&&(_증감폭>=0.00000001)\nbutton 추가 if _가능 => _값 = [round(_가+_증감폭,8),_증감폭,_시작]\nbutton 차감 if _가능 => _값 = [round(_가-_증감폭,8),_증감폭,_시작]\nalert !(_간격유효) => \"간격과 단계 길이는 1 이상의 정수로 입력하세요.\"\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nalert _간격유효&&_합>0&&_남은간격==알림간격 => _합+\" 도달\"\nshow 현재 값 = _가\nshow 다음 알림까지 = _간격유효?_남은간격:\"—\"\nshow 현재 단계 = !_간격유효?\"—\":_위치<첫단계길이?첫단계:둘째단계\nshow 단계 변경까지 = _간격유효?(_위치<첫단계길이?첫단계길이:_주기)-_위치:\"—\"",
+    "confidence": 0.9021184025971625,
+    "family": "counter"
+  },
+  {
+    "id": "H01",
+    "text": "여행 짐을 싸면서 같은 이름의 준비물은 두 번 적히지 않게 하고 싶어. 출발 직전에는 아직 안 챙긴 것만 확인하려고 해.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name",
+        "done"
+      ],
+      "condition": [
+        "unique",
+        "pending"
+      ],
+      "calculation": [],
+      "action": [
+        "append",
+        "toggle"
+      ]
+    },
+    "source": "app 항목 기록\ntext 항목 = \"\"\nstate _rows = slice([\"항목\",\"완료\"],0,0)\nlet _values = map(_rows,1)\nlet _duplicate = find(_rows,it[0]==trim(항목))>=0\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\"&&!_duplicate => _rows = append(_rows,[trim(항목),false]); 항목 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,slice(it,0,1))\nlet _ids = filter(range(len(_rows)),!_rows[it][1])\nlet _selected = map(_ids,_values[it])\nalert _duplicate => \"이미 등록한 항목입니다.\"\ntable 선택한 기록 = [\"항목\"],map(_ids,_display[it])\nlist 완료 전환 = map(_history,[_rows[it][1]?\"✓\":\"○\"]+_display[it]) => _rows = set(_rows,_history[i],set(_rows[_history[i]],1,!_rows[_history[i]][1]))\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.9717698350122722,
+    "family": "rows"
+  },
+  {
+    "id": "H02",
+    "text": "독서 모임에서 발표자를 한 명씩 무작위로 뽑고 싶어. 이미 뽑힌 사람은 다시 나오지 않아야 하고, 아직 차례가 안 온 사람이 몇 명인지도 알고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name",
+        "done"
+      ],
+      "condition": [
+        "pending"
+      ],
+      "calculation": [
+        "count"
+      ],
+      "action": [
+        "append",
+        "toggle",
+        "draw"
+      ]
+    },
+    "source": "app 항목 기록\ntext 항목 = \"\"\nstate _rows = slice([\"항목\",\"완료\",\"추첨\"],0,0)\nlet _values = map(_rows,1)\nstate _used = slice([\"항목\",\"완료\",\"추첨\"],0,0)\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\" => _used = append(_used,false); _rows = append(_rows,[trim(항목),false]); 항목 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,slice(it,0,1))\nlet _ids = filter(range(len(_rows)),!_rows[it][1])\nlet _selected = map(_ids,_values[it])\nstate _picked = []\nstate _ticket = -1\nlet _pool = filter(_ids,!_used[it])\nbutton 중복 없이 추첨 if len(_pool)>0 => _ticket = pick(_pool); _picked = _display[_ticket]; _used = set(_used,_ticket,true)\nbutton 추첨 초기화 if includes(_used,true) => _used = repeat(false,len(_rows)); _picked = []\nshow 추첨 결과 = _picked\nshow 남은 후보 = len(_pool)\nshow 개수 = len(_selected)\ntable 선택한 기록 = [\"항목\"],map(_ids,_display[it])\nlist 완료 전환 = map(_history,[_rows[it][1]?\"✓\":\"○\"]+_display[it]) => _rows = set(_rows,_history[i],set(_rows[_history[i]],1,!_rows[_history[i]][1]))\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _used = remove(_used,_history[i]); _rows = remove(_rows,_history[i])",
+    "confidence": 0.9928549727739068,
+    "family": "rows"
+  },
+  {
+    "id": "H03",
+    "text": "이번 주 운동 내기에서 종목별로 몇 분씩 인정받았는지 합산하고 싶어. 한 번에 오래 운동해도 한 기록당 최대 30분까지만 쳐 주기로 했어.",
+    "graph": {
+      "numbers": {
+        "upper": 30
+      },
+      "state": [
+        "rows",
+        "value",
+        "group"
+      ],
+      "condition": [],
+      "calculation": [
+        "sum",
+        "groupBy"
+      ],
+      "action": [
+        "append"
+      ]
+    },
+    "source": "app 값 · 분류 기록\nnum 값 = 0\ntext 분류 = \"\"\nstate _rows = slice([\"값\",\"분류\"],0,0)\nlet _values = map(_rows,it[0])\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _rows = append(_rows,[값,trim(분류)]); 분류 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,it)\nlet _ids = range(len(_rows))\nlet _selected = map(_ids,_values[it])\nlet _groups = groupBy(map(_ids,[_rows[it][1],_values[it]]),1)\nlet _summary = map(_groups,[it[0][0],sum(map(it,it[1]))])\ntable 분류별 집계 = [\"분류\",\"합계\"],_summary\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.9373683471334454,
+    "family": "rows"
+  },
+  {
+    "id": "H04",
+    "text": "마트에서 장을 보면서 물건마다 한 개 가격과 담은 개수로 얼마어치인지 계산하고, 장보기 예산이 얼마나 남았는지 알고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "group",
+        "units"
+      ],
+      "condition": [],
+      "calculation": [
+        "count",
+        "balance",
+        "groupBy",
+        "product"
+      ],
+      "action": [
+        "append"
+      ]
+    },
+    "source": "app 값 · 분류 · 수량 기록\nnum 값 = 0\ntext 분류 = \"\"\nnum 수량 = 1\nnum 예산 = 100\nstate _rows = slice([\"값\",\"분류\",\"수량\"],0,0)\nlet _values = map(_rows,it[0]*it[2])\nbutton 추가 if len(_rows)<256&&trim(분류)!=\"\" => _rows = append(_rows,[값,trim(분류),수량]); 분류 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,it+[_values[i]])\nlet _ids = range(len(_rows))\nlet _selected = map(_ids,_values[it])\nlet _groups = groupBy(map(_ids,[_rows[it][1],_values[it]]),1)\nlet _summary = map(_groups,[it[0][0],len(it)])\ntable 분류별 집계 = [\"분류\",\"개수\"],_summary\nshow 잔액 = 예산-sum(_selected)\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.9336230417522474,
+    "family": "rows"
+  },
+  {
+    "id": "H05",
+    "text": "집에서 소음을 재 봤는데, 조용한 시간대는 빼고 내가 정한 기준치 이상으로 시끄러웠을 때의 평균 소음이 궁금해."
+  },
+  {
+    "id": "H06",
+    "text": "이사 전에 방마다 청소할 일을 몇 개나 끝냈는지 한눈에 알고 싶어. 각 방에서 어떤 일을 끝냈고 어떤 일이 남았는지도 확인하고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "name",
+        "group",
+        "done"
+      ],
+      "condition": [],
+      "calculation": [
+        "count",
+        "progress",
+        "groupBy"
+      ],
+      "action": [
+        "append",
+        "toggle"
+      ]
+    },
+    "source": "app 항목 · 값 · 분류 기록\ntext 항목 = \"\"\nnum 값 = 0\ntext 분류 = \"\"\nnum 목표 = 100\nstate _rows = slice([\"항목\",\"값\",\"분류\",\"완료\"],0,0)\nlet _values = map(_rows,it[1])\nbutton 추가 if len(_rows)<256&&trim(항목)!=\"\"&&trim(분류)!=\"\" => _rows = append(_rows,[trim(항목),값,trim(분류),false]); 항목 = \"\"; 분류 = \"\"\nlet _history = range(len(_rows))\nlet _display = map(_rows,slice(it,0,3))\nlet _ids = range(len(_rows))\nlet _selected = map(_ids,_values[it])\nalert 목표<=0 => \"목표를 0보다 크게 설정하세요.\"\nlet _groups = groupBy(map(_ids,[_rows[it][2],_values[it]]),1)\nlet _summary = map(_groups,[it[0][0],len(it)])\ntable 분류별 집계 = [\"분류\",\"개수\"],_summary\nmeter 달성률 = 목표>0?sum(_selected)/목표:0\nlist 완료 전환 = map(_history,[_rows[it][3]?\"✓\":\"○\"]+_display[it]) => _rows = set(_rows,_history[i],set(_rows[_history[i]],3,!_rows[_history[i]][3]))\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.8786213463705704,
+    "family": "rows"
+  },
+  {
+    "id": "H07",
+    "text": "오늘 스쿼트 50개를 하면서 10개씩 채울 때마다 한 세트가 끝났다는 걸 알고 싶어. 지금까지 한 개수를 세면서 목표까지 몇 개 남았는지도 보고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "counter"
+      ],
+      "condition": [],
+      "calculation": [
+        "balance"
+      ],
+      "action": [
+        "increase"
+      ]
+    },
+    "source": "app 목표 달성\nnum 시작값 = 0\nnum 목표 = 100\nnum 증감폭 = 1\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = _가\nlet _가능 = (목표>0)&&(_증감폭>=0.00000001)\nbutton 추가 if _가능 => _값 = [round(_가+_증감폭,8),_증감폭,_시작]\nalert !(목표>0) => \"목표는 0보다 커야 합니다.\"\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nshow 현재 값 = _가\nshow 목표까지 = max(0,round(목표-_가,8))",
+    "confidence": 0.9496562827743821,
+    "family": "counter"
+  },
+  {
+    "id": "H08",
+    "text": "친구랑 미니 배구를 하면서 11점 이상에 두 점 차가 나야 이기는 규칙으로 승부를 가리고 싶어. 서브는 양쪽 점수를 합쳐 3점마다 서로 바꾸기로 해서 지금 누구 차례인지도 알고 싶어.",
+    "graph": {
+      "numbers": {
+        "turn": 3
+      },
+      "state": [
+        "counter",
+        "opponent"
+      ],
+      "condition": [
+        "victory",
+        "leadTwo"
+      ],
+      "calculation": [
+        "turn",
+        "gap",
+        "winner"
+      ],
+      "action": [
+        "increase",
+        "scoreOther"
+      ]
+    },
+    "source": "app 점수판\nnum 시작값 = 0\nnum 목표 = 11\nnum 증감폭 = 1\nnum 교대간격 = 3\nlet _간격유효 = 교대간격>0&&교대간격==floor(교대간격)\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _나 = len(_값)?_값[1]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = round(_가+_나,8)\nlet _차 = round(abs(_가-_나),8)\nlet _선두 = _가==_나?\"동점\":_가>_나?\"가\":\"나\"\nlet _종료 = 목표>0&&max(_가,_나)>=목표&&_차>=2\nlet _명단 = [\"가\",\"나\"]\nlet _듀스 = 목표>0&&min(_가,_나)>=목표-1\nlet _기준 = 2*(목표-1)\nlet _순번 = _간격유효?_듀스?floor(_기준/교대간격)+floor(_합-_기준):floor(_합/교대간격):0\nlet _가능 = (목표>0)&&(_간격유효)&&(_증감폭>=0.00000001)&&!_종료\nbutton 가 득점 if _가능 => _값 = [round(_가+_증감폭,8),_나,_증감폭,_시작]\nbutton 나 득점 if _가능 => _값 = [_가,round(_나+_증감폭,8),_증감폭,_시작]\nalert !(목표>0) => \"목표는 0보다 커야 합니다.\"\nalert !(_간격유효) => \"간격과 단계 길이는 1 이상의 정수로 입력하세요.\"\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nalert _종료 => _선두+\" 승리\"\nalert _듀스&&!_종료 => \"듀스 이후에는 1점마다 교대합니다.\"\nshow 가 점수 = _가\nshow 나 점수 = _나\nshow 점수 차이 = _차\nshow 승자 = _종료?_선두:\"미정\"\nshow 현재 선두 = _선두\nshow 현재 차례 = !_종료&&_간격유효&&len(_명단)>0?_명단[_순번%len(_명단)]:\"—\"",
+    "confidence": 0.998415760594152,
+    "family": "counter"
+  },
+  {
+    "id": "H09",
+    "text": "동네 바자회에서 비누를 몇 개씩 들여오고 팔았는지 순서대로 남기고 싶어. 실수로 남은 수량보다 많이 팔았다고 적어도 재고가 마이너스가 되지 않았으면 해.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "rows",
+        "value",
+        "units"
+      ],
+      "condition": [],
+      "calculation": [
+        "product"
+      ],
+      "action": [
+        "append"
+      ]
+    },
+    "source": "app 값 · 수량 기록\nnum 값 = 0\nnum 수량 = 1\nstate _rows = slice([\"값\",\"수량\"],0,0)\nlet _values = map(_rows,it[0]*it[1])\nbutton 추가 if len(_rows)<256 => _rows = append(_rows,[값,수량])\nlet _history = range(len(_rows))\nlet _display = map(_rows,it+[_values[i]])\nlet _ids = range(len(_rows))\nlet _selected = map(_ids,_values[it])\ntable 선택한 기록 = [\"값\",\"수량\",\"계산값\"],map(_ids,_display[it])\nlist 입력 기록 · 누르면 삭제 = map(_history,_display[it]) => _rows = remove(_rows,_history[i])",
+    "confidence": 0.9225589729559598,
+    "family": "rows"
+  },
+  {
+    "id": "H10",
+    "text": "줄넘기를 40초 하고 20초 쉬는 식으로 번갈아 반복하고 싶어. 쉬는 시간까지 합쳐서 목표인 5분의 몇 퍼센트를 채웠는지도 운동 중에 알고 싶어.",
+    "graph": {
+      "numbers": {
+        "goal": 5
+      },
+      "state": [
+        "counter"
+      ],
+      "condition": [],
+      "calculation": [
+        "progress"
+      ],
+      "action": [
+        "increase"
+      ]
+    },
+    "source": "app 목표 달성\nnum 시작값 = 0\nnum 목표 = 5\nnum 증감폭 = 1\nstate _값 = []\nlet _가 = len(_값)?_값[0]:시작값\nlet _시작 = len(_값)?_값[-1]:시작값\nlet _증감폭 = len(_값)?_값[-2]:증감폭\nlet _합 = _가\nlet _가능 = (목표>0)&&(_증감폭>=0.00000001)\nbutton 추가 if _가능 => _값 = [round(_가+_증감폭,8),_증감폭,_시작]\nalert !(목표>0) => \"목표는 0보다 커야 합니다.\"\nalert _시작!=시작값||_증감폭!=증감폭 => \"시작 후에는 설정이 고정됩니다. 초기화 후 다시 입력하세요.\"\nalert !(_증감폭>=0.00000001) => \"증감폭은 0보다 커야 합니다.\"\nshow 현재 값 = _가\nmeter 진행률 = 목표>0?_가/목표:0",
+    "confidence": 0.9993708364664098,
+    "family": "counter"
+  },
+  {
+    "id": "H11",
+    "text": "친구들이랑 같이 먹은 저녁값에 할인 쿠폰을 쓰면 각자 얼마씩 내면 될까? 전체 식사비에서 쿠폰에 적힌 비율만큼 먼저 깎고 똑같이 나누고 싶어.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "formula",
+        "price",
+        "rate"
+      ],
+      "condition": [],
+      "calculation": [
+        "discount"
+      ],
+      "action": [
+        "recalculate"
+      ]
+    },
+    "source": "app 금액 계산\nnum 가격 = 1000\nnum 할인율 = 10\nlet _adjusted = round(가격*(1-할인율/100),8)\nlet _ok = (가격>=0)&&(할인율>=0&&할인율<=100)\nalert !_ok => \"가격, 수량, 비율과 인원을 확인하세요.\"\nshow 계산 금액 = _ok?_adjusted:\"—\"",
+    "confidence": 0.9920276349209385,
+    "family": "formula"
+  },
+  {
+    "id": "H12",
+    "text": "동아리 예산으로 같은 공연 표를 최대 몇 장까지 살 수 있는지 알고 싶어. 표 한 장마다 정가의 일정 비율이 예매 수수료로 붙어서 그 비용까지 포함해야 해.",
+    "graph": {
+      "numbers": {},
+      "state": [
+        "formula",
+        "price",
+        "rate"
+      ],
+      "condition": [],
+      "calculation": [
+        "markup"
+      ],
+      "action": [
+        "recalculate"
+      ]
+    },
+    "source": "app 금액 계산\nnum 가격 = 1000\nnum 가산율 = 10\nlet _adjusted = round(가격*(1+가산율/100),8)\nlet _ok = (가격>=0)&&(가산율>=0)\nalert !_ok => \"가격, 수량, 비율과 인원을 확인하세요.\"\nshow 계산 금액 = _ok?_adjusted:\"—\"",
+    "confidence": 0.9841808888119749,
+    "family": "formula"
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "browser": "156.0.8078.79",
+  "goals": 24,
+  "bytes": [
+    3693310,
+    4086057,
+    4086703
+  ],
+  "measures": [
+    {
+      "arm": "baseline",
+      "n": 48,
+      "load": {
+        "median": 399.464,
+        "p95": 781.76
+      },
+      "sync": {
+        "median": 49.1,
+        "p95": 125.5
+      },
+      "ms": {
+        "median": 65.2,
+        "p95": 141.9
+      },
+      "declinedFirst": [],
+      "pointerFirst": [],
+      "graphFirst": [],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    },
+    {
+      "arm": "pointer",
+      "n": 48,
+      "load": {
+        "median": 468.819,
+        "p95": 744.894
+      },
+      "sync": {
+        "median": 55.45,
+        "p95": 190.1
+      },
+      "ms": {
+        "median": 68.4,
+        "p95": 203.5
+      },
+      "declinedFirst": [],
+      "pointerFirst": [],
+      "graphFirst": [],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    },
+    {
+      "arm": "graph",
+      "n": 48,
+      "load": {
+        "median": 443.173,
+        "p95": 660.135
+      },
+      "sync": {
+        "median": 20.1,
+        "p95": 51.4
+      },
+      "ms": {
+        "median": 34.65,
+        "p95": 73.8
+      },
+      "declinedFirst": [],
+      "pointerFirst": [],
+      "graphFirst": [
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "B01",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "errors": [],
+      "overflowDesktop": 0,
+      "overflowMobile": 0
+    }
+  ],
+  "deltas": [
+    {
+      "reference": "baseline",
+      "compared": "pointer",
+      "medianMs": 3.2,
+      "p95Ms": 61.6,
+      "medianPairedMs": 14.8
+    },
+    {
+      "reference": "baseline",
+      "compared": "graph",
+      "medianMs": -30.55,
+      "p95Ms": -68.1,
+      "medianPairedMs": -24.75
+    },
+    {
+      "reference": "pointer",
+      "compared": "graph",
+      "medianMs": -33.75,
+      "p95Ms": -129.7,
+      "medianPairedMs": -32.45
+    }
+  ],
+  "changedOnRepeat": []
+}

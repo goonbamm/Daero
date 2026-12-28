@@ -1,0 +1,1818 @@
+{
+  "summary": [
+    {
+      "arm": "baseline",
+      "total": 12,
+      "passed": [
+        "H09"
+      ],
+      "novelGraphPasses": []
+    },
+    {
+      "arm": "pointer",
+      "total": 12,
+      "passed": [
+        "H09"
+      ],
+      "novelGraphPasses": []
+    },
+    {
+      "arm": "graph",
+      "total": 12,
+      "passed": [
+        "H01",
+        "H02",
+        "H04"
+      ],
+      "novelGraphPasses": [
+        "H01",
+        "H02",
+        "H04"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "H01",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "추가 unexpectedly allowed",
+        "Duplicate item or lost history"
+      ],
+      "trace": [
+        {
+          "items": [
+            [
+              "양말"
+            ],
+            [
+              "충전기"
+            ],
+            [
+              "양말"
+            ]
+          ],
+          "pending": [
+            [
+              "양말"
+            ],
+            [
+              "충전기"
+            ],
+            [
+              "양말"
+            ]
+          ],
+          "status": null
+        },
+        {
+          "items": [
+            [
+              "충전기"
+            ],
+            [
+              "양말"
+            ],
+            [
+              "양말"
+            ]
+          ],
+          "pending": [
+            [
+              "충전기"
+            ],
+            [
+              "양말"
+            ]
+          ],
+          "status": null
+        },
+        {
+          "items": [
+            [
+              "양말"
+            ],
+            [
+              "충전기"
+            ],
+            [
+              "양말"
+            ]
+          ],
+          "pending": [
+            [
+              "양말"
+            ],
+            [
+              "충전기"
+            ],
+            [
+              "양말"
+            ]
+          ],
+          "status": null
+        }
+      ]
+    },
+    {
+      "id": "H01",
+      "arm": "pointer",
+      "route": "Transformer · 결과 확인",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Pending list does not follow completion",
+        "No completion control or pending list"
+      ],
+      "trace": [
+        {
+          "items": [
+            [
+              "양말"
+            ],
+            [
+              "충전기"
+            ]
+          ],
+          "pending": null,
+          "status": null
+        }
+      ]
+    },
+    {
+      "id": "H01",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "pass": true,
+      "graph": true,
+      "novel": true,
+      "reasons": [],
+      "trace": [
+        {
+          "items": [
+            [
+              "양말"
+            ],
+            [
+              "충전기"
+            ]
+          ],
+          "pending": [
+            [
+              "양말"
+            ],
+            [
+              "충전기"
+            ]
+          ],
+          "status": [
+            [
+              "○",
+              "양말"
+            ],
+            [
+              "○",
+              "충전기"
+            ]
+          ]
+        },
+        {
+          "items": [
+            [
+              "양말"
+            ],
+            [
+              "충전기"
+            ]
+          ],
+          "pending": [
+            [
+              "충전기"
+            ]
+          ],
+          "status": [
+            [
+              "✓",
+              "양말"
+            ],
+            [
+              "○",
+              "충전기"
+            ]
+          ]
+        },
+        {
+          "items": [
+            [
+              "양말"
+            ],
+            [
+              "충전기"
+            ]
+          ],
+          "pending": [
+            [
+              "양말"
+            ],
+            [
+              "충전기"
+            ]
+          ],
+          "status": [
+            [
+              "○",
+              "양말"
+            ],
+            [
+              "○",
+              "충전기"
+            ]
+          ]
+        },
+        {
+          "items": [
+            [
+              "양말"
+            ],
+            [
+              "충전기"
+            ]
+          ],
+          "pending": [
+            [
+              "양말"
+            ]
+          ],
+          "status": [
+            [
+              "○",
+              "양말"
+            ],
+            [
+              "✓",
+              "충전기"
+            ]
+          ]
+        },
+        {
+          "items": [
+            [
+              "양말"
+            ],
+            [
+              "충전기"
+            ]
+          ],
+          "pending": [],
+          "status": [
+            [
+              "✓",
+              "양말"
+            ],
+            [
+              "✓",
+              "충전기"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "arm": "pointer",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Wrong remaining count",
+        "Invalid or repeated draw",
+        "추첨 unexpectedly allowed",
+        "Empty pool changed"
+      ],
+      "trace": [
+        {
+          "sample": 0,
+          "winner": [
+            "민지"
+          ],
+          "remaining": 3
+        },
+        {
+          "sample": 0,
+          "winner": [
+            "민지"
+          ],
+          "remaining": 3
+        },
+        {
+          "sample": 0,
+          "winner": [
+            "민지"
+          ],
+          "remaining": 3
+        },
+        {
+          "sample": 0.999,
+          "winner": [
+            "수현"
+          ],
+          "remaining": 3
+        },
+        {
+          "sample": 0.999,
+          "winner": [
+            "수현"
+          ],
+          "remaining": 3
+        },
+        {
+          "sample": 0.999,
+          "winner": [
+            "수현"
+          ],
+          "remaining": 3
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "pass": true,
+      "graph": true,
+      "novel": true,
+      "reasons": [],
+      "trace": [
+        {
+          "sample": 0,
+          "winner": [
+            "민지"
+          ],
+          "remaining": 2
+        },
+        {
+          "sample": 0,
+          "winner": [
+            "지호"
+          ],
+          "remaining": 1
+        },
+        {
+          "sample": 0,
+          "winner": [
+            "수현"
+          ],
+          "remaining": 0
+        },
+        {
+          "sample": 0.999,
+          "winner": [
+            "수현"
+          ],
+          "remaining": 2
+        },
+        {
+          "sample": 0.999,
+          "winner": [
+            "지호"
+          ],
+          "remaining": 1
+        },
+        {
+          "sample": 0.999,
+          "winner": [
+            "민지"
+          ],
+          "remaining": 0
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Wrong remaining count",
+        "Invalid or repeated draw",
+        "추첨 unexpectedly allowed",
+        "Empty pool changed"
+      ],
+      "trace": [
+        {
+          "sample": 0,
+          "winner": [
+            "민지"
+          ],
+          "remaining": 3
+        },
+        {
+          "sample": 0,
+          "winner": [
+            "민지"
+          ],
+          "remaining": 3
+        },
+        {
+          "sample": 0,
+          "winner": [
+            "민지"
+          ],
+          "remaining": 3
+        },
+        {
+          "sample": 0.999,
+          "winner": [
+            "수현"
+          ],
+          "remaining": 3
+        },
+        {
+          "sample": 0.999,
+          "winner": [
+            "수현"
+          ],
+          "remaining": 3
+        },
+        {
+          "sample": 0.999,
+          "winner": [
+            "수현"
+          ],
+          "remaining": 3
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "pass": false,
+      "graph": true,
+      "novel": false,
+      "reasons": [
+        "Group sums do not cap each entry at 30"
+      ],
+      "trace": [
+        [
+          [
+            "걷기",
+            65
+          ],
+          [
+            "수영",
+            35
+          ]
+        ],
+        [
+          [
+            "걷기",
+            65
+          ],
+          [
+            "수영",
+            47
+          ]
+        ],
+        [
+          [
+            "걷기",
+            65
+          ],
+          [
+            "수영",
+            77
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "H03",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Group sums do not cap each entry at 30"
+      ],
+      "trace": [
+        [
+          [
+            "걷기",
+            65
+          ],
+          [
+            "수영",
+            35
+          ]
+        ],
+        [
+          [
+            "걷기",
+            65
+          ],
+          [
+            "수영",
+            47
+          ]
+        ],
+        [
+          [
+            "수영",
+            77
+          ],
+          [
+            "걷기",
+            65
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "H03",
+      "arm": "pointer",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Group sums do not cap each entry at 30"
+      ],
+      "trace": [
+        [
+          [
+            "걷기",
+            65
+          ],
+          [
+            "수영",
+            35
+          ]
+        ],
+        [
+          [
+            "걷기",
+            65
+          ],
+          [
+            "수영",
+            47
+          ]
+        ],
+        [
+          [
+            "수영",
+            77
+          ],
+          [
+            "걷기",
+            65
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "H04",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Maximum quantity only, no basket or remaining budget"
+      ],
+      "trace": [
+        {
+          "개당_가격": 1500,
+          "maximum": 13
+        },
+        {
+          "개당_가격": 2500,
+          "maximum": 8
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "arm": "pointer",
+      "route": "Transformer · 결과 확인",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Counts entries by item, no quantity or budget input"
+      ],
+      "trace": [
+        {
+          "items": [
+            [
+              "사과",
+              1500
+            ]
+          ],
+          "groups": [
+            [
+              "사과",
+              1
+            ]
+          ]
+        },
+        {
+          "items": [
+            [
+              "사과",
+              1500
+            ],
+            [
+              "우유",
+              2500
+            ]
+          ],
+          "groups": [
+            [
+              "사과",
+              1
+            ],
+            [
+              "우유",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "pass": true,
+      "graph": true,
+      "novel": true,
+      "reasons": [],
+      "trace": [
+        {
+          "items": [
+            [
+              1500,
+              "사과",
+              4,
+              6000
+            ]
+          ],
+          "balance": 14000
+        },
+        {
+          "items": [
+            [
+              1500,
+              "사과",
+              4,
+              6000
+            ],
+            [
+              2500,
+              "우유",
+              2,
+              5000
+            ]
+          ],
+          "balance": 9000
+        },
+        {
+          "items": [
+            [
+              1500,
+              "사과",
+              4,
+              6000
+            ],
+            [
+              2500,
+              "우유",
+              2,
+              5000
+            ],
+            [
+              3000,
+              "쌀",
+              3,
+              9000
+            ]
+          ],
+          "balance": 0
+        },
+        {
+          "budget": 21000,
+          "balance": 1000
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "arm": "pointer",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Unfiltered mean only, no threshold input"
+      ],
+      "trace": [
+        {
+          "value": 40,
+          "mean": 40
+        },
+        {
+          "value": 50,
+          "mean": 45
+        },
+        {
+          "value": 60,
+          "mean": 50
+        },
+        {
+          "value": 70,
+          "mean": 55
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "arm": "graph",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Unfiltered mean only, no threshold input"
+      ],
+      "trace": [
+        {
+          "value": 40,
+          "mean": 40
+        },
+        {
+          "value": 50,
+          "mean": 45
+        },
+        {
+          "value": 60,
+          "mean": 50
+        },
+        {
+          "value": 70,
+          "mean": 55
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Unfiltered mean only, no threshold input"
+      ],
+      "trace": [
+        {
+          "value": 40,
+          "mean": 40
+        },
+        {
+          "value": 50,
+          "mean": 45
+        },
+        {
+          "value": 60,
+          "mean": 50
+        },
+        {
+          "value": 70,
+          "mean": 55
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "pass": false,
+      "graph": true,
+      "novel": true,
+      "reasons": [
+        "Missing or wrong completed counts by room"
+      ],
+      "trace": [
+        {
+          "groups": [
+            [
+              "안방",
+              2
+            ],
+            [
+              "거실",
+              1
+            ]
+          ],
+          "headers": [
+            "분류",
+            "개수"
+          ],
+          "tasks": [
+            [
+              "✓",
+              "창틀 닦기",
+              0,
+              "안방"
+            ],
+            [
+              "○",
+              "바닥 쓸기",
+              0,
+              "안방"
+            ],
+            [
+              "○",
+              "먼지 털기",
+              0,
+              "거실"
+            ]
+          ]
+        },
+        {
+          "groups": [
+            [
+              "안방",
+              2
+            ],
+            [
+              "거실",
+              1
+            ]
+          ],
+          "headers": [
+            "분류",
+            "개수"
+          ],
+          "tasks": [
+            [
+              "✓",
+              "창틀 닦기",
+              0,
+              "안방"
+            ],
+            [
+              "○",
+              "바닥 쓸기",
+              0,
+              "안방"
+            ],
+            [
+              "✓",
+              "먼지 털기",
+              0,
+              "거실"
+            ]
+          ]
+        },
+        {
+          "groups": [
+            [
+              "안방",
+              2
+            ],
+            [
+              "거실",
+              1
+            ]
+          ],
+          "headers": [
+            "분류",
+            "개수"
+          ],
+          "tasks": [
+            [
+              "○",
+              "창틀 닦기",
+              0,
+              "안방"
+            ],
+            [
+              "○",
+              "바닥 쓸기",
+              0,
+              "안방"
+            ],
+            [
+              "✓",
+              "먼지 털기",
+              0,
+              "거실"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "No room input or task completion control"
+      ],
+      "trace": []
+    },
+    {
+      "id": "H06",
+      "arm": "pointer",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "No room input or task completion control"
+      ],
+      "trace": []
+    },
+    {
+      "id": "H07",
+      "arm": "baseline",
+      "route": "추정한 계산식 · 확인 필요",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Static formula, no counter or periodic notification"
+      ],
+      "trace": []
+    },
+    {
+      "id": "H07",
+      "arm": "pointer",
+      "route": "추정한 계산식 · 확인 필요",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Static formula, no counter or periodic notification"
+      ],
+      "trace": []
+    },
+    {
+      "id": "H07",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "pass": false,
+      "graph": true,
+      "novel": false,
+      "reasons": [
+        "No reliable notification every ten reps"
+      ],
+      "trace": [
+        {
+          "initialGoal": 100
+        },
+        {
+          "count": 9,
+          "remaining": 41,
+          "alerts": []
+        },
+        {
+          "count": 10,
+          "remaining": 40,
+          "alerts": []
+        },
+        {
+          "count": 19,
+          "remaining": 31,
+          "alerts": []
+        },
+        {
+          "count": 20,
+          "remaining": 30,
+          "alerts": []
+        },
+        {
+          "count": 29,
+          "remaining": 21,
+          "alerts": []
+        },
+        {
+          "count": 30,
+          "remaining": 20,
+          "alerts": []
+        },
+        {
+          "count": 39,
+          "remaining": 11,
+          "alerts": []
+        },
+        {
+          "count": 40,
+          "remaining": 10,
+          "alerts": []
+        },
+        {
+          "count": 49,
+          "remaining": 1,
+          "alerts": []
+        },
+        {
+          "count": 50,
+          "remaining": 0,
+          "alerts": []
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "arm": "pointer",
+      "route": "",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Request declined"
+      ],
+      "trace": []
+    },
+    {
+      "id": "H08",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "pass": false,
+      "graph": true,
+      "novel": true,
+      "reasons": [
+        "At 11–11 expected server 나, got 가"
+      ],
+      "trace": [
+        {
+          "label": "stated",
+          "pass": true,
+          "points": [
+            {
+              "scores": [
+                0,
+                0
+              ],
+              "turn": "가",
+              "winner": "미정",
+              "alerts": []
+            },
+            {
+              "scores": [
+                2,
+                0
+              ],
+              "turn": "가",
+              "winner": "미정",
+              "alerts": []
+            },
+            {
+              "scores": [
+                2,
+                1
+              ],
+              "turn": "나",
+              "winner": "미정",
+              "alerts": []
+            },
+            {
+              "scores": [
+                4,
+                2
+              ],
+              "turn": "가",
+              "winner": "미정",
+              "alerts": []
+            },
+            {
+              "scores": [
+                10,
+                10
+              ],
+              "turn": "가",
+              "winner": "미정",
+              "alerts": [
+                "듀스 이후에는 1점마다 교대합니다."
+              ]
+            },
+            {
+              "scores": [
+                11,
+                10
+              ],
+              "turn": "나",
+              "winner": "미정",
+              "alerts": [
+                "듀스 이후에는 1점마다 교대합니다."
+              ]
+            },
+            {
+              "scores": [
+                12,
+                10
+              ],
+              "turn": "—",
+              "winner": "가",
+              "alerts": [
+                "가 승리"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "continued past deuce",
+          "pass": false,
+          "points": [
+            {
+              "scores": [
+                0,
+                0
+              ],
+              "turn": "가",
+              "winner": "미정",
+              "alerts": []
+            },
+            {
+              "scores": [
+                2,
+                0
+              ],
+              "turn": "가",
+              "winner": "미정",
+              "alerts": []
+            },
+            {
+              "scores": [
+                2,
+                1
+              ],
+              "turn": "나",
+              "winner": "미정",
+              "alerts": []
+            },
+            {
+              "scores": [
+                4,
+                2
+              ],
+              "turn": "가",
+              "winner": "미정",
+              "alerts": []
+            },
+            {
+              "scores": [
+                10,
+                10
+              ],
+              "turn": "가",
+              "winner": "미정",
+              "alerts": [
+                "듀스 이후에는 1점마다 교대합니다."
+              ]
+            },
+            {
+              "scores": [
+                11,
+                10
+              ],
+              "turn": "나",
+              "winner": "미정",
+              "alerts": [
+                "듀스 이후에는 1점마다 교대합니다."
+              ]
+            },
+            {
+              "scores": [
+                11,
+                11
+              ],
+              "turn": "가",
+              "winner": "미정",
+              "alerts": [
+                "듀스 이후에는 1점마다 교대합니다."
+              ]
+            },
+            {
+              "scores": [
+                11,
+                12
+              ],
+              "turn": "나",
+              "winner": "미정",
+              "alerts": [
+                "듀스 이후에는 1점마다 교대합니다."
+              ]
+            },
+            {
+              "scores": [
+                11,
+                13
+              ],
+              "turn": "—",
+              "winner": "나",
+              "alerts": [
+                "나 승리"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "other side wins at 11",
+          "pass": true,
+          "points": [
+            {
+              "scores": [
+                0,
+                0
+              ],
+              "turn": "가",
+              "winner": "미정",
+              "alerts": []
+            },
+            {
+              "scores": [
+                0,
+                2
+              ],
+              "turn": "가",
+              "winner": "미정",
+              "alerts": []
+            },
+            {
+              "scores": [
+                0,
+                3
+              ],
+              "turn": "나",
+              "winner": "미정",
+              "alerts": []
+            },
+            {
+              "scores": [
+                0,
+                6
+              ],
+              "turn": "가",
+              "winner": "미정",
+              "alerts": []
+            },
+            {
+              "scores": [
+                0,
+                11
+              ],
+              "turn": "—",
+              "winner": "나",
+              "alerts": [
+                "나 승리"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "arm": "baseline",
+      "route": "",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Request declined"
+      ],
+      "trace": []
+    },
+    {
+      "id": "H09",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "pass": false,
+      "graph": true,
+      "novel": false,
+      "reasons": [
+        "No stock-in, sale guard or stock balance"
+      ],
+      "trace": []
+    },
+    {
+      "id": "H09",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "pass": true,
+      "graph": false,
+      "novel": false,
+      "reasons": [],
+      "trace": [
+        {
+          "action": "입고",
+          "amount": 8,
+          "inventory": [
+            [
+              "비누",
+              8
+            ]
+          ],
+          "log": [
+            [
+              "비누",
+              8
+            ]
+          ]
+        },
+        {
+          "action": "사용",
+          "amount": 5,
+          "inventory": [
+            [
+              "비누",
+              3
+            ]
+          ],
+          "log": [
+            [
+              "비누",
+              8
+            ],
+            [
+              "비누",
+              -5
+            ]
+          ]
+        },
+        {
+          "action": "사용",
+          "amount": 4,
+          "inventory": [
+            [
+              "비누",
+              3
+            ]
+          ],
+          "log": [
+            [
+              "비누",
+              8
+            ],
+            [
+              "비누",
+              -5
+            ]
+          ]
+        },
+        {
+          "action": "입고",
+          "amount": 2,
+          "inventory": [
+            [
+              "비누",
+              5
+            ]
+          ],
+          "log": [
+            [
+              "비누",
+              8
+            ],
+            [
+              "비누",
+              -5
+            ],
+            [
+              "비누",
+              2
+            ]
+          ]
+        },
+        {
+          "action": "사용",
+          "amount": 5,
+          "inventory": [
+            [
+              "비누",
+              0
+            ]
+          ],
+          "log": [
+            [
+              "비누",
+              8
+            ],
+            [
+              "비누",
+              -5
+            ],
+            [
+              "비누",
+              2
+            ],
+            [
+              "비누",
+              -5
+            ]
+          ]
+        },
+        {
+          "action": "사용",
+          "amount": 1,
+          "inventory": [
+            [
+              "비누",
+              0
+            ]
+          ],
+          "log": [
+            [
+              "비누",
+              8
+            ],
+            [
+              "비누",
+              -5
+            ],
+            [
+              "비누",
+              2
+            ],
+            [
+              "비누",
+              -5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "arm": "pointer",
+      "route": "목적에서 설계",
+      "pass": true,
+      "graph": false,
+      "novel": false,
+      "reasons": [],
+      "trace": [
+        {
+          "action": "입고",
+          "amount": 8,
+          "inventory": [
+            [
+              "비누",
+              8
+            ]
+          ],
+          "log": [
+            [
+              "비누",
+              8
+            ]
+          ]
+        },
+        {
+          "action": "사용",
+          "amount": 5,
+          "inventory": [
+            [
+              "비누",
+              3
+            ]
+          ],
+          "log": [
+            [
+              "비누",
+              8
+            ],
+            [
+              "비누",
+              -5
+            ]
+          ]
+        },
+        {
+          "action": "사용",
+          "amount": 4,
+          "inventory": [
+            [
+              "비누",
+              3
+            ]
+          ],
+          "log": [
+            [
+              "비누",
+              8
+            ],
+            [
+              "비누",
+              -5
+            ]
+          ]
+        },
+        {
+          "action": "입고",
+          "amount": 2,
+          "inventory": [
+            [
+              "비누",
+              5
+            ]
+          ],
+          "log": [
+            [
+              "비누",
+              8
+            ],
+            [
+              "비누",
+              -5
+            ],
+            [
+              "비누",
+              2
+            ]
+          ]
+        },
+        {
+          "action": "사용",
+          "amount": 5,
+          "inventory": [
+            [
+              "비누",
+              0
+            ]
+          ],
+          "log": [
+            [
+              "비누",
+              8
+            ],
+            [
+              "비누",
+              -5
+            ],
+            [
+              "비누",
+              2
+            ],
+            [
+              "비누",
+              -5
+            ]
+          ]
+        },
+        {
+          "action": "사용",
+          "amount": 1,
+          "inventory": [
+            [
+              "비누",
+              0
+            ]
+          ],
+          "log": [
+            [
+              "비누",
+              8
+            ],
+            [
+              "비누",
+              -5
+            ],
+            [
+              "비누",
+              2
+            ],
+            [
+              "비누",
+              -5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "arm": "baseline",
+      "route": "",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Manual timer has no automatic cycling, five-minute target or percentage display"
+      ],
+      "trace": [
+        [
+          {
+            "type": "timer",
+            "seconds": 40,
+            "rest": 20
+          }
+        ]
+      ]
+    },
+    {
+      "id": "H10",
+      "arm": "pointer",
+      "route": "",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Manual timer has no automatic cycling, five-minute target or percentage display"
+      ],
+      "trace": [
+        [
+          {
+            "type": "timer",
+            "seconds": 40,
+            "rest": 20
+          }
+        ]
+      ]
+    },
+    {
+      "id": "H10",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "pass": false,
+      "graph": true,
+      "novel": false,
+      "reasons": [
+        "Missing or wrong phase",
+        "Wrong five-minute progress"
+      ],
+      "trace": [
+        {
+          "seconds": 39,
+          "phase": null,
+          "progress": 7.8
+        },
+        {
+          "seconds": 40,
+          "phase": null,
+          "progress": 8
+        },
+        {
+          "seconds": 59,
+          "phase": null,
+          "progress": 11.8
+        },
+        {
+          "seconds": 60,
+          "phase": null,
+          "progress": 12
+        },
+        {
+          "seconds": 99,
+          "phase": null,
+          "progress": 19.8
+        },
+        {
+          "seconds": 100,
+          "phase": null,
+          "progress": 20
+        },
+        {
+          "seconds": 119,
+          "phase": null,
+          "progress": 23.8
+        },
+        {
+          "seconds": 120,
+          "phase": null,
+          "progress": 24
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "arm": "pointer",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Fixed deduction only, no discount rate"
+      ],
+      "trace": [
+        {
+          "할인액_원": 25,
+          "share": 15991.66666667
+        },
+        {
+          "할인액_원": 10,
+          "share": 15996.66666667
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "pass": false,
+      "graph": true,
+      "novel": false,
+      "reasons": [
+        "Missing input 인원",
+        "Missing or wrong 한 사람당"
+      ],
+      "trace": [
+        {
+          "rate": 25,
+          "amount": 36000,
+          "result": null
+        },
+        {
+          "rate": 10,
+          "amount": 43200,
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Fixed deduction only, no discount rate"
+      ],
+      "trace": [
+        {
+          "할인액_원": 25,
+          "share": 15991.66666667
+        },
+        {
+          "할인액_원": 10,
+          "share": 15996.66666667
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "arm": "graph",
+      "route": "Graph Transformer · 결과 확인",
+      "pass": false,
+      "graph": true,
+      "novel": false,
+      "reasons": [
+        "Missing input 예산",
+        "Missing or wrong 최대 수량"
+      ],
+      "trace": [
+        {
+          "rate": 10,
+          "amount": 22000,
+          "result": null
+        },
+        {
+          "rate": 5,
+          "amount": 21000,
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "arm": "baseline",
+      "route": "목적에서 설계",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Votes or scores only, no ticket price or budget"
+      ],
+      "trace": []
+    },
+    {
+      "id": "H12",
+      "arm": "pointer",
+      "route": "Transformer · 결과 확인",
+      "pass": false,
+      "graph": false,
+      "novel": false,
+      "reasons": [
+        "Votes or scores only, no ticket price or budget"
+      ],
+      "trace": []
+    }
+  ]
+}

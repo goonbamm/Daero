@@ -1,6 +1,6 @@
 # Daero
 
-[Pointer Transformer · three-way comparison and offline demo](research/transformer/README.md) · [Previous GRU study](research/tiny/README.md)
+[Goal decomposition Transformer · open and withheld tests, code and offline demo](research/decomposition/README.md#english) · [Previous Transformer](research/transformer/README.md) · [GRU](research/tiny/README.md)
 
 **Describe a goal by voice or text. Daero builds a small, interactive app in your browser as the words come in.**
 

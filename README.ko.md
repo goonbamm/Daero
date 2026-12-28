@@ -1,6 +1,6 @@
 # Daero
 
-[Transformer 직접 학습 · 세 버전 비교와 오프라인 데모](research/transformer/README.md#한국어) · [이전 GRU 실험](research/tiny/README.md#한국어)
+[목적 분해 Transformer · 복합 자유 요청과 미학습 조합 검증, 오프라인 데모](research/decomposition/README.md) · [이전 Transformer](research/transformer/README.md#한국어) · [GRU](research/tiny/README.md#한국어)
 
 **하고 싶은 일을 말하거나 쓰면, 브라우저에서 바로 조작할 수 있는 작은 앱이 만들어집니다.**
 
