@@ -1,0 +1,49 @@
+{
+  "files": {
+    "train.jsonl.gz": {
+      "actions": {
+        "append": 15846,
+        "calculate": 38694,
+        "increase": 25667,
+        "insert": 213793,
+        "reject": 3000,
+        "toggle": 3000
+      },
+      "bytes": 23786340,
+      "op_scope_multisets": 5209,
+      "rows": 300000,
+      "sha256": "c15aa188757c66ee509e60190a368764740af83626a585ad4069cf348733efe2",
+      "sources": {
+        "flow": 123859,
+        "goals": 139984,
+        "wiring": 36157
+      }
+    },
+    "valid.jsonl.gz": {
+      "actions": {
+        "append": 428,
+        "calculate": 144,
+        "increase": 64,
+        "insert": 3396,
+        "toggle": 64
+      },
+      "bytes": 313337,
+      "op_scope_multisets": 290,
+      "rows": 4096,
+      "sha256": "c3d784246f8601ebc9a614eef59118e447064ba23bad463b5f7179275cc83af4",
+      "sources": {
+        "flow": 1002,
+        "goals": 2570,
+        "wiring": 524
+      }
+    }
+  },
+  "normalized_unique": 304096,
+  "reserved_prompts": 136,
+  "seed": 17311,
+  "skipped": {
+    "cap": 36009,
+    "duplicate": 6762,
+    "filled": 17754
+  }
+}

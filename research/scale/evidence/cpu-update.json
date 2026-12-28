@@ -1,0 +1,25 @@
+{
+  "mode": "smoke",
+  "device": "cpu",
+  "gpu": null,
+  "size": "228k",
+  "parameters": 228428,
+  "seed": 403,
+  "torch": "2.8.0+cpu",
+  "cuda": null,
+  "steps": 1,
+  "batch_size": 32,
+  "rows": 32,
+  "files": {},
+  "validation": null,
+  "first_update": {
+    "loss": 6.945628643035889,
+    "gradient_norm": 2.000645637512207,
+    "max_abs_delta": 0.003005295991897583
+  },
+  "train_seconds": 0.15466917099547572,
+  "rows_seen": 32,
+  "mean_loss": 6.945628643035889,
+  "peak_cuda_bytes": 0,
+  "elapsed_seconds": 1.587915862997761
+}
