@@ -4,6 +4,34 @@ Daero was previously called Genlet. Existing projects keep the `realtime-genapp`
 
 ES modules, no runtime dependencies. The root entry point is headless. The optional browser entry needs a DOM. TypeScript declarations ship with both. With a checkout use relative paths to `public/index.js`, `public/browser.js` and `public/widgets.css`. Install the v0.7 development SDK with `npm install "github:goonbamm/realtime-genapp#feat/daero-0.7"`. To pin a build, replace the branch after `#` with its full Git commit ID.
 
+## Optional Korean word problems
+
+The main demo enables this planner locally. In a library project, use the extra import to add it to a session or a browser mount. It accepts the same optional Markdown catalog as `createPlanner()`. The standard entry point keeps its original planning behavior. Loading the extra module includes the 58,392-byte learned model.
+
+```js
+import { createMachine, createSession } from 'realtime-genapp'
+import { createQuantityPlanner, designQuantities } from 'realtime-genapp/quantities'
+
+const planner = createQuantityPlanner()
+const session = createSession(planner)
+const text = '공방에서 컵을 8개씩 넣어 6상자 포장했어요. 그중 5개가 깨졌다면 온전한 컵은 몇 개일까요?'
+const result = session.begin().commit(text)
+if (result.design?.isolated) {
+  const machine = createMachine(result.design.source)
+  const answer = () => machine.view.find(part => part.kind === 'show').value
+  console.log(answer()) // 43
+  machine.set('B_상자', 7)
+  console.log(answer()) // 51
+}
+
+// Direct inference skips the catalog. It can decline unsupported requests.
+const proposal = designQuantities(text)
+```
+
+For a rendered app, use `mount(surface, createQuantityPlanner())` from `realtime-genapp/browser`. Fields A–F correspond to the spoken quantities in order. Choosing another formula preserves their current values. `GoalDesign.isolated` asks the renderer to separate a fresh request from earlier calculations even when they share the same fields. A revision in the same turn still carries matching edits. A saved JSON spec contains only the resulting bounded program. A bare renderer receiving that JSON has no turn or proposal metadata.
+
+The numerical model is trained on Korean DMath arithmetic stories under the [authors' MIT license](https://github.com/JiwooKimAR/dmath). Its search uses two to six positive integers (up to 99,999), one use per input and binary arithmetic. The score measures the relative weight of the top tree in the search beam. A deterministic whole-group rule uses 1 for an explicit capacity match. Neither score measures the probability of a correct answer. A quantity can be misread, a needed constant can be absent and all three formulas can be wrong. Check the displayed formula. The generated app runs locally without executing the spoken text.
+
 ## Design from a goal
 
 ```js

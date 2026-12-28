@@ -471,11 +471,30 @@ export function createRenderer(surface, { language } = {}) {
     return program.source.slice(program.source.indexOf('\n'))
   }
   const branches = new Map()
+  // Some inferred calculators use the same field names in unrelated
+  // questions. Share an identity during one request, keep the original
+  // identity on cancellation/history, and never put request text in the key.
+  const owners = new WeakMap()
+  let serial = 0,
+    draftOwner
+  function ownerOf(items, turn) {
+    const proposal = proposalFor(items)
+    if (!proposal?.isolated) return 0
+    if (!owners.has(proposal)) {
+      if (!turn || draftOwner?.turn !== turn.id) draftOwner = { turn: turn?.id, owner: ++serial }
+      owners.set(proposal, draftOwner.owner)
+    }
+    return owners.get(proposal)
+  }
+  const scoped = (spec, owner) => (owner ? owner + ':' + identity(spec) : identity(spec))
   let activeTurn
   function render(specs, committed = specs, { sameTurn = false, turn } = {}) {
     if (destroyed) throw new Error('Renderer disposed')
     if (!valid(specs) || !valid(committed)) throw new TypeError('Invalid app definition')
     if (!turn || turn.id !== activeTurn || turn.phase === 'cancelled') branches.clear()
+    const owner = ownerOf(specs, turn)
+    // A committed item may be the initial snapshot, before any preview.
+    const savedOwner = ownerOf(committed, committed === specs ? turn : undefined)
     const before = active.find((w) => w.machine)
     if (
       turn &&
@@ -506,7 +525,7 @@ export function createRenderer(surface, { language } = {}) {
         : null
     active = specs.map((spec) => {
       const t = spec.type
-      const key = identity(spec)
+      const key = scoped(spec, owner)
       let w = pool.get(key)
       // A new edit may revisit a prefix seen before. Carry forward the
       // latest values, but never mutate a snapshot needed for cancellation.
@@ -523,6 +542,7 @@ export function createRenderer(surface, { language } = {}) {
         )
           previous = base
       }
+      if (previous && owner !== previous.owner && (owner || previous.owner)) previous = null
       if (
         w &&
         previous &&
@@ -560,6 +580,7 @@ export function createRenderer(surface, { language } = {}) {
         } else w = { node, ...kinds[t](node, spec, ko, refreshBindings) }
       } else if (JSON.stringify(spec) !== JSON.stringify(w.spec)) w.update?.(spec, w.spec)
       w.branch = turn?.phase === 'preview' ? branch : null
+      w.owner = owner
       w.spec = spec
       pool.delete(key)
       pool.set(key, w)
@@ -570,15 +591,20 @@ export function createRenderer(surface, { language } = {}) {
       activeTurn = undefined
     }
     const base = committed.find((s) => s.type === 'program')
-    lastCommittedProgram = base && identity(base)
+    lastCommittedProgram = base && scoped(base, savedOwner)
     // A cancelled hypothesis may be the first words of a later request.
     // Preserve actual commits in the pool, discard transient user edits.
-    if (!specs.some((spec) => spec.type === 'program' && identity(spec) !== lastCommittedProgram)) {
+    if (
+      !specs.some((spec) => spec.type === 'program' && scoped(spec, owner) !== lastCommittedProgram)
+    ) {
       for (const key of provisional) if (key !== lastCommittedProgram) pool.delete(key)
       provisional.clear()
     }
     if (pool.size > 40) {
-      const keep = new Set([...specs, ...committed].map(identity))
+      const keep = new Set([
+        ...specs.map((s) => scoped(s, owner)),
+        ...committed.map((s) => scoped(s, savedOwner)),
+      ])
       for (const key of pool.keys()) {
         if (pool.size <= 40) break
         if (!keep.has(key)) {

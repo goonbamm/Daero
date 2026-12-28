@@ -1,4 +1,4 @@
-import { createPlanner } from './plan.js'
+import { createQuantityPlanner as createPlanner } from './quantities.js'
 import { encodeLine } from './lines.js'
 import { el, button } from './widgets.js'
 

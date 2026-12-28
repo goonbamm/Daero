@@ -88,3 +88,11 @@ const inferred: string | null = inferRule(
 if (inferred) createMachine('app My example\nnum z = 4\nshow Out = ' + inferred).read('z')
 // @ts-expect-error training values must be numbers
 inferRule(['z'], [[true, 2]])
+
+import { createQuantityPlanner, designQuantities } from 'realtime-genapp/quantities'
+const mathPlanner = createQuantityPlanner()
+const quantities = createSession(mathPlanner)
+const wordProblem = designQuantities('연필 24자루를 6명이 나누면 몇 자루일까요?')
+if (wordProblem?.isolated) quantities.replace([{ type: 'program', source: wordProblem.source }])
+// @ts-expect-error Pass a Korean request string.
+designQuantities([1, 2])

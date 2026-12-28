@@ -14,6 +14,7 @@ export function mount(surface, options = {}) {
         (event.phase === 'preview' || event.phase === 'committed')
       if (
         event.changed ||
+        (event.design?.isolated && event.phase === 'preview') ||
         event.phase === 'committed' ||
         event.phase === 'cancelled' ||
         event.phase === 'unrecognized'

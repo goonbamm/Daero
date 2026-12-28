@@ -371,7 +371,11 @@ function direct(input, previous, recipes, interim) {
     .trim()
     .replace(/[.!?。]+$/, '')
     .trim()
-  const recipe = !/[{}]/.test(normalized) && recipes.get(normalizeAlias(normalized))
+  // An authored question can include its own punctuation. Try that exact
+  // alias before accepting the recognizer's punctuation-free variant.
+  const recipe =
+    !/[{}]/.test(normalized) &&
+    (recipes.get(normalizeAlias(input)) ?? recipes.get(normalizeAlias(normalized)))
   if (recipe) return valid(recipe) ? structuredClone(recipe) : null
   const text = normalized
     .replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, '')

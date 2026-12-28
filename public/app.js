@@ -88,6 +88,11 @@ const ideas = [
   ['wave', '성장 관찰', '창가의 바질이 얼마나 자라는지 궁금해'],
   ['history', '접시 불량률', '공방별로 구운 접시 중 금이 간 비율이 가장 낮은 곳은?'],
   ['timer', '인쇄 수량', '3분에 7장씩 인쇄하면 2시간 30분 동안 몇 장?'],
+  [
+    'calculator',
+    '컵 포장',
+    '공방에서 컵을 8개씩 넣어 6상자 포장했어요. 그중 5개가 깨졌다면 온전한 컵은 몇 개일까요?',
+  ],
   ['wave', '온실 습도', '온실별로 습도가 가장 일정한 곳을 찾고 싶어'],
   [
     'spark',
@@ -175,7 +180,11 @@ $('#history').onclick = () => {
   )
   modal(
     '요청 기록',
-    el('p', null, '이 탭에서 확정한 최근 요청을 다시 엽니다. 도구의 입력값은 공유됩니다.'),
+    el(
+      'p',
+      null,
+      '이 탭에서 확정한 최근 요청을 다시 엽니다. 문장 계산기는 각 요청의 값을 따로 유지합니다.'
+    ),
     ...entries
   )
 }
@@ -343,6 +352,11 @@ function paint(specs, start = performance.now(), measure = true) {
         : /^section (?:예시에서 추정한 식|Inferred from examples)/m.test(pg.source)
           ? '예시에서 추정 · 다른 값도 확인하세요'
           : '내 규칙'
+  const quantities = design?.features.includes('learned:quantities')
+  if (quantities)
+    $('#route').textContent = design.features.includes('quantity:whole')
+      ? '묶음 수 계산 · 올림과 버림 확인'
+      : '추정한 계산식 · 확인 필요'
   const ledger = specs.find((s) => s.type === 'tracker')
   const canLink = ledger?.fields.some(
     (f) => f.label === '금액' && f.kind === 'number' && (!f.unit || f.unit === '원')
@@ -375,6 +389,7 @@ function paint(specs, start = performance.now(), measure = true) {
     $('#hint').textContent = design.examples.length
       ? '예시 값은 직접 바꿀 수 있어요'
       : '목적에 맞춰 화면과 동작을 만들었어요'
+    if (quantities) $('#hint').textContent = '다른 식을 골라도 입력한 수는 유지돼요'
     $('#follow').replaceChildren('설계 보기', icon('expand'))
     $('#follow').onclick = () => explainGoal(design)
   }
@@ -413,7 +428,7 @@ function execute(text, specs) {
   early.clear()
   input.value = text
   resize()
-  const next = specs ?? plan(text, [])
+  const next = specs ?? book.planner(text, [])
   if (!next) {
     session.cancel()
     draft = true
@@ -479,6 +494,7 @@ function update(commit = false, prefetched = false, meter, prepared) {
     message('같은 요청으로 만든 앱을 바로 열었습니다. AI로 생성을 누르면 새로 만듭니다.')
   }
   if (result.phase === 'unrecognized') {
+    if (proposalFor(result.visible)?.isolated) $('#route').textContent = '이전 질문의 결과'
     if (unavailable) {
       message(unavailable + (result.visible.length ? ' 이전 화면을 유지했어요.' : ''))
       return
@@ -1393,6 +1409,22 @@ function explainGoal(design) {
   list('입력과 초기값', ['num', 'text', 'choice', 'check'], true)
   list('할 수 있는 일', ['button', 'list', 'grid'])
   list('자동으로 계산하는 값', ['show', 'meter', 'chart', 'table'])
+  if (design.features.includes('learned:quantities')) {
+    const opts = machine.view.find((v) => v.kind === 'choice')
+    groups.push(
+      el('h3', null, '식을 선택하는 방법'),
+      el(
+        'p',
+        null,
+        design.features.includes('quantity:whole')
+          ? '전체를 모두 담으려면 올림을, 가득 채운 묶음만 세려면 버림을 선택하세요. 첫 식은 질문에서 추정한 방식입니다.'
+          : '문장에 나온 수를 차례로 A, B, C로 표시합니다. 수량 사이의 관계를 학습한 작은 모델이 후보를 골랐습니다. 셋 다 틀릴 수 있어요.'
+      )
+    )
+    const list = el('ol', 'design-steps')
+    for (const expression of opts.options) list.append(el('li', null, expression))
+    groups.push(list)
+  }
   if (design.outline) {
     const { descriptions, suggestions } = describeQuery(design)
     if (descriptions.length) {

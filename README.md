@@ -12,6 +12,8 @@ Daero comes from the Korean phrase *말하는 대로*, “as you say it.” Prev
 
 [Change the quantities in all 254 questions](demo/Daero-math-results.zip?raw=true). The offline viewer compares the reference, retrieval and learned formulas side by side. Use the timeline to inspect what the browser showed during each of the 40 speech trials.
 
+The [main demo](demo/Daero.zip?raw=true) now recognizes these questions automatically. Choose **더 보기 → 컵 포장** or type “컵 8개씩 여섯 상자 중 5개가 깨졌다면 몇 개?” Change the box count from 6 to 7 and the answer goes from 43 to 51. [Use this planner in your app](docs/sdk.md#optional-korean-word-problems).
+
 ## v0.7 · From a situation to a working app
 
 Unzip [the demo](demo/Daero.zip?raw=true), open **Daero.html** and select **예시 듣기** to hear three Korean examples. No microphone permission is needed. The lab plays synthetic speech and its recorded recognition events. The browser generates the app from those partial transcripts as they arrive. Return to **앱 만들기** to try your own text.
