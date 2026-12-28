@@ -104,4 +104,4 @@ node research/fields/clusters.js "$W/test-text.jsonl" "$W" "$W/test-clusters.jso
 node research/fields/report.js --results="$W" --data="$W" --audio="$W/voice" --write
 ```
 
-The direct report verifies the frozen HTML hash. Use the [first test commit](https://github.com/goonbamm/realtime-genapp/tree/d2ba217648bdca1337d714cdfce4f3129da1159a) to build that artifact if using a later revision. The reporting scripts were added after the first measurements.
+The direct report verifies the frozen HTML hash. Use the [first test commit](https://github.com/goonbamm/Daero/tree/d2ba217648bdca1337d714cdfce4f3129da1159a) to build that artifact if using a later revision. The reporting scripts were added after the first measurements.

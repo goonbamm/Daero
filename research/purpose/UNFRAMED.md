@@ -2,7 +2,7 @@
 
 [실험 계획](SITUATIONS.md) · [질문 파일](corpus/situations.jsonl) · [원본 응답](corpus/situations.attempts) · [검사 코드](unframed.js)
 
-생성기와 채점기가 같은 모델의 출력을 공유하지 않도록 [2B 작성기](situations.py)를 별도로 사용했다. 문장 파일의 해시를 [먼저 공개](https://github.com/goonbamm/realtime-genapp/commit/ed3b40a41f09e8fa0b42d21f08c7fcc5903a3ed3)한 뒤 16건을 읽고 다음 기준을 정했다. 아직 앱이나 비교 모델을 이 문장들에 실행하지 않았다.
+생성기와 채점기가 같은 모델의 출력을 공유하지 않도록 [2B 작성기](situations.py)를 별도로 사용했다. 문장 파일의 해시를 [먼저 공개](https://github.com/goonbamm/Daero/commit/ed3b40a41f09e8fa0b42d21f08c7fcc5903a3ed3)한 뒤 16건을 읽고 다음 기준을 정했다. 아직 앱이나 비교 모델을 이 문장들에 실행하지 않았다.
 
 **작성기 자체의 실패가 크다.** 16개 중 10개가 출력 길이 한도에 걸렸다. 끝난 문장 중에도 지시문을 되풀이하거나 외부 지식이 필요한 질문이 있다. 스스로 관찰한 값을 바꿔 답을 검증할 수 있는 요청은 u16 한 건으로 판단했다. 이 묶음으로 일반적인 성공 확률이나 두 생성 방식의 우열을 추정할 수 없다. 묶음을 다시 뽑지 않는다.
 

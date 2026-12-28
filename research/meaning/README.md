@@ -40,7 +40,7 @@ The first prompt included cold planning in an already loaded tab. A fast frame c
 
 ## Reproduce
 
-The [frozen plan and implementation](https://github.com/goonbamm/realtime-genapp/tree/fd4d03427d35a2e2bbf7ef69c565d705610261c2/research/meaning) were pushed before the phrasing was reviewed. [write.py](write.py) documents the independent wording step, with llama-cpp-python 0.3.38. For the original comparison use the committed [questions](goals.jsonl) and [browser observations](browser.jsonl). Regenerating text with the same seed on a different CPU or library build may change the wording. The writer runs outside the product and is never used for scoring.
+The [frozen plan and implementation](https://github.com/goonbamm/Daero/tree/fd4d03427d35a2e2bbf7ef69c565d705610261c2/research/meaning) were pushed before the phrasing was reviewed. [write.py](write.py) documents the independent wording step, with llama-cpp-python 0.3.38. For the original comparison use the committed [questions](goals.jsonl) and [browser observations](browser.jsonl). Regenerating text with the same seed on a different CPU or library build may change the wording. The writer runs outside the product and is never used for scoring.
 
 From the project root with Node 22+ and Python 3, install dependencies and check the metadata, saved screen results and both SDK planners. The last command repeats the browser trial into a fresh file, using the normal offline build. Install Playwright Chromium or set `CHROMIUM_PATH` to a local Chromium executable first.
 

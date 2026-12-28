@@ -1,6 +1,6 @@
 # 말이 끝날 때 쓸 수 있는 한국어 계산기
 
-[계획과 재현](EAR-PLAN.md) · [측정 전 고정한 코드](https://github.com/goonbamm/realtime-genapp/tree/0d936e15923c4a39447a5dbf7085c4ff32c82694) · [직접 비교하기](../../demo/Daero-math-results.zip?raw=true) · [첫 평가](RESULTS.md)
+[계획과 재현](EAR-PLAN.md) · [측정 전 고정한 코드](https://github.com/goonbamm/Daero/tree/0d936e15923c4a39447a5dbf7085c4ff32c82694) · [직접 비교하기](../../demo/Daero-math-results.zip?raw=true) · [첫 평가](RESULTS.md)
 
 글로만 평가했던 다음 40문항을 처음 음성으로 합성해 두 방식에 들려줬다. **말끝 250ms 안에** 올바른 입력과 계산식이 유지된 앱은 기존 인식 16개, 숫자 보조 31개였다. **2초 안에는 20개와 33개**였다. 같은 문장을 글로 넣었을 때는 35개가 통과했다.
 

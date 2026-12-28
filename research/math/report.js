@@ -256,7 +256,7 @@ if (!typedOnly) {
     '',
     '[고정한 코드 ' +
       rev.slice(0, 7) +
-      '](https://github.com/goonbamm/realtime-genapp/tree/' +
+      '](https://github.com/goonbamm/Daero/tree/' +
       rev +
       ') · [학습과 실행 방법](README.md) · [원본 DMath](https://github.com/JiwooKimAR/dmath/tree/149a7403619ac1bd6ed10f50694ad82699d5cc03)',
     '',

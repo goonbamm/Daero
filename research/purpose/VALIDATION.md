@@ -25,7 +25,7 @@ The writer's automatic summary reported zero repeats within this draw and two no
 
 ## Final results
 
-The writer commitments were published at [5588754](https://github.com/goonbamm/realtime-genapp/commit/5588754). The candidate was [149ebe6](https://github.com/goonbamm/realtime-genapp/commit/149ebe6), including the 81 [development programs](../results/purpose/design-v4.json). We opened the cases after the legacy and four paired conditions had finished. Both versions used the same audio bytes, with four synthetic voices and one replay per condition.
+The writer commitments were published at [5588754](https://github.com/goonbamm/Daero/commit/5588754). The candidate was [149ebe6](https://github.com/goonbamm/Daero/commit/149ebe6), including the 81 [development programs](../results/purpose/design-v4.json). We opened the cases after the legacy and four paired conditions had finished. Both versions used the same audio bytes, with four synthetic voices and one replay per condition.
 
 | 40 questions | By speech end | By +250 ms | By +2 s | Separate text | Legacy by +250 ms |
 | --- | ---: | ---: | ---: | ---: | ---: |

@@ -56,7 +56,7 @@ if (stored) {
   doc.push(
     '[Generator revision ' +
       revision.slice(0, 7) +
-      '](https://github.com/goonbamm/realtime-genapp/tree/' +
+      '](https://github.com/goonbamm/Daero/tree/' +
       revision +
       ')'
   )

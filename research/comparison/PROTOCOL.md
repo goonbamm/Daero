@@ -1,6 +1,6 @@
 # Four-format pilot protocol
 
-[Original protocol at measurement time](https://github.com/goonbamm/realtime-genapp/blob/ba277fbff66e09c325904d01eeda72dbe4b92652/research/comparison/PROTOCOL.md) · [Daero naming and compatibility](../../docs/daero.md)
+[Original protocol at measurement time](https://github.com/goonbamm/Daero/blob/ba277fbff66e09c325904d01eeda72dbe4b92652/research/comparison/PROTOCOL.md) · [Daero naming and compatibility](../../docs/daero.md)
 
 This is a small raw generation test, separate from the fixed-spec renderer comparison and Daero's ordinary planner. Freeze [goals, ordered label patterns, test vectors, answers, format descriptions and demonstrations](pilot.json) before running the [worker](generate.py). All four receive the same instruction and one worked sum in their respective formats. Only the goal text is sent in the user turn. The prompts restrict the UI to two numeric inputs and a result. For A2UI and json-render the host registers elementary binary operations add, sub, mul and div. OpenUI and Daero use native arithmetic.
 

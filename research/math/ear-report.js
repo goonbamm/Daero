@@ -51,7 +51,7 @@ assert.equal(t.typed, 36)
 add(
   '# 말이 끝날 때 쓸 수 있는 한국어 계산기',
   '',
-  '[계획과 재현](EAR-PLAN.md) · [측정 전 고정한 코드](https://github.com/goonbamm/realtime-genapp/tree/' +
+  '[계획과 재현](EAR-PLAN.md) · [측정 전 고정한 코드](https://github.com/goonbamm/Daero/tree/' +
     locked +
     ') · [직접 비교하기](../../demo/Daero-math-results.zip?raw=true) · [첫 평가](RESULTS.md)',
   '',

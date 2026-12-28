@@ -66,7 +66,7 @@ On the [development set](results/replay.json), 61/78 requests were exact, 13 pro
 
 ### What changed after inspecting mistakes?
 
-In [the initial run](https://github.com/goonbamm/realtime-genapp/blob/076395e89ab3748b50ea19e5b679ea5df6fa56ff/research/results/validation-replay.json) the parser got 32/40 requests right, returned two wrong apps and declined six. It summed “two five people” to seven in `en-amend-M2` and supplied a default party size when Vosk recognized “among for friends” in `en-fare-F2` and `en-fare-M2`. One of these guessed values happened to match. We tightened cardinal grammar and declined unfinished party sizes. Both wrong results and one lucky match became abstentions. Guarded wrong exposure went from 6,960 to 6,000 ms. The updated scores describe behavior on known cases. A separate test with new speech is needed for generalization.
+In [the initial run](https://github.com/goonbamm/Daero/blob/076395e89ab3748b50ea19e5b679ea5df6fa56ff/research/results/validation-replay.json) the parser got 32/40 requests right, returned two wrong apps and declined six. It summed “two five people” to seven in `en-amend-M2` and supplied a default party size when Vosk recognized “among for friends” in `en-fare-F2` and `en-fare-M2`. One of these guessed values happened to match. We tightened cardinal grammar and declined unfinished party sizes. Both wrong results and one lucky match became abstentions. Guarded wrong exposure went from 6,960 to 6,000 ms. The updated scores describe behavior on known cases. A separate test with new speech is needed for generalization.
 
 ### Scoring
 

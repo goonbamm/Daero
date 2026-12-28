@@ -38,8 +38,8 @@ The eight requests include questions about unfamiliar objects, measurement, geom
 
 Run `npm run report:worker` to replay the streams and check each report without a model. In a full Git checkout, `npm run report:worker -- --sources` also compares the recorded worker, instructions, grammar and adapter digests against the following revisions.
 
-- outline · [b6493b2](https://github.com/goonbamm/realtime-genapp/tree/b6493b25a79587414a521dba2fbc7bfe7b5f313b)
-- implicit · [b2078b6](https://github.com/goonbamm/realtime-genapp/tree/b2078b6793ea63fed6f433a507509c676768593e)
-- adaptive · [47f5e9d](https://github.com/goonbamm/realtime-genapp/tree/47f5e9dcbd4c6861560038cd5fd82cce30fb74a9)
+- outline · [b6493b2](https://github.com/goonbamm/Daero/tree/b6493b25a79587414a521dba2fbc7bfe7b5f313b)
+- implicit · [b2078b6](https://github.com/goonbamm/Daero/tree/b2078b6793ea63fed6f433a507509c676768593e)
+- adaptive · [47f5e9d](https://github.com/goonbamm/Daero/tree/47f5e9dcbd4c6861560038cd5fd82cce30fb74a9)
 
 For every request, follow the alternative link to the raw streams, startup and restart costs, fallback frequency, first usable controls and paired successes. [Reproduction](DECODER.md#reproduction) · [Design and limitations](IMPLICIT.md) · [Open-source formats with one shared workload](../comparison/FIVE.md)

@@ -16,7 +16,7 @@ Open `dist/Daero-study.html` for a standalone interactive reader in Korean. It s
 
 ## Browser comparison
 
-Use a trusted clean checkout of [the v0.2 baseline](https://github.com/goonbamm/realtime-genapp/commit/4f2a38f1e3483be9cc97ab7d2780b6639ef711ef). The harness imports the baseline server as executable code. Set `CHROMIUM_PATH` for a local Chromium installation or use Playwright's browser.
+Use a trusted clean checkout of [the v0.2 baseline](https://github.com/goonbamm/Daero/commit/4f2a38f1e3483be9cc97ab7d2780b6639ef711ef). The harness imports the baseline server as executable code. Set `CHROMIUM_PATH` for a local Chromium installation or use Playwright's browser.
 
 ```sh
 npx playwright install chromium

@@ -2,7 +2,7 @@
 
 목적은 세 가지 관계를 새 이름과 말투에 적용할 수 있는지 확인하는 것이다. 개발자가 구현을 알고 문장을 작성하는 기능 시험이다. 일반적인 발화 성공률을 추정할 수 없다. 앞선 네 묶음의 40건이나 기존 음성 16건에 더하지 않는다.
 
-[처음 비교할 판본](https://github.com/goonbamm/realtime-genapp/tree/149ebe6dc4c781cc0ab6a832e041d105b36dbf8a)과 [새 판본](https://github.com/goonbamm/realtime-genapp/tree/83b41e35e1a365a0f08924c37f911b91291a2355) 두 개, [판정 코드](ratio-check.js), 이 계획을 먼저 고정한다. 그 뒤에 문장을 쓰고 최초 실행 전에 원문과 해시를 공개한다. 목표나 수치를 예시 또는 학습 자료에서 가져오지 않는다. 문장에 필요한 관측값과 결과를 담되 어떤 화면을 만들고 어떤 버튼을 누를지는 지시하지 않는다.
+[처음 비교할 판본](https://github.com/goonbamm/Daero/tree/149ebe6dc4c781cc0ab6a832e041d105b36dbf8a)과 [새 판본](https://github.com/goonbamm/Daero/tree/83b41e35e1a365a0f08924c37f911b91291a2355) 두 개, [판정 코드](ratio-check.js), 이 계획을 먼저 고정한다. 그 뒤에 문장을 쓰고 최초 실행 전에 원문과 해시를 공개한다. 목표나 수치를 예시 또는 학습 자료에서 가져오지 않는다. 문장에 필요한 관측값과 결과를 담되 어떤 화면을 만들고 어떤 버튼을 누를지는 지시하지 않는다.
 
 ## 세 가지 검사
 
@@ -20,7 +20,7 @@
 
 ## 재현
 
-[판정 기준을 정한 뒤](https://github.com/goonbamm/realtime-genapp/commit/40ea68cbdb27fce570e32e7aa887c120eef0f962) [질문 24건](corpus/ratios.jsonl)을 작성했다. SHA-256은 `bbde7ec7517f4f00cc40d2ea285dd0810ddeb7d52ee1aabb3b255aefb95cb302`이다. [모델과 합성 환경](README.md)을 준비한 후 Git 이력이 있는 소스에서 실행한다.
+[판정 기준을 정한 뒤](https://github.com/goonbamm/Daero/commit/40ea68cbdb27fce570e32e7aa887c120eef0f962) [질문 24건](corpus/ratios.jsonl)을 작성했다. SHA-256은 `bbde7ec7517f4f00cc40d2ea285dd0810ddeb7d52ee1aabb3b255aefb95cb302`이다. [모델과 합성 환경](README.md)을 준비한 후 Git 이력이 있는 소스에서 실행한다.
 
 ```sh
 out=$(mktemp -d)

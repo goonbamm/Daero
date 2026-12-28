@@ -114,7 +114,7 @@ On the F1/M1 conditional Whisper row the final transcript arrived a median **1.8
 | Final challenge, first | 9/20 | 7 | 8 | 8.32 s | 55.37 s | 78.7 ms |
 | Final challenge, revised | 14/20 | 13 | 13 | 36.2 ms | 43.89 s | 54.0 ms |
 
-In the latest browser-only run on the old twenty, p95 through behavioral verification was **82.7 ms**. The prior repeats show how much this moves. The [first challenge build](https://github.com/goonbamm/realtime-genapp/tree/1c158154a7880a51db8ba37b1e319340e395852d) contains the earlier measurements. All default runs start from a neutral ledger. The app also remembers a small set of exact successful server requests for the current tab. These tests do not reuse that cache.
+In the latest browser-only run on the old twenty, p95 through behavioral verification was **82.7 ms**. The prior repeats show how much this moves. The [first challenge build](https://github.com/goonbamm/Daero/tree/1c158154a7880a51db8ba37b1e319340e395852d) contains the earlier measurements. All default runs start from a neutral ledger. The app also remembers a small set of exact successful server requests for the current tab. These tests do not reuse that cache.
 
 The [second transfer](open.jsonl) initially passed 10/12 related and 8/12 calculation cases. Eleven requests stayed in the browser. The other 13 went to the server and eight passed. Among them six used just an expression, four attempted an expression and retried with the full language, three went straight to the full language. A fast failure and a quick working app both affect the stop median. This is why the fixed-time success counts are more informative.
 
@@ -155,7 +155,7 @@ We also tried a [four-pair pilot with draft tokens](../results/goals/draft-rejec
 
 ## Everyday goals in speech and text
 
-We fixed [16 new Korean requests](everyday.jsonl), the expected behavior, the running code and the voices in [4d14e34](https://github.com/goonbamm/realtime-genapp/tree/4d14e34244d537f17e02486dccefdbe10c2aafba) before collecting these results. The first eight cover familiar purposes, the next four reuse quantitative relationships and the last four have new mathematical checks. All ask for an outcome. No button sequence or formula appears in the requests. We ran the spoken set first, then the written set, with one fresh document per request. F3, M3, F5 and M5 alternate in that order. These are authored examples, with no blind test group or inference about the user population.
+We fixed [16 new Korean requests](everyday.jsonl), the expected behavior, the running code and the voices in [4d14e34](https://github.com/goonbamm/Daero/tree/4d14e34244d537f17e02486dccefdbe10c2aafba) before collecting these results. The first eight cover familiar purposes, the next four reuse quantitative relationships and the last four have new mathematical checks. All ask for an outcome. No button sequence or formula appears in the requests. We ran the spoken set first, then the written set, with one fresh document per request. F3, M3, F5 and M5 alternate in that order. These are authored examples, with no blind test group or inference about the user population.
 
 | First attempt on the same goals | Passed automated checks | Within 250 ms | Within 500 ms | Median time through checks, passing | p95 through checks, passing |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -251,7 +251,7 @@ Without `--write` these runs only log to the terminal. To record a new trial, us
 
 ### Measure the paired everyday runs
 
-Use the models and environment from the preceding section. The [pre-measurement commit](https://github.com/goonbamm/realtime-genapp/tree/4d14e34244d537f17e02486dccefdbe10c2aafba) contains the generator, 16 requests, the four new calculation checks and both drivers. The recognition environment also needs the optional [tail preview](../../examples/voice/requirements-tail.txt) and [Korean scoring](../../examples/voice/requirements-korean.txt) dependencies.
+Use the models and environment from the preceding section. The [pre-measurement commit](https://github.com/goonbamm/Daero/tree/4d14e34244d537f17e02486dccefdbe10c2aafba) contains the generator, 16 requests, the four new calculation checks and both drivers. The recognition environment also needs the optional [tail preview](../../examples/voice/requirements-tail.txt) and [Korean scoring](../../examples/voice/requirements-korean.txt) dependencies.
 
 ```sh
 python research/generation/speech.py --models "$models" --field --everyday --audio "$out/everyday"
@@ -266,7 +266,7 @@ To record new speech frames in a disposable checkout, append `--write` to the br
 
 ### Record the reading group demo
 
-The [14-second recording](https://github.com/goonbamm/realtime-genapp/raw/refs/heads/main/docs/media/voice.mp4) uses the `buddy` WAV from the preceding section. The speech is synthesized with [Supertonic 2](https://huggingface.co/Supertone/supertonic-2), voice F3. The four names are illustrative. The browser starts with an unrelated expense tracker. A synthetic microphone supplies PCM to the regular speech path. The recording script knows which controls to exercise. It never passes the sentence or the answers to the recognizer or planner.
+The [14-second recording](https://github.com/goonbamm/Daero/raw/refs/heads/main/docs/media/voice.mp4) uses the `buddy` WAV from the preceding section. The speech is synthesized with [Supertonic 2](https://huggingface.co/Supertone/supertonic-2), voice F3. The four names are illustrative. The browser starts with an unrelated expense tracker. A synthetic microphone supplies PCM to the regular speech path. The recording script knows which controls to exercise. It never passes the sentence or the answers to the recognizer or planner.
 
 This is a separate demonstration. We took three recordings. In the first, browser automation waited for the button locator and added the first name 1.75 s after speech end. In the next two, the script immediately dispatched input and clicked Add in the browser once the form existed. In both of those takes the first name was saved about 0.58 s before speech end. We show the third recording, with a taller viewport and the examples menu closed so the first entry is visible. View the [event times](../../docs/media/voice.json) in milliseconds relative to the start of the WAV. In this take the WAV lasted 4.616 s, the playback callback arrived at 4.741 s and the transcript became final at 5.396 s. This interaction checks the DOM synchronously. The scored trials above wait two rendering frames and exercise a separate contract.
 

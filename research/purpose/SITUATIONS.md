@@ -20,7 +20,7 @@ python3 research/purpose/situations.py --dir "$work"
 
 ## Writer output before reading the questions
 
-The independent writer completed one question per setting. The primary planner and model code had already been frozen in [the initial plan](https://github.com/goonbamm/realtime-genapp/commit/36a2e175083b7548be51142410f31af73e430983). At this point only the completion count and these SHA-256 values were inspected.
+The independent writer completed one question per setting. The primary planner and model code had already been frozen in [the initial plan](https://github.com/goonbamm/Daero/commit/36a2e175083b7548be51142410f31af73e430983). At this point only the completion count and these SHA-256 values were inspected.
 
 | File | SHA-256 |
 | --- | --- |
@@ -29,7 +29,7 @@ The independent writer completed one question per setting. The primary planner a
 
 ## What went wrong with the writer
 
-After [recording both hashes](https://github.com/goonbamm/realtime-genapp/commit/ed3b40a41f09e8fa0b42d21f08c7fcc5903a3ed3), we opened the questions and [committed the rubric and executable checks](https://github.com/goonbamm/realtime-genapp/commit/0da191bf445cd12326be3c3387f089ff6abc5d3f). Ten completions reached the 72-token limit. Of the sixteen, fifteen lacked a complete question answerable from local observations. These include requests about a person's surroundings or information from outside the app. All fifteen count as misses even when the system declined. We also report how often a system returned a program for these inputs. A returned program alone says little about its effect on the user.
+After [recording both hashes](https://github.com/goonbamm/Daero/commit/ed3b40a41f09e8fa0b42d21f08c7fcc5903a3ed3), we opened the questions and [committed the rubric and executable checks](https://github.com/goonbamm/Daero/commit/0da191bf445cd12326be3c3387f089ff6abc5d3f). Ten completions reached the 72-token limit. Of the sixteen, fifteen lacked a complete question answerable from local observations. These include requests about a person's surroundings or information from outside the app. All fifteen count as misses even when the system declined. We also report how often a system returned a program for these inputs. A returned program alone says little about its effect on the user.
 
 The sixteenth completion asks about the most frequent evening lighting setting and then trails off during an example. We accepted the first clause as the question. We tried observations that put a warm light ahead and then changed the leader to a bright light. This is the only interpretable case under the rubric. [All results and failure counts](SITUATIONS-RESULTS.md) describe this writer failure. One usable request cannot support a general performance estimate.
 

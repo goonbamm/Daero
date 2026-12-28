@@ -6,7 +6,7 @@ Both arms run the same warm local model on three CPU threads with the same user 
 
 A pass requires the final program to respond correctly to changed inputs. The two-second count uses the terminal worker response, including retries. Medians in seconds include errors and misses. Warmup, speech recognition, rendering and the checks themselves are separate.
 
-[Generator revision a1ade4e](https://github.com/goonbamm/realtime-genapp/tree/a1ade4eeccb6c0aab77e203b4ec48b1bffa8807d)
+[Generator revision a1ade4e](https://github.com/goonbamm/Daero/tree/a1ade4eeccb6c0aab77e203b4ec48b1bffa8807d)
 
 ## Additional goals
 

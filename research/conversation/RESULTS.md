@@ -1,6 +1,6 @@
 # Four voices, 40 new questions, 80 attempts
 
-[Open the offline comparison](../../demo/Daero-records.zip?raw=true) · [한국어](#한국어) · [Protocol](PLAN.md) · [Frozen code and questions](https://github.com/goonbamm/realtime-genapp/tree/2be09e9abe53f45689d37f1b5814afc18afa0382/research/conversation)
+[Open the offline comparison](../../demo/Daero-records.zip?raw=true) · [한국어](#한국어) · [Protocol](PLAN.md) · [Frozen code and questions](https://github.com/goonbamm/Daero/tree/2be09e9abe53f45689d37f1b5814afc18afa0382/research/conversation)
 
 **The experiment missed its targets.** Broadening early speech review raised stable successes by 250 ms from 2 to 6. At two seconds the difference was a single request. Even exact written questions passed on only 18/40. A correct transcription alone cannot resolve the remaining 22 failures with this planner.
 
@@ -54,7 +54,7 @@ Of the 18 questions that worked in text, eight succeeded in both speech arms, th
 
 [Typed](../results/conversation/first-typed.jsonl) · [Standard](../results/conversation/first-standard.jsonl) · [Drafts](../results/conversation/first-drafts.jsonl) · [Full report with hashes, speaker counts and per-item timing](../results/conversation/first-report.json)
 
-Node 24.22.3, Chromium 156.0.8078.79, Intel Xeon Platinum 8573C. The [frozen script](https://github.com/goonbamm/realtime-genapp/blob/2be09e9abe53f45689d37f1b5814afc18afa0382/research/conversation/listen.js) hashes the live sources and both recognizers. The offline artifact has its own digest. Use the frozen commit for a new measurement following [the procedure](PLAN.md). To verify and explore the published first result on this revision after `npm ci`, run the following.
+Node 24.22.3, Chromium 156.0.8078.79, Intel Xeon Platinum 8573C. The [frozen script](https://github.com/goonbamm/Daero/blob/2be09e9abe53f45689d37f1b5814afc18afa0382/research/conversation/listen.js) hashes the live sources and both recognizers. The offline artifact has its own digest. Use the frozen commit for a new measurement following [the procedure](PLAN.md). To verify and explore the published first result on this revision after `npm ci`, run the following.
 
 ```sh
 npm run report:records

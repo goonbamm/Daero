@@ -104,7 +104,7 @@ Node.js v24.22.3 · INTEL(R) XEON(R) PLATINUM 8573C. 준비용 한 차례 뒤 5�
 
 ## 재현 기록
 
-[고정한 코드 6290a58](https://github.com/goonbamm/realtime-genapp/tree/6290a588468052182b61760afcd5f9f27184b9d6) · [학습과 실행 방법](README.md) · [원본 DMath](https://github.com/JiwooKimAR/dmath/tree/149a7403619ac1bd6ed10f50694ad82699d5cc03)
+[고정한 코드 6290a58](https://github.com/goonbamm/Daero/tree/6290a588468052182b61760afcd5f9f27184b9d6) · [학습과 실행 방법](README.md) · [원본 DMath](https://github.com/JiwooKimAR/dmath/tree/149a7403619ac1bd6ed10f50694ad82699d5cc03)
 
 Chromium 156.0.8078.79 · INTEL(R) XEON(R) PLATINUM 8573C. 학습 파일 SHA-256은 `8c18e591d4e81072107887c1297dcc5971757e548b7d79069e28f01ac85703d8`, 평가 파일은 `2e177f353de07ff3937b0eab2b5cf49d8675b806195622a2505e8aebc992a394`이다. 계산 모델은 `9c75f8cd5dc0dfff8f62f3a503702e301ff6c46e4b94c03fc52d885d3dc3527e`, 단일 HTML은 `c7d70dea0dee29442425821ae7ab0c0e1e5c9697bcf9b1de0b92463c6409815e`이다.
 
