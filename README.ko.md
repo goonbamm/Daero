@@ -1,5 +1,7 @@
 # Daero
 
+[다른 환경에서 이어가기 · 데이터와 GPU 실험 계획](research/flow/NEXT.ko.md)
+
 [**Flow 실험** · 228,428개 파라미터, 블라인드 결과와 오프라인 데모](research/flow/README.md) · [Wiring](research/wiring/README.md) · [분해 모델](research/decomposition/README.md) · [이전 Transformer](research/transformer/README.md#한국어) · [GRU](research/tiny/README.md#한국어)
 
 **하고 싶은 일을 말하거나 쓰면, 브라우저에서 바로 조작할 수 있는 작은 앱이 만들어집니다.**

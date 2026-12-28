@@ -1,5 +1,7 @@
 # Daero Flow
 
+[다른 환경에서 이어가기 · 데이터와 GPU 실험 계획](NEXT.ko.md) · [관계 예측 실험](RELATIONS.ko.md)
+
 [편집기 수정판 데모](guarded/Daero-guarded.zip?raw=true) · [동결판 데모](Daero-flow.zip?raw=true) · [모델 구조와 학습](MODEL.ko.md) · [문항별 실패 분석](gaps.ko.md) · [재현 절차](reproduce.md) · [English](#english)
 
 **처음 보는 복합 자유 요청 32건을 끝까지 해결한 앱은 두 빌드 모두 0건이었다.** 학습에서 특정 연산 조합을 뺀 별도 과제에서는 기존 Wiring이 1/16, Flow 빌드가 4/16을 해결했다. Flow 모델이 직접 만든 앱은 3개였다. [진행 기준](PLAN.ko.md)을 충족하지 못해 연구 브랜치에만 공개한다. 기본판과 GitHub Pages는 유지한다.

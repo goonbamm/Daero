@@ -1,5 +1,7 @@
 # Daero
 
+[Continue the research · data and GPU experiments (Korean)](research/flow/NEXT.ko.md)
+
 [**Flow research** · 228,428 parameters, blind results and offline demo](research/flow/README.md#english) · [Wiring](research/wiring/README.md#english) · [Graph](research/decomposition/README.md#english) · [Transformer](research/transformer/README.md) · [GRU](research/tiny/README.md)
 
 **Describe a goal by voice or text. Daero builds a small, interactive app in your browser as the words come in.**
