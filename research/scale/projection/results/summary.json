@@ -1,0 +1,1543 @@
+{
+  "lock": "ce727b3abede2ab5eed0ed25b24bbdf84f4f3dd7b3671be2dc0309b32a6c5b43",
+  "models": {
+    "published": {
+      "sha256": "6ebdf6f352609fb3842c1ed564b462247e794385062cdcb366771d5c8354a1c1",
+      "environment": {
+        "node": "v24.22.3",
+        "platform": "linux",
+        "arch": "x64",
+        "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "torch": null
+      },
+      "summary": {
+        "original": {
+          "n": 64,
+          "verdicts": {
+            "pass": 18,
+            "wrong": 32,
+            "declined": 14
+          },
+          "wrongByReason": {
+            "fields": 3,
+            "metric": 22,
+            "scope": 4,
+            "unit": 3
+          },
+          "times": {
+            "n": 64,
+            "p50Ms": 2.354151,
+            "p95Ms": 4.041802
+          }
+        },
+        "projected": {
+          "n": 64,
+          "verdicts": {
+            "pass": 20,
+            "wrong": 40,
+            "declined": 4
+          },
+          "wrongByReason": {
+            "condition": 1,
+            "fields": 5,
+            "metric": 25,
+            "scope": 5,
+            "unit": 4
+          },
+          "times": {
+            "n": 64,
+            "p50Ms": 2.2135385,
+            "p95Ms": 4.739178
+          }
+        }
+      },
+      "paired": {
+        "transition": {
+          "pass": {
+            "pass": [
+              "G18",
+              "G19",
+              "G23",
+              "G25",
+              "G28",
+              "G31",
+              "H03",
+              "H04",
+              "H07",
+              "H08",
+              "H10",
+              "H16",
+              "H19",
+              "H20",
+              "H23",
+              "H26",
+              "H28",
+              "H32"
+            ],
+            "wrong": [],
+            "declined": []
+          },
+          "wrong": {
+            "pass": [],
+            "wrong": [
+              "G02",
+              "G04",
+              "G10",
+              "G11",
+              "G12",
+              "G13",
+              "G15",
+              "G16",
+              "G17",
+              "G21",
+              "G22",
+              "G26",
+              "G29",
+              "G30",
+              "H01",
+              "H02",
+              "H06",
+              "H09",
+              "H11",
+              "H12",
+              "H13",
+              "H14",
+              "H15",
+              "H18",
+              "H21",
+              "H22",
+              "H24",
+              "H25",
+              "H27",
+              "H29",
+              "H30",
+              "H31"
+            ],
+            "declined": []
+          },
+          "declined": {
+            "pass": [
+              "G01",
+              "G08"
+            ],
+            "wrong": [
+              "G05",
+              "G06",
+              "G07",
+              "G14",
+              "G20",
+              "G24",
+              "G27",
+              "G32"
+            ],
+            "declined": [
+              "G03",
+              "G09",
+              "H05",
+              "H17"
+            ]
+          }
+        },
+        "win": [
+          "G01",
+          "G08"
+        ],
+        "loss": [],
+        "gain": 2,
+        "exactP": 0.5
+      },
+      "groups": {
+        "single": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 11,
+              "wrong": 15,
+              "declined": 6
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 9,
+              "scope": 3,
+              "unit": 1
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.195432,
+              "p95Ms": 4.041802
+            }
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 12,
+              "wrong": 17,
+              "declined": 3
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 10,
+              "scope": 4,
+              "unit": 1
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.0748185,
+              "p95Ms": 4.760265
+            }
+          }
+        },
+        "double": {
+          "original": {
+            "n": 16,
+            "verdicts": {
+              "pass": 0,
+              "wrong": 12,
+              "declined": 4
+            },
+            "wrongByReason": {
+              "metric": 12
+            },
+            "times": {
+              "n": 16,
+              "p50Ms": 2.4101895,
+              "p95Ms": 5.273786
+            }
+          },
+          "projected": {
+            "n": 16,
+            "verdicts": {
+              "pass": 0,
+              "wrong": 15,
+              "declined": 1
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 13
+            },
+            "times": {
+              "n": 16,
+              "p50Ms": 2.384408,
+              "p95Ms": 4.577877
+            }
+          }
+        },
+        "held": {
+          "original": {
+            "n": 16,
+            "verdicts": {
+              "pass": 7,
+              "wrong": 5,
+              "declined": 4
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "metric": 1,
+              "scope": 1,
+              "unit": 2
+            },
+            "times": {
+              "n": 16,
+              "p50Ms": 2.472967,
+              "p95Ms": 4.968226
+            }
+          },
+          "projected": {
+            "n": 16,
+            "verdicts": {
+              "pass": 8,
+              "wrong": 8,
+              "declined": 0
+            },
+            "wrongByReason": {
+              "condition": 1,
+              "fields": 1,
+              "metric": 2,
+              "scope": 1,
+              "unit": 3
+            },
+            "times": {
+              "n": 16,
+              "p50Ms": 2.5649895,
+              "p95Ms": 6.778103
+            }
+          }
+        },
+        "ge": {
+          "original": {
+            "n": 8,
+            "verdicts": {
+              "pass": 4,
+              "wrong": 3,
+              "declined": 1
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "scope": 1,
+              "unit": 1
+            },
+            "times": {
+              "n": 8,
+              "p50Ms": 2.6824145,
+              "p95Ms": 3.038053
+            }
+          },
+          "projected": {
+            "n": 8,
+            "verdicts": {
+              "pass": 4,
+              "wrong": 4,
+              "declined": 0
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "scope": 1,
+              "unit": 2
+            },
+            "times": {
+              "n": 8,
+              "p50Ms": 2.9212695,
+              "p95Ms": 6.778103
+            }
+          }
+        },
+        "gt": {
+          "original": {
+            "n": 8,
+            "verdicts": {
+              "pass": 3,
+              "wrong": 2,
+              "declined": 3
+            },
+            "wrongByReason": {
+              "metric": 1,
+              "unit": 1
+            },
+            "times": {
+              "n": 8,
+              "p50Ms": 2.3179005,
+              "p95Ms": 4.968226
+            }
+          },
+          "projected": {
+            "n": 8,
+            "verdicts": {
+              "pass": 4,
+              "wrong": 4,
+              "declined": 0
+            },
+            "wrongByReason": {
+              "condition": 1,
+              "metric": 2,
+              "unit": 1
+            },
+            "times": {
+              "n": 8,
+              "p50Ms": 2.5139805,
+              "p95Ms": 3.306204
+            }
+          }
+        },
+        "all": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 12,
+              "wrong": 12,
+              "declined": 8
+            },
+            "wrongByReason": {
+              "metric": 9,
+              "scope": 1,
+              "unit": 2
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.354151,
+              "p95Ms": 3.96792
+            }
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 13,
+              "wrong": 16,
+              "declined": 3
+            },
+            "wrongByReason": {
+              "condition": 1,
+              "fields": 1,
+              "metric": 10,
+              "scope": 1,
+              "unit": 3
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.1359855,
+              "p95Ms": 3.230921
+            }
+          }
+        },
+        "group": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 6,
+              "wrong": 20,
+              "declined": 6
+            },
+            "wrongByReason": {
+              "fields": 3,
+              "metric": 13,
+              "scope": 3,
+              "unit": 1
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.3486885,
+              "p95Ms": 4.523788
+            }
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 7,
+              "wrong": 24,
+              "declined": 1
+            },
+            "wrongByReason": {
+              "fields": 4,
+              "metric": 15,
+              "scope": 4,
+              "unit": 1
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.387258,
+              "p95Ms": 4.760265
+            }
+          }
+        },
+        "G": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 6,
+              "wrong": 14,
+              "declined": 12
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "metric": 8,
+              "scope": 2,
+              "unit": 3
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.216959,
+              "p95Ms": 4.968226
+            }
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 8,
+              "wrong": 22,
+              "declined": 2
+            },
+            "wrongByReason": {
+              "condition": 1,
+              "fields": 3,
+              "metric": 11,
+              "scope": 3,
+              "unit": 4
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.278604,
+              "p95Ms": 4.739178
+            }
+          }
+        },
+        "H": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 12,
+              "wrong": 18,
+              "declined": 2
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 14,
+              "scope": 2
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.46255,
+              "p95Ms": 4.041802
+            }
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 12,
+              "wrong": 18,
+              "declined": 2
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 14,
+              "scope": 2
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.1370475,
+              "p95Ms": 4.760265
+            }
+          }
+        },
+        "originalFirst": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 7,
+              "wrong": 18,
+              "declined": 7
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 12,
+              "scope": 3,
+              "unit": 1
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.3573525,
+              "p95Ms": 4.968226
+            }
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 8,
+              "wrong": 22,
+              "declined": 2
+            },
+            "wrongByReason": {
+              "condition": 1,
+              "fields": 4,
+              "metric": 12,
+              "scope": 4,
+              "unit": 1
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.1973435,
+              "p95Ms": 4.760265
+            }
+          }
+        },
+        "projectedFirst": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 11,
+              "wrong": 14,
+              "declined": 7
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "metric": 10,
+              "scope": 1,
+              "unit": 2
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.290768,
+              "p95Ms": 3.606213
+            }
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 12,
+              "wrong": 18,
+              "declined": 2
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "metric": 13,
+              "scope": 1,
+              "unit": 3
+            },
+            "times": {
+              "n": 32,
+              "p50Ms": 2.350682,
+              "p95Ms": 3.463328
+            }
+          }
+        }
+      },
+      "eligibility": {
+        "atLeastFourMore": false,
+        "noLostPass": true,
+        "noExtraWrong": false,
+        "p50Budget": true,
+        "p95Budget": true,
+        "met": false
+      }
+    },
+    "228k": {
+      "sha256": "c7c41bffba1d022a5f57a766326a2b167f342595e5882b37047de9eb2f33f2ce",
+      "environment": {
+        "node": "v24.22.3",
+        "platform": "linux",
+        "arch": "x64",
+        "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "torch": "2.8.0+cpu"
+      },
+      "summary": {
+        "original": {
+          "n": 64,
+          "verdicts": {
+            "pass": 4,
+            "wrong": 21,
+            "declined": 39
+          },
+          "wrongByReason": {
+            "action": 1,
+            "fields": 2,
+            "metric": 12,
+            "scope": 2,
+            "unit": 4
+          },
+          "times": null
+        },
+        "projected": {
+          "n": 64,
+          "verdicts": {
+            "pass": 5,
+            "wrong": 35,
+            "declined": 24
+          },
+          "wrongByReason": {
+            "action": 1,
+            "fields": 3,
+            "metric": 22,
+            "scope": 2,
+            "unit": 7
+          },
+          "times": null
+        }
+      },
+      "paired": {
+        "transition": {
+          "pass": {
+            "pass": [
+              "G26",
+              "H10",
+              "H18",
+              "H20"
+            ],
+            "wrong": [],
+            "declined": []
+          },
+          "wrong": {
+            "pass": [],
+            "wrong": [
+              "G02",
+              "G03",
+              "G04",
+              "G07",
+              "G08",
+              "G11",
+              "G13",
+              "G14",
+              "G25",
+              "G29",
+              "G32",
+              "H02",
+              "H04",
+              "H12",
+              "H14",
+              "H15",
+              "H19",
+              "H22",
+              "H25",
+              "H30",
+              "H31"
+            ],
+            "declined": []
+          },
+          "declined": {
+            "pass": [
+              "H08"
+            ],
+            "wrong": [
+              "G06",
+              "G09",
+              "G12",
+              "G15",
+              "G19",
+              "G21",
+              "G22",
+              "G30",
+              "H06",
+              "H07",
+              "H11",
+              "H23",
+              "H24",
+              "H28"
+            ],
+            "declined": [
+              "G01",
+              "G05",
+              "G10",
+              "G16",
+              "G17",
+              "G18",
+              "G20",
+              "G23",
+              "G24",
+              "G27",
+              "G28",
+              "G31",
+              "H01",
+              "H03",
+              "H05",
+              "H09",
+              "H13",
+              "H16",
+              "H17",
+              "H21",
+              "H26",
+              "H27",
+              "H29",
+              "H32"
+            ]
+          }
+        },
+        "win": [
+          "H08"
+        ],
+        "loss": [],
+        "gain": 1,
+        "exactP": 1
+      },
+      "groups": {
+        "single": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 4,
+              "wrong": 10,
+              "declined": 18
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 5,
+              "scope": 1,
+              "unit": 2
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 4,
+              "wrong": 15,
+              "declined": 13
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 8,
+              "scope": 1,
+              "unit": 4
+            },
+            "times": null
+          }
+        },
+        "double": {
+          "original": {
+            "n": 16,
+            "verdicts": {
+              "pass": 0,
+              "wrong": 6,
+              "declined": 10
+            },
+            "wrongByReason": {
+              "action": 1,
+              "metric": 5
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 16,
+            "verdicts": {
+              "pass": 0,
+              "wrong": 11,
+              "declined": 5
+            },
+            "wrongByReason": {
+              "action": 1,
+              "fields": 1,
+              "metric": 8,
+              "unit": 1
+            },
+            "times": null
+          }
+        },
+        "held": {
+          "original": {
+            "n": 16,
+            "verdicts": {
+              "pass": 0,
+              "wrong": 5,
+              "declined": 11
+            },
+            "wrongByReason": {
+              "metric": 2,
+              "scope": 1,
+              "unit": 2
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 16,
+            "verdicts": {
+              "pass": 1,
+              "wrong": 9,
+              "declined": 6
+            },
+            "wrongByReason": {
+              "metric": 6,
+              "scope": 1,
+              "unit": 2
+            },
+            "times": null
+          }
+        },
+        "ge": {
+          "original": {
+            "n": 8,
+            "verdicts": {
+              "pass": 0,
+              "wrong": 3,
+              "declined": 5
+            },
+            "wrongByReason": {
+              "metric": 2,
+              "unit": 1
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 8,
+            "verdicts": {
+              "pass": 0,
+              "wrong": 6,
+              "declined": 2
+            },
+            "wrongByReason": {
+              "metric": 5,
+              "unit": 1
+            },
+            "times": null
+          }
+        },
+        "gt": {
+          "original": {
+            "n": 8,
+            "verdicts": {
+              "pass": 0,
+              "wrong": 2,
+              "declined": 6
+            },
+            "wrongByReason": {
+              "scope": 1,
+              "unit": 1
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 8,
+            "verdicts": {
+              "pass": 1,
+              "wrong": 3,
+              "declined": 4
+            },
+            "wrongByReason": {
+              "metric": 1,
+              "scope": 1,
+              "unit": 1
+            },
+            "times": null
+          }
+        },
+        "all": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 2,
+              "wrong": 8,
+              "declined": 22
+            },
+            "wrongByReason": {
+              "action": 1,
+              "metric": 4,
+              "unit": 3
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 2,
+              "wrong": 15,
+              "declined": 15
+            },
+            "wrongByReason": {
+              "action": 1,
+              "metric": 9,
+              "unit": 5
+            },
+            "times": null
+          }
+        },
+        "group": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 2,
+              "wrong": 13,
+              "declined": 17
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 8,
+              "scope": 2,
+              "unit": 1
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 3,
+              "wrong": 20,
+              "declined": 9
+            },
+            "wrongByReason": {
+              "fields": 3,
+              "metric": 13,
+              "scope": 2,
+              "unit": 2
+            },
+            "times": null
+          }
+        },
+        "G": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 1,
+              "wrong": 11,
+              "declined": 20
+            },
+            "wrongByReason": {
+              "action": 1,
+              "fields": 1,
+              "metric": 6,
+              "scope": 1,
+              "unit": 2
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 1,
+              "wrong": 19,
+              "declined": 12
+            },
+            "wrongByReason": {
+              "action": 1,
+              "fields": 2,
+              "metric": 11,
+              "scope": 1,
+              "unit": 4
+            },
+            "times": null
+          }
+        },
+        "H": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 3,
+              "wrong": 10,
+              "declined": 19
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "metric": 6,
+              "scope": 1,
+              "unit": 2
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 4,
+              "wrong": 16,
+              "declined": 12
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "metric": 11,
+              "scope": 1,
+              "unit": 3
+            },
+            "times": null
+          }
+        },
+        "originalFirst": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 2,
+              "wrong": 11,
+              "declined": 19
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "metric": 8,
+              "scope": 1,
+              "unit": 1
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 3,
+              "wrong": 18,
+              "declined": 11
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 13,
+              "scope": 1,
+              "unit": 2
+            },
+            "times": null
+          }
+        },
+        "projectedFirst": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 2,
+              "wrong": 10,
+              "declined": 20
+            },
+            "wrongByReason": {
+              "action": 1,
+              "fields": 1,
+              "metric": 4,
+              "scope": 1,
+              "unit": 3
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 2,
+              "wrong": 17,
+              "declined": 13
+            },
+            "wrongByReason": {
+              "action": 1,
+              "fields": 1,
+              "metric": 9,
+              "scope": 1,
+              "unit": 5
+            },
+            "times": null
+          }
+        }
+      },
+      "eligibility": null
+    },
+    "2m": {
+      "sha256": "d3d6238493ec07caad846499e2dfeda0b05426a6899f8eb489755cf803b5fb3e",
+      "environment": {
+        "node": "v24.22.3",
+        "platform": "linux",
+        "arch": "x64",
+        "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "torch": "2.8.0+cpu"
+      },
+      "summary": {
+        "original": {
+          "n": 64,
+          "verdicts": {
+            "pass": 12,
+            "wrong": 18,
+            "declined": 34
+          },
+          "wrongByReason": {
+            "fields": 3,
+            "metric": 12,
+            "scope": 2,
+            "unit": 1
+          },
+          "times": null
+        },
+        "projected": {
+          "n": 64,
+          "verdicts": {
+            "pass": 17,
+            "wrong": 34,
+            "declined": 13
+          },
+          "wrongByReason": {
+            "fields": 5,
+            "metric": 22,
+            "scope": 3,
+            "unit": 4
+          },
+          "times": null
+        }
+      },
+      "paired": {
+        "transition": {
+          "pass": {
+            "pass": [
+              "G10",
+              "G17",
+              "G20",
+              "H01",
+              "H02",
+              "H08",
+              "H16",
+              "H18",
+              "H19",
+              "H20",
+              "H24",
+              "H26"
+            ],
+            "wrong": [],
+            "declined": []
+          },
+          "wrong": {
+            "pass": [],
+            "wrong": [
+              "G04",
+              "G09",
+              "G11",
+              "G12",
+              "G14",
+              "G21",
+              "G24",
+              "G25",
+              "G26",
+              "G29",
+              "H04",
+              "H06",
+              "H09",
+              "H11",
+              "H14",
+              "H25",
+              "H27",
+              "H30"
+            ],
+            "declined": []
+          },
+          "declined": {
+            "pass": [
+              "G08",
+              "G18",
+              "G22",
+              "H10",
+              "H28"
+            ],
+            "wrong": [
+              "G01",
+              "G02",
+              "G05",
+              "G06",
+              "G07",
+              "G15",
+              "G16",
+              "G19",
+              "G23",
+              "G27",
+              "G32",
+              "H07",
+              "H12",
+              "H15",
+              "H22",
+              "H32"
+            ],
+            "declined": [
+              "G03",
+              "G13",
+              "G28",
+              "G30",
+              "G31",
+              "H03",
+              "H05",
+              "H13",
+              "H17",
+              "H21",
+              "H23",
+              "H29",
+              "H31"
+            ]
+          }
+        },
+        "win": [
+          "G08",
+          "G18",
+          "G22",
+          "H10",
+          "H28"
+        ],
+        "loss": [],
+        "gain": 5,
+        "exactP": 0.0625
+      },
+      "groups": {
+        "single": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 9,
+              "wrong": 11,
+              "declined": 12
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 6,
+              "scope": 2,
+              "unit": 1
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 12,
+              "wrong": 16,
+              "declined": 4
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 10,
+              "scope": 3,
+              "unit": 1
+            },
+            "times": null
+          }
+        },
+        "double": {
+          "original": {
+            "n": 16,
+            "verdicts": {
+              "pass": 0,
+              "wrong": 6,
+              "declined": 10
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "metric": 5
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 16,
+            "verdicts": {
+              "pass": 1,
+              "wrong": 9,
+              "declined": 6
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 7
+            },
+            "times": null
+          }
+        },
+        "held": {
+          "original": {
+            "n": 16,
+            "verdicts": {
+              "pass": 3,
+              "wrong": 1,
+              "declined": 12
+            },
+            "wrongByReason": {
+              "metric": 1
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 16,
+            "verdicts": {
+              "pass": 4,
+              "wrong": 9,
+              "declined": 3
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "metric": 5,
+              "unit": 3
+            },
+            "times": null
+          }
+        },
+        "ge": {
+          "original": {
+            "n": 8,
+            "verdicts": {
+              "pass": 0,
+              "wrong": 0,
+              "declined": 8
+            },
+            "wrongByReason": {},
+            "times": null
+          },
+          "projected": {
+            "n": 8,
+            "verdicts": {
+              "pass": 0,
+              "wrong": 5,
+              "declined": 3
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "metric": 4
+            },
+            "times": null
+          }
+        },
+        "gt": {
+          "original": {
+            "n": 8,
+            "verdicts": {
+              "pass": 3,
+              "wrong": 1,
+              "declined": 4
+            },
+            "wrongByReason": {
+              "metric": 1
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 8,
+            "verdicts": {
+              "pass": 4,
+              "wrong": 4,
+              "declined": 0
+            },
+            "wrongByReason": {
+              "metric": 1,
+              "unit": 3
+            },
+            "times": null
+          }
+        },
+        "all": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 6,
+              "wrong": 6,
+              "declined": 20
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "metric": 3,
+              "scope": 1,
+              "unit": 1
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 8,
+              "wrong": 16,
+              "declined": 8
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 9,
+              "scope": 1,
+              "unit": 4
+            },
+            "times": null
+          }
+        },
+        "group": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 6,
+              "wrong": 12,
+              "declined": 14
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 9,
+              "scope": 1
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 9,
+              "wrong": 18,
+              "declined": 5
+            },
+            "wrongByReason": {
+              "fields": 3,
+              "metric": 13,
+              "scope": 2
+            },
+            "times": null
+          }
+        },
+        "G": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 3,
+              "wrong": 10,
+              "declined": 19
+            },
+            "wrongByReason": {
+              "fields": 3,
+              "metric": 5,
+              "scope": 1,
+              "unit": 1
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 6,
+              "wrong": 21,
+              "declined": 5
+            },
+            "wrongByReason": {
+              "fields": 5,
+              "metric": 11,
+              "scope": 2,
+              "unit": 3
+            },
+            "times": null
+          }
+        },
+        "H": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 9,
+              "wrong": 8,
+              "declined": 15
+            },
+            "wrongByReason": {
+              "metric": 7,
+              "scope": 1
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 11,
+              "wrong": 13,
+              "declined": 8
+            },
+            "wrongByReason": {
+              "metric": 11,
+              "scope": 1,
+              "unit": 1
+            },
+            "times": null
+          }
+        },
+        "originalFirst": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 5,
+              "wrong": 12,
+              "declined": 15
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 7,
+              "scope": 2,
+              "unit": 1
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 5,
+              "wrong": 22,
+              "declined": 5
+            },
+            "wrongByReason": {
+              "fields": 3,
+              "metric": 13,
+              "scope": 3,
+              "unit": 3
+            },
+            "times": null
+          }
+        },
+        "projectedFirst": {
+          "original": {
+            "n": 32,
+            "verdicts": {
+              "pass": 7,
+              "wrong": 6,
+              "declined": 19
+            },
+            "wrongByReason": {
+              "fields": 1,
+              "metric": 5
+            },
+            "times": null
+          },
+          "projected": {
+            "n": 32,
+            "verdicts": {
+              "pass": 12,
+              "wrong": 12,
+              "declined": 8
+            },
+            "wrongByReason": {
+              "fields": 2,
+              "metric": 9,
+              "unit": 1
+            },
+            "times": null
+          }
+        }
+      },
+      "eligibility": null
+    }
+  }
+}
