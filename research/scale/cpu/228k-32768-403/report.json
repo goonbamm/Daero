@@ -1,0 +1,46 @@
+{
+  "mode": "train",
+  "device": "cpu",
+  "gpu": null,
+  "size": "228k",
+  "width": 32,
+  "heads": 2,
+  "parameters": 228428,
+  "seed": 403,
+  "torch": "2.8.0+cpu",
+  "cuda": null,
+  "steps": 4688,
+  "batch_size": 64,
+  "rows": 32768,
+  "files": {
+    "train": "88eb153fb02d064fb18d9c845bb619c72db76d48e50c61d94f30f96f192ac0ba",
+    "valid": "6c4cd5384bab45f573645875b551582cbf16d190564f500867bf0df0b92bd6fd"
+  },
+  "validation": {
+    "rows": 4096,
+    "loss": 0.009652571752667427,
+    "exact": 3880,
+    "exact_rate": 0.947265625,
+    "per_head_exact": {
+      "op": 3976,
+      "scope": 4071,
+      "unit": 4026,
+      "start": 4095,
+      "end": 4095,
+      "arg1": 4088,
+      "arg2": 4096,
+      "arg3": 4096
+    }
+  },
+  "first_update": {
+    "loss": 6.589001178741455,
+    "gradient_norm": 2.2730374336242676,
+    "max_abs_delta": 0.0001602768898010254
+  },
+  "train_seconds": 240.678035274992,
+  "rows_seen": 300032,
+  "mean_loss": 0.24471329828984908,
+  "checkpoint_sha256": "40790a519a0c379893501336e5f85db15d0a18c694ede16d13a2b1874aab03e0",
+  "peak_cuda_bytes": 0,
+  "elapsed_seconds": 246.4934535700013
+}

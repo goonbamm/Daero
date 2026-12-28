@@ -1,0 +1,21 @@
+{"step": 1, "rows_seen": 64, "loss": 6.589001178741455, "seconds": 0.474}
+{"step": 250, "rows_seen": 16000, "loss": 0.8285396099090576, "seconds": 12.465}
+{"step": 500, "rows_seen": 32000, "loss": 0.1819373369216919, "seconds": 24.012}
+{"step": 750, "rows_seen": 48000, "loss": 0.13175654411315918, "seconds": 36.329}
+{"step": 1000, "rows_seen": 64000, "loss": 0.04695374518632889, "seconds": 49.915}
+{"step": 1250, "rows_seen": 80000, "loss": 0.06794503331184387, "seconds": 61.746}
+{"step": 1500, "rows_seen": 96000, "loss": 0.04162640497088432, "seconds": 74.635}
+{"step": 1750, "rows_seen": 112000, "loss": 0.0434429831802845, "seconds": 87.792}
+{"step": 2000, "rows_seen": 128000, "loss": 0.03671116754412651, "seconds": 100.304}
+{"step": 2250, "rows_seen": 144000, "loss": 0.03884046524763107, "seconds": 112.684}
+{"step": 2500, "rows_seen": 160000, "loss": 0.03259573504328728, "seconds": 124.98}
+{"step": 2750, "rows_seen": 176000, "loss": 0.019581971690058708, "seconds": 137.072}
+{"step": 3000, "rows_seen": 192000, "loss": 0.02262861840426922, "seconds": 148.906}
+{"step": 3250, "rows_seen": 208000, "loss": 0.021307265385985374, "seconds": 160.558}
+{"step": 3500, "rows_seen": 224000, "loss": 0.037439487874507904, "seconds": 174.581}
+{"step": 3750, "rows_seen": 240000, "loss": 0.0053899940103292465, "seconds": 190.178}
+{"step": 4000, "rows_seen": 256000, "loss": 0.050152987241744995, "seconds": 204.521}
+{"step": 4250, "rows_seen": 272000, "loss": 0.04721730947494507, "seconds": 217.328}
+{"step": 4500, "rows_seen": 288000, "loss": 0.03411247208714485, "seconds": 231.125}
+{"step": 4688, "rows_seen": 300032, "loss": 0.017323335632681847, "seconds": 240.678}
+{"mode": "train", "device": "cpu", "gpu": null, "size": "228k", "width": 32, "heads": 2, "parameters": 228428, "seed": 403, "torch": "2.8.0+cpu", "cuda": null, "steps": 4688, "batch_size": 64, "rows": 32768, "files": {"train": "88eb153fb02d064fb18d9c845bb619c72db76d48e50c61d94f30f96f192ac0ba", "valid": "6c4cd5384bab45f573645875b551582cbf16d190564f500867bf0df0b92bd6fd"}, "validation": {"rows": 4096, "loss": 0.009652571752667427, "exact": 3880, "exact_rate": 0.947265625, "per_head_exact": {"op": 3976, "scope": 4071, "unit": 4026, "start": 4095, "end": 4095, "arg1": 4088, "arg2": 4096, "arg3": 4096}}, "first_update": {"loss": 6.589001178741455, "gradient_norm": 2.2730374336242676, "max_abs_delta": 0.0001602768898010254}, "train_seconds": 240.678035274992, "rows_seen": 300032, "mean_loss": 0.24471329828984908, "checkpoint_sha256": "40790a519a0c379893501336e5f85db15d0a18c694ede16d13a2b1874aab03e0", "peak_cuda_bytes": 0, "elapsed_seconds": 246.4934535700013}

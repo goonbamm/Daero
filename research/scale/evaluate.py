@@ -147,6 +147,9 @@ def main():
         split="public development",
         denominators={"semantic": 32, "replay": 32, "contrast": 8, "paired": 4},
     )
+    result["contrast_texts"] = [
+        r["text"] for r in json.loads((FLOW / "contrast.json").read_bytes())
+    ]
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
 
 

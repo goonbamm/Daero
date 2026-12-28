@@ -206,7 +206,7 @@ def sha256(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def train(args):
+def train(args, *, init=None, peak_lr=0.004):
     if args.device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA unavailable. No CPU fallback.")
     start = time.monotonic()
@@ -242,12 +242,17 @@ def train(args):
         report["files"] = {"train": sha256(args.train), "valid": sha256(args.valid)}
     args.out.mkdir(parents=True, exist_ok=False)
     net = Flow(args.size).to(args.device)
+    if init is not None:
+        parent, parent_hash = init
+        net.load_state_dict(parent.state_dict(), strict=True)
+        report["parent_checkpoint_sha256"] = parent_hash
+        report["peak_lr"] = peak_lr
     opt = torch.optim.AdamW(net.parameters(), lr=0.003)
     schedule = (
         None
         if args.steps == 1
         else torch.optim.lr_scheduler.OneCycleLR(
-            opt, 0.004, args.steps, pct_start=0.09, final_div_factor=5
+            opt, peak_lr, args.steps, pct_start=0.09, final_div_factor=5
         )
     )
     cls = torch.ones(len(base.OPS), device=args.device)
