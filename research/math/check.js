@@ -2,7 +2,7 @@ import { createMachine } from '../../public/program.js'
 
 // This checker does not import the decoder, learner, feature extractor
 // or training labels. Inputs are identified by distinct initial values.
-function compute(program, values) {
+export function compute(program, values) {
   const stack = []
   for (const t of program) {
     if (Number.isInteger(t)) stack.push(values[t])
@@ -122,7 +122,7 @@ export function grade(row, source) {
     if (fields.length !== keys.length || keys.some((k) => !k) || new Set(keys).size !== keys.length)
       return fail('inputs')
     for (const { inputs, result } of checks) {
-      if (passed) keys.forEach((name, i) => m.set(name, inputs[i]))
+      if (passed && !keys.every((name, i) => m.set(name, inputs[i]))) return fail('edit', passed)
       const shown = m.view.filter((v) => v.kind === 'show')
       if (shown.length !== 1 || !close(shown[0].value, result))
         return fail(passed ? 'edit' : 'initial', passed)

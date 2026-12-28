@@ -32,3 +32,31 @@ node research/math/train.js "$DATA" --check
 ```
 
 To regenerate the weights use `--write` instead of `--check`. [The original MIT notice](DMATH-LICENSE) accompanies the model and any redistributed examples. The rest of the project uses the [Daero license](../../LICENSE).
+
+## Execution details fixed before the external run
+
+- In the first arm, keep the first planner response. Require one app. A legacy calculator is eligible through its actual formula parser. A standalone bill splitter uses the same bounded, whole-won rule as the built-in control. A list or a counter cannot pass a multi-operand arithmetic problem.
+- In the second arm the search index uses masked training texts, assigned numeric positions and their arithmetic expressions. All three arms run in the same Node process. Rotate arm order, and reverse row order on alternating passes. Build the learned candidates and their machines as in the demo. Use the first for credit even if a later one works. The primary time pools all five latency observations for every primary question. The optional cue split is a lexical diagnostic defined in [selection.js](selection.js). It does not classify the writer's intent or determine correctness.
+- For a separate UI check, open the released HTML offline in Chromium, warm it once on an unrelated example and enter every primary request in order. Record the time to an initialized app and two animation frame callbacks. Capture the exposed values, program and answer. On both text and speech runs, exercise the DOM with two changes per input and two joint edits. Undefined reference points do not count toward the display checks. The independent VM checks still require the full set of well-defined probes.
+- Synthesize the 40 sampled prompts using the public [TTS frontend](speech.js) with the [existing generator](../generation/speech.py). The same module has a separate, fallible routine for numbers spelled out by a recognizer. In a development check it recovered the values from 218/225 directly spelled strings. Speech can lose entire quantities. The local browser launcher uses streaming and batch Korean Zipformer with early and tail proposals. It never asks a remote service for text or the next equation.
+- Align time zero with the earlier of the decoded audio buffer's duration and its browser end event, measured from the start of audio playback. Keep only the uninterrupted suffix of the correct terminal source with working controls and correct initial display. Every successful spoken trial must also pass the live edits and independent arithmetic checks. In case of an infrastructure interruption, only a verified prefix of complete recorded speech trials can be resumed. Preserve recognizer failures. No cherry-picking across repetitions.
+- Store the original question, arithmetic tokens, categories and the output of each method on all qualifying rows under the original [MIT notice](DMATH-LICENSE). The official split remains on the authors' repository. Default replays verify the submitted controls and the local model. With a local copy of both pinned files, repeat the original filtering, assignment, planner and retrieval checks as well.
+
+## Run the comparison
+
+Start from the study revision. Install dependencies with `npm ci` and provide both pinned files in `DATA`. Use a fresh output directory. Chromium, Korean ASR, FFmpeg and Supertonic are needed for the browser and voice parts. See the [model setup](../README.md#regenerate-the-synthetic-traces) and [microphone launcher](README.md). The folder named by `MODELS` contains `zip-stream`, `zip-batch` and `supertonic-2`. Set `PYTHON` to the interpreter with those packages. For a development-only comparison, replace `--test` with `--dev` and use only the typed report. This refits the development model.
+
+```sh
+out=$(mktemp -d)
+export PYTHON MODELS
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3 HF_HUB_OFFLINE=1
+npm run math
+node research/math/train.js "$DATA" --check
+node research/math/measure.js "$DATA" --test "$out/dmath"
+node research/math/report.js --typed --data="$DATA" --prefix="$out/dmath"
+node research/math/screen.js "$out/dmath-typed.jsonl" "$out/dmath-screen.jsonl"
+"$PYTHON" research/generation/speech.py --models "$MODELS" --field --everyday --study "$out/dmath-speech.jsonl" --audio "$out/wav"
+node research/math/listen.js "$out/dmath-speech.jsonl" "$out/wav" "$out/dmath-voice.jsonl"
+git rev-parse HEAD > "$out/math.rev"
+node research/math/report.js --prefix="$out/dmath" --data="$DATA" --rev="$out/math.rev"
+```

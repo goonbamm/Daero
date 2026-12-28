@@ -93,27 +93,7 @@ async function setup(encoded) {
   }
 }
 
-// The final DOM is still the live calculator. Try the same fixed probes
-// without supplying expected answers or changing the terminal timing.
-function edits() {
-  const fields = [...document.querySelectorAll('#fields input')]
-  const values = fields.map((f) => f.valueAsNumber)
-  const read = () => document.getElementById('answer').textContent
-  const tests = []
-  if (document.getElementById('generated').hidden || !fields.length) return tests
-  function send(inputs) {
-    for (const [i, f] of fields.entries()) {
-      f.value = String(inputs[i])
-      f.dispatchEvent(new Event('input', { bubbles: true }))
-    }
-    tests.push({ inputs, shown: read() })
-  }
-  for (let i = 0; i < fields.length; i++)
-    for (const step of [1, 23 + i]) send(values.map((v, k) => (k === i ? v + step : v)))
-  send(values.map((v, k) => v + 7 * (k + 1)))
-  send(values.map((_, k) => [17, 5, 29, 11, 37, 2][k]))
-  return tests
-}
+import { edits } from './dom.js'
 const [manifest, folder, out] = process.argv.slice(2)
 if (!manifest || !folder || !out || !process.env.MODELS)
   throw Error('Usage: MODELS=... node research/math/listen.js QUESTIONS AUDIO_DIRECTORY OUTPUT')
@@ -130,9 +110,19 @@ try {
     models: ['zip-stream', 'zip-batch'],
     synthetic: true,
   }
-  await writeFile(out, JSON.stringify(meta) + '\n', { flag: 'wx' })
+  let completed = 0
+  if (process.argv.includes('--resume')) {
+    const [header, ...prior] = (await readFile(out, 'utf8')).trim().split('\n').map(JSON.parse)
+    assert.deepEqual(header, meta)
+    for (const { id, speaker, wav } of prior) {
+      assert.equal(inputs[completed]?.id, id)
+      assert.equal(inputs[completed]?.speaker, speaker)
+      assert.equal(wav, hash(await readFile(join(folder, id + '-' + speaker + '.wav'))))
+      completed++
+    }
+  } else await writeFile(out, JSON.stringify(meta) + '\n', { flag: 'wx' })
   server = await launch(process.env.MODELS)
-  for (const { id, speaker } of inputs) {
+  for (const { id, speaker } of inputs.slice(completed)) {
     assert.match(id, /^[a-z0-9-]+$/i)
     assert.match(speaker, /^[FM]\d$/)
     const sound = await readFile(join(folder, id + '-' + speaker + '.wav'))
@@ -154,7 +144,6 @@ try {
       const log = await page.evaluate(() => window.study)
       assert.deepEqual(errors, [])
       if (!log.error) assert.equal(await page.evaluate(() => window.tracksOff()), true)
-      if (log.error && !log.ended) throw Error('Listener failed before audio end ' + log.error)
       const trials = log.error ? [] : await page.evaluate(edits)
       const record = { id, speaker, wav: hash(sound), ...log, trials }
       await appendFile(out, JSON.stringify(record) + '\n')
