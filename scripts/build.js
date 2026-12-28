@@ -2,6 +2,8 @@ import { build } from 'esbuild'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 
 const transformer = process.argv.includes('--transformer')
+const prewarm = process.argv.includes('--prewarm')
+if (prewarm && !transformer) throw Error('--prewarm requires --transformer')
 const file = (name) => new URL('../public/' + name, import.meta.url)
 const read = (name) => readFile(file(name), 'utf8')
 const data = async (name, mime) =>
@@ -12,7 +14,7 @@ async function bundle(entry, format, define = {}) {
       entry !== 'app.js'
         ? []
         : transformer
-          ? ['public/transformer.js']
+          ? [prewarm ? 'research/transformer/prewarm.js' : 'public/transformer.js']
           : process.argv.includes('--tiny')
             ? ['public/tiny.js']
             : [],
@@ -63,7 +65,9 @@ if (!html.includes('id="widget-css"') || html.includes('src="./') || !html.inclu
 }
 await mkdir('dist', { recursive: true })
 const target = transformer
-  ? 'dist/Daero-transformer.html'
+  ? prewarm
+    ? 'dist/Daero-warm.html'
+    : 'dist/Daero-transformer.html'
   : experiment
     ? 'dist/Daero-tiny.html'
     : 'dist/index.html'
