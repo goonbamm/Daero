@@ -113,7 +113,21 @@ def check_header(head, small):
             )
 
 
-def check(path, replay, summary):
+def environment_changes(source, replay, other_host=False):
+    """Compare stable inputs even if a reader uses another browser or CPU."""
+    original = source["environment"]
+    current = replay["environment"]
+    assert replay == {**source, "environment": current}
+    assert set(current) == set(original)
+    diff = sorted(k for k in original if original[k] != current[k])
+    allowed = (
+        {"cpu", "parallelism", "system", "node", "browser"} if other_host else set()
+    )
+    assert not set(diff) - allowed, ("Unexpected environment change", diff)
+    return diff
+
+
+def check(path, replay, summary, other_host=False):
     report = summarize(path)
     if summary:
         assert report == loads(summary)
@@ -158,14 +172,20 @@ def check(path, replay, summary):
         check_times(rerun)
         check_headers = [h for h in rerun if h["event"] == "header"]
         assert check_headers and rerun[-1]["event"] == "end" and rerun[-1]["complete"]
+        if other_host:
+            out["changedEnvironmentKeys"] = []
         for h in check_headers:
             assert h["source"] == out["log"] and h["mode"] == "replay"
-            assert h["lock"] == report["lock"] and h["renderer"] == log[0]["renderer"]
+            assert h["lock"] == report["lock"]
+            changed = environment_changes(log[0]["renderer"], h["renderer"], other_host)
+            if other_host:
+                out["changedEnvironmentKeys"].append(changed)
         readbacks = [r for r in rerun if r["event"] == "trial"]
         assert [key(r) for r in readbacks] == list(rows)
         diffs = {"raw": [], "row": [], "score": []}
         for r in readbacks:
             k = key(r)
+            assert r["sha256"] == hashlib.sha256(r["raw"].encode()).hexdigest()
             for tag, field in (
                 ("sameRaw", "raw"),
                 ("sameObservation", "row"),
@@ -185,5 +205,14 @@ if __name__ == "__main__":
     p.add_argument("log", type=Path)
     p.add_argument("--replay", type=Path)
     p.add_argument("--summary", type=Path)
+    p.add_argument(
+        "--other-host",
+        action="store_true",
+        help="Allow listed replay host/version changes and report them",
+    )
     args = p.parse_args()
-    print(json.dumps(check(args.log, args.replay, args.summary), indent=2))
+    print(
+        json.dumps(
+            check(args.log, args.replay, args.summary, args.other_host), indent=2
+        )
+    )

@@ -15,6 +15,27 @@ from suite import ARMS, cases
 
 
 class Evidence(unittest.TestCase):
+    def test_other_host_requires_same_code_and_weights(self):
+        first = {
+            "environment": {"cpu": "CPU 1", "browser": "1", "bundle": "A"},
+            "weights": {"model": "M"},
+        }
+        other = {
+            "environment": {"cpu": "CPU 2", "browser": "2", "bundle": "A"},
+            "weights": {"model": "M"},
+        }
+        with self.assertRaises(AssertionError):
+            audit.environment_changes(first, other)
+        self.assertEqual(
+            audit.environment_changes(first, other, True), ["browser", "cpu"]
+        )
+        for change in (
+            {"weights": {}},
+            {"environment": {**other["environment"], "bundle": "X"}},
+        ):
+            with self.assertRaises(AssertionError):
+                audit.environment_changes(first, {**other, **change}, True)
+
     def test_all_reference_behaviors(self):
         for g in cases():
             r = {
@@ -100,6 +121,20 @@ class Evidence(unittest.TestCase):
                     sum(gaps)
                 )
             self.assertEqual(diagnostics.clusters(gaps), n / 2 ** len(gaps))
+
+    def test_control_keys_do_not_collide(self):
+        goals = cases()
+        rows = [
+            {
+                "id": g["id"],
+                "arm": ARMS[0],
+                "actionMs": 10,
+                "row": {"labels": [*g["inputs"], g["output"]]},
+            }
+            for g in goals
+        ]
+        batch = review.trials(rows, goals)
+        self.assertEqual(len({(t, *names) for t, names, _, _ in batch}), len(rows) + 12)
 
     def test_cutoff_and_failure(self):
         row = {

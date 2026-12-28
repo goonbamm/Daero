@@ -43,8 +43,12 @@ def trials(rows, goals):
     used = set(unique)
     for want in ("Y", "N"):
         count = 0
-        for g in goals:
+        for i, g in enumerate(goals * 2):
             names = [*g["inputs"], g["output"]]
+            if i >= len(goals):
+                # If almost every candidate reproduces the canonical labels,
+                # show the same values with the author's units appended.
+                names = [f"{n} ({u})" for n, u in zip(names, g["units"], strict=True)]
             if want == "N":
                 names[2] = "도착 예정 시각" if g["units"][2] != "시각" else "남은 현금"
             sig = (g["id"], *names)

@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "six"))
-from audit import check_times, clean, close
+from audit import check_times, clean, close, environment_changes
 from protocol import ARMS, HERE, PILOT, check_lock, loads, sha
 from run import assignments, key, records
 from stats import correct, distribution, paired
@@ -87,7 +87,43 @@ def summary(rows, ids, arm):
     }
 
 
-def report(path, replay, primary):
+def compare_speed(rows, ids):
+    """Keep the inclusive 20% boundary exact in integer microseconds."""
+    if not ids:
+        return None, False
+
+    def double_median(arm):
+        times = sorted(round(rows[gid, arm]["doneMs"] * 1000) for gid in ids)
+        return times[len(times) // 2] + times[(len(times) - 1) // 2]
+
+    baseline = double_median("genlet")
+    short = double_median("compact")
+    assert baseline > 0 and short > 0
+    return (baseline - short) / baseline, 5 * short <= 4 * baseline
+
+
+def completed(history, schedule):
+    """A missing footer or last receipt cannot create a positive decision."""
+    rows = {}
+    pending = None
+    closed = history[-1]["event"] == "end"
+    for r in history[1:-1] if closed else history[1:]:
+        if pending is None:
+            assert r["event"] == "begin" and key(r) == schedule[len(rows)]
+            pending = key(r)
+        else:
+            assert r["event"] == "trial" and key(r) == pending
+            rows[pending] = r
+            pending = None
+    if closed:
+        assert history[-1]["trials"] == len(rows)
+        assert history[-1]["planned"] == len(schedule)
+        assert history[-1]["complete"] == (len(rows) == len(schedule))
+        assert not pending or history[-1].get("failure")
+    return rows, pending, closed
+
+
+def report(path, replay, primary, other_host=False):
     goals = loads(HERE / "goals.json")
     by_id = {g["id"]: g for g in goals}
     history = list(records(path))
@@ -117,15 +153,8 @@ def report(path, replay, primary):
         and h["model"]["weights"] == WEIGHT_SHA
         and h["model"]["version"] == VERSION
     )
-    assert history[-1]["event"] == "end"
-    ordered = [key(row) for row in history if row["event"] == "begin"]
-    assert ordered == assignments(goals, ARMS)[: len(ordered)]
-    receipts = [row for row in history if row["event"] == "trial"]
-    assert list(map(key, receipts)) == ordered
-    rows = {key(row): row for row in receipts}
-    assert list(rows) == ordered and history[-1]["trials"] == len(rows)
-    assert history[-1]["planned"] == len(goals) * len(ARMS)
-    assert history[-1]["complete"] == (len(rows) == history[-1]["planned"])
+    rows, pending, closed = completed(history, assignments(goals, ARMS))
+    ordered = list(rows)
     for (gid, _), row in rows.items():
         assert hashlib.sha256(row["raw"].encode()).hexdigest() == row["sha256"]
         assert row["doneMs"] > 0 and row["checkedMs"] >= row["doneMs"]
@@ -145,7 +174,7 @@ def report(path, replay, primary):
     outcomes = {arm: summary(rows, ids, arm) for arm in ARMS}
     baseline = outcomes["genlet"]
     short = outcomes["compact"]
-    delta = 1 - short["doneMs"]["p50"] / baseline["doneMs"]["p50"] if n else None
+    delta, fast = compare_speed(rows, ids)
     comparisons = {
         a: {
             "within15": paired(ids, rows, "compact", a, 15),
@@ -165,11 +194,18 @@ def report(path, replay, primary):
     report = {
         "lock": h["lock"],
         "source": sha(path),
+        "closed": closed,
+        "unanswered": pending,
+        "stopReason": history[-1].get("failure") if closed else "interrupted",
+        "unstarted": len(goals) * len(ARMS) - len(ordered) - int(pending is not None),
         "matchedGoals": n,
         "outsideMatched": ordered[n * len(ARMS) :],
         "byArm": outcomes,
         "relativeMedianReduction": delta,
-        "targetMet": n == 24 and delta >= 0.2 and short["final"] >= baseline["final"],
+        "targetMet": closed
+        and n == 24
+        and fast
+        and short["final"] >= baseline["final"],
         "pairs": comparisons,
         "byComplexity": {
             str(k): {
@@ -182,10 +218,10 @@ def report(path, replay, primary):
     if replay:
         history = list(records(replay))
         check_times(history)
-        assert (
-            history[0]["source"] == report["source"]
-            and history[0]["renderer"] == h["renderer"]
-        )
+        assert history[0]["source"] == report["source"]
+        changed = environment_changes(h["renderer"], history[0]["renderer"], other_host)
+        if other_host:
+            report["changedEnvironmentKeys"] = changed
         assert history[0]["mode"] == "replay" and history[0]["lock"] == report["lock"]
         assert history[-1]["event"] == "end" and history[-1]["complete"]
         repeat = [r for r in history if r["event"] == "trial"]
@@ -236,5 +272,14 @@ if __name__ == "__main__":
     p.add_argument("log", type=Path)
     p.add_argument("--primary", type=Path, required=True)
     p.add_argument("--replay", type=Path)
+    p.add_argument(
+        "--other-host",
+        action="store_true",
+        help="Allow and report changed replay browser and Node versions",
+    )
     a = p.parse_args()
-    print(json.dumps(report(a.log, a.replay, a.primary), indent=2, allow_nan=False))
+    print(
+        json.dumps(
+            report(a.log, a.replay, a.primary, a.other_host), indent=2, allow_nan=False
+        )
+    )

@@ -170,28 +170,40 @@ def collect(a, deadline):
                     group_start = tick()
                 meta = {"id": gid, "arm": arm}
                 emit("begin", **meta)
-                if model:
-                    start, gen = model.answer(arm, requests[gid], deadline)
-                else:
-                    original = source[gid, arm]
-                    gen = {k: original[k] for k in ("raw", "finish")}
-                    start = tick()
-                req = {
-                    **meta,
-                    "raw": gen["raw"],
-                    "finish": gen["finish"],
-                    "transfer": bool(a.replay),
-                }
-                receipt = browser.measure(req, start)
-                if model:
-                    gen["retokenized"] = len(
-                        model.llm.tokenize(
-                            gen["raw"].encode(), add_bos=False, special=False
+                gen = {}
+                try:
+                    if model:
+                        start, gen = model.answer(arm, requests[gid], deadline)
+                    else:
+                        original = source[gid, arm]
+                        gen = {k: original[k] for k in ("raw", "finish")}
+                        start = tick()
+                    req = {
+                        **meta,
+                        "raw": gen["raw"],
+                        "finish": gen["finish"],
+                        "transfer": bool(a.replay),
+                    }
+                    receipt = browser.measure(req, start)
+                    if model:
+                        gen["retokenized"] = len(
+                            model.llm.tokenize(
+                                gen["raw"].encode(), add_bos=False, special=False
+                            )
                         )
+                    else:
+                        gen["sameScore"] = receipt["score"] == original["score"]
+                        gen["sameObservation"] = receipt["row"] == original["row"]
+                except Exception as exc:
+                    emit(
+                        "end",
+                        trials=count,
+                        planned=len(schedule),
+                        complete=False,
+                        failure=type(exc).__name__,
+                        unfinished={**meta, **gen},
                     )
-                else:
-                    gen["sameScore"] = receipt["score"] == original["score"]
-                    gen["sameObservation"] = receipt["row"] == original["row"]
+                    raise
                 emit(
                     "trial",
                     **meta,
@@ -215,6 +227,7 @@ def collect(a, deadline):
                 trials=count,
                 planned=len(schedule),
                 complete=count == len(schedule),
+                failure=None if count == len(schedule) else "time_budget",
             )
     finally:
         browser.close()
