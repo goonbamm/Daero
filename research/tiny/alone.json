@@ -1,0 +1,122 @@
+[
+  {
+    "i": 1,
+    "confidence": 0.3695109789523746,
+    "source": null
+  },
+  {
+    "i": 2,
+    "confidence": 0.788299748569947,
+    "source": "app 수량 기록\nnum 수량 = 0\nstate xs = []\nbutton 기록 => xs = append(xs,수량)\nshow 합계 = sum(xs)\nlist 기록 = xs => xs = remove(xs,i)"
+  },
+  {
+    "i": 3,
+    "confidence": 0.3808540266012925,
+    "source": null
+  },
+  {
+    "i": 4,
+    "confidence": 0.7332250407509622,
+    "source": "app 목록\ntext 항목 = \"\"\nstate xs = []\nbutton 추가 if 항목 != \"\" => xs = append(xs,항목); 항목 = \"\"\nshow 항목수 = len(xs)\nlist 기록 = xs => xs = remove(xs,i)"
+  },
+  {
+    "i": 5,
+    "confidence": 0.9862896878575736,
+    "source": "app 목록\ntext 항목 = \"\"\nstate xs = []\nbutton 추가 if 항목 != \"\" => xs = append(xs,항목); 항목 = \"\"\nshow 항목수 = len(xs)\nlist 기록 = xs => xs = remove(xs,i)"
+  },
+  {
+    "i": 6,
+    "confidence": 0.37932009539936423,
+    "source": null
+  },
+  {
+    "i": 7,
+    "confidence": 0.5215929185435354,
+    "source": null
+  },
+  {
+    "i": 8,
+    "confidence": 0.4734421744939128,
+    "source": null
+  },
+  {
+    "i": 9,
+    "confidence": 0.2886016694571208,
+    "source": null
+  },
+  {
+    "i": 10,
+    "confidence": 0.14709120547114443,
+    "source": null
+  },
+  {
+    "i": 11,
+    "confidence": 0.22463191238666333,
+    "source": null
+  },
+  {
+    "i": 12,
+    "confidence": 0.3487501635370904,
+    "source": null
+  },
+  {
+    "i": 13,
+    "confidence": 0.43359648845376353,
+    "source": null
+  },
+  {
+    "i": 14,
+    "confidence": 0.3970806245145265,
+    "source": null
+  },
+  {
+    "i": 15,
+    "confidence": 0.6005605237786358,
+    "source": null
+  },
+  {
+    "i": 16,
+    "confidence": 0.9763518744548584,
+    "source": "app 목록\ntext 항목 = \"\"\nstate xs = []\nbutton 추가 if 항목 != \"\" => xs = append(xs,항목); 항목 = \"\"\nshow 항목수 = len(xs)\nlist 기록 = xs => xs = remove(xs,i)"
+  },
+  {
+    "i": 17,
+    "confidence": 0.42018944332747216,
+    "source": null
+  },
+  {
+    "i": 18,
+    "confidence": 0.5721322498494336,
+    "source": null
+  },
+  {
+    "i": 19,
+    "confidence": 0.739224783896379,
+    "source": "app 복습 카드\ntext 문제 = \"\"\ntext 정답 = \"\"\nstate xs = []\nstate 공개 = false\nbutton 추가 if 문제 != \"\" => xs = append(xs,[문제,정답]); 문제 = \"\"; 정답 = \"\"\nshow 질문 = xs[0][0]\nbutton 확인 => 공개 = !공개\nshow 답 = 공개 ? xs[0][1] : \"\"\nbutton 다음 if len(xs)>0 => xs = append(remove(xs,0),xs[0]); 공개 = false"
+  },
+  {
+    "i": 20,
+    "confidence": 0.310325486864357,
+    "source": null
+  },
+  {
+    "i": 21,
+    "confidence": 0.5796115592180592,
+    "source": null
+  },
+  {
+    "i": 22,
+    "confidence": 0.29455950539797104,
+    "source": null
+  },
+  {
+    "i": 23,
+    "confidence": 0.5895670955592136,
+    "source": null
+  },
+  {
+    "i": 24,
+    "confidence": 0.9540227887877449,
+    "source": "app 수량 기록\nnum 수량 = 0\nstate xs = []\nbutton 기록 => xs = append(xs,수량)\nshow 합계 = sum(xs)\nnum 한도 = 100\nshow 남은양 = 한도 - sum(xs)\nlist 기록 = xs => xs = remove(xs,i)"
+  }
+]

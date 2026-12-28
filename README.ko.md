@@ -1,5 +1,7 @@
 # Daero
 
+[앱 생성 전용 언어 모델 실험 · 새 요청 24개 평가와 데모](research/tiny/README.md#한국어)
+
 **하고 싶은 일을 말하거나 쓰면, 브라우저에서 바로 조작할 수 있는 작은 앱이 만들어집니다.**
 
 [**데모 열기 ↗**](https://goonbamm.github.io/Daero/) · [생성 과정 보기](https://goonbamm.github.io/Daero/#process) · [음성 예시](https://goonbamm.github.io/Daero/#listen) · [오프라인 ZIP](demo/Daero.zip?raw=true) · [SDK](docs/sdk.md) · [English](README.md)

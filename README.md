@@ -1,5 +1,7 @@
 # Daero
 
+[Experimental small language model · results and offline build](research/tiny/README.md)
+
 **Describe a goal by voice or text. Daero builds a small, interactive app in your browser as the words come in.**
 
 [**Try Daero ↗**](https://goonbamm.github.io/Daero/) · [Inspect a generated app](https://goonbamm.github.io/Daero/#process) · [Speech replay](https://goonbamm.github.io/Daero/#listen) · [Offline ZIP](demo/Daero.zip?raw=true) · [SDK](docs/sdk.md) · [한국어](README.ko.md)
