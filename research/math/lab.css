@@ -165,6 +165,29 @@ h1 {
   overflow: auto;
   word-break: keep-all;
 }
+#cue-label {
+  margin: 0 2px 8px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+}
+#ordinary {
+  margin: 12px 1px;
+  color: var(--dim);
+  font-size: 15px;
+}
+#ordinary summary {
+  cursor: pointer;
+  width: fit-content;
+}
+#words {
+  margin: 6px 0;
+}
+#use-words {
+  color: var(--blue);
+  background: var(--tint);
+  padding: 7px 12px;
+}
 #prompt::placeholder {
   color: #66748c;
 }

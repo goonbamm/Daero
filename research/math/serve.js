@@ -4,10 +4,10 @@ import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { startSpeech, bridgeSpeech } from '../../voice-bridge.js'
 
-export async function launch(directory, port = 0) {
+export async function launch(directory, port = 0, numbers = false) {
   if (!directory || !Number.isInteger(port) || port < 0 || port > 65535)
     throw Error('Expected a model directory and optional port')
   const offline = await readFile(new URL('../../dist/Daero-math.html', import.meta.url), 'utf8')
@@ -18,7 +18,8 @@ export async function launch(directory, port = 0) {
     zipformer: true,
     language: 'ko',
     early: true,
-    tail: true,
+    tail: !numbers,
+    quantityHead: numbers ? fileURLToPath(new URL('./ear.npz', import.meta.url)) : undefined,
     python: process.env.PYTHON || 'python3',
   })
   let host, origin, page
@@ -51,7 +52,10 @@ export async function launch(directory, port = 0) {
     host = '127.0.0.1:' + server.address().port
     origin = 'http://' + host
     page = offline
-      .replace('<html lang="ko">', '<html lang="ko" data-loopback>')
+      .replace(
+        '<html lang="ko">',
+        numbers ? '<html lang="ko" data-loopback data-numbers>' : '<html lang="ko" data-loopback>'
+      )
       .replace(
         "script-src 'unsafe-inline';",
         "script-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src ws://" + host + ';'
@@ -72,9 +76,13 @@ export async function launch(directory, port = 0) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const directory = process.argv[2] || process.env.MODELS
-  if (!directory) throw Error('Usage: node research/math/serve.js MODEL_DIRECTORY [PORT]')
-  const server = await launch(directory, Number(process.argv[3] ?? 0))
+  const args = process.argv.slice(2)
+  const numbers = args.includes('--numbers')
+  const [folder, port, ...extra] = args.filter((s) => s !== '--numbers')
+  const directory = folder || process.env.MODELS
+  if (!directory || extra.length)
+    throw Error('Usage: node research/math/serve.js MODEL_DIRECTORY [PORT] [--numbers]')
+  const server = await launch(directory, Number(port ?? 0), numbers)
   console.log('Daero · ' + server.origin)
   process.once('SIGTERM', server.close)
   process.once('SIGINT', server.close)

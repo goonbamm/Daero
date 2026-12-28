@@ -55,7 +55,7 @@ With **여러 문장 듣기** enabled the client keeps intermediate endpoints un
 
 ## 한국어 저지연 실험
 
-Python 3.12에서 [스트리밍 모델](https://huggingface.co/k2-fsa/sherpa-onnx-streaming-zipformer-korean-2024-06-16)과 [문장 단위 모델](https://huggingface.co/k2-fsa/sherpa-onnx-zipformer-korean-2024-06-24)을 따로 준비합니다. 각 폴더에는 `tokens.txt`와 encoder, decoder, joiner의 int8 ONNX 파일이 하나씩 필요합니다. 두 모델의 이용 조건과 출처를 확인하세요. 저장소와 독립 HTML에는 음성 가중치가 들어 있지 않습니다.
+Python 3.12에서 [스트리밍 모델](https://huggingface.co/k2-fsa/sherpa-onnx-streaming-zipformer-korean-2024-06-16)과 [문장 단위 모델](https://huggingface.co/k2-fsa/sherpa-onnx-zipformer-korean-2024-06-24)을 따로 준비합니다. 각 폴더에는 `tokens.txt`와 encoder, decoder, joiner의 int8 ONNX 파일이 하나씩 필요합니다. 두 모델의 이용 조건과 출처를 확인하세요. 두 Zipformer 모델의 가중치는 별도로 설치합니다. [문장 계산기의 선택 실험](../../research/math/README.md#한국어-숫자-인식-실험)에 쓰는 숫자 분류기만 저장소에 포함됩니다.
 
 ```sh
 python -m pip install -r examples/voice/requirements-zipformer.txt

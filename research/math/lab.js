@@ -239,8 +239,25 @@ function stopped() {
   $('talk').querySelector('span').textContent = '말하기'
   $('voice-state').textContent = ''
 }
+// Numeric cues omit unfamiliar words. Never present them as a verbatim
+// transcript. Keep the unmodified streaming words available for correction.
+function showCues(assisted = false, words = '') {
+  $('cue-label').hidden = !assisted
+  prompt.setAttribute('aria-describedby', assisted ? 'help cue-label' : 'help')
+  $('words').textContent = words
+  $('ordinary').hidden = !assisted || !words
+  if (!assisted) $('ordinary').open = false
+}
+$('use-words').onclick = () => {
+  const words = $('words').textContent
+  if (!words) return
+  cancel()
+  update(transcript(words))
+  prompt.focus()
+}
 function cancel() {
   stopSample()
+  showCues()
   const running = session
   stopped()
   running?.abort()
@@ -331,6 +348,9 @@ function unavailable(text) {
 }
 const local =
   document.documentElement.hasAttribute('data-loopback') && location.hostname === '127.0.0.1'
+const numeric = local && document.documentElement.hasAttribute('data-numbers')
+if (numeric)
+  $('tip').textContent = '숫자 인식 실험 중 · 마이크로 들은 계산 단서를 이 기기에서 처리합니다.'
 const count = (t) => quantities(transcript(t))?.values.length ?? 0
 $('talk').onclick = async () => {
   stopSample()
@@ -368,6 +388,18 @@ $('talk').onclick = async () => {
         after.some((x) => x > 1 && !before.includes(x))
       )
     }
+    let nextReading = null
+    let keepUntil = 0
+    if (numeric) {
+      rec.liveReview = true
+      const select = (cues, words) => {
+        if (!quantities(transcript(cues))) return false
+        nextReading = { cues, words }
+        return true
+      }
+      rec.suggest = select
+      rec.review = (primary, alternative) => select(alternative, primary)
+    }
     rec.accept = (t) => count(t) >= 2
     session = rec
     let fresh = true
@@ -377,11 +409,24 @@ $('talk').onclick = async () => {
     rec.onstart = () => {
       if (session !== rec) return
       $('voice-state').textContent = '듣고 있어요'
+      showCues()
       update('')
     }
     rec.onresult = (event) => {
       if (session !== rec) return
-      const text = transcript(Array.from(event.results, (r) => r[0].transcript).join(' ')).trim()
+      const raw = Array.from(event.results, (r) => r[0].transcript).join(' ')
+      if (numeric) {
+        const selected = nextReading
+        nextReading = null
+        if (selected && selected.cues === raw) {
+          showCues(true, selected.words)
+          keepUntil = performance.now() + 1250
+        } else if (!event.results[0].isFinal && performance.now() < keepUntil) {
+          showCues(true, raw)
+          return
+        } else showCues()
+      }
+      const text = transcript(raw).trim()
       if (!text) return
       update(text, !fresh)
       fresh = false

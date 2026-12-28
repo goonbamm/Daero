@@ -63,6 +63,18 @@ PYTHON=python3 node research/math/serve.js "$MODELS"
 
 출력된 `http://127.0.0.1` 주소를 같은 컴퓨터에서 연다. 서버는 로컬 연결만 받는다. 음성을 택하면 기기의 마이크 신호를 이 프로세스가 인식한다. 계산기 생성은 브라우저가 맡는다. 종료는 Ctrl+C다.
 
+## 한국어 숫자 인식 실험
+
+일반 받아쓰기와 계산에 쓰는 단서를 분리했다. 위의 두 Zipformer 모델을 둔 뒤 다음 명령으로 **숫자 인식 실험**을 켠다. 인식된 단서에서 `…`는 빠진 말이다. **일반 받아쓰기 보기**로 인식 원문을 확인하고 **이 문장으로 계산**을 선택할 수 있다. 기본 실행에는 이 실험이 꺼져 있다. [실험 설계와 재현](EAR-PLAN.md)
+
+```sh
+python3 -m pip install -r research/math/requirements-ear.txt
+npm run math
+PYTHON=python3 node research/math/serve.js "$MODELS" --numbers
+```
+
+별도 253,180바이트 파일에는 숫자와 단서의 구별을 학습한 층만 들어 있다. 음성을 처리하려면 두 Zipformer 모델이 모두 필요하다. 개발용 합성 음성 225개에서 첫 계산기 성공은 93개에서 137개로 늘었다. 48개가 새로 맞고 4개가 틀렸다. 전체 녹음으로 확인한 개발 수치다.
+
 ## Reproduce the learner
 
 The [protocol](PLAN.md) specifies the official split, exact filter, deduplication, primary metric and provenance. From the repository root, run `node --test tests/math.test.js` for expression, compiler, input and grading checks. Run `npm run math` followed by `node tests/math-browser.js` to test the artifact in Playwright Chromium. Set `CHROMIUM_PATH` for a system Chromium. The demo and tests do not need the training dataset or a speech model. Training from a pinned local copy uses only Node.js.

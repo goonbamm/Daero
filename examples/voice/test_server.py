@@ -157,6 +157,42 @@ class ReviewTest(AioHTTPTestCase):
             self.assertEqual((await socket.receive_json())["alternative"], "4 blocks")
 
 
+class PausePreviewTest(AioHTTPTestCase):
+    async def get_application(self):
+        def recognize(pcm):
+            return str(len(pcm)//(BLOCK * 2)) + " blocks"
+        recognize.on_pause = True
+        recognize.max_age = 12
+        return create_app(object(), transducer=True, early=True, review=recognize)
+
+    @patch("zipformer.Stream")
+    async def test_pause_can_preview_but_resumed_speech_wins(self, stream):
+        stream.return_value.decode.side_effect = [(False, "")] * 3 + [(True, "more")]
+        origin = str(self.server.make_url("/")).rstrip("/")
+        async with self.client.ws_connect("/speech", origin=origin) as socket:
+            await socket.receive_json()
+            loud = b"\x80\x05" * BLOCK
+            for frame in (loud, bytes(BLOCK * 2), bytes(BLOCK * 2)):
+                await socket.send_bytes(frame)
+            self.assertEqual(await socket.receive_json(), {"suggestion": "3 blocks"})
+            await socket.send_bytes(loud)
+            self.assertEqual(await socket.receive_json(), {"final": True, "text": "more",
+                                                           "alternative": "4 blocks"})
+
+    @patch("zipformer.Stream")
+    async def test_pause_reuses_only_the_last_voiced_block(self, stream):
+        stream.return_value.decode.side_effect = [(False, "")] * 3 + [(True, "first")]
+        origin = str(self.server.make_url("/")).rstrip("/")
+        async with self.client.ws_connect("/speech", origin=origin) as socket:
+            await socket.receive_json()
+            for frame in (b"\x80\x05" * BLOCK, bytes(BLOCK * 2), bytes(BLOCK * 2)):
+                await socket.send_bytes(frame)
+            self.assertEqual(await socket.receive_json(), {"suggestion": "3 blocks"})
+            await socket.send_bytes(bytes(BLOCK * 2))
+            self.assertEqual(await socket.receive_json(), {"final": True, "text": "first",
+                                                           "alternative": "3 blocks"})
+
+
 class EarlyTest(AioHTTPTestCase):
     async def get_application(self):
         return create_app(object(), transducer=True, early=True,

@@ -14,10 +14,15 @@ export async function startSpeech({
   early = false,
   tail = false,
   words = false,
+  quantityHead,
   language = 'ko',
   python = 'python3',
   zipformer = false,
 }) {
+  if (quantityHead && (!review || !zipformer || language !== 'ko' || words || tail || refine))
+    throw new TypeError(
+      'Quantity recognition needs two Korean Zipformer models and no other reviewer'
+    )
   if (early && (!review || !zipformer)) throw new TypeError('Expected both Zipformer models')
   if (tail && (!zipformer || language !== 'ko')) throw new TypeError('Expected Korean Zipformer')
   if (words && (!review || !zipformer || language !== 'ko'))
@@ -42,6 +47,7 @@ export async function startSpeech({
       ...(early ? ['--early'] : []),
       ...(tail ? ['--tail'] : []),
       ...(words ? ['--words'] : []),
+      ...(quantityHead ? ['--quantities', quantityHead] : []),
     ],
     {
       stdio: ['ignore', 'pipe', 'inherit'],

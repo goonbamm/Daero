@@ -80,7 +80,7 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
         async with active:
             socket = web.WebSocketResponse(max_msg_size=4096, compress=False)
             await socket.prepare(request)
-            preview = pending = None
+            preview = pending = attempt = None
             try:
                 async with asyncio.timeout(60 if refine else 30):
                     recognize = await asyncio.to_thread(start)
@@ -92,7 +92,8 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
                     quiet = MAX_BLOCKS
                     grace = 0
                     last_sound = 0
-                    attempt = None
+                    closing = False
+                    pause_preview = early and not continuous and getattr(review, 'on_pause', False)
                     reviews = 0
                     previews = 0
                     probe = tail() if tail and not continuous else None
@@ -128,18 +129,23 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
                         except (ValueError, RuntimeError):
                             return ""
 
-                    async def suggest(pcm):
+                    async def suggest(pcm, pause_at=None):
                         # Never await a prefix on the live path. A draft may
                         # be shown early but cannot change the final result.
                         checked = await second_pass(pcm)
                         age = (len(audio) - len(pcm)) // (BLOCK * 2)
-                        if checked and len(checked) <= 2000 and age <= 5 and not socket.closed:
+                        if (checked and len(checked) <= 2000 and not closing and
+                                age <= getattr(review, 'max_age', 5) and not socket.closed and
+                                (pause_at is None or pause_at == last_sound)):
                             try:
                                 await socket.send_json({"suggestion": checked})
                             except ConnectionError:
                                 pass
+                        return checked
 
                     async def finish(text):
+                        nonlocal closing
+                        closing = True
                         stop_previews()
                         alternative = {}
                         if review and audio:
@@ -211,17 +217,24 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
                                 last_sound = len(audio)
                                 blocks = last_sound // (BLOCK * 2)
                                 if (early and not projecting and not continuous and
-                                        preview_due(blocks, previews) and
+                                        (preview_due(blocks, previews) or
+                                         (pause_preview and 134 < blocks < 250 and
+                                          blocks % 9 == 0 and previews < 36)) and
                                         (not pending or pending.done()) and
                                         (not preview or preview.done()) and
                                         (not attempt or attempt[1].done())):
                                     previews += 1
                                     preview = asyncio.create_task(suggest(bytes(audio)))
-                            elif (quiet == 3 and last_sound and not continuous and reviews < 2
+                            elif (quiet == (2 if pause_preview else 3) and last_sound
+                                  and not continuous and reviews < (6 if pause_preview else 2)
                                   and (not attempt or attempt[1].done())):
-                                # Let the offline pass overlap endpointing.
+                                # The numeric pass can update an editable draft on a
+                                # pause while the streaming recognizer waits for more.
+                                # Returning to speech invalidates that possible ending.
                                 reviews += 1
-                                attempt = last_sound, asyncio.create_task(second_pass(bytes(audio)))
+                                task = (suggest(bytes(audio), last_sound) if pause_preview
+                                        else second_pass(bytes(audio)))
+                                attempt = last_sound, asyncio.create_task(task)
                         final, text = await asyncio.to_thread(recognize, message.data)
                         # A recognizer boundary in the middle of a number or
                         # hesitation can drop the rest of the sentence. Show
@@ -255,7 +268,7 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
             except (TimeoutError, ConnectionError):
                 await socket.close(code=1011)
             finally:
-                for task in (preview, pending):
+                for task in (preview, pending, attempt and attempt[1]):
                     if task and not task.done():
                         task.cancel()
                 await socket.close()
@@ -294,7 +307,10 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
 
 
 async def run(model_path, port, second_pass=None, language="ko", transducer=False, review_path=None,
-              early=False, tail=False, words=False):
+              early=False, tail=False, words=False, quantities=None):
+    if quantities and (not review_path or not transducer or language != "ko" or
+                       words or tail or second_pass):
+        raise ValueError("The numeric pass requires both Korean Zipformer models alone")
     if words and (not review_path or not transducer or language != "ko"):
         raise ValueError("Word scoring requires both Korean Zipformer models")
     if tail and (not transducer or language != "ko"):
@@ -311,7 +327,11 @@ async def run(model_path, port, second_pass=None, language="ko", transducer=Fals
         from refine import refiner
         refine = refiner(second_pass, language)
     review = None
-    if review_path:
+    if quantities:
+        sys.path.insert(0, str(HERE.parent.parent / "research" / "math"))
+        from number_review import NumericReview
+        review = NumericReview(review_path, quantities)
+    elif review_path:
         from zipformer import reviewer
         review = reviewer(review_path)
     projector = None
@@ -343,6 +363,7 @@ if __name__ == "__main__":
     parser.add_argument("--review", type=Path, help="Optional local offline Zipformer model directory")
     parser.add_argument("--early", action="store_true", help="Also propose bounded interim offline hypotheses")
     parser.add_argument("--tail", action="store_true", help="Preview the ending of Korean comparisons")
+    parser.add_argument("--quantities", type=Path, help="Local numeric CTC head for Korean arithmetic")
     parser.add_argument("--words", action="store_true", help="Score complete Korean alternatives with Kiwi")
     parser.add_argument("--language", choices=("ko", "en"), default="ko")
     args = parser.parse_args()
@@ -350,6 +371,6 @@ if __name__ == "__main__":
         parser.error("Pass an extracted speech model directory")
     try:
         asyncio.run(run(args.model, args.port, args.refine, args.language,
-                        args.zipformer, args.review, args.early, args.tail, args.words))
+                        args.zipformer, args.review, args.early, args.tail, args.words, args.quantities))
     except KeyboardInterrupt:
         pass

@@ -43,6 +43,7 @@
       <h1><label for="prompt">어떤 계산이 필요하세요?</label></h1>
       <p id="tip">숫자를 넣어 질문하면 바로 쓸 수 있는 계산기가 생깁니다.</p>
       <div class="editor">
+        <p id="cue-label" hidden>계산에 쓴 단서 · …는 놓친 말입니다. 숫자와 식을 확인하세요.</p>
         <textarea
           id="prompt"
           rows="2"
@@ -63,6 +64,11 @@
           </button>
         </div>
       </div>
+      <details id="ordinary" hidden>
+        <summary>일반 받아쓰기 보기</summary>
+        <p id="words"></p>
+        <button id="use-words" type="button">이 문장으로 계산</button>
+      </details>
       <nav id="samples" aria-label="예시 질문"><span>예시</span></nav>
       <div id="help">1부터 99,999까지 정수를 2~6개 써 주세요. 쉼표는 빼고 입력하세요.</div>
       <div id="waiting" role="status" hidden></div>

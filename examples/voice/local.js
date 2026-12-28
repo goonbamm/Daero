@@ -65,7 +65,7 @@ window.GenletLocalSpeech = class {
             if (
               !this.finishing &&
               draft.length <= 2000 &&
-              !this.early &&
+              (!this.early || this.liveReview === true) &&
               this.suggest?.(draft, this.latest ?? '')
             ) {
               this.early = { draft, until: performance.now() + 530 }
