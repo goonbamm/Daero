@@ -6,7 +6,7 @@ Run from the root of the research checkout. The reference used Python 3.12 on Li
 
 ## Check the published numbers offline
 
-To check both calculator studies, including the extra OpenUI observations and the shipped viewer, run `python3 research/verify_benchmarks.py --only comparison` with Python 3.12 and Node 24. This reads the archived browser observations without running a browser.
+To check both calculator studies, including the extra OpenUI observations, [equation identities](../equivalence/README.md#english) and the shipped viewer, run `python3 research/verify_benchmarks.py --only comparison` with Python 3.12 and Node 24. This reads the archived browser observations without running a browser.
 
 The following two-input checks need only Python's standard library. They rebuild the tables from the original JSONL events, verify the sequence, hashes and timings, compare browser replays, independently test observed labels and numbers, and compare against both README tables.
 

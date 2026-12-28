@@ -142,6 +142,8 @@ A first edit counted only if the app also passed the label, input order, initial
 
 **The label filter matters.** All four rejected OpenUI replies passed unchanged when unit symbols and question marks were allowed in display labels. This [post hoc replay](research/comparison/six/README.md#문법-검사에-따른-차이) gives **44/48 final passes for OpenUI and 42/48 for Daero program**. Those four replies lack original edit times, so the 30-second counts stay as recorded.
 
+A separate [check of the arithmetic](research/comparison/equivalence/README.md#english) found **46/48 equivalent formulas for each** of Daero program and OpenUI when those replies were included. Names, order and initial values also matter for usable apps.
+
 The published and wording-tuned 228K Flow predictors each passed **0/48** directly without Qwen. No setup produced a passing calculator within one second.
 
 On [24 new three-input tasks](research/comparison/transfer/README.md#english), naming fields only once cut median generation from 22.06 s for program to 13.60 s for compact. Final passes fell from 17 to 12, so the default format is unchanged.

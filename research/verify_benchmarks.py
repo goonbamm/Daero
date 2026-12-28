@@ -52,6 +52,14 @@ def comparison():
         "three",
     )
     run("Offline viewer data and license", PYTHON, TWO / "view/build.py", "--check")
+    arithmetic = TWO.parent / "equivalence"
+    run("Exact-arithmetic controls", PYTHON, arithmetic / "test_identity.py")
+    run(
+        "305 display expressions and 3,138 browser readings",
+        PYTHON,
+        arithmetic / "tables.py",
+        "--check",
+    )
 
 
 if __name__ == "__main__":
