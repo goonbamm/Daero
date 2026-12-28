@@ -47,7 +47,9 @@ def decode(recognizer, data):
 
 
 def create_app(model, refine=None, transducer=False, review=None, early=False, tail=None,
-               rank_words=None):
+               rank_words=None, drafts=False):
+    if drafts and not tail:
+        raise ValueError("Draft previews require a tail projection")
     if rank_words and not review:
         raise ValueError("Word scoring requires an independent review")
     if tail and not transducer:
@@ -205,8 +207,14 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
                             return socket
                         if refine or review or (probe and block <= 80):
                             audio.extend(message.data)
-                        projecting = (probe and branches < 32 and 14 <= block <= 80 and
-                                      re.search(r"어느|어떤|누가|누구", previous))
+                        # The records lab can ask questions without interrogative
+                        # pronouns. Decode speculative endings for up to 6.4 s.
+                        # Never publish the padded state to the main recognizer.
+                        projecting = (probe and 14 <= block <= 80 and
+                                      ((drafts and branches < 60 and
+                                        (block >= 30 or not block % 2)) or
+                                       (not drafts and branches < 32 and
+                                        re.search(r"어느|어떤|누가|누구", previous))))
                         if projecting and (not pending or pending.done()):
                             branches += 1
                             pending = asyncio.create_task(project(bytes(audio)))
@@ -307,7 +315,7 @@ def create_app(model, refine=None, transducer=False, review=None, early=False, t
 
 
 async def run(model_path, port, second_pass=None, language="ko", transducer=False, review_path=None,
-              early=False, tail=False, words=False, quantities=None):
+              early=False, tail=False, words=False, quantities=None, drafts=False):
     if quantities and (not review_path or not transducer or language != "ko" or
                        words or tail or second_pass):
         raise ValueError("The numeric pass requires both Korean Zipformer models alone")
@@ -343,7 +351,7 @@ async def run(model_path, port, second_pass=None, language="ko", transducer=Fals
         from korean import scorer
         rank_words = scorer()
     runner = web.AppRunner(create_app(model, refine, transducer, review, early, projector,
-                                      rank_words),
+                                      rank_words, drafts),
                            access_log=None, shutdown_timeout=2)
     await runner.setup()
     try:
@@ -363,6 +371,7 @@ if __name__ == "__main__":
     parser.add_argument("--review", type=Path, help="Optional local offline Zipformer model directory")
     parser.add_argument("--early", action="store_true", help="Also propose bounded interim offline hypotheses")
     parser.add_argument("--tail", action="store_true", help="Preview the ending of Korean comparisons")
+    parser.add_argument("--drafts", action="store_true", help="Use --tail without a question-word gate in the records lab")
     parser.add_argument("--quantities", type=Path, help="Local numeric CTC head for Korean arithmetic")
     parser.add_argument("--words", action="store_true", help="Score complete Korean alternatives with Kiwi")
     parser.add_argument("--language", choices=("ko", "en"), default="ko")
@@ -371,6 +380,7 @@ if __name__ == "__main__":
         parser.error("Pass an extracted speech model directory")
     try:
         asyncio.run(run(args.model, args.port, args.refine, args.language,
-                        args.zipformer, args.review, args.early, args.tail, args.words, args.quantities))
+                        args.zipformer, args.review, args.early, args.tail, args.words, args.quantities,
+                        args.drafts))
     except KeyboardInterrupt:
         pass

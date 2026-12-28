@@ -7,10 +7,18 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { startSpeech, bridgeSpeech } from '../../voice-bridge.js'
 
-export async function launch(directory, port = 0, numbers = false) {
+export async function launch(
+  directory,
+  port = 0,
+  numbers = false,
+  fields = false,
+  drafts = fields
+) {
+  if (fields && numbers) throw Error('The numeric cue model only applies to the math lab')
   if (!directory || !Number.isInteger(port) || port < 0 || port > 65535)
     throw Error('Expected a model directory and optional port')
-  const offline = await readFile(new URL('../../dist/Daero-math.html', import.meta.url), 'utf8')
+  const file = fields ? 'Daero-fields.html' : 'Daero-math.html'
+  const offline = await readFile(new URL('../../dist/' + file, import.meta.url), 'utf8')
   const pcm = await readFile(new URL('../../examples/voice/pcm.js', import.meta.url))
   const voice = await startSpeech({
     model: join(directory, 'zip-stream'),
@@ -19,6 +27,7 @@ export async function launch(directory, port = 0, numbers = false) {
     language: 'ko',
     early: true,
     tail: !numbers,
+    drafts,
     quantityHead: numbers ? fileURLToPath(new URL('./ear.npz', import.meta.url)) : undefined,
     python: process.env.PYTHON || 'python3',
   })
@@ -78,11 +87,12 @@ export async function launch(directory, port = 0, numbers = false) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2)
   const numbers = args.includes('--numbers')
-  const [folder, port, ...extra] = args.filter((s) => s !== '--numbers')
+  const fields = args.includes('--fields')
+  const [folder, port, ...extra] = args.filter((s) => s !== '--numbers' && s !== '--fields')
   const directory = folder || process.env.MODELS
   if (!directory || extra.length)
-    throw Error('Usage: node research/math/serve.js MODEL_DIRECTORY [PORT] [--numbers]')
-  const server = await launch(directory, Number(port ?? 0), numbers)
+    throw Error('Usage: node research/math/serve.js MODEL_DIRECTORY [PORT] [--numbers | --fields]')
+  const server = await launch(directory, Number(port ?? 0), numbers, fields)
   console.log('Daero · ' + server.origin)
   process.once('SIGTERM', server.close)
   process.once('SIGINT', server.close)

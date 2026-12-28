@@ -24,6 +24,7 @@ async function setup(encoded) {
     },
   })
   const by = (id) => document.getElementById(id)
+  const journal = !!by('query')
   let start,
     frame = 0
   const now = () => Math.round((performance.now() - start) * 10) / 10
@@ -34,19 +35,21 @@ async function setup(encoded) {
   })
   window.tracksOff = () => dest.stream.getTracks().every((t) => t.readyState === 'ended')
   function observe() {
-    const visible = !by('generated').hidden
-    const fields = [...by('fields').querySelectorAll('input')]
+    const visible = !by(journal ? 'app' : 'generated').hidden
+    const fields = journal
+      ? [...document.querySelectorAll('#columns input, #filters input')]
+      : [...by('fields').querySelectorAll('input')]
     log.frames.push({
       at: now(),
-      text: by('prompt').value,
+      text: by(journal ? 'query' : 'prompt').value,
       source: visible ? by('source').textContent : null,
       controls:
         visible &&
         fields.length > 0 &&
         fields.every((f) => !f.disabled && !f.readOnly && f.getBoundingClientRect().width > 0)
-          ? fields.map((f) => f.valueAsNumber)
+          ? fields.map((f) => (journal ? f.dataset.key : f.valueAsNumber))
           : [],
-      answer: visible ? by('answer').textContent : null,
+      answer: visible ? by(journal ? 'result' : 'answer').textContent : null,
     })
   }
   src.onended = () => {
@@ -54,7 +57,7 @@ async function setup(encoded) {
     setTimeout(() => {
       if (log.done == null && !log.error && !window.tracksOff()) {
         log.flush = now()
-        by('talk').click()
+        by(journal ? 'mic' : 'talk').click()
       }
     }, 2400)
   }
@@ -103,29 +106,41 @@ async function setup(encoded) {
 import { edits } from './dom.js'
 const [manifest, folder, out] = process.argv.slice(2)
 const numbers = process.argv.includes('--numbers')
+const journal = process.argv.includes('--fields')
+const drafts = journal && !process.argv.includes('--standard')
+if (journal && numbers) throw Error('Choose either --fields or --numbers')
+const verifyFields = journal ? (await import('../fields/voice-check.js')).finalControls : null
 const pair = process.argv.find((v) => v.startsWith('--pair='))?.slice(7)
 if (pair != null && (!pair || numbers || pair === out))
   throw Error('Use --pair=NUMERIC_OUTPUT with the ordinary arm')
 if (!manifest || !folder || !out || !process.env.MODELS)
   throw Error(
-    'Usage: MODELS=... node research/math/listen.js QUESTIONS AUDIO_DIRECTORY OUTPUT [--numbers | --pair=NUMERIC_OUTPUT]'
+    'Usage: MODELS=... node research/math/listen.js QUESTIONS AUDIO_DIRECTORY OUTPUT [--numbers | --pair=NUMERIC_OUTPUT | --fields]'
   )
 const inputs = (await readFile(manifest, 'utf8')).trim().split('\n').map(JSON.parse)
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
-const arms = [{ out, numbers }]
-if (pair) arms.push({ out: pair, numbers: true })
+const arms = [{ out, numbers, drafts: drafts && !pair }]
+if (pair) arms.push({ out: pair, numbers: !journal, drafts: journal })
 try {
   for (const arm of arms) {
-    const { out, numbers } = arm
+    const { out, numbers, drafts } = arm
     const meta = {
       kind: 'speech',
       version: browser.version(),
       cpu: cpus()[0].model,
       samples: inputs.length,
-      artifact: hash(await readFile(new URL('../../dist/Daero-math.html', import.meta.url))),
+      artifact: hash(
+        await readFile(
+          new URL(
+            journal ? '../../dist/Daero-fields.html' : '../../dist/Daero-math.html',
+            import.meta.url
+          )
+        )
+      ),
       models: ['zip-stream', 'zip-batch'],
       ...(numbers ? { head: hash(await readFile(new URL('./ear.npz', import.meta.url))) } : {}),
       ...(pair ? { order: 'alternate-pairs' } : {}),
+      ...(journal ? { drafts } : {}),
       synthetic: true,
     }
     let completed = 0
@@ -140,12 +155,12 @@ try {
       }
     } else await writeFile(out, JSON.stringify(meta) + '\n', { flag: 'wx' })
     arm.completed = completed
-    arm.server = await launch(process.env.MODELS, 0, numbers)
+    arm.server = await launch(process.env.MODELS, 0, numbers, journal, drafts)
   }
   let missing = false
   for (const [i, { id, speaker }] of inputs.entries()) {
     // Alternate by pairs so both voices appear first under each condition.
-    for (const { server, out, numbers, completed } of Math.floor(i / 2) % 2
+    for (const { server, out, numbers, drafts, completed } of Math.floor(i / 2) % 2
       ? [...arms].reverse()
       : arms) {
       if (i < completed) {
@@ -165,7 +180,8 @@ try {
       try {
         await page.goto(server.origin)
         await page.evaluate(setup, sound.toString('base64'))
-        await page.click('#talk')
+        if (journal) await page.click('#clear')
+        await page.click(journal ? '#mic' : '#talk')
         await page.waitForFunction(
           () => window.study.error || (window.study.ended != null && window.study.done != null),
           undefined,
@@ -174,13 +190,19 @@ try {
         const log = await page.evaluate(() => window.study)
         assert.deepEqual(errors, [])
         if (!log.error) assert.equal(await page.evaluate(() => window.tracksOff()), true)
-        const trials = log.error ? [] : await page.evaluate(edits)
-        const first = Math.floor(i / 2) % 2 === Number(numbers)
+        const trials = log.error || journal ? [] : await page.evaluate(edits)
+        const first = Math.floor(i / 2) % 2 === Number(numbers || drafts)
         const record = { id, speaker, wav: hash(sound), ...(pair ? { first } : {}), ...log, trials }
+        if (journal && inputs[i].query) {
+          record.actions = log.error
+            ? { reason: 'recognition', passed: 0 }
+            : await verifyFields(page, inputs[i].query)
+          assert.deepEqual(errors, [])
+        }
         await appendFile(out, JSON.stringify(record) + '\n')
         console.log(
           id,
-          numbers ? 'numeric' : 'ordinary',
+          numbers ? 'numeric' : drafts ? 'drafts' : 'ordinary',
           log.error ?? Math.round(log.done - Math.min(log.duration, log.ended)) + 'ms',
           log.frames.at(-1)?.controls?.join(',')
         )

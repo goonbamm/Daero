@@ -37,3 +37,4 @@ if __name__ == "__main__":
     package("Daero-models.html", "Daero-models", args.check)
     package("Daero-math.html", "Daero-math", args.check)
     package("Daero-math-results.html", "Daero-math-results", args.check)
+    package("Daero-fields.html", "Daero-fields", args.check)

@@ -13,6 +13,7 @@ export async function startSpeech({
   review,
   early = false,
   tail = false,
+  drafts = false,
   words = false,
   quantityHead,
   language = 'ko',
@@ -24,6 +25,7 @@ export async function startSpeech({
       'Quantity recognition needs two Korean Zipformer models and no other reviewer'
     )
   if (early && (!review || !zipformer)) throw new TypeError('Expected both Zipformer models')
+  if (drafts && !tail) throw new TypeError('Early drafts require tail projections')
   if (tail && (!zipformer || language !== 'ko')) throw new TypeError('Expected Korean Zipformer')
   if (words && (!review || !zipformer || language !== 'ko'))
     throw new TypeError('Expected Korean Zipformer and review')
@@ -46,6 +48,7 @@ export async function startSpeech({
       ...(review ? ['--review', review] : []),
       ...(early ? ['--early'] : []),
       ...(tail ? ['--tail'] : []),
+      ...(drafts ? ['--drafts'] : []),
       ...(words ? ['--words'] : []),
       ...(quantityHead ? ['--quantities', quantityHead] : []),
     ],

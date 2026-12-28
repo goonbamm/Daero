@@ -39,6 +39,8 @@ class StateTest(TestCase):
     def test_requires_streaming_model(self):
         with self.assertRaises(ValueError):
             create_app(object(), tail=lambda: None)
+        with self.assertRaises(ValueError):
+            create_app(object(), transducer=True, drafts=True)
 
 
 class TailTest(AioHTTPTestCase):
@@ -98,6 +100,32 @@ class TailTest(AioHTTPTestCase):
                 await socket.send_str("finish")
                 self.assertEqual(await socket.receive_json(), {"text": text, "final": True})
         self.assertEqual(self.calls, [])
+
+
+class DraftTest(AioHTTPTestCase):
+    async def get_application(self):
+        self.calls = []
+
+        def estimate(pcm):
+            self.calls.append(len(pcm) // (BLOCK * 2))
+            return "조건에 맞는 항목의 총합"
+
+        return create_app(object(), transducer=True, tail=lambda: estimate, drafts=True)
+
+    @patch("zipformer.Stream")
+    async def test_declarative_sentence_keeps_the_real_final(self, stream):
+        origin = str(self.server.make_url("/")).rstrip("/")
+        wording = "조건에 맞는 항목의"
+        stream.return_value.decode.side_effect = [(False, wording)] * 14 + [(True, wording + " 평균")]
+        async with self.client.ws_connect("/speech", origin=origin) as socket:
+            self.assertTrue((await socket.receive_json())["ready"])
+            for _ in range(14):
+                await socket.send_bytes(bytes(BLOCK * 2))
+            self.assertEqual((await socket.receive_json())["text"], wording)
+            self.assertEqual((await socket.receive_json())["tail"], wording + " 총합")
+            await socket.send_str("finish")
+            self.assertEqual(await socket.receive_json(), {"text": wording + " 평균", "final": True})
+        self.assertEqual(self.calls, [14])
 
 
 if __name__ == "__main__":

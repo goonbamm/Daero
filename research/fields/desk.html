@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="POLICY" />
+    <title>질문으로 만드는 기록장 · Daero</title>
+    <style>
+      /* STYLE */
+    </style>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+    >
+      <symbol id="mic-icon" viewBox="0 0 24 24">
+        <rect x="9" y="3" width="6" height="12" rx="3" />
+        <path d="M5 11a7 7 0 0 0 14 0m-7 7v3" />
+      </symbol>
+      <symbol id="code-icon" viewBox="0 0 24 24">
+        <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+      </symbol>
+      <symbol id="save-icon" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+      </symbol>
+      <symbol id="add-icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="edit-icon" viewBox="0 0 24 24">
+        <path d="m4 16 13-13 4 4-13 13-5 1zm10-10 4 4" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <img src="data:image/svg+xml;base64,DAERO_LOGO" width="27" height="27" alt="" />Daero<span
+            >기록장 실험</span
+          >
+        </div>
+        <button id="help">동작 원리</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1><label for="query">어떤 기록이 궁금하세요?</label></h1>
+      <p class="hint">조건과 궁금한 내용을 말하면 입력할 항목과 확인 방법을 설계합니다.</p>
+      <div id="editor">
+        <textarea
+          id="query"
+          rows="2"
+          maxlength="180"
+          spellcheck="false"
+          placeholder="지점이 서울이면 평균 대기 시간은?"
+          aria-describedby="scope"
+        ></textarea>
+        <div class="inline">
+          <button id="mic" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#mic-icon" /></svg><span>말하기</span>
+          </button>
+          <button id="replay" aria-pressed="false">음성 예시 듣기</button>
+          <span id="speech-status" role="status"></span>
+          <button id="clear">지우기</button>
+        </div>
+      </div>
+      <nav id="samples" aria-label="예시 질문"><span>예시</span></nav>
+      <p id="message" role="status" hidden></p>
+      <aside class="bar" id="pending" hidden>
+        <span
+          >새로 들은 문장이 달라서 입력 중인 기록장을 유지했습니다. 저장 전 입력값은 전환하면
+          사라집니다.</span
+        >
+        <button id="switch">바뀐 질문 적용</button>
+      </aside>
+      <div id="app" hidden>
+        <div id="design-info" class="bar">
+          <div class="inline">
+            <h2>생성된 기록장</h2>
+            <span id="elapsed"></span>
+          </div>
+          <div class="inline">
+            <button id="inspect">
+              <svg aria-hidden="true"><use href="#code-icon" /></svg>코드 보기
+            </button>
+            <button id="export">
+              <svg aria-hidden="true"><use href="#save-icon" /></svg>빈 앱 저장
+            </button>
+          </div>
+        </div>
+        <div class="bar" id="origin" hidden>
+          <span>같은 항목이 있는 기록장을 복사했습니다. 변경 사항은 이 질문에만 남습니다.</span
+          ><button id="separate">새로 시작</button>
+        </div>
+        <div id="workspace">
+          <section id="overview" class="card" aria-labelledby="title">
+            <div class="bar">
+              <h2 id="title"></h2>
+              <span id="tally"></span>
+            </div>
+            <strong id="result" aria-live="polite"></strong>
+            <div id="matches"></div>
+            <div id="results-bar" aria-hidden="true"></div>
+            <h3>조회 조건</h3>
+            <div id="filters" class="inputs"></div>
+          </section>
+          <section id="form" class="card" aria-label="기록 작성">
+            <div class="bar">
+              <h2 id="action-title">새 기록</h2>
+              <button id="cancel" hidden>취소</button>
+            </div>
+            <div id="columns" class="inputs"></div>
+            <div id="row-actions" class="inline">
+              <button id="remove" hidden>삭제하기</button>
+              <button id="apply" class="filled">
+                <svg aria-hidden="true"><use href="#add-icon" /></svg><span>기록 추가</span>
+              </button>
+            </div>
+          </section>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <section id="ledger" class="card" aria-labelledby="all">
+          <div class="bar">
+            <h2 id="all">전체 기록 <span id="total"></span></h2>
+            <div class="inline">
+              <button id="seed">예시 데이터 넣기</button>
+              <button id="blank" hidden>빈 기록장으로</button>
+              <button id="undo">실행 취소</button>
+            </div>
+          </div>
+          <p id="sample-note" hidden>
+            가상의 예시 데이터입니다. 직접 기록하려면 빈 기록장으로 전환하세요.
+          </p>
+          <p id="placeholder">첫 기록을 추가하세요. 조건에서 벗어난 기록도 여기에 남습니다.</p>
+          <div id="grid" role="region" aria-label="모든 원본 기록" tabindex="0" hidden>
+            <table>
+              <thead id="head"></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <details id="recent" hidden>
+        <summary>이 탭에서 만든 기록장</summary>
+        <div id="saved"></div>
+      </details>
+      <footer id="scope">
+        한국어 음성과 한국어·영어 글을 지원합니다. 직접 넣은 기록으로만 계산합니다. 이 탭을 닫으면
+        기록이 사라집니다.
+      </footer>
+    </main>
+    <dialog id="method" aria-labelledby="method-label">
+      <div class="bar">
+        <h2 id="method-label">어떻게 만드나요?</h2>
+        <form method="dialog"><button>닫기</button></form>
+      </div>
+      <p>
+        질문에서 찾은 이름과 조건으로 입력란, 기록 추가·수정·삭제, 검색과 집계 규칙을 만듭니다. 빈
+        앱에는 원본 데이터가 없습니다. 예시 데이터는 계산과 편집을 시험할 수 있는 가상 수치입니다.
+      </p>
+      <p>
+        음성 예시는 합성 음성과 미리 기록한 인식 결과를 같은 시간에 재생합니다. 앱은 재생 중 이
+        기기에서 생성됩니다. 말하기는 기기 내 한국어 인식 또는 별도로 실행한 로컬 서버를 사용합니다.
+      </p>
+      <p>
+        한 가지 결과와 최대 세 조건을 지원합니다. 이름과 값을 명확히 말하면 더 잘 동작합니다. 예를
+        들어 “지점이 서울인 주문의 평균 금액은?”이라고 말해 보세요.
+      </p>
+      <p>
+        입력 문장만으로 열 이름을 추정하므로 잘못 나눌 수 있습니다. 결괏값, 입력 항목과 비교 조건을
+        확인하세요. 표시 시간은 준비된 기기에서 규칙을 생성한 시간입니다. 화면 갱신과 음성 인식
+        시간은 제외합니다.
+      </p>
+      <p>
+        직접 입력한 기록은 메모리에만 남습니다. 같은 입력 항목과 형식의 질문은 기존 기록을 이어받을
+        수 있습니다. 저장한 HTML은 처음 질문에서 만든 조건과 규칙만 포함합니다. 공유 전 이름과
+        조건값을 확인하세요.
+      </p>
+      <details>
+        <summary>출처와 라이선스</summary>
+        <pre>NOTICES</pre>
+      </details>
+    </dialog>
+    <dialog id="code" aria-labelledby="code-label">
+      <div class="bar">
+        <h2 id="code-label">이 질문에서 생성한 프로그램</h2>
+        <form method="dialog"><button>닫기</button></form>
+      </div>
+      <p>입력과 조건, 계산, 각 버튼의 동작을 확인할 수 있습니다.</p>
+      <pre id="source"></pre>
+    </dialog>
+    <script>
+      /* SCRIPT */
+    </script>
+  </body>
+</html>
