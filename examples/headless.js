@@ -4,7 +4,7 @@ import { createSession, plan, compileRecipes } from 'realtime-genapp'
 
 const markdown = [
   '## 회고 | retro',
-  '```genlet',
+  '```daero',
   '["timer",600,60]',
   '["checklist",["Keep","Change"]]',
   '```',

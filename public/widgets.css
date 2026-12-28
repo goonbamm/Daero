@@ -13,15 +13,15 @@
     'Apple SD Gothic Neo',
     'Noto Sans CJK KR',
     sans-serif;
-  color: #182746;
-  --blue: #2954dc;
+  color: #192033;
+  --blue: #3157e5;
   --pale: #edf3ff;
-  --line: #e1e7f1;
+  --line: #e5e8ef;
   --gray: #52627c;
-  --panel-gap: clamp(16px, 3cqi, 28px);
-  --control-radius: 10px;
-  --field-edge: #cad5e6;
-  --panel-shadow: 0 8px 24px #223c7210, 0 1px 3px #223c7208;
+  --panel-gap: clamp(15px, 3.5cqi, 32px);
+  --control-radius: 9px;
+  --field-edge: #d6dae4;
+  --panel-shadow: 0 6px 25px #22325408, 0 2px 5px #20305206;
   --active-edge: #466bea;
   --danger: #b32c41;
   line-height: 1.5;
@@ -96,8 +96,8 @@
   box-shadow: 0 4px 12px #294fc938;
 }
 .genlet .widget {
-  border: 1px solid #dce4f2;
-  border-radius: 22px;
+  border: 1px solid #dfe3eb;
+  border-radius: 17px;
   background: white;
   box-shadow: var(--panel-shadow);
   min-width: 0;
@@ -611,8 +611,8 @@
 }
 .genlet .pg-outputs {
   padding: clamp(14px, 2cqi, 20px);
-  background: linear-gradient(108deg, #eff5ff 0%, #f4f7ff 100%);
-  border: 1px solid #dce6fa;
+  background: #f4f6fb;
+  border: 1px solid #eaeef6;
   border-radius: 15px;
   grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr));
   align-items: start;
@@ -644,7 +644,7 @@
   pointer-events: none;
 }
 .genlet .pg-outputs:has(> .pg-value:nth-child(3):last-child) .pg-value output {
-  font-size: clamp(20px, 2.7cqi, 26px);
+  font-size: clamp(19px, 2.65cqi, 26px);
 }
 .genlet .pg-outputs:has(> .pg-value:nth-child(3):last-child) .pg-value:first-child output {
   color: #214ece;
@@ -796,8 +796,8 @@
   margin: 0;
   font-size: 14px;
   color: #586a86;
-  background: #f8faff;
-  border: 1px dashed #d5dfef;
+  background: #f8f9fb;
+  border: 1px solid #f2f3f6;
   border-radius: 10px;
   text-align: center;
   padding: 12px;
@@ -1058,5 +1058,117 @@
   .genlet .pg-table th {
     padding: 9px 10px;
     min-width: 45px;
+  }
+}
+
+/* Keep all three measures on a single baseline when there is room.
+   A progress view gets its illustration from the renderer, never the prompt. */
+@container genlet (min-width: 405px) {
+  .genlet .pg-outputs:has(> .pg-value:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: clamp(14px, 2.4cqi, 24px);
+  }
+  .genlet .pg-outputs:has(> .pg-value:nth-child(3):last-child) > .pg-value:last-child {
+    grid-column: auto;
+  }
+}
+.genlet .widget.program:has(> .pg-summit) {
+  padding: var(--panel-gap);
+}
+.genlet .pg-heading.pg-summit {
+  margin: calc(-1 * var(--panel-gap)) calc(-1 * var(--panel-gap)) calc(var(--panel-gap) - 16px);
+  padding: var(--panel-gap);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(115deg, #eef4ff, #d6eaff);
+  border-bottom: none;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: clamp(110px, 20cqi, 192px);
+}
+.genlet .pg-summit .pg-landscape {
+  z-index: -1;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 85%;
+  height: 100%;
+  max-height: 26cqi;
+  pointer-events: none;
+  stroke: none;
+  fill: none;
+  mask-image: linear-gradient(90deg, transparent 20%, black 59%);
+}
+.genlet .pg-summit h2 {
+  flex: 0 1 100%;
+  font-size: clamp(20px, 3.6cqi, 34px);
+  letter-spacing: -0.045em;
+  padding-right: 47%;
+  line-height: 1.3;
+  color: #152846;
+  margin-bottom: 6px;
+}
+.genlet .pg-summit .pg-back {
+  background: #ffffffbf;
+  border-color: #d7e1ed;
+  min-height: 33px;
+  font-size: 12px;
+}
+.genlet .pg-summit .pg-back:disabled {
+  color: #586981;
+  background: #ffffff80;
+  border-color: #dde5f0;
+}
+.genlet .pg-panes:has(.pg-meter) .pg-results {
+  gap: 20px;
+}
+.genlet .pg-panes:has(.pg-meter) .pg-outputs:first-child {
+  background: #f2f6ff;
+  padding-block: clamp(18px, 2.9cqi, 32px);
+  border: 0;
+  border-radius: 12px;
+}
+.genlet .pg-panes:has(.pg-meter) .pg-value output {
+  margin-top: 8px;
+}
+.genlet .pg-panes .pg-meter progress {
+  height: 10px;
+}
+@container genlet (max-width:540px) {
+  .genlet .pg-summit .pg-landscape {
+    width: 100%;
+    max-height: 30cqi;
+    right: 0;
+    mask-image: linear-gradient(90deg, transparent 20%, black 50%);
+  }
+  .genlet .pg-summit h2 {
+    padding-right: 26%;
+    margin-bottom: 1px;
+  }
+  .genlet .pg-heading.pg-summit {
+    min-height: 110px;
+    gap: 7px;
+  }
+  .genlet .pg-panes:has(.pg-meter) .pg-results {
+    gap: 6px;
+  }
+}
+@container genlet (min-width:320px) and (max-width:404px) {
+  .genlet .pg-panes .pg-outputs:has(> .pg-value:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .genlet .pg-panes .pg-outputs:has(> .pg-value:nth-child(3):last-child) .pg-value:last-child {
+    grid-column: auto;
+  }
+  .genlet .pg-panes .pg-outputs:has(> .pg-value:nth-child(3):last-child) .pg-value output {
+    font-size: clamp(16px, 5cqi, 19px);
+  }
+  .genlet .pg-panes .pg-outputs:has(> .pg-value:nth-child(3):last-child) .pg-value span {
+    font-size: 12px;
   }
 }

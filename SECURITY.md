@@ -1,6 +1,8 @@
-# Security and privacy
+# Daero security and privacy
 
-Daero (formerly Genlet) is experimental. The Node and Python servers are development tools for one trusted user. They do not provide accounts, authentication, billing isolation or durable storage. Use synthetic data to test them.
+Daero is experimental. To try a text request on your own computer, open the [offline demo](demo/Daero.zip?raw=true) and leave optional providers off. Use synthetic data. Refreshing clears the session. Exported apps include the initial program and any literals in it.
+
+The Node and Python servers are development tools for one trusted user. They do not provide accounts, authentication, billing isolation or durable storage. The [compatibility guide](docs/daero.md) explains the configuration names below.
 
 ## Data boundaries
 

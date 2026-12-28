@@ -30,6 +30,10 @@ const license = await readFile(new URL('../LICENSE', import.meta.url), 'utf8')
 const style = await read('style.css')
 const html = (await read('index.html'))
   .replace('<html lang="ko">', '<html lang="ko" data-static>')
+  .replace(
+    /<link [^>]*href="\.\/process.css"[^>]*>/,
+    '<style>' + (await read('process.css')) + '</style>'
+  )
   .replace(/<link [^>]*href="\.\/style.css"[^>]*>/, () => '<style>' + style + '</style>')
   .replace(
     /<link [^>]*href="\.\/widgets.css"[^>]*>/,

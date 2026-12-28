@@ -1,8 +1,23 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { createMachine } from 'realtime-genapp'
+import { createMachine, createSession } from 'realtime-genapp'
+import { createIntentPlanner } from 'realtime-genapp/intent'
 import { designRecords } from 'realtime-genapp/records'
+
+test('both READMEs show the live planner’s draft and final outlines', () => {
+  const turn = createSession(createIntentPlanner()).begin()
+  const draft = '재질이 유리인 컵만 제작자별로 두께 평균'
+  const expected = [
+    turn.preview(draft).design.outline,
+    turn.commit(draft + '이랑 무게 최댓값을 보고 싶어').design.outline,
+  ]
+  for (const file of ['README.ko.md', 'README.md']) {
+    const text = readFileSync(new URL('../' + file, import.meta.url), 'utf8')
+    const outlines = [...text.matchAll(/^```text\n(.+)\n```$/gm)].map((m) => m[1])
+    assert.deepEqual(outlines, expected, file)
+  }
+})
 
 function example(file) {
   const text = readFileSync(new URL('../' + file, import.meta.url), 'utf8')

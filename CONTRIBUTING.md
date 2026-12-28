@@ -1,10 +1,23 @@
-# Contributing
+# Contributing to Daero
 
-Contributions can start with one small case where the wrong screen appeared. Use synthetic data. The most useful example includes the complete sequence of replacement hypotheses, the last committed app and the intended result. Keep voice clips, personal data and credentials out of issues and commits.
+Start with one request where Daero produced the wrong screen or result. Include the exact text, the action you took, what happened and what you expected. For speech issues, include each partial transcript and the final correction. Use synthetic examples. Keep voice clips, personal data and credentials out of issues and commits.
+
+## Follow one request through Daero
+
+Run `node examples/trace.mjs` from the checkout with Node.js 22 or newer. The [example](examples/trace.mjs) prints a draft and the final outline, adds three observations, then changes a filter. The assertions check that the same records can answer both questions.
+
+| Change | Start here | Check |
+| --- | --- | --- |
+| How a request selects a planner | [Intent planner](public/intent-planner.js) | [Planner tests](tests/intent-planner.test.js) |
+| How the planner binds names and conditions | [Field roles](public/intent-records.js) and [grouping](public/semantic.js) | [Record tests](tests/intent-records.test.js) |
+| How an outline turns into running code | [Compiler](public/outline.js) and [program reference](docs/program.md) | [Worked example](examples/trace.mjs) |
+| How the browser presents an app | [Renderer](public/widgets.js) and [program view](public/program-view.js) | [Responsive layout tests](tests/design-browser.js) |
+
+Use **Daero** in interface text and documentation. Keep public import paths and existing configuration keys compatible. See the [compatibility guide](docs/daero.md).
 
 ## Contributing a new goal
 
-Start with a short statement of purpose and a small behavioral test. Show what should happen after changing a value, pressing a button or revising a transcript. Keep a few unseen paraphrases for evaluation. Include failures and separate first attempts from retests.
+Start with a short statement of purpose and a small behavioral test. Show what should happen after changing a value, pressing a button or revising a transcript. Use `npm run report:unseen` to verify the [stored first-exposure results](research/unseen/README.md). Those questions are now regression data. For a new generalization claim, freeze the build and scoring rules before collecting fresh questions. Report all first attempts, including failures.
 
 The browser models use [authored relation phrases](research/goals/README.md#training-and-distribution). To extend a relation, add positive and ambiguous examples, run `npm run train`, test the generated program with `createMachine` and run `npm run check`. Use the smallest change that generalizes. Never place test answers or recorded apps in the production planner. Keep original captures and use a new run name when you remeasure. Do not include real speech, user prompts or downloaded weights in a PR.
 
@@ -24,6 +37,8 @@ For new program behavior, prefer an example in the existing [language](docs/prog
 - Keep contributions under the MIT license. Include sources and licenses for any assets. Do not commit third-party model weights.
 
 Use `npm run report` to inspect the recorded experiments. Follow the [research guide](research/README.md) to repeat them. The optional [local speech service](examples/voice/README.md) has a separate Python test suite. Regenerate screenshots and the animated lab demo with `npm run capture` using Chromium, Korean fonts and FFmpeg.
+
+The [GitHub Pages playground](https://goonbamm.github.io/realtime-genapp/) uses the same standalone build as the [offline download](demo/README.md). See [publishing and verification](docs/pages.md). Run `node scripts/workspace-capture.js` after `npm run build` to refresh the README screenshot.
 
 The downloads in the README are checked-in snapshots. Maintainers can rebuild them with `npm run demo` (Node and Python 3). `npm run check:demo` compares the single HTML file in each archive with a fresh build. Review source changes before regenerating them.
 

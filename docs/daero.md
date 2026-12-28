@@ -1,34 +1,55 @@
-# Daero로 바뀐 것과 그대로 쓸 수 있는 것
+# Daero 사용법과 호환성
 
-**Daero(대로)**는 ‘말하는 대로’에서 따온 이름입니다. 하고 싶은 일을 말하거나 쓰면 앱의 입력 항목과 동작을 추론하고, 말이 끝나기 전부터 가능한 조작을 열어 두는 브라우저 런타임입니다. 이전 이름은 Genlet입니다.
+[웹 데모](https://goonbamm.github.io/realtime-genapp/) · [프로젝트 소개](../README.ko.md) · [오프라인 데모](../demo/README.md) · [SDK](sdk.md) · [기존 프로젝트에서 쓰기](#기존-프로젝트에서-쓰기)
+
+**Daero**는 ‘말하는 대로’에서 따온 이름입니다. 하고 싶은 일을 말하거나 쓰면 브라우저에서 입력 항목과 계산 방법을 추정해 조작할 수 있는 화면을 만듭니다. 문장이 바뀌면 설계도 달라질 수 있습니다.
 
 ## 바로 써 보기
 
-[실행 데모](../demo/Daero.zip?raw=true)를 풀고 `Daero.html`을 여세요. “어느 카페의 평균 대기 시간이 가장 짧을까?”를 입력한 다음 느티 12분, 파도 15분, 느티 20분을 기록해 보세요. 느티 평균이 16분이 되면 파도가 첫 번째로 올라옵니다. 마지막 기록을 삭제하면 느티가 다시 첫 번째가 됩니다.
+[웹 데모](https://goonbamm.github.io/realtime-genapp/)를 열거나 [오프라인 데모](../demo/Daero.zip?raw=true)를 풀고 `Daero.html`을 여세요. “어느 카페의 평균 대기 시간이 가장 짧을까?”를 입력한 다음 느티 12분, 파도 15분, 느티 20분을 기록해 보세요. 느티 평균이 16분이 되면 파도가 첫 번째로 올라옵니다. 마지막 기록을 삭제하면 느티가 다시 첫 번째가 됩니다.
 
 글로 실행하는 데는 API 키가 필요 없습니다. 브라우저가 로컬 파일에서 마이크 사용을 제한하면 저장소 루트에서 Node.js 22 이상으로 `npm start`를 실행하고 표시된 주소로 접속하세요. 음성 인식 방식에 따라 소리가 외부 서비스로 전송될 수 있습니다. [설정과 개인정보](../SECURITY.md)를 먼저 확인하세요.
 
+## 한 문장이 앱으로 바뀌는 과정
+
+> 재질이 유리인 컵만 제작자별로 두께 평균이랑 무게 최댓값을 보고 싶어
+
+위 문장을 입력하고 **만들기**를 누른 뒤 [**생성 과정**](https://goonbamm.github.io/realtime-genapp/#process)을 여세요. 어떤 단어가 입력칸이 되고 어떤 표현이 계산 방법을 정했는지 확인할 수 있습니다.
+
+| 문장의 단서 | Daero의 설계 |
+| --- | --- |
+| 재질이 유리인 컵만 | 재질을 글자로 기록하고 집계 조건의 초기값을 ‘유리’로 설정합니다. |
+| 제작자별로 | 조건에 맞는 기록을 제작자 이름으로 묶습니다. |
+| 두께 평균이랑 무게 최댓값 | 두께와 무게를 숫자로 기록합니다. 제작자마다 두께의 평균과 무게의 최댓값을 한 행에 표시합니다. |
+
+**동작과 계산**에서 **설계 명세 보기**를 열면 위 내용을 압축한 한 줄이 나옵니다. **실행 코드 보기**에서는 입력 검증, 기록 추가, 조건 적용, 표 계산까지 확인할 수 있습니다. **실행 화면**으로 돌아가 재질 조건을 바꿔 보세요. 기록을 새로 입력할 필요 없이 같은 자료에서 표를 다시 계산합니다.
+
 ## 기존 프로젝트에서 쓰기
+
+사용자에게 표시하는 제품 이름은 **Daero**입니다. 저장소와 npm 패키지는 기존 프로젝트에서 같은 경로로 설치하고 불러올 수 있도록 `realtime-genapp`을 유지합니다. 이전 이름인 Genlet은 호환용 식별자와 원본 실험 자료, 저작권 표기에 남아 있습니다.
 
 | 항목 | 사용 방법 |
 | --- | --- |
-| 저장소와 설치 | [v0.7 개발 브랜치](https://github.com/goonbamm/realtime-genapp/tree/feat/daero-0.7)는 `npm install "github:goonbamm/realtime-genapp#feat/daero-0.7"`로 설치합니다. `#` 뒤에 전체 커밋 ID를 쓰면 해당 판본을 고정합니다. |
-| SDK | 기존 `realtime-genapp`, `realtime-genapp/browser`, `realtime-genapp/widgets.css` 경로를 유지합니다. |
+| 설치 | `npm install "github:goonbamm/realtime-genapp"`으로 설치합니다. 특정 버전이 필요하면 저장소 이름 뒤에 `#`과 전체 커밋 ID를 붙이세요. |
+| SDK | 데모와 같은 설계기는 `realtime-genapp/intent`에서 불러옵니다. 세션은 `realtime-genapp`, 화면 연결은 `realtime-genapp/browser`를 사용합니다. |
+| 스타일 | `realtime-genapp/widgets.css`를 불러옵니다. 기존 스타일을 적용한 프로젝트를 위해 위젯 컨테이너의 `.genlet` 클래스도 유지합니다. |
 | 설정과 레시피 | 새 레시피는 `daero` 코드 블록으로 저장합니다. 기존 `genlet` 블록도 같은 문서에서 쓸 수 있습니다. `GENLET_*` 환경 변수는 그대로 유지합니다. |
 | 저장해 둔 앱 | 기존 단일 HTML은 그 파일에 들어 있는 실행기로 열립니다. 새로 내보내는 파일의 기본 이름은 `daero-app.html`입니다. |
 | 실험 기록 | [비교표](comparison.md)는 현재 제품명인 Daero를 사용합니다. 측정 당시의 명령문, 원본 식별자, 녹화 영상과 결과를 보존했습니다. |
 
-아래 예시는 이 저장소 루트나 패키지를 설치한 프로젝트에서 실행할 수 있습니다. [SDK의 실제 함수](sdk.md)를 사용합니다.
+아래 예시는 데모와 같은 설계기로 요청을 해석합니다. 첫 문장에는 평균 두께만 있습니다. 문장이 끝나면 최대 무게도 계산합니다. 두 설계의 차이는 콘솔에 출력되는 짧은 [명세](outline.md#한국어)에서 확인할 수 있습니다.
 
 ```js
-import { designGoal, createMachine } from 'realtime-genapp'
+import { createSession } from 'realtime-genapp'
+import { createIntentPlanner } from 'realtime-genapp/intent'
 
-const goal = designGoal('90일 안에 자전거 살 돈 45만 원을 모으고 싶어.')
-if (goal) {
-  const app = createMachine(goal.source)
-  console.log(app.view)
-}
+const turn = createSession(createIntentPlanner()).begin()
+const draft = '재질이 유리인 컵만 제작자별로 두께 평균'
+console.log(turn.preview(draft)?.design?.outline)
+console.log(turn.commit(draft + '이랑 무게 최댓값을 보고 싶어')?.design?.outline)
 ```
+
+저장소 루트에서 `node examples/trace.mjs`를 실행하면 [같은 예제](../examples/trace.mjs)가 세 건을 추가하고 재질을 바꿉니다. ‘유리’를 선택하면 하린의 두께 평균은 2.5, 최대 무게는 240입니다. ‘도자기’로 바꾸면 도윤의 두께 평균 6과 최대 무게 280이 표시됩니다. 입력한 세 건은 그대로 유지됩니다.
 
 ## v0.7에서 일상 문제 풀기
 
@@ -56,4 +77,4 @@ if (goal) {
 
 [실험 결과와 실패 사례](../research/sprint/README.md) · [추론 과정](../research/sprint/METHOD.md) · [재현하기](../research/sprint/REPRODUCE.md)
 
-공개 GitHub의 기본 브랜치와 로컬 개발판의 기능은 다를 수 있습니다. v0.7을 확인하려면 이 소스의 루트에서 `npm ci` 후 `npm run demo`를 실행하거나 함께 제공한 오프라인 파일을 사용하세요. 음성 인식 모델은 HTML에 포함하지 않았습니다.
+현재 소스에서 오프라인 파일을 만들려면 Node.js 22 이상과 Python 3가 있는 환경에서 `npm ci` 후 `npm run demo`를 실행하세요. 음성 인식 모델은 HTML에 포함하지 않았습니다.

@@ -1,6 +1,6 @@
 # Daero experiments and examples
 
-[Project home](../README.md) · [한국어](research-guide.ko.md) · [Research index](../research/README.md) · [SDK](sdk.md)
+[Project home](../README.md) · [한국어](research-guide.ko.md) · [Offline demos](../demo/README.md) · [Research index](../research/README.md) · [SDK](sdk.md)
 
 Follow a question from its first words to a working app. Each study specifies its test set and when timing begins. A short time to the first frame can include an incorrect app. An interaction test also checks the result after an edit.
 
@@ -223,7 +223,7 @@ After inspecting the misses, we separated Korean superlatives from field names a
 [Download Daero.zip](../demo/Daero.zip?raw=true), extract it and open `Daero.html`. The compiler, interpreter, exporter and speech replay lab work offline. To use the microphone, your browser may require a local web server. For source checkout use Node.js 22 or newer. The default demo needs no npm install or API key.
 
 ```sh
-git clone --branch feat/daero-0.7 https://github.com/goonbamm/realtime-genapp.git
+git clone https://github.com/goonbamm/realtime-genapp.git
 cd realtime-genapp
 npm start
 ```
@@ -317,10 +317,10 @@ Personal recipes last until you close or refresh the tab. **가이드 → 내 �
 
 ## Embed it
 
-Install the v0.7 development branch from GitHub in a project that supports ES modules and CSS imports. Omitting the branch selects the current default release.
+Install Daero from GitHub in a project that supports ES modules and CSS imports.
 
 ```sh
-npm install "github:goonbamm/realtime-genapp#feat/daero-0.7"
+npm install "github:goonbamm/realtime-genapp"
 ```
 
 ```js

@@ -1,6 +1,6 @@
 # Daero 실험과 예제
 
-[프로젝트 소개](../README.ko.md) · [English](research-guide.md) · [연구 목록](../research/README.md) · [SDK](sdk.md)
+[프로젝트 소개](../README.ko.md) · [English](research-guide.md) · [오프라인 데모](../demo/README.md#한국어) · [연구 목록](../research/README.md) · [SDK](sdk.md)
 
 질문을 듣고 앱을 만들기까지 무엇을 측정했는지 실험별로 정리했습니다. 화면이 빨리 떠도 잘못된 앱일 수 있습니다. 조작 시험에서는 값을 바꾼 뒤에도 결과가 맞는지 확인합니다. 실험마다 사용한 문항과 측정 시작 시점이 다릅니다.
 
@@ -227,12 +227,12 @@ Qwen3 4B 한 개에 우편요금, 남은 자리, 카누 평균 속도, 액자 �
 [ZIP을 내려받아](../demo/Daero.zip?raw=true) 압축을 풀고 `Daero.html`을 여세요. 인터넷 없이 텍스트로 만들고 실행할 수 있습니다. Node.js 22 이상이 있으면 다음 명령으로 로컬 서버를 시작할 수 있습니다. 기본 실행에 패키지 설치나 API 키는 필요 없습니다.
 
 ```sh
-git clone --branch feat/daero-0.7 https://github.com/goonbamm/realtime-genapp.git
+git clone https://github.com/goonbamm/realtime-genapp.git
 cd realtime-genapp
 npm start
 ```
 
-위 명령은 v0.7 개발 브랜치를 받습니다. 다른 프로젝트에 연결할 때는 [SDK 설치 방법](daero.md)을 확인하세요.
+다른 프로젝트에 연결할 때는 [SDK 설치 방법](daero.md#기존-프로젝트에서-쓰기)을 확인하세요.
 
 [앱 만들기](http://127.0.0.1:3000)에서 각 행을 새 요청으로 시험하세요. 입력 중에는 미리 보고 Enter로 확정합니다. Shift+Enter로 줄을 바꾸고 Esc로 취소합니다.
 

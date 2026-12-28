@@ -1,0 +1,126 @@
+#process-view {
+  container-type: inline-size;
+  background: #fff;
+  border: 1px solid #e2e5ed;
+  border-radius: 16px;
+  color: #373e4c;
+  min-width: 0;
+  line-height: 1.6;
+  font-size: 15px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#process-view ol {
+  margin: 0;
+  padding: clamp(20px, 4.8cqi, 36px);
+  list-style: none;
+  counter-reset: part;
+}
+
+#process-view li {
+  position: relative;
+  counter-increment: part;
+  padding: 0 0 28px 39px;
+}
+
+#process-view li:last-child {
+  padding-bottom: 0;
+}
+
+#process-view li::before {
+  content: counter(part, decimal-leading-zero);
+  position: absolute;
+  inset: 1px auto auto 0;
+  font-weight: 700;
+  color: #3157e5;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+#process-view li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset: 32px auto 8px 8px;
+  width: 1px;
+  background: #e2e5ed;
+}
+
+#process-view h2 {
+  margin: 0 0 7px;
+  color: #191d28;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+}
+
+#process-view p {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+#process-view .process-status {
+  color: #3048ae;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+#process-view dl {
+  display: grid;
+  grid-template-columns: minmax(0, min(33%, 130px)) minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 0;
+}
+
+#process-view dt {
+  color: #586173;
+}
+
+#process-view dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#process-view details:first-of-type {
+  margin-top: 8px;
+}
+
+#process-view summary {
+  cursor: pointer;
+  color: #2d4bca;
+  font-weight: 600;
+  font-size: 14px;
+  padding-block: 9px;
+  width: fit-content;
+}
+
+#process-view pre {
+  margin: 2px 0 12px;
+  background: #f5f6f9;
+  color: #242e43;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  letter-spacing: 0;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+@container (max-width: 410px) {
+  #process-view li {
+    padding-left: 0;
+    padding-bottom: 22px;
+  }
+  #process-view h2 {
+    padding-left: 29px;
+  }
+  #process-view li::after {
+    display: none;
+  }
+  #process-view dl {
+    gap: 6px 10px;
+  }
+}

@@ -19,6 +19,7 @@ async function loadSource() {
     'expr',
     'program',
     'icons',
+    'landscape',
     'program-view',
     'formula',
     'schema',

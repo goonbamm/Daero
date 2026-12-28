@@ -1,4 +1,4 @@
-# Local speech in the playground
+# Local speech recognition for Daero
 
 [한국어 안내](#한국어-설정) · [Reproduce a browser trial](../../research/README.md) · [Data boundaries](../../SECURITY.md)
 

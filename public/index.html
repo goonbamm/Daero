@@ -3,7 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Daero · 실시간 앱 생성</title>
+    <title>Daero · 말하는 대로 만드는 앱</title>
+    <meta
+      name="description"
+      content="하고 싶은 일을 말하거나 입력하세요. Daero가 브라우저에서 입력 항목과 계산식을 설계하고, 바로 쓰는 앱으로 만듭니다. 생성 과정과 코드를 확인하고 HTML로 저장할 수 있습니다."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="stylesheet" href="./process.css" />
     <link rel="icon" href="./logo.svg" />
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./widgets.css" />
@@ -13,125 +19,172 @@
   <body>
     <header>
       <div class="brand"><img src="./logo.svg" alt="" />Daero</div>
-      <nav>
+      <nav aria-label="도구">
         <span id="status"><i></i>로컬 모드</span>
         <button id="lab-link"><span data-icon="lab"></span>실험실</button>
         <button id="history" aria-label="요청 기록"><span data-icon="history"></span>기록</button>
         <button id="help"><span data-icon="book"></span>가이드</button>
+        <a
+          class="repository"
+          href="https://github.com/goonbamm/realtime-genapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Daero GitHub"
+          title="GitHub에서 소스 보기"
+        >
+          <span data-icon="github"></span><span>GitHub</span>
+        </a>
       </nav>
     </header>
     <main id="editor">
       <div class="intro">
-        <h1>무엇을 하고 싶으세요?</h1>
-        <form id="prompt">
-          <div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-          <textarea
-            id="text"
-            rows="2"
-            autocomplete="off"
-            spellcheck="false"
-            aria-label="앱 요청"
-            maxlength="2000"
-            placeholder="하고 싶은 일만 말해 보세요. 화면과 계산은 AI가 설계해요."
-          ></textarea>
-          <button id="mic" type="button" aria-label="음성으로 입력" title="음성으로 입력">
-            <span data-icon="mic"></span>
-          </button>
-          <button class="primary" aria-label="요청 적용" title="요청 적용 (Enter)">
-            <span data-icon="arrow"></span>
-          </button>
-        </form>
-        <div id="ideas">
-          <button id="other" class="secondary" aria-expanded="false" aria-controls="examples rules">
-            <span data-icon="plus"></span>더 보기
-          </button>
+        <div class="compose">
+          <h1>어떤 앱을 만들까요?</h1>
+          <form id="prompt">
+            <textarea
+              id="text"
+              rows="2"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="앱 요청"
+              maxlength="2000"
+              placeholder="원하는 결과를 한 문장으로 입력하세요."
+            ></textarea>
+            <div class="prompt-bottom">
+              <button id="mic" type="button" title="음성으로 입력">
+                <span data-icon="mic"></span>
+                <div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="mic-label">말하기</span>
+              </button>
+              <button class="primary" title="요청 적용 (Enter)">
+                만들기<span data-icon="send"></span>
+              </button>
+            </div>
+          </form>
+          <div class="input-options">
+            <label id="speech-option"
+              >음성
+              <select id="speech-language" aria-label="음성 인식 언어">
+                <option value="ko-KR">한국어</option>
+                <option value="en-US">English</option>
+              </select>
+            </label>
+            <label title="마이크를 한 번 더 누를 때까지 중간 결과를 이어 붙입니다. 최대 20초."
+              ><input type="checkbox" id="continuous" /> 여러 문장 듣기</label
+            >
+            <button type="button" id="listen" title="합성 음성으로 예시 듣기">
+              <span data-icon="play"></span>예시 듣기
+            </button>
+            <label
+              id="device-option"
+              hidden
+              title="지원하는 브라우저에 이미 설치된 언어 모델만 사용합니다."
+            >
+              <input
+                type="checkbox"
+                id="device"
+                autocomplete="off"
+                aria-describedby="device-note"
+              />
+              기기 AI로 보완
+            </label>
+            <label
+              id="prefill-option"
+              hidden
+              title="실험 기능입니다. 인식 중 일치한 앞부분을 이 서버에 한 번 먼저 보냅니다."
+            >
+              <input type="checkbox" id="prefill" autocomplete="off" /> 음성 앞부분 미리 보내기
+            </label>
+            <label
+              id="ahead-option"
+              hidden
+              title="현재 기기의 AI로 음성 인식 중 한 문장을 보내 생성을 한 번 시도하며, 인식이 바뀌면 취소합니다."
+            >
+              <input type="checkbox" id="ahead" autocomplete="off" /> 인식 확정 전 생성
+            </label>
+            <label
+              id="context-option"
+              hidden
+              title="생성할 때 지금 화면의 프로그램도 함께 보냅니다."
+              ><input type="checkbox" id="context" /> AI로 현재 앱 수정</label
+            >
+            <button id="ai" hidden><span data-icon="spark"></span>AI로 생성</button>
+          </div>
+          <p id="device-note" role="status" hidden></p>
+          <p id="worker-note" hidden>
+            미지원 요청을 확정하면 이 서버의 AI로 보냅니다. 수십 초 이상 걸릴 수 있어요. 민감한
+            정보는 입력하지 마세요.
+          </p>
+          <p id="ahead-note" hidden>
+            인식 중인 문장 하나를 이 기기의 모델에 먼저 보냅니다. 최종 문장과 같을 때만 사용합니다.
+            여러 문장 듣기와 현재 앱 수정에서는 작동하지 않습니다. CPU 사용량이 늘 수 있습니다.
+          </p>
+          <p id="speech-note" hidden>
+            마이크를 누르면 최대 20초의 음성을 이 서버로 전송해 인식합니다. 앱에서 녹음 파일을
+            저장하지 않습니다.
+          </p>
+          <div role="status" id="message" hidden></div>
+          <div aria-hidden="true" id="generation-elapsed" hidden></div>
         </div>
-        <div id="rules" hidden></div>
-        <div id="examples" hidden></div>
-        <div class="input-options">
-          <label id="speech-option"
-            >음성
-            <select id="speech-language" aria-label="음성 인식 언어">
-              <option value="ko-KR">한국어</option>
-              <option value="en-US">English</option>
-            </select>
-          </label>
-          <label title="마이크를 한 번 더 누를 때까지 중간 결과를 이어 붙입니다. 최대 20초."
-            ><input type="checkbox" id="continuous" /> 여러 문장 듣기</label
-          >
-          <label
-            id="device-option"
-            hidden
-            title="지원하는 브라우저에 이미 설치된 언어 모델만 사용합니다."
-          >
-            <input type="checkbox" id="device" autocomplete="off" aria-describedby="device-note" />
-            기기 AI로 보완
-          </label>
-          <label
-            id="prefill-option"
-            hidden
-            title="실험 기능입니다. 인식 중 일치한 앞부분을 이 서버에 한 번 먼저 보냅니다."
-          >
-            <input type="checkbox" id="prefill" autocomplete="off" /> 음성 앞부분 미리 보내기
-          </label>
-          <label
-            id="ahead-option"
-            hidden
-            title="현재 기기의 AI로 음성 인식 중 한 문장을 보내 생성을 한 번 시도하며, 인식이 바뀌면 취소합니다."
-          >
-            <input type="checkbox" id="ahead" autocomplete="off" /> 인식 확정 전 생성
-          </label>
-          <label id="context-option" hidden title="생성할 때 지금 화면의 프로그램도 함께 보냅니다."
-            ><input type="checkbox" id="context" /> AI로 현재 앱 수정</label
-          >
-          <button type="button" id="listen" title="합성 음성으로 예시 듣기">
-            <span data-icon="play"></span>예시 듣기
-          </button>
-          <button id="ai" hidden><span data-icon="spark"></span>AI로 생성</button>
-        </div>
-        <p id="device-note" role="status" hidden></p>
-        <p id="worker-note" hidden>
-          미지원 요청을 확정하면 이 서버의 AI로 보냅니다. 수십 초 이상 걸릴 수 있어요. 민감한 정보는
-          입력하지 마세요.
-        </p>
-        <p id="ahead-note" hidden>
-          인식 중인 문장 하나를 이 기기의 모델에 먼저 보냅니다. 최종 문장과 같을 때만 사용합니다.
-          여러 문장 듣기와 현재 앱 수정에서는 작동하지 않습니다. CPU 사용량이 늘 수 있습니다.
-        </p>
-        <p id="speech-note" hidden>
-          마이크를 누르면 최대 20초의 음성을 이 서버로 전송해 인식합니다. 앱에서 녹음 파일을
-          저장하지 않습니다.
-        </p>
-        <div role="status" id="message" hidden></div>
-        <div aria-hidden="true" id="generation-elapsed" hidden></div>
+        <section id="early" aria-label="미리 입력" hidden>
+          <p></p>
+          <div></div>
+        </section>
+        <section class="samples" aria-labelledby="sample-heading">
+          <div class="sample-heading">
+            <h2 id="sample-heading">예시 요청</h2>
+          </div>
+          <div id="ideas">
+            <button
+              id="other"
+              class="secondary"
+              aria-expanded="false"
+              aria-controls="examples rules"
+            >
+              <span data-icon="down"></span>더 보기
+            </button>
+          </div>
+          <div id="rules" hidden></div>
+          <div id="examples" hidden></div>
+        </section>
       </div>
-      <section id="early" aria-label="미리 입력" hidden>
-        <p></p>
-        <div></div>
-      </section>
       <section class="stage" aria-label="생성한 앱">
         <div class="tools">
-          <div class="label"><span data-icon="monitor"></span>실행 화면</div>
-          <button id="metric" title="화면 반영 시간과 최근 음성 측정 보기">
-            <span data-icon="bolt"></span><span id="ms">…</span>
-          </button>
-          <span id="route" hidden></span>
-          <div class="actions">
-            <button id="edit-rule" title="동작 규칙 편집">
-              <span data-icon="code"></span>규칙
+          <div class="views" role="group" aria-label="앱 보기 방식">
+            <button type="button" id="live" aria-pressed="true" aria-controls="live-view">
+              <span data-icon="monitor"></span>실행 화면
             </button>
-            <button id="code" title="앱 명세 보기"><span data-icon="download"></span>명세</button>
+            <button type="button" id="process" aria-pressed="false" aria-controls="process-view">
+              <span data-icon="flow"></span>생성 과정
+            </button>
+          </div>
+          <div class="actions">
+            <button id="edit-rule" title="동작 규칙 편집" aria-label="규칙">
+              <span data-icon="code"></span><span>규칙</span>
+            </button>
+            <button id="code" title="앱 명세와 내보내기" aria-label="명세">
+              <span data-icon="download"></span><span>명세</span>
+            </button>
             <button id="expand" aria-label="크게 보기" title="크게 보기">
               <span data-icon="expand"></span>
             </button>
           </div>
         </div>
-        <div id="interpretation" role="note" aria-label="처음 해석한 조건" hidden></div>
-        <div id="surface"></div>
-        <div id="empty" hidden>하고 싶은 일을 이야기하거나 위 예시를 선택하세요.</div>
-        <div id="tip">
-          <span data-icon="spark"></span><span id="hint">이어서 요청해 보세요</span
-          ><button id="follow"></button>
+        <div id="process-view" hidden></div>
+        <div id="live-view">
+          <div id="interpretation" role="note" aria-label="처음 해석한 조건" hidden></div>
+          <div id="surface"></div>
+          <div id="empty" hidden>하고 싶은 일을 이야기하거나 예시를 선택하세요.</div>
+          <div class="footline">
+            <button id="metric" title="화면 반영 시간과 최근 음성 측정 보기">
+              <span data-icon="bolt"></span><span id="ms">…</span>
+            </button>
+            <span id="route" hidden></span>
+            <div id="tip">
+              <span data-icon="spark"></span><span id="hint">이어서 요청해 보세요</span
+              ><button id="follow"></button>
+            </div>
+          </div>
         </div>
       </section>
     </main>

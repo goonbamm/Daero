@@ -71,6 +71,7 @@
     "public/objectives.js",
     "public/capabilities.js",
     "public/columns.js",
+    "public/landscape.js",
     "public/program-view.js",
     "public/synthesis.js",
     "public/induce.js",
@@ -123,6 +124,7 @@
     "public/valley.webp",
     "docs/sdk.md",
     "docs/daero.md",
+    "docs/pages.md",
     "docs/comparison.md",
     "docs/program.md",
     "docs/outline.md",
@@ -131,6 +133,7 @@
     "docs/goals.md",
     "docs/research-guide.md",
     "docs/research-guide.ko.md",
+    "docs/media/daero.png",
     "docs/media/daero-apps.png",
     "docs/media/composition.png",
     "docs/media/purpose.jpg",
@@ -175,11 +178,11 @@
     "report:program": "node research/generation/report.js",
     "check:research": "node research/replay.js --check && node research/replay.js --validation --check && node research/encoding.js --check && npm run report && npm run report:unseen",
     "check:data": "node scripts/semantic.js --check && node scripts/intent-records.js --check && node scripts/quantity.js --check && node scripts/records.js --check && node research/conversation/routing.js --check && node research/math/routing.js --check && node scripts/recipes.js --check && node scripts/fixtures.js --check && node scripts/train.js --check && node scripts/effects.js --check && node scripts/slots.js --check && node scripts/signals.js --check && node scripts/utterances.js --check",
-    "test:browser": "node tests/browser.js && node tests/program-browser.js && node tests/design-browser.js && node tests/speech-meter.js && node tests/study.js && node tests/goal-study.js && node tests/comparison-browser.js && node tests/sprint-browser.js && node tests/purpose-browser.js && node tests/models-browser.js && node tests/math-browser.js && node tests/math-ear.js && node tests/math-review.js && node tests/fields-browser.js && node tests/quantity-browser.js && node tests/record-browser.js && node tests/record-draft-browser.js && node tests/conversation-browser.js && node tests/outline-browser.js && node tests/pooled-browser.js && node tests/ahead-browser.js && node tests/resident-browser.js && node tests/open-browser.js && node tests/listen-browser.js && node tests/notebook-browser.js && node tests/notebook-live.js && node tests/cross-browser.js && node scripts/intent-capture.js --check",
+    "test:browser": "node tests/browser.js && node tests/program-browser.js && node tests/design-browser.js && node tests/process-browser.js && node tests/speech-meter.js && node tests/study.js && node tests/goal-study.js && node tests/comparison-browser.js && node tests/sprint-browser.js && node tests/purpose-browser.js && node tests/models-browser.js && node tests/math-browser.js && node tests/math-ear.js && node tests/math-review.js && node tests/fields-browser.js && node tests/quantity-browser.js && node tests/record-browser.js && node tests/record-draft-browser.js && node tests/conversation-browser.js && node tests/outline-browser.js && node tests/pooled-browser.js && node tests/ahead-browser.js && node tests/resident-browser.js && node tests/open-browser.js && node tests/listen-browser.js && node tests/notebook-browser.js && node tests/notebook-live.js && node tests/cross-browser.js && node scripts/intent-capture.js --check",
     "bench:program": "node research/generation/browser.js",
     "bench:dynamics": "node research/generation/dynamics-browser.js",
     "check": "npm test && npm run types && npm run check:data && npm run check:research && npm run build && npm run study && npm run test:browser",
-    "capture": "node scripts/capture.js && node scripts/ledger.js && node scripts/program-demo.js && npm run build && node scripts/goal-capture.js && node scripts/purpose-capture.js && node scripts/intent-capture.js"
+    "capture": "node scripts/capture.js && node scripts/ledger.js && node scripts/program-demo.js && npm run build && node scripts/goal-capture.js && node scripts/purpose-capture.js && node scripts/intent-capture.js && node scripts/workspace-capture.js"
   },
   "devDependencies": {
     "axe-core": "4.11.0",

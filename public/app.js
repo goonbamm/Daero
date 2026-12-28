@@ -1,3 +1,4 @@
+import { showProcess } from './process-view.js'
 import { openResident, residentResponse } from './resident.js'
 import { missingCapability } from './capabilities.js'
 import { portable, downloadHTML } from './portable.js'
@@ -75,11 +76,11 @@ const examples = [
   ['calculator', '계산기', '주문 계산기: 단가 4500원 × 수량 12개 - 쿠폰 500원'],
 ]
 const goals = [
-  ['target', '자전거 자금', '90일 안에 자전거 살 돈 45만 원을 모으고 싶어'],
-  ['rows', '여행비 정산', '친구들이랑 여행 왔는데 누가 얼마를 냈는지 너무 헷갈려.'],
-  ['checklist', '냉장고', '냉장고에 있는 음식들이 자꾸 상해서 버리게 돼.'],
-  ['wave', '반려견 약', '우리 강아지가 약을 먹었는지 가족끼리 자꾸 헷갈려.'],
-  ['timer', '대기 시간', '어느 카페의 평균 대기 시간이 가장 짧을까?'],
+  ['bike', '자전거 자금', '90일 안에 자전거 살 돈 45만 원을 모으고 싶어'],
+  ['bag', '여행비 정산', '친구들이랑 여행 왔는데 누가 얼마를 냈는지 너무 헷갈려.'],
+  ['fridge', '냉장고', '냉장고에 있는 음식들이 자꾸 상해서 버리게 돼.'],
+  ['pill', '반려견 약', '우리 강아지가 약을 먹었는지 가족끼리 자꾸 헷갈려.'],
+  ['coffee', '대기 시간', '어느 카페의 평균 대기 시간이 가장 짧을까?'],
   ['calculator', '공동 주문', '단가와 수량에 배송비도 포함해서 똑같이 나누면 얼마야?'],
 ]
 const ideas = [
@@ -331,6 +332,23 @@ function stop() {
   $('#mic').setAttribute('aria-pressed', false)
   message()
 }
+// Inspect the same in-memory proposal as the renderer. Switching views
+// must not re-plan a goal or replace a user's current VM and inputs.
+const processView = $('#process-view')
+let displayedRequest = ''
+function refreshProcess() {
+  if (processView.hidden) return
+  showProcess(processView, current, displayedRequest, session.state.phase)
+}
+function inspect(enabled) {
+  processView.hidden = !enabled
+  $('#live-view').hidden = enabled
+  $('#live').setAttribute('aria-pressed', String(!enabled))
+  $('#process').setAttribute('aria-pressed', String(enabled))
+  if (enabled) refreshProcess()
+}
+$('#live').onclick = () => inspect(false)
+$('#process').onclick = () => inspect(true)
 let lastGoal
 function paint(specs, start = performance.now(), measure = true) {
   const pg = specs.find((s) => s.type === 'program')
@@ -340,6 +358,12 @@ function paint(specs, start = performance.now(), measure = true) {
   render(specs, session.state.committed, { sameTurn, turn: session.state })
   lastGoal = inferred && session.state.phase === 'preview' ? session.state.id : null
   current = specs
+  // A failed revision discards its preview and brings back the committed app.
+  displayedRequest =
+    specs === saved.specs || ['waiting', 'unrecognized'].includes(session.state.phase)
+      ? saved.text
+      : input.value
+  refreshProcess()
   $('#empty').hidden = specs.length !== 0
   $('#context-option').hidden =
     !!resident || $('#ai').hidden || !saved.specs.some((s) => s.type === 'program')
@@ -1241,6 +1265,9 @@ async function startModel(prefetched = false, full = false, meter, prepared) {
     if (!done || !specs.length || pending || decoder.decode() || missing.length) throw new Error()
     remember(text, turn.finish(specs).visible)
     render(saved.specs, saved.specs)
+    current = saved.specs
+    displayedRequest = saved.text
+    refreshProcess()
     meter?.show(saved.specs, true)
     stop()
     if (specs[0]?.type === 'program') {
@@ -1322,7 +1349,10 @@ function boot() {
       return
     }
   }
-  execute(goals[location.hash === '#purpose' ? 1 : 0][2])
+  if (location.hash === '#glass' || location.hash === '#process') {
+    execute(ideas.find(([, label]) => label === '유리 공예')[2])
+    if (location.hash === '#process') inspect(true)
+  } else execute(goals[location.hash === '#purpose' ? 1 : 0][2])
   if (location.hash === '#lab' || location.hash === '#listen') navigate()
 }
 boot()

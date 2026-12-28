@@ -1,22 +1,47 @@
 # Daero SDK
 
-Use `realtime-genapp` for package imports. The [compatibility guide](daero.md) covers existing `GENLET_*` settings, recipes and `.genlet` styles.
+Daero runs in the browser or in Node.js. It ships as ES modules with TypeScript declarations and no runtime dependencies. The [package name](daero.md#기존-프로젝트에서-쓰기) remains `realtime-genapp` for compatibility.
 
-ES modules, no runtime dependencies. The root entry point is headless. The optional browser entry needs a DOM. TypeScript declarations ship with both. With a checkout use relative paths to `public/index.js`, `public/browser.js` and `public/widgets.css`. Install the v0.7 development SDK with `npm install "github:goonbamm/realtime-genapp#feat/daero-0.7"`. To pin a build, replace the branch after `#` with its full Git commit ID.
+```sh
+npm install "github:goonbamm/realtime-genapp"
+```
+
+To pin a build, append `#` and a full Git commit ID to the repository name.
+
+| Entry point | Use it to |
+| --- | --- |
+| `realtime-genapp/intent` | Interpret a request with the demo planner. |
+| `realtime-genapp` | Manage a session, compile an outline or run a program without a DOM. |
+| `realtime-genapp/browser` | Mount a session and render live controls in a DOM container. |
+| `realtime-genapp/widgets.css` | Apply the shared widget styles to a browser integration. |
 
 ## The demo planner
 
-`createIntentPlanner(markdown?)` runs locally. It adds two small Korean role models to the record planner with inferred attributes enabled. It copies nouns from the request, selects fields, links measures to reductions and compiles a checked program. It can combine a filter, multiple grouping columns, more than one reduction and an ordering. Its decisions also depend on grammar rules. Review the fields, comparison signs and results before relying on them.
+`createIntentPlanner(markdown?)` runs locally. For Korean record and grouping requests, two small models and grammar rules identify how words in the request relate to each other. In the example below the user wants the mean thickness and maximum weight of glass cups for each maker.
 
 ```js
 import { createSession } from 'realtime-genapp'
 import { createIntentPlanner } from 'realtime-genapp/intent'
 
-const session = createSession(createIntentPlanner())
-session.begin().commit('재질이 유리인 컵만 제작자별로 두께 평균이랑 무게 최댓값을 보고 싶어')
+const turn = createSession(createIntentPlanner()).begin()
+const draft = '재질이 유리인 컵만 제작자별로 두께 평균'
+const preview = turn.preview(draft)
+const result = turn.commit(draft + '이랑 무게 최댓값을 보고 싶어')
+console.log(preview?.design?.outline)
+console.log(result?.design?.outline)
 ```
 
-The demo renders this [editable filter and table](media/composition.png) with the same browser widgets as other programs. Changing the material recomputes both statistics and keeps all original rows. See the [first-exposure evaluation](../research/unseen/README.md) for failures and limits. The planner is synchronous and makes no model requests over the network. It does not handle arbitrary workflows.
+Each call receives the complete transcript so far. The draft already has the material filter, the maker field and the first measure. The final [outline](outline.md) introduces a numeric weight field and a maximum.
+
+```text
+제작자 두께# 무게# 재질 | by 제작자 | mean 두께 | max 무게 | where 재질 = 일치_재질 유리
+```
+
+The compiler checks the field types and generates a [program](program.md) with an add action, row storage and an editable filter. It selects rows before grouping them, even though the `where` clause appears last. The renderer supplies the [form and results table](media/composition.png). Changing the material recomputes both statistics from the same rows.
+
+In the demo, enter the request and open **생성 과정** (generation steps). Expand **설계 명세 보기** for the outline or **실행 코드 보기** for the compiled program. The inspector shows the initial program configuration. Switch back to **실행 화면** to work with your live data.
+
+Run `node examples/trace.mjs` in a checkout to [inspect both outlines and test the results](../examples/trace.mjs). Review the fields, comparison signs and calculations before relying on a proposal. The planner runs synchronously without network inference, and many unfamiliar requests still fail. See the [first-exposure evaluation](../research/unseen/README.md).
 
 ## Record books
 
@@ -50,7 +75,7 @@ For Korean requests, pass `{ infer: true }` to `designRecords` or as the second 
 
 `query` describes initial conditions only. A count uses a null target. Each of one to three distinct filters has a column, a comparison and a string literal. Numeric literals become editable numbers. The filter and new row share initial values but can be edited independently. The score is a decoding heuristic. Verify the proposed labels, operations and boundaries, especially for spoken names. The model cannot fetch data. Each independent request starts a new, empty book with room for 100 records. When you render it, let the user see and change the filters. Do not persist a generated program without considering that its field names and defaults can contain user data.
 
-The English models use [WikiSQL](https://github.com/salesforce/WikiSQL) under the included BSD 3-Clause notice. The Korean model uses generated training sentences. See [training and integration measurements](https://github.com/goonbamm/realtime-genapp/tree/feat/daero-0.7/research/conversation). The record module adds 205,737 bytes of weights before base64 and bundling. Weights are unpacked once per language.
+The English models use [WikiSQL](https://github.com/salesforce/WikiSQL) under the included BSD 3-Clause notice. The Korean model uses generated training sentences. See [training and integration measurements](../research/conversation/README.md). The record module adds 205,737 bytes of weights before base64 and bundling. Weights are unpacked once per language.
 
 ## Optional Korean word problems
 

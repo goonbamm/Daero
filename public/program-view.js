@@ -1,5 +1,6 @@
 import { createMachine } from './program.js'
 import { icon } from './icons.js'
+import { landscape } from './landscape.js'
 
 // This is the only boundary between programs and the DOM. The interpreter
 // returns data. It cannot supply HTML, tag names, styles, URLs or listeners.
@@ -187,7 +188,11 @@ export function programView(node, spec, ko, previous, sameTurn = false, proposal
   )
   const undo = el('button', 'pg-back', ko ? '실행 취소' : 'Undo')
   const reset = el('button', 'pg-back', ko ? '초기화' : 'Reset')
-  heading.prepend(icon(symbol(machine.view)))
+  const emblem = symbol(machine.view)
+  if (emblem === 'target') {
+    head.classList.add('pg-summit')
+    head.append(landscape(/자전거|\b(?:bike|bicycle|cycling)\b/i.test(machine.title)))
+  } else heading.prepend(icon(emblem))
   for (const [button, name] of [
     [undo, 'undo'],
     [reset, 'reset'],
