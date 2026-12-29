@@ -1,0 +1,292 @@
+{
+  "developmentOnly": true,
+  "examples": 1020,
+  "updates": 16192,
+  "parameters": {
+    "A": 267312,
+    "B": 295314
+  },
+  "counts": {
+    "dev": {
+      "agreement": {
+        "n": 96,
+        "outside": 48,
+        "final": 80,
+        "early40": 68,
+        "clean40": 67,
+        "declined": 15,
+        "wrong": 2,
+        "outsideDraft": 5,
+        "false": 4
+      },
+      "relaxed": {
+        "n": 96,
+        "outside": 48,
+        "final": 80,
+        "early40": 68,
+        "clean40": 67,
+        "declined": 15,
+        "wrong": 2,
+        "outsideDraft": 5,
+        "false": 4
+      },
+      "A": {
+        "n": 96,
+        "outside": 48,
+        "final": 76,
+        "early40": 66,
+        "clean40": 65,
+        "declined": 19,
+        "wrong": 2,
+        "outsideDraft": 5,
+        "false": 3
+      },
+      "B": {
+        "n": 96,
+        "outside": 48,
+        "final": 79,
+        "early40": 67,
+        "clean40": 66,
+        "declined": 16,
+        "wrong": 2,
+        "outsideDraft": 5,
+        "false": 4
+      }
+    },
+    "shift": {
+      "agreement": {
+        "n": 96,
+        "outside": 48,
+        "final": 79,
+        "early40": 66,
+        "clean40": 65,
+        "declined": 16,
+        "wrong": 5,
+        "outsideDraft": 4,
+        "false": 4
+      },
+      "relaxed": {
+        "n": 96,
+        "outside": 48,
+        "final": 79,
+        "early40": 66,
+        "clean40": 65,
+        "declined": 16,
+        "wrong": 5,
+        "outsideDraft": 4,
+        "false": 4
+      },
+      "A": {
+        "n": 96,
+        "outside": 48,
+        "final": 75,
+        "early40": 63,
+        "clean40": 62,
+        "declined": 20,
+        "wrong": 5,
+        "outsideDraft": 4,
+        "false": 2
+      },
+      "B": {
+        "n": 96,
+        "outside": 48,
+        "final": 78,
+        "early40": 66,
+        "clean40": 65,
+        "declined": 17,
+        "wrong": 5,
+        "outsideDraft": 4,
+        "false": 2
+      }
+    },
+    "pairs": {
+      "agreement": {
+        "n": 96,
+        "outside": 96,
+        "final": 79,
+        "early40": 76,
+        "clean40": 76,
+        "declined": 16,
+        "wrong": 2,
+        "outsideDraft": 76,
+        "false": 58
+      },
+      "relaxed": {
+        "n": 96,
+        "outside": 96,
+        "final": 80,
+        "early40": 76,
+        "clean40": 76,
+        "declined": 14,
+        "wrong": 2,
+        "outsideDraft": 76,
+        "false": 62
+      },
+      "A": {
+        "n": 96,
+        "outside": 96,
+        "final": 76,
+        "early40": 72,
+        "clean40": 72,
+        "declined": 19,
+        "wrong": 2,
+        "outsideDraft": 76,
+        "false": 54
+      },
+      "B": {
+        "n": 96,
+        "outside": 96,
+        "final": 77,
+        "early40": 73,
+        "clean40": 73,
+        "declined": 18,
+        "wrong": 2,
+        "outsideDraft": 76,
+        "false": 51
+      }
+    },
+    "second": {
+      "agreement": {
+        "n": 120,
+        "outside": 60,
+        "final": 95,
+        "early40": 91,
+        "clean40": 79,
+        "declined": 20,
+        "wrong": 17,
+        "outsideDraft": 4,
+        "false": 2
+      },
+      "relaxed": {
+        "n": 120,
+        "outside": 60,
+        "final": 97,
+        "early40": 91,
+        "clean40": 79,
+        "declined": 16,
+        "wrong": 17,
+        "outsideDraft": 4,
+        "false": 3
+      },
+      "A": {
+        "n": 120,
+        "outside": 60,
+        "final": 93,
+        "early40": 88,
+        "clean40": 77,
+        "declined": 21,
+        "wrong": 17,
+        "outsideDraft": 4,
+        "false": 3
+      },
+      "B": {
+        "n": 120,
+        "outside": 60,
+        "final": 93,
+        "early40": 88,
+        "clean40": 77,
+        "declined": 21,
+        "wrong": 17,
+        "outsideDraft": 4,
+        "false": 2
+      }
+    },
+    "third": {
+      "agreement": {
+        "n": 120,
+        "outside": 60,
+        "final": 98,
+        "early40": 94,
+        "clean40": 85,
+        "declined": 19,
+        "wrong": 12,
+        "outsideDraft": 7,
+        "false": 7
+      },
+      "relaxed": {
+        "n": 120,
+        "outside": 60,
+        "final": 101,
+        "early40": 94,
+        "clean40": 85,
+        "declined": 16,
+        "wrong": 12,
+        "outsideDraft": 7,
+        "false": 7
+      },
+      "A": {
+        "n": 120,
+        "outside": 60,
+        "final": 99,
+        "early40": 93,
+        "clean40": 84,
+        "declined": 18,
+        "wrong": 12,
+        "outsideDraft": 7,
+        "false": 5
+      },
+      "B": {
+        "n": 120,
+        "outside": 60,
+        "final": 100,
+        "early40": 94,
+        "clean40": 85,
+        "declined": 17,
+        "wrong": 12,
+        "outsideDraft": 7,
+        "false": 4
+      }
+    },
+    "fourth": {
+      "agreement": {
+        "n": 120,
+        "outside": 60,
+        "final": 93,
+        "early40": 90,
+        "clean40": 79,
+        "declined": 26,
+        "wrong": 12,
+        "outsideDraft": 9,
+        "false": 9
+      },
+      "relaxed": {
+        "n": 120,
+        "outside": 60,
+        "final": 96,
+        "early40": 90,
+        "clean40": 79,
+        "declined": 23,
+        "wrong": 12,
+        "outsideDraft": 9,
+        "false": 9
+      },
+      "A": {
+        "n": 120,
+        "outside": 60,
+        "final": 91,
+        "early40": 88,
+        "clean40": 77,
+        "declined": 28,
+        "wrong": 12,
+        "outsideDraft": 9,
+        "false": 7
+      },
+      "B": {
+        "n": 120,
+        "outside": 60,
+        "final": 92,
+        "early40": 89,
+        "clean40": 78,
+        "declined": 27,
+        "wrong": 12,
+        "outsideDraft": 9,
+        "false": 6
+      }
+    }
+  },
+  "eligibleForTiming": {
+    "A": false,
+    "B": true
+  },
+  "selected": "B"
+}

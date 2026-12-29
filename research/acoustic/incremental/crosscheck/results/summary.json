@@ -1,0 +1,92 @@
+{
+  "developmentOnly": true,
+  "selected": "B",
+  "positive": {
+    "n": 120,
+    "pass": 92,
+    "app": 93,
+    "other": 0,
+    "work": [
+      669.061,
+      984.137
+    ],
+    "early": 89,
+    "by250": 92,
+    "clean": 78,
+    "wrong": 12,
+    "partialUI": 115,
+    "partialInput": 73,
+    "wrongCue": 0,
+    "anyWrong": 12,
+    "stopMs": [
+      59.422,
+      97.629
+    ],
+    "endMs": [
+      98.826,
+      155.872
+    ],
+    "maxLag": [
+      54.807,
+      131.063
+    ],
+    "leadMedian": 897.028,
+    "inputMedian": 3101.588,
+    "rtf": 0.135422,
+    "mean": {
+      "encoder": 625.833,
+      "decode": 32.045,
+      "head": 21.699,
+      "planner": 3.77,
+      "work": 687.52
+    }
+  },
+  "outside": {
+    "n": 60,
+    "pass": 54,
+    "app": 6,
+    "other": 0,
+    "work": [
+      587.559,
+      879.972
+    ],
+    "early": 0,
+    "by250": 0,
+    "clean": 0,
+    "wrong": 9,
+    "partialUI": 38,
+    "partialInput": 0,
+    "wrongCue": 38,
+    "anyWrong": 38,
+    "stopMs": [
+      48.207,
+      104.707
+    ],
+    "endMs": [
+      88.736,
+      160.783
+    ],
+    "maxLag": [
+      54.84,
+      113.911
+    ],
+    "leadMedian": null,
+    "inputMedian": null,
+    "rtf": 0.136406,
+    "mean": {
+      "encoder": 556.098,
+      "decode": 28.433,
+      "head": 19.147,
+      "planner": 0.399,
+      "work": 607.839
+    }
+  },
+  "goal": {
+    "accuracy": true,
+    "early": true,
+    "wrong": true,
+    "outside": true,
+    "p95": true,
+    "rtf": false
+  }
+}

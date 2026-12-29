@@ -1,0 +1,28 @@
+{
+  "development": true,
+  "variant": "B",
+  "sourceOrderHash": "9a619678e5c70422fd60e6254f8913740fb8bd0e24fd12cc37af5d8dfa2e5a75",
+  "python": "3.12.14",
+  "dependencies": {
+    "kaldi-native-fbank": "1.22.3",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0"
+  },
+  "inputs": {
+    "incremental/crosscheck/results/assessment.json": "b6468524b20808701552b9009bf869d263d5278084d35efe180cfe2587a83b09",
+    "incremental/crosscheck/live_check.py": "63abd0a04331cceef19a738496177327dcbc5637a92287219789db85dfc5b6de",
+    "incremental/crosscheck/compare.py": "5a3935ef0c098a166b3f5e25ee6f84cd068335be0971ae5d75715b3eaff0a175",
+    "incremental/crosscheck/measure.py": "7948ee4060c2f737a1462eaeae48a30918bca42b953a151fa12404181f5e61ee",
+    "zipstream.py": "c5b429f38e98613038169c842eeabbc9e859761f3b0cdf96527fd549a5b3a6ee",
+    "bench.py": "6ee50da3396864ff9f7d9ee50c5da10cc3ab82a178e664ba2d5957792a3e62e5",
+    "grade.mjs": "ccde17e7cf7e9c2165c6d9f59c118efe7f03210686393abb3142c31b6023d36b",
+    "incremental/judge.mjs": "2577a1de15cba5f99af81209c95a48fec836543be526e9250616ec42d78e9656",
+    "incremental/scope/data/holdout.jsonl": "4456fece551c47ed6261a5f40c74f2c653c3df611714fefaf3b81c8567f3d779",
+    "incremental/agreement/consensus.py": "c9787fcee3406c0f45e7e2466d809474e02ae6bfc547ba4bba76a04cbff4c402"
+  },
+  "zipformer": {
+    "decoder-epoch-99-avg-1.int8.onnx": "68ea197936aabd249f38b53a87c775422bca64428ad4427d0e6e8092593e71fb",
+    "encoder-epoch-99-avg-1.int8.onnx": "8d0b1aa24fbedd4e3948564ab7facd151b8ce9b0c48fc987c541de2de3af5697",
+    "joiner-epoch-99-avg-1.int8.onnx": "128b80a66a1f718488af8560f9d15895109b99ff3e573f0a0130e03774ef1ced"
+  }
+}
