@@ -1,9 +1,10 @@
 """One speaker at a time. Push PCM as it arrives, then signal stop exactly once."""
 
-from pathlib import Path
-from time import perf_counter_ns
 import json
 import subprocess
+from pathlib import Path
+from time import perf_counter_ns
+
 import numpy as np
 from head import Head
 from zipstream import ZipStream

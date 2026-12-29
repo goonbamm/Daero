@@ -2,6 +2,8 @@
 
 [실험판 ZIP 다운로드](demo/Daero-relations-lab.zip?raw=true) · [다음 설계와 중단 기준](NEXT.ko.md) · [모델 카드](model/README.md) · [검증 방법](REPRODUCE.md) · [평가 원칙](field/PROTOCOL.ko.md) · [English](#english)
 
+[**실시간 음성 실험**](../acoustic/README.md)에서는 같은 Zipformer 인코더에서 이 설계기로 이어지는 전사 경로와, 음성 특징으로 기록 앱을 직접 구성하는 경로를 CPU에서 비교합니다.
+
 **[처음 본 자유 요청은 2/32](field/RESULTS.ko.md)였다.** 야간 근무와 새 관찰 기록을 맞혔고, 두 계산 모두 학습에 있었다. [64개 원문과 실행 결과](field/TABLES.md)에서 성공과 실패를 비교할 수 있다. 이 실험판은 범용 앱 생성 기준에 미달했다.
 
 > 기념사진을 고를 거야. 한 사람당 한 표씩, 선택을 바꾸면 전에 준 표를 옮겨서 최다 득표작을 동점까지 알려 줘.

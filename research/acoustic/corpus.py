@@ -24,9 +24,11 @@ def say(key, style):
     field, group, op, test, limit = key
     qty = field + ("를" if field in ["점수", "무게"] else "을")
     value = {0: "", 10: "십", 20: "이십"}[limit]
-    metric = dict(sum="합계", mean="평균", high="최댓값")[op]
+    metric = {"sum": "합계", "mean": "평균", "high": "최댓값"}[op]
     what = metric + ("를" if op == "sum" else "을")
-    action = dict(sum="더해 줘", mean="평균을 내 줘", high="가장 큰 값을 찾아 줘")[op]
+    action = {"sum": "더해 줘", "mean": "평균을 내 줘", "high": "가장 큰 값을 찾아 줘"}[
+        op
+    ]
     cond = {"ge": value + " 이상인 ", "gt": value + " 초과인 ", "none": ""}[test]
     phrase = {"ge": value + " 이상만 ", "gt": value + " 초과만 ", "none": ""}[test]
     longer = {"ge": value + " 이상인 값만 ", "gt": value + "을 넘는 값만 ", "none": ""}[
@@ -63,14 +65,14 @@ def build():
     def add(split, key, text, voice):
         n = sum(x["split"] == split for x in rows)
         rows.append(
-            dict(
-                id=split + f"{n:03}",
-                split=split,
-                seed=911000 + len(rows),
-                voice=voice,
-                text=text,
-                target=list(key) if key else None,
-            )
+            {
+                "id": split + f"{n:03}",
+                "split": split,
+                "seed": 911000 + len(rows),
+                "voice": voice,
+                "text": text,
+                "target": list(key) if key else None,
+            }
         )
 
     new, seen = [], []

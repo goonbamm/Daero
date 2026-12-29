@@ -1,12 +1,20 @@
 """Replay independent CPU streams at simulated 80 ms arrival times. Score later."""
 
-import argparse, hashlib, json, platform, random, re, subprocess, time
-from pathlib import Path
-from itertools import permutations
+import argparse
+import hashlib
+import json
+import platform
+import random
+import re
+import subprocess
+import time
 from importlib.metadata import version
-from corpus import read, FIELDS, OPS, TESTS, unseen
+from itertools import permutations
+from pathlib import Path
+
+from corpus import FIELDS, OPS, TESTS, read, unseen
 from features import blocks, load
-from stream import Engine, HERE
+from stream import HERE, Engine
 
 ROUTES = ("direct", "text", "public", "matched")
 clock = time.perf_counter_ns
@@ -36,16 +44,16 @@ def trace(engine, mode, packets):
             if event["confidence"] is not None:
                 event["confidence"] = round(event["confidence"], 5)
             events.append(dict(ready=round(ready, 3), **event))
-    return dict(
-        mode=mode,
-        work=round(busy, 3),
-        maxLag=round(max_lag, 3),
-        encoder=round(turn.audio.encoder_ms, 3),
-        decode=round(turn.audio.decode_ms, 3),
-        head=round(turn.head_ms, 3),
-        planner=round(turn.plan_ms, 3),
-        events=events,
-    )
+    return {
+        "mode": mode,
+        "work": round(busy, 3),
+        "maxLag": round(max_lag, 3),
+        "encoder": round(turn.audio.encoder_ms, 3),
+        "decode": round(turn.audio.decode_ms, 3),
+        "head": round(turn.head_ms, 3),
+        "planner": round(turn.plan_ms, 3),
+        "events": events,
+    }
 
 
 def literal(engine, mode, text):
@@ -54,7 +62,7 @@ def literal(engine, mode, text):
     event = engine.call(mode=mode, final=True, text=text)
     elapsed = (clock() - start) / 1e6
     event.pop("slots")
-    return dict(mode="clean-" + mode, work=round(elapsed, 3), events=[event])
+    return {"mode": "clean-" + mode, "work": round(elapsed, 3), "events": [event]}
 
 
 def cases():
@@ -91,14 +99,14 @@ def run(args):
     assert digest(model.read_bytes()) == train["sha256"]
     hashes = set(train["pcmHashes"].values())
     args.output.mkdir(parents=True, exist_ok=True)
-    metadata = dict(
-        platform=platform.machine(),
-        python=platform.python_version(),
-        node=subprocess.check_output(["node", "-v"], text=True).strip(),
-        libraries={
+    metadata = {
+        "platform": platform.machine(),
+        "python": platform.python_version(),
+        "node": subprocess.check_output(["node", "-v"], text=True).strip(),
+        "libraries": {
             x: version(x) for x in ["numpy", "onnxruntime", "kaldi-native-fbank"]
         },
-        models={
+        "models": {
             p.name: digest(p.read_bytes())
             for p in [
                 model,
@@ -106,7 +114,7 @@ def run(args):
                 args.model / "tokens.txt",
             ]
         },
-    )
+    }
     (args.output / "environment.json").write_text(json.dumps(metadata, indent=2) + "\n")
     engine = Engine(args.model)
     orders = list(permutations(ROUTES))
@@ -134,13 +142,13 @@ def run(args):
                     == 1
                 )
                 results.extend(literal(engine, m, r["text"]) for m in ROUTES[1:])
-                record = dict(
-                    id=r["id"],
-                    sha256=key,
-                    duration=len(raw) / 32,
-                    stop=len(packets) * 80,
-                    runs=results,
-                )
+                record = {
+                    "id": r["id"],
+                    "sha256": key,
+                    "duration": len(raw) / 32,
+                    "stop": len(packets) * 80,
+                    "runs": results,
+                }
                 print(
                     json.dumps(record, ensure_ascii=False, separators=(",", ":")),
                     file=out,

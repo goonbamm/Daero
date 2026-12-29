@@ -1,7 +1,9 @@
 """Additional training registers and out-of-scope controls. Never reads test utterances."""
 
+import json
+import random
+
 from corpus import build
-import json, random
 
 
 def extra():
@@ -10,14 +12,14 @@ def extra():
 
     def put(s, k=None):
         out.append(
-            dict(
-                id=f"more{len(out):03}",
-                split="train" if k else "negative",
-                seed=195000 + len(out),
-                voice=rng.choice(["M1", "F1", "M2", "F2", "M3", "F3"]),
-                text=s,
-                target=k,
-            )
+            {
+                "id": f"more{len(out):03}",
+                "split": "train" if k else "negative",
+                "seed": 195000 + len(out),
+                "voice": rng.choice(["M1", "F1", "M2", "F2", "M3", "F3"]),
+                "text": s,
+                "target": k,
+            }
         )
 
     for row in build():
@@ -28,10 +30,12 @@ def extra():
         n = {0: "", 10: "십", 20: "이십"}[v]
         key = "팀마다 " if g else ""
         scope = "팀별로 " if g else ""
-        op = dict(sum="모두 더해 줘", mean="평균이 궁금해", high="최대가 얼마야")[o]
-        op2 = dict(sum="합계를", mean="평균을", high="최댓값을")[o]
-        cut = dict(none="", ge=n + " 이상인 것만 ", gt=n + "보다 큰 것만 ")[test]
-        cond = dict(none="", ge=n + " 이상인 ", gt=n + " 초과인 ")[test]
+        op = {"sum": "모두 더해 줘", "mean": "평균이 궁금해", "high": "최대가 얼마야"}[
+            o
+        ]
+        op2 = {"sum": "합계를", "mean": "평균을", "high": "최댓값을"}[o]
+        cut = {"none": "", "ge": n + " 이상인 것만 ", "gt": n + "보다 큰 것만 "}[test]
+        cond = {"none": "", "ge": n + " 이상인 ", "gt": n + " 초과인 "}[test]
         put(f"내가 {noun} 적을게. {scope}{cut}{op}.", k)
         put(f"{cond}{field_particle(f)} 있으면 {key}{op2} 보고 싶어.", k)
     for item in ["점수", "금액", "시간", "무게", "지출", "매출", "전화번호", "온도"]:

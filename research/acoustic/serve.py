@@ -1,0 +1,188 @@
+"""Loopback microphone demo. One live turn, no audio or transcript logging."""
+
+import argparse
+import asyncio
+import os
+import wave
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
+from pathlib import Path
+
+from aiohttp import WSCloseCode, WSMsgType, web
+
+# Import the NumPy head only after setting CPU defaults for this CLI.
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+
+from stream import Engine
+from zipstream import BLOCK, RATE
+
+HOST = "127.0.0.1"
+MAX_BLOCKS = 15 * RATE // BLOCK
+HERE = Path(__file__).resolve().parent
+PUBLIC = HERE.parents[1] / "public"
+# Only the renderer dependency graph is available. Never mount the repo.
+ASSETS = (
+    "expr.js",
+    "formula.js",
+    "icons.js",
+    "landscape.js",
+    "program-view.js",
+    "program.js",
+    "question-review.js",
+    "schema.js",
+    "widgets.js",
+    "widgets.css",
+    "logo.svg",
+    "valley.webp",
+)
+
+
+def files(example):
+    paths = {"/": HERE / "web/index.html"}
+    for name in ("app.js", "style.css", "pcm.js"):
+        paths["/" + name] = HERE / "web" / name
+    for name in ASSETS:
+        paths["/public/" + name] = PUBLIC / name
+    if example is not None:
+        with wave.open(str(example), "rb") as wav:
+            if (
+                wav.getnchannels() != 1
+                or wav.getsampwidth() != 2
+                or wav.getframerate() != RATE
+                or not 0 < wav.getnframes() <= 14 * RATE
+            ):
+                raise ValueError("Expected a mono 16 kHz PCM16 WAV of up to 14 seconds")
+        paths["/example.wav"] = example
+    return paths
+
+
+@web.middleware
+async def local(request, handler):
+    port = request.transport.get_extra_info("sockname")[1]
+    host = HOST if port == 80 else f"{HOST}:{port}"
+    # Navigations and same-origin file reads can omit Origin. A browser's
+    # WebSocket handshake always supplies it. Reject ambiguous headers too.
+    origin = request.headers.getall("Origin", [])
+    if (
+        request.headers.getall("Host", []) != [host]
+        or (origin and origin != ["http://" + host])
+        or request.headers.get("Sec-Fetch-Site", "none") not in ("none", "same-origin")
+    ):
+        raise web.HTTPForbidden()
+    request["host"] = host
+    return await handler(request)
+
+
+def create_app(model_dir, example=None, *, idle=10):
+    app = web.Application(middlewares=[local], client_max_size=4096)
+    paths = files(example)
+    engine = run = active = None
+
+    async def resources(app):
+        nonlocal engine, run
+        with ThreadPoolExecutor(max_workers=1) as worker:
+            run = partial(asyncio.get_running_loop().run_in_executor, worker)
+            engine = await run(Engine, model_dir)
+            try:
+                yield
+            finally:
+                await run(engine.close)
+                engine = run = None
+
+    async def shutdown(app):
+        if active is not None and active.prepared:
+            await active.close(code=WSCloseCode.GOING_AWAY)
+
+    async def static(request):
+        headers = {
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+            "Cross-Origin-Resource-Policy": "same-origin",
+            "Content-Security-Policy": (
+                "default-src 'self'; object-src 'none'; frame-ancestors 'none'; "
+                "base-uri 'none'; form-action 'none'; connect-src 'self' ws://"
+                + request["host"]
+            ),
+        }
+        return web.FileResponse(paths[request.path], headers=headers)
+
+    async def stream(request):
+        nonlocal active
+        if "Origin" not in request.headers:
+            raise web.HTTPForbidden()
+        mode = request.query.get("mode")
+        if len(request.query) != 1 or mode not in ("direct", "text"):
+            raise web.HTTPBadRequest()
+        if active is not None:
+            raise web.HTTPConflict()
+        # Reserve before awaiting the handshake. Only the worker may touch
+        # the shared Zipformer sessions and the planner's line protocol.
+        ws = web.WebSocketResponse(
+            compress=False, max_msg_size=2 * BLOCK + 1, timeout=1
+        )
+        code = WSCloseCode.OK
+        active = ws
+        try:
+            await ws.prepare(request)
+            turn = await run(engine.start, mode)
+            await ws.send_json({"ready": True})
+            count = 0
+            while not ws.closed:
+                # Control frames must not extend the wait for the next block.
+                msg = await asyncio.wait_for(ws.receive(), timeout=idle)
+                if msg.type == WSMsgType.TEXT and msg.data == "stop":
+                    await ws.send_json(await run(turn.finish))
+                    break
+                if msg.type not in (WSMsgType.TEXT, WSMsgType.BINARY):
+                    break  # closed or cancelled: discard, never commit
+                if (
+                    msg.type != WSMsgType.BINARY
+                    or len(msg.data) != 2 * BLOCK
+                    or count >= MAX_BLOCKS
+                ):
+                    await ws.send_json({"error": "invalid input or duration"})
+                    code = WSCloseCode.POLICY_VIOLATION
+                    break
+                count += 1
+                packet = await run(turn.accept, msg.data)
+                if packet is not None:
+                    await ws.send_json(packet)
+        except TimeoutError:
+            code = WSCloseCode.POLICY_VIOLATION
+        except ConnectionError:
+            pass
+        except web.HTTPException:
+            raise
+        except Exception:  # noqa: BLE001
+            # Keep input, planner output and internal paths out of error responses.
+            code = WSCloseCode.INTERNAL_ERROR
+        finally:
+            active = None
+            if ws.prepared:
+                await ws.close(code=code)
+        return ws
+
+    app.cleanup_ctx.append(resources)
+    app.on_shutdown.append(shutdown)
+    for path in paths:
+        app.router.add_get(path, static)
+    app.router.add_get("/stream", stream, allow_head=False)
+    return app
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("model_dir", type=Path)
+    parser.add_argument(
+        "--example", type=Path, help="Optional local mono 16 kHz PCM16 WAV (up to 14 s)"
+    )
+    parser.add_argument("--port", type=int, default=8787)
+    args = parser.parse_args()
+    web.run_app(
+        create_app(args.model_dir, args.example),
+        host=HOST,
+        port=args.port,
+        access_log=None,
+    )

@@ -1,7 +1,7 @@
 """Six acoustic queries pooled over the observed frames, in constant stream state."""
 
 import numpy as np
-from corpus import FIELDS, OPS, TESTS, LEVELS, SIZES
+from corpus import FIELDS, LEVELS, OPS, SIZES, TESTS
 
 CHOICES = [FIELDS, [False, True], OPS, TESTS, LEVELS, [False, True]]
 WIDTHS = SIZES + [2]

@@ -1,0 +1,85 @@
+{
+  "cancelAndReconnect": true,
+  "results": [
+    {
+      "mode": "direct",
+      "input": "example",
+      "audioMs": 3040,
+      "partialCount": 9,
+      "firstProposalAudioMs": 2400,
+      "firstProposalFromReadyMs": 2501,
+      "action": {
+        "title": "app 팀별 점수 합계",
+        "computed": true,
+        "beforeStopMs": 563
+      },
+      "retained": true,
+      "separateFinal": false,
+      "stopToFinalMessageMs": 61,
+      "transcript": null,
+      "title": "app 팀별 점수 합계",
+      "behavior": {
+        "pass": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "mode": "direct",
+      "input": "mic",
+      "audioMs": 3280,
+      "partialCount": 9,
+      "firstProposalAudioMs": 2400,
+      "firstProposalFromReadyMs": 2435,
+      "action": {
+        "title": "app 팀별 점수 합계",
+        "computed": true,
+        "beforeStopMs": 848
+      },
+      "retained": true,
+      "separateFinal": false,
+      "stopToFinalMessageMs": 56,
+      "transcript": null,
+      "title": "app 팀별 점수 합계",
+      "behavior": {
+        "pass": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "mode": "text",
+      "input": "example",
+      "audioMs": 3040,
+      "partialCount": 9,
+      "firstProposalAudioMs": 3040,
+      "firstProposalFromReadyMs": 3106,
+      "action": null,
+      "retained": null,
+      "separateFinal": false,
+      "stopToFinalMessageMs": 76,
+      "transcript": "팀 별로 점수를 기록하고 합계를 보여줘.",
+      "title": "app 이름별 점수 합계",
+      "behavior": {
+        "pass": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "mode": "text",
+      "input": "mic",
+      "audioMs": 3360,
+      "partialCount": 10,
+      "firstProposalAudioMs": null,
+      "firstProposalFromReadyMs": null,
+      "action": null,
+      "retained": null,
+      "separateFinal": false,
+      "stopToFinalMessageMs": 81,
+      "transcript": "팀 별로 잠수를 기록하고 학계를",
+      "title": "app 팀 별로 잠수를 기록하고 학계를",
+      "behavior": {
+        "pass": false,
+        "reason": "field"
+      }
+    }
+  ]
+}

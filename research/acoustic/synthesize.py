@@ -1,8 +1,12 @@
 """Build deterministic local PCM fixtures. No remote services or microphone input."""
 
-from pathlib import Path
-import argparse, subprocess, time, wave
+import argparse
+import subprocess
+import time
+import wave
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
 import numpy as np
 from corpus import read
 
@@ -78,7 +82,7 @@ if __name__ == "__main__":
     args = p.parse_args()
     args.folder.mkdir(parents=True, exist_ok=True)
     rows = [r for file in args.goals for r in read(file)]
-    assert len(set(r["id"] for r in rows)) == len(rows)
+    assert len({r["id"] for r in rows}) == len(rows)
     start = time.perf_counter()
     with ProcessPoolExecutor(
         max_workers=args.jobs, initializer=init, initargs=(args.tts,)

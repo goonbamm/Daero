@@ -1,13 +1,17 @@
 """Fit only the small pooling head. No encoder fine-tuning or ASR transcripts."""
 
-import argparse, json, time, hashlib
+import argparse
+import hashlib
+import json
+import time
 from pathlib import Path
+
 import numpy as np
 import torch
+from corpus import read
+from head import QUERY, WIDTHS, Head, labels, plan
 from torch import nn
 from torch.nn import functional as F
-from corpus import read
-from head import labels, WIDTHS, QUERY, Head, plan
 
 HERE = Path(__file__).parent
 
@@ -93,14 +97,14 @@ def fit(args):
                 F.cross_entropy(out, y[dev, i]).item() for i, out in enumerate(outputs)
             )
         hits = sum(p == rows[i]["target"] for i, p in zip(dev, predictions))
-        stats = dict(
-            epoch=epoch,
-            dev=hits,
-            loss=round(val_loss, 6),
-            per_slot=[
+        stats = {
+            "epoch": epoch,
+            "dev": hits,
+            "loss": round(val_loss, 6),
+            "per_slot": [
                 int((out.argmax(1) == y[dev, i]).sum()) for i, out in enumerate(outputs)
             ],
-        )
+        }
         history.append(stats)
         print(stats, flush=True)
         if (hits, -val_loss) > best:
@@ -122,20 +126,20 @@ def fit(args):
         errors.append(float(abs(st.logits - gold).max()))
         assert plan(st.logits, True)[0] == plan(gold, True)[0]
     assert max(errors) < 0.001
-    details = dict(
-        seed=args.seed,
-        torch=torch.__version__,
-        train=len(train),
-        negative=sum(rows[i]["target"] is None for i in train),
-        dev=len(dev),
-        parameters=sum(p.numel() for p in model.parameters()),
-        selected=selected,
-        history=history,
-        cpuSeconds=round(time.process_time() - clock, 3),
-        maxError=max(errors),
-        sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-        pcmHashes=audio,
-    )
+    details = {
+        "seed": args.seed,
+        "torch": torch.__version__,
+        "train": len(train),
+        "negative": sum(rows[i]["target"] is None for i in train),
+        "dev": len(dev),
+        "parameters": sum(p.numel() for p in model.parameters()),
+        "selected": selected,
+        "history": history,
+        "cpuSeconds": round(time.process_time() - clock, 3),
+        "maxError": max(errors),
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "pcmHashes": audio,
+    }
     (args.output / "training.json").write_text(json.dumps(details, indent=2) + "\n")
     print({k: v for k, v in details.items() if k not in ["history", "pcmHashes"]})
 

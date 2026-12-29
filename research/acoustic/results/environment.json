@@ -1,0 +1,17 @@
+{
+  "platform": "x86_64",
+  "python": "3.12.14",
+  "node": "v24.22.3",
+  "libraries": {
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "kaldi-native-fbank": "1.22.3"
+  },
+  "models": {
+    "direct.npz": "ccbfcff7d0b3c5732a371dc74e343c5d7a19c61fed5288a2222a43a4822d1c69",
+    "decoder-epoch-99-avg-1.int8.onnx": "68ea197936aabd249f38b53a87c775422bca64428ad4427d0e6e8092593e71fb",
+    "encoder-epoch-99-avg-1.int8.onnx": "8d0b1aa24fbedd4e3948564ab7facd151b8ce9b0c48fc987c541de2de3af5697",
+    "joiner-epoch-99-avg-1.int8.onnx": "128b80a66a1f718488af8560f9d15895109b99ff3e573f0a0130e03774ef1ced",
+    "tokens.txt": "016bdf0965029263b7ad01b742366ee542ef0bef38261510e8176ff6f2e9e668"
+  }
+}

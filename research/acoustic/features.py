@@ -1,10 +1,14 @@
 """Causal encoder features for fitting only. Test runs read PCM, never this cache."""
 
+import argparse
+import hashlib
+import time
+import wave
 from pathlib import Path
-import argparse, hashlib, wave, time
+
 import numpy as np
 from corpus import read
-from zipstream import ZipStream, BLOCK, RATE
+from zipstream import BLOCK, RATE, ZipStream
 
 
 def load(path):

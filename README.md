@@ -20,12 +20,13 @@ Daero takes its name from the Korean phrase *말하는 대로*, “as you say it
 
 ## How does Daero hear a request?
 
-**The app planner receives text.** The speech recognizer handles the audio waveform. The [microphone handler](public/app.js) reads interim and final transcripts from the browser’s Web Speech API. A recognizer can revise earlier words, so the [session](public/session.js) receives the entire current transcript on each update. Typing skips recognition.
+**The public demo’s planner receives text.** The speech recognizer handles the audio waveform. The [microphone handler](public/app.js) reads interim and final transcripts from the browser’s Web Speech API. A recognizer can revise earlier words, so the [session](public/session.js) receives the entire current transcript on each update. Typing skips recognition.
 
 [![Browser or optional local speech recognition produces text. The release and lab planners each turn the Korean request for team totals into an interactive table.](docs/media/daero-voice-en.svg)](docs/media/daero-voice-en.svg)
 
 - **Default microphone.** The browser provides `SpeechRecognition` or `webkitSpeechRecognition`. It chooses the engine and may send audio to an external service. Daero has no access to that engine’s internal encoder or weights. [Privacy and security](SECURITY.md)
 - **[Optional local server](examples/voice/README.md).** A separate installation runs Vosk or [Zipformer](examples/voice/zipformer.py) on 80 ms blocks of 16 kHz mono PCM audio. In Zipformer, a joiner combines the audio encoder’s output with the decoder’s representation of previous tokens to predict the next token.
+- **[Direct speech experiment](research/acoustic/README.md#english)**. A local CPU demo feeds 80 ms microphone packets to Zipformer. A 42,897-parameter head reads encoder features directly and builds an editable records app during speech. The experiment compares this route with transcript-based planning.
 
 The two planners in the diagram belong to different builds. The **public demo** uses the default planner below. The [research build](research/relations/README.md#english) uses 32-dimensional character-fragment embeddings to rank rule-generated plans. Its 99,496 parameters belong to the ranker alone. The example translates the Korean prompt `팀별 점수 합계를 보여 줘`.
 

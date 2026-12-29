@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Daero · 실시간 음성 실험실</title>
+    <link rel="icon" href="/public/logo.svg" />
+    <link rel="stylesheet" href="/public/widgets.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="frame bar">
+        <div class="brand"><img src="/public/logo.svg" alt="" width="32" height="32" />Daero</div>
+        <div class="context">음성 실험실</div>
+        <span class="device">로컬 CPU</span>
+      </div>
+    </header>
+    <main class="frame">
+      <section class="input-panel" aria-labelledby="headline">
+        <h1 id="headline">말하면서 만드는 기록 앱</h1>
+        <p class="intro">
+          마이크를 켜고 필요한 계산을 말해 보세요. 말하는 중에도 초안을 열어 값을 입력할 수
+          있습니다.
+        </p>
+        <fieldset>
+          <legend>설계 방식</legend>
+          <div class="switch">
+            <label
+              ><input name="mode" type="radio" value="direct" checked /><span
+                >음성으로 직접</span
+              ></label
+            >
+            <label><input name="mode" type="radio" value="text" /><span>텍스트 경유</span></label>
+          </div>
+          <p id="route">Zipformer의 음성 특징에서 입력 항목과 계산 방식을 예측합니다.</p>
+        </fieldset>
+        <div class="recorder">
+          <div class="meter-head">
+            <span id="status" role="status">입력 대기 중</span>
+            <span id="elapsed" title="서버가 처리한 음성 길이">0.00초</span>
+          </div>
+          <canvas aria-label="최근 80밀리초 단위 음량" width="720" height="150" id="wave"></canvas>
+          <div class="actions">
+            <button type="button" id="mic" class="lead" disabled>
+              <span data-icon="mic"></span>마이크 시작
+            </button>
+            <button type="button" id="example" disabled>
+              <span data-icon="play"></span>예시 듣기
+            </button>
+            <button type="button" id="stop" class="lead" hidden disabled>
+              <span class="square"></span>입력 종료
+            </button>
+            <button type="button" id="cancel" hidden disabled>
+              <span data-icon="x"></span>취소
+            </button>
+          </div>
+          <p id="tip">마이크 입력은 최대 14초이며 이 컴퓨터 안에서 처리됩니다.</p>
+          <div id="transcription" hidden>
+            <b>인식된 문장</b>
+            <p id="transcript"></p>
+          </div>
+        </div>
+        <div id="message" role="alert" hidden></div>
+        <details class="guide">
+          <summary>어떻게 말하면 되나요?</summary>
+          <p>“팀별로 점수를 기록하고 합계를 보여 줘.”</p>
+          <p>
+            점수·금액·시간·무게 중 하나를 기록하고 합계·평균·최댓값을 구할 수 있습니다. 전체 또는
+            팀별로 계산하며, 10이나 20을 기준으로 이상·초과 조건을 시험할 수 있습니다.
+          </p>
+        </details>
+      </section>
+      <section class="preview" aria-labelledby="result-heading">
+        <div class="preview-head">
+          <h2 id="result-heading">실행 화면</h2>
+          <span id="phase" role="status">결과 대기</span>
+          <button type="button" id="reset" hidden><span data-icon="reset"></span>새 실험</button>
+        </div>
+        <p id="prior" hidden></p>
+        <div id="empty">
+          <svg viewBox="0 0 206 136" aria-hidden="true">
+            <rect
+              x="80"
+              y="22"
+              width="108"
+              height="98"
+              rx="12"
+              fill="#e5edff"
+              transform="rotate(7 134 71)"
+            />
+            <rect
+              x="71"
+              y="10"
+              width="108"
+              height="104"
+              rx="12"
+              fill="white"
+              stroke="#9fb7ff"
+              stroke-width="2"
+            />
+            <path d="M87 28h38M87 90h76" stroke="#9fb7ff" stroke-width="5" stroke-linecap="round" />
+            <rect x="94" y="53" width="14" height="24" rx="3" fill="#8da8fa" />
+            <rect x="118" y="43" width="14" height="34" rx="3" fill="#3157e5" />
+            <rect x="142" y="60" width="14" height="17" rx="3" fill="#59b8ac" />
+            <g stroke-linecap="round" stroke="#3157e5" stroke-width="5">
+              <path d="M9 60v8M19 53v22M29 43v42M39 56v16M49 35v58M59 45v38M69 53v22M79 59v10" />
+            </g>
+          </svg>
+          <h3 id="empty-title">음성이 들어오면 여기에 앱이 열립니다</h3>
+          <p id="empty-copy">예시 듣기로 시작하면 마이크 없이도 두 설계 방식을 비교할 수 있어요.</p>
+        </div>
+        <div id="surface" hidden></div>
+        <p id="notice" role="status" hidden></p>
+        <button type="button" id="alternate" hidden></button>
+        <div class="metrics" id="metrics" hidden>
+          <div>전송한 음성 <strong id="sent">0.00초</strong></div>
+          <div>처리한 음성 <strong id="processed">0.00초</strong></div>
+          <div>설계 변경 <strong id="changes">0회</strong></div>
+        </div>
+        <details id="inspect" hidden>
+          <summary><span data-icon="code"></span>설계와 실행 코드</summary>
+          <h3 id="slot-heading">설계 단계와 각 단계가 참조하는 번호</h3>
+          <pre id="slots"></pre>
+          <h3>실행 코드</h3>
+          <pre id="source"></pre>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>
