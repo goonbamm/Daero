@@ -1,0 +1,8 @@
+--- a/research/relations/lower.js
++++ b/research/relations/lower.js
+@@ -69,4 +69,5 @@
+   function val(x, scope = null, hoist = false) {
+     check(--remaining >= 0 && x?.type, 'scalar required')
++    if (scope != null) ref(scope)
+     if (scope?.cols.includes(x)) return cell(column(scope, x))
+     if (scope && x.field) check(!storedFields.has(x.id), 'field out of scope')

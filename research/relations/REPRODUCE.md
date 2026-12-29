@@ -99,3 +99,21 @@ Each fit produces six models. The small pilot has to pass before the correspondi
 The [first-pass results](field/RESULTS.ko.md) include a [per-goal table](field/TABLES.md). Rebuild it with `node research/relations/field/report.mjs | cmp - research/relations/field/TABLES.md`. The verifier also checks separate [post-score diagnostics](diagnosis/README.md). The optional full run tries tens of thousands of state and date cases. Changing timezone rules or a different ICU database may change the forward-looking New York time checks. Browser replays are optional and are documented next to each result.
 
 For the registered evaluation, verify the saved trace. The execution interface and the check-only command are in [CAPTURE.md](field/CAPTURE.md). A new system needs a separate, newly authored evaluation to make a claim about previously unseen goals. Once released, these cases are regression material.
+
+## Test a saved or a replacement program
+
+The [interactive comparison](diagnosis/compare/README.md) and [command-line replay](diagnosis/REPLAY.ko.md) cover 36 post-score references, 32 original answers and 80 original candidate programs. Some of the candidates were also chosen as answers. These are public regression cases. The runner never sends a goal to the planner.
+
+```sh
+m=research/relations/diagnosis
+node "$m/replay.mjs" list
+node "$m/replay.mjs" show H5a
+node "$m/replay.mjs" source H5a | node "$m/replay.mjs" test H5a -
+node "$m/replay.mjs" source H5a first
+node "$m/replay.mjs" source H5a 3
+node --test "$m/replay.test.mjs" "$m/fragments.test.mjs"
+```
+
+Use `test ID path.daero [labels.json]` to check a different Daero program. Only one-to-one renaming of inputs, actions and output labels within each category is supported. Both the original and additional command sequences must pass. Exit status 1 indicates a failed check and 2 indicates a usage error. A pass covers just those inputs on the interpreter. Use the separate UI evidence for screen behavior.
+
+The [fragment audit](diagnosis/FRAGMENTS.ko.md) measures what pieces are present in the 8,192 training targets. The [single-argument audit](diagnosis/EDGE.ko.md) masks one reference at a time while providing the rest of a known correct graph. Its first run stopped at an unexpected type error. The full verifier checks the frozen errors and compares all 2,797 substitutions before and after applying [a scope check](diagnosis/scope.patch) in a temporary directory. The frozen compiler and scores stay intact. Neither audit measures accuracy on new language.

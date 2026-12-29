@@ -379,6 +379,9 @@ def diagnosis(full):
             "report",
             base / f"{case}.jsonl.gz",
         )
+    compare(
+        "diagnosis/thread-report.mjs", base / "thread.json", base / "thread.jsonl.gz"
+    )
     compare("diagnosis/rescue.mjs", base / "rescue.json", "check")
     compare("diagnosis/gaps.mjs", base / "gaps.json")
     compare("diagnosis/operations.mjs", base / "operations.json")
@@ -404,6 +407,14 @@ def diagnosis(full):
         )
     if full:
         compare("diagnosis/frames.mjs", base / "frames.json")
+        compare("diagnosis/fragments.mjs", base / "fragments.json")
+        compare("diagnosis/edges.mjs", base / "edge-errors.json", "--exceptions")
+        audit = subprocess.check_output(
+            [sys.executable, "-B", base / "scoped.py"], cwd=ROOT
+        )
+        check_equal(
+            "paired graph validation", json.loads(audit), read(base / "edges.json.gz")
+        )
         compare("diagnosis/represent/sweep.mjs", manual / "sweep.json")
         subprocess.run(
             [sys.executable, "-B", base / "compare/pack.py"], cwd=ROOT, check=True
