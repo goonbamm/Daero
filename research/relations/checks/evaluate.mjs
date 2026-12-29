@@ -17,6 +17,8 @@ export function questions(pairs) {
   return pairs.flatMap(({ axis, index, unit, threshold, a, b }) =>
     ['a', 'b'].map((side) => ({
       id: axis + '-' + index + '-' + side,
+      original: process.argv.includes('--original'),
+      minimal: process.argv.includes('--minimal'),
       text: side === 'a' ? a : b,
       axis,
       unit,

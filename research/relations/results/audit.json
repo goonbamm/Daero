@@ -1,0 +1,59 @@
+{
+  "shortcut": {
+    "test": {
+      "n": 512,
+      "named": 512
+    },
+    "cap": {
+      "n": 512,
+      "named": 0
+    }
+  },
+  "synthetic": {
+    "size": 256,
+    "rejected": 16,
+    "cannotVary": 131,
+    "paired": 91,
+    "exact": 195,
+    "sameShape": 205,
+    "shapes": 49,
+    "overlap": 256
+  },
+  "controlled": {
+    "size": 64,
+    "controlledOverlap": 56,
+    "collisions": [
+      [
+        "bound-1-b",
+        2
+      ],
+      [
+        "cap-1-b",
+        3
+      ],
+      [
+        "bound-4-b",
+        2
+      ],
+      [
+        "cap-2-b",
+        3
+      ],
+      [
+        "cap-3-b",
+        3
+      ],
+      [
+        "cap-4-b",
+        3
+      ]
+    ],
+    "extra": [
+      "bound-1-a",
+      "bound-1-b",
+      "bound-4-a",
+      "bound-4-b",
+      "clock-4-b"
+    ]
+  }
+}

@@ -35,14 +35,17 @@ function action(m, b) {
   requireResult(m.press(b) && equal(m.view, after), 'replay')
 }
 const namePool = ['자두', '파랑', '산호', '사월', '오후', '주황', '마음', '새벽']
-function execute(m, { axis, unit, threshold: t, side }) {
+function execute(m, { axis, unit, threshold: t, side, original = false, minimal = false }) {
   const second = side === 'b'
   const store = one(m.view, 'button').label
   const columns = m.view.filter((v) => v.kind === 'text' && !v.format)
   const key = columns[0]?.label
   const nums = m.view.filter((v) => v.kind === 'num')
   const get = (k) => m.view.filter((v) => v.format === k)
-  const output = outputs(m)
+  const named = ['write', 'scope', 'rank', 'order', 'due'].includes(axis)
+  // Additional product diagnostic. A quantity-only request may succeed
+  // functionally even if the planner asks for an unnecessary mandatory name.
+  const fillName = key && (named || !minimal)
   let checks = 0
   requireResult(columns.length <= 1, 'ambiguous key')
   if (axis === 'due') {
@@ -75,7 +78,7 @@ function execute(m, { axis, unit, threshold: t, side }) {
     ]
     let total = 0
     for (const [start, end, rest, gross] of intervals) {
-      if (key) m.set(key, namePool[checks % 2])
+      if (fillName) m.set(key, namePool[checks % 2])
       m.set(times[0].label, start)
       m.set(times[1].label, end)
       if (second) m.set(nums[0].label, rest)
@@ -103,6 +106,12 @@ function execute(m, { axis, unit, threshold: t, side }) {
           ]
         : t != null
           ? [
+              ...(original
+                ? []
+                : [
+                    [5, 2],
+                    [6, 1],
+                  ]),
               [0, t - 2],
               [1, t],
               [0, 2],
@@ -111,6 +120,12 @@ function execute(m, { axis, unit, threshold: t, side }) {
               [3, 2],
               [4, 1],
               [1, t + 1],
+              ...(original
+                ? []
+                : [
+                    [2, t + 6],
+                    [2, t - 1],
+                  ]),
             ]
           : [
               [0, 4],
@@ -122,7 +137,7 @@ function execute(m, { axis, unit, threshold: t, side }) {
             ]
     const rows = []
     for (const [i, n] of values) {
-      if (key) m.set(key, namePool[i])
+      if (fillName) m.set(key, namePool[i])
       m.set(nums[0].label, n)
       action(m, store)
       const result = outputs(m)
