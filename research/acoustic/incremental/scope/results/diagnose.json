@@ -1,0 +1,107 @@
+{
+  "postHoc": true,
+  "overlap": {
+    "context": {
+      "proposed": {
+        "correct": 99,
+        "incorrect": 12,
+        "outside": 7
+      },
+      "sameFinalPlan": {
+        "joint": {
+          "correct": 98,
+          "incorrect": 12,
+          "outside": 4
+        },
+        "lexical": {
+          "correct": 55,
+          "incorrect": 2,
+          "outside": 1
+        }
+      }
+    },
+    "agreement": {
+      "proposed": {
+        "correct": 98,
+        "incorrect": 3,
+        "outside": 7
+      },
+      "sameFinalPlan": {
+        "joint": {
+          "correct": 98,
+          "incorrect": 3,
+          "outside": 4
+        },
+        "lexical": {
+          "correct": 62,
+          "outside": 3
+        }
+      }
+    },
+    "scope": {
+      "proposed": {
+        "correct": 95,
+        "outside": 9,
+        "incorrect": 1
+      },
+      "sameFinalPlan": {
+        "joint": {
+          "correct": 91,
+          "outside": 5,
+          "incorrect": 1
+        },
+        "lexical": {
+          "correct": 65,
+          "outside": 3
+        }
+      }
+    }
+  },
+  "fourthRiskOrder": [
+    {
+      "atLeastThisManyBlocked": 1,
+      "correctBlocked": 2,
+      "remainingCorrect": 93
+    },
+    {
+      "atLeastThisManyBlocked": 2,
+      "correctBlocked": 5,
+      "remainingCorrect": 90
+    },
+    {
+      "atLeastThisManyBlocked": 3,
+      "correctBlocked": 5,
+      "remainingCorrect": 90
+    },
+    {
+      "atLeastThisManyBlocked": 4,
+      "correctBlocked": 10,
+      "remainingCorrect": 85
+    },
+    {
+      "atLeastThisManyBlocked": 5,
+      "correctBlocked": 13,
+      "remainingCorrect": 82
+    },
+    {
+      "atLeastThisManyBlocked": 6,
+      "correctBlocked": 34,
+      "remainingCorrect": 61
+    },
+    {
+      "atLeastThisManyBlocked": 7,
+      "correctBlocked": 55,
+      "remainingCorrect": 40
+    },
+    {
+      "atLeastThisManyBlocked": 8,
+      "correctBlocked": 68,
+      "remainingCorrect": 27
+    },
+    {
+      "atLeastThisManyBlocked": 9,
+      "correctBlocked": 70,
+      "remainingCorrect": 25
+    }
+  ]
+}

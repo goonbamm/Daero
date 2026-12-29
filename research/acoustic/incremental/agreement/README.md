@@ -1,5 +1,7 @@
 # Daero · 말하는 중에 기록 시작하기
 
+> 이 문서는 세 번째 시험에 관한 기록이다. [네 번째 시험](../scope/README.md)과 [내 목소리로 세 방법 비교하기](../../selfcheck/README.md)도 같은 서버에서 실행할 수 있다.
+
 “팀별로 점수를 기록하고 합계를 보여 줘.”라는 말을 듣고 **팀 이름**, **점수**, **계산이 되는 표** 순으로 화면을 준비한다. 팀 이름을 입력하고 있는 동안 나머지 말을 계속 들을 수 있다.
 
 [시험 결과](RESULTS.ko.md) · [오프라인 대화형 기록](results/replay.html?raw=true) · [180건 전체 판정](results/CASES.ko.md) · [연구 계획](PROTOCOL.ko.md) · [설치와 재현](REPRODUCE.md) · [English](#english)

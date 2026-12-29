@@ -1,0 +1,4169 @@
+{
+  "criterion": "exact predictions on all 180 synthetic clips, no timing",
+  "checkedEvents": 5558,
+  "counts": {
+    "previous": {
+      "outsideFinal": 9,
+      "outsideDraft": 9,
+      "correct": 93,
+      "wrongFinal": 1,
+      "abstain": 26,
+      "wrongDraft": 12
+    },
+    "vetoOnly": {
+      "outsideFinal": 9,
+      "outsideDraft": 8,
+      "correct": 92,
+      "wrongFinal": 1,
+      "abstain": 27,
+      "wrongDraft": 12
+    },
+    "relaxAllWithoutVeto": {
+      "outsideFinal": 9,
+      "outsideDraft": 9,
+      "correct": 96,
+      "wrongFinal": 1,
+      "abstain": 23,
+      "wrongDraft": 12
+    },
+    "staged": {
+      "outsideFinal": 9,
+      "outsideDraft": 8,
+      "correct": 95,
+      "wrongFinal": 1,
+      "abstain": 24,
+      "wrongDraft": 12
+    }
+  },
+  "transitions": {
+    "supported": {
+      "correct->correct": 92,
+      "abstain->abstain": 23,
+      "abstain->correct": 3,
+      "correct->abstain": 1,
+      "wrong->wrong": 1
+    },
+    "outside": {
+      "abstain->abstain": 51,
+      "wrong->wrong": 9
+    }
+  },
+  "cases": {
+    "sealdc171": {
+      "peak": 0.094683,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb094": {
+      "peak": -2.036167,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "high",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "high",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "high",
+          "gt",
+          20
+        ],
+        "staged": [
+          "시간",
+          true,
+          "high",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealda052": {
+      "peak": -1.539768,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb117": {
+      "peak": 2.040506,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda008": {
+      "peak": -3.6672,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc174": {
+      "peak": -4.156582,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc138": {
+      "peak": -2.214992,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "mean",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "mean",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "mean",
+          "gt",
+          20
+        ],
+        "staged": [
+          "무게",
+          true,
+          "mean",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdb073": {
+      "peak": -2.044906,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "sum",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "sum",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "sum",
+          "gt",
+          20
+        ],
+        "staged": [
+          "무게",
+          false,
+          "sum",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdb063": {
+      "peak": -5.359194,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "mean",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "mean",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "mean",
+          "none",
+          0
+        ],
+        "staged": [
+          "시간",
+          false,
+          "mean",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealdb083": {
+      "peak": -2.951151,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "sum",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "sum",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "sum",
+          "none",
+          0
+        ],
+        "staged": [
+          "무게",
+          true,
+          "sum",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealda013": {
+      "peak": -2.977895,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "high",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "high",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "high",
+          "ge",
+          10
+        ],
+        "staged": [
+          "시간",
+          true,
+          "high",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealda047": {
+      "peak": 2.606073,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "staged": [
+          "무게",
+          false,
+          "high",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealdb071": {
+      "peak": -3.718071,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "sum",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "sum",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "sum",
+          "none",
+          0
+        ],
+        "staged": [
+          "시간",
+          true,
+          "sum",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealda023": {
+      "peak": -3.162884,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "mean",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "mean",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "mean",
+          "ge",
+          20
+        ],
+        "staged": [
+          "무게",
+          true,
+          "mean",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealda009": {
+      "peak": 2.531027,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "high",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "high",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "high",
+          "gt",
+          10
+        ],
+        "staged": [
+          "시간",
+          true,
+          "high",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdb115": {
+      "peak": -3.575453,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc131": {
+      "peak": -1.449224,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "mean",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "mean",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "mean",
+          "ge",
+          10
+        ],
+        "staged": [
+          "무게",
+          true,
+          "mean",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealda036": {
+      "peak": -3.179559,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "high",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "high",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "high",
+          "ge",
+          20
+        ],
+        "staged": [
+          "시간",
+          true,
+          "high",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdc121": {
+      "peak": 2.712902,
+      "final": {
+        "previous": [
+          "점수",
+          true,
+          "high",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "점수",
+          true,
+          "high",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          true,
+          "high",
+          "ge",
+          10
+        ],
+        "staged": [
+          "점수",
+          true,
+          "high",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdb086": {
+      "peak": 3.13882,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "sum",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "sum",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "sum",
+          "gt",
+          10
+        ],
+        "staged": [
+          "시간",
+          false,
+          "sum",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdb075": {
+      "peak": 2.675621,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda029": {
+      "peak": -0.645789,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda010": {
+      "peak": -1.894439,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "sum",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "sum",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "sum",
+          "none",
+          0
+        ],
+        "staged": [
+          "시간",
+          false,
+          "sum",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealda017": {
+      "peak": -3.078778,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda056": {
+      "peak": -0.413712,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda048": {
+      "peak": 1.987585,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb078": {
+      "peak": -1.442401,
+      "final": {
+        "previous": [
+          "금액",
+          false,
+          "high",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "금액",
+          false,
+          "high",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          false,
+          "high",
+          "gt",
+          20
+        ],
+        "staged": [
+          "금액",
+          false,
+          "high",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealda012": {
+      "peak": -2.94569,
+      "final": {
+        "previous": [
+          "점수",
+          true,
+          "mean",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "점수",
+          true,
+          "mean",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          true,
+          "mean",
+          "ge",
+          10
+        ],
+        "staged": [
+          "점수",
+          true,
+          "mean",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdc146": {
+      "peak": -2.164523,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "high",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "high",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "high",
+          "ge",
+          10
+        ],
+        "staged": [
+          "무게",
+          false,
+          "high",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdb084": {
+      "peak": -0.882748,
+      "final": {
+        "previous": [
+          "금액",
+          true,
+          "high",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "금액",
+          true,
+          "high",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          true,
+          "high",
+          "gt",
+          20
+        ],
+        "staged": [
+          "금액",
+          true,
+          "high",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdb110": {
+      "peak": 0.061474,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda046": {
+      "peak": -3.241937,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "staged": [
+          "점수",
+          false,
+          "mean",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealda020": {
+      "peak": -3.461764,
+      "final": {
+        "previous": [
+          "금액",
+          true,
+          "high",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "금액",
+          true,
+          "high",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          true,
+          "high",
+          "ge",
+          10
+        ],
+        "staged": [
+          "금액",
+          true,
+          "high",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdc166": {
+      "peak": 2.370925,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda019": {
+      "peak": 1.936527,
+      "final": {
+        "previous": [
+          "금액",
+          false,
+          "high",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "금액",
+          false,
+          "high",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          false,
+          "high",
+          "ge",
+          20
+        ],
+        "staged": [
+          "금액",
+          false,
+          "high",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdc167": {
+      "peak": 1.333366,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "mean",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "mean",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "mean",
+          "none",
+          0
+        ],
+        "staged": [
+          "시간",
+          false,
+          "mean",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealda002": {
+      "peak": -4.318512,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "mean",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "mean",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "mean",
+          "gt",
+          20
+        ],
+        "staged": [
+          "점수",
+          false,
+          "mean",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealda004": {
+      "peak": -4.562876,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc127": {
+      "peak": -2.374998,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "high",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "high",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "high",
+          "ge",
+          20
+        ],
+        "staged": [
+          "시간",
+          false,
+          "high",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdb074": {
+      "peak": -2.373495,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "sum",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "sum",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "sum",
+          "gt",
+          20
+        ],
+        "staged": [
+          "점수",
+          false,
+          "sum",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdc172": {
+      "peak": 3.781358,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb064": {
+      "peak": -5.043822,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc155": {
+      "peak": -0.799773,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "high",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "high",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "high",
+          "gt",
+          10
+        ],
+        "staged": [
+          "무게",
+          false,
+          "high",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdb093": {
+      "peak": 1.302824,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc158": {
+      "peak": -3.878318,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "mean",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "mean",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "mean",
+          "gt",
+          20
+        ],
+        "staged": [
+          "시간",
+          true,
+          "mean",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdc179": {
+      "peak": -3.125452,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb113": {
+      "peak": 1.116953,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda044": {
+      "peak": -1.405849,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda038": {
+      "peak": -0.11679,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "high",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "high",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "high",
+          "ge",
+          10
+        ],
+        "staged": [
+          "시간",
+          false,
+          "high",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealda015": {
+      "peak": -0.699237,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "sum",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "sum",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "sum",
+          "gt",
+          20
+        ],
+        "staged": [
+          "무게",
+          true,
+          "sum",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdc165": {
+      "peak": 2.495154,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb066": {
+      "peak": -1.688591,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "mean",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "mean",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "mean",
+          "gt",
+          20
+        ],
+        "staged": [
+          "시간",
+          false,
+          "mean",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealda011": {
+      "peak": -3.024769,
+      "final": {
+        "previous": [
+          "금액",
+          true,
+          "mean",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "금액",
+          true,
+          "mean",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          true,
+          "mean",
+          "ge",
+          20
+        ],
+        "staged": [
+          "금액",
+          true,
+          "mean",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealda039": {
+      "peak": 0.772823,
+      "final": {
+        "previous": [
+          "금액",
+          false,
+          "sum",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "금액",
+          false,
+          "sum",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          false,
+          "sum",
+          "gt",
+          10
+        ],
+        "staged": [
+          "금액",
+          false,
+          "sum",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdb114": {
+      "peak": -1.984541,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc159": {
+      "peak": -2.786475,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc144": {
+      "peak": -3.822793,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "mean",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "mean",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "mean",
+          "ge",
+          10
+        ],
+        "staged": [
+          "점수",
+          false,
+          "mean",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealda041": {
+      "peak": 3.573374,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb109": {
+      "peak": -0.564749,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc135": {
+      "peak": -2.183793,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "staged": [
+          "무게",
+          false,
+          "high",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealda030": {
+      "peak": -5.454666,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "sum",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "sum",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "sum",
+          "ge",
+          20
+        ],
+        "staged": [
+          "시간",
+          true,
+          "sum",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdb062": {
+      "peak": -3.235469,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "high",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "high",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "high",
+          "gt",
+          20
+        ],
+        "staged": [
+          "점수",
+          false,
+          "high",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdc176": {
+      "peak": -3.741536,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda000": {
+      "peak": -4.670436,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "sum",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "sum",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "sum",
+          "ge",
+          20
+        ],
+        "staged": [
+          "점수",
+          false,
+          "sum",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdc152": {
+      "peak": -3.664146,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "mean",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "mean",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "mean",
+          "gt",
+          10
+        ],
+        "staged": [
+          "시간",
+          false,
+          "mean",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdb081": {
+      "peak": -3.053467,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda043": {
+      "peak": 4.933104,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda040": {
+      "peak": -2.77082,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "high",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "high",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "high",
+          "none",
+          0
+        ],
+        "staged": [
+          "시간",
+          true,
+          "high",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealda049": {
+      "peak": 3.302949,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "mean",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "mean",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "mean",
+          "none",
+          0
+        ],
+        "staged": [
+          "시간",
+          false,
+          "mean",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealdb091": {
+      "peak": -3.501865,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": [
+          "금액",
+          true,
+          "high",
+          "gt",
+          10
+        ],
+        "staged": [
+          "금액",
+          true,
+          "high",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdc150": {
+      "peak": -2.721951,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda050": {
+      "peak": 2.598071,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "staged": [
+          "점수",
+          false,
+          "high",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealdc154": {
+      "peak": -3.188951,
+      "final": {
+        "previous": [
+          "금액",
+          false,
+          "mean",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "금액",
+          false,
+          "mean",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          false,
+          "mean",
+          "ge",
+          10
+        ],
+        "staged": [
+          "금액",
+          false,
+          "mean",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdb116": {
+      "peak": -1.012221,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc139": {
+      "peak": -1.536544,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "high",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "high",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "high",
+          "ge",
+          10
+        ],
+        "staged": [
+          "점수",
+          false,
+          "high",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdc136": {
+      "peak": -3.624234,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "high",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "high",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "high",
+          "gt",
+          10
+        ],
+        "staged": [
+          "무게",
+          true,
+          "high",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdc123": {
+      "peak": -1.004453,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda006": {
+      "peak": 3.919431,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "sum",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "sum",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "sum",
+          "none",
+          0
+        ],
+        "staged": [
+          "점수",
+          false,
+          "sum",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealda031": {
+      "peak": -2.443235,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "sum",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "sum",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "sum",
+          "none",
+          0
+        ],
+        "staged": [
+          "무게",
+          false,
+          "sum",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealdb103": {
+      "peak": 0.794075,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb085": {
+      "peak": -4.315705,
+      "final": {
+        "previous": [
+          "금액",
+          true,
+          "mean",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "금액",
+          true,
+          "mean",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          true,
+          "mean",
+          "ge",
+          10
+        ],
+        "staged": [
+          "금액",
+          true,
+          "mean",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdc143": {
+      "peak": -1.775966,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": [
+          "금액",
+          false,
+          "mean",
+          "gt",
+          20
+        ],
+        "staged": [
+          "금액",
+          false,
+          "mean",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdb069": {
+      "peak": -5.085658,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "sum",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "sum",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "sum",
+          "ge",
+          10
+        ],
+        "staged": [
+          "시간",
+          true,
+          "sum",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealda018": {
+      "peak": -3.84974,
+      "final": {
+        "previous": [
+          "점수",
+          true,
+          "high",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "점수",
+          true,
+          "high",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          true,
+          "high",
+          "gt",
+          10
+        ],
+        "staged": [
+          "점수",
+          true,
+          "high",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdc163": {
+      "peak": -0.06647,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda007": {
+      "peak": -2.512979,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda025": {
+      "peak": 0.112007,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "sum",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "sum",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "sum",
+          "gt",
+          20
+        ],
+        "staged": [
+          "시간",
+          true,
+          "sum",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdc151": {
+      "peak": 3.395712,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda021": {
+      "peak": -2.220983,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "high",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "high",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "high",
+          "gt",
+          10
+        ],
+        "staged": [
+          "시간",
+          false,
+          "high",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdc120": {
+      "peak": -0.354827,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda058": {
+      "peak": -4.108361,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc164": {
+      "peak": 2.009876,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda042": {
+      "peak": 4.686357,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc141": {
+      "peak": 4.202055,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "high",
+          "none",
+          0
+        ],
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "high",
+          "none",
+          0
+        ],
+        "staged": null
+      }
+    },
+    "sealdc149": {
+      "peak": -1.830435,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "mean",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "mean",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "mean",
+          "gt",
+          10
+        ],
+        "staged": [
+          "무게",
+          true,
+          "mean",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdc128": {
+      "peak": -3.148886,
+      "final": {
+        "previous": [
+          "점수",
+          true,
+          "sum",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "점수",
+          true,
+          "sum",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          true,
+          "sum",
+          "ge",
+          20
+        ],
+        "staged": [
+          "점수",
+          true,
+          "sum",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdb119": {
+      "peak": -2.37755,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb060": {
+      "peak": -3.118903,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "sum",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "sum",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "sum",
+          "ge",
+          20
+        ],
+        "staged": [
+          "무게",
+          true,
+          "sum",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdb065": {
+      "peak": -0.346943,
+      "final": {
+        "previous": [
+          "금액",
+          true,
+          "sum",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "금액",
+          true,
+          "sum",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          true,
+          "sum",
+          "gt",
+          20
+        ],
+        "staged": [
+          "금액",
+          true,
+          "sum",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdc178": {
+      "peak": -3.871431,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc137": {
+      "peak": -2.076388,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "sum",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "sum",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "sum",
+          "gt",
+          20
+        ],
+        "staged": [
+          "시간",
+          false,
+          "sum",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealda022": {
+      "peak": -2.97774,
+      "final": {
+        "previous": [
+          "금액",
+          false,
+          "high",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "금액",
+          false,
+          "high",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          false,
+          "high",
+          "gt",
+          10
+        ],
+        "staged": [
+          "금액",
+          false,
+          "high",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdb102": {
+      "peak": 0.33568,
+      "final": {
+        "previous": [
+          "금액",
+          false,
+          "sum",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "금액",
+          false,
+          "sum",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          false,
+          "sum",
+          "ge",
+          10
+        ],
+        "staged": [
+          "금액",
+          false,
+          "sum",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdb061": {
+      "peak": 2.531833,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "staged": [
+          "시간",
+          false,
+          "mean",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdb089": {
+      "peak": -4.118201,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "mean",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "mean",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "mean",
+          "ge",
+          10
+        ],
+        "staged": [
+          "무게",
+          false,
+          "mean",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdc134": {
+      "peak": -2.79974,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "high",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "high",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "high",
+          "gt",
+          20
+        ],
+        "staged": [
+          "무게",
+          true,
+          "high",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdb101": {
+      "peak": -1.930802,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda024": {
+      "peak": -1.888786,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "sum",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "sum",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "sum",
+          "ge",
+          10
+        ],
+        "staged": [
+          "무게",
+          true,
+          "sum",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdb098": {
+      "peak": -1.007244,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "high",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "high",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "high",
+          "gt",
+          20
+        ],
+        "staged": [
+          "무게",
+          false,
+          "high",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdc129": {
+      "peak": -5.153978,
+      "final": {
+        "previous": [
+          "금액",
+          true,
+          "sum",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "금액",
+          true,
+          "sum",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          true,
+          "sum",
+          "ge",
+          20
+        ],
+        "staged": [
+          "금액",
+          true,
+          "sum",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdb112": {
+      "peak": 3.80309,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc126": {
+      "peak": 1.193657,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "sum",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "sum",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "sum",
+          "ge",
+          20
+        ],
+        "staged": [
+          "무게",
+          false,
+          "sum",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealda003": {
+      "peak": -3.159818,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "high",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "high",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "high",
+          "ge",
+          10
+        ],
+        "staged": [
+          "무게",
+          true,
+          "high",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdb100": {
+      "peak": -0.791948,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc160": {
+      "peak": 8.904281,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb072": {
+      "peak": -0.245104,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc145": {
+      "peak": -2.760881,
+      "final": {
+        "previous": [
+          "점수",
+          true,
+          "sum",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "점수",
+          true,
+          "sum",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          true,
+          "sum",
+          "gt",
+          10
+        ],
+        "staged": [
+          "점수",
+          true,
+          "sum",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdb092": {
+      "peak": -2.144816,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc173": {
+      "peak": -1.652899,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb107": {
+      "peak": 4.979476,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda032": {
+      "peak": -3.868471,
+      "final": {
+        "previous": [
+          "금액",
+          false,
+          "sum",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "금액",
+          false,
+          "sum",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          false,
+          "sum",
+          "gt",
+          20
+        ],
+        "staged": [
+          "금액",
+          false,
+          "sum",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdb082": {
+      "peak": -0.307388,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "mean",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "mean",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "mean",
+          "gt",
+          10
+        ],
+        "staged": [
+          "무게",
+          false,
+          "mean",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealda014": {
+      "peak": -4.191571,
+      "final": {
+        "previous": [
+          "점수",
+          true,
+          "mean",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "점수",
+          true,
+          "mean",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          true,
+          "mean",
+          "ge",
+          20
+        ],
+        "staged": [
+          "점수",
+          true,
+          "mean",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdc140": {
+      "peak": 1.304883,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc147": {
+      "peak": -1.854016,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": [
+          "금액",
+          false,
+          "sum",
+          "ge",
+          20
+        ],
+        "staged": [
+          "금액",
+          false,
+          "sum",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealda001": {
+      "peak": 3.051585,
+      "final": {
+        "previous": [
+          "금액",
+          false,
+          "high",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "금액",
+          false,
+          "high",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          false,
+          "high",
+          "ge",
+          10
+        ],
+        "staged": [
+          "금액",
+          false,
+          "high",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdc162": {
+      "peak": 4.514145,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda034": {
+      "peak": -3.636831,
+      "final": {
+        "previous": [
+          "점수",
+          true,
+          "mean",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "점수",
+          true,
+          "mean",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          true,
+          "mean",
+          "gt",
+          20
+        ],
+        "staged": [
+          "점수",
+          true,
+          "mean",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdc168": {
+      "peak": -0.697935,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb087": {
+      "peak": 3.516691,
+      "final": {
+        "previous": [
+          "금액",
+          true,
+          "high",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "금액",
+          true,
+          "high",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          true,
+          "high",
+          "ge",
+          20
+        ],
+        "staged": [
+          "금액",
+          true,
+          "high",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdc148": {
+      "peak": -0.442427,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "mean",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "mean",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "mean",
+          "ge",
+          20
+        ],
+        "staged": [
+          "시간",
+          true,
+          "mean",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdb106": {
+      "peak": -1.822309,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "staged": [
+          "시간",
+          false,
+          "mean",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealda005": {
+      "peak": 0.078887,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "sum",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "sum",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "sum",
+          "ge",
+          10
+        ],
+        "staged": [
+          "점수",
+          false,
+          "sum",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealda035": {
+      "peak": 0.5748,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc142": {
+      "peak": -1.00131,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "high",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "high",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "high",
+          "none",
+          0
+        ],
+        "staged": [
+          "시간",
+          true,
+          "high",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealdb099": {
+      "peak": -0.177596,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb096": {
+      "peak": -2.149153,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "sum",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "sum",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "sum",
+          "ge",
+          20
+        ],
+        "staged": [
+          "시간",
+          false,
+          "sum",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdc153": {
+      "peak": -1.75215,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "mean",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "mean",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "mean",
+          "gt",
+          10
+        ],
+        "staged": [
+          "시간",
+          true,
+          "mean",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdb108": {
+      "peak": 0.244896,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc133": {
+      "peak": -4.200901,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "staged": [
+          "무게",
+          false,
+          "mean",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealda037": {
+      "peak": -1.834673,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "mean",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "mean",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "mean",
+          "none",
+          0
+        ],
+        "staged": [
+          "무게",
+          true,
+          "mean",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealdb090": {
+      "peak": -3.155716,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "staged": [
+          "시간",
+          false,
+          "high",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealdb080": {
+      "peak": -2.869844,
+      "final": {
+        "previous": [
+          "금액",
+          true,
+          "mean",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "금액",
+          true,
+          "mean",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          true,
+          "mean",
+          "gt",
+          10
+        ],
+        "staged": [
+          "금액",
+          true,
+          "mean",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdb095": {
+      "peak": 1.293044,
+      "final": {
+        "previous": [
+          "점수",
+          true,
+          "high",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "점수",
+          true,
+          "high",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          true,
+          "high",
+          "gt",
+          20
+        ],
+        "staged": [
+          "점수",
+          true,
+          "high",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdc132": {
+      "peak": 0.159223,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "sum",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "sum",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "sum",
+          "ge",
+          10
+        ],
+        "staged": [
+          "시간",
+          false,
+          "sum",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealdb068": {
+      "peak": -4.378772,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "high",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "high",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "high",
+          "ge",
+          20
+        ],
+        "staged": [
+          "점수",
+          false,
+          "high",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealda055": {
+      "peak": 1.288773,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda057": {
+      "peak": -2.4463,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda027": {
+      "peak": 1.873792,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "high",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "high",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "high",
+          "gt",
+          20
+        ],
+        "staged": [
+          "시간",
+          false,
+          "high",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdb079": {
+      "peak": -2.282736,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "sum",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "sum",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "sum",
+          "ge",
+          10
+        ],
+        "staged": [
+          "무게",
+          false,
+          "sum",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealda045": {
+      "peak": 0.657868,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda033": {
+      "peak": -2.340116,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealda054": {
+      "peak": -3.533004,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc125": {
+      "peak": -2.324629,
+      "final": {
+        "previous": [
+          "금액",
+          false,
+          "mean",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "금액",
+          false,
+          "mean",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          false,
+          "mean",
+          "gt",
+          10
+        ],
+        "staged": [
+          "금액",
+          false,
+          "mean",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealdc170": {
+      "peak": -2.849735,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb105": {
+      "peak": 4.682356,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb070": {
+      "peak": -2.647286,
+      "final": {
+        "previous": [
+          "점수",
+          true,
+          "sum",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "점수",
+          true,
+          "sum",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          true,
+          "sum",
+          "gt",
+          20
+        ],
+        "staged": [
+          "점수",
+          true,
+          "sum",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealdc175": {
+      "peak": -1.715498,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb104": {
+      "peak": -2.720435,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb097": {
+      "peak": -0.338668,
+      "final": {
+        "previous": [
+          "금액",
+          true,
+          "mean",
+          "gt",
+          20
+        ],
+        "vetoOnly": [
+          "금액",
+          true,
+          "mean",
+          "gt",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "금액",
+          true,
+          "mean",
+          "gt",
+          20
+        ],
+        "staged": [
+          "금액",
+          true,
+          "mean",
+          "gt",
+          20
+        ]
+      }
+    },
+    "sealda059": {
+      "peak": -2.122184,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb076": {
+      "peak": -1.776042,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "high",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "high",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "high",
+          "ge",
+          20
+        ],
+        "staged": [
+          "무게",
+          true,
+          "high",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdc122": {
+      "peak": -3.50761,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "high",
+          "none",
+          0
+        ],
+        "staged": [
+          "점수",
+          false,
+          "high",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealdc169": {
+      "peak": -0.230441,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb111": {
+      "peak": -3.188215,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "sum",
+          "none",
+          0
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "sum",
+          "none",
+          0
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "sum",
+          "none",
+          0
+        ],
+        "staged": [
+          "무게",
+          true,
+          "sum",
+          "none",
+          0
+        ]
+      }
+    },
+    "sealda053": {
+      "peak": -1.449459,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc124": {
+      "peak": 0.155596,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc177": {
+      "peak": 1.586741,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb088": {
+      "peak": -3.433537,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc156": {
+      "peak": -1.548493,
+      "final": {
+        "previous": [
+          "시간",
+          false,
+          "mean",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "시간",
+          false,
+          "mean",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          false,
+          "mean",
+          "ge",
+          10
+        ],
+        "staged": [
+          "시간",
+          false,
+          "mean",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealda026": {
+      "peak": -3.799819,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "high",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "high",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "high",
+          "ge",
+          20
+        ],
+        "staged": [
+          "무게",
+          false,
+          "high",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealda016": {
+      "peak": -3.797987,
+      "final": {
+        "previous": [
+          "점수",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "점수",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "staged": [
+          "점수",
+          false,
+          "mean",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdb067": {
+      "peak": 1.359252,
+      "final": {
+        "previous": [
+          "무게",
+          true,
+          "sum",
+          "gt",
+          10
+        ],
+        "vetoOnly": [
+          "무게",
+          true,
+          "sum",
+          "gt",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          true,
+          "sum",
+          "gt",
+          10
+        ],
+        "staged": [
+          "무게",
+          true,
+          "sum",
+          "gt",
+          10
+        ]
+      }
+    },
+    "sealda028": {
+      "peak": -2.637726,
+      "final": {
+        "previous": [
+          "시간",
+          true,
+          "mean",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "시간",
+          true,
+          "mean",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "시간",
+          true,
+          "mean",
+          "ge",
+          10
+        ],
+        "staged": [
+          "시간",
+          true,
+          "mean",
+          "ge",
+          10
+        ]
+      }
+    },
+    "sealda051": {
+      "peak": -0.606447,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdb077": {
+      "peak": -3.974448,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc161": {
+      "peak": -1.13262,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc157": {
+      "peak": -2.364739,
+      "final": {
+        "previous": [
+          "무게",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "vetoOnly": [
+          "무게",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "relaxAllWithoutVeto": [
+          "무게",
+          false,
+          "mean",
+          "ge",
+          20
+        ],
+        "staged": [
+          "무게",
+          false,
+          "mean",
+          "ge",
+          20
+        ]
+      }
+    },
+    "sealdb118": {
+      "peak": -1.917634,
+      "final": {
+        "previous": null,
+        "vetoOnly": null,
+        "relaxAllWithoutVeto": null,
+        "staged": null
+      }
+    },
+    "sealdc130": {
+      "peak": -3.966095,
+      "final": {
+        "previous": [
+          "점수",
+          true,
+          "sum",
+          "ge",
+          10
+        ],
+        "vetoOnly": [
+          "점수",
+          true,
+          "sum",
+          "ge",
+          10
+        ],
+        "relaxAllWithoutVeto": [
+          "점수",
+          true,
+          "sum",
+          "ge",
+          10
+        ],
+        "staged": [
+          "점수",
+          true,
+          "sum",
+          "ge",
+          10
+        ]
+      }
+    }
+  }
+}

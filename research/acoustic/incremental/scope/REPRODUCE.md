@@ -67,3 +67,97 @@ cmp "$K/results/GRID.ko.md" "$R/recomputed.md"
 ```
 
 These sweeps reuse acoustic frames and assume 40 ms per intermediate computation. Development counts describe agreement of the five predicted values, with the same temporal decisions as the local runtime. None is a new VM, browser or latency measurement. A correction made using any of these counts requires a subsequent independent evaluation.
+
+## Final choice and streaming equivalence
+
+Run these steps immediately after the sweeps above. The original training directories and the generated WAV files are unchanged. Use any earlier copy of the pinned [demo](../../demo.jsonl) at `THIRD_WAV/example.wav`. The final choice and the four alternatives were fixed before collecting any fourth-round requests.
+
+```sh
+python "$K/finish.py" "$W" "$R/second" "$R/third" "$R/marked" > "$R/finish.json"
+cmp "$K/results/finish.json" "$R/finish.json"
+cmp "$K/model/scope.npz" "$R/marked/guard.npz"
+python "$K/serve_check.py" "$W" "$R/second" "$R/third" "$M" "$THIRD_WAV/example.wav" > "$R/streaming.json"
+cmp "$K/results/streaming.json" "$R/streaming.json"
+```
+
+Reproduction of floating-point training and its binary digest requires a matching stack and CPU. The equivalence test uses the **published** weights to check the actual runtime against decisions on development examples, plus one demonstration and silence. Its 17,383 updates are not additional test examples.
+
+## Try a microphone locally
+
+For this section only, install the [microphone dependencies and pinned Zipformer](../../REPRODUCE.md#microphone). No PyTorch, synthesis engine, GPU or training data are required. Use the variables at the top of this document and `M` for that model directory. Start the server on the same computer as the browser.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python "$A/serve.py" "$M" --scope
+```
+
+Open [the staged profile](http://127.0.0.1:8787/?mode=staged&denoise=off) in Chromium. Give the page microphone access after pressing **마이크 시작**. Say “팀별로 점수를 기록하고 합계를 보여 줘.” Type a team and a score as the input fields become available. Press **입력 종료** to stop explicitly or try [automatic stop](http://127.0.0.1:8787/?mode=staged&denoise=off&end=auto). Silence is counted toward the 14-second cap. The explicit `denoise=off` preference now applies to *all* three input paths to keep comparisons consistent. Browsers can ignore it. Omitting that preference keeps the browser's defaults. The server does not save speech, transcripts or entries. Stop it with Ctrl+C.
+
+For [consented local recordings](../REPRODUCE.md#consent-based-local-evaluation) in a private folder outside this checkout, use the following command with the path to your own manifest. Only aggregate results are printed. Do not upload the recordings.
+
+```sh
+python "$U/personal.py" "$M" "$D/private/local.jsonl" --scope
+```
+
+## Regrade without regenerating speech
+
+Start at the repository root using the variables in the first section. A fresh output directory avoids modifying published results. Node 22 or later suffices for the VM, the open-goal decisions and the offline viewer. The second block uses Python with the microphone dependencies, including ONNX Runtime, but does not open the encoder. Use the commit that published the trial if you have changed any hashed code.
+
+```sh
+B=$(mktemp -d)
+cp "$K/results/environment.json" "$K/results/runs.jsonl.gz" "$K/results/free.json.gz" "$B/"
+node --test "$A/grade.test.mjs" "$U/judge.test.mjs" "$K/align.test.mjs"
+node "$U/report.mjs" "$K/data/holdout.jsonl" "$B"
+node "$U/inspect/make.mjs" "$K/data/holdout.jsonl" "$B" "$B/replay.html"
+node "$V/open_report.mjs" "$K/data/free.jsonl" "$K/model" "$B"
+for f in summary.json cases.jsonl replay.html free-summary.json FREE.ko.md
+do
+  cmp "$K/results/$f" "$B/$f"
+done
+```
+
+```sh
+python "$K/trial4.py" --manifest "$K/data/holdout.jsonl" --results "$B" > "$B/audit.json"
+python "$U/details.py" "$K/data/holdout.jsonl" "$B" --calibration "$J/data/holdout.jsonl"
+python "$K/language4.py" "$K/data/holdout.jsonl" "$B" > "$B/language.json"
+python "$K/diagnose.py" > "$B/diagnose.json"
+cmp "$K/results/diagnose.json" "$B/diagnose.json"
+for f in audit.json details.json CASES.ko.md language.json
+do
+  cmp "$K/results/$f" "$B/$f"
+done
+```
+
+Regrading verifies the saved timing trace. It does not measure the local machine. The program tests check several input sequences including boundary values and undo. See [the grader](../../grade.mjs) for the exact interface accepted.
+
+## Replay the fourth trial from audio
+
+Use the [pinned Supertonic 2 release](../../REPRODUCE.md#synthetic-example-and-live-browser-test), FFmpeg, Korean Zipformer and the published heads. No earlier WAV files are required. Keep all data outside this checkout and avoid other CPU work while `trial4.py` is timing. The first synthesis pass also creates the warm-up example.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+T=$(mktemp -d)
+python "$A/synthesize.py" "$TTS" "$T/wav" "$A/demo.jsonl" \
+  "$K/data/holdout.jsonl" "$K/data/free.jsonl" --jobs 2
+python "$K/trial4.py" --manifest "$K/data/holdout.jsonl" \
+  --zipformer "$M" --wav "$T/wav" --out "$T/run"
+node "$U/report.mjs" "$K/data/holdout.jsonl" "$T/run"
+python "$K/trial4.py" --manifest "$K/data/holdout.jsonl" --results "$T/run"
+python "$U/details.py" "$K/data/holdout.jsonl" "$T/run" --calibration "$J/data/holdout.jsonl"
+python "$K/language4.py" "$K/data/holdout.jsonl" "$T/run" > "$T/run/language.json"
+node "$U/inspect/make.mjs" "$K/data/holdout.jsonl" "$T/run" "$T/run/replay.html"
+python "$K/unassigned.py" --zipformer "$M" --wav "$T/wav" --main "$T/run" --out "$T/run"
+node "$V/open_report.mjs" "$K/data/free.jsonl" "$K/model" "$T/run"
+python "$K/contrast.py" "$M" "$T/wav" "$T/run" "$T/contrast.json"
+```
+
+Only use `--resume` on `trial4.py` if interrupted with complete rows and the same input and environment hashes. A new timing run can change the exact lead times and p95. The separate contrast check reads the same PCM once per utterance. It verifies both published decision sequences against the saved predictions and compares the two changes separately without timing.
+
+## Unrelated human read speech
+
+Use the [pinned FLEURS Korean archive](../REPRODUCE.md#natural-read-speech-control) in `W`. Of 95 files over 12 seconds and at most 14 seconds, the third study used the first 19. The fourth study takes the next 64 in the same hash order. This is a false-activation control only. It contains no labeled human requests. The aggregate table and clip digests contain no waveforms.
+
+```sh
+python "$K/control.py" "$M" "$W/fleurs-ko-test.tar.gz" "$T/longer.json"
+cmp "$T/longer.json" "$K/results/longer.json"
+```

@@ -26,7 +26,7 @@
 
 - **기본 마이크**는 브라우저의 `SpeechRecognition` 또는 `webkitSpeechRecognition`을 씁니다. 브라우저가 음성 인식 엔진을 선택하며 외부 서비스에 소리를 보낼 수 있습니다. Daero에는 이 엔진의 내부 인코더나 가중치가 제공되지 않습니다. [개인정보와 보안](SECURITY.md)
 - **[선택형 로컬 서버](examples/voice/README.md#한국어-설정)**는 16kHz 모노 음성(PCM)을 80ms씩 받아 Vosk 또는 [Zipformer](examples/voice/zipformer.py)로 인식합니다. Zipformer의 음성 인코더가 소리를 처리하고, 결합기(joiner)가 그 결과와 디코더가 읽은 이전 토큰 정보를 합쳐 다음 토큰을 예측합니다. 이 인식기는 별도로 설치합니다.
-- **[한국어 스트리밍 음성 실험](research/acoustic/incremental/agreement/README.md)**은 로컬에서 80ms마다 마이크 소리를 받아 계산보다 먼저 입력란을 엽니다. 고정 Zipformer와 267,312개 학습 계수를 사용합니다. [세 번째 비교](research/acoustic/incremental/agreement/RESULTS.ko.md)에서 지원하는 수치 기록 요청 120건 중 98건을 맞혔고 94건은 말끝 전에 준비했습니다. 합성 음성 기준이며, 범위 밖 60건에 7번 잘못 답했습니다. [자유 요청 36건](research/acoustic/incremental/agreement/OPEN.ko.md)은 모두 직접 경로의 범위를 벗어났습니다. [여섯 경로 재생 파일](research/acoustic/incremental/agreement/results/replay.html?raw=true) · [직전 연구](research/acoustic/incremental/context/README.md)
+- **[한국어 스트리밍 음성 실험](research/acoustic/incremental/scope/README.md)**은 로컬에서 마이크 소리를 80ms씩 받아 말하는 중에 입력란을 엽니다. 고정 Zipformer와 296,317개의 학습 계수를 사용합니다. [네 번째 CPU 시험](research/acoustic/incremental/scope/RESULTS.ko.md)에서 합성 음성으로 요청한 기록 앱 120건 중 95건이 실행 검사를 통과했고 89건은 말끝 전에 준비됐습니다. 미지원 요청 60건에 9번 잘못 답했고, [별도 자유 목표 36건](research/acoustic/incremental/scope/results/FREE.ko.md)은 하나도 해결하지 못했습니다. [내 목소리로 세 방법 비교하기](research/acoustic/selfcheck/README.md) · [여섯 경로 재생 파일](research/acoustic/incremental/scope/results/replay.html?raw=true) · [세 번째 시험](research/acoustic/incremental/agreement/README.md)
 
 그림의 왼쪽과 오른쪽은 같은 요청을 두 버전으로 처리한 예입니다. **공개 데모**에서는 아래의 기본 설계기가 동작합니다. [연구판](research/relations/README.md)은 문자 조각을 32차원 벡터로 바꿔 규칙이 만든 후보의 순위를 매깁니다. 99,496개는 이 선택기의 계수 수입니다.
 

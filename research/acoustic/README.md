@@ -1,5 +1,7 @@
 # Daero 음성 실험실
 
+> **처음이라면** [한 번 말하고 세 방법 비교하기](selfcheck/README.md)를 권합니다. [네 번째 실험](incremental/scope/README.md)에서 마이크 입력부터 프로그램이 만들어지는 과정, [배정한 기록 요청 180건과 자유 목표 36건의 결과](incremental/scope/RESULTS.ko.md)를 볼 수 있습니다.
+
 > **후속 실험** · [말하는 중에 입력란 열기](incremental/README.md), [일상 표현을 늘린 두 번째 실험](incremental/context/README.md), [두 예측기의 동의를 확인하는 세 번째 실험](incremental/agreement/README.md)을 같은 로컬 서버에서 실행할 수 있습니다. [브라우저와 CPU 결과](incremental/agreement/RESULTS.ko.md)와 [자유 요청에서 실제로 작동한 기능](incremental/agreement/OPEN.ko.md)을 공개했습니다. 아래는 초기 직접 모델의 설명과 당시의 결과입니다.
 
 **말하는 도중에 기록 앱을 열어 값을 넣을 수 있습니다.** 이 연구판은 마이크로 들어오는 한국어 음성에서 입력란과 집계 조건을 직접 예측합니다. 같은 컴퓨터에서 음성을 문자로 바꾼 뒤 기존 설계기로 보내는 경로도 선택할 수 있습니다.
@@ -70,7 +72,7 @@ flowchart TD
 
 ## English
 
-[New staged microphone experiment](incremental/README.md#english) · [Replay the 180-utterance comparison](incremental/REPRODUCE.md). The results below refer to the original direct model.
+[Try a three-way local voice check](selfcheck/README.md) · [Fourth streaming study](incremental/scope/README.md#english) · [First staged microphone experiment](incremental/README.md#english). The results below refer to the original direct model.
 
 [Run the local microphone demo](REPRODUCE.md#microphone) · [CPU protocol in Korean](PROTOCOL.ko.md) · [Replay the published traces](REPRODUCE.md#regrade-the-published-outputs) · [Case by case](CASES.ko.md)
 
