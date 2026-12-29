@@ -1,0 +1,80 @@
+{
+  "files": 128,
+  "seconds": 1347.2166875,
+  "changes": 2603,
+  "exact": 10,
+  "characterErrorPercent": 22.38,
+  "asrTiming": {
+    "flushP95ms": 105.606,
+    "processingPercent": 11.59
+  },
+  "directTiming": {
+    "flushP95ms": 94.988,
+    "processingPercent": 11.37
+  },
+  "direct": {
+    "offered": 18,
+    "hit": 0,
+    "bothVoices": 0,
+    "eitherVoice": 0,
+    "partial": 0,
+    "wrongPreview": 24,
+    "early": 0
+  },
+  "releaseLast": {
+    "offered": 95,
+    "hit": 4,
+    "bothVoices": 0,
+    "eitherVoice": 4,
+    "partial": 0,
+    "wrongPreview": 0,
+    "early": 0,
+    "lost": 5,
+    "gained": 1,
+    "changedAcrossTextModes": 0
+  },
+  "releaseStream": {
+    "offered": 95,
+    "hit": 4,
+    "bothVoices": 0,
+    "eitherVoice": 4,
+    "partial": 0,
+    "wrongPreview": 104,
+    "early": 4,
+    "lost": 5,
+    "gained": 1,
+    "changedAcrossTextModes": 0
+  },
+  "researchLast": {
+    "offered": 107,
+    "hit": 8,
+    "bothVoices": 1,
+    "eitherVoice": 7,
+    "partial": 3,
+    "wrongPreview": 0,
+    "early": 0,
+    "lost": 11,
+    "gained": 1,
+    "changedAcrossTextModes": 0
+  },
+  "researchStream": {
+    "offered": 107,
+    "hit": 8,
+    "bothVoices": 1,
+    "eitherVoice": 7,
+    "partial": 3,
+    "wrongPreview": 101,
+    "early": 5,
+    "lost": 11,
+    "gained": 1,
+    "changedAcrossTextModes": 0
+  },
+  "sha256": {
+    "voice": "3f57b98e55907bc8b9e2c2063c8258420265af88e824d3152a0b0f05cb0dc0cb",
+    "pronunciation": "0774feb25d4466c6896c233fd61531a46f4a69627431fd14171e86766a736215",
+    "streams": "04510ac671b7b82dcac4d4fca180ed1d87e9de751700a033c27115fa7add7b38",
+    "speech-times": "e08dc8e8e28f146d48967a0d7b1e391f8bd7b89a8c9e628dbd89790d3a839662",
+    "speech-offers": "2151e0e94727b78fcd2adce8c8704d0f46d4e7e6e9265dd34faabe1984f5f6d9",
+    "speech-grades": "5db8625b69b09520265838e1f8182f654adf01b40f78823d538a9f05e24a95c4"
+  }
+}
