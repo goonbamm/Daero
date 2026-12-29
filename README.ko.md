@@ -147,7 +147,7 @@ Daero는 기록장, 계산기, 목표 추적기 같은 작은 앱을 연구하�
 
 이번 조건에서 **Daero program은 json-render와 A2UI Lit을 상대로 사전 기준을 충족**했습니다. OpenUI Lang과의 차이는 한 건으로 판단을 보류했습니다. outline은 보조 비교입니다. 결과는 이 계산 과제와 실행기 연결 방식에 한정됩니다.
 
-**명칭에 쓴 기호가 결과를 바꿨습니다.** 고정 검사기가 거절한 OpenUI 원문 4개도 표시 명칭에 단위 기호와 물음표를 허용하자 전부 통과했습니다. [이 사후 검사](research/comparison/six/README.md#문법-검사에-따른-차이)에서 최종 통과는 **OpenUI 44/48, Daero program 42/48**입니다. 원래 거절된 답에는 조작 시간 기록이 없어 30초 통과 수는 다시 매기지 않았습니다.
+**비교용 검사기가 유효한 답 5개를 걸렀습니다.** [실행 전에 거절된 27건을 재검사](research/comparison/json-audit/README.md)하자 OpenUI 4개와 A2UI 1개가 원문 그대로 통과했습니다. 이때 최종 통과는 **OpenUI 44개, Daero program 42개, A2UI 29개, json-render 26개**입니다. 원래 조작 시각이 없어 OpenUI의 30초 통과는 40~44개로만 추정할 수 있습니다. 추가로 통과한 A2UI 답은 생성에만 70.53초가 걸렸습니다.
 
 **48개 중 33개**에서 Daero program의 첫 정답 조작까지 걸린 시간이 OpenUI의 생성 시간보다 짧았습니다. 반대 방향은 **7~9개**입니다. [이 사후 분석](research/comparison/latency/README.md)은 전체 답을 받은 뒤 그리는 방식에 한정됩니다. 명칭 기호를 허용하고 [계산식만 대조](research/comparison/equivalence/README.md)하면 두 형식 모두 **46/48**이 정답 식과 일치합니다.
 

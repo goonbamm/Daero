@@ -147,7 +147,7 @@ A first edit counted only if the app also passed the label, input order, initial
 
 **Daero program met the prespecified criteria against json-render and A2UI Lit** on this task. The one-case lead over OpenUI Lang was inconclusive. Daero outline was secondary. These findings apply to the tested calculator prompts and integrations.
 
-**The label filter matters.** All four rejected OpenUI replies passed unchanged when unit symbols and question marks were allowed in display labels. This [post hoc replay](research/comparison/six/README.md#문법-검사에-따른-차이) gives **44/48 final passes for OpenUI and 42/48 for Daero program**. Those four replies lack original edit times, so the 30-second counts stay as recorded.
+**The harness excluded five working replies.** [Checking all 27 exclusions](research/comparison/json-audit/README.md#english) recovered four OpenUI replies with label symbols and one A2UI reply with an unused state key. All five ran unchanged. Post hoc final counts were **OpenUI 44, Daero program 42, A2UI 29 and json-render 26**. Missing edit times put OpenUI between 40 and 44 by 30 seconds. The added A2UI reply took 70.53 seconds to generate.
 
 On **33/48** requests, Daero program’s first correct edit took less time than OpenUI took to finish generating its reply. The reverse held on **7 to 9**. These [post hoc bounds](research/comparison/latency/README.md#english) rely on waiting for the entire reply before rendering. A separate [arithmetic check](research/comparison/equivalence/README.md#english) found **46/48 equivalent formulas for each** when the four replies were included.
 

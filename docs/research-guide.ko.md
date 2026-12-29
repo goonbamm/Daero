@@ -163,7 +163,7 @@
 
 명칭에 들어간 기호 때문에 제외된 OpenUI의 답 4개는 [허용 범위를 넓힌 추가 검사](../research/comparison/six/README.md#문법-검사에-따른-차이)에서 원문 그대로 통과했습니다. 이때 최종 통과는 **OpenUI 44개, Daero 42개**입니다. 네 답의 원래 조작 시간은 기록되지 않았습니다.
 
-추가로 [생성 시각으로 알 수 있는 조작 시간의 범위](../research/comparison/latency/README.md)와 [표시 명칭과 분리해 계산식 자체를 검산한 결과](../research/comparison/equivalence/README.md)를 공개했습니다.
+추가로 [거절한 원문 27건 재검사](../research/comparison/json-audit/README.md), [생성 시각으로 알 수 있는 조작 시간의 범위](../research/comparison/latency/README.md)와 [표시 명칭과 분리해 계산식 자체를 검산한 결과](../research/comparison/equivalence/README.md)를 공개했습니다.
 
 ### 이전 다섯 문항 실험
 

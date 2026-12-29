@@ -2,7 +2,7 @@
 
 [English](#english) · [전체 표](TABLES.md) · [문항과 정답](goals.json) · [원문과 브라우저 관측](../../results/comparison/six) · [재현](REPRODUCE.md) · [오프라인 비교 도구](../../../demo/Daero-calculator-benchmark.zip?raw=true)
 
-한국어 계산 요청 48개를 같은 모델에 한 번씩 제시했다. **30초 안에 첫 조작이 확인되고 모든 검사를 통과한 앱**은 Daero program 41개, OpenUI Lang 40개, json-render와 A2UI Lit 각 0개였다. 기다리는 시간을 늘리면 고정 채점에서 각각 42개, 40개, 26개, 28개가 통과했다. 단, [명칭의 문자 제한을 완화해 재실행](#문법-검사에-따른-차이)하면 **OpenUI는 44개**로 올라간다.
+한국어 계산 요청 48개를 같은 모델에 한 번씩 제시했다. **30초 안에 첫 조작이 확인되고 모든 검사를 통과한 앱**은 Daero program 41개, OpenUI Lang 40개, json-render와 A2UI Lit 각 0개였다. 기다리는 시간을 늘리면 고정 채점에서 각각 42개, 40개, 26개, 28개가 통과했다. [거절된 답을 재검사](../json-audit/README.md)하자 **OpenUI는 44개, A2UI Lit은 29개**로 올라갔다.
 
 [실행 전에 정한 기준](PROTOCOL.ko.md)을 충족한 비교 대상은 **json-render와 A2UI Lit 두 개**다. OpenUI Lang과의 차이는 한 문항이다. 이 결과로 사용자가 말하는 즉시 임의의 앱을 만들 수 있다고 결론 내릴 수 없다. 1초 안에 올바른 앱을 만든 형식은 없었다.
 
@@ -37,6 +37,8 @@
 [고정 검사기](../score.js)는 OpenUI의 따옴표 안에도 문자 제한을 적용했다. 단위나 물음표가 있는 답 네 개를 렌더러에 보내기 전에 거절했다. 이를 라이브러리 자체의 오류로 분류할 수 없다. [추가 검사](labels.mjs)는 글자 제한을 넓힌 경우에도 표시용 이름 밖의 문법을 그대로 확인한 뒤, 모델이 쓴 바이트를 그대로 렌더러에 보낸다.
 
 **[재검사에서 네 건 모두 통과](../../results/comparison/six/labels.json)했다.** B15의 cm³, A12의 ㎡, B17의 μm, A23의 물음표가 원인이었다. 나머지 44개의 관측값도 기존 기록과 같았다. 명칭의 문자 허용 범위만 바꾸면 최종 통과는 OpenUI 44개, Daero program 42개다. 추가 통과 답변 모두 30초 전에 생성됐으나 원래 첫 조작 시간은 없다. 따라서 30초 통과 수는 40~44개 사이로만 한정할 수 있다. 다른 실행에서 잰 시간을 합치지 않았다.
+
+[두 JSON 형식에서 거절한 21건을 재검사](../json-audit/README.md)했다. json-render는 26개를 유지했다. A2UI는 계산에서 읽지 않는 상태값을 한 개 더 둔 A16이 통과해 29개였다. 이 답은 생성에만 70.528초가 걸렸다. 이전에 허용한 75건도 같은 결과를 냈다.
 
 json-render와 A2UI에서 문법 검사로 거절한 13개와 8개가 각각 전부 맞았다고 가정해도 다른 판정을 유지한 최종 통과 상한은 39개와 36개다. 이 가정에서도 30초 통과 수는 바뀌지 않는다.
 
@@ -93,6 +95,8 @@ A single warm Qwen3-4B-Instruct-2507 Q4_K_M on two CPU threads generated five fo
 ![41 Daero and 40 OpenUI calculators passed by 30 seconds. The first json-render and A2UI passes came later.](../../../docs/media/daero-first-edit-en.svg)
 
 The [prespecified decision](PROTOCOL.ko.md) supports an advantage against the two JSON integrations **for these prompts and this deadline**. OpenUI remained inconclusive. All four replies originally rejected for characters in OpenUI labels passed unchanged under a wider display alphabet. This [post hoc replay](../../results/comparison/six/labels.json) gives 44 final OpenUI passes to Daero's 42. Those four have no original edit timestamps. The adjusted 30-second OpenUI count could be anywhere from 40 to 44. The deployed and wording-tuned 228K Flow models scored zero direct calculator passes each. The 240 Qwen trials and 96 direct predictions matched their offline replays. A batch timer reset affected progress estimation only. All groups finished well before the deadline. This test excludes speech, cold start, streaming UI, full app builders and product-wide claims.
+
+An [audit of all 27 exclusions](../json-audit/README.md#english) also recovered one A2UI reply with an unused numeric state key. That raised its final count to 29. It took 70.528 seconds to generate and could not have met the 30-second deadline. The json-render count remained 26.
 
 The [24-goal three-input experiment](../transfer/README.md#english) tested a shorter notation. Median generation fell 38.35% and final passes fell from 17 to 12. The offline report lets you edit both sets of calculators and save a working Daero example as a standalone HTML file.
 

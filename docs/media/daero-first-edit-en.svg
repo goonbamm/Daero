@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1220" height="740" viewBox="0 0 1220 740" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK KR, sans-serif">
   <title id="title">How many calculators worked by each deadline?</title>
-  <desc id="desc">48 Korean requests   ·   One Qwen3 4B model   ·   Only first edits that passed every check count. 30 s deadline · Daero 41   ·   OpenUI 40   ·   json-render and A2UI 0. With more label symbols allowed, OpenUI passed 44 requests and Daero passed 42. The 4 additional OpenUI answers lack original edit times and are omitted from these curves.</desc>
+  <desc id="desc">48 Korean requests   ·   One Qwen3 4B model   ·   Only first edits that passed every check count. 30 s deadline · Daero 41   ·   OpenUI 40   ·   json-render and A2UI 0. Final passes after a separate replay   ·   OpenUI 44   ·   Daero 42   ·   A2UI 29   ·   json-render 26 The extra passes (4 OpenUI, 1 A2UI) lack original edit times and are omitted from the curves.</desc>
   <rect width="1220" height="740" rx="20" fill="#ffffff" />
   <text x="40" y="57" font-size="33" font-weight="700" fill="#16233c" text-anchor="start">How many calculators worked by each deadline?</text>
   <text x="40" y="94" font-size="20" font-weight="400" fill="#536581" text-anchor="start">48 Korean requests   ·   One Qwen3 4B model   ·   Only first edits that passed every check count</text>
@@ -62,6 +62,6 @@
   <text x="973.0" y="373.0" font-size="24" font-weight="700" fill="#8346ac" text-anchor="start">26</text>
   <text x="1014.0" y="373.0" font-size="20" font-weight="700" fill="#8346ac" text-anchor="start">json-render</text>
   <line x1="40" y1="634" x2="1180" y2="634" stroke="#dce3ed" stroke-width="1" />
-  <text x="40" y="674" font-size="20" font-weight="700" fill="#16233c" text-anchor="start">With more label symbols allowed, OpenUI passed 44 requests and Daero passed 42.</text>
-  <text x="40" y="707" font-size="19" font-weight="400" fill="#536581" text-anchor="start">The 4 additional OpenUI answers lack original edit times and are omitted from these curves.</text>
+  <text x="40" y="674" font-size="20" font-weight="700" fill="#16233c" text-anchor="start">Final passes after a separate replay   ·   OpenUI 44   ·   Daero 42   ·   A2UI 29   ·   json-render 26</text>
+  <text x="40" y="707" font-size="19" font-weight="400" fill="#536581" text-anchor="start">The extra passes (4 OpenUI, 1 A2UI) lack original edit times and are omitted from the curves.</text>
 </svg>

@@ -161,7 +161,7 @@ Daero infers a text field for the cafe, a numeric field for each wait, an action
 
 The character filter excluded four OpenUI answers that passed unchanged in a separate [label check](../research/comparison/six/README.md#문법-검사에-따른-차이). That brings OpenUI to **44 final passes** against Daero's **42**. Those four answers lack original edit times.
 
-The [timing analysis](../research/comparison/latency/README.md#english) bounds the missing observations using generation times. The [formula analysis](../research/comparison/equivalence/README.md#english) checks arithmetic independently of the displayed labels.
+A [check of every excluded reply](../research/comparison/json-audit/README.md#english) also raised A2UI to 29 final passes. The [timing analysis](../research/comparison/latency/README.md#english) bounds the missing observations using generation times. The [formula analysis](../research/comparison/equivalence/README.md#english) checks arithmetic independently of the displayed labels.
 
 ### Earlier five-prompt pilot
 

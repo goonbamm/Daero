@@ -44,7 +44,7 @@ python3 research/comparison/latency/test_bounds.py
 python3 research/verify_benchmarks.py --only comparison
 ```
 
-두 입력 실험의 [시간별 통과 수 그래프](../../../docs/media/daero-first-edit-ko.svg)는 원래 검사를 통과한 문항의 첫 조작 시각에서만 한 계단씩 올라간다. 회색 선은 아직 통과한 앱이 없는 구간을 가리킨다. 각 형식의 수가 마지막으로 바뀐 뒤에는 100초까지 유지된다. 명칭 제한 때문에 조작 시각을 남기지 못한 요청과 보조 비교인 outline은 그래프에서 뺐다.
+두 입력 실험의 [시간별 통과 수 그래프](../../../docs/media/daero-first-edit-ko.svg)는 원래 검사를 통과한 문항의 첫 조작 시각에서만 한 계단씩 올라간다. 회색 선은 아직 통과한 앱이 없는 구간을 가리킨다. 각 형식의 수가 마지막으로 바뀐 뒤에는 100초까지 유지된다. [추가 통과한 OpenUI 네 건과 A2UI 한 건](../json-audit/README.md)은 원래 조작 시각이 없어 곡선에서 뺐다. 보조 비교인 outline도 표시하지 않았다. 그래프 아래에는 사후 최종 통과 수를 따로 적었다.
 
 `python3 research/comparison/latency/curve.py --check`로 두 언어의 SVG를 원자료와 대조한다. `--write`를 쓰면 두 파일을 다시 생성한다.
 

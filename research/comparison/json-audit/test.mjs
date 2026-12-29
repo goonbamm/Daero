@@ -1,8 +1,23 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { compileOutline } from '../../../public/outline.js'
 import { diagnostic, load } from './inspect.mjs'
 
 const { tasks } = load()
+test('Both excluded outlines fail at the original compiler', () => {
+  const path = new URL('../../results/comparison/six/qwen.jsonl', import.meta.url)
+  const excluded = readFileSync(path, 'utf8')
+    .trim()
+    .split('\n')
+    .map(JSON.parse)
+    .filter((r) => r.event === 'trial' && r.arm === 'outline' && r.score.reason === 'gate')
+  assert.deepEqual(
+    excluded.map((r) => r.id),
+    ['A09', 'A23']
+  )
+  for (const r of excluded) assert.equal(compileOutline(r.raw.trim()), null)
+})
 const sample = (arm, id) => tasks.find((t) => t.row.arm === arm && t.row.id === id).row.raw
 
 test('Original controls and all 21 exclusions partition the two formats', () => {

@@ -97,4 +97,6 @@ node "$n/labels.mjs" two
 node "$n/labels.mjs" two --browser | cmp - "$r/labels.json"
 ```
 
-The second command needs only Node. The third requires Chromium and the original packages. It also checks the exact renderer bundle hash. Use `three` instead of `two` for the [three-field follow-up](../transfer/REPRODUCE.md).
+The [separate replay of the two JSON formats](../json-audit/README.md#english) also checks the originally admitted responses as controls. Its untimed observations are stored apart from the study logs.
+
+For the OpenUI commands above, the second command needs only Node. The third requires Chromium and the original packages. It also checks the exact renderer bundle hash. Use `three` instead of `two` for the [three-field follow-up](../transfer/REPRODUCE.md).

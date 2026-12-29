@@ -1,0 +1,839 @@
+{
+  "source": "04df73e8709766e912a64fc2b0cc743189d3ce2e1ec905dcc68be07e125406b5",
+  "bundle": "2ebe25fcb65174117b096bb2eb2bff10e568b229a4f94c17dda24f21b085edbb",
+  "originalEditTimesForRejections": false,
+  "counts": {
+    "jsonRender": {
+      "original": 26,
+      "controls": 35,
+      "unusedStateOnly": 26,
+      "expanded": 26,
+      "extraPasses": []
+    },
+    "a2ui": {
+      "original": 28,
+      "controls": 40,
+      "unusedStateOnly": 29,
+      "expanded": 29,
+      "extraPasses": [
+        "A16"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "B24",
+      "arm": "jsonRender",
+      "line": 15,
+      "sha256": "31f75bd2e5835be03c285c2eacef1436865b42a627f3ce6d78f80c16909d8d34",
+      "doneMs": 57906.09,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "편도 거리(km)",
+          "차량 연비(km/L)",
+          "왕복 교통비(원)"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": 3001,
+        "first": [
+          3009,
+          3009
+        ],
+        "readings": [
+          3036,
+          3108,
+          3060,
+          3144
+        ],
+        "retained": 3144,
+        "singles": [
+          3096,
+          3060
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "A16",
+      "arm": "a2ui",
+      "line": 83,
+      "sha256": "df14baab89867f37ad4542db2bdfeaa92d659b97301cd931e70526a19e73ba3f",
+      "doneMs": 70528.366,
+      "kind": "unused-state",
+      "observation": {
+        "labels": [
+          "인원수",
+          "총 숙박비(만 원)",
+          "한 명 부담 금액(만 원)"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": 1,
+        "first": [
+          0.1111111111111111,
+          0.1111111111111111
+        ],
+        "readings": [
+          0.4444444444444444,
+          0.75,
+          0.4166666666666667,
+          0.4444444444444444
+        ],
+        "retained": 0.4444444444444444,
+        "singles": [
+          0.6666666666666666,
+          0.4166666666666667
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": true,
+        "stable": true,
+        "numeric": true,
+        "passed": true,
+        "byLabel": true,
+        "reason": "pass"
+      }
+    },
+    {
+      "id": "A22",
+      "arm": "jsonRender",
+      "line": 107,
+      "sha256": "5787c2f60e324e21e7b681b96e8b1dee70352be5349c9ac4e5cbe8cbdc2f1274",
+      "doneMs": 48432.413,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "가로",
+          "세로",
+          "리본 길이"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": 11,
+        "first": [
+          19,
+          19
+        ],
+        "readings": [
+          46,
+          118,
+          70,
+          154
+        ],
+        "retained": 154,
+        "singles": [
+          106,
+          70
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "A22",
+      "arm": "a2ui",
+      "line": 109,
+      "sha256": "8b2ba2587f86251a7f0db5424dc95e2b487ecd21e7e5a3b3e1f1f456f75088a6",
+      "doneMs": 66329.537,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "가로",
+          "세로",
+          "리본 길이"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": 22,
+        "first": [
+          30,
+          30
+        ],
+        "readings": [
+          33,
+          41,
+          37,
+          46
+        ],
+        "retained": 46,
+        "singles": [
+          40,
+          37
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": true,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "B23",
+      "arm": "jsonRender",
+      "line": 123,
+      "sha256": "18bcd5516c01005aa2d02a6c60c6f5438ca3e7333a23d504b4df43c1f6f98913",
+      "doneMs": 45123.002,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "평일 방문객",
+          "주말 방문객",
+          "일주일 방문객 수"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": 2,
+        "first": [
+          10,
+          10
+        ],
+        "readings": [
+          52,
+          189,
+          85,
+          208
+        ],
+        "retained": 208,
+        "singles": [
+          160,
+          85
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "A18",
+      "arm": "jsonRender",
+      "line": 173,
+      "sha256": "84a2f490e5239a175066901aa69023fbc5aef18a38ae3889d80b504ed720e13d",
+      "doneMs": 51807.477,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "한 곡 시간(분)",
+          "총 연주 횟수",
+          "총 시간(시간)"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": null,
+        "first": [
+          null,
+          null
+        ],
+        "readings": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "retained": null,
+        "singles": [
+          null,
+          null
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "B18",
+      "arm": "jsonRender",
+      "line": 199,
+      "sha256": "fdb4d83e9e895f0a6666ff01ec326372c5755aac43fcac5b4ab011e65f7b7687",
+      "doneMs": 43616.368,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "수강생 수",
+          "한 사람당 사포 매수",
+          "총 사포 수"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": 1,
+        "first": [
+          9,
+          9
+        ],
+        "readings": [
+          36,
+          108,
+          60,
+          144
+        ],
+        "retained": 144,
+        "singles": [
+          96,
+          60
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "B18",
+      "arm": "a2ui",
+      "line": 201,
+      "sha256": "6492cc3ad04639052a35b6d130821713c9e3a8a6e5b356386be80b163be52fe0",
+      "doneMs": 83241.56,
+      "kind": "expression",
+      "observation": {
+        "error": "Validation failed for function 'add': y: Expected string, received undefined; y: Expected object, received undefined; y: Expected object, received und",
+        "stage": "browser"
+      },
+      "errors": 0,
+      "score": {
+        "ordered": false,
+        "semantic": false,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "browser"
+      }
+    },
+    {
+      "id": "A24",
+      "arm": "jsonRender",
+      "line": 223,
+      "sha256": "1cacdfe2398aec01183137bdbf16560aaffc78937b6c9ac37e75dcb8af9a30e5",
+      "doneMs": 57210.207,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "여행 일수",
+          "하루 식비(만 원)",
+          "총합(만 원)"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": null,
+        "first": [
+          null,
+          null
+        ],
+        "readings": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "retained": null,
+        "singles": [
+          null,
+          null
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "A24",
+      "arm": "a2ui",
+      "line": 225,
+      "sha256": "914c63ef1301f773e4adef5133c87fd2b012cfd56983bc19390484659fcc20e4",
+      "doneMs": 69561.168,
+      "kind": "expression",
+      "observation": {
+        "error": "Validation failed for function 'add': y: Expected string, received undefined; y: Expected object, received undefined; y: Expected object, received und",
+        "stage": "browser"
+      },
+      "errors": 0,
+      "score": {
+        "ordered": false,
+        "semantic": false,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "browser"
+      }
+    },
+    {
+      "id": "A06",
+      "arm": "a2ui",
+      "line": 233,
+      "sha256": "5d404658dfec461bd9d4b7e60e165aadc21e7ce554072189ef7c009fbf29f2cf",
+      "doneMs": 62413.939,
+      "kind": "catalog",
+      "observation": {
+        "error": "Catalog not found: https://example.org/budget.json",
+        "stage": "browser"
+      },
+      "errors": 0,
+      "score": {
+        "ordered": false,
+        "semantic": false,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "browser"
+      }
+    },
+    {
+      "id": "B21",
+      "arm": "jsonRender",
+      "line": 257,
+      "sha256": "e3b56e2710be3653c1df0e412f0347ed6869b34ab8d69939c87bb73c08225675",
+      "doneMs": 46673.616,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "지난달",
+          "이번 달",
+          "절감률(%)"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": null,
+        "first": [
+          null,
+          null
+        ],
+        "readings": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "retained": null,
+        "singles": [
+          null,
+          null
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "B21",
+      "arm": "a2ui",
+      "line": 259,
+      "sha256": "6c7211687d4fc6c6baf0a652455f0a2a92c7c857c59f1ef2d3f8891e29fa4f40",
+      "doneMs": 80357.875,
+      "kind": "catalog",
+      "observation": {
+        "error": "Catalog not found: https://example.org/power.json",
+        "stage": "browser"
+      },
+      "errors": 0,
+      "score": {
+        "ordered": false,
+        "semantic": false,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "browser"
+      }
+    },
+    {
+      "id": "B17",
+      "arm": "jsonRender",
+      "line": 307,
+      "sha256": "31111d6566b07ae9396db11168988bafaf789aa614b0e93d10ab7b2be877c815",
+      "doneMs": 45075.077,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "왼쪽 끝 두께",
+          "오른쪽 끝 두께",
+          "평균 두께"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": null,
+        "first": [
+          null,
+          null
+        ],
+        "readings": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "retained": null,
+        "singles": [
+          null,
+          null
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "A13",
+      "arm": "jsonRender",
+      "line": 341,
+      "sha256": "a4fc3a570d57f9e611a6f0252b105eaf53d10e9fcd265eb4f58666ad55c50455",
+      "doneMs": 41797.514,
+      "kind": "invalid-json",
+      "score": null
+    },
+    {
+      "id": "A21",
+      "arm": "jsonRender",
+      "line": 357,
+      "sha256": "54bd249c290ee32248dab47d6f76cee5ed25737f743b56fb47f385ae1ecdce97",
+      "doneMs": 58987.46,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "정가",
+          "할인 판매가",
+          "할인률(%)"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": null,
+        "first": [
+          null,
+          null
+        ],
+        "readings": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "retained": null,
+        "singles": [
+          null,
+          null
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "B22",
+      "arm": "jsonRender",
+      "line": 399,
+      "sha256": "d7722456fde8625c7ccf46984f131d67dcfa1b7fd6b540d253f03a89a39555c3",
+      "doneMs": 55783.059,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "가로",
+          "세로",
+          "전체 부지"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": null,
+        "first": [
+          null,
+          null
+        ],
+        "readings": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "retained": null,
+        "singles": [
+          null,
+          null
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "B22",
+      "arm": "a2ui",
+      "line": 401,
+      "sha256": "48d39ec4bfa89b8aa57f9375172d75880117d606bdc1729194b67d2c3dac99ed",
+      "doneMs": 62590.375,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "가로",
+          "세로",
+          "전체 부지"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": 2,
+        "first": [
+          18,
+          18
+        ],
+        "readings": [
+          72,
+          216,
+          120,
+          288
+        ],
+        "retained": 288,
+        "singles": [
+          192,
+          120
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "A17",
+      "arm": "jsonRender",
+      "line": 415,
+      "sha256": "e99664e635d9bce31ba35d50984b23810f5aa3dbc574a1d946301707e4871530",
+      "doneMs": 38699.467,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "내용 점수",
+          "구성 점수",
+          "평균 점수"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": null,
+        "first": [
+          null,
+          null
+        ],
+        "readings": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "retained": null,
+        "singles": [
+          null,
+          null
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "A23",
+      "arm": "jsonRender",
+      "line": 449,
+      "sha256": "8abae13909d02f449bc15932ec403c02366a932d00eac91d1e23ce57d40a607a",
+      "doneMs": 48045.853,
+      "kind": "expression",
+      "observation": {
+        "labels": [
+          "새 흙 무게(kg)",
+          "덩이 수",
+          "한 반에 몇 kg씩"
+        ],
+        "initial": [
+          1,
+          1
+        ],
+        "initialResult": null,
+        "first": [
+          null,
+          null
+        ],
+        "readings": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "retained": null,
+        "singles": [
+          null,
+          null
+        ]
+      },
+      "errors": 0,
+      "score": {
+        "ordered": true,
+        "semantic": true,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "initial"
+      }
+    },
+    {
+      "id": "A23",
+      "arm": "a2ui",
+      "line": 451,
+      "sha256": "69fbc01edd1edee2d317acf65adb1afcb9bcf1e0a5e6e0eb4feeda400f4827b8",
+      "doneMs": 75672.628,
+      "kind": "expression",
+      "observation": {
+        "error": "Validation failed for component 'Text' (result): root: Unrecognized key(s) in object: 'value'",
+        "stage": "browser"
+      },
+      "errors": 0,
+      "score": {
+        "ordered": false,
+        "semantic": false,
+        "initial": false,
+        "stable": false,
+        "numeric": false,
+        "passed": false,
+        "byLabel": false,
+        "reason": "browser"
+      }
+    }
+  ]
+}

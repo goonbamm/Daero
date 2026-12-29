@@ -6,6 +6,8 @@
 
 For the [preregistered 48-goal comparison](SIX-HOUR.ko.md), we ran one warm Qwen3-4B on the same two CPU threads for all five formats. An answer counted by 30 seconds only if a working edit was observed by then and all remaining checks passed. Daero program passed 41/48, OpenUI Lang 40/48, json-render 0/48 and A2UI Lit 0/48. Final counts were 42, 40, 26 and 28. OpenUI's one-case difference was inconclusive. The four OpenUI replies rejected by the character filter all passed unchanged when display labels could contain units and punctuation. This raised OpenUI's final count to 44 in a separate replay. No original edit times exist for those replies. See the [separate label analysis](six/README.md#문법-검사에-따른-차이).
 
+An [untimed audit of every exclusion](json-audit/README.md#english) also recovered one A2UI app. Its unused numeric state key had triggered the host check. That put A2UI at 29 final passes and left json-render at 26. Both formats still had zero by 30 seconds.
+
 [All counts and errors](six/TABLES.md) · [Bounds on missing edit times](latency/README.md#english) · [Reproduce](six/REPRODUCE.md) · [Future run order](replication/README.md#english) · [Earlier five-prompt pilot](FIVE.md) · [Three-input follow-up](transfer/README.md)
 
 ## Earlier measurements

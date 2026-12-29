@@ -55,6 +55,24 @@ def comparison():
         "three",
     )
     latency = TWO.parent / "latency"
+    json_audit = TWO.parent / "json-audit"
+    run(
+        "JSON replay controls and both excluded outlines",
+        "node",
+        json_audit / "test.mjs",
+    )
+    run(
+        "Untimed JSON replay observations",
+        "node",
+        json_audit / "inspect.mjs",
+        "--check",
+    )
+    run(
+        "All 27 gate exclusions across five formats",
+        PYTHON,
+        json_audit / "tables.py",
+        "--check",
+    )
     run(
         "Next-run order balance and group timer on the archived starts",
         PYTHON,
