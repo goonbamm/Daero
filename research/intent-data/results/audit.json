@@ -1,0 +1,251 @@
+{
+  "relationsTraining": "eea8fb2084226e89af9a23005c3bed8285572950d1a827e43de135c4dd7f9c28",
+  "text": {
+    "prior": {
+      "relations/field/data/requests.json": 64,
+      "relations/dev/first.json": 16,
+      "relations/dev/more.json": 48,
+      "relations/dev/out.json": 12,
+      "flow/open.json": 32,
+      "wiring/open.json": 16,
+      "tiny/goals.json": 24,
+      "transformer/goals.json": 24,
+      "decomposition/open.json": 24,
+      "unseen/cases/free.jsonl": 12,
+      "unseen/cases2/free.jsonl": 12,
+      "unseen/cases3/free.jsonl": 12,
+      "acoustic/incremental/context/data/free.jsonl": 36,
+      "acoustic/incremental/scope/data/free.jsonl": 36,
+      "acoustic/blind.jsonl": 36,
+      "acoustic/goals.jsonl": 464,
+      "relations8192": 8192
+    },
+    "priorDistinct": 9060,
+    "priorExactMatches": 0,
+    "priorHitsAfterNumberRemoval": [],
+    "normalizedDistinct": 1120,
+    "equalAfterNumberRemoval": [],
+    "nearestAcross": 0.268,
+    "nearestWithin": 0.3308,
+    "inspect": [],
+    "closestAcross": [
+      {
+        "a": "cabf7bcc46d75d77d43a",
+        "b": "41d93ad1355fcaafa63e",
+        "left": "D11",
+        "right": "T032",
+        "dice": 0.268,
+        "cross": true
+      },
+      {
+        "a": "bf6e1464cb220f6fae33",
+        "b": "41d93ad1355fcaafa63e",
+        "left": "D11",
+        "right": "T032",
+        "dice": 0.2549,
+        "cross": true
+      },
+      {
+        "a": "bf6e1464cb220f6fae33",
+        "b": "9633e4ef731fe20b6fcc",
+        "left": "D11",
+        "right": "T004",
+        "dice": 0.2321,
+        "cross": true
+      },
+      {
+        "a": "cabf7bcc46d75d77d43a",
+        "b": "ec8a34ea9616ea4ed949",
+        "left": "D11",
+        "right": "T032",
+        "dice": 0.2301,
+        "cross": true
+      },
+      {
+        "a": "cabf7bcc46d75d77d43a",
+        "b": "051eb17dceec78ac5d8f",
+        "left": "D11",
+        "right": "T004",
+        "dice": 0.2222,
+        "cross": true
+      },
+      {
+        "a": "bf6e1464cb220f6fae33",
+        "b": "ec8a34ea9616ea4ed949",
+        "left": "D11",
+        "right": "T032",
+        "dice": 0.2203,
+        "cross": true
+      },
+      {
+        "a": "cabf7bcc46d75d77d43a",
+        "b": "bfd5be5834d46381a8aa",
+        "left": "D11",
+        "right": "T022",
+        "dice": 0.22,
+        "cross": true
+      },
+      {
+        "a": "cabf7bcc46d75d77d43a",
+        "b": "28afb4cd9fb97f467d21",
+        "left": "D11",
+        "right": "T022",
+        "dice": 0.2182,
+        "cross": true
+      }
+    ]
+  },
+  "graphs": {
+    "trainingDigest": "4da0dbb36c67021f664a0762d9a35207976df24218ece4f88315d2c02a8c22ff",
+    "trainingShapes": 52,
+    "dev": {
+      "n": 64,
+      "distinct": 59,
+      "resolved": 51,
+      "seenBefore": 10,
+      "resolvedOutsidePrior": 41
+    },
+    "train": {
+      "n": 256,
+      "distinct": 235,
+      "resolved": 196,
+      "seenBefore": 2,
+      "resolvedOutsidePrior": 194
+    },
+    "shared": 4,
+    "samePair": [
+      [
+        "T005",
+        "T050"
+      ]
+    ]
+  },
+  "surface": {
+    "dev": {
+      "paired": 32,
+      "results": {
+        "length": {
+          "all": 0.5781,
+          "byBatch": [
+            0.8125,
+            0.5,
+            0.5
+          ],
+          "byStyle": [
+            0.5781
+          ]
+        },
+        "surface": {
+          "all": 0.5469,
+          "byBatch": [
+            0.8125,
+            0.4375,
+            0.5
+          ],
+          "byStyle": [
+            0.5469
+          ]
+        },
+        "mentions": {
+          "all": 0.4531,
+          "byBatch": [
+            0.5,
+            0.4375,
+            0.4375
+          ],
+          "byStyle": [
+            0.4531
+          ]
+        },
+        "topicAndAuthor": {
+          "all": 0.5,
+          "byBatch": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "byStyle": [
+            0.5
+          ]
+        }
+      }
+    },
+    "train": {
+      "paired": 384,
+      "results": {
+        "length": {
+          "all": 0.5872,
+          "byBatch": [
+            0.5521,
+            0.6875,
+            0.6563,
+            0.3542,
+            0.5729,
+            0.5938,
+            0.7083,
+            0.5729
+          ],
+          "byStyle": [
+            0.6797,
+            0.5352,
+            0.5469
+          ]
+        },
+        "surface": {
+          "all": 0.5755,
+          "byBatch": [
+            0.5104,
+            0.7083,
+            0.6146,
+            0.4167,
+            0.5729,
+            0.5313,
+            0.6875,
+            0.5625
+          ],
+          "byStyle": [
+            0.6797,
+            0.5313,
+            0.5156
+          ]
+        },
+        "mentions": {
+          "all": 0.4922,
+          "byBatch": [
+            0.5104,
+            0.5104,
+            0.5521,
+            0.4792,
+            0.4375,
+            0.4792,
+            0.5208,
+            0.4479
+          ],
+          "byStyle": [
+            0.4961,
+            0.5156,
+            0.4648
+          ]
+        },
+        "topicAndAuthor": {
+          "all": 0.5,
+          "byBatch": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "byStyle": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      }
+    }
+  }
+}
