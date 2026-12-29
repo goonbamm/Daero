@@ -1,5 +1,7 @@
 # Daero 일회 평가를 읽는 법
 
+[결과와 한계](RESULTS.ko.md) · [원문 64개와 판정](TABLES.md) · [세 작성자와 중복 점검](CREATION.ko.md) · [사후 원인 분석](../diagnosis/README.md)
+
 [채점 원칙](PROTOCOL.ko.md) · [실행 순서와 봉인](CAPTURE.md) · [실험 재현](../REPRODUCE.md)
 
 ## 역할과 입력

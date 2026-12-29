@@ -1,5 +1,7 @@
 # Daero · 데이터와 모델 크기 비교
 
+**[관계 선택기 후속 실험](../relations/README.md)** · 새 자유 요청 2/32, 지정 조합 4/16. [채점 결과](../relations/field/RESULTS.ko.md)와 [후보 누락 진단](../relations/diagnosis/README.md)을 기존 기록 요청 시험과 구분했다.
+
 **[다음 연구 방향](decision/README.md)** · [CPU 검증과 관련 논문](decision/EVIDENCE.ko.md) · [행동 검사](decision/check.mjs) · [기존 모델의 증분 추론 실험](decision/packed.mjs)
 
 [기록 앱 데모](../../demo/Daero-records-lab.zip?raw=true) · [228K와 2M 비교](width/README.md) · [Kaggle GPU 검증](gpu/README.md) · [연구 계획](../flow/NEXT.ko.md) · [기준판과 블라인드 평가](../flow/README.md) · [Kaggle 실행 절차](KAGGLE.ko.md) · [데이터 명세](evidence/manifest.json)

@@ -2,6 +2,8 @@
 
 [실험판 ZIP 다운로드](demo/Daero-relations-lab.zip?raw=true) · [모델 카드](model/README.md) · [검증 방법](REPRODUCE.md) · [평가 원칙](field/PROTOCOL.ko.md) · [English](#english)
 
+**[처음 본 자유 요청은 2/32](field/RESULTS.ko.md)였다.** 야간 근무와 새 관찰 기록을 맞혔고, 두 계산 모두 학습에 있었다. [64개 원문과 실행 결과](field/TABLES.md)에서 성공과 실패를 비교할 수 있다. 이 실험판은 범용 앱 생성 기준에 미달했다.
+
 > 기념사진을 고를 거야. 한 사람당 한 표씩, 선택을 바꾸면 전에 준 표를 옮겨서 최다 득표작을 동점까지 알려 줘.
 
 Daero는 이 문장을 읽고 두 입력란, 저장 동작, 득표 집계와 공동 1등 목록을 만든다. 사람이 같은 이름으로 다시 투표하면 이전 표가 사라진다. 이 연구에서 확인하는 것은 **사용자가 목적만 말했을 때 작은 모델이 계산과 행동을 제대로 연결할 수 있는지**다.
@@ -57,6 +59,18 @@ ZIP을 풀어 `Daero-relations-lab.html` 하나를 브라우저에서 연다. �
 
 기존 공개 시험에서 직접 쓴 프로그램을 실행하면 [16/16](regression/README.md)을 통과했다. 해당 명세를 주지 않고 같은 목적을 문장으로만 주면 [6/16](results/public.json)이다. 나머지는 잘못 만든 앱 한 개와 생성 보류 아홉 개다. 실행기가 표현할 수 있는 범위와 언어에서 실제로 찾는 범위에 차이가 있다.
 
+## 새로운 요청에서도 맞았나
+
+앱과 평가 방법을 [동결](field/frozen.json)한 뒤 세 작성 에이전트가 원문과 조작을 만들었다. 새 화면을 열어 문장당 한 번씩 전체 제출했다. 오답과 보류를 포함한 시간이다.
+
+| 판 | 자유 성공 /32 | 지정 성공 /16 | 외부 연동 오답 /16 | 자유 p50 / p95 ms |
+| --- | ---: | ---: | ---: | ---: |
+| 공개판 | 0 | 0 | 9 | 60.75 / 110.20 |
+| Flow 수정판 | 0 | 1 | 15 | 36.55 / 76.50 |
+| 실험판 | 2 | 4 | 4 | 73.90 / 110.30 |
+
+자유 요청 23개는 직접 설계한 후보가 없었고 7개는 네 후보가 모두 틀렸다. [사후 진단](diagnosis/README.md)에서 정답을 보고 직접 연결하자 같은 16칸 형식으로 9개, 공용 프로그램 문법으로 11개를 더 재현했다. 자동 생성이 놓친 계산을 후보로 제안하는 것이 다음 과제다. 지정 요청에서 맞힌 네 문장의 필수 연산은 세 종류였고, 학습에서는 빠졌지만 개발 때 모두 봤다.
+
 ## 속도에서 무엇을 줄였나
 
 [CPU에서 완성된 64문장을 네 번씩](results/deferred-latency.json) 처리했다. 후보 전부를 컴파일했을 때 1.082ms이던 중앙값이 먼저 선택하고 검증하자 0.657ms로 줄었다. 같은 최적화를 적용한 규칙만 쓰면 0.517ms였다. 입력 도중에 직전 후보를 재사용하는 별도 시험의 중앙값은 [0.604ms에서 0.063ms](results/cache-latency.json)로 줄었다. 두 개선율을 더하지 않는다. 전부 설계기만의 시간이다.
@@ -90,4 +104,6 @@ python3 -B research/relations/verify.py
 
 Daero turns a Korean goal into a small editable app. The [offline lab](demo/Daero-relations-lab.zip?raw=true) uses a handwritten parser, up to four typed plans, a 99,496-parameter low-rank ranker and a checked interpreter. Only the relation scores are learned. The new path has a 16-slot limit and can defer to earlier Daero functionality. The six examples were used during development.
 
-A suffix heuristic tied the learned model on the development contrasts. Program synthesis from an unfamiliar purpose is the main open question. Screen timing, successful interaction and synthetic speech are reported separately. See the [reproduction guide](REPRODUCE.md) and [model card](model/README.md).
+The [sealed evaluation](field/RESULTS.ko.md) failed the promotion criteria. The lab solved **2 of 32 open-ended requests**, both using previously trained computations. It solved 4 of 16 targeted compositions. Their three training-excluded dependency graphs had all appeared during development. Of 32 open requests, 23 had no direct candidate and seven had only incorrect candidates. A rule matched the learned ranker. A linear control solved one more targeted case. Median time to a second screen frame on open requests was 73.90 ms versus 60.75 ms for the release and 36.55 ms for guarded Flow. No new GPU jobs were used.
+
+See the [task table](field/TABLES.md), [post-score diagnostic programs](diagnosis/README.md), [reproduction guide](REPRODUCE.md) and [model card](model/README.md). Keep the earlier open-source format comparison separate from the current end-to-end study.

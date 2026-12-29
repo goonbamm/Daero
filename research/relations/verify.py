@@ -347,6 +347,11 @@ def field(directory, files):
     )
     assert captured["attempts"] == 192
     compare("field/grade.mjs", FIELD / "score.json", FIELD)
+    check_equal(
+        "per-goal table",
+        node("field/report.mjs"),
+        (FIELD.parent / "TABLES.md").read_bytes(),
+    )
     subprocess.run(
         [sys.executable, "-B", HERE / "field/audit.py", FIELD], cwd=ROOT, check=True
     )

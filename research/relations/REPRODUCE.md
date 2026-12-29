@@ -96,4 +96,6 @@ Each fit produces six models. The small pilot has to pass before the correspondi
 
 ## New goals
 
+The [first-pass results](field/RESULTS.ko.md) include a [per-goal table](field/TABLES.md). Rebuild it with `node research/relations/field/report.mjs | cmp - research/relations/field/TABLES.md`. The verifier also checks separate [post-score diagnostics](diagnosis/README.md). The optional full run tries tens of thousands of state and date cases. Changing timezone rules or a different ICU database may change the forward-looking New York time checks. Browser replays are optional and are documented next to each result.
+
 For the registered evaluation, verify the saved trace. The execution interface and the check-only command are in [CAPTURE.md](field/CAPTURE.md). A new system needs a separate, newly authored evaluation to make a claim about previously unseen goals. Once released, these cases are regression material.

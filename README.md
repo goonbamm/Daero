@@ -178,6 +178,8 @@ The checks cover requested input order, matching fields by label, and behavior a
 
 ### Task-specific model research
 
+The [relations lab](research/relations/README.md#english) ranks up to four typed plans with a 99,496-parameter model. It solved **2 of 32 open-ended requests** written after the freeze. Both used previously trained computations. In 23 cases the direct path produced no candidate. The [first-pass comparison](research/relations/field/TABLES.md) includes incorrect apps and declines. The record-specific study below used a different task set.
+
 **Try the [Records lab](demo/Daero-records-lab.zip?raw=true).** Unzip it and open the HTML file. Change the reading-time cutoff from 20 to 25 minutes, then try your own Korean request. The model runs locally and can export a standalone app. Switch to **Compare trials** to inspect the original programs, including failures.
 
 On 64 fresh Korean recording requests, the [position model](research/scale/local/README.md#english) passed **28/64** versus **9/64** for the released 228K Flow Transformer. It learned where a request signals a statistic or grouping, and uses a fixed record grammar. Its warm median from text to a program or decline was **0.866 ms** versus **2.995 ms**. It still made 18 wrong apps, declined 18 supported goals and produced apps for four of 16 unsupported requests. This specialist is experimental. The [browser timings](research/scale/local/INTERACTION.md) cover four working demos. The calculator comparison above uses a different model and task.
