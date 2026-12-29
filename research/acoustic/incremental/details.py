@@ -79,6 +79,8 @@ def check(keyed, row, t, trial):
 
 def compute(manifest, folder, *, calibration=None):
     second = calibration is not None
+    artifacts = json.loads((folder / "environment.json").read_text())["artifacts"]
+    agreement = "incremental/agreement/policy.json" in artifacts
     modes = ("staged", "previous", *MODES[1:]) if second else MODES
     keyed = (*KEYED, "previous") if second else KEYED
     goals = read(manifest)
@@ -124,7 +126,7 @@ def compute(manifest, folder, *, calibration=None):
         if r["target"]
     }
     groups["notInFitOrDev"] = [k for k in positives if tuple(truth[k]) not in seen]
-    assert len(groups["notInFitOrDev"]) == (24 if second else 11)
+    assert len(groups["notInFitOrDev"]) == (0 if agreement else 24 if second else 11)
     for i in ("a", "b", "c"):
         groups["author-" + i] = [k for k in positives if k[-4] == i]
     for f in ("F5", "M5"):
@@ -277,6 +279,8 @@ def compute(manifest, folder, *, calibration=None):
             ]
             labels.append("| " + " | ".join(line) + " |")
         labels.append("")
+    if agreement:
+        labels = [line.replace("새 결합 |", "기존 결합 |") for line in labels]
     (folder / "CASES.ko.md").write_text("\n".join(labels), encoding="utf-8")
     print(
         "Verified",

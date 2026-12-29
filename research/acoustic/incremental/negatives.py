@@ -41,10 +41,13 @@ def select(path, offset=0):
     return sample
 
 
-def run(args):
+def run(args, *, profile=None):
     rows = select(args.input, args.offset)
     routes = ("staged", "direct")
     models = Comparison(args.zipformer, args.head, routes)
+    if profile is not None:
+        assert not profile.decode
+        models.routes["staged"] = profile
     if args.previous:
         models.routes["previous"] = Staged(args.previous)
         routes = ("staged", "previous", "direct")
@@ -80,6 +83,7 @@ def run(args):
             {
                 "n": len(rows),
                 "sourceSHA256": ARCHIVE_SHA,
+                **({"profile": type(profile).__name__} if profile else {}),
                 **({"offset": args.offset} if args.offset else {}),
                 "counts": summary,
                 "rows": result,

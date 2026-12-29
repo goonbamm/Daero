@@ -70,7 +70,10 @@ def test_policy():
 
 
 def check(encoder, head, wav):
-    model = Staged(head)
+    check_model(encoder, Staged(head), wav)
+
+
+def check_model(encoder, model, wav):
     runtime = Engine(encoder, direct_only=True)
     try:
         assert not hasattr(runtime.encoder, "predictor")

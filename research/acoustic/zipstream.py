@@ -141,16 +141,21 @@ class _Utterance:
             raise ValueError("Expected 80 ms of mono 16 kHz PCM16 little-endian bytes")
         return self._run(pcm)
 
-    def finish(self):
+    def finish(self, *, compact=False):
         if self.closed:
             raise RuntimeError("Stream already finished")
+        if compact and self.recognizer is not None:
+            raise ValueError("Compact finish is for direct prediction only")
         self.closed = True
-        return self._run(None)
+        # Each packet has 8 filterbank frames. Adding one 32-frame stride
+        # produces exactly ceil(packets / 4) advances in total, including
+        # every real sample and no additional output stride of silence.
+        return self._run(None, flush=SHIFT * (RATE // 100) if compact else FLUSH)
 
-    def _run(self, pcm):
+    def _run(self, pcm, *, flush=FLUSH):
         start = perf_counter_ns()
         samples = (
-            np.zeros(FLUSH, dtype=np.float32)
+            np.zeros(flush, dtype=np.float32)
             if pcm is None
             else np.frombuffer(pcm, "<i2").astype(np.float32) / 32768
         )

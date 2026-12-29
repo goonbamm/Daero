@@ -79,7 +79,9 @@ async def local(request, handler):
     return await handler(request)
 
 
-def create_app(model_dir, example=None, *, idle=10, head=None):
+def create_app(model_dir, example=None, *, idle=10, head=None, agreement=False):
+    if head and agreement:
+        raise ValueError("Select one staged model")
     app = web.Application(middlewares=[local], client_max_size=4096)
     paths = files(example)
     engine = run = active = staged = None
@@ -88,7 +90,12 @@ def create_app(model_dir, example=None, *, idle=10, head=None):
         nonlocal engine, run, staged
         with ThreadPoolExecutor(max_workers=1) as worker:
             run = partial(asyncio.get_running_loop().run_in_executor, worker)
-            staged = await run(Staged, head) if head else await run(Staged)
+            if agreement:
+                from agreement.consensus import Consensus
+
+                staged = await run(Consensus)
+            else:
+                staged = await run(Staged, head) if head else await run(Staged)
             engine = await run(Engine, model_dir)
             try:
                 yield
@@ -188,12 +195,18 @@ if __name__ == "__main__":
         "--example", type=Path, help="Optional local mono 16 kHz PCM16 WAV (up to 14 s)"
     )
     parser.add_argument("--port", type=int, default=8787)
-    parser.add_argument(
+    profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument(
         "--head", type=Path, help="Optional local incremental checkpoint directory"
+    )
+    profiles.add_argument(
+        "--agreement", action="store_true", help="Use the two-head agreement profile"
     )
     args = parser.parse_args()
     web.run_app(
-        create_app(args.model_dir, args.example, head=args.head),
+        create_app(
+            args.model_dir, args.example, head=args.head, agreement=args.agreement
+        ),
         host=HOST,
         port=args.port,
         access_log=None,

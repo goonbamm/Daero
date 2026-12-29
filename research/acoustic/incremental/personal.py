@@ -42,6 +42,10 @@ def run(args):
     if not records:
         raise ValueError("No local clips")
     models = Comparison(args.zipformer, args.head, ROUTES)
+    if args.agreement:
+        from agreement.consensus import Consensus
+
+        models.routes["staged"] = Consensus()
     with subprocess.Popen(
         ["node", HERE / "private.mjs"],
         stdin=subprocess.PIPE,
@@ -81,5 +85,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("zipformer", type=Path)
     p.add_argument("manifest", type=Path)
-    p.add_argument("--head", type=Path, default=HERE / "model")
+    options = p.add_mutually_exclusive_group()
+    options.add_argument("--head", type=Path, default=HERE / "model")
+    options.add_argument("--agreement", action="store_true")
     run(p.parse_args())
