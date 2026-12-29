@@ -1,0 +1,77 @@
+import { initialBindings, realize, roles } from './compose.js'
+import { scan } from './scan.js'
+
+// Same beam for every selector. Trimming is solely by sparse evidence and
+// typing constraints. Only four or fewer full plans are ever constructed.
+function allowed(facts, edge, option) {
+  if (edge.role === 'partition' && (facts.ranking || facts.outer)) return option === 'key'
+  if (edge.role === 'attach' && facts.outer) return option === 'reduced'
+  if (edge.role === 'effect' && facts.outer) return option === 'test'
+  if (edge.role === 'reducer' && facts.secondary === option) return false
+  return true
+}
+export function expand(analysis) {
+  if (!analysis) return []
+  const { facts, choices } = analysis
+  let beam = [{ bindings: { ...initialBindings }, prior: 0 }]
+  for (const edge of choices) {
+    const { role, pick, strength } = edge
+    const options = [pick, ...roles[role].filter((v) => v !== pick)]
+    const branches = []
+    for (const b of beam)
+      for (const v of options) {
+        if (!allowed(facts, edge, v)) continue
+        const bindings = { ...b.bindings, [role]: v }
+        // An aggregate predicate requires a row. A scalar can be capped
+        // without a row, and that choice has no strictness bit.
+        if (
+          role === 'attach' &&
+          v === 'reduced' &&
+          bindings.effect === 'test' &&
+          bindings.partition === 'global'
+        )
+          continue
+        if (role === 'comparison' && bindings.effect === 'cap' && v !== pick) continue
+        if (
+          role === 'reducer' &&
+          v === 'count' &&
+          bindings.effect === 'cap' &&
+          bindings.attach === 'row'
+        )
+          continue
+        const prior = b.prior - (v === pick ? 0 : strength)
+        branches.push({ bindings, prior })
+      }
+    branches.sort((a, b) => b.prior - a.prior)
+    beam = branches.slice(0, 4)
+  }
+  const plans = []
+  for (const { bindings, prior } of beam) {
+    try {
+      const result = realize(facts, bindings)
+      if (!plans.some((x) => x.source === result.source)) plans.push({ bindings, prior, ...result })
+    } catch (e) {
+      if (!(e instanceof SyntaxError)) throw e
+    }
+  }
+  return plans
+}
+
+export function order(pool, analysis, scorer = null, weight = 1) {
+  if (!scorer || pool.length < 2 || weight === 0) return pool
+  const scores = scorer(analysis)
+  const full = pool.map((c, i) => {
+    let score = c.prior
+    for (const [j, edge] of analysis.choices.entries()) {
+      const values = scores[j]
+      const option = roles[edge.role].indexOf(c.bindings[edge.role])
+      score += weight * values[option]
+    }
+    return { ...c, score, rank: i }
+  })
+  return full.sort((a, b) => b.score - a.score)
+}
+export function propose(text, scorer = null, weight = 1) {
+  const analysis = scan(text)
+  return order(expand(analysis), analysis, scorer, weight)
+}
