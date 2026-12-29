@@ -1,0 +1,371 @@
+{
+  "control": {
+    "file": "release.html",
+    "bytes": 3693310,
+    "sha256": "0bc96d0e85b3bf6c96e2a221b461ff9c203668babdaa4c8ce9f864fdb846830a",
+    "head": "fc720db7fe1f18ec9d007b3558619972740734f6e4c9bf360d113b32ad1a270d",
+    "header": "b60b982d377a3827e7740083291488ae6c73ac214d89c6a578d532244ed49d61",
+    "widgets": "b660c80f85fed02f63005eeb3cc81c25c947a468708c7fc519b570066bfc3f14",
+    "css": "fcf670dca68a4ed60f2ffab43e83e63fa0fa625571ab513ef594e1455cc18b60"
+  },
+  "candidate": {
+    "file": "Daero-relations-lab.html",
+    "bytes": 3961003,
+    "sha256": "cbd7669dfccdb882053aa0bb02c10db5f40e5159f9728da4b68e008f186bf09b",
+    "head": "fc720db7fe1f18ec9d007b3558619972740734f6e4c9bf360d113b32ad1a270d",
+    "header": "b60b982d377a3827e7740083291488ae6c73ac214d89c6a578d532244ed49d61",
+    "widgets": "b660c80f85fed02f63005eeb3cc81c25c947a468708c7fc519b570066bfc3f14",
+    "css": "b6d1c575dcf9c935dc662be9549b069a7cf78cf80415f5f505ba7d0895f2e759"
+  },
+  "cssEqual": false,
+  "scripts": {
+    "browser.mjs": "2dce6a46184d06dd7a85da1373f34fa78d3417ffa47adbc9fe365e9052a4d9b2",
+    "demo.mjs": "744c9a848399bf696c34dbf843af0b9420db5ac4dd33f03f65ec14d49db5911d"
+  },
+  "playwright": "1.56.1",
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "viewports": [
+    {
+      "width": 360,
+      "height": 820
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 1280,
+      "height": 880
+    }
+  ],
+  "started": "2026-12-29T02:11:49.344Z",
+  "browser": "156.0.8078.79",
+  "rows": [
+    {
+      "arm": "candidate",
+      "width": 360,
+      "height": 820,
+      "examples": [
+        {
+          "name": "팀별 점수",
+          "position": {
+            "bottom": 588.515625,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "이름별 점수 합계\n이름\n점수\n추가\n최고 항목\n하늘\n산들\n이름별 합계\n이름\t점수\n하늘\t20\n산들\t20\n수정\n하늘 · 12\n산들 · 20\n하늘 · 8\n삭제\n하늘 · 12\n산들 · 20\n하늘 · 8",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "연습 시간",
+          "position": {
+            "bottom": 669.515625,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "시간 합계\n시작\n종료\n휴식분\n추가\n합계\n60\n수정\n23:15 · 00:30 · 15\n삭제\n23:15 · 00:30 · 15",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "사진 투표",
+          "position": {
+            "bottom": 657.984375,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "대상별 건수\n이름\n대상\n저장\n최고 항목\n들판\n대상별 건수\n대상\t건수\n들판\t2\n삭제\n가 · 들판\n나 · 들판",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "약속 기한",
+          "position": {
+            "bottom": 750.515625,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "기한 확인\n이름\n날짜\n오늘\n기준일\n오늘\n추가\n해당 목록\n발표\n수정\n발표 · 2028-02-29\n삭제\n발표 · 2028-02-29",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "목표 달성률",
+          "position": {
+            "bottom": 588.515625,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "금액 합계\n금액\n추가\n합계\n150,000\n목표\n남은 양\n150,000\n달성률 (%)\n50\n수정\n120,000\n30,000\n삭제\n120,000\n30,000",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "주문 합계",
+          "position": {
+            "bottom": 669.515625,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "이름별 금액 합계\n이름\n단가\n수량\n추가\n이름별 합계\n이름\t금액\n수첩\t8,400\n수정\n수첩 · 1,800 · 3\n수첩 · 1,500 · 2\n삭제\n수첩 · 1,800 · 3\n수첩 · 1,500 · 2",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "requests": [
+        [
+          "GET",
+          "document",
+          "http:"
+        ]
+      ],
+      "load": 786.3650049999999,
+      "statusCode": 200,
+      "loadEvent": 767.8000000119209
+    },
+    {
+      "arm": "candidate",
+      "width": 390,
+      "height": 844,
+      "examples": [
+        {
+          "name": "팀별 점수",
+          "position": {
+            "bottom": 588.515625,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "이름별 점수 합계\n이름\n점수\n추가\n최고 항목\n하늘\n산들\n이름별 합계\n이름\t점수\n하늘\t20\n산들\t20\n수정\n하늘 · 12\n산들 · 20\n하늘 · 8\n삭제\n하늘 · 12\n산들 · 20\n하늘 · 8",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "연습 시간",
+          "position": {
+            "bottom": 669.515625,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "시간 합계\n시작\n종료\n휴식분\n추가\n합계\n60\n수정\n23:15 · 00:30 · 15\n삭제\n23:15 · 00:30 · 15",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "사진 투표",
+          "position": {
+            "bottom": 657.984375,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "대상별 건수\n이름\n대상\n저장\n최고 항목\n들판\n대상별 건수\n대상\t건수\n들판\t2\n삭제\n가 · 들판\n나 · 들판",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "약속 기한",
+          "position": {
+            "bottom": 750.515625,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "기한 확인\n이름\n날짜\n오늘\n기준일\n오늘\n추가\n해당 목록\n발표\n수정\n발표 · 2028-02-29\n삭제\n발표 · 2028-02-29",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "목표 달성률",
+          "position": {
+            "bottom": 588.515625,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "금액 합계\n금액\n추가\n합계\n150,000\n목표\n남은 양\n150,000\n달성률 (%)\n50\n수정\n120,000\n30,000\n삭제\n120,000\n30,000",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "주문 합계",
+          "position": {
+            "bottom": 669.515625,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "이름별 금액 합계\n이름\n단가\n수량\n추가\n이름별 합계\n이름\t금액\n수첩\t8,400\n수정\n수첩 · 1,800 · 3\n수첩 · 1,500 · 2\n삭제\n수첩 · 1,800 · 3\n수첩 · 1,500 · 2",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "requests": [
+        [
+          "GET",
+          "document",
+          "http:"
+        ]
+      ],
+      "load": 469.1369079999995,
+      "statusCode": 200,
+      "loadEvent": 465.29999999701977
+    },
+    {
+      "arm": "candidate",
+      "width": 1280,
+      "height": 880,
+      "examples": [
+        {
+          "name": "팀별 점수",
+          "position": {
+            "bottom": 464.09375,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "이름별 점수 합계\n실행 취소\n초기화\n이름\n점수\n추가\n최고 항목\n하늘\n산들\n이름별 합계\n이름\t점수\n하늘\t20\n산들\t20\n수정\n하늘 · 12\n산들 · 20\n하늘 · 8\n삭제\n하늘 · 12\n산들 · 20\n하늘 · 8",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "연습 시간",
+          "position": {
+            "bottom": 548.09375,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "시간 합계\n실행 취소\n초기화\n시작\n종료\n휴식분\n추가\n합계\n60\n수정\n23:15 · 00:30 · 15\n삭제\n23:15 · 00:30 · 15",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "사진 투표",
+          "position": {
+            "bottom": 464.09375,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "대상별 건수\n실행 취소\n초기화\n이름\n대상\n저장\n최고 항목\n들판\n대상별 건수\n대상\t건수\n들판\t2\n삭제\n가 · 들판\n나 · 들판",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "약속 기한",
+          "position": {
+            "bottom": 632.09375,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "기한 확인\n실행 취소\n초기화\n이름\n날짜\n오늘\n기준일\n오늘\n추가\n해당 목록\n발표\n수정\n발표 · 2028-02-29\n삭제\n발표 · 2028-02-29",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "목표 달성률",
+          "position": {
+            "bottom": 464.09375,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "금액 합계\n실행 취소\n초기화\n금액\n추가\n합계\n150,000\n목표\n남은 양\n150,000\n달성률 (%)\n50\n수정\n120,000\n30,000\n삭제\n120,000\n30,000",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        },
+        {
+          "name": "주문 합계",
+          "position": {
+            "bottom": 548.09375,
+            "inViewport": true
+          },
+          "noOverflow": true,
+          "missing": [],
+          "screen": "이름별 금액 합계\n실행 취소\n초기화\n이름\n단가\n수량\n추가\n이름별 합계\n이름\t금액\n수첩\t8,400\n수정\n수첩 · 1,800 · 3\n수첩 · 1,500 · 2\n삭제\n수첩 · 1,800 · 3\n수첩 · 1,500 · 2",
+          "process": true,
+          "explained": true,
+          "expanded": true,
+          "undo": true,
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "requests": [
+        [
+          "GET",
+          "document",
+          "http:"
+        ]
+      ],
+      "load": 1179.784095000001,
+      "statusCode": 200,
+      "loadEvent": 1176.3999999910593
+    }
+  ],
+  "pass": true
+}

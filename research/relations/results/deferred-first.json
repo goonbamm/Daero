@@ -1,0 +1,77 @@
+{
+  "results": {
+    "dev": {
+      "n": 64,
+      "emitted": 64,
+      "identical": 64,
+      "sourceChanged": 0,
+      "metadataChanged": 0,
+      "examples": []
+    },
+    "outside": {
+      "n": 12,
+      "emitted": 0,
+      "identical": 12,
+      "sourceChanged": 0,
+      "metadataChanged": 0,
+      "examples": []
+    },
+    "extra": {
+      "n": 20,
+      "emitted": 20,
+      "identical": 20,
+      "sourceChanged": 0,
+      "metadataChanged": 0,
+      "examples": []
+    },
+    "speech": {
+      "n": 71,
+      "emitted": 53,
+      "identical": 71,
+      "sourceChanged": 0,
+      "metadataChanged": 0,
+      "examples": []
+    },
+    "regression": {
+      "n": 32,
+      "emitted": 9,
+      "identical": 31,
+      "sourceChanged": 0,
+      "metadataChanged": 1,
+      "examples": [
+        {
+          "index": 4,
+          "full": 2,
+          "lazy": 4,
+          "rank": 1
+        }
+      ]
+    },
+    "paths": {
+      "n": 12302,
+      "emitted": 8165,
+      "identical": 12302,
+      "sourceChanged": 0,
+      "metadataChanged": 0,
+      "examples": []
+    },
+    "synthetic": {
+      "n": 8192,
+      "emitted": 7422,
+      "identical": 8192,
+      "sourceChanged": 0,
+      "metadataChanged": 0,
+      "examples": []
+    },
+    "validation": {
+      "n": 256,
+      "emitted": 240,
+      "identical": 256,
+      "sourceChanged": 0,
+      "metadataChanged": 0,
+      "examples": []
+    }
+  },
+  "pass": false,
+  "digest": "bfc10d538ca44632337649b7e1c4875c71b649270c746a3bc3d7137078a98fb2"
+}

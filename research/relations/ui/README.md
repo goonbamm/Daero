@@ -42,3 +42,18 @@ node research/relations/ui/report.mjs "$OUT/guarded.jsonl" | cmp - "$OUT/guarded
 각 판과 폭에서 편집기 즉시 열기·적용, 연속 수정과 취소, 미리보기에서 4점 추가 후
 문장 수정·제출·다른 앱 미리보기·복귀·두 번의 실행 취소를 별도로 검사한다.
 점수와 합계, 다른 앱으로의 값 이동 여부를 확인하는 회귀 시험이다.
+
+## 실험판의 최종 실행
+
+`RELEASE`와 `GUARDED`에는 [사전 기록](../PROTOCOL.ko.md)에 나오는 두 ZIP에서 직접 푼 HTML을 지정한다. 이전에 만든 dist 안의 파일은 해시가 다를 수 있다. 최종판은 `--repeats 2`로 폭과 입력 방식별 순서를 반대로 돌린다. 최초 실험판은 [a7a548b](https://github.com/goonbamm/Daero/tree/a7a548b/research/relations)의 별도 체크아웃에서 빌드하면 된다. `isolate.mjs`는 첫 판의 실패를 함께 보여 준다. 최종판 두 장을 나란히 전달해 같은 검사를 할 수도 있다.
+
+```sh
+q=research/relations
+node "$q/ui/demo.mjs" "$RELEASE" "$CANDIDATE" "$OUT/screens"
+node "$q/ui/isolate.mjs" "$CANDIDATE" "$CANDIDATE" "$OUT/isolate.json"
+node "$q/ui/probes.mjs" "$GUARDED" "$CANDIDATE" "$OUT/probes.json"
+node "$q/ui/paired.mjs" "$RELEASE" "$CANDIDATE" "$DEV" "$OUT/release.jsonl" --types 40 --repeats 2
+node "$q/ui/paired.mjs" "$GUARDED" "$CANDIDATE" "$DEV" "$OUT/guarded.jsonl" --types 40 --repeats 2
+```
+
+[예시 버튼 검사](demo.mjs)는 여섯 버튼을 순서대로 눌러 값을 입력하고 조작한다. 세 화면 폭에서 실행 화면의 문구, 첫 버튼 위치, 넘침, 생성 과정, 해석 설명, 확대와 취소를 확인하고 화면을 저장한다. [이력 검사](isolate.mjs)는 같은 실행 코드가 나온 다른 주제에 기록이 넘어가는지, 같은 문장 재제출과 음성 중간 수정에서 기록을 유지하는지 확인한다. [행동 재채점](evidence.mjs)은 저장한 프로그램을 별도 실행기에 넣는다. 실제 사용자가 버튼을 이해했는지는 측정하지 않는다.

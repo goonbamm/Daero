@@ -3,6 +3,7 @@ import { loadSelector } from './score.js'
 import { readRequest } from './arguments.js'
 import { expand, order } from './candidates.js'
 import { decode } from './codec.js'
+import { lower } from './lower.js'
 import { metrics } from './compose.js'
 
 // Calibrated on synthetic full-program outcomes. See results/aligned.
@@ -64,20 +65,20 @@ function ready(analysis) {
 // Expansion depends only on typed arguments and priors, never on character
 // positions. Preserve at most the last immutable set of candidate programs.
 // Re-score on the actual revised utterance, even if the programs still fit.
-export function proposals({ cache = true } = {}) {
+export function proposals({ cache = true, defer = false } = {}) {
   let key, previous
   return (analysis) => {
     if (!analysis) {
       key = previous = undefined
       return []
     }
-    if (!cache) return expand(analysis, true)
+    if (!cache) return expand(analysis, true, defer)
     const signature = JSON.stringify([
       analysis.facts,
       analysis.choices.map(({ role, pick, strength }) => [role, pick, strength]),
     ])
     if (signature !== key) {
-      previous = expand(analysis, true)
+      previous = expand(analysis, true, defer)
       for (const p of previous) {
         Object.freeze(p.bindings)
         for (const row of p.packet.rows) Object.freeze(row)
@@ -95,20 +96,40 @@ export function createPlanner({
   learned = true,
   reuse = true,
   cache = true,
+  defer = true,
   parse = readRequest,
 } = {}) {
   const scorer = learned ? loadSelector(model, { reuse }) : null
-  const generate = proposals({ cache })
+  const generate = proposals({ cache, defer })
+  const compiled = new WeakMap()
   return function infer(text) {
     const analysis = parse(text)
-    const pool = generate(analysis)
+    let pool = generate(analysis)
     if (!pool.length) return null
-    const ranked = order(pool, analysis, scorer, mix)
-    const selected = ranked[0]
+    let selected = order(pool, analysis, scorer, mix)[0]
+    let source = selected.source
+    if (defer) {
+      // Scores read only the bindings. No losing program needs to be
+      // constructed in the common case. Emission still requires validation
+      // by the exact same graph checker, compiler and closed interpreter.
+      try {
+        source = compiled.get(selected.packet)
+        if (!source) {
+          source = lower(selected.packet).source
+          compiled.set(selected.packet, source)
+        }
+      } catch (e) {
+        if (!(e instanceof SyntaxError)) throw e
+        pool = expand(analysis, true)
+        if (!pool.length) return null
+        selected = order(pool, analysis, scorer, mix)[0]
+        source = selected.source
+      }
+    }
     const bindings = selected.bindings
     const slots = decode(selected.packet)
     return {
-      source: selected.source,
+      source,
       packet: selected.packet,
       slots,
       facts: analysis.facts,

@@ -1,4 +1,4 @@
-import { initialBindings, realize, roles } from './compose.js'
+import { compose, initialBindings, realize, roles } from './compose.js'
 import { scan } from './scan.js'
 
 // Same beam for every selector. Trimming is solely by sparse evidence and
@@ -10,7 +10,7 @@ function allowed(facts, edge, option) {
   if (edge.role === 'reducer' && facts.secondary === option) return false
   return true
 }
-export function expand(analysis, diverse = false) {
+export function expand(analysis, diverse = false, defer = false) {
   if (!analysis) return []
   const { facts, choices } = analysis
   let beam = [{ bindings: { ...initialBindings }, prior: 0 }]
@@ -62,8 +62,16 @@ export function expand(analysis, diverse = false) {
     }
   }
   const plans = []
+  const seenPackets = defer && new Set()
   for (const { bindings, prior } of beam) {
     try {
+      if (defer) {
+        const packet = compose(facts, bindings)
+        const bytes = JSON.stringify(packet)
+        if (!seenPackets.has(bytes)) plans.push({ bindings, prior, packet })
+        seenPackets.add(bytes)
+        continue
+      }
       const result = realize(facts, bindings)
       if (!plans.some((x) => x.source === result.source)) plans.push({ bindings, prior, ...result })
     } catch (e) {

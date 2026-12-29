@@ -1,0 +1,819 @@
+{
+  "synthetic": true,
+  "cohort": "development",
+  "smoke": false,
+  "browser": "156.0.8078.79",
+  "html": [
+    "d9be1fc4f50775b4e4cccb8f34bf7ee23dc41ceb692a263b61d0628f6342bcb9",
+    "cbd7669dfccdb882053aa0bb02c10db5f40e5159f9728da4b68e008f186bf09b"
+  ],
+  "evidence": "2ea00460039a608c04eb516bf197713932fbe793072ce4585a8f93f0a064cb78",
+  "wavsVerified": true,
+  "finalDiffersFromLastPartial": 1,
+  "stream": {
+    "control": {
+      "total": 8,
+      "errors": 0,
+      "click": 8,
+      "inViewAtFirstEdit": 8,
+      "first": 4,
+      "retained": 1,
+      "correct": 1,
+      "correct250": 1,
+      "correct1000": 1,
+      "correct2000": 1,
+      "timings": {
+        "scheduledFinalMs": {
+          "n": 8,
+          "p50": 1305.03,
+          "p95": 1354.65
+        },
+        "finalMs": {
+          "n": 8,
+          "p50": 1309.25,
+          "p95": 1358.22
+        },
+        "endMs": {
+          "n": 8,
+          "p50": 1315.25,
+          "p95": 1365.63
+        },
+        "firstSurfaceMs": {
+          "n": 8,
+          "p50": -1226.89,
+          "p95": 74.1
+        },
+        "firstPaintMs": {
+          "n": 8,
+          "p50": -1211.79,
+          "p95": 114
+        },
+        "firstFieldMs": {
+          "n": 8,
+          "p50": -1171.18,
+          "p95": 115.8
+        },
+        "fieldCheckedMs": {
+          "n": 8,
+          "p50": -1170.48,
+          "p95": 116.3
+        },
+        "clickMs": {
+          "n": 8,
+          "p50": -1169.18,
+          "p95": 117.3
+        },
+        "actionConfirmedMs": {
+          "n": 8,
+          "p50": -1139.23,
+          "p95": 134
+        },
+        "retentionCheckMs": {
+          "n": 8,
+          "p50": 1323.46,
+          "p95": 1379.03
+        },
+        "correctActionMs": {
+          "n": 1,
+          "p50": -505.67,
+          "p95": -505.67
+        }
+      },
+      "decisions": [
+        {
+          "id": "D01",
+          "reason": "interrupted",
+          "route": "목적을 읽는 중 · 사용 가능",
+          "finalRoute": "목적에서 설계",
+          "maxDispatchLagMs": 4.08,
+          "checkedMs": -216.59
+        },
+        {
+          "id": "D02",
+          "reason": "ok",
+          "route": "목적을 읽는 중 · 사용 가능",
+          "finalRoute": "목적에서 설계",
+          "maxDispatchLagMs": 4.15,
+          "checkedMs": -505.67
+        },
+        {
+          "id": "D03",
+          "reason": "interrupted",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 100,
+          "checkedMs": 134
+        },
+        {
+          "id": "D04",
+          "reason": "aggregate",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 30.03,
+          "checkedMs": -1108.56
+        },
+        {
+          "id": "D05",
+          "reason": "aggregate",
+          "route": "목적을 읽는 중 · 사용 가능",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 4.38,
+          "checkedMs": -1169.9
+        },
+        {
+          "id": "D06",
+          "reason": "aggregate",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 6.31,
+          "checkedMs": -1336.87
+        },
+        {
+          "id": "D07",
+          "reason": "unconfirmed-final",
+          "route": "목적을 읽는 중 · 사용 가능",
+          "finalRoute": "",
+          "maxDispatchLagMs": 8.04,
+          "checkedMs": -1255.22
+        },
+        {
+          "id": "D08",
+          "reason": "quantity",
+          "route": "목적을 읽는 중 · 사용 가능",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 4.19,
+          "checkedMs": -2573.84
+        }
+      ]
+    },
+    "candidate": {
+      "total": 8,
+      "errors": 0,
+      "click": 8,
+      "inViewAtFirstEdit": 8,
+      "first": 6,
+      "retained": 6,
+      "correct": 6,
+      "correct250": 5,
+      "correct1000": 5,
+      "correct2000": 6,
+      "timings": {
+        "scheduledFinalMs": {
+          "n": 8,
+          "p50": 1305.03,
+          "p95": 1354.65
+        },
+        "finalMs": {
+          "n": 8,
+          "p50": 1305.8,
+          "p95": 1354.73
+        },
+        "endMs": {
+          "n": 8,
+          "p50": 1322.95,
+          "p95": 1362.42
+        },
+        "firstSurfaceMs": {
+          "n": 8,
+          "p50": -163.42,
+          "p95": 1357.83
+        },
+        "firstPaintMs": {
+          "n": 8,
+          "p50": -150.97,
+          "p95": 1366.42
+        },
+        "firstFieldMs": {
+          "n": 8,
+          "p50": -149.17,
+          "p95": 1367.63
+        },
+        "fieldCheckedMs": {
+          "n": 8,
+          "p50": -148.57,
+          "p95": 1368.03
+        },
+        "clickMs": {
+          "n": 8,
+          "p50": -147.27,
+          "p95": 1368.73
+        },
+        "actionConfirmedMs": {
+          "n": 8,
+          "p50": -113.27,
+          "p95": 1400.03
+        },
+        "retentionCheckMs": {
+          "n": 8,
+          "p50": 1328.26,
+          "p95": 1434.53
+        },
+        "correctActionMs": {
+          "n": 6,
+          "p50": 36.12,
+          "p95": 1400.03
+        }
+      },
+      "decisions": [
+        {
+          "id": "D01",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 4.34,
+          "checkedMs": 87.61
+        },
+        {
+          "id": "D02",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 4.15,
+          "checkedMs": 1400.03
+        },
+        {
+          "id": "D03",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 4.22,
+          "checkedMs": 238.7
+        },
+        {
+          "id": "D04",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 4.13,
+          "checkedMs": -211.16
+        },
+        {
+          "id": "D05",
+          "reason": "aggregate",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 4.08,
+          "checkedMs": -819.8
+        },
+        {
+          "id": "D06",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 5.22,
+          "checkedMs": -15.37
+        },
+        {
+          "id": "D07",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 4.24,
+          "checkedMs": -508.72
+        },
+        {
+          "id": "D08",
+          "reason": "aggregate",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 4.19,
+          "checkedMs": -942.54
+        }
+      ]
+    },
+    "paired250": {
+      "both": [],
+      "controlOnly": [
+        "D02"
+      ],
+      "candidateOnly": [
+        "D01",
+        "D03",
+        "D04",
+        "D06",
+        "D07"
+      ],
+      "neither": [
+        "D05",
+        "D08"
+      ]
+    }
+  },
+  "original": {
+    "control": {
+      "total": 8,
+      "errors": 0,
+      "click": 8,
+      "inViewAtFirstEdit": 8,
+      "first": 7,
+      "retained": 7,
+      "correct": 5,
+      "correct250": 5,
+      "correct1000": 5,
+      "correct2000": 5,
+      "timings": {
+        "firstSurfaceMs": {
+          "n": 8,
+          "p50": 29.3,
+          "p95": 64.2
+        },
+        "firstPaintMs": {
+          "n": 8,
+          "p50": 45.15,
+          "p95": 87.1
+        },
+        "firstFieldMs": {
+          "n": 8,
+          "p50": 46.6,
+          "p95": 89.8
+        },
+        "fieldCheckedMs": {
+          "n": 8,
+          "p50": 46.85,
+          "p95": 90.4
+        },
+        "clickMs": {
+          "n": 8,
+          "p50": 47.75,
+          "p95": 91.8
+        },
+        "actionConfirmedMs": {
+          "n": 8,
+          "p50": 76.55,
+          "p95": 115.1
+        },
+        "retentionCheckMs": {
+          "n": 8,
+          "p50": 112.5,
+          "p95": 149.5
+        },
+        "correctActionMs": {
+          "n": 5,
+          "p50": 74.5,
+          "p95": 92.3
+        }
+      },
+      "decisions": [
+        {
+          "id": "D01",
+          "reason": "ok",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 0,
+          "checkedMs": 74.5
+        },
+        {
+          "id": "D02",
+          "reason": "ok",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 66.4
+        },
+        {
+          "id": "D03",
+          "reason": "ok",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 78.6
+        },
+        {
+          "id": "D04",
+          "reason": "ok",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 92.3
+        },
+        {
+          "id": "D05",
+          "reason": "aggregate",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 0,
+          "checkedMs": 67.9
+        },
+        {
+          "id": "D06",
+          "reason": "ok",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 66.9
+        },
+        {
+          "id": "D07",
+          "reason": "program",
+          "route": "목적에서 설계",
+          "finalRoute": "목적에서 설계",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 83.5
+        },
+        {
+          "id": "D08",
+          "reason": "program",
+          "route": "목적에서 설계",
+          "finalRoute": "목적에서 설계",
+          "maxDispatchLagMs": 0,
+          "checkedMs": 115.1
+        }
+      ]
+    },
+    "candidate": {
+      "total": 8,
+      "errors": 0,
+      "click": 8,
+      "inViewAtFirstEdit": 8,
+      "first": 8,
+      "retained": 8,
+      "correct": 8,
+      "correct250": 8,
+      "correct1000": 8,
+      "correct2000": 8,
+      "timings": {
+        "firstSurfaceMs": {
+          "n": 8,
+          "p50": 11.15,
+          "p95": 17.6
+        },
+        "firstPaintMs": {
+          "n": 8,
+          "p50": 37.15,
+          "p95": 56.5
+        },
+        "firstFieldMs": {
+          "n": 8,
+          "p50": 38.6,
+          "p95": 59.1
+        },
+        "fieldCheckedMs": {
+          "n": 8,
+          "p50": 40.15,
+          "p95": 60.5
+        },
+        "clickMs": {
+          "n": 8,
+          "p50": 41.3,
+          "p95": 62.7
+        },
+        "actionConfirmedMs": {
+          "n": 8,
+          "p50": 65.7,
+          "p95": 81
+        },
+        "retentionCheckMs": {
+          "n": 8,
+          "p50": 101.7,
+          "p95": 115.2
+        },
+        "correctActionMs": {
+          "n": 8,
+          "p50": 65.7,
+          "p95": 81
+        }
+      },
+      "decisions": [
+        {
+          "id": "D01",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 65.8
+        },
+        {
+          "id": "D02",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 80.7
+        },
+        {
+          "id": "D03",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.2,
+          "checkedMs": 60.3
+        },
+        {
+          "id": "D04",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 64
+        },
+        {
+          "id": "D05",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 67
+        },
+        {
+          "id": "D06",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 81
+        },
+        {
+          "id": "D07",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 61.2
+        },
+        {
+          "id": "D08",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.2,
+          "checkedMs": 65.6
+        }
+      ]
+    },
+    "paired250": {
+      "both": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D06"
+      ],
+      "controlOnly": [],
+      "candidateOnly": [
+        "D05",
+        "D07",
+        "D08"
+      ],
+      "neither": []
+    }
+  },
+  "recognized": {
+    "control": {
+      "total": 8,
+      "errors": 0,
+      "click": 7,
+      "inViewAtFirstEdit": 7,
+      "first": 5,
+      "retained": 5,
+      "correct": 5,
+      "correct250": 5,
+      "correct1000": 5,
+      "correct2000": 5,
+      "timings": {
+        "firstSurfaceMs": {
+          "n": 7,
+          "p50": 25.2,
+          "p95": 49.5
+        },
+        "firstPaintMs": {
+          "n": 7,
+          "p50": 45.1,
+          "p95": 66.5
+        },
+        "firstFieldMs": {
+          "n": 7,
+          "p50": 46.4,
+          "p95": 67.7
+        },
+        "fieldCheckedMs": {
+          "n": 7,
+          "p50": 46.8,
+          "p95": 68.1
+        },
+        "clickMs": {
+          "n": 7,
+          "p50": 47.7,
+          "p95": 69.7
+        },
+        "actionConfirmedMs": {
+          "n": 7,
+          "p50": 83.3,
+          "p95": 116.9
+        },
+        "retentionCheckMs": {
+          "n": 8,
+          "p50": 115.15,
+          "p95": 151.9
+        },
+        "correctActionMs": {
+          "n": 5,
+          "p50": 83.3,
+          "p95": 98.3
+        }
+      },
+      "decisions": [
+        {
+          "id": "D01",
+          "reason": "ok",
+          "route": "목적에서 설계",
+          "finalRoute": "목적에서 설계",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 98.3
+        },
+        {
+          "id": "D02",
+          "reason": "ok",
+          "route": "목적에서 설계",
+          "finalRoute": "목적에서 설계",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 83.3
+        },
+        {
+          "id": "D03",
+          "reason": "ok",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 78.7
+        },
+        {
+          "id": "D04",
+          "reason": "ok",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 83.5
+        },
+        {
+          "id": "D05",
+          "reason": "aggregate",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 66.9
+        },
+        {
+          "id": "D06",
+          "reason": "aggregate",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 116.9
+        },
+        {
+          "id": "D07",
+          "reason": "no-action",
+          "route": null,
+          "finalRoute": "",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": null
+        },
+        {
+          "id": "D08",
+          "reason": "ok",
+          "route": "Flow Transformer · 결과 확인",
+          "finalRoute": "Flow Transformer · 결과 확인",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 65.4
+        }
+      ]
+    },
+    "candidate": {
+      "total": 8,
+      "errors": 0,
+      "click": 8,
+      "inViewAtFirstEdit": 8,
+      "first": 7,
+      "retained": 7,
+      "correct": 7,
+      "correct250": 7,
+      "correct1000": 7,
+      "correct2000": 7,
+      "timings": {
+        "firstSurfaceMs": {
+          "n": 8,
+          "p50": 12.95,
+          "p95": 16.2
+        },
+        "firstPaintMs": {
+          "n": 8,
+          "p50": 32.55,
+          "p95": 45.2
+        },
+        "firstFieldMs": {
+          "n": 8,
+          "p50": 35.35,
+          "p95": 46.5
+        },
+        "fieldCheckedMs": {
+          "n": 8,
+          "p50": 35.85,
+          "p95": 47.6
+        },
+        "clickMs": {
+          "n": 8,
+          "p50": 36.9,
+          "p95": 48.8
+        },
+        "actionConfirmedMs": {
+          "n": 8,
+          "p50": 65.25,
+          "p95": 78.9
+        },
+        "retentionCheckMs": {
+          "n": 8,
+          "p50": 99.5,
+          "p95": 112.9
+        },
+        "correctActionMs": {
+          "n": 7,
+          "p50": 66,
+          "p95": 78.9
+        }
+      },
+      "decisions": [
+        {
+          "id": "D01",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0,
+          "checkedMs": 66
+        },
+        {
+          "id": "D02",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 63
+        },
+        {
+          "id": "D03",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 66.8
+        },
+        {
+          "id": "D04",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0,
+          "checkedMs": 78.9
+        },
+        {
+          "id": "D05",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 66.5
+        },
+        {
+          "id": "D06",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0,
+          "checkedMs": 61.7
+        },
+        {
+          "id": "D07",
+          "reason": "ok",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 61.3
+        },
+        {
+          "id": "D08",
+          "reason": "aggregate",
+          "route": "Daero · 관계 모델",
+          "finalRoute": "Daero · 관계 모델",
+          "maxDispatchLagMs": 0.1,
+          "checkedMs": 64.5
+        }
+      ]
+    },
+    "paired250": {
+      "both": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "controlOnly": [
+        "D08"
+      ],
+      "candidateOnly": [
+        "D05",
+        "D06",
+        "D07"
+      ],
+      "neither": []
+    }
+  }
+}

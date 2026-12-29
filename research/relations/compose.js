@@ -46,6 +46,10 @@ export function compose(facts, bindings = {}) {
   check(!outer || keyed || date, 'outer requires a partition')
   check(!ranking || keyed, 'winner requires a partition')
   check(!date || !keyed, 'date selection')
+  check(
+    !facts.advance || (date && needKey && identity === 'replace'),
+    'updating a selected row requires a unique key'
+  )
   check(!secondary || secondary !== op, 'duplicate metric')
   const s = []
   const emit = (...node) => s.push(node) - 1

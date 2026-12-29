@@ -6,8 +6,16 @@ import { createPlanner } from '../planner.js'
 import { questions, read } from './evaluate.mjs'
 const texts = questions([...read('first'), ...read('more')]).map((q) => q.text)
 const streams = texts.slice(0, 16).flatMap((t) => Array.from(t, (_, i) => t.slice(0, i + 1)))
-const names = ['rule', 'cpFull', 'cpPrefix', 'cpCached']
-const options = [{ learned: false }, { cache: false, reuse: false }, { cache: false }, {}]
+const fast = process.argv.includes('--defer')
+const names = fast
+  ? ['ruleAll', 'cpAll', 'ruleOne', 'cpOne']
+  : ['rule', 'cpFull', 'cpPrefix', 'cpCached']
+const options = fast
+  ? [{ learned: false, defer: false }, { defer: false }, { learned: false }, {}]
+  : [{ learned: false }, { cache: false, reuse: false }, { cache: false }, {}].map((o) => ({
+      ...o,
+      defer: false,
+    }))
 const planners = options.map(createPlanner)
 const results = {}
 const orders = ['0123', '1302', '2031', '3210']

@@ -1,9 +1,11 @@
 """Build a separate lab in a disposable directory. Never edit the release."""
 
+import argparse
 import hashlib
 import shutil
 import subprocess
 import tempfile
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -175,6 +177,11 @@ let lastGoal""",
 
 
 def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--pack", action="store_true", help="Also write a fixed-date ZIP in dist/"
+    )
+    args = cli.parse_args()
     DIST.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="lab-", dir=DIST) as tmp:
         s = Path(tmp)
@@ -183,6 +190,14 @@ def main():
         target = DIST / "Daero-relations-lab.html"
         shutil.copyfile(s / "dist/Daero-flow.html", target)
         print(target.name, hashlib.sha256(target.read_bytes()).hexdigest())
+        if args.pack:
+            path = target.with_suffix(".zip")
+            info = zipfile.ZipInfo(target.name, (2026, 12, 29, 0, 0, 0))
+            info.external_attr = 0o100644 << 16
+            info.create_system = 3
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr(info, target.read_bytes(), zipfile.ZIP_DEFLATED, 9)
+            print(path.name, hashlib.sha256(path.read_bytes()).hexdigest())
 
 
 if __name__ == "__main__":
