@@ -126,6 +126,12 @@ function execute(m, { axis, unit, threshold: t, side, original = false, minimal 
                     [2, t + 6],
                     [2, t - 1],
                   ]),
+              ...(original || !['무게', '거리'].includes(unit)
+                ? []
+                : [
+                    [7, t + 0.25],
+                    [7, t - 0.25],
+                  ]),
             ]
           : [
               [0, 4],

@@ -36,6 +36,11 @@ export function expected(goal, rows) {
 }
 
 function outputMatches(goal, rows, outputs) {
+  if (
+    /평균\s*말고/.test(goal.text ?? '') &&
+    outputs.some(([label]) => aggregate({ ...goal, op: 'mean' }, label))
+  )
+    return false
   const matches = outputs.filter(([label]) => aggregate(goal, label))
   if (matches.length !== 1) return false
   const result = expected(goal, rows)
@@ -78,7 +83,9 @@ export function challenge(goal, source) {
     const add = vm.view.find((v) => v.kind === 'button' && /^(추가|기록)$/.test(v.label))
     if (!quantity(goal, field) || !add) return false
     const rows = []
-    for (const step of steps) {
+    // Neighboring values distinguish ">10" from ">11", and ">=10"
+    // from ">=9". Keep the live first-action schedule unchanged.
+    for (const step of [...steps, 9, 11]) {
       if (step === 'undo') {
         if (!vm.canUndo) return false
         vm.undo()

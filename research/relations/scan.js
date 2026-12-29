@@ -128,7 +128,9 @@ function metricSet(s, ranked, limited) {
 function pos(s, re) {
   return Math.max(0, s.search(re))
 }
-export function scan(text) {
+// The original option is retained to reproduce the first-pass archive.
+// Contract mode repairs the *available arguments* before any model ranking.
+export function scan(text, contract = false) {
   if (unsupported(text)) return null
   const { s, q } = normalize(text)
   if (!/[가-힣]/.test(s) || /(?:마이너스|-\s*)\d/.test(q)) return null
@@ -138,10 +140,25 @@ export function scan(text) {
     !date &&
     ((starts.test(s) && stops.test(s)) || (duration.test(s) && /분|시간|휴[게식]|쉰|걸리/.test(s)))
   let unit = clock ? '시간' : unitFor(s)
-  const names = named.test(s)
-  const groupCue = group.test(s)
+  const explicit = /이름|성명|닉네임|명칭|제목|고유번호|항목|카테고리|키값|식별자|코드/.test(s)
+  if (contract && !clock && !date) {
+    if (!unit && /(?:원|달러|유로)(?:단위|화로)|총액|금전|단가|판매가|가격/.test(s)) unit = '금액'
+    if (
+      !unit &&
+      /(?:개|마리|마릿|머릿|명|권|장|상자|대|봉지|병|건|회|쪽|팀|사람)수|(?:몇|총몇)(?:장|마리|권|대|쪽|병|인분)/.test(
+        s
+      )
+    )
+      unit = '수량'
+  }
+  const names = contract ? explicit || named.test(s.replace(/몇개인/g, '몇개')) : named.test(s)
+  const groupCue = group.test(s) && (!contract || !clock || explicit)
   const ranking =
-    !date && rank.test(s) && (maximum.test(s) || minimum.test(s) || /동점|선두|꼴찌/.test(s))
+    !date &&
+    (rank.test(s) ||
+      (contract &&
+        /동률|같은기록|기록이같|(?:가장|제일).{0,16}(?:의이름|이름을|이름만)/.test(s))) &&
+    (maximum.test(s) || minimum.test(s) || /동점|선두|꼴찌/.test(s))
   const values = refs.filter((m) => !/^등/.test(s.slice(m.index + m[0].length)))
   if (values.length > 1 || (date && values.length)) return null
   const threshold = values.length ? Number(values[0][0]) : null
@@ -151,8 +168,16 @@ export function scan(text) {
   const metrics = metricSet(s, ranking, capHint)
   const tally = !unit && !clock && !date && count.test(s) && names && !hasBound
   if (!date && !clock && !tally) {
-    if (!unit || (!context.test(s) && !hasBound && !metrics.length && !ranking)) return null
-    if (!metrics.length && !hasBound && !ranking && !/(?:적어|기록|입력|저장|장부|모아|쌓)/.test(s))
+    const recording = contract && /적을|적으|남길|남기|남겨|모으|매일|어제|다시적|적습/.test(s)
+    if (!unit || (!context.test(s) && !recording && !hasBound && !metrics.length && !ranking))
+      return null
+    if (
+      !metrics.length &&
+      !hasBound &&
+      !ranking &&
+      !recording &&
+      !/(?:적어|기록|입력|저장|장부|모아|쌓)/.test(s)
+    )
       return null
   }
   if (
@@ -162,6 +187,7 @@ export function scan(text) {
     !strict.test(s) &&
     !inclusive.test(s) &&
     !lower.test(s) &&
+    !(contract && /보다(?:멀|가까|오래|늦|일찍|적게|짧게|크게|작게|더)/.test(s)) &&
     !/[<>]/.test(s)
   )
     return null
@@ -170,7 +196,6 @@ export function scan(text) {
     /(기준일|선택한날|정한날|오늘)(?:보다|의|을)?(?:뒤|이후|다음)|앞으로|나중인|이후인/.test(s)
   const below = date ? !afterDate : !capHint && (lower.test(s) || s.includes('<'))
   const namedField = names || groupCue || ranking || date
-  const plural = /(여러|복수|다시|반복|같은|또|여러번|매번|다른|때마다|한번더)/.test(s)
   const hasRank = maximum.test(s) || minimum.test(s)
   const totalCue = together.test(s)
   const postCount =
@@ -191,7 +216,7 @@ export function scan(text) {
   const facts = {
     kind,
     unit: date ? null : unit,
-    named: namedField,
+    named: contract ? explicit || date || ranking || tally : namedField,
     threshold,
     below,
     ranking,
@@ -205,7 +230,7 @@ export function scan(text) {
     const net = breaks.test(s) && !gross.test(s)
     cue('measure', net ? 'net' : 'gross', gross.test(s) ? 3 : net ? 1.8 : 0.8, pos(s, breaks))
   }
-  if (namedField && !date) {
+  if (namedField && !date && (!contract || !clock || explicit)) {
     const latest =
       replaced.test(s) &&
       !/(수정할수|수정도|수정가능|바꿀수|고칠수|마지막에|최근순|최근부터|마지막으로합|한번만더)/.test(
@@ -297,4 +322,18 @@ export function scan(text) {
       Math.max(last(s, minimum), last(s, maximum))
     )
   return { facts, choices, normalized: s }
+}
+
+export function readContract(text) {
+  if (typeof text !== 'string') return null
+  // Current capabilities end at the local interpreter. An operation that
+  // needs another account, an outbound delivery or a remote change is vital.
+  const s = text.replace(/\s+/g, '')
+  if (
+    /(?:온라인|다른서비스|채널|서버|단체방|링크를|사이트|외부|동료|공유문서|휴대폰으로|배송지|지도에).*(?:보내|게시|전달|공유|올려|접수|등록|바로|실시간|자동|저장|수정|변경|갱신)/.test(
+      s
+    )
+  )
+    return null
+  return scan(text, true)
 }

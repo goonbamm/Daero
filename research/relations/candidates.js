@@ -10,7 +10,7 @@ function allowed(facts, edge, option) {
   if (edge.role === 'reducer' && facts.secondary === option) return false
   return true
 }
-export function expand(analysis) {
+export function expand(analysis, diverse = false) {
   if (!analysis) return []
   const { facts, choices } = analysis
   let beam = [{ bindings: { ...initialBindings }, prior: 0 }]
@@ -43,7 +43,23 @@ export function expand(analysis) {
         branches.push({ bindings, prior })
       }
     branches.sort((a, b) => b.prior - a.prior)
-    beam = branches.slice(0, 4)
+    if (!diverse) beam = branches.slice(0, 4)
+    else {
+      // Avoid using every slot for cheap swaps at the same argument.
+      // Preserve the first viable plan and alternatives for distinct roles.
+      const seen = new Set()
+      const unique = [],
+        more = []
+      for (const candidate of branches) {
+        const key = Object.keys(candidate.bindings)
+          .filter((k) => candidate.bindings[k] !== branches[0].bindings[k])
+          .join(',')
+        if (seen.has(key)) more.push(candidate)
+        else unique.push(candidate)
+        seen.add(key)
+      }
+      beam = [...unique, ...more].slice(0, 4)
+    }
   }
   const plans = []
   for (const { bindings, prior } of beam) {

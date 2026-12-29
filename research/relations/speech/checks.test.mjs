@@ -45,6 +45,10 @@ test('single-row collisions, wrong quantities and a strict boundary', () => {
     .replace('mean(기록)', 'mean(대상)')
   assert(challenge({ ...scoreGoal, where: ['gt', 10] }, filtered))
   assert(!challenge({ ...scoreGoal, where: ['ge', 10] }, filtered))
+  assert(!challenge({ ...scoreGoal, where: ['gt', 10] }, filtered.replace('>10', '>11')))
+  assert(!challenge({ ...scoreGoal, where: ['ge', 10] }, filtered.replace('>10', '>=9')))
+  const sumGoal = { field: '점수', op: 'sum', text: '평균 말고 합계' }
+  assert(!challenge(sumGoal, source + '\nshow 합계 = sum(기록)'))
   const max = source.replace('mean(', 'max(')
   for (const label of ['최댓값', '최대'])
     assert(challenge({ field: '점수', op: 'max' }, max.replace('평균', label)))

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { scan } from '../scan.js'
+import { scan, readContract } from '../scan.js'
 import { expand, order } from '../candidates.js'
 import { realize, initialBindings } from '../compose.js'
 import { challenge } from './contrast.mjs'
@@ -71,9 +71,10 @@ function oracle(q, analysis, phrase, links) {
     throw e
   }
 }
-export function capture(q) {
-  const analysis = scan(q.text)
-  const pool = expand(analysis)
+export function capture(q, options = {}) {
+  const parse = options.parse || scan
+  const analysis = parse(q.text)
+  const pool = expand(analysis, options.diverse)
   const outcomes = pool.map((p) => challenge(p.source, q))
   const truth = correct(q)
   const correctProgram = realize(truth.facts, truth.edges).source
@@ -83,7 +84,7 @@ export function capture(q) {
   return { q, analysis, pool, outcomes }
 }
 
-export function report(cases, negatives, scorer = null, weight = 1, details = false) {
+export function report(cases, negatives, scorer = null, weight = 1, details = false, options = {}) {
   const rows = cases.map(({ q, analysis, pool, outcomes }) => {
     const ordered = order(pool, analysis, scorer, weight)
     const rank = ordered[0]?.rank ?? 0
@@ -114,7 +115,8 @@ export function report(cases, negatives, scorer = null, weight = 1, details = fa
   const outside = negatives.map((item, i) => {
     const raw = typeof item === 'string' ? item : item.text
     assert(typeof raw === 'string')
-    return { index: i, emitted: !!expand(scan(raw)).length }
+    const parse = options.parse || scan
+    return { index: i, emitted: !!expand(parse(raw), options.diverse).length }
   })
   const summary = {
     requests: rows.length,
@@ -132,3 +134,5 @@ export function report(cases, negatives, scorer = null, weight = 1, details = fa
   }
   return { summary, rows, outside }
 }
+
+export const typed = { parse: readContract, diverse: true }
