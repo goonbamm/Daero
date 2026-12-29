@@ -1,4 +1,4 @@
-"""CPU training graphs for four causal, parameter-bounded acoustic alternatives."""
+"""CPU training graphs for causal, parameter-bounded acoustic alternatives."""
 
 import torch
 from targets import STRIDE, WIDTH, WIDTHS, N
@@ -42,6 +42,18 @@ class Net(nn.Module):
         self.project = nn.Linear(512, WIDTH)
         self.local = nn.Linear(WIDTH * 2, WIDTH)
         self.norm = nn.LayerNorm(WIDTH)
+        if kind == "channels":
+            # A short unit or comparison can carry more information than
+            # most of the utterance. Learn independent detectors before
+            # pooling, and retain the mean for broader context.
+            self.detectors = nn.Linear(WIDTH, WIDTH)
+            self.readout = nn.Sequential(
+                nn.Linear(2 * WIDTH, WIDTH),
+                nn.ReLU(),
+                nn.Dropout(0.14),
+                nn.Linear(WIDTH, sum(WIDTHS)),
+            )
+            return
         if kind == "gru":
             self.memory = nn.GRU(WIDTH, WIDTH, batch_first=True)
         if kind == "causal":
@@ -75,6 +87,15 @@ class Net(nn.Module):
 
     def forward(self, x):
         h = self.tokens(x)
+        if self.kind == "channels":
+            k = 8 // STRIDE
+            # Clipping bounds exp over a whole 14-second turn. The log of
+            # the *mean* evidence avoids growing with utterance length.
+            count = torch.arange(k, h.shape[1] + 1, k)[None, :, None]
+            hits = self.detectors(h).clamp(-12, 12).exp()
+            peaks = (hits.cumsum(1)[:, k - 1 :: k] / count).log()
+            mean = h.cumsum(1)[:, k - 1 :: k] / count
+            return self.readout(torch.cat([peaks, mean], -1))
         if self.kind == "slots":
             # One round of competition over learned slots for each token,
             # then independently normalize over observed time. No reassignment of past tokens.

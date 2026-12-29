@@ -10,12 +10,13 @@ import numpy as np
 import soundfile as sf
 from common import HERE, sha
 from features import blocks
+from live import Staged
 from replay import Comparison, file_hash
 
 ARCHIVE_SHA = "3489e529f2aad18d3357b746c5f955941d258b79dc60d8a102d5bced2a223184"
 
 
-def select(path):
+def select(path, offset=0):
     if file_hash(path) != ARCHIVE_SHA:
         raise ValueError("Expected pinned FLEURS ko_kr test.tar.gz")
     # No file extraction, transcripts, signal-based trim or clip selection by model response.
@@ -32,14 +33,21 @@ def select(path):
                 rank = sha(("voice-control-1/" + info.name).encode())
                 pcm = np.clip(np.rint(y * 32768), -32768, 32767).astype("<i2").tobytes()
                 rows.append((rank, pcm))
-    assert len(rows) >= 64
-    return sorted(rows)[:64]
+    assert 0 <= offset <= len(rows) - 64
+    ranked = sorted(rows)
+    sample = ranked[offset : offset + 64]
+    assert len({sha(x) for _, x in sample}) == 64
+    assert not {sha(x) for _, x in ranked[:offset]} & {sha(x) for _, x in sample}
+    return sample
 
 
 def run(args):
-    rows = select(args.input)
+    rows = select(args.input, args.offset)
     routes = ("staged", "direct")
     models = Comparison(args.zipformer, args.head, routes)
+    if args.previous:
+        models.routes["previous"] = Staged(args.previous)
+        routes = ("staged", "previous", "direct")
     result = []
     try:
         for digest, pcm in rows:
@@ -72,6 +80,7 @@ def run(args):
             {
                 "n": len(rows),
                 "sourceSHA256": ARCHIVE_SHA,
+                **({"offset": args.offset} if args.offset else {}),
                 "counts": summary,
                 "rows": result,
             },
@@ -86,4 +95,6 @@ if __name__ == "__main__":
     for name in ("zipformer", "input", "out"):
         p.add_argument(name, type=Path)
     p.add_argument("--head", type=Path, default=HERE / "model")
+    p.add_argument("--previous", type=Path)
+    p.add_argument("--offset", type=int, default=0)
     run(p.parse_args())

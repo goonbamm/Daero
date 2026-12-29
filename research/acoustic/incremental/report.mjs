@@ -21,6 +21,8 @@ const path = join(dir, 'runs.jsonl')
 const data = existsSync(path) ? readFileSync(path) : gunzipSync(readFileSync(path + '.gz'))
 const records = parse(data)
 const modes = ['staged', 'direct', 'text', 'lexical', 'joint', 'clean-text']
+if (meta.routes.includes('previous')) modes.splice(1, 0, 'previous')
+assert.deepEqual(meta.routes, modes.slice(0, -1))
 assert.equal(lookup.size, goals.length)
 assert.equal(records.length, goals.length)
 assert.equal(new Set(records.map((x) => x.id)).size, records.length)
@@ -43,8 +45,16 @@ for (const trial of records) {
   assert(lookup.has(id))
   const { split, target } = lookup.get(id)
   const cache = new Map()
-  for (const r of runs)
-    rows.push({ split, novel: !!target && heldOut(target), ...measure(trial, r, target, cache) })
+  for (const r of runs) {
+    // Both generations use exactly the same direct-only streaming checks.
+    const scored = r.mode === 'previous' ? { ...r, mode: 'staged' } : r
+    rows.push({
+      split,
+      novel: !!target && heldOut(target),
+      ...measure(trial, scored, target, cache),
+      mode: r.mode,
+    })
+  }
 }
 const groups = {
   positive: (r) => r.split === 'positive',
@@ -62,7 +72,7 @@ for (const [name, filter] of Object.entries(groups)) {
   )
 }
 const positive = rows.filter(groups.positive)
-for (const mode of modes.slice(1, 5)) {
+for (const mode of modes.slice(1, -1)) {
   const map = new Map(positive.filter((r) => r.mode === mode).map((r) => [r.id, r]))
   const pairs = positive.filter((r) => r.mode === 'staged').map((r) => [r, map.get(r.id)])
   const wins = pairs.filter(([a, b]) => a.pass && !b.pass).length

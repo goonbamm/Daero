@@ -77,18 +77,21 @@ def check(keyed, row, t, trial):
     return guess
 
 
-def compute(manifest, folder):
+def compute(manifest, folder, *, calibration=None):
+    second = calibration is not None
+    modes = ("staged", "previous", *MODES[1:]) if second else MODES
+    keyed = (*KEYED, "previous") if second else KEYED
     goals = read(manifest)
     by_id = {r["id"]: r for r in goals}
     summary = json.loads((folder / "summary.json").read_text())
     cases = read(folder / "cases.jsonl")
     by_case = {(r["id"], r["mode"]): r for r in cases}
-    assert len(set(by_case)) == len(goals) * 6 == len(cases)
+    assert len(set(by_case)) == len(goals) * (len(modes) + 1) == len(cases)
     truth = {k: v["target"] for k, v in by_id.items()}
     positives = [k for k in truth if truth[k]]
     outside = [k for k in truth if not truth[k]]
     paired = {}
-    for m in MODES[1:]:
+    for m in modes[1:]:
         a, b = 0, 0
         faster = 0
         delta = []
@@ -113,13 +116,15 @@ def compute(manifest, folder):
             "signTest": p_value,
         }
     groups = {"unseenCombination": [k for k in positives if novel(truth[k])]}
-    # Exploratory after the freeze. These exact tuples were also absent from
-    # this generation's dev set. All 120 existed in older public evaluations.
+    # Exploratory for the first trial, predeclared for the second one.
+    # All 120 tuples existed in older public evaluations.
     seen = set(keys()) | {
-        tuple(r["target"]) for r in read(DATA / "dev.jsonl") if r["target"]
+        tuple(r["target"])
+        for r in read(calibration or DATA / "dev.jsonl")
+        if r["target"]
     }
     groups["notInFitOrDev"] = [k for k in positives if tuple(truth[k]) not in seen]
-    assert len(groups["notInFitOrDev"]) == 11
+    assert len(groups["notInFitOrDev"]) == (24 if second else 11)
     for i in ("a", "b", "c"):
         groups["author-" + i] = [k for k in positives if k[-4] == i]
     for f in ("F5", "M5"):
@@ -139,15 +144,15 @@ def compute(manifest, folder):
     groups["far"] = [k for k in outside if by_id[k]["split"] == "far"]
     groups["positive"] = positives
     cohorts = {
-        name: {m: stats([by_case[k, m] for k in ids]) for m in MODES}
+        name: {m: stats([by_case[k, m] for k in ids]) for m in modes}
         for name, ids in groups.items()
     }
     for name in ("positive", "outside", "near", "far", "unseenCombination"):
         back = summary["categories"]["novel" if name == "unseenCombination" else name]
-        for m in MODES:
+        for m in modes:
             for field, v in cohorts[name][m].items():
                 assert back[m][field] == v
-    for mode in MODES:
+    for mode in modes:
         values = [by_case[k, mode] for k in positives]
         reference = summary["categories"]["positive"][mode]
         assert (
@@ -162,7 +167,7 @@ def compute(manifest, folder):
                 reference[k][1]
                 == sorted(x[k] for x in values)[math.ceil(0.95 * len(values)) - 1]
             )
-    errors = {m: Counter() for m in KEYED}
+    errors = {m: Counter() for m in keyed}
     outputs = {}
     available = []
     with gzip.open(folder / "runs.jsonl.gz") as src:
@@ -172,7 +177,7 @@ def compute(manifest, folder):
             runs = {r["mode"]: r for r in trial["runs"]}
             t = truth[k]
             outputs[k] = {}
-            for m in KEYED:
+            for m in keyed:
                 pred = check(runs[m], by_case[k, m], t, trial)
                 outputs[k][m] = pred
                 if not t:
@@ -242,12 +247,16 @@ def compute(manifest, folder):
         ("비슷하지만 다른 기능", groups["near"]),
         ("다른 목적", groups["far"]),
     ]:
+        if not identifiers:
+            continue
         labels.extend(
             [
                 f"## {title} · {len(identifiers)}건",
                 "",
-                "| ID | 한국어 요청 | 목표 | 단계별 직접 출력 | 조기 성공 | 중간 오답 | 기존 직접 | 기존 전사 | 같은 자료로 학습한 전사 | 결합 |",
-                "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+                "| ID | 한국어 요청 | 목표 | 새 직접 출력 | 조기 성공 | 중간 오답 | 이전 단계별 직접 | 기존 직접 | 기존 전사 | 동일 자료 문자 모델 | 새 결합 |"
+                if second
+                else "| ID | 한국어 요청 | 목표 | 단계별 직접 출력 | 조기 성공 | 중간 오답 | 기존 직접 | 기존 전사 | 같은 자료로 학습한 전사 | 결합 |",
+                "| " + " | ".join(["---"] * (5 + len(modes))) + " |",
             ]
         )
         for k in identifiers:
@@ -264,7 +273,7 @@ def compute(manifest, folder):
                 title,
                 prefix if t else "—",
                 "있음" if m["wrong"] else "없음",
-                *[outcome(by_case[k, mode]) for mode in MODES[1:]],
+                *[outcome(by_case[k, mode]) for mode in modes[1:]],
             ]
             labels.append("| " + " | ".join(line) + " |")
         labels.append("")
@@ -283,5 +292,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("manifest", type=Path)
     p.add_argument("folder", type=Path)
+    p.add_argument(
+        "--calibration",
+        type=Path,
+        help="Follow-up study with an additional frozen reference",
+    )
     args = p.parse_args()
-    compute(args.manifest, args.folder)
+    compute(args.manifest, args.folder, calibration=args.calibration)

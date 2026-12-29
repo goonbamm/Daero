@@ -26,7 +26,9 @@ def adjust(x, negative):
     return z
 
 
-def combine(a, b):
+def combine(a, b, *, support_only=False):
+    if support_only:
+        return np.concatenate([a[..., :-2], b[..., -2:]], axis=-1)
     return 0.5 * (a + b)
 
 
@@ -36,6 +38,7 @@ class Acoustic:
     def __init__(self, folder, config):
         self.base = Weights(folder)
         self.other = Weights(folder / "extra") if config.get("add") else None
+        self.support_only = config.get("supportOnly", False)
         self.guard = (
             Guard(folder / "guard.npz", config["guard"])
             if config.get("guard")
@@ -50,13 +53,14 @@ class Predictions:
     def __init__(self, model):
         self.primary = model.base.stream()
         self.other = model.other.stream() if model.other else None
+        self.support_only = model.support_only
         self.guard = model.guard.stream() if model.guard else None
 
     def advance(self, x):
         z = self.primary.advance(x)
         if z is not None:
             if self.other:
-                z = combine(z, self.other.advance(x))
+                z = combine(z, self.other.advance(x), support_only=self.support_only)
             if self.guard:
                 z = adjust(z, self.guard.accept(x))
         return z
@@ -76,7 +80,7 @@ class Weights:
         self.kind = card["type"]
         with np.load(path, allow_pickle=False) as data:
             self.w = {k: data[k] for k in data.files}
-        if self.kind not in ("pool", "slots", "gru", "causal"):
+        if self.kind not in ("pool", "slots", "gru", "causal", "channels"):
             raise ValueError("Unknown model")
 
     def stream(self):
@@ -90,6 +94,10 @@ class State:
         self.frames = 0
         self.logits = None
         self.prev = np.zeros((1, WIDTH), np.float32)
+        if self.kind == "channels":
+            self.evidence = np.zeros(WIDTH, np.float32)
+            self.avg = np.zeros(WIDTH, np.float32)
+            return
         self.total = np.zeros((N, WIDTH), np.float32)
         self.mass = np.zeros((N, 1), np.float32)
         self.avg = np.zeros(WIDTH, np.float32)
@@ -164,6 +172,16 @@ class State:
         if self.kind == "causal":
             h = self.causal(h)
         self.frames += len(x)
+        if self.kind == "channels":
+            n = self.frames // STRIDE
+            self.evidence += np.exp(np.clip(self.linear(h, "detectors"), -12, 12)).sum(
+                0
+            )
+            self.avg += h.sum(0)
+            pooled = np.concatenate([np.log(self.evidence / n), self.avg / n])
+            hidden = np.maximum(0, self.linear(pooled, "readout.0"))
+            self.logits = self.linear(hidden, "readout.3")
+            return self.logits
         if self.kind == "slots":
             scores = softmax(2 * (self.linear(h, "key") @ w["slots"].T)) + 1e-6
         else:

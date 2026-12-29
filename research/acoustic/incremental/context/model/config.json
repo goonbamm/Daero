@@ -1,0 +1,40 @@
+{
+  "seed": 17021,
+  "acoustic": "round3/simple/channels+support:round3/simple/gru",
+  "parameters": 267312,
+  "add": "round3/simple/gru",
+  "supportOnly": true,
+  "guard": null,
+  "staged": {
+    "end": 0.995,
+    "draft": 0.35,
+    "evidence": 0.6,
+    "dwell": 1,
+    "minimum": 0.33,
+    "neutral": 0.0,
+    "keep": true
+  },
+  "lexical": {
+    "end": 0.2,
+    "draft": 0.15,
+    "evidence": 0.55,
+    "dwell": 1,
+    "minimum": 0.33,
+    "neutral": 0.0,
+    "keep": false
+  },
+  "lexicalSHA256": "02760de31831efaa7a194f67a05f6b59450461b25cb8e4b76cb0cb51a4f0b899",
+  "joint": {
+    "end": 0.8,
+    "draft": 0.15,
+    "evidence": 0.55,
+    "dwell": 1,
+    "minimum": 0.33,
+    "neutral": 0.0,
+    "keep": false
+  },
+  "blend": {
+    "weight": 0,
+    "support": 0.4
+  }
+}

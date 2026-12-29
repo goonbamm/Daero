@@ -1,0 +1,576 @@
+{"id":"implicit0383","voice":"F2","seed":970383,"split":"train","text":"체육 대회 전부 합한 값 몇 점 나올까?","target":["점수",false,"sum","none",0]}
+{"id":"implicit0336","voice":"M3","seed":970336,"split":"train","text":"혹시 지하철 탑승 평균치 몇 초 나올까.","target":["시간",false,"mean","none",0]}
+{"id":"implicit0110","voice":"M2","seed":970110,"split":"train","text":"일단 십 킬로를 넘긴 쌀가마 최대치 바로 구해 줘.","target":["무게",false,"high","gt",10]}
+{"id":"implicit0189","voice":"F1","seed":970189,"split":"train","text":"이십 달러 넘는 택배비 팀을 나눠서 전부 합친 값 뽑아 줄래?","target":["금액",true,"sum","gt",20]}
+{"id":"implicit0017","voice":"M1","seed":970017,"split":"train","text":"팀끼리 연습 기록에서 평균 몇 분이나 돼.","target":["시간",true,"mean","none",0]}
+{"id":"implicit0121","voice":"M1","seed":970121,"split":"train","text":"십 분 이상 쓴 연습 합계 한눈에 보고 싶어.","target":["시간",false,"sum","ge",10]}
+{"id":"implicit0302","voice":"F2","seed":970302,"split":"train","text":"사과 기록 최대 중량 알려 줘 십 킬로보다 무겁게 나온 것만.","target":["무게",false,"high","gt",10]}
+{"id":"implicit0213","voice":"F1","seed":970213,"split":"train","text":"일단 자전거 주행 측정 결과에서 십 초 이상인 건만 팀별로 평균 몇 초일까.","target":["시간",true,"mean","ge",10]}
+{"id":"implicit0353","voice":"M1","seed":970353,"split":"train","text":"저기 각 팀에서 숙박비 주문 내역 평균 보여 줘 이십 유로 넘긴 경우만.","target":["금액",true,"mean","gt",20]}
+{"id":"implicit0179","voice":"F1","seed":970179,"split":"train","text":"여태 십 킬로그램 이상 나온 고기 최대치 한눈에 보고 싶어.","target":["무게",false,"high","ge",10]}
+{"id":"implicit0488","voice":"F3","seed":970488,"split":"train","text":"지금까지 팀으로 나눠서 이십 분을 넘긴 식사 기록만 골라서 평균을 내 줘.","target":["시간",true,"mean","gt",20]}
+{"id":"implicit0099","voice":"F2","seed":970099,"split":"train","text":"십 원 이상 나온 여행 경비 평균 좀 보여 주세요.","target":["금액",false,"mean","ge",10]}
+{"id":"implicit0160","voice":"F3","seed":970160,"split":"train","text":"저기 십 킬로 이상 나간 얼음 각 팀별로 평균 보여 줘?","target":["무게",true,"mean","ge",10]}
+{"id":"implicit0511","voice":"F2","seed":970511,"split":"train","text":"팀별 배구 평균이 몇 점인지 보여 줘.","target":["점수",true,"mean","none",0]}
+{"id":"implicit0355","voice":"M3","seed":970355,"split":"train","text":"여태 전부 쌀가마 측정값 평균 보고 싶은데 십 킬로그램부터 다 넣고?","target":["무게",false,"mean","ge",10]}
+{"id":"implicit0531","voice":"M2","seed":970531,"split":"train","text":"그럼 이십 분 이상인 등산 운영 기록만 골라서 최고 몇 분인지 보고 싶은데.","target":["시간",false,"high","ge",20]}
+{"id":"implicit0358","voice":"M1","seed":970358,"split":"train","text":"이거 강아지 가장 무거운 값 몇 그램 나올까?","target":["무게",false,"high","none",0]}
+{"id":"implicit0534","voice":"M2","seed":970534,"split":"train","text":"여기서 짐 평균 몇 킬로 나올까?","target":["무게",false,"mean","none",0]}
+{"id":"implicit0371","voice":"M2","seed":970371,"split":"train","text":"실은 다람쥐 측정값 최대 중량 보고 싶은데 십 킬로그램부터 다 넣고.","target":["무게",false,"high","ge",10]}
+{"id":"implicit0259","voice":"M2","seed":970259,"split":"train","text":"저기 여행용 배낭 중량에서 십 킬로부터 포함해서 통틀어 평균이 몇 킬로인지 바로 구해 줘?","target":["무게",false,"mean","ge",10]}
+{"id":"implicit0111","voice":"M1","seed":970111,"split":"train","text":"이십 킬로 넘은 벽돌 팀을 나눠서 합계 보여 줘.","target":["무게",true,"sum","gt",20]}
+{"id":"implicit0087","voice":"M3","seed":970087,"split":"train","text":"그럼 통틀어 농작물 중 이십 킬로그램 이상 나가는 것만 평균값 바로 구해 줘.","target":["무게",false,"mean","ge",20]}
+{"id":"implicit0140","voice":"F1","seed":970140,"split":"train","text":"이십 분 이상 나온 영업 팀마다 평균 궁금해?","target":["시간",true,"mean","ge",20]}
+{"id":"implicit0123","voice":"M1","seed":970123,"split":"train","text":"내 십 달러 이상 쓴 저축 모두 전부 합친 값 좀 보여 주세요.","target":["금액",false,"sum","ge",10]}
+{"id":"implicit0301","voice":"M1","seed":970301,"split":"train","text":"통틀어 체육 대회 기록에서 최고점 몇 점이나 돼.","target":["점수",false,"high","none",0]}
+{"id":"implicit0143","voice":"M1","seed":970143,"split":"train","text":"여태 십 점 이상 얻은 기술 심사 전체 평균값 알고 싶어.","target":["점수",false,"mean","ge",10]}
+{"id":"implicit0196","voice":"M1","seed":970196,"split":"train","text":"내가 적은 충전 기록에서 십 초부터 포함해서 통틀어 제일 길었던 게 몇 초인지 한눈에 보고 싶어.","target":["시간",false,"high","ge",10]}
+{"id":"implicit0250","voice":"F1","seed":970250,"split":"train","text":"잠깐 검수 운영 기록 각 팀에서 최고 기록 몇 분인지 알려 줘.","target":["시간",true,"high","none",0]}
+{"id":"implicit0563","voice":"M2","seed":970563,"split":"train","text":"내 적어도 십 킬로그램인 등산 장비 중량만 골라서 가장 무겁게 나온 건 몇 킬로그램이지.","target":["무게",false,"high","ge",10]}
+{"id":"implicit0109","voice":"F3","seed":970109,"split":"train","text":"이번에 다 같이 연습 경기 기록에서 최고점 몇 점이나 돼.","target":["점수",false,"high","none",0]}
+{"id":"implicit0261","voice":"F3","seed":970261,"split":"train","text":"팀을 나눠서 투자 기록에서 최댓값 몇 원이나 돼.","target":["금액",true,"high","none",0]}
+{"id":"implicit0025","voice":"F3","seed":970025,"split":"train","text":"이번에 충전 중 십 분 이상 쓴 것만 합계가 몇 분인지 보고 싶은데.","target":["시간",false,"sum","ge",10]}
+{"id":"implicit0347","voice":"F1","seed":970347,"split":"train","text":"내가 적은 동호회 회비 평균치 몇 달러 나올까?","target":["금액",false,"mean","none",0]}
+{"id":"implicit0147","voice":"F1","seed":970147,"split":"train","text":"실은 이십 분 이상인 운동 가장 길었던 값 좀 보여 주세요.","target":["시간",false,"high","ge",20]}
+{"id":"implicit0317","voice":"M2","seed":970317,"split":"train","text":"잠깐 새끼 고양이 계량 결과 다 더한 결과 바로 구해 줘 십 그램보다 무거운 것만.","target":["무게",false,"sum","gt",10]}
+{"id":"implicit0283","voice":"M3","seed":970283,"split":"train","text":"쌀가마 계량 결과에서 이십 킬로 이하는 빼고 총 몇 킬로 나와.","target":["무게",false,"sum","gt",20]}
+{"id":"implicit0449","voice":"F3","seed":970449,"split":"train","text":"혹시 기부 영수증 팀마다 이십 엔 이하는 빼고 평균이 어떻게 돼?","target":["금액",true,"mean","gt",20]}
+{"id":"implicit0478","voice":"M3","seed":970478,"split":"train","text":"대화 기록 십 분 이하는 빼고 최대 몇 분 나왔어?","target":["시간",false,"high","gt",10]}
+{"id":"implicit0348","voice":"M3","seed":970348,"split":"train","text":"여기서 팀마다 짐가방 중량 합산 결과 좀 보여 주세요 십 킬로그램부터 포함해서.","target":["무게",true,"sum","ge",10]}
+{"id":"implicit0521","voice":"F3","seed":970521,"split":"train","text":"이거 이십 엔 이상 들어간 투자 영수증만 골라서 평균값 보고 싶은데.","target":["금액",false,"mean","ge",20]}
+{"id":"implicit0129","voice":"M2","seed":970129,"split":"train","text":"내 이십 점 넘는 체력장 전부 합친 값 뽑아 줄래.","target":["점수",false,"sum","gt",20]}
+{"id":"implicit0119","voice":"M1","seed":970119,"split":"train","text":"저번에 적어도 십 분인 식사 팀별로 합한 값 알고 싶어.","target":["시간",true,"sum","ge",10]}
+{"id":"implicit0018","voice":"M3","seed":970018,"split":"train","text":"저기 통틀어 도서 구매 중 십 달러 넘은 것만 다 합쳐서 몇 달러인지 바로 구해 줘.","target":["금액",false,"sum","gt",10]}
+{"id":"implicit0566","voice":"F3","seed":970566,"split":"train","text":"혹시 통틀어 이십 점 이상인 댄스 경연 기록만 골라서 평균을 내 줘?","target":["점수",false,"mean","ge",20]}
+{"id":"implicit0561","voice":"M2","seed":970561,"split":"train","text":"실은 팀별로 십 분 초과인 산책 기록만 골라서 총 몇 분 나와?","target":["시간",true,"sum","gt",10]}
+{"id":"implicit0023","voice":"M3","seed":970023,"split":"train","text":"팀마다 달리기 중 적어도 십 초인 것만 전부 합하면 얼마나 돼?","target":["시간",true,"sum","ge",10]}
+{"id":"implicit0030","voice":"F3","seed":970030,"split":"train","text":"저기 강아지 중 이십 킬로 이상인 것만 최고 몇 킬로인지 바로 구해 줘.","target":["무게",false,"high","ge",20]}
+{"id":"implicit0352","voice":"M1","seed":970352,"split":"train","text":"팀마다 사과 중량 평균 궁금해 십 킬로그램부터 다 넣고?","target":["무게",true,"mean","ge",10]}
+{"id":"implicit0163","voice":"M2","seed":970163,"split":"train","text":"여기서 십 킬로 이상 나간 건축 자재 전체 평균 알려 줘?","target":["무게",false,"mean","ge",10]}
+{"id":"implicit0462","voice":"F3","seed":970462,"split":"train","text":"그럼 인지 검사 채점 결과 팀으로 나눠서 이십 점 초과만 평균을 내 줘.","target":["점수",true,"mean","gt",20]}
+{"id":"implicit0436","voice":"M1","seed":970436,"split":"train","text":"이번에 전시회 비용 팀끼리 십 엔 넘긴 경우만 총합을 구해 줘.","target":["금액",true,"sum","gt",10]}
+{"id":"implicit0279","voice":"F3","seed":970279,"split":"train","text":"감자 자루 중량에서 이십 킬로부터 포함해서 평균이 몇 킬로인지 보고 싶은데.","target":["무게",false,"mean","ge",20]}
+{"id":"implicit0130","voice":"F1","seed":970130,"split":"train","text":"이십 점 이상 따낸 체육 대회 팀으로 나눠서 평균 보여 줘?","target":["점수",true,"mean","ge",20]}
+{"id":"implicit0166","voice":"M1","seed":970166,"split":"train","text":"저기 과일 바구니 측정값 가장 무거운 값 몇 킬로인지 한눈에 보고 싶어.","target":["무게",false,"high","none",0]}
+{"id":"implicit0503","voice":"M3","seed":970503,"split":"train","text":"팀별 십 초 이상인 비행 운영 기록만 골라서 전부 합하면 얼마나 돼.","target":["시간",true,"sum","ge",10]}
+{"id":"implicit0502","voice":"F3","seed":970502,"split":"train","text":"작업 모두 최장 기록 몇 분 나올까?","target":["시간",false,"high","none",0]}
+{"id":"implicit0228","voice":"M2","seed":970228,"split":"train","text":"일단 게임 결과 팀마다 제일 높게 나온 게 몇 점인지 궁금해.","target":["점수",true,"high","none",0]}
+{"id":"implicit0124","voice":"M2","seed":970124,"split":"train","text":"이거 십 분 초과인 도서관 이용 팀으로 나눠서 평균 보여 줘.","target":["시간",true,"mean","gt",10]}
+{"id":"implicit0541","voice":"M3","seed":970541,"split":"train","text":"내 팀별로 십 킬로 넘은 등산 장비 측정값만 골라서 전부 합하면 얼마나 돼?","target":["무게",true,"sum","gt",10]}
+{"id":"implicit0219","voice":"F1","seed":970219,"split":"train","text":"그럼 투자 비용에서 십 만 원부터 다 넣고 전체 총 몇 만 원 나와?","target":["금액",false,"sum","ge",10]}
+{"id":"implicit0509","voice":"F3","seed":970509,"split":"train","text":"십 킬로를 넘긴 국제 택배 중량만 골라서 총합을 구해 줘.","target":["무게",false,"sum","gt",10]}
+{"id":"implicit0011","voice":"M3","seed":970011,"split":"train","text":"잠깐 전부 공동 구매 중 이십 엔 이상 나온 것만 다 합쳐서 몇 엔인지 바로 구해 줘.","target":["금액",false,"sum","ge",20]}
+{"id":"implicit0287","voice":"F2","seed":970287,"split":"train","text":"저번에 퀴즈 결과 총 몇 점 나와.","target":["점수",false,"sum","none",0]}
+{"id":"implicit0513","voice":"F1","seed":970513,"split":"train","text":"이십 점 넘는 전략 게임 득점만 골라서 전부 합하면 얼마나 돼.","target":["점수",false,"sum","gt",20]}
+{"id":"implicit0437","voice":"M1","seed":970437,"split":"train","text":"실은 의자 합한 값 몇 킬로 나올까.","target":["무게",false,"sum","none",0]}
+{"id":"implicit0289","voice":"F1","seed":970289,"split":"train","text":"저번에 다 같이 면담 기록 최장 기록 뽑아 줄래 이십 초 넘긴 경우만.","target":["시간",false,"high","gt",20]}
+{"id":"implicit0332","voice":"F3","seed":970332,"split":"train","text":"잠깐 팀별 대화 측정 결과 평균 볼 수 있을까 이십 초부터 포함해서.","target":["시간",true,"mean","ge",20]}
+{"id":"implicit0062","voice":"F1","seed":970062,"split":"train","text":"심사 팀별로 합계 몇 초 나올까.","target":["시간",true,"sum","none",0]}
+{"id":"implicit0404","voice":"M3","seed":970404,"split":"train","text":"봉사 활동 기록 팀을 나눠서 십 점 이상만 평균을 내 줘.","target":["점수",true,"mean","ge",10]}
+{"id":"implicit0320","voice":"F2","seed":970320,"split":"train","text":"그럼 공연 운영 기록 합산 결과 바로 구해 줘 이십 분 넘은 것만.","target":["시간",false,"sum","gt",20]}
+{"id":"implicit0441","voice":"M2","seed":970441,"split":"train","text":"지금까지 다 같이 볼링 기록에서 평균 몇 점이나 돼.","target":["점수",false,"mean","none",0]}
+{"id":"implicit0490","voice":"M1","seed":970490,"split":"train","text":"여태 각 팀별로 이십 달러 이상 나온 공동 구매 결제액만 골라서 총합을 구해 줘?","target":["금액",true,"sum","ge",20]}
+{"id":"implicit0448","voice":"F3","seed":970448,"split":"train","text":"혹시 고구마 측정값 팀을 나눠서 십 그램 이상인 건만 평균값 보여 줘.","target":["무게",true,"mean","ge",10]}
+{"id":"implicit0299","voice":"M3","seed":970299,"split":"train","text":"통틀어 학교 바자회 지출 총액 보고 싶은데 이십 원부터 포함해서?","target":["금액",false,"sum","ge",20]}
+{"id":"implicit0547","voice":"M1","seed":970547,"split":"train","text":"실은 전체 십 킬로 이상 나가는 조각품 중량만 골라서 평균이 몇 킬로인지 볼 수 있을까.","target":["무게",false,"mean","ge",10]}
+{"id":"implicit0515","voice":"F3","seed":970515,"split":"train","text":"통틀어 이십 만 원 이상인 기름값 결제 내역만 골라서 최고 몇 만 원인지 뽑아 줄래.","target":["금액",false,"high","ge",20]}
+{"id":"implicit0209","voice":"M2","seed":970209,"split":"train","text":"저번에 일한 기록 팀끼리 평균 몇 초인지 알려 줘.","target":["시간",true,"mean","none",0]}
+{"id":"implicit0045","voice":"M2","seed":970045,"split":"train","text":"내 팀마다 교내 대회 중 이십 점 이상인 것만 총합을 구해 줘.","target":["점수",true,"sum","ge",20]}
+{"id":"implicit0546","voice":"F2","seed":970546,"split":"train","text":"팀끼리 적어도 이십 분인 지하철 탑승 기록만 골라서 총합을 구해 줘.","target":["시간",true,"sum","ge",20]}
+{"id":"implicit0058","voice":"M1","seed":970058,"split":"train","text":"잠깐 팀끼리 도서관 이용 기록에서 최장 기록 몇 분이나 돼.","target":["시간",true,"high","none",0]}
+{"id":"implicit0190","voice":"M2","seed":970190,"split":"train","text":"십 초를 넘긴 접수 전부 최장 기록 알려 줘.","target":["시간",false,"high","gt",10]}
+{"id":"implicit0132","voice":"M1","seed":970132,"split":"train","text":"저번에 팀을 나눠서 필기시험 제일 높은 게 몇 점인지 볼 수 있을까.","target":["점수",true,"high","none",0]}
+{"id":"implicit0367","voice":"F1","seed":970367,"split":"train","text":"여태 인지 검사 성적 총점 좀 보여 주세요 십 점 이상인 건만?","target":["점수",false,"sum","ge",10]}
+{"id":"implicit0459","voice":"M1","seed":970459,"split":"train","text":"친목 모임 한 번씩 적을 때 팀을 나눠서 평균값 몇 달러인지 한눈에 보고 싶어.","target":["금액",true,"mean","none",0]}
+{"id":"implicit0225","voice":"F3","seed":970225,"split":"train","text":"단어 시험 기록에서 이십 점보다 높게 나온 것만 총 몇 점 나와.","target":["점수",false,"sum","gt",20]}
+{"id":"implicit0127","voice":"M3","seed":970127,"split":"train","text":"혹시 연주 심사 각 팀에서 평균 몇 점 나올까.","target":["점수",true,"mean","none",0]}
+{"id":"implicit0419","voice":"M2","seed":970419,"split":"train","text":"저축 결제 내역 전부 이십 원부터 포함해서 최댓값 한눈에 보고 싶어.","target":["금액",false,"high","ge",20]}
+{"id":"implicit0033","voice":"M3","seed":970033,"split":"train","text":"통틀어 체육 대회 중 이십 점보다 높게 나온 것만 총 몇 점 나와?","target":["점수",false,"sum","gt",20]}
+{"id":"implicit0184","voice":"F3","seed":970184,"split":"train","text":"지금까지 팀끼리 쌀 포대 기록에서 최대치 몇 킬로그램이나 돼.","target":["무게",true,"high","none",0]}
+{"id":"implicit0141","voice":"F3","seed":970141,"split":"train","text":"그럼 이십 점 이상 받은 볼링 팀마다 전부 합친 값 알려 줘?","target":["점수",true,"sum","ge",20]}
+{"id":"implicit0252","voice":"M3","seed":970252,"split":"train","text":"저기 재활용품 계량 결과에서 십 킬로그램부터 다 넣고 팀을 나눠서 총 몇 킬로그램 나와.","target":["무게",true,"sum","ge",10]}
+{"id":"implicit0537","voice":"F2","seed":970537,"split":"train","text":"우리 발표 한 번씩 적을 때 평균 몇 점인지 볼 수 있을까?","target":["점수",false,"mean","none",0]}
+{"id":"implicit0412","voice":"F1","seed":970412,"split":"train","text":"실은 대여 운영 기록 팀을 나눠서 십 초 넘은 것만 평균 몇 초일까.","target":["시간",true,"mean","gt",10]}
+{"id":"implicit0554","voice":"M2","seed":970554,"split":"train","text":"통틀어 이십 킬로 넘는 원두 기록만 골라서 가장 무겁게 나온 건 몇 킬로이지.","target":["무게",false,"high","gt",20]}
+{"id":"implicit0022","voice":"M1","seed":970022,"split":"train","text":"모두 접수 기록에서 가장 긴 값 몇 초이나 돼.","target":["시간",false,"high","none",0]}
+{"id":"implicit0000","voice":"M3","seed":970000,"split":"train","text":"팀별로 공연 중 이십 초 초과인 것만 다 합쳐서 몇 초인지 볼 수 있을까.","target":["시간",true,"sum","gt",20]}
+{"id":"implicit0357","voice":"F3","seed":970357,"split":"train","text":"일단 각 팀별로 배송비 가장 비싼 건 몇 달러이지.","target":["금액",true,"high","none",0]}
+{"id":"implicit0458","voice":"F3","seed":970458,"split":"train","text":"쌀가마 기록 이십 킬로그램 넘은 것만 제일 무겁게 나온 게 몇 킬로그램인지 궁금해.","target":["무게",false,"high","gt",20]}
+{"id":"implicit0229","voice":"F1","seed":970229,"split":"train","text":"양궁 기록에서 이십 점 넘은 것만 팀으로 나눠서 전부 합하면 얼마나 돼.","target":["점수",true,"sum","gt",20]}
+{"id":"implicit0498","voice":"F2","seed":970498,"split":"train","text":"십 유로 넘은 선물 구매 영수증만 골라서 합계가 몇 유로인지 바로 구해 줘.","target":["금액",false,"sum","gt",10]}
+{"id":"implicit0398","voice":"F1","seed":970398,"split":"train","text":"그럼 견본 계량 결과 통틀어 십 킬로그램 초과만 제일 무거운 게 몇 킬로그램인지 바로 구해 줘.","target":["무게",false,"high","gt",10]}
+{"id":"implicit0318","voice":"F2","seed":970318,"split":"train","text":"저기 재활용품 측정값 최대 중량 바로 구해 줘 이십 그램부터 다 넣고.","target":["무게",false,"high","ge",20]}
+{"id":"implicit0532","voice":"M1","seed":970532,"split":"train","text":"팀별로 십 달러 넘은 교통비 주문 내역만 골라서 다 합쳐서 몇 달러인지 좀 보여 주세요.","target":["금액",true,"sum","gt",10]}
+{"id":"implicit0159","voice":"F3","seed":970159,"split":"train","text":"이거 이십 킬로그램 넘은 과일 바구니 팀별 평균값 알려 줘.","target":["무게",true,"mean","gt",20]}
+{"id":"implicit0524","voice":"M1","seed":970524,"split":"train","text":"그럼 팀을 나눠서 이십 분 이상인 회의 측정 결과만 골라서 평균이 몇 분인지 뽑아 줄래.","target":["시간",true,"mean","ge",20]}
+{"id":"implicit0428","voice":"F2","seed":970428,"split":"train","text":"심사 기록 각 팀별로 이십 분 이상인 건만 평균값 궁금해.","target":["시간",true,"mean","ge",20]}
+{"id":"implicit0392","voice":"M1","seed":970392,"split":"train","text":"실은 기차 환승 기록 각 팀별로 이십 분 넘은 것만 평균을 내면 몇 분 정도야.","target":["시간",true,"mean","gt",20]}
+{"id":"implicit0167","voice":"F1","seed":970167,"split":"train","text":"내가 적은 적어도 이십 달러인 도매 거래 각 팀에서 평균 한눈에 보고 싶어.","target":["금액",true,"mean","ge",20]}
+{"id":"implicit0278","voice":"F3","seed":970278,"split":"train","text":"그럼 게임 채점 결과에서 이십 점 이상인 건만 다 같이 평균값 궁금해.","target":["점수",false,"mean","ge",20]}
+{"id":"implicit0082","voice":"M1","seed":970082,"split":"train","text":"여기서 체력 검사 중 십 점 이상인 것만 최대 몇 점 나왔어.","target":["점수",false,"high","ge",10]}
+{"id":"implicit0145","voice":"F2","seed":970145,"split":"train","text":"이거 이십 점 이상인 면접 모두 최대치 좀 보여 주세요.","target":["점수",false,"high","ge",20]}
+{"id":"implicit0244","voice":"M1","seed":970244,"split":"train","text":"은행 수수료 결제 내역에서 십 원 넘은 것만 팀끼리 합계가 몇 원인지 한눈에 보고 싶어?","target":["금액",true,"sum","gt",10]}
+{"id":"implicit0559","voice":"M3","seed":970559,"split":"train","text":"일단 통틀어 십 점 이상인 사내 경진 대회 채점 결과만 골라서 전부 합하면 얼마나 돼.","target":["점수",false,"sum","ge",10]}
+{"id":"implicit0397","voice":"M1","seed":970397,"split":"train","text":"스키 경기 기록에서 최댓값 몇 점이나 돼.","target":["점수",false,"high","none",0]}
+{"id":"implicit0040","voice":"F2","seed":970040,"split":"train","text":"연습 중 십 초를 넘긴 것만 합계가 몇 초인지 보고 싶은데.","target":["시간",false,"sum","gt",10]}
+{"id":"implicit0013","voice":"F3","seed":970013,"split":"train","text":"내가 적은 연주 심사 기록에서 최대치 몇 점이나 돼.","target":["점수",false,"high","none",0]}
+{"id":"implicit0469","voice":"M1","seed":970469,"split":"train","text":"우편물 계량 결과 팀별 합산 결과 몇 그램인지 보고 싶은데.","target":["무게",true,"sum","none",0]}
+{"id":"implicit0446","voice":"M3","seed":970446,"split":"train","text":"수영 팀마다 다 더한 결과 몇 분 나올까?","target":["시간",true,"sum","none",0]}
+{"id":"implicit0558","voice":"M3","seed":970558,"split":"train","text":"팀마다 이십 점보다 높은 수행 평가 성적만 골라서 평균값 볼 수 있을까.","target":["점수",true,"mean","gt",20]}
+{"id":"implicit0052","voice":"F1","seed":970052,"split":"train","text":"내가 적은 팀마다 기부 중 십 달러보다 많이 쓴 것만 전부 합하면 얼마나 돼.","target":["금액",true,"sum","gt",10]}
+{"id":"implicit0105","voice":"F2","seed":970105,"split":"train","text":"우리 이십 분 이상인 달리기 평균 좀 보여 주세요.","target":["시간",false,"mean","ge",20]}
+{"id":"implicit0200","voice":"F1","seed":970200,"split":"train","text":"이번에 회의 기록에서 이십 초보다 길었던 것만 각 팀에서 평균 몇 초일까?","target":["시간",true,"mean","gt",20]}
+{"id":"implicit0187","voice":"M1","seed":970187,"split":"train","text":"지금까지 이십 킬로 넘은 캐리어 다 같이 다 더한 결과 알려 줘.","target":["무게",false,"sum","gt",20]}
+{"id":"implicit0026","voice":"M1","seed":970026,"split":"train","text":"이거 마켓 결제액 각 팀별로 총 몇 만 원 나와?","target":["금액",true,"sum","none",0]}
+{"id":"implicit0306","voice":"M1","seed":970306,"split":"train","text":"해외 직구 결제 내역 전부 합친 값 보여 줘 십 엔 넘긴 경우만.","target":["금액",false,"sum","gt",10]}
+{"id":"implicit0032","voice":"F1","seed":970032,"split":"train","text":"내 발표 중 이십 분 초과인 것만 총합을 구해 줘.","target":["시간",false,"sum","gt",20]}
+{"id":"implicit0284","voice":"M3","seed":970284,"split":"train","text":"여태 반품 지출에서 십 원 넘은 것만 최고 몇 원인지 한눈에 보고 싶어.","target":["금액",false,"high","gt",10]}
+{"id":"implicit0377","voice":"M3","seed":970377,"split":"train","text":"전부 컨테이너 계량 결과 총합 알고 싶어 이십 그램 이상인 건만.","target":["무게",false,"sum","ge",20]}
+{"id":"implicit0324","voice":"M1","seed":970324,"split":"train","text":"이번에 각 팀별로 만족도 제일 높은 게 몇 점인지 보고 싶은데?","target":["점수",true,"high","none",0]}
+{"id":"implicit0528","voice":"F1","seed":970528,"split":"train","text":"그럼 이용 기록에서 평균 몇 초이나 돼.","target":["시간",false,"mean","none",0]}
+{"id":"implicit0350","voice":"F1","seed":970350,"split":"train","text":"발표 각 팀에서 다 더한 결과 몇 분 나올까.","target":["시간",true,"sum","none",0]}
+{"id":"implicit0496","voice":"F1","seed":970496,"split":"train","text":"그럼 십 점을 넘긴 기말고사 결과만 골라서 최댓값 바로 구해 줘?","target":["점수",false,"high","gt",10]}
+{"id":"implicit0043","voice":"F2","seed":970043,"split":"train","text":"실은 통틀어 판매 대금 중 이십 유로를 넘긴 것만 총 몇 유로 나와.","target":["금액",false,"sum","gt",20]}
+{"id":"implicit0327","voice":"F2","seed":970327,"split":"train","text":"혹시 팀마다 기계 부품 측정값 평균 바로 구해 줘 이십 킬로그램 이상만?","target":["무게",true,"mean","ge",20]}
+{"id":"implicit0407","voice":"M2","seed":970407,"split":"train","text":"여태 등산 측정 결과 팀끼리 십 분 미만은 빼고 다 합쳐서 몇 분인지 뽑아 줄래.","target":["시간",true,"sum","ge",10]}
+{"id":"implicit0485","voice":"M2","seed":970485,"split":"train","text":"혹시 팀으로 나눠서 십 점 이상인 오디션 결과만 골라서 전부 합하면 얼마나 돼.","target":["점수",true,"sum","ge",10]}
+{"id":"implicit0430","voice":"F1","seed":970430,"split":"train","text":"일단 정기 평가 채점 결과 이십 점 미만은 빼고 총합을 구해 줘?","target":["점수",false,"sum","ge",20]}
+{"id":"implicit0088","voice":"F2","seed":970088,"split":"train","text":"우리 팀끼리 우편물 가장 무겁게 나온 건 몇 그램이지.","target":["무게",true,"high","none",0]}
+{"id":"implicit0526","voice":"M3","seed":970526,"split":"train","text":"내 이십 점 이상 얻은 시합 득점만 골라서 전부 합하면 얼마나 돼.","target":["점수",false,"sum","ge",20]}
+{"id":"implicit0487","voice":"M2","seed":970487,"split":"train","text":"저번에 팀끼리 십 달러 이상인 여행 경비 영수증만 골라서 평균이 어떻게 돼.","target":["금액",true,"mean","ge",10]}
+{"id":"implicit0242","voice":"M3","seed":970242,"split":"train","text":"저기 이동 기록 모두 다 더한 결과 몇 초인지 뽑아 줄래.","target":["시간",false,"sum","none",0]}
+{"id":"implicit0178","voice":"M2","seed":970178,"split":"train","text":"일단 십 점 이상인 온라인 게임 최고 기록 바로 구해 줘.","target":["점수",false,"high","ge",10]}
+{"id":"implicit0290","voice":"M3","seed":970290,"split":"train","text":"그럼 여행용 배낭 기록 각 팀에서 평균 몇 킬로인지 뽑아 줄래.","target":["무게",true,"mean","none",0]}
+{"id":"implicit0288","voice":"M3","seed":970288,"split":"train","text":"이거 팀마다 대여 기록 다 더한 결과 알려 줘 이십 분보다 길었던 것만.","target":["시간",true,"sum","gt",20]}
+{"id":"implicit0359","voice":"M2","seed":970359,"split":"train","text":"이거 팀별 기부 영수증 평균값 좀 보여 주세요 이십 원 이상만.","target":["금액",true,"mean","ge",20]}
+{"id":"implicit0253","voice":"F3","seed":970253,"split":"train","text":"이거 얼음 중량에서 십 킬로그램 넘은 것만 각 팀에서 전부 합하면 얼마나 돼?","target":["무게",true,"sum","gt",10]}
+{"id":"implicit0440","voice":"F1","seed":970440,"split":"train","text":"고구마 중량 팀을 나눠서 이십 그램 미만은 빼고 모두 더하면 몇 그램이지.","target":["무게",true,"sum","ge",20]}
+{"id":"implicit0492","voice":"F3","seed":970492,"split":"train","text":"우리 다 같이 이십 유로를 넘긴 구독료 영수증만 골라서 제일 비싼 게 몇 유로인지 알고 싶어?","target":["금액",false,"high","gt",20]}
+{"id":"implicit0304","voice":"F3","seed":970304,"split":"train","text":"혹시 자격 시험 채점 결과 최고점 보고 싶은데 십 점 넘긴 경우만.","target":["점수",false,"high","gt",10]}
+{"id":"implicit0363","voice":"F3","seed":970363,"split":"train","text":"내가 적은 장학금 팀끼리 평균 몇 원 나올까.","target":["금액",true,"mean","none",0]}
+{"id":"implicit0560","voice":"F3","seed":970560,"split":"train","text":"실은 수업 참여 결과 각 팀별로 다 더한 결과 몇 점인지 바로 구해 줘.","target":["점수",true,"sum","none",0]}
+{"id":"implicit0245","voice":"M1","seed":970245,"split":"train","text":"지금까지 전부 농작물 기록에서 다 더한 결과 몇 킬로그램이나 돼.","target":["무게",false,"sum","none",0]}
+{"id":"implicit0574","voice":"F1","seed":970574,"split":"train","text":"내 십 분보다 길었던 지하철 탑승 기록만 골라서 가장 길었던 건 몇 분이지.","target":["시간",false,"high","gt",10]}
+{"id":"implicit0016","voice":"M1","seed":970016,"split":"train","text":"이번에 다 같이 시합 중 십 점 넘는 것만 최고 몇 점인지 알려 줘.","target":["점수",false,"high","gt",10]}
+{"id":"implicit0081","voice":"F2","seed":970081,"split":"train","text":"팀으로 나눠서 비행 중 십 초를 넘긴 것만 모두 더하면 몇 초이지.","target":["시간",true,"sum","gt",10]}
+{"id":"implicit0049","voice":"M1","seed":970049,"split":"train","text":"잠깐 모두 연주 심사 중 이십 점 이상인 것만 가장 높은 건 몇 점이지.","target":["점수",false,"high","ge",20]}
+{"id":"implicit0366","voice":"F1","seed":970366,"split":"train","text":"여태 팀끼리 인지 검사 결과 평균치 보고 싶은데 이십 점보다 높은 것만.","target":["점수",true,"mean","gt",20]}
+{"id":"implicit0199","voice":"F2","seed":970199,"split":"train","text":"지금까지 도서 구매 비용에서 십 달러부터 다 넣고 팀별 평균을 내면 몇 달러 정도야.","target":["금액",true,"mean","ge",10]}
+{"id":"implicit0569","voice":"F3","seed":970569,"split":"train","text":"내 이십 킬로그램 이상 나가는 큰 생선 중량만 골라서 총합을 구해 줘.","target":["무게",false,"sum","ge",20]}
+{"id":"implicit0362","voice":"M2","seed":970362,"split":"train","text":"이번에 전체 짐 계량 결과 최댓값 알려 줘 이십 킬로 넘은 것만.","target":["무게",false,"high","gt",20]}
+{"id":"implicit0315","voice":"F3","seed":970315,"split":"train","text":"혹시 도매 거래 결제액 전부 합친 값 알려 줘 십 만 원부터 다 넣고.","target":["금액",false,"sum","ge",10]}
+{"id":"implicit0071","voice":"M3","seed":970071,"split":"train","text":"우리 팀별로 식대 중 이십 유로 이상인 것만 평균을 내면 몇 유로 정도야.","target":["금액",true,"mean","ge",20]}
+{"id":"implicit0027","voice":"F1","seed":970027,"split":"train","text":"여기서 기부 중 십 달러 이상 지불한 것만 총 몇 달러 나와.","target":["금액",false,"sum","ge",10]}
+{"id":"implicit0443","voice":"F3","seed":970443,"split":"train","text":"저기 다 같이 배송비 평균이 몇 엔인지 궁금해?","target":["금액",false,"mean","none",0]}
+{"id":"implicit0271","voice":"F3","seed":970271,"split":"train","text":"모의 시험 결과에서 십 점부터 다 넣고 총합을 구해 줘.","target":["점수",false,"sum","ge",10]}
+{"id":"implicit0529","voice":"M2","seed":970529,"split":"train","text":"잠깐 적어도 이십 점인 품질 검사 채점 결과만 골라서 최대 몇 점 나왔어?","target":["점수",false,"high","ge",20]}
+{"id":"implicit0072","voice":"M1","seed":970072,"split":"train","text":"각 팀별로 의류 구매 중 적어도 십 만 원인 것만 합계가 몇 만 원인지 한눈에 보고 싶어?","target":["금액",true,"sum","ge",10]}
+{"id":"implicit0065","voice":"F2","seed":970065,"split":"train","text":"각 팀별로 친목 모임 중 이십 달러 넘는 것만 평균값 바로 구해 줘?","target":["금액",true,"mean","gt",20]}
+{"id":"implicit0416","voice":"F1","seed":970416,"split":"train","text":"근무 기록 이십 분 초과만 전부 합하면 얼마나 돼.","target":["시간",false,"sum","gt",20]}
+{"id":"implicit0198","voice":"M2","seed":970198,"split":"train","text":"이거 가족 식사 기록에서 최댓값 몇 유로이나 돼.","target":["금액",false,"high","none",0]}
+{"id":"implicit0454","voice":"M1","seed":970454,"split":"train","text":"일단 감자 자루 중량 최대 몇 그램 나왔어.","target":["무게",false,"high","none",0]}
+{"id":"implicit0444","voice":"M1","seed":970444,"split":"train","text":"저번에 수박 기록 팀별로 십 킬로그램 미만은 빼고 모두 더하면 몇 킬로그램이지.","target":["무게",true,"sum","ge",10]}
+{"id":"implicit0450","voice":"M1","seed":970450,"split":"train","text":"여기서 대여 운영 기록 팀별 이십 분 이상인 건만 다 합쳐서 몇 분인지 알고 싶어.","target":["시간",true,"sum","ge",20]}
+{"id":"implicit0053","voice":"F2","seed":970053,"split":"train","text":"중고 책 다 합쳐서 몇 킬로그램인지 좀 보여 주세요?","target":["무게",false,"sum","none",0]}
+{"id":"implicit0028","voice":"M2","seed":970028,"split":"train","text":"혹시 팀끼리 촬영 중 십 분을 넘긴 것만 평균을 내 줘?","target":["시간",true,"mean","gt",10]}
+{"id":"implicit0217","voice":"F1","seed":970217,"split":"train","text":"여기서 운동 운영 기록에서 십 분 이상인 건만 모두 총 몇 분 나와.","target":["시간",false,"sum","ge",10]}
+{"id":"implicit0466","voice":"M1","seed":970466,"split":"train","text":"저기 자격 시험 기록 십 점부터 다 넣고 제일 높은 게 몇 점인지 보고 싶은데?","target":["점수",false,"high","ge",10]}
+{"id":"implicit0460","voice":"M2","seed":970460,"split":"train","text":"혹시 주차 기록 이십 분 미만은 빼고 총 몇 분 나와.","target":["시간",false,"sum","ge",20]}
+{"id":"implicit0177","voice":"F2","seed":970177,"split":"train","text":"우리 십 분보다 길었던 검수 팀으로 나눠서 다 더한 결과 좀 보여 주세요.","target":["시간",true,"sum","gt",10]}
+{"id":"implicit0096","voice":"M3","seed":970096,"split":"train","text":"이거 이십 분 초과인 이동 팀으로 나눠서 합계 한눈에 보고 싶어.","target":["시간",true,"sum","gt",20]}
+{"id":"implicit0218","voice":"M1","seed":970218,"split":"train","text":"잠깐 친목 모임 팀별 총액 몇 만 원 나올까.","target":["금액",true,"sum","none",0]}
+{"id":"implicit0365","voice":"M2","seed":970365,"split":"train","text":"실은 댄스 경연 결과 총점 보여 줘 십 점 넘긴 경우만.","target":["점수",false,"sum","gt",10]}
+{"id":"implicit0323","voice":"M2","seed":970323,"split":"train","text":"내 전부 교통비 주문 내역 최고액 뽑아 줄래 이십 원부터 포함해서.","target":["금액",false,"high","ge",20]}
+{"id":"implicit0074","voice":"M3","seed":970074,"split":"train","text":"여태 빵 반죽 중 이십 킬로 초과인 것만 제일 무거운 게 몇 킬로인지 궁금해?","target":["무게",false,"high","gt",20]}
+{"id":"implicit0234","voice":"F3","seed":970234,"split":"train","text":"빵 반죽 측정값에서 십 킬로그램보다 무거운 것만 팀끼리 평균을 내면 몇 킬로그램 정도야?","target":["무게",true,"mean","gt",10]}
+{"id":"implicit0368","voice":"F3","seed":970368,"split":"train","text":"수업 참여 결과 각 팀별로 모두 더하면 몇 점이지.","target":["점수",true,"sum","none",0]}
+{"id":"implicit0418","voice":"M3","seed":970418,"split":"train","text":"내 볼링 득점 각 팀에서 이십 점부터 포함해서 평균을 내면 몇 점 정도야?","target":["점수",true,"mean","ge",20]}
+{"id":"implicit0494","voice":"M2","seed":970494,"split":"train","text":"다 같이 십 킬로그램을 넘긴 의자 중량만 골라서 제일 무거운 게 몇 킬로그램인지 뽑아 줄래.","target":["무게",false,"high","gt",10]}
+{"id":"implicit0533","voice":"M3","seed":970533,"split":"train","text":"일단 모두 쌀가마 합계가 몇 킬로인지 알고 싶어.","target":["무게",false,"sum","none",0]}
+{"id":"implicit0015","voice":"M2","seed":970015,"split":"train","text":"잠깐 팀으로 나눠서 다람쥐 중 이십 그램 초과인 것만 총 몇 그램 나와.","target":["무게",true,"sum","gt",20]}
+{"id":"implicit0077","voice":"F2","seed":970077,"split":"train","text":"이거 전부 스키 경기 중 십 점 넘는 것만 총 몇 점 나와?","target":["점수",false,"sum","gt",10]}
+{"id":"implicit0104","voice":"M3","seed":970104,"split":"train","text":"잠깐 이십 초보다 긴 충전 팀마다 평균 보고 싶은데.","target":["시간",true,"mean","gt",20]}
+{"id":"implicit0463","voice":"M3","seed":970463,"split":"train","text":"혹시 필기시험 득점 십 점 이상만 합계가 몇 점인지 뽑아 줄래.","target":["점수",false,"sum","ge",10]}
+{"id":"implicit0568","voice":"M3","seed":970568,"split":"train","text":"잠깐 광석 한 번씩 적을 때 팀을 나눠서 최대 중량 몇 그램인지 좀 보여 주세요?","target":["무게",true,"high","none",0]}
+{"id":"implicit0051","voice":"F3","seed":970051,"split":"train","text":"전체 도서관 이용 중 이십 분 이상 나온 것만 최대 몇 분 나왔어.","target":["시간",false,"high","ge",20]}
+{"id":"implicit0131","voice":"F3","seed":970131,"split":"train","text":"실은 이십 달러 이상인 기념품 구매 다 같이 최대치 좀 보여 주세요.","target":["금액",false,"high","ge",20]}
+{"id":"implicit0540","voice":"M2","seed":970540,"split":"train","text":"팀마다 적어도 십 킬로그램인 감자 자루 계량 결과만 골라서 전부 합하면 얼마나 돼.","target":["무게",true,"sum","ge",10]}
+{"id":"implicit0339","voice":"M2","seed":970339,"split":"train","text":"이거 전체 수영 기록 최댓값 보여 줘 이십 분 이상인 건만.","target":["시간",false,"high","ge",20]}
+{"id":"implicit0517","voice":"M3","seed":970517,"split":"train","text":"일단 각 팀에서 이십 점 넘은 댄스 경연 결과만 골라서 다 합쳐서 몇 점인지 보고 싶은데.","target":["점수",true,"sum","gt",20]}
+{"id":"implicit0095","voice":"F3","seed":970095,"split":"train","text":"이거 국어 시험 성적 통틀어 총 몇 점 나와.","target":["점수",false,"sum","none",0]}
+{"id":"implicit0090","voice":"F2","seed":970090,"split":"train","text":"장보기 중 십 달러 이상인 것만 최대 몇 달러 나왔어.","target":["금액",false,"high","ge",10]}
+{"id":"implicit0518","voice":"M3","seed":970518,"split":"train","text":"이번에 적어도 십 킬로그램인 채소 상자 측정값만 골라서 전부 합하면 얼마나 돼.","target":["무게",false,"sum","ge",10]}
+{"id":"implicit0057","voice":"M2","seed":970057,"split":"train","text":"정기 평가 한 번씩 적을 때 다 같이 평균값 몇 점인지 볼 수 있을까?","target":["점수",false,"mean","none",0]}
+{"id":"implicit0456","voice":"M3","seed":970456,"split":"train","text":"저기 교육비 주문 내역 각 팀에서 십 달러부터 포함해서 다 합쳐서 몇 달러인지 보여 줘.","target":["금액",true,"sum","ge",10]}
+{"id":"implicit0343","voice":"F1","seed":970343,"split":"train","text":"일단 팀으로 나눠서 실기 시험 성적 합한 값 바로 구해 줘 십 점 이하는 빼고.","target":["점수",true,"sum","gt",10]}
+{"id":"implicit0251","voice":"F1","seed":970251,"split":"train","text":"여행 경비 지출 평균값 몇 만 원인지 볼 수 있을까.","target":["금액",false,"mean","none",0]}
+{"id":"implicit0272","voice":"M3","seed":970272,"split":"train","text":"이거 팀마다 토론 합계가 몇 점인지 궁금해.","target":["점수",true,"sum","none",0]}
+{"id":"implicit0390","voice":"M3","seed":970390,"split":"train","text":"투자 최댓값 몇 엔 나올까.","target":["금액",false,"high","none",0]}
+{"id":"implicit0039","voice":"F3","seed":970039,"split":"train","text":"팀마다 컨테이너 중 이십 킬로그램 이상인 것만 평균을 내면 몇 킬로그램 정도야.","target":["무게",true,"mean","ge",20]}
+{"id":"implicit0434","voice":"F3","seed":970434,"split":"train","text":"여기서 발표 한 번씩 적을 때 전부 합한 값 몇 분인지 알고 싶어.","target":["시간",false,"sum","none",0]}
+{"id":"implicit0344","voice":"M2","seed":970344,"split":"train","text":"혹시 팀마다 감자 자루 중량 다 더한 결과 볼 수 있을까 이십 킬로 미만은 빼고.","target":["무게",true,"sum","ge",20]}
+{"id":"implicit0150","voice":"M3","seed":970150,"split":"train","text":"저번에 쌀 포대 전부 평균 몇 킬로그램 나올까.","target":["무게",false,"mean","none",0]}
+{"id":"implicit0400","voice":"F2","seed":970400,"split":"train","text":"여기서 시합 성적 십 점 초과만 가장 높게 나온 건 몇 점이지?","target":["점수",false,"high","gt",10]}
+{"id":"implicit0257","voice":"M3","seed":970257,"split":"train","text":"내 도서 구매 주문 내역에서 이십 달러 넘긴 경우만 팀별 평균이 어떻게 돼.","target":["금액",true,"mean","gt",20]}
+{"id":"implicit0135","voice":"F2","seed":970135,"split":"train","text":"이십 그램 이상 나가는 돌멩이 팀을 나눠서 평균 알려 줘.","target":["무게",true,"mean","ge",20]}
+{"id":"implicit0296","voice":"M3","seed":970296,"split":"train","text":"잠깐 각 팀별로 등산 운영 기록 평균 보여 줘 이십 분 넘은 것만.","target":["시간",true,"mean","gt",20]}
+{"id":"implicit0029","voice":"F2","seed":970029,"split":"train","text":"모두 컨테이너 중 십 킬로보다 무거운 것만 총 몇 킬로 나와.","target":["무게",false,"sum","gt",10]}
+{"id":"implicit0480","voice":"F1","seed":970480,"split":"train","text":"팀을 나눠서 이십 분을 넘긴 주차 측정 결과만 골라서 모두 더하면 몇 분이지.","target":["시간",true,"sum","gt",20]}
+{"id":"implicit0557","voice":"F3","seed":970557,"split":"train","text":"일단 전체 십 점 넘은 인지 검사 성적만 골라서 총 몇 점 나와?","target":["점수",false,"sum","gt",10]}
+{"id":"implicit0442","voice":"M2","seed":970442,"split":"train","text":"팀을 나눠서 이동 최고 몇 분인지 알려 줘.","target":["시간",true,"high","none",0]}
+{"id":"implicit0542","voice":"M3","seed":970542,"split":"train","text":"이거 식당 대기 한 번씩 적을 때 팀마다 총합 몇 초인지 보여 줘.","target":["시간",true,"sum","none",0]}
+{"id":"implicit0161","voice":"F1","seed":970161,"split":"train","text":"이번에 이십 유로 넘은 마켓 팀별 평균 보여 줘?","target":["금액",true,"mean","gt",20]}
+{"id":"implicit0396","voice":"F1","seed":970396,"split":"train","text":"여태 은행 수수료 결제 내역 이십 엔 넘긴 경우만 최대 몇 엔 나왔어.","target":["금액",false,"high","gt",20]}
+{"id":"implicit0108","voice":"F3","seed":970108,"split":"train","text":"그럼 이십 만 원 넘는 택시 이용 최고액 보고 싶은데.","target":["금액",false,"high","gt",20]}
+{"id":"implicit0394","voice":"F1","seed":970394,"split":"train","text":"투자 비용 각 팀에서 이십 원 이상인 건만 모두 더하면 몇 원이지.","target":["금액",true,"sum","ge",20]}
+{"id":"implicit0212","voice":"M2","seed":970212,"split":"train","text":"일단 봉사 활동 성적에서 십 점부터 포함해서 각 팀에서 평균 몇 점일까.","target":["점수",true,"mean","ge",10]}
+{"id":"implicit0535","voice":"M3","seed":970535,"split":"train","text":"그럼 각 팀에서 십 점 넘는 토론 채점 결과만 골라서 모두 더하면 몇 점이지?","target":["점수",true,"sum","gt",10]}
+{"id":"implicit0527","voice":"M2","seed":970527,"split":"train","text":"잠깐 전부 십 점 이상인 인지 검사 득점만 골라서 평균이 몇 점인지 바로 구해 줘?","target":["점수",false,"mean","ge",10]}
+{"id":"implicit0325","voice":"M1","seed":970325,"split":"train","text":"혹시 팀끼리 게임 결과 다 더한 결과 보여 줘 이십 점보다 높게 나온 것만.","target":["점수",true,"sum","gt",20]}
+{"id":"implicit0216","voice":"F2","seed":970216,"split":"train","text":"잠깐 친목 모임 결제액에서 십 원 초과만 팀을 나눠서 평균을 내 줘.","target":["금액",true,"mean","gt",10]}
+{"id":"implicit0345","voice":"M3","seed":970345,"split":"train","text":"내가 적은 발표 대회 기록에서 평균 몇 점이나 돼.","target":["점수",false,"mean","none",0]}
+{"id":"implicit0012","voice":"M3","seed":970012,"split":"train","text":"잠깐 전부 택배비 중 이십 만 원을 넘긴 것만 최댓값 바로 구해 줘.","target":["금액",false,"high","gt",20]}
+{"id":"implicit0220","voice":"F3","seed":970220,"split":"train","text":"회의 기록에서 십 분 넘긴 경우만 각 팀별로 평균값 궁금해?","target":["시간",true,"mean","gt",10]}
+{"id":"implicit0555","voice":"F2","seed":970555,"split":"train","text":"병원 진료 주문 내역 팀끼리 평균치 몇 달러인지 알려 줘.","target":["금액",true,"mean","none",0]}
+{"id":"implicit0156","voice":"M3","seed":970156,"split":"train","text":"저번에 십 킬로 이상인 재활용품 각 팀에서 다 더한 결과 보고 싶은데.","target":["무게",true,"sum","ge",10]}
+{"id":"implicit0342","voice":"F3","seed":970342,"split":"train","text":"광석 한 번씩 적을 때 다 같이 평균 몇 킬로인지 알려 줘?","target":["무게",false,"mean","none",0]}
+{"id":"implicit0002","voice":"F2","seed":970002,"split":"train","text":"저기 국제 택배 기록 각 팀에서 평균 몇 킬로인지 바로 구해 줘.","target":["무게",true,"mean","none",0]}
+{"id":"implicit0069","voice":"F2","seed":970069,"split":"train","text":"실은 교통비 주문 내역 각 팀에서 가장 비싼 건 몇 유로이지.","target":["금액",true,"high","none",0]}
+{"id":"implicit0465","voice":"M3","seed":970465,"split":"train","text":"내가 적은 자전거 주행 기록 각 팀에서 십 분 넘은 것만 총합을 구해 줘.","target":["시간",true,"sum","gt",10]}
+{"id":"implicit0208","voice":"M2","seed":970208,"split":"train","text":"내 수업 참여 기록에서 십 점 넘은 것만 제일 높게 나온 게 몇 점인지 한눈에 보고 싶어.","target":["점수",false,"high","gt",10]}
+{"id":"implicit0468","voice":"M1","seed":970468,"split":"train","text":"송금 비용 합산 결과 몇 만 원인지 한눈에 보고 싶어.","target":["금액",false,"sum","none",0]}
+{"id":"implicit0334","voice":"M3","seed":970334,"split":"train","text":"모두 스키 경기 성적 전부 합친 값 알고 싶어 이십 점 이상만.","target":["점수",false,"sum","ge",20]}
+{"id":"implicit0275","voice":"M3","seed":970275,"split":"train","text":"일단 나무 계량 결과에서 십 킬로그램 이상만 전부 최대 몇 킬로그램 나왔어.","target":["무게",false,"high","ge",10]}
+{"id":"implicit0227","voice":"M1","seed":970227,"split":"train","text":"저번에 전시회 결제 내역에서 이십 달러 미만은 빼고 모두 최고 몇 달러인지 알려 줘?","target":["금액",false,"high","ge",20]}
+{"id":"implicit0322","voice":"M3","seed":970322,"split":"train","text":"여기서 팀을 나눠서 토론 채점 결과 평균값 볼 수 있을까 이십 점부터 포함해서.","target":["점수",true,"mean","ge",20]}
+{"id":"implicit0447","voice":"F2","seed":970447,"split":"train","text":"컨테이너 기록 팀을 나눠서 이십 킬로그램 넘긴 경우만 평균이 어떻게 돼.","target":["무게",true,"mean","gt",20]}
+{"id":"implicit0408","voice":"F3","seed":970408,"split":"train","text":"선물 구매 결제액 팀별로 십 달러보다 많이 쓴 것만 평균값 알려 줘?","target":["금액",true,"mean","gt",10]}
+{"id":"implicit0041","voice":"F1","seed":970041,"split":"train","text":"저번에 전체 반품 중 이십 원 이상인 것만 평균이 어떻게 돼.","target":["금액",false,"mean","ge",20]}
+{"id":"implicit0070","voice":"M3","seed":970070,"split":"train","text":"일단 쌀 포대 중량 통틀어 최댓값 몇 킬로그램인지 한눈에 보고 싶어.","target":["무게",false,"high","none",0]}
+{"id":"implicit0391","voice":"M3","seed":970391,"split":"train","text":"그럼 공연 예약 지출 팀끼리 십 달러부터 다 넣고 평균을 내면 몇 달러 정도야.","target":["금액",true,"mean","ge",10]}
+{"id":"implicit0495","voice":"F3","seed":970495,"split":"train","text":"저번에 팀끼리 이십 그램보다 무겁게 나온 소포 측정값만 골라서 총합을 구해 줘?","target":["무게",true,"sum","gt",20]}
+{"id":"implicit0388","voice":"F1","seed":970388,"split":"train","text":"조립 기록 전체 십 초 이상인 건만 최댓값 한눈에 보고 싶어.","target":["시간",false,"high","ge",10]}
+{"id":"implicit0300","voice":"M2","seed":970300,"split":"train","text":"내 전부 기념품 구매 결제액 최고 기록 보고 싶은데 이십 달러 이하는 빼고.","target":["금액",false,"high","gt",20]}
+{"id":"implicit0246","voice":"F1","seed":970246,"split":"train","text":"내 견본 한 번씩 적을 때 전부 평균 몇 킬로그램인지 바로 구해 줘.","target":["무게",false,"mean","none",0]}
+{"id":"implicit0467","voice":"M3","seed":970467,"split":"train","text":"지금까지 우편물 중량 전부 십 킬로그램부터 다 넣고 가장 무겁게 나온 건 몇 킬로그램이지.","target":["무게",false,"high","ge",10]}
+{"id":"implicit0312","voice":"F3","seed":970312,"split":"train","text":"팀별 교통비 비용 평균 보여 줘 십 만 원 넘긴 경우만.","target":["금액",true,"mean","gt",10]}
+{"id":"implicit0413","voice":"M2","seed":970413,"split":"train","text":"조각품 계량 결과 십 그램보다 무거운 것만 다 합쳐서 몇 그램인지 한눈에 보고 싶어.","target":["무게",false,"sum","gt",10]}
+{"id":"implicit0536","voice":"F2","seed":970536,"split":"train","text":"혹시 팀별로 이십 킬로그램 이상인 조각품 중량만 골라서 다 합쳐서 몇 킬로그램인지 좀 보여 주세요.","target":["무게",true,"sum","ge",20]}
+{"id":"implicit0142","voice":"M3","seed":970142,"split":"train","text":"이십 점 이상 나온 게임 다 더한 결과 보고 싶은데?","target":["점수",false,"sum","ge",20]}
+{"id":"implicit0551","voice":"F1","seed":970551,"split":"train","text":"팀별로 이십 유로 이상 나온 장학금 결제액만 골라서 평균 몇 유로일까.","target":["금액",true,"mean","ge",20]}
+{"id":"implicit0523","voice":"F2","seed":970523,"split":"train","text":"우리 이십 만 원 넘은 마켓 지출만 골라서 총 몇 만 원 나와.","target":["금액",false,"sum","gt",20]}
+{"id":"implicit0236","voice":"M2","seed":970236,"split":"train","text":"내가 적은 전화 통화 측정 결과에서 이십 분 이상인 건만 팀을 나눠서 평균값 한눈에 보고 싶어.","target":["시간",true,"mean","ge",20]}
+{"id":"implicit0313","voice":"M2","seed":970313,"split":"train","text":"시청 기록 다 더한 결과 뽑아 줄래 십 분부터 포함해서?","target":["시간",false,"sum","ge",10]}
+{"id":"implicit0461","voice":"F1","seed":970461,"split":"train","text":"일단 오디션 성적 십 점 넘은 것만 다 합쳐서 몇 점인지 좀 보여 주세요.","target":["점수",false,"sum","gt",10]}
+{"id":"implicit0525","voice":"M2","seed":970525,"split":"train","text":"실은 팀을 나눠서 이십 점 이상인 시합 득점만 골라서 다 합쳐서 몇 점인지 볼 수 있을까.","target":["점수",true,"sum","ge",20]}
+{"id":"implicit0201","voice":"M3","seed":970201,"split":"train","text":"출퇴근 기록에서 이십 초부터 포함해서 평균을 내 줘.","target":["시간",false,"mean","ge",20]}
+{"id":"implicit0420","voice":"M3","seed":970420,"split":"train","text":"체력 검사 결과 팀끼리 가장 높게 나온 건 몇 점이지?","target":["점수",true,"high","none",0]}
+{"id":"implicit0139","voice":"M2","seed":970139,"split":"train","text":"이십 만 원 초과인 교통비 합산 결과 바로 구해 줘.","target":["금액",false,"sum","gt",20]}
+{"id":"implicit0186","voice":"M1","seed":970186,"split":"train","text":"내 십 달러 이상 나온 선물 구매 모두 최대치 바로 구해 줘?","target":["금액",false,"high","ge",10]}
+{"id":"implicit0210","voice":"F3","seed":970210,"split":"train","text":"그럼 반품 지출에서 십 만 원 이하는 빼고 총합을 구해 줘?","target":["금액",false,"sum","gt",10]}
+{"id":"implicit0243","voice":"M1","seed":970243,"split":"train","text":"내가 적은 낮잠 운영 기록에서 이십 분부터 포함해서 모두 최고 몇 분인지 뽑아 줄래.","target":["시간",false,"high","ge",20]}
+{"id":"implicit0239","voice":"F3","seed":970239,"split":"train","text":"댄스 경연 득점에서 십 점부터 다 넣고 평균을 내면 몇 점 정도야?","target":["점수",false,"mean","ge",10]}
+{"id":"implicit0056","voice":"F2","seed":970056,"split":"train","text":"일단 팀을 나눠서 사과 중 이십 킬로 이상 나가는 것만 모두 더하면 몇 킬로이지.","target":["무게",true,"sum","ge",20]}
+{"id":"implicit0203","voice":"F2","seed":970203,"split":"train","text":"동호회 회비 결제액에서 이십 달러 미만은 빼고 합계가 몇 달러인지 알려 줘.","target":["금액",false,"sum","ge",20]}
+{"id":"implicit0100","voice":"M1","seed":970100,"split":"train","text":"그럼 십 분 이상인 기차 환승 최댓값 보여 줘.","target":["시간",false,"high","ge",10]}
+{"id":"implicit0426","voice":"M2","seed":970426,"split":"train","text":"우리 농작물 기록 팀별로 십 킬로그램 넘긴 경우만 평균을 내면 몇 킬로그램 정도야.","target":["무게",true,"mean","gt",10]}
+{"id":"implicit0477","voice":"F1","seed":970477,"split":"train","text":"여태 공연 예약 결제 내역 팀끼리 이십 유로보다 많이 쓴 것만 다 합쳐서 몇 유로인지 보고 싶은데.","target":["금액",true,"sum","gt",20]}
+{"id":"implicit0224","voice":"M3","seed":970224,"split":"train","text":"내가 적은 접수 기록에서 이십 분 넘은 것만 합계가 몇 분인지 궁금해.","target":["시간",false,"sum","gt",20]}
+{"id":"implicit0114","voice":"F1","seed":970114,"split":"train","text":"십 원 넘는 택배비 합산 결과 뽑아 줄래.","target":["금액",false,"sum","gt",10]}
+{"id":"implicit0112","voice":"M1","seed":970112,"split":"train","text":"십 점 초과인 기말고사 최댓값 볼 수 있을까.","target":["점수",false,"high","gt",10]}
+{"id":"implicit0075","voice":"F1","seed":970075,"split":"train","text":"지금까지 구독료 주문 내역 팀을 나눠서 평균을 내면 몇 달러 정도야.","target":["금액",true,"mean","none",0]}
+{"id":"implicit0519","voice":"M1","seed":970519,"split":"train","text":"팀마다 적어도 이십 킬로그램인 빵 반죽 기록만 골라서 평균을 내 줘.","target":["무게",true,"mean","ge",20]}
+{"id":"implicit0247","voice":"M2","seed":970247,"split":"train","text":"만족도 성적에서 십 점 넘은 것만 팀별 합계가 몇 점인지 뽑아 줄래.","target":["점수",true,"sum","gt",10]}
+{"id":"implicit0372","voice":"M3","seed":970372,"split":"train","text":"일단 전부 기부 기록에서 총합 몇 유로이나 돼?","target":["금액",false,"sum","none",0]}
+{"id":"implicit0354","voice":"F1","seed":970354,"split":"train","text":"이번에 팀을 나눠서 기차 환승 측정 결과 합계 궁금해 이십 분 이상만.","target":["시간",true,"sum","ge",20]}
+{"id":"implicit0386","voice":"F2","seed":970386,"split":"train","text":"과일 바구니 팀끼리 평균 몇 킬로 나올까.","target":["무게",true,"mean","none",0]}
+{"id":"implicit0294","voice":"M3","seed":970294,"split":"train","text":"행사 티켓 가장 큰 건 몇 달러이지.","target":["금액",false,"high","none",0]}
+{"id":"implicit0115","voice":"F2","seed":970115,"split":"train","text":"십 점보다 높은 수행 평가 각 팀에서 평균 바로 구해 줘?","target":["점수",true,"mean","gt",10]}
+{"id":"implicit0349","voice":"F3","seed":970349,"split":"train","text":"여기서 팀별로 오렌지 기록 다 더한 결과 바로 구해 줘 십 킬로그램 초과만.","target":["무게",true,"sum","gt",10]}
+{"id":"implicit0204","voice":"M1","seed":970204,"split":"train","text":"숙박비 지출에서 이십 달러 넘긴 경우만 최대 몇 달러 나왔어.","target":["금액",false,"high","gt",20]}
+{"id":"implicit0149","voice":"F1","seed":970149,"split":"train","text":"등산 장비 다 합쳐서 몇 그램인지 바로 구해 줘?","target":["무게",false,"sum","none",0]}
+{"id":"implicit0402","voice":"M2","seed":970402,"split":"train","text":"내가 적은 전기료 지출 십 달러 초과만 총합을 구해 줘.","target":["금액",false,"sum","gt",10]}
+{"id":"implicit0270","voice":"M1","seed":970270,"split":"train","text":"이번에 댄스 경연 득점에서 이십 점 넘긴 경우만 팀별로 평균이 어떻게 돼?","target":["점수",true,"mean","gt",20]}
+{"id":"implicit0021","voice":"F1","seed":970021,"split":"train","text":"실은 팀별 이용 중 십 초 이상 쓴 것만 평균이 몇 초인지 뽑아 줄래.","target":["시간",true,"mean","ge",10]}
+{"id":"implicit0427","voice":"F3","seed":970427,"split":"train","text":"보험료 결제 내역 통틀어 이십 달러 이하는 빼고 모두 더하면 몇 달러이지.","target":["금액",false,"sum","gt",20]}
+{"id":"implicit0173","voice":"M1","seed":970173,"split":"train","text":"저번에 십 점 넘는 작문 다 같이 다 더한 결과 궁금해.","target":["점수",false,"sum","gt",10]}
+{"id":"implicit0384","voice":"F3","seed":970384,"split":"train","text":"세탁 측정 결과 팀으로 나눠서 이십 분 넘긴 경우만 총합을 구해 줘.","target":["시간",true,"sum","gt",20]}
+{"id":"implicit0214","voice":"F3","seed":970214,"split":"train","text":"실은 통틀어 비행 기록에서 가장 긴 값 몇 분이나 돼.","target":["시간",false,"high","none",0]}
+{"id":"implicit0530","voice":"M1","seed":970530,"split":"train","text":"책 읽는 측정 결과 모두 더하면 몇 분이지.","target":["시간",false,"sum","none",0]}
+{"id":"implicit0230","voice":"M2","seed":970230,"split":"train","text":"저번에 우편물 계량 결과에서 십 킬로그램 이상만 합계가 몇 킬로그램인지 보고 싶은데.","target":["무게",false,"sum","ge",10]}
+{"id":"implicit0481","voice":"F1","seed":970481,"split":"train","text":"이십 초 넘는 장비 가동 측정 결과만 골라서 제일 길었던 게 몇 초인지 알고 싶어.","target":["시간",false,"high","gt",20]}
+{"id":"implicit0153","voice":"M2","seed":970153,"split":"train","text":"이거 연주 심사 득점 평균값 몇 점인지 보여 줘.","target":["점수",false,"mean","none",0]}
+{"id":"implicit0538","voice":"F3","seed":970538,"split":"train","text":"수영 측정 결과 팀별로 제일 길었던 게 몇 초인지 바로 구해 줘?","target":["시간",true,"high","none",0]}
+{"id":"implicit0435","voice":"M3","seed":970435,"split":"train","text":"내가 적은 심사 기록 이십 분 이상인 건만 제일 길었던 게 몇 분인지 뽑아 줄래?","target":["시간",false,"high","ge",20]}
+{"id":"implicit0047","voice":"F2","seed":970047,"split":"train","text":"지금까지 전부 교내 대회 중 십 점 이상 나온 것만 평균 몇 점일까.","target":["점수",false,"mean","ge",10]}
+{"id":"implicit0037","voice":"F1","seed":970037,"split":"train","text":"혹시 팀끼리 볼링 중 이십 점 초과인 것만 총합을 구해 줘.","target":["점수",true,"sum","gt",20]}
+{"id":"implicit0544","voice":"F1","seed":970544,"split":"train","text":"일단 팀마다 십 킬로그램 이상 나간 조각품 계량 결과만 골라서 평균 몇 킬로그램일까.","target":["무게",true,"mean","ge",10]}
+{"id":"implicit0276","voice":"F1","seed":970276,"split":"train","text":"여기서 반품 모두 더하면 몇 원이지.","target":["금액",false,"sum","none",0]}
+{"id":"implicit0263","voice":"F1","seed":970263,"split":"train","text":"교통비 결제액에서 이십 달러부터 포함해서 팀별 평균이 몇 달러인지 궁금해.","target":["금액",true,"mean","ge",20]}
+{"id":"implicit0445","voice":"M1","seed":970445,"split":"train","text":"가구 기록 팀마다 십 킬로 초과만 전부 합하면 얼마나 돼?","target":["무게",true,"sum","gt",10]}
+{"id":"implicit0113","voice":"M3","seed":970113,"split":"train","text":"팀으로 나눠서 전화 통화 기록에서 평균값 몇 분이나 돼.","target":["시간",true,"mean","none",0]}
+{"id":"implicit0060","voice":"M2","seed":970060,"split":"train","text":"팀을 나눠서 얼음 중 십 킬로그램 이상 나간 것만 모두 더하면 몇 킬로그램이지.","target":["무게",true,"sum","ge",10]}
+{"id":"implicit0548","voice":"F1","seed":970548,"split":"train","text":"일단 전부 이십 점을 넘긴 면접 결과만 골라서 최댓값 알려 줘.","target":["점수",false,"high","gt",20]}
+{"id":"implicit0340","voice":"M2","seed":970340,"split":"train","text":"팀으로 나눠서 간식비 비용 합계 한눈에 보고 싶어 십 달러 초과만.","target":["금액",true,"sum","gt",10]}
+{"id":"implicit0273","voice":"M1","seed":970273,"split":"train","text":"비행 운영 기록에서 십 초 넘은 것만 팀으로 나눠서 모두 더하면 몇 초이지.","target":["시간",true,"sum","gt",10]}
+{"id":"implicit0425","voice":"M3","seed":970425,"split":"train","text":"숙박비 지출 이십 달러부터 다 넣고 평균이 몇 달러인지 알려 줘.","target":["금액",false,"mean","ge",20]}
+{"id":"implicit0553","voice":"M3","seed":970553,"split":"train","text":"여태 적어도 십 초인 준비 운영 기록만 골라서 평균 몇 초일까?","target":["시간",false,"mean","ge",10]}
+{"id":"implicit0232","voice":"M1","seed":970232,"split":"train","text":"지금까지 연습 운영 기록에서 십 초 넘긴 경우만 합계가 몇 초인지 바로 구해 줘?","target":["시간",false,"sum","gt",10]}
+{"id":"implicit0241","voice":"F3","seed":970241,"split":"train","text":"품질 검사 채점 결과에서 이십 점 이상인 건만 제일 높은 게 몇 점인지 궁금해?","target":["점수",false,"high","ge",20]}
+{"id":"implicit0254","voice":"M2","seed":970254,"split":"train","text":"내가 적은 자전거 주행 운영 기록 각 팀에서 다 더한 결과 몇 초인지 좀 보여 주세요.","target":["시간",true,"sum","none",0]}
+{"id":"implicit0321","voice":"F2","seed":970321,"split":"train","text":"내가 적은 전부 봉사 활동 득점 총합 알고 싶어 이십 점 넘은 것만.","target":["점수",false,"sum","gt",20]}
+{"id":"implicit0138","voice":"M2","seed":970138,"split":"train","text":"십 그램보다 무겁게 나온 감자 자루 팀별 평균 볼 수 있을까.","target":["무게",true,"mean","gt",10]}
+{"id":"implicit0464","voice":"F3","seed":970464,"split":"train","text":"온라인 게임 한 번씩 적을 때 각 팀에서 합계 몇 점인지 알려 줘.","target":["점수",true,"sum","none",0]}
+{"id":"implicit0387","voice":"F3","seed":970387,"split":"train","text":"실은 장학금 비용 십 만 원부터 다 넣고 평균이 몇 만 원인지 알고 싶어.","target":["금액",false,"mean","ge",10]}
+{"id":"implicit0107","voice":"F3","seed":970107,"split":"train","text":"저기 이십 유로 이상 나온 택시 이용 합산 결과 궁금해.","target":["금액",false,"sum","ge",20]}
+{"id":"implicit0411","voice":"M3","seed":970411,"split":"train","text":"실은 기름값 비용 다 같이 십 달러부터 다 넣고 합계가 몇 달러인지 보여 줘.","target":["금액",false,"sum","ge",10]}
+{"id":"implicit0067","voice":"M3","seed":970067,"split":"train","text":"여기서 통틀어 쌀 포대 중 십 킬로 이상인 것만 평균값 뽑아 줄래?","target":["무게",false,"mean","ge",10]}
+{"id":"implicit0338","voice":"F1","seed":970338,"split":"train","text":"여기서 심사 한 번씩 적을 때 다 더한 결과 몇 분인지 뽑아 줄래.","target":["시간",false,"sum","none",0]}
+{"id":"implicit0474","voice":"F1","seed":970474,"split":"train","text":"내 후원 행사 주문 내역 십 달러 이상인 건만 최대 몇 달러 나왔어.","target":["금액",false,"high","ge",10]}
+{"id":"implicit0484","voice":"F2","seed":970484,"split":"train","text":"저기 통틀어 십 분 이상 나온 출퇴근 기록만 골라서 최대 몇 분 나왔어.","target":["시간",false,"high","ge",10]}
+{"id":"implicit0522","voice":"M3","seed":970522,"split":"train","text":"혹시 각 팀에서 십 킬로보다 무겁게 나온 서류 봉투 측정값만 골라서 평균 몇 킬로일까.","target":["무게",true,"mean","gt",10]}
+{"id":"implicit0573","voice":"M3","seed":970573,"split":"train","text":"각 팀별로 이십 달러보다 많이 쓴 동호회 회비 결제 내역만 골라서 총합을 구해 줘.","target":["금액",true,"sum","gt",20]}
+{"id":"implicit0331","voice":"M3","seed":970331,"split":"train","text":"잠깐 모두 간식비 결제액 합산 결과 좀 보여 주세요 이십 만 원보다 많이 쓴 것만?","target":["금액",false,"sum","gt",20]}
+{"id":"implicit0506","voice":"F1","seed":970506,"split":"train","text":"이거 장학금 주문 내역 팀별 총합 몇 유로인지 알고 싶어.","target":["금액",true,"sum","none",0]}
+{"id":"implicit0171","voice":"F2","seed":970171,"split":"train","text":"실은 팀으로 나눠서 수리 비용 기록에서 평균 몇 유로이나 돼?","target":["금액",true,"mean","none",0]}
+{"id":"implicit0197","voice":"M3","seed":970197,"split":"train","text":"잠깐 농구 득점에서 십 점 이상인 건만 팀을 나눠서 전부 합하면 얼마나 돼.","target":["점수",true,"sum","ge",10]}
+{"id":"implicit0158","voice":"F3","seed":970158,"split":"train","text":"이거 팀별로 책 읽는 기록에서 총합 몇 분이나 돼.","target":["시간",true,"sum","none",0]}
+{"id":"implicit0277","voice":"M3","seed":970277,"split":"train","text":"나무 계량 결과 각 팀에서 다 합쳐서 몇 킬로인지 궁금해.","target":["무게",true,"sum","none",0]}
+{"id":"implicit0292","voice":"M3","seed":970292,"split":"train","text":"이거 비행 기록 가장 길었던 값 볼 수 있을까 십 분 이상만?","target":["시간",false,"high","ge",10]}
+{"id":"implicit0295","voice":"M3","seed":970295,"split":"train","text":"실은 팀마다 야시장 비용 평균 좀 보여 주세요 십 엔 미만은 빼고.","target":["금액",true,"mean","ge",10]}
+{"id":"implicit0010","voice":"F1","seed":970010,"split":"train","text":"잠깐 팀끼리 병원 진료 중 적어도 이십 달러인 것만 모두 더하면 몇 달러이지.","target":["금액",true,"sum","ge",20]}
+{"id":"implicit0097","voice":"F3","seed":970097,"split":"train","text":"내 이십 분보다 길었던 대화 최장 기록 뽑아 줄래.","target":["시간",false,"high","gt",20]}
+{"id":"implicit0006","voice":"M2","seed":970006,"split":"train","text":"실은 도서 구매 모두 최댓값 몇 달러 나올까?","target":["금액",false,"high","none",0]}
+{"id":"implicit0361","voice":"M2","seed":970361,"split":"train","text":"여태 집중 운영 기록 평균 궁금해 십 분부터 다 넣고.","target":["시간",false,"mean","ge",10]}
+{"id":"implicit0206","voice":"M1","seed":970206,"split":"train","text":"내가 적은 쌀 포대 계량 결과에서 십 킬로그램 넘은 것만 가장 무겁게 나온 건 몇 킬로그램이지?","target":["무게",false,"high","gt",10]}
+{"id":"implicit0180","voice":"F1","seed":970180,"split":"train","text":"일단 친목 모임 기록에서 합한 값 몇 엔이나 돼?","target":["금액",false,"sum","none",0]}
+{"id":"implicit0007","voice":"F3","seed":970007,"split":"train","text":"그럼 팀별로 판매 대금 중 적어도 십 달러인 것만 평균이 어떻게 돼.","target":["금액",true,"mean","ge",10]}
+{"id":"implicit0215","voice":"M1","seed":970215,"split":"train","text":"영업 측정 결과에서 십 분 미만은 빼고 팀별로 다 합쳐서 몇 분인지 보여 줘.","target":["시간",true,"sum","ge",10]}
+{"id":"implicit0319","voice":"F3","seed":970319,"split":"train","text":"실은 수학 평가 팀별 평균치 몇 점 나올까.","target":["점수",true,"mean","none",0]}
+{"id":"implicit0205","voice":"M1","seed":970205,"split":"train","text":"이번에 정기 평가 기록에서 최고점 몇 점이나 돼.","target":["점수",false,"high","none",0]}
+{"id":"implicit0258","voice":"M2","seed":970258,"split":"train","text":"잠깐 집중 기록에서 이십 분 미만은 빼고 팀마다 총 몇 분 나와.","target":["시간",true,"sum","ge",20]}
+{"id":"implicit0165","voice":"M2","seed":970165,"split":"train","text":"저기 도서 구매 지출 팀별 최대 몇 엔 나왔어?","target":["금액",true,"high","none",0]}
+{"id":"implicit0059","voice":"F3","seed":970059,"split":"train","text":"이거 여행 경비 결제 내역 평균 몇 유로인지 궁금해?","target":["금액",false,"mean","none",0]}
+{"id":"implicit0550","voice":"M1","seed":970550,"split":"train","text":"책 더미 최고 몇 킬로인지 볼 수 있을까.","target":["무게",false,"high","none",0]}
+{"id":"implicit0472","voice":"F2","seed":970472,"split":"train","text":"중고 책 팀별 가장 무겁게 나온 값 몇 킬로그램 나올까.","target":["무게",true,"high","none",0]}
+{"id":"implicit0101","voice":"M3","seed":970101,"split":"train","text":"십 점 이상 나온 수학 평가 각 팀별로 총점 뽑아 줄래.","target":["점수",true,"sum","ge",10]}
+{"id":"implicit0268","voice":"F3","seed":970268,"split":"train","text":"낮잠 기록에서 이십 초부터 다 넣고 전부 합하면 얼마나 돼?","target":["시간",false,"sum","ge",20]}
+{"id":"implicit0093","voice":"F2","seed":970093,"split":"train","text":"이번에 팀별로 선물 구매 중 이십 유로 초과인 것만 다 합쳐서 몇 유로인지 궁금해.","target":["금액",true,"sum","gt",20]}
+{"id":"implicit0370","voice":"M3","seed":970370,"split":"train","text":"저기 통틀어 양궁 기록 최고 기록 뽑아 줄래 십 점부터 다 넣고.","target":["점수",false,"high","ge",10]}
+{"id":"implicit0374","voice":"M1","seed":970374,"split":"train","text":"이번에 통틀어 기말고사 성적 평균 보여 줘 이십 점 미만은 빼고?","target":["점수",false,"mean","ge",20]}
+{"id":"implicit0431","voice":"F3","seed":970431,"split":"train","text":"품질 검사 채점 결과 통틀어 십 점부터 다 넣고 평균을 내 줘.","target":["점수",false,"mean","ge",10]}
+{"id":"implicit0512","voice":"M3","seed":970512,"split":"train","text":"저번에 이십 분 초과인 세탁 측정 결과만 골라서 총 몇 분 나와.","target":["시간",false,"sum","gt",20]}
+{"id":"implicit0375","voice":"M2","seed":970375,"split":"train","text":"다 같이 등산 장비 중량 평균치 뽑아 줄래 이십 그램부터 다 넣고.","target":["무게",false,"mean","ge",20]}
+{"id":"implicit0155","voice":"F2","seed":970155,"split":"train","text":"여태 의류 구매 기록에서 평균값 몇 원이나 돼.","target":["금액",false,"mean","none",0]}
+{"id":"implicit0539","voice":"M3","seed":970539,"split":"train","text":"일단 반품 기록에서 평균값 몇 유로이나 돼?","target":["금액",false,"mean","none",0]}
+{"id":"implicit0329","voice":"M1","seed":970329,"split":"train","text":"저기 모두 도서 구매 비용 평균값 한눈에 보고 싶어 이십 원 미만은 빼고.","target":["금액",false,"mean","ge",20]}
+{"id":"implicit0144","voice":"M1","seed":970144,"split":"train","text":"여태 전체 도서관 이용 기록에서 평균 몇 분이나 돼?","target":["시간",false,"mean","none",0]}
+{"id":"implicit0170","voice":"M2","seed":970170,"split":"train","text":"내가 적은 이십 그램을 넘긴 짐가방 최댓값 알고 싶어?","target":["무게",false,"high","gt",20]}
+{"id":"implicit0401","voice":"M1","seed":970401,"split":"train","text":"저번에 조립 한 번씩 적을 때 팀끼리 평균 몇 분인지 궁금해?","target":["시간",true,"mean","none",0]}
+{"id":"implicit0255","voice":"F1","seed":970255,"split":"train","text":"곡물 포대 측정값에서 이십 킬로 넘은 것만 팀끼리 평균 몇 킬로일까.","target":["무게",true,"mean","gt",20]}
+{"id":"implicit0274","voice":"M3","seed":970274,"split":"train","text":"자기 평가 득점에서 십 점 이상만 최댓값 좀 보여 주세요.","target":["점수",false,"high","ge",10]}
+{"id":"implicit0311","voice":"F1","seed":970311,"split":"train","text":"여기서 팀끼리 공연 운영 기록 다 더한 결과 볼 수 있을까 십 분부터 다 넣고.","target":["시간",true,"sum","ge",10]}
+{"id":"implicit0237","voice":"M3","seed":970237,"split":"train","text":"잠깐 수업 참여 채점 결과에서 이십 점 이상인 건만 팀을 나눠서 다 합쳐서 몇 점인지 뽑아 줄래.","target":["점수",true,"sum","ge",20]}
+{"id":"implicit0483","voice":"F1","seed":970483,"split":"train","text":"여태 적어도 십 달러인 선물 구매 지출만 골라서 평균이 몇 달러인지 알려 줘.","target":["금액",false,"mean","ge",10]}
+{"id":"implicit0499","voice":"F2","seed":970499,"split":"train","text":"지금까지 팀마다 십 점보다 높은 작문 기록만 골라서 평균 몇 점일까.","target":["점수",true,"mean","gt",10]}
+{"id":"implicit0034","voice":"M1","seed":970034,"split":"train","text":"여태 팀끼리 연습 경기 중 이십 점 이상인 것만 평균값 한눈에 보고 싶어?","target":["점수",true,"mean","ge",20]}
+{"id":"implicit0148","voice":"F3","seed":970148,"split":"train","text":"혹시 십 엔 초과인 해외 직구 각 팀에서 합계 볼 수 있을까?","target":["금액",true,"sum","gt",10]}
+{"id":"implicit0046","voice":"F1","seed":970046,"split":"train","text":"혹시 전부 교내 대회 중 이십 점 이상인 것만 합계가 몇 점인지 뽑아 줄래.","target":["점수",false,"sum","ge",20]}
+{"id":"implicit0493","voice":"F2","seed":970493,"split":"train","text":"실기 시험 최댓값 몇 점 나올까.","target":["점수",false,"high","none",0]}
+{"id":"implicit0489","voice":"F1","seed":970489,"split":"train","text":"여기서 통틀어 이십 분 이상인 책 읽는 기록만 골라서 평균이 몇 분인지 한눈에 보고 싶어.","target":["시간",false,"mean","ge",20]}
+{"id":"implicit0360","voice":"M3","seed":970360,"split":"train","text":"일단 각 팀에서 교통비 지출 합한 값 알려 줘 십 달러 이상만.","target":["금액",true,"sum","ge",10]}
+{"id":"implicit0068","voice":"F3","seed":970068,"split":"train","text":"이거 양궁 중 이십 점 넘는 것만 최대 몇 점 나왔어.","target":["점수",false,"high","gt",20]}
+{"id":"implicit0267","voice":"F2","seed":970267,"split":"train","text":"투자 결제액 팀으로 나눠서 평균이 몇 유로인지 알고 싶어.","target":["금액",true,"mean","none",0]}
+{"id":"implicit0516","voice":"F3","seed":970516,"split":"train","text":"저기 토론 한 번씩 적을 때 팀별로 최댓값 몇 점인지 좀 보여 주세요.","target":["점수",true,"high","none",0]}
+{"id":"implicit0256","voice":"F2","seed":970256,"split":"train","text":"지금까지 장작 중량에서 십 킬로 이상인 건만 각 팀에서 평균이 몇 킬로인지 좀 보여 주세요.","target":["무게",true,"mean","ge",10]}
+{"id":"implicit0451","voice":"F1","seed":970451,"split":"train","text":"우편물 중량 십 킬로그램부터 포함해서 평균을 내면 몇 킬로그램 정도야.","target":["무게",false,"mean","ge",10]}
+{"id":"implicit0054","voice":"M3","seed":970054,"split":"train","text":"건축 자재 평균치 몇 킬로 나올까.","target":["무게",false,"mean","none",0]}
+{"id":"implicit0066","voice":"F2","seed":970066,"split":"train","text":"이거 팀으로 나눠서 회의 중 이십 초 이상인 것만 합계가 몇 초인지 보고 싶은데.","target":["시간",true,"sum","ge",20]}
+{"id":"implicit0182","voice":"F2","seed":970182,"split":"train","text":"지금까지 이십 점 이상인 작문 평균값 보고 싶은데?","target":["점수",false,"mean","ge",20]}
+{"id":"implicit0286","voice":"F1","seed":970286,"split":"train","text":"회의 운영 기록에서 십 분 넘은 것만 최고 몇 분인지 바로 구해 줘.","target":["시간",false,"high","gt",10]}
+{"id":"implicit0191","voice":"M1","seed":970191,"split":"train","text":"토론 합계 몇 점 나올까?","target":["점수",false,"sum","none",0]}
+{"id":"implicit0308","voice":"M1","seed":970308,"split":"train","text":"팀마다 연주 심사 기록 평균값 궁금해 십 점부터 다 넣고.","target":["점수",true,"mean","ge",10]}
+{"id":"implicit0133","voice":"M2","seed":970133,"split":"train","text":"일단 이십 점보다 높게 나온 심사 위원 팀으로 나눠서 합한 값 한눈에 보고 싶어.","target":["점수",true,"sum","gt",20]}
+{"id":"implicit0423","voice":"M1","seed":970423,"split":"train","text":"여태 재활용품 계량 결과 각 팀별로 이십 킬로그램 이상만 평균 몇 킬로그램일까.","target":["무게",true,"mean","ge",20]}
+{"id":"implicit0231","voice":"F2","seed":970231,"split":"train","text":"여기서 곡물 포대 계량 결과에서 이십 킬로그램부터 다 넣고 팀별 평균을 내면 몇 킬로그램 정도야.","target":["무게",true,"mean","ge",20]}
+{"id":"implicit0310","voice":"M1","seed":970310,"split":"train","text":"조립 기록 전체 가장 길었던 값 몇 분인지 바로 구해 줘.","target":["시간",false,"high","none",0]}
+{"id":"implicit0078","voice":"F2","seed":970078,"split":"train","text":"팀마다 정기 평가 중 이십 점 넘는 것만 평균을 내 줘.","target":["점수",true,"mean","gt",20]}
+{"id":"implicit0501","voice":"M2","seed":970501,"split":"train","text":"팀을 나눠서 십 분 이상인 지하철 탑승 기록만 골라서 평균 몇 분일까?","target":["시간",true,"mean","ge",10]}
+{"id":"implicit0154","voice":"M3","seed":970154,"split":"train","text":"전화 통화 각 팀별로 최댓값 몇 분 나올까.","target":["시간",true,"high","none",0]}
+{"id":"implicit0520","voice":"M3","seed":970520,"split":"train","text":"잠깐 다 같이 십 분 초과인 접수 운영 기록만 골라서 전부 합하면 얼마나 돼.","target":["시간",false,"sum","gt",10]}
+{"id":"implicit0083","voice":"F1","seed":970083,"split":"train","text":"다 같이 채소 상자 중 십 킬로 이상인 것만 최고 몇 킬로인지 궁금해.","target":["무게",false,"high","ge",10]}
+{"id":"implicit0092","voice":"F2","seed":970092,"split":"train","text":"지금까지 구독료 중 십 만 원 넘는 것만 최댓값 좀 보여 주세요.","target":["금액",false,"high","gt",10]}
+{"id":"implicit0055","voice":"M3","seed":970055,"split":"train","text":"각 팀별로 온라인 게임 중 십 점보다 높은 것만 총 몇 점 나와.","target":["점수",true,"sum","gt",10]}
+{"id":"implicit0238","voice":"F1","seed":970238,"split":"train","text":"내 스키 경기 득점에서 이십 점 이상인 건만 모두 더하면 몇 점이지.","target":["점수",false,"sum","ge",20]}
+{"id":"implicit0389","voice":"F3","seed":970389,"split":"train","text":"그럼 주말 경기 채점 결과 팀으로 나눠서 십 점 미만은 빼고 총 몇 점 나와.","target":["점수",true,"sum","ge",10]}
+{"id":"implicit0510","voice":"M2","seed":970510,"split":"train","text":"그럼 적어도 이십 그램인 돌멩이 측정값만 골라서 최댓값 궁금해.","target":["무게",false,"high","ge",20]}
+{"id":"implicit0136","voice":"M3","seed":970136,"split":"train","text":"십 분 넘는 영업 전부 합산 결과 보여 줘.","target":["시간",false,"sum","gt",10]}
+{"id":"implicit0151","voice":"M2","seed":970151,"split":"train","text":"십 점 초과인 작문 각 팀별로 총합 볼 수 있을까.","target":["점수",true,"sum","gt",10]}
+{"id":"implicit0378","voice":"F3","seed":970378,"split":"train","text":"지금까지 전부 반품 지출 가장 비싼 값 궁금해 십 원부터 다 넣고.","target":["금액",false,"high","ge",10]}
+{"id":"implicit0314","voice":"F1","seed":970314,"split":"train","text":"친목 모임 한 번씩 적을 때 팀별로 합산 결과 몇 달러인지 한눈에 보고 싶어.","target":["금액",true,"sum","none",0]}
+{"id":"implicit0429","voice":"M1","seed":970429,"split":"train","text":"그럼 체력 검사 기록 팀별로 이십 점 이상만 모두 더하면 몇 점이지.","target":["점수",true,"sum","ge",20]}
+{"id":"implicit0379","voice":"F1","seed":970379,"split":"train","text":"모두 책 더미 기록 총중량 한눈에 보고 싶어 이십 킬로 넘은 것만?","target":["무게",false,"sum","gt",20]}
+{"id":"implicit0337","voice":"M2","seed":970337,"split":"train","text":"내 다 같이 수행 평가 채점 결과 최고 기록 알려 줘 이십 점 이상만.","target":["점수",false,"high","ge",20]}
+{"id":"implicit0188","voice":"F2","seed":970188,"split":"train","text":"십 달러보다 많이 쓴 전기료 통틀어 최대치 알고 싶어.","target":["금액",false,"high","gt",10]}
+{"id":"implicit0293","voice":"M2","seed":970293,"split":"train","text":"일단 팀별로 댄스 경연 기록 다 더한 결과 바로 구해 줘 십 점 이상인 건만?","target":["점수",true,"sum","ge",10]}
+{"id":"implicit0405","voice":"F3","seed":970405,"split":"train","text":"영업 측정 결과 팀으로 나눠서 십 분부터 포함해서 평균이 몇 분인지 보고 싶은데.","target":["시간",true,"mean","ge",10]}
+{"id":"implicit0422","voice":"F2","seed":970422,"split":"train","text":"여기서 채소 상자 중량 십 킬로그램 미만은 빼고 합계가 몇 킬로그램인지 뽑아 줄래.","target":["무게",false,"sum","ge",10]}
+{"id":"implicit0571","voice":"F1","seed":970571,"split":"train","text":"이십 킬로 넘는 수박 측정값만 골라서 전부 합하면 얼마나 돼.","target":["무게",false,"sum","gt",20]}
+{"id":"implicit0399","voice":"F2","seed":970399,"split":"train","text":"여기서 감자 자루 측정값 팀마다 이십 킬로 넘은 것만 총합을 구해 줘.","target":["무게",true,"sum","gt",20]}
+{"id":"implicit0152","voice":"M3","seed":970152,"split":"train","text":"이십 킬로 이상 나온 낚시 도구 팀마다 총합 궁금해.","target":["무게",true,"sum","ge",20]}
+{"id":"implicit0356","voice":"M1","seed":970356,"split":"train","text":"토론 결과 최대치 알려 줘 이십 점 초과만.","target":["점수",false,"high","gt",20]}
+{"id":"implicit0063","voice":"M2","seed":970063,"split":"train","text":"각 팀에서 낚시 도구 중 이십 그램 초과인 것만 평균값 좀 보여 주세요.","target":["무게",true,"mean","gt",20]}
+{"id":"implicit0424","voice":"M1","seed":970424,"split":"train","text":"잠깐 전화 통화 측정 결과 전체 십 분 초과만 다 합쳐서 몇 분인지 보고 싶은데.","target":["시간",false,"sum","gt",10]}
+{"id":"implicit0003","voice":"M2","seed":970003,"split":"train","text":"저번에 모두 투자 중 십 달러 이상 들어간 것만 평균이 어떻게 돼?","target":["금액",false,"mean","ge",10]}
+{"id":"implicit0335","voice":"M2","seed":970335,"split":"train","text":"통틀어 모의 시험 기록 평균값 좀 보여 주세요 십 점 이상만.","target":["점수",false,"mean","ge",10]}
+{"id":"implicit0565","voice":"F1","seed":970565,"split":"train","text":"캐리어 한 번씩 적을 때 팀으로 나눠서 총합 몇 킬로그램인지 볼 수 있을까?","target":["무게",true,"sum","none",0]}
+{"id":"implicit0562","voice":"F3","seed":970562,"split":"train","text":"이번에 다 같이 십 점 이상인 볼링 기록만 골라서 최고 몇 점인지 알려 줘.","target":["점수",false,"high","ge",10]}
+{"id":"implicit0014","voice":"F3","seed":970014,"split":"train","text":"지금까지 전체 짐 중 십 킬로를 넘긴 것만 최대 몇 킬로 나왔어?","target":["무게",false,"high","gt",10]}
+{"id":"implicit0118","voice":"M2","seed":970118,"split":"train","text":"저기 전부 휴식 기록에서 최대치 몇 분이나 돼.","target":["시간",false,"high","none",0]}
+{"id":"implicit0266","voice":"F3","seed":970266,"split":"train","text":"우리 자동차 부품 중량에서 이십 킬로보다 무겁게 나온 것만 최대 몇 킬로 나왔어?","target":["무게",false,"high","gt",20]}
+{"id":"implicit0176","voice":"M2","seed":970176,"split":"train","text":"내 시합 득점 팀별 전부 합하면 얼마나 돼.","target":["점수",true,"sum","none",0]}
+{"id":"implicit0333","voice":"F2","seed":970333,"split":"train","text":"실은 팀별 체육 대회 득점 총점 한눈에 보고 싶어 이십 점 미만은 빼고?","target":["점수",true,"sum","ge",20]}
+{"id":"implicit0508","voice":"M1","seed":970508,"split":"train","text":"지금까지 각 팀별로 십 초 넘는 근무 기록만 골라서 평균이 몇 초인지 알려 줘.","target":["시간",true,"mean","gt",10]}
+{"id":"implicit0307","voice":"F1","seed":970307,"split":"train","text":"팀으로 나눠서 모의 시험 결과 평균값 볼 수 있을까 십 점 넘은 것만.","target":["점수",true,"mean","gt",10]}
+{"id":"implicit0500","voice":"F2","seed":970500,"split":"train","text":"팀별 십 점 이상 따낸 봉사 활동 기록만 골라서 평균을 내 줘.","target":["점수",true,"mean","ge",10]}
+{"id":"implicit0004","voice":"F2","seed":970004,"split":"train","text":"저기 전체 휴식 중 십 분 이상인 것만 가장 긴 건 몇 분이지.","target":["시간",false,"high","ge",10]}
+{"id":"implicit0175","voice":"M2","seed":970175,"split":"train","text":"여태 십 점 이상인 오디션 다 더한 결과 좀 보여 주세요.","target":["점수",false,"sum","ge",10]}
+{"id":"implicit0382","voice":"M1","seed":970382,"split":"train","text":"이번에 통틀어 대여 기록 최대치 궁금해 십 분 이하는 빼고.","target":["시간",false,"high","gt",10]}
+{"id":"implicit0019","voice":"F1","seed":970019,"split":"train","text":"여태 각 팀별로 실기 시험 중 십 점보다 높게 나온 것만 평균을 내 줘.","target":["점수",true,"mean","gt",10]}
+{"id":"implicit0309","voice":"M3","seed":970309,"split":"train","text":"내 각 팀에서 연습 기록 평균값 보여 줘 십 분 이상만.","target":["시간",true,"mean","ge",10]}
+{"id":"implicit0098","voice":"M2","seed":970098,"split":"train","text":"저번에 나무 측정값 팀끼리 평균 몇 킬로일까.","target":["무게",true,"mean","none",0]}
+{"id":"implicit0086","voice":"M2","seed":970086,"split":"train","text":"우리 전부 퀴즈 중 적어도 이십 점인 것만 평균을 내 줘.","target":["점수",false,"mean","ge",20]}
+{"id":"implicit0330","voice":"M1","seed":970330,"split":"train","text":"팀을 나눠서 우편물 계량 결과 평균치 뽑아 줄래 십 그램 초과만.","target":["무게",true,"mean","gt",10]}
+{"id":"implicit0120","voice":"M1","seed":970120,"split":"train","text":"십 원 넘는 선물 구매 팀별로 평균 궁금해?","target":["금액",true,"mean","gt",10]}
+{"id":"implicit0137","voice":"F2","seed":970137,"split":"train","text":"이십 달러 이상인 야시장 통틀어 평균 알려 줘?","target":["금액",false,"mean","ge",20]}
+{"id":"implicit0169","voice":"F2","seed":970169,"split":"train","text":"적어도 십 초인 시청 평균값 알려 줘.","target":["시간",false,"mean","ge",10]}
+{"id":"implicit0008","voice":"M3","seed":970008,"split":"train","text":"내 팀별 등산 중 이십 초 초과인 것만 평균값 볼 수 있을까?","target":["시간",true,"mean","gt",20]}
+{"id":"implicit0249","voice":"F3","seed":970249,"split":"train","text":"필기시험 득점 평균 몇 점인지 알려 줘.","target":["점수",false,"mean","none",0]}
+{"id":"implicit0369","voice":"F3","seed":970369,"split":"train","text":"일단 팀을 나눠서 여행 운영 기록 합산 결과 한눈에 보고 싶어 십 분 넘긴 경우만.","target":["시간",true,"sum","gt",10]}
+{"id":"implicit0009","voice":"M2","seed":970009,"split":"train","text":"주차 중 이십 분 이상 나온 것만 평균 몇 분일까.","target":["시간",false,"mean","ge",20]}
+{"id":"implicit0549","voice":"F2","seed":970549,"split":"train","text":"선물 구매 비용 팀별 제일 비싼 게 몇 유로인지 보여 줘.","target":["금액",true,"high","none",0]}
+{"id":"implicit0385","voice":"M3","seed":970385,"split":"train","text":"내가 적은 비행 측정 결과 이십 초보다 길었던 것만 최고 몇 초인지 볼 수 있을까.","target":["시간",false,"high","gt",20]}
+{"id":"implicit0042","voice":"F3","seed":970042,"split":"train","text":"실은 각 팀에서 곡물 포대 중 십 킬로그램을 넘긴 것만 평균 몇 킬로그램일까.","target":["무게",true,"mean","gt",10]}
+{"id":"implicit0233","voice":"M2","seed":970233,"split":"train","text":"식대 지출에서 이십 엔 이상만 평균값 궁금해?","target":["금액",false,"mean","ge",20]}
+{"id":"implicit0305","voice":"F3","seed":970305,"split":"train","text":"면담 팀을 나눠서 평균 몇 분 나올까.","target":["시간",true,"mean","none",0]}
+{"id":"implicit0298","voice":"M1","seed":970298,"split":"train","text":"팀끼리 간식비 영수증 합한 값 알고 싶어 이십 달러 미만은 빼고.","target":["금액",true,"sum","ge",20]}
+{"id":"implicit0194","voice":"F2","seed":970194,"split":"train","text":"내 팀을 나눠서 곡물 포대 기록에서 평균 몇 킬로그램이나 돼.","target":["무게",true,"mean","none",0]}
+{"id":"implicit0439","voice":"F1","seed":970439,"split":"train","text":"저기 체력 검사 성적 팀마다 십 점 이하는 빼고 전부 합하면 얼마나 돼?","target":["점수",true,"sum","gt",10]}
+{"id":"implicit0044","voice":"M3","seed":970044,"split":"train","text":"팀으로 나눠서 이동 중 이십 분 이상인 것만 평균값 뽑아 줄래.","target":["시간",true,"mean","ge",20]}
+{"id":"implicit0061","voice":"M3","seed":970061,"split":"train","text":"여기서 각 팀에서 원두 중 십 그램보다 무거운 것만 합계가 몇 그램인지 보여 줘?","target":["무게",true,"sum","gt",10]}
+{"id":"implicit0564","voice":"F3","seed":970564,"split":"train","text":"배송비 통틀어 다 더한 결과 몇 달러 나올까.","target":["금액",false,"sum","none",0]}
+{"id":"implicit0491","voice":"M1","seed":970491,"split":"train","text":"저기 통틀어 이십 원 이상 나온 수리 비용 영수증만 골라서 모두 더하면 몇 원이지?","target":["금액",false,"sum","ge",20]}
+{"id":"implicit0079","voice":"M1","seed":970079,"split":"train","text":"저번에 다 같이 인지 검사 중 십 점 이상 나온 것만 합계가 몇 점인지 볼 수 있을까?","target":["점수",false,"sum","ge",10]}
+{"id":"implicit0457","voice":"F2","seed":970457,"split":"train","text":"실은 근무 운영 기록 모두 십 분 이상인 건만 평균을 내면 몇 분 정도야?","target":["시간",false,"mean","ge",10]}
+{"id":"implicit0262","voice":"M3","seed":970262,"split":"train","text":"이번에 오렌지 통틀어 최대치 몇 킬로그램 나올까.","target":["무게",false,"high","none",0]}
+{"id":"implicit0415","voice":"F3","seed":970415,"split":"train","text":"팀마다 작문 기록에서 평균치 몇 점이나 돼.","target":["점수",true,"mean","none",0]}
+{"id":"implicit0038","voice":"M3","seed":970038,"split":"train","text":"실은 오렌지 중 적어도 십 킬로그램인 것만 전부 합하면 얼마나 돼.","target":["무게",false,"sum","ge",10]}
+{"id":"implicit0341","voice":"F1","seed":970341,"split":"train","text":"견본 측정값 전체 합한 값 몇 킬로인지 알고 싶어?","target":["무게",false,"sum","none",0]}
+{"id":"implicit0183","voice":"M3","seed":970183,"split":"train","text":"일단 적어도 이십 킬로그램인 건축 자재 전부 평균치 좀 보여 주세요.","target":["무게",false,"mean","ge",20]}
+{"id":"implicit0326","voice":"M2","seed":970326,"split":"train","text":"여기서 전체 곡물 포대 계량 결과 총합 알고 싶어 십 킬로부터 포함해서.","target":["무게",false,"sum","ge",10]}
+{"id":"implicit0351","voice":"F1","seed":970351,"split":"train","text":"팀별로 견본 중량 평균 한눈에 보고 싶어 이십 킬로 초과만?","target":["무게",true,"mean","gt",20]}
+{"id":"implicit0476","voice":"M2","seed":970476,"split":"train","text":"내가 적은 숙박비 결제액 전부 십 원보다 많이 쓴 것만 최댓값 바로 구해 줘.","target":["금액",false,"high","gt",10]}
+{"id":"implicit0248","voice":"F3","seed":970248,"split":"train","text":"저번에 강아지 계량 결과에서 이십 킬로그램부터 포함해서 각 팀에서 합계가 몇 킬로그램인지 궁금해?","target":["무게",true,"sum","ge",20]}
+{"id":"implicit0211","voice":"F2","seed":970211,"split":"train","text":"정기 평가 득점에서 십 점 이하는 빼고 팀별로 평균값 볼 수 있을까.","target":["점수",true,"mean","gt",10]}
+{"id":"implicit0303","voice":"F1","seed":970303,"split":"train","text":"저기 각 팀에서 고기 기록 다 더한 결과 보여 줘 이십 킬로그램 초과만?","target":["무게",true,"sum","gt",20]}
+{"id":"implicit0505","voice":"M1","seed":970505,"split":"train","text":"일단 십 분 이상 나온 달리기 측정 결과만 골라서 다 합쳐서 몇 분인지 알려 줘.","target":["시간",false,"sum","ge",10]}
+{"id":"implicit0395","voice":"F3","seed":970395,"split":"train","text":"지금까지 의류 구매 결제 내역 통틀어 이십 엔부터 포함해서 전부 합하면 얼마나 돼.","target":["금액",false,"sum","ge",20]}
+{"id":"implicit0281","voice":"F1","seed":970281,"split":"train","text":"실은 광석 측정값에서 이십 킬로부터 포함해서 전부 총합을 구해 줘.","target":["무게",false,"sum","ge",20]}
+{"id":"implicit0410","voice":"M2","seed":970410,"split":"train","text":"그럼 팀마다 학교 바자회 기록에서 합계 몇 원이나 돼?","target":["금액",true,"sum","none",0]}
+{"id":"implicit0406","voice":"F3","seed":970406,"split":"train","text":"주차 제일 긴 게 몇 분인지 볼 수 있을까?","target":["시간",false,"high","none",0]}
+{"id":"implicit0567","voice":"F2","seed":970567,"split":"train","text":"실은 전부 이십 킬로 이상 나온 빵 반죽 중량만 골라서 평균값 알려 줘.","target":["무게",false,"mean","ge",20]}
+{"id":"implicit0572","voice":"F1","seed":970572,"split":"train","text":"십 달러 넘은 병원 진료 비용만 골라서 최대 몇 달러 나왔어.","target":["금액",false,"high","gt",10]}
+{"id":"implicit0193","voice":"M2","seed":970193,"split":"train","text":"그럼 재생 기록에서 이십 분 이하는 빼고 최댓값 바로 구해 줘?","target":["시간",false,"high","gt",20]}
+{"id":"implicit0373","voice":"M2","seed":970373,"split":"train","text":"여태 쌀가마 중량 각 팀별로 다 더한 결과 몇 킬로인지 보여 줘?","target":["무게",true,"sum","none",0]}
+{"id":"implicit0280","voice":"M2","seed":970280,"split":"train","text":"팀으로 나눠서 수박 기록에서 가장 무겁게 나온 값 몇 그램이나 돼.","target":["무게",true,"high","none",0]}
+{"id":"implicit0126","voice":"M1","seed":970126,"split":"train","text":"잠깐 이십 그램 이상인 벽돌 최대치 알려 줘.","target":["무게",false,"high","ge",20]}
+{"id":"implicit0094","voice":"F2","seed":970094,"split":"train","text":"전부 출퇴근 중 십 분 넘은 것만 최대 몇 분 나왔어.","target":["시간",false,"high","gt",10]}
+{"id":"implicit0475","voice":"F1","seed":970475,"split":"train","text":"광석 기록 이십 킬로 넘긴 경우만 합계가 몇 킬로인지 한눈에 보고 싶어.","target":["무게",false,"sum","gt",20]}
+{"id":"implicit0432","voice":"F1","seed":970432,"split":"train","text":"내가 적은 집중 기록에서 평균값 몇 초이나 돼.","target":["시간",false,"mean","none",0]}
+{"id":"implicit0195","voice":"M3","seed":970195,"split":"train","text":"저기 장보기 지출에서 십 달러 이상만 다 같이 평균이 몇 달러인지 한눈에 보고 싶어.","target":["금액",false,"mean","ge",10]}
+{"id":"implicit0125","voice":"M3","seed":970125,"split":"train","text":"내가 적은 십 킬로 넘은 짐 다 같이 합계 보여 줘.","target":["무게",false,"sum","gt",10]}
+{"id":"implicit0393","voice":"F1","seed":970393,"split":"train","text":"그럼 이동 운영 기록 전체 이십 분 이상만 평균 몇 분일까?","target":["시간",false,"mean","ge",20]}
+{"id":"implicit0297","voice":"M2","seed":970297,"split":"train","text":"접수 기록 평균값 궁금해 이십 분부터 다 넣고.","target":["시간",false,"mean","ge",20]}
+{"id":"implicit0473","voice":"M1","seed":970473,"split":"train","text":"지금까지 건축 자재 기록 이십 그램부터 다 넣고 모두 더하면 몇 그램이지.","target":["무게",false,"sum","ge",20]}
+{"id":"implicit0089","voice":"M2","seed":970089,"split":"train","text":"농작물 중 이십 킬로그램 이상 나온 것만 총합을 구해 줘.","target":["무게",false,"sum","ge",20]}
+{"id":"implicit0076","voice":"M1","seed":970076,"split":"train","text":"우리 여행 중 이십 초 이상인 것만 전부 합하면 얼마나 돼.","target":["시간",false,"sum","ge",20]}
+{"id":"implicit0084","voice":"F3","seed":970084,"split":"train","text":"잠깐 투자 한 번씩 적을 때 다 같이 합산 결과 몇 달러인지 알려 줘.","target":["금액",false,"sum","none",0]}
+{"id":"implicit0162","voice":"M2","seed":970162,"split":"train","text":"우리 이십 초 이상인 작업 팀별 다 더한 결과 바로 구해 줘.","target":["시간",true,"sum","ge",20]}
+{"id":"implicit0433","voice":"F3","seed":970433,"split":"train","text":"체육 대회 결과 이십 점 이상인 건만 최대 몇 점 나왔어.","target":["점수",false,"high","ge",20]}
+{"id":"implicit0122","voice":"F2","seed":970122,"split":"train","text":"장학금 각 팀에서 총액 몇 달러 나올까.","target":["금액",true,"sum","none",0]}
+{"id":"implicit0575","voice":"F3","seed":970575,"split":"train","text":"지금까지 수학 평가 기록에서 합산 결과 몇 점이나 돼.","target":["점수",false,"sum","none",0]}
+{"id":"implicit0409","voice":"M3","seed":970409,"split":"train","text":"우리 산책 측정 결과 전체 십 분부터 포함해서 모두 더하면 몇 분이지.","target":["시간",false,"sum","ge",10]}
+{"id":"implicit0291","voice":"F1","seed":970291,"split":"train","text":"교통비 결제 내역 평균값 알려 줘 십 만 원 이상만.","target":["금액",false,"mean","ge",10]}
+{"id":"implicit0035","voice":"F1","seed":970035,"split":"train","text":"실은 통틀어 행사 티켓 중 이십 달러 이상 지불한 것만 최대 몇 달러 나왔어.","target":["금액",false,"high","ge",20]}
+{"id":"implicit0380","voice":"F3","seed":970380,"split":"train","text":"이번에 전체 운송비 지출 가장 비싼 값 한눈에 보고 싶어 십 원보다 많이 쓴 것만.","target":["금액",false,"high","gt",10]}
+{"id":"implicit0172","voice":"F2","seed":970172,"split":"train","text":"혹시 이십 분 이상인 심사 전부 합친 값 볼 수 있을까?","target":["시간",false,"sum","ge",20]}
+{"id":"implicit0146","voice":"F3","seed":970146,"split":"train","text":"여태 모두 대화 기록에서 다 더한 결과 몇 분이나 돼?","target":["시간",false,"sum","none",0]}
+{"id":"implicit0482","voice":"M2","seed":970482,"split":"train","text":"이거 조각품 한 번씩 적을 때 각 팀별로 평균 몇 킬로그램인지 뽑아 줄래.","target":["무게",true,"mean","none",0]}
+{"id":"implicit0102","voice":"F2","seed":970102,"split":"train","text":"저기 장보기 영수증 모두 제일 큰 게 몇 원인지 알려 줘.","target":["금액",false,"high","none",0]}
+{"id":"implicit0264","voice":"F3","seed":970264,"split":"train","text":"이거 가족 식사 지출에서 십 달러 미만은 빼고 팀으로 나눠서 전부 합하면 얼마나 돼.","target":["금액",true,"sum","ge",10]}
+{"id":"implicit0471","voice":"M1","seed":970471,"split":"train","text":"우리 원두 기록 이십 킬로그램 이상인 건만 평균 몇 킬로그램일까.","target":["무게",false,"mean","ge",20]}
+{"id":"implicit0221","voice":"M3","seed":970221,"split":"train","text":"책 더미 측정값에서 십 킬로 이하는 빼고 통틀어 다 합쳐서 몇 킬로인지 뽑아 줄래.","target":["무게",false,"sum","gt",10]}
+{"id":"implicit0080","voice":"F3","seed":970080,"split":"train","text":"시합 득점 팀으로 나눠서 전부 합친 값 몇 점인지 한눈에 보고 싶어.","target":["점수",true,"sum","none",0]}
+{"id":"implicit0364","voice":"M2","seed":970364,"split":"train","text":"잠깐 재생 기록 다 더한 결과 뽑아 줄래 이십 분 미만은 빼고.","target":["시간",false,"sum","ge",20]}
+{"id":"implicit0050","voice":"F2","seed":970050,"split":"train","text":"내가 적은 버스 운행 운영 기록 합계가 몇 초인지 궁금해?","target":["시간",false,"sum","none",0]}
+{"id":"implicit0497","voice":"F1","seed":970497,"split":"train","text":"실은 심사 팀으로 나눠서 평균값 몇 분 나올까.","target":["시간",true,"mean","none",0]}
+{"id":"implicit0282","voice":"M3","seed":970282,"split":"train","text":"이번에 배송비 지출에서 십 원 이상만 최고 몇 원인지 보여 줘.","target":["금액",false,"high","ge",10]}
+{"id":"implicit0240","voice":"M3","seed":970240,"split":"train","text":"이번에 달리기 기록 평균이 몇 분인지 바로 구해 줘.","target":["시간",false,"mean","none",0]}
+{"id":"implicit0479","voice":"F1","seed":970479,"split":"train","text":"체육 대회 기록에서 다 더한 결과 몇 점이나 돼.","target":["점수",false,"sum","none",0]}
+{"id":"implicit0073","voice":"M2","seed":970073,"split":"train","text":"저번에 다 같이 촬영 중 적어도 십 분인 것만 평균이 어떻게 돼.","target":["시간",false,"mean","ge",10]}
+{"id":"implicit0452","voice":"F3","seed":970452,"split":"train","text":"그럼 단어 시험 성적 이십 점 넘긴 경우만 최고 몇 점인지 보고 싶은데?","target":["점수",false,"high","gt",20]}
+{"id":"implicit0226","voice":"M3","seed":970226,"split":"train","text":"국어 시험 결과에서 이십 점부터 다 넣고 각 팀별로 평균 몇 점일까.","target":["점수",true,"mean","ge",20]}
+{"id":"implicit0164","voice":"F3","seed":970164,"split":"train","text":"이십 점보다 높게 나온 양궁 최댓값 보여 줘.","target":["점수",false,"high","gt",20]}
+{"id":"implicit0346","voice":"M2","seed":970346,"split":"train","text":"혹시 산책 운영 기록 팀마다 제일 길었던 게 몇 분인지 한눈에 보고 싶어.","target":["시간",true,"high","none",0]}
+{"id":"implicit0417","voice":"M3","seed":970417,"split":"train","text":"체조 기록 전부 이십 점보다 높게 나온 것만 다 합쳐서 몇 점인지 알고 싶어?","target":["점수",false,"sum","gt",20]}
+{"id":"implicit0036","voice":"F1","seed":970036,"split":"train","text":"그럼 팀을 나눠서 만족도 기록에서 최고점 몇 점이나 돼.","target":["점수",true,"high","none",0]}
+{"id":"implicit0048","voice":"F3","seed":970048,"split":"train","text":"전부 대화 평균을 내면 몇 분 정도야.","target":["시간",false,"mean","none",0]}
+{"id":"implicit0269","voice":"M1","seed":970269,"split":"train","text":"실은 농구 결과에서 십 점보다 높게 나온 것만 합계가 몇 점인지 보고 싶은데?","target":["점수",false,"sum","gt",10]}
+{"id":"implicit0005","voice":"F3","seed":970005,"split":"train","text":"팀으로 나눠서 수학 평가 중 십 점 이상 나온 것만 총합을 구해 줘.","target":["점수",true,"sum","ge",10]}
+{"id":"implicit0222","voice":"M3","seed":970222,"split":"train","text":"저기 오렌지 기록에서 이십 킬로그램부터 다 넣고 최댓값 알고 싶어.","target":["무게",false,"high","ge",20]}
+{"id":"implicit0376","voice":"F1","seed":970376,"split":"train","text":"각 팀별로 기계 부품 기록에서 최대 중량 몇 킬로그램이나 돼.","target":["무게",true,"high","none",0]}
+{"id":"implicit0174","voice":"F1","seed":970174,"split":"train","text":"이십 점보다 높은 토론 팀을 나눠서 평균 바로 구해 줘?","target":["점수",true,"mean","gt",20]}
+{"id":"implicit0421","voice":"M3","seed":970421,"split":"train","text":"여기서 실기 시험 성적 각 팀에서 이십 점 초과만 총 몇 점 나와.","target":["점수",true,"sum","gt",20]}
+{"id":"implicit0552","voice":"F3","seed":970552,"split":"train","text":"지금까지 팀을 나눠서 십 원 이상인 장보기 지출만 골라서 모두 더하면 몇 원이지.","target":["금액",true,"sum","ge",10]}
+{"id":"implicit0414","voice":"M2","seed":970414,"split":"train","text":"우편물 계량 결과 전부 이십 킬로부터 다 넣고 최댓값 보여 줘.","target":["무게",false,"high","ge",20]}
+{"id":"implicit0192","voice":"M3","seed":970192,"split":"train","text":"지금까지 수영 운영 기록에서 이십 분 초과만 팀을 나눠서 총합을 구해 줘.","target":["시간",true,"sum","gt",20]}
+{"id":"implicit0235","voice":"F1","seed":970235,"split":"train","text":"이거 공연 예약 영수증에서 이십 엔 넘긴 경우만 모두 다 합쳐서 몇 엔인지 궁금해?","target":["금액",false,"sum","gt",20]}
+{"id":"implicit0020","voice":"F2","seed":970020,"split":"train","text":"저기 팀별로 봉사 활동 중 적어도 십 점인 것만 평균을 내면 몇 점 정도야.","target":["점수",true,"mean","ge",10]}
+{"id":"implicit0453","voice":"F2","seed":970453,"split":"train","text":"내가 적은 기부 결제액 각 팀별로 최고액 몇 유로인지 바로 구해 줘.","target":["금액",true,"high","none",0]}
+{"id":"implicit0328","voice":"M1","seed":970328,"split":"train","text":"실은 충전 운영 기록 합한 값 알고 싶어 십 초 이하는 빼고?","target":["시간",false,"sum","gt",10]}
+{"id":"implicit0504","voice":"F3","seed":970504,"split":"train","text":"각 팀에서 십 달러보다 많이 쓴 동호회 회비 영수증만 골라서 평균 몇 달러일까.","target":["금액",true,"mean","gt",10]}
+{"id":"implicit0260","voice":"M3","seed":970260,"split":"train","text":"혹시 댄스 경연 득점에서 이십 점 넘긴 경우만 다 같이 최대 몇 점 나왔어.","target":["점수",false,"high","gt",20]}
+{"id":"implicit0134","voice":"F1","seed":970134,"split":"train","text":"여태 적어도 십 킬로그램인 가구 전체 합산 결과 바로 구해 줘?","target":["무게",false,"sum","ge",10]}
+{"id":"implicit0514","voice":"F3","seed":970514,"split":"train","text":"실은 팀마다 이십 점 이상 얻은 체력장 채점 결과만 골라서 평균 몇 점일까.","target":["점수",true,"mean","ge",20]}
+{"id":"implicit0157","voice":"F1","seed":970157,"split":"train","text":"잠깐 십 킬로그램 초과인 강아지 팀마다 합한 값 보여 줘?","target":["무게",true,"sum","gt",10]}
+{"id":"implicit0128","voice":"M3","seed":970128,"split":"train","text":"이십 분을 넘긴 접수 합한 값 궁금해.","target":["시간",false,"sum","gt",20]}
+{"id":"implicit0470","voice":"F3","seed":970470,"split":"train","text":"일단 실기 시험 기록 이십 점부터 다 넣고 평균이 어떻게 돼.","target":["점수",false,"mean","ge",20]}
+{"id":"implicit0031","voice":"F3","seed":970031,"split":"train","text":"저기 팀으로 나눠서 퀴즈 기록에서 평균 몇 점이나 돼?","target":["점수",true,"mean","none",0]}
+{"id":"implicit0024","voice":"F3","seed":970024,"split":"train","text":"여기서 팀끼리 택시 이용 중 십 원 넘은 것만 평균을 내면 몇 원 정도야.","target":["금액",true,"mean","gt",10]}
+{"id":"implicit0438","voice":"F3","seed":970438,"split":"train","text":"건축 자재 기록 모두 평균 몇 킬로인지 보고 싶은데.","target":["무게",false,"mean","none",0]}
+{"id":"implicit0316","voice":"M3","seed":970316,"split":"train","text":"각 팀에서 방문 기록 평균값 보고 싶은데 십 분 넘은 것만.","target":["시간",true,"mean","gt",10]}
+{"id":"implicit0181","voice":"F3","seed":970181,"split":"train","text":"실은 팀별 여행용 배낭 모두 더하면 몇 킬로그램이지.","target":["무게",true,"sum","none",0]}
+{"id":"implicit0106","voice":"M3","seed":970106,"split":"train","text":"이십 달러 이상 결제한 외식 각 팀에서 총합 좀 보여 주세요?","target":["금액",true,"sum","ge",20]}
+{"id":"implicit0103","voice":"F1","seed":970103,"split":"train","text":"십 달러 이상인 수리 비용 각 팀별로 평균치 보고 싶은데.","target":["금액",true,"mean","ge",10]}
+{"id":"implicit0091","voice":"F2","seed":970091,"split":"train","text":"전체 낚시 도구 중 이십 킬로그램을 넘긴 것만 다 합쳐서 몇 킬로그램인지 한눈에 보고 싶어?","target":["무게",false,"sum","gt",20]}
+{"id":"implicit0265","voice":"F2","seed":970265,"split":"train","text":"잠깐 면담 기록에서 십 분 미만은 빼고 전체 평균이 몇 분인지 좀 보여 주세요?","target":["시간",false,"mean","ge",10]}
+{"id":"implicit0543","voice":"F3","seed":970543,"split":"train","text":"그럼 각 팀별로 이십 킬로그램 넘은 오렌지 기록만 골라서 평균을 내면 몇 킬로그램 정도야.","target":["무게",true,"mean","gt",20]}
+{"id":"implicit0570","voice":"F1","seed":970570,"split":"train","text":"실은 적어도 십 달러인 해외 직구 영수증만 골라서 가장 비싼 건 몇 달러이지.","target":["금액",false,"high","ge",10]}
+{"id":"implicit0168","voice":"F2","seed":970168,"split":"train","text":"내가 적은 십 달러 이상 나온 반품 각 팀별로 다 더한 결과 좀 보여 주세요?","target":["금액",true,"sum","ge",10]}
+{"id":"implicit0064","voice":"F1","seed":970064,"split":"train","text":"팀마다 우편물 중 십 킬로그램 이상 나온 것만 평균을 내 줘.","target":["무게",true,"mean","ge",10]}
+{"id":"implicit0507","voice":"F3","seed":970507,"split":"train","text":"일단 십 달러 이상 들어간 투자 결제 내역만 골라서 다 합쳐서 몇 달러인지 좀 보여 주세요.","target":["금액",false,"sum","ge",10]}
+{"id":"implicit0117","voice":"F2","seed":970117,"split":"train","text":"십 분 이상 쓴 전화 통화 팀끼리 평균 한눈에 보고 싶어.","target":["시간",true,"mean","ge",10]}
+{"id":"implicit0001","voice":"M2","seed":970001,"split":"train","text":"내 재생 중 이십 분 초과인 것만 최고 몇 분인지 궁금해.","target":["시간",false,"high","gt",20]}
+{"id":"implicit0285","voice":"F3","seed":970285,"split":"train","text":"지금까지 전기료 영수증에서 이십 엔 초과만 각 팀별로 모두 더하면 몇 엔이지?","target":["금액",true,"sum","gt",20]}
+{"id":"implicit0223","voice":"M3","seed":970223,"split":"train","text":"그럼 인지 검사 결과 팀으로 나눠서 평균값 몇 점인지 알려 줘.","target":["점수",true,"mean","none",0]}
+{"id":"implicit0455","voice":"M2","seed":970455,"split":"train","text":"동호회 회비 비용 팀별로 이십 달러부터 포함해서 평균 몇 달러일까.","target":["금액",true,"mean","ge",20]}
+{"id":"implicit0545","voice":"F1","seed":970545,"split":"train","text":"내 팀을 나눠서 이십 달러를 넘긴 의류 구매 비용만 골라서 평균을 내 줘.","target":["금액",true,"mean","gt",20]}
+{"id":"implicit0381","voice":"M1","seed":970381,"split":"train","text":"팀마다 저축 영수증 합한 값 보여 줘 이십 달러 이하는 빼고?","target":["금액",true,"sum","gt",20]}
+{"id":"implicit0202","voice":"F3","seed":970202,"split":"train","text":"저축 결제 내역에서 이십 달러 미만은 빼고 각 팀에서 합계가 몇 달러인지 한눈에 보고 싶어.","target":["금액",true,"sum","ge",20]}
+{"id":"implicit0207","voice":"M1","seed":970207,"split":"train","text":"우리 의자 기록에서 이십 그램 넘긴 경우만 각 팀에서 합계가 몇 그램인지 알고 싶어.","target":["무게",true,"sum","gt",20]}
+{"id":"implicit0403","voice":"F1","seed":970403,"split":"train","text":"일단 농구 채점 결과 팀별 십 점보다 높은 것만 평균을 내면 몇 점 정도야.","target":["점수",true,"mean","gt",10]}
+{"id":"implicit0116","voice":"F3","seed":970116,"split":"train","text":"혹시 십 점 이상 나온 전반전 각 팀별로 평균 볼 수 있을까.","target":["점수",true,"mean","ge",10]}
+{"id":"implicit0085","voice":"M3","seed":970085,"split":"train","text":"내가 적은 광석 측정값 팀으로 나눠서 총 몇 킬로그램 나와.","target":["무게",true,"sum","none",0]}
+{"id":"implicit0486","voice":"F2","seed":970486,"split":"train","text":"투자 최고액 몇 달러 나올까.","target":["금액",false,"high","none",0]}
+{"id":"implicit0556","voice":"F1","seed":970556,"split":"train","text":"내가 적은 통틀어 이십 분 이상 나온 접수 기록만 골라서 전부 합하면 얼마나 돼?","target":["시간",false,"sum","ge",20]}
+{"id":"implicit0185","voice":"M3","seed":970185,"split":"train","text":"일단 이십 그램 이상 나온 짐가방 총합 한눈에 보고 싶어?","target":["무게",false,"sum","ge",20]}

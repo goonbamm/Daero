@@ -356,7 +356,13 @@ async function example(run) {
 async function microphone(run) {
   await run.ctx.audioWorklet.addModule('/pcm.js')
   if (active !== run) return
-  const audio = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } })
+  const inputOptions = { channelCount: 1 }
+  // The optional local calibration profile asks for the same signal as our
+  // synthetic fixtures. Browsers can ignore this preference. The normal
+  // microphone profile is unchanged.
+  if (run.mode === 'staged' && new URLSearchParams(location.search).get('denoise') === 'off')
+    inputOptions.noiseSuppression = { ideal: false }
+  const audio = await navigator.mediaDevices.getUserMedia({ audio: inputOptions })
   if (active !== run) {
     audio.getTracks().forEach((track) => track.stop())
     return

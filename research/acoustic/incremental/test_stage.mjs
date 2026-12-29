@@ -4,6 +4,7 @@ import { realpath } from 'node:fs/promises'
 import { grade } from '../grade.mjs'
 
 const [url, wav, png] = process.argv.slice(2)
+const calibration = process.argv.includes('--denoise-off')
 assert.match(url, /^http:\/\/127\.0\.0\.1:\d+$/)
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
@@ -40,7 +41,17 @@ try {
     })
   })
   const el = (s) => page.locator(s)
-  await page.goto(url + '/?mode=staged')
+  await page.addInitScript(() => {
+    const devices = navigator.mediaDevices
+    if (!devices) return
+    const get = devices.getUserMedia.bind(devices)
+    devices.getUserMedia = async (options) => {
+      const stream = await get(options)
+      window.measuredSuppression = stream.getAudioTracks()[0].getSettings().noiseSuppression
+      return stream
+    }
+  })
+  await page.goto(url + '/?mode=staged' + (calibration ? '&denoise=off' : ''))
   assert(await el('[value=staged]').isChecked())
   // Exercise the staging view separately from timing the model. No network or
   // substitute planner. A mismatch must never move a time into an amount.
@@ -184,7 +195,24 @@ try {
   assert(await el('#surface').isHidden())
   assert.equal(sessions.at(-1).stops, 0)
   assert.deepEqual(errors, [])
-  console.log(JSON.stringify({ transitions, results, smallViewport: true, cancel: true }, null, 2))
+  const noiseSuppression = await page.evaluate(() => window.measuredSuppression)
+  console.log(
+    JSON.stringify(
+      { transitions, results, noiseSuppression, smallViewport: true, cancel: true },
+      null,
+      2
+    )
+  )
+  if (calibration)
+    assert.equal(noiseSuppression, false, 'Chromium ignored the requested microphone setting')
+  for (const r of results) {
+    assert(r.behavior.pass, r.input + ' final program failed the VM checks')
+    assert(
+      r.firstDraft && r.enteredBeforeStopMs > 0,
+      r.input + ' could not edit a provisional input'
+    )
+    assert(r.retained, r.input + ' lost the value added to the table')
+  }
 } finally {
   await browser.close()
 }

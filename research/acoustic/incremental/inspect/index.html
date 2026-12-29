@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Daero · 음성에서 앱까지</title>
+    <style>
+      :root {
+        font:
+          16px/1.55 Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Arial,
+          'Apple SD Gothic Neo',
+          'Noto Sans CJK KR',
+          sans-serif;
+        letter-spacing: -0.025em;
+        color: #16233c;
+        background: #f6f7fa;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+        --line: #dfe5ef;
+        --muted: #52637e;
+        --ink: #16233c;
+        --blue: #3157e5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        accent-color: var(--blue);
+        letter-spacing: inherit;
+      }
+      button,
+      input[type='range'],
+      select {
+        cursor: pointer;
+      }
+      button,
+      select,
+      input[type='search'] {
+        min-height: 40px;
+        background: white;
+        border: 1px solid #cdd6e4;
+        border-radius: 9px;
+        padding: 6px 12px;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button:hover,
+      select:hover {
+        border-color: #7990e6;
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #9aadff;
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .frame {
+        width: min(1152px, calc(100% - 64px));
+        margin: auto;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      header .frame,
+      .brand,
+      .line,
+      .nav,
+      .legend,
+      .tag,
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header .frame {
+        height: 72px;
+        justify-content: space-between;
+      }
+      .brand {
+        font-size: 23px;
+        letter-spacing: -1.1px;
+        font-weight: 760;
+        gap: 6px;
+      }
+      .brand svg {
+        height: 35px;
+        width: 35px;
+      }
+      .brand span {
+        border-left: 1px solid var(--line);
+        padding-left: 16px;
+        margin-left: 10px;
+        font-size: 15px;
+        letter-spacing: -0.02em;
+        font-weight: 550;
+      }
+      main {
+        padding: 30px 0 48px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 286px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      aside,
+      article,
+      details {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 3px 12px #18285403;
+        min-width: 0;
+      }
+      aside {
+        overflow: hidden;
+      }
+      article,
+      details {
+        padding: 24px 28px;
+      }
+      h1 {
+        font-size: clamp(21px, 2vw, 27px);
+        line-height: 1.43;
+        letter-spacing: -0.035em;
+        margin: 15px 0 11px;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.035em;
+      }
+      label,
+      small,
+      .quiet {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .note {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 16px;
+        line-height: 1.7;
+      }
+      .filters {
+        padding: 17px 16px 14px;
+        display: grid;
+        gap: 10px;
+      }
+      .filters .line {
+        justify-content: space-between;
+      }
+      .filters input,
+      .filters select {
+        width: 100%;
+        font-size: 14px;
+      }
+      #list {
+        height: 562px;
+        overflow: auto;
+        border-top: 1px solid var(--line);
+        scrollbar-width: thin;
+      }
+      #list button {
+        display: block;
+        border: 0;
+        border-radius: 0;
+        border-bottom: 1px solid #edf0f6;
+        text-align: left;
+        width: 100%;
+        padding: 13px 16px;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      #list button span {
+        display: block;
+        max-width: 100%;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      #list small {
+        display: block;
+        margin-bottom: 5px;
+        font-variant-numeric: tabular-nums;
+        font-size: 12px;
+      }
+      #list button:hover {
+        background: #f6f8fe;
+      }
+      #list button[aria-current] {
+        background: #edf2ff;
+        box-shadow: inset 3px 0 var(--blue);
+        color: #2245bb;
+      }
+      #list button[aria-current] small {
+        color: #3051bc;
+      }
+      #list button:focus-visible {
+        outline-offset: -4px;
+      }
+      .nav,
+      .legend {
+        flex-wrap: wrap;
+      }
+      .nav {
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .nav .line,
+      .tag {
+        gap: 7px;
+      }
+      .tag {
+        font-size: 12px;
+        font-weight: 650;
+        color: #395487;
+        background: #edf3ff;
+        padding: 4px 10px;
+        border-radius: 7px;
+      }
+      .nav button {
+        padding: 3px 10px;
+        min-height: 34px;
+        font-size: 14px;
+      }
+      #goal {
+        font-size: 15px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .controls {
+        border-top: 1px solid var(--line);
+        padding: 20px 0 15px;
+      }
+      #play {
+        min-width: 77px;
+        font-weight: 600;
+        background: var(--blue);
+        color: white;
+        border-color: transparent;
+        font-size: 14px;
+      }
+      input[type='range'] {
+        margin: 0;
+        width: 100%;
+        min-width: 55px;
+        min-height: 32px;
+      }
+      output,
+      td,
+      .result,
+      .ticks,
+      .data {
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+      }
+      output {
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .legend {
+        gap: 8px 15px;
+        margin: 2px 0 12px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .legend i::before {
+        content: '';
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        background: var(--c);
+        border-radius: 2px;
+        margin-right: 5px;
+      }
+      .legend i {
+        font-style: normal;
+      }
+      :is(.ok, .reject) {
+        --c: #13856d;
+      }
+      :is(.bad, .alert) {
+        --c: #d15346;
+      }
+      .input {
+        --c: #4f73e8;
+      }
+      .wait {
+        --c: #e6ebf3;
+      }
+      .miss {
+        --c: #7b8aa4;
+      }
+      .graph {
+        --side: 135px;
+        --end: 78px;
+        --gap: 15px;
+        margin-top: 14px;
+      }
+      .metric {
+        display: grid;
+        grid-template-columns: var(--side) 1fr var(--end);
+        gap: var(--gap);
+        padding: 12px 0;
+        align-items: center;
+        border-bottom: 1px solid #ebeff6;
+        font-size: 14px;
+      }
+      .metric b {
+        font-weight: 610;
+      }
+      .metric button {
+        padding: 0;
+        border: none;
+        text-align: left;
+        font-weight: 620;
+        line-height: 1.45;
+        min-height: unset;
+      }
+      .metric button[aria-pressed='true'] {
+        color: var(--blue);
+      }
+      .track {
+        position: relative;
+        height: 15px;
+        background: #e6ebf3;
+        border-radius: 4px;
+        cursor: pointer;
+        isolation: isolate;
+      }
+      .track .span {
+        position: absolute;
+        top: 0;
+        height: 15px;
+        background: var(--c);
+      }
+      .track .span:first-child {
+        border-radius: 3px 0 0 3px;
+      }
+      .track .span:last-child {
+        border-radius: 0 3px 3px 0;
+      }
+      .track:before,
+      .track:after {
+        content: '';
+        position: absolute;
+        height: 27px;
+        top: -6px;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .track:before {
+        border-left: 1px dashed var(--ink);
+        left: var(--speech);
+      }
+      .track:after {
+        border-left: 2px solid #142342;
+        left: min(var(--progress), calc(100% - 1px));
+      }
+      .result {
+        text-align: right;
+        font-size: 13px;
+        font-weight: 630;
+        color: var(--c);
+      }
+      .result.wait,
+      .result.miss {
+        color: #5a6981;
+      }
+      .ticks {
+        display: flex;
+        justify-content: space-between;
+        margin: 6px calc(var(--end) + var(--gap)) 0 calc(var(--side) + var(--gap));
+        font-size: 12px;
+        color: var(--muted);
+      }
+      #focus {
+        background: #f4f7fc;
+        border-radius: 11px;
+        padding: 14px 17px;
+        margin-top: 16px;
+        font-size: 14px;
+      }
+      #focus .line {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+      }
+      #focus p {
+        margin-top: 5px;
+      }
+      #transcript {
+        color: var(--muted);
+      }
+      details {
+        margin-top: 18px;
+        padding-block: 18px;
+      }
+      summary {
+        font-size: 16px;
+        font-weight: 660;
+        cursor: pointer;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+        font-size: 13px;
+        white-space: nowrap;
+        margin-top: 12px;
+      }
+      td,
+      th {
+        padding: 10px 7px;
+        border-bottom: 1px solid #edf0f5;
+      }
+      th {
+        font-weight: 500;
+        color: var(--muted);
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      tr:first-child td {
+        background: #edf3ff;
+        color: #2146bf;
+        font-weight: 650;
+      }
+      #quick {
+        display: none;
+      }
+      @media (max-width: 960px) {
+        .frame {
+          width: calc(100% - 36px);
+        }
+        .layout {
+          grid-template-columns: 224px minmax(0, 1fr);
+          gap: 14px;
+        }
+        article,
+        details {
+          padding: 20px;
+        }
+        .graph {
+          --side: 109px;
+          --end: 62px;
+          --gap: 9px;
+        }
+        .metric {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 775px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #list {
+          display: none;
+        }
+        #quick {
+          display: block;
+        }
+        .filters {
+          grid-template-columns: 1fr 1fr;
+          padding: 13px;
+          gap: 8px;
+        }
+        .filters .line,
+        #quick {
+          grid-column: span 2;
+        }
+        main {
+          padding: 15px 0 28px;
+        }
+        header .frame {
+          height: 58px;
+        }
+        .brand {
+          font-size: 20px;
+        }
+        .brand svg {
+          width: 30px;
+        }
+        .brand span {
+          font-size: 13px;
+        }
+        .quiet {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 520px) {
+        .frame {
+          width: calc(100% - 22px);
+        }
+        .quiet {
+          display: none;
+        }
+        article,
+        details {
+          padding: 16px 13px;
+        }
+        .nav .line {
+          gap: 5px;
+        }
+        .nav button {
+          padding: 3px 8px;
+        }
+        .controls {
+          gap: 9px;
+        }
+        .controls output {
+          font-size: 12px;
+        }
+        .graph {
+          --side: 92px;
+          --end: 57px;
+          --gap: 6px;
+        }
+        .metric,
+        .result {
+          font-size: 12px;
+        }
+        #play {
+          min-width: 56px;
+          padding: 4px 7px;
+          font-size: 13px;
+        }
+        .filters input,
+        .filters select {
+          font-size: 13px;
+          padding: 6px 8px;
+        }
+        .legend {
+          gap: 5px 10px;
+        }
+        .tag {
+          font-size: 11px;
+          padding: 4px 8px;
+        }
+        .ticks {
+          font-size: 11px;
+        }
+        #focus {
+          padding: 13px;
+        }
+        .note {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="frame">
+        <div class="brand"><!--LOGO-->Daero <span>음성에서 앱까지</span></div>
+        <span class="quiet">합성 음성 · 저장된 실행 기록 · CPU 한 스레드</span>
+      </div>
+    </header>
+    <main class="frame layout">
+      <aside>
+        <div class="filters">
+          <div class="line">
+            <h2>평가 요청</h2>
+            <small id="count"></small>
+          </div>
+          <select aria-label="평가 분류" id="filter">
+            <option value="all">전체 요청</option>
+            <option value="positive">지원하는 요청</option>
+            <option value="novel">학습에서 뺀 조합</option>
+            <option value="early">말끝 전부터 정답</option>
+            <option value="wrong">틀린 실행 초안</option>
+            <option value="miss">지원 요청 보류</option>
+            <option value="failed">최종 오답 앱</option>
+            <option value="outside">범위 밖 요청</option>
+            <option value="false">범위 밖 오작동</option>
+          </select>
+          <input id="query" type="search" aria-label="요청 검색" placeholder="문장이나 번호 검색" />
+          <select id="quick" aria-label="요청 선택"></select>
+        </div>
+        <div id="list" aria-label="요청 목록"></div>
+      </aside>
+      <div style="min-width: 0">
+        <article id="card">
+          <div class="nav">
+            <div class="line"><span id="tag" class="tag"></span><small id="ident"></small></div>
+            <div class="line">
+              <button id="prev">← 이전</button><button id="next">다음 →</button>
+            </div>
+          </div>
+          <h1 id="title"></h1>
+          <p id="goal"></p>
+          <div class="controls">
+            <button id="play">재생</button>
+            <input
+              id="time"
+              type="range"
+              aria-label="발화 시작 이후 시각"
+              min="0"
+              value="0"
+              step="1"
+            />
+            <output id="readout" for="time"></output>
+          </div>
+          <div class="legend">
+            <i class="wait">대기</i><i class="input">입력·단서</i><i class="ok">정답</i
+            ><i class="bad">오류</i><i class="miss">미출력</i><span>┊ 음성 끝</span>
+          </div>
+          <div class="graph" id="graph"></div>
+          <div id="focus" aria-live="polite">
+            <div class="line">
+              <strong id="selected"></strong><small id="lead" class="data"></small>
+            </div>
+            <p id="output"></p>
+            <p id="transcript"></p>
+          </div>
+          <p class="note" id="note"></p>
+        </article>
+        <article id="empty" hidden>
+          <h2>검색 결과가 없습니다</h2>
+          <p class="note">다른 단어를 입력하거나 분류를 바꿔 보세요.</p>
+        </article>
+        <details open>
+          <summary>같은 음성으로 비교한 전체 성적</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>경로</th>
+                  <th>최종</th>
+                  <th>조기</th>
+                  <th>오답 초안 ↓</th>
+                  <th>오작동 ↓</th>
+                  <th>종료 p95 ↓</th>
+                  <th>RTF ↓</th>
+                </tr>
+              </thead>
+              <tbody id="summary"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            최종과 조기는 지원 요청 120건 기준입니다. 조기는 말이 끝나기 전부터 정답을 유지한
+            경우입니다. 오답 초안은 실행 가능한 오답이 한 번이라도 나온 요청입니다. 오작동은 범위 밖
+            요청 60건 중 기록 앱을 확정한 횟수입니다. RTF는 총 처리 시간을 음성 길이로 나눈
+            값입니다.
+          </p>
+        </details>
+        <details>
+          <summary>읽는 방법과 측정 범위</summary>
+          <p class="note">
+            각 행은 같은 합성 음성을 별도로 처리한 기록입니다. 재생을 누르거나 시간 막대를 움직이면
+            그 시점의 앱과 단서를 확인할 수 있습니다. 왼쪽 경로 이름을 누르면 아래 설명이 바뀝니다.
+            검색과 분류의 성공 여부는 첫 번째 직접 경로를 기준으로 합니다.
+          </p>
+          <p class="note">
+            선의 색은 해당 시각에 서버가 마지막으로 보낸 상태입니다. 빨간 표시에는 잘못된 단서도
+            포함됩니다. 실행 가능한 오답은 집계에서 따로 셉니다. 범위 밖 요청은 마지막에 기록 앱이
+            없으면 올바른 보류입니다. 실제 브라우저에서는 사용자가 이미 편집한 화면을 유지할 수
+            있습니다.
+          </p>
+          <p class="note">
+            마지막 유효 음성 샘플의 위치를 점선으로 표시합니다. 명시적 종료 신호는 80ms 패킷을 채운
+            뒤에 들어옵니다. 시간은 녹음 파일을 한 경로씩 CPU로 처리한 결과입니다. 모델을 불러오는
+            시간, 네트워크와 화면 그리기는 제외합니다. 이 파일은 저장된 기록만 사용하며 소리를
+            재생하거나 마이크에 접근하지 않습니다.
+          </p>
+        </details>
+      </div>
+    </main>
+    <script id="payload" type="application/json">
+      <!--PAYLOAD-->
+    </script>
+    <script>
+      const {
+        modes,
+        cases,
+        top: stats,
+      } = JSON.parse(document.getElementById('payload').textContent)
+      const names = {
+        staged: modes.includes('previous') ? '새 직접' : '단계별 직접',
+        previous: '이전 단계별 직접',
+        direct: '초기 직접',
+        text: '전사 → 설계기',
+        lexical: '전사 → 문자 모델',
+        joint: '직접 + 문자 모델',
+      }
+      const statusText = {
+        wait: '대기',
+        input: '단서',
+        alert: '단서 오류',
+        ok: '정답',
+        reject: '정상 보류',
+        bad: '오답',
+        miss: '미출력',
+      }
+      const $ = (id) => document.getElementById(id)
+      const el = (tag, txt = '', cls = '') => {
+        const n = document.createElement(tag)
+        n.className = cls
+        n.textContent = txt
+        return n
+      }
+      const fmt = (ms) => (ms / 1000).toFixed(2) + '초'
+      function title(v) {
+        if (!v) return '기록 앱 보류'
+        if (typeof v === 'string') return v
+        const [f, g, o, cmp, n] = Array.isArray(v)
+          ? v
+          : [v.field, v.team, v.op, ...(v.filter || [])]
+        const op = { sum: '합계', mean: '평균', high: '최댓값' }[o] || ''
+        return [g ? '팀별' : '', f, n ? n + (cmp === 'gt' ? ' 초과' : ' 이상') : '', op]
+          .filter(Boolean)
+          .join(' · ')
+      }
+      const option = {
+        all: () => true,
+        positive: (c) => c.target,
+        novel: (c) => c.novel,
+        early: (c) => c.tracks[0].early,
+        wrong: (c) => c.target && c.tracks[0].wrong,
+        miss: (c) => c.target && c.tracks[0].changes.at(-1)[1] === 'miss',
+        failed: (c) => c.target && c.tracks[0].changes.at(-1)[1] === 'bad',
+        outside: (c) => !c.target,
+        false: (c) => !c.target && !c.tracks[0].pass,
+      }
+      let active,
+        filtered,
+        idx = 0,
+        mode = 0,
+        raf = 0,
+        end = 0
+      function label(c) {
+        return c.novel
+          ? '학습에서 뺀 조합'
+          : { near: '유사 미지원', far: '다른 목적', positive: '학습한 조합' }[c.split]
+      }
+      function no(c) {
+        return String(Number(c.id.slice(-3)) + 1).padStart(3, '0')
+      }
+      function buttons() {
+        $('list')
+          .querySelectorAll('button')
+          .forEach((node, i) => {
+            if (idx === i) node.setAttribute('aria-current', 'true')
+            else node.removeAttribute('aria-current')
+          })
+        $('quick').selectedIndex = idx
+        $('prev').disabled = !idx
+        $('next').disabled = idx + 1 >= filtered.length
+      }
+      function pause() {
+        cancelAnimationFrame(raf)
+        raf = 0
+        $('play').textContent = '재생'
+      }
+      function filter() {
+        pause()
+        const query = $('query').value.trim().replace(/\s+/g, '')
+        filtered = cases.filter(
+          (c) =>
+            option[$('filter').value](c) && (no(c) + c.text.replace(/\s+/g, '')).includes(query)
+        )
+        $('list').replaceChildren()
+        $('quick').replaceChildren()
+        $('count').textContent = filtered.length + ' / ' + cases.length + '건'
+        $('empty').hidden = !!filtered.length
+        $('card').hidden = !filtered.length
+        $('quick').disabled = !filtered.length
+        filtered.forEach((c, i) => {
+          const b = el('button')
+          b.append(el('small', no(c) + '  ·  ' + label(c)), el('span', c.text))
+          b.title = c.text
+          b.onclick = () => show(i)
+          $('list').append(b)
+          $('quick').append(el('option', no(c) + '  ' + c.text))
+        })
+        if (filtered.length) show(0)
+      }
+      function show(i) {
+        pause()
+        idx = i
+        active = filtered[i]
+        const c = active
+        $('tag').textContent = label(c)
+        $('ident').textContent = no(c) + ' · ' + c.voice
+        $('title').textContent = c.text
+        $('goal').textContent = '기대 결과　' + title(c.target)
+        const g = $('graph')
+        g.replaceChildren()
+        end = Math.ceil(Math.max(...c.tracks.map((t) => t.changes.at(-1)[0])) + 120)
+        $('time').max = end
+        $('time').value = end
+        g.style.setProperty('--speech', (100 * c.duration) / end + '%')
+        c.tracks.forEach(({ changes }, j) => {
+          const row = el('div', '', 'metric')
+          const btn = el('button', names[modes[j]])
+          btn.onclick = () => {
+            mode = j
+            tick()
+          }
+          const track = el('div', '', 'track')
+          track.onclick = (e) => {
+            pause()
+            mode = j
+            const rect = track.getBoundingClientRect()
+            $('time').value = Math.round((end * (e.clientX - rect.left)) / rect.width)
+            tick()
+          }
+          changes.forEach(([t, status, v], k) => {
+            const span = el('div', '', 'span ' + status)
+            span.style.left = (100 * t) / end + '%'
+            span.style.width = (100 * ((changes[k + 1]?.[0] ?? end) - t)) / end + '%'
+            span.title = fmt(t) + ' · ' + statusText[status] + (v ? ' · ' + title(v) : '')
+            track.append(span)
+          })
+          row.append(btn, track, el('div', '', 'result'))
+          g.append(row)
+        })
+        const ticks = el('div', '', 'ticks')
+        ticks.append(el('span', '0초'), el('span', '음성 끝 ' + fmt(c.duration)))
+        g.append(ticks)
+        $('note').textContent =
+          '경로 이름을 눌러 시점별 결과를 비교하세요. 종료 신호는 ' +
+          fmt(c.stop) +
+          '에 들어왔습니다. 소리는 재생되지 않습니다.'
+        buttons()
+        tick()
+        const b = $('list').children[idx]
+        if (b)
+          $('list').scrollTop = Math.max(
+            0,
+            b.offsetTop - $('list').offsetTop - $('list').clientHeight / 2
+          )
+      }
+      function tick() {
+        const now = Number($('time').value)
+        $('readout').textContent = fmt(now) + ' / ' + fmt(end)
+        $('graph').style.setProperty('--progress', (100 * now) / end + '%')
+        active.tracks.forEach((track, i) => {
+          const row = $('graph').children[i]
+          row.firstElementChild.setAttribute('aria-pressed', String(i === mode))
+          const [ready, status, info, transcript, final] = track.changes.findLast(
+            (e) => e[0] <= now
+          ) || [0, 'wait', null, '', false]
+          const result = row.lastElementChild
+          result.className = 'result ' + status
+          result.textContent = status === 'ok' && !final ? '정답 초안' : statusText[status]
+          if (mode !== i) return
+          $('selected').textContent =
+            names[modes[i]] + '  ·  ' + (final ? '최종' : ready ? '중간' : '대기')
+          const lead = track.early ? '말끝 ' + Math.round(track.lead) + 'ms 전부터 정답  ·  ' : ''
+          $('lead').textContent = final
+            ? lead + '종료 후 ' + track.stop.toFixed(1) + 'ms'
+            : ready
+              ? fmt(ready) + '에 변경'
+              : ''
+          $('output').textContent = info
+            ? title(info)
+            : final
+              ? status === 'reject'
+                ? '범위 밖 요청으로 기록 앱 보류'
+                : '요청한 기록 앱을 만들지 못함'
+              : '아직 실행 가능한 앱이 없습니다.'
+          $('transcript').textContent = transcript ? '인식한 말　' + transcript : ''
+          $('transcript').hidden = !transcript
+        })
+      }
+      $('time').oninput = () => {
+        pause()
+        tick()
+      }
+      $('prev').onclick = () => show(idx - 1)
+      $('next').onclick = () => show(idx + 1)
+      $('filter').onchange = filter
+      $('query').oninput = filter
+      $('quick').onchange = () => show($('quick').selectedIndex)
+      $('play').onclick = () => {
+        if (raf) {
+          pause()
+          return
+        }
+        const initial = Number($('time').value)
+        const start = performance.now() - (initial >= end ? 0 : initial)
+        $('play').textContent = '멈춤'
+        const frame = (now) => {
+          $('time').value = Math.min(Math.round(now - start), end)
+          tick()
+          if (now - start < end) raf = requestAnimationFrame(frame)
+          else pause()
+        }
+        raf = requestAnimationFrame(frame)
+      }
+      stats.forEach((s, i) => {
+        const row = el('tr')
+        ;[
+          names[modes[i]],
+          s.pass + '/' + s.n,
+          s.early + '/' + s.n,
+          s.wrong + '/120',
+          s.falseApps + '/60',
+          s.p95.toFixed(1) + 'ms',
+          s.rtf.toFixed(4),
+        ].forEach((v) => row.append(el('td', v)))
+        $('summary').append(row)
+      })
+      filter()
+    </script>
+  </body>
+</html>

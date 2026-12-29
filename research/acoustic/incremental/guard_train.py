@@ -195,11 +195,11 @@ def evaluate(net, dev):
     return score(logits, dev.y[:, 0]), sequences
 
 
-def fit(args):
+def fit(args, *, dataset=None):
     torch.manual_seed(args.seed)
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
-    training, dev = get_rows("full")
+    training, dev = get_rows("full") if dataset is None else dataset
     train = Corpus(training, args)
     probe = Corpus(dev, args, train.stats)
     if args.context:

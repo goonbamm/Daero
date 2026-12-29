@@ -1,0 +1,40 @@
+{
+  "train": {
+    "n": 4976,
+    "supported": 3216,
+    "outside": 1760,
+    "meanChars": [
+      25.192,
+      20.07
+    ],
+    "uniquePlans": 96,
+    "untrainedPlans": 0,
+    "voices": {
+      "F1": 810,
+      "F2": 810,
+      "F3": 832,
+      "M1": 838,
+      "M2": 832,
+      "M3": 854
+    }
+  },
+  "development": {
+    "n": 144,
+    "supported": 96,
+    "outside": 48,
+    "meanChars": [
+      20.865,
+      17.688
+    ],
+    "uniquePlans": 96,
+    "untrainedPlans": 0,
+    "voices": {
+      "F4": 72,
+      "M4": 72
+    }
+  },
+  "model": "round3/simple/channels+support:round3/simple/gru",
+  "headParameters": 267312,
+  "trainDevPCMs": 5120,
+  "sharedTrainingPCMs": 2864
+}

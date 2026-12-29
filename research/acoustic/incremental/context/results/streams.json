@@ -1,0 +1,73 @@
+{
+  "verified": "round3/simple/channels+support:round3/simple/gru",
+  "comparisons": {
+    "round3/simple/pool": {
+      "updates": 1768,
+      "maxAbsLogitError": 7.152557373046875e-06
+    },
+    "round3/separated/pool": {
+      "updates": 1768,
+      "maxAbsLogitError": 6.67572021484375e-06
+    },
+    "round3/simple/channels": {
+      "updates": 1768,
+      "maxAbsLogitError": 7.62939453125e-06
+    },
+    "round3/absent/pool": {
+      "updates": 1768,
+      "maxAbsLogitError": 6.67572021484375e-06
+    },
+    "round3/simple/slots": {
+      "updates": 1768,
+      "maxAbsLogitError": 6.9141387939453125e-06
+    },
+    "round3/simple/gru": {
+      "updates": 1768,
+      "maxAbsLogitError": 7.62939453125e-06
+    },
+    "round3/simple/guard": {
+      "updates": 1768,
+      "maxAbsLogitError": 3.337860107421875e-06
+    }
+  },
+  "previous": {
+    "n": 96,
+    "final": 14,
+    "beforeFlush": 11,
+    "clean": 10,
+    "wrong": 2,
+    "declined": 81,
+    "outside": 48,
+    "false": 1,
+    "outsideDraft": 3,
+    "slots": [
+      49,
+      93,
+      90,
+      45,
+      72
+    ],
+    "early40": 10,
+    "clean40": 9
+  },
+  "previousShifted": {
+    "n": 96,
+    "final": 10,
+    "beforeFlush": 7,
+    "clean": 7,
+    "wrong": 2,
+    "declined": 85,
+    "outside": 48,
+    "false": 1,
+    "outsideDraft": 2,
+    "slots": [
+      51,
+      93,
+      89,
+      48,
+      73
+    ],
+    "early40": 6,
+    "clean40": 6
+  }
+}

@@ -46,7 +46,7 @@ def file_hash(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def run(args):
+def run(args, *, routes=ROUTES, factory=Comparison, artifacts=None, exclude=()):
     rows = read(args.manifest)
     validate(rows)
     rng = random.Random(15364)
@@ -72,11 +72,14 @@ def run(args):
                 args.zipformer / "tokens.txt",
             ]
         },
-        "routes": ROUTES,
+        "routes": routes,
         "order": 15364,
         "seed": cfg["seed"],
     }
-    seen = set(json.loads((args.head / "hashes.json").read_text()))
+    if artifacts:
+        assert not set(artifacts).intersection(metadata["artifacts"])
+        metadata["artifacts"].update(artifacts)
+    seen = set(json.loads((args.head / "hashes.json").read_text())).union(exclude)
     args.out.mkdir(parents=True, exist_ok=True)
     outpath = args.out / "runs.jsonl"
     prev = read(outpath) if outpath.exists() and args.resume else []
@@ -87,12 +90,12 @@ def run(args):
     elif outpath.exists():
         raise FileExistsError("Choose a fresh output directory")
     config.write_text(json.dumps(metadata, indent=2) + "\n")
-    paths = Comparison(args.zipformer, args.head)
+    paths = factory(args.zipformer, args.head)
     try:
         warm = list(blocks(load(args.wav / "example.wav")))
-        for mode in ROUTES:
+        for mode in routes:
             trace(paths, mode, warm)
-        cycle = list(ROUTES)
+        cycle = list(routes)
         with outpath.open("a" if prev else "x", encoding="utf8") as dst:
             for i, row in enumerate(rows):
                 # Rotate within shuffled blocks. Each path runs once per

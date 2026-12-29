@@ -79,25 +79,30 @@ def regression(sample, policy):
     return decision.accept(series[-1], True) == goal
 
 
-def tune(rows, seq, limits, sample=None, stress=None):
+def tune(rows, seq, limits, sample=None, stress=None, *, extended=False):
     # No per-command policy or ASR phrase list. Consider the weakest evidence
     # in a finished plan as well as the explicit support decision.
     snapshot = []
-    for end, minimum in [(v, 0.33) for v in (0.20, 0.50, 0.80, 0.95, 0.995)] + [
+    ends = [(v, 0.33) for v in (0.20, 0.50, 0.80, 0.95, 0.995)] + [
         (0.5, 0.80),
         (0.5, 0.93),
         (0.5, 0.98),
         (0.95, 0.90),
         (0.95, 0.98),
-    ]:
-        for draft, threshold, dwell in [
-            (0.35, 0.60, 1),
-            (0.60, 0.72, 1),
-            (0.82, 0.80, 1),
-            (0.93, 0.90, 1),
-            (0.55, 0.67, 2),
-            (0.80, 0.80, 2),
-        ]:
+    ]
+    drafts = [
+        (0.35, 0.60, 1),
+        (0.60, 0.72, 1),
+        (0.82, 0.80, 1),
+        (0.93, 0.90, 1),
+        (0.55, 0.67, 2),
+        (0.80, 0.80, 2),
+    ]
+    if extended:
+        ends.append((0.90, 0.33))
+        drafts.append((0.15, 0.55, 1))
+    for end, minimum in ends:
+        for draft, threshold, dwell in drafts:
             for neutral in (0.0, 0.96, 0.997, 0.99995):
                 for keep in [False, True] if end > 0.50 else [False]:
                     policy = Policy(
@@ -128,14 +133,14 @@ def load(rows, folder):
         return [f[r["id"]] for r in rows]
 
 
-def compare(rows, limits, label, logits, sample=None):
+def compare(rows, limits, label, logits, sample=None, *, extended=False):
     seq = [estimates(x) for x in logits]
     n = len(rows)
     assert len(seq) == len(limits) and len(seq) in (n, 2 * n)
     stress = (seq[n:], limits[n:]) if len(seq) > n else None
     seq, limits = seq[:n], limits[:n]
     fixed = table(rows, seq, limits, Policy())
-    selected = tune(rows, seq, limits, sample, stress)
+    selected = tune(rows, seq, limits, sample, stress, extended=extended)
     m = selected["metrics"]
     print(
         label,

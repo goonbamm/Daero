@@ -16,10 +16,10 @@ from targets import WIDTHS, encode, supervision
 from torch.nn import functional as F
 
 
-def train_text(args):
+def train_text(args, *, dataset=None):
     torch.set_num_threads(1)
     torch.manual_seed(443)
-    training, dev = get_rows("full")
+    training, dev = get_rows("full") if dataset is None else dataset
     audio = {r["id"]: r for r in read(args.input)}
     cnt = Counter()
     cases = []
