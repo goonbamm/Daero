@@ -12,6 +12,7 @@ const blockBytes = 2560
 const limit = 14000
 const seconds = (ms) => (ms / 1000).toFixed(2) + '초'
 const local = location.hostname === '127.0.0.1' && location.protocol === 'http:'
+const checkup = local && location.pathname === '/check' ? await import('./check.js') : null
 const hasAudio = local && typeof AudioContext !== 'undefined'
 const hasMic = hasAudio && !!navigator.mediaDevices?.getUserMedia && !!window.AudioWorkletNode
 const firstTitle = $('empty-title').textContent
@@ -64,6 +65,7 @@ function controls(state) {
   $('reset').hidden = busy || $('metrics').hidden
   $('status').textContent = state
   $('status').classList.toggle('live', !!active?.listening)
+  checkup?.controls(busy)
 }
 
 function draw(block) {
@@ -312,6 +314,7 @@ function receive(run, packet) {
   }
   proposal(run, packet)
   if (!packet.final) return
+  checkup?.score(packet)
   if (!packet.source && !shown) {
     $('empty-title').textContent = '앱을 확정할 수 없어요'
     $('empty-copy').textContent = '기록할 항목과 원하는 계산을 함께 말해 보세요.'
@@ -376,10 +379,9 @@ async function microphone(run) {
   await run.ctx.audioWorklet.addModule('/pcm.js')
   if (active !== run) return
   const inputOptions = { channelCount: 1 }
-  // The optional local calibration profile asks for the same signal as our
-  // synthetic fixtures. Browsers can ignore this preference. The normal
-  // microphone profile is unchanged.
-  if (run.mode === 'staged' && new URLSearchParams(location.search).get('denoise') === 'off')
+  // A comparison must request the same capture settings after a route
+  // change. Browsers may ignore this opt-in. Defaults are unchanged.
+  if (new URLSearchParams(location.search).get('denoise') === 'off')
     inputOptions.noiseSuppression = { ideal: false }
   const audio = await navigator.mediaDevices.getUserMedia({ audio: inputOptions })
   if (active !== run) {
@@ -412,7 +414,8 @@ async function microphone(run) {
 }
 
 function connect(run) {
-  const socket = (run.socket = new WebSocket('ws://' + location.host + '/stream?mode=' + run.mode))
+  const route = checkup ? 'paired' : run.mode
+  const socket = (run.socket = new WebSocket('ws://' + location.host + '/stream?mode=' + route))
   socket.onclose = socket.onerror = () => cancel(run, '서버 연결을 확인하고 다시 시작해 주세요.')
   socket.onmessage = (event) => {
     if (active !== run) return
@@ -447,6 +450,7 @@ function clearReadings() {
   modeChanged()
 }
 async function begin(sample) {
+  if (checkup && (sample || checkup.complete())) return
   if (active || !canDiscard()) return
   if (!(sample ? hasExample : hasMic)) return
   const run = (active = {
@@ -521,7 +525,7 @@ window.addEventListener('pagehide', () => {
 window.addEventListener('keydown', (event) => {
   if (active && event.key === 'Escape' && !event.isComposing && !shown?.composing) cancel(active)
 })
-if (new URLSearchParams(location.search).get('mode') === 'staged')
+if (checkup || new URLSearchParams(location.search).get('mode') === 'staged')
   document.querySelector('input[value=staged]').checked = true
 $('endpoint-option').hidden = !hasMic
 $('endpoint').checked = hasMic && new URLSearchParams(location.search).get('end') === 'auto'
@@ -539,7 +543,7 @@ if (!hasMic)
   $('tip').textContent = local
     ? '이 브라우저에서는 실시간 마이크 입력을 사용할 수 없습니다.'
     : '로컬 서버의 127.0.0.1 주소로 열어 주세요.'
-if (hasAudio) {
+if (hasAudio && !checkup) {
   hasExample = await fetch('/example.wav', { method: 'HEAD' }).then(
     (response) => response.ok,
     () => false
@@ -553,3 +557,4 @@ if (!hasExample) {
   if (!active && !shown) $('empty-copy').textContent = firstCopy
   $('example').textContent = '예시 없음'
 }
+checkup?.prepare()

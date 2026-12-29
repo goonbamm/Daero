@@ -43,12 +43,17 @@ ASSETS = (
 )
 
 
-def files(example):
+def files(example, *, checkup=False):
     paths = {"/": HERE / "web/index.html"}
     for name in ("app.js", "stage.js", "style.css", "pcm.js", "endpoint.js"):
         paths["/" + name] = HERE / "web" / name
     for name in ASSETS:
         paths["/public/" + name] = PUBLIC / name
+    if checkup:
+        paths["/check"] = paths["/"]
+        paths["/check.js"] = HERE / "selfcheck/check.js"
+        paths["/check.css"] = HERE / "selfcheck/check.css"
+        paths["/grade.mjs"] = HERE / "grade.mjs"
     if example is not None:
         with wave.open(str(example), "rb") as wav:
             if (
@@ -80,22 +85,33 @@ async def local(request, handler):
 
 
 def create_app(
-    model_dir, example=None, *, idle=10, head=None, agreement=False, scope=False
+    model_dir,
+    example=None,
+    *,
+    idle=10,
+    head=None,
+    agreement=False,
+    scope=False,
+    checkup=False,
 ):
-    if sum(map(bool, (head, agreement, scope))) > 1:
+    if sum(map(bool, (head, agreement, scope, checkup))) > 1:
         raise ValueError("Select one staged model")
     app = web.Application(middlewares=[local], client_max_size=4096)
-    paths = files(example)
-    engine = run = active = staged = None
+    paths = files(example, checkup=checkup)
+    engine = run = active = staged = paired = None
 
     async def resources(app):
-        nonlocal engine, run, staged
+        nonlocal engine, run, staged, paired
         with ThreadPoolExecutor(max_workers=1) as worker:
             run = partial(asyncio.get_running_loop().run_in_executor, worker)
-            if scope:
+            if scope or checkup:
                 from scope.scope_model import Scope
 
                 staged = await run(Scope)
+                if checkup:
+                    from selfcheck.paired import Paired
+
+                    paired = await run(Paired, staged)
             elif agreement:
                 from agreement.consensus import Consensus
 
@@ -131,7 +147,8 @@ def create_app(
         if "Origin" not in request.headers:
             raise web.HTTPForbidden()
         mode = request.query.get("mode")
-        if len(request.query) != 1 or mode not in ("staged", "direct", "text"):
+        allowed = ("staged", "direct", "text") + (("paired",) if checkup else ())
+        if len(request.query) != 1 or mode not in allowed:
             raise web.HTTPBadRequest()
         if active is not None:
             raise web.HTTPConflict()
@@ -144,11 +161,12 @@ def create_app(
         active = ws
         try:
             await ws.prepare(request)
-            turn = (
-                await run(staged.start, engine)
-                if mode == "staged"
-                else await run(engine.start, mode)
-            )
+            if mode == "paired":
+                turn = await run(paired.start, engine)
+            elif mode == "staged":
+                turn = await run(staged.start, engine)
+            else:
+                turn = await run(engine.start, mode)
             await ws.send_json({"ready": True})
             count = 0
             while not ws.closed:
@@ -181,9 +199,14 @@ def create_app(
             # Keep input, planner output and internal paths out of error responses.
             code = WSCloseCode.INTERNAL_ERROR
         finally:
-            active = None
-            if ws.prepared:
-                await ws.close(code=code)
+            try:
+                if mode == "paired" and run is not None:
+                    # Clear the in-memory text planner even after cancellation.
+                    await run(partial(engine.call, mode="begin"))
+            finally:
+                active = None
+                if ws.prepared:
+                    await ws.close(code=code)
         return ws
 
     app.cleanup_ctx.append(resources)
@@ -213,6 +236,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Check extra acoustic constraints before executing",
     )
+    profiles.add_argument(
+        "--checkup",
+        action="store_true",
+        help="Enable the local three-way speech check at /check",
+    )
     args = parser.parse_args()
     web.run_app(
         create_app(
@@ -221,6 +249,7 @@ if __name__ == "__main__":
             head=args.head,
             agreement=args.agreement,
             scope=args.scope,
+            checkup=args.checkup,
         ),
         host=HOST,
         port=args.port,
