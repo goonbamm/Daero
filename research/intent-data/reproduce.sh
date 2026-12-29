@@ -42,6 +42,8 @@ node "$base/routing/drafts.mjs" "$out" >/dev/null
 check_file "$out/routing/draft-report.json" draft-report.json
 "$PYTHON" "$base/routing/folds.py" "$out" > /dev/null
 check_file "$out/conservative/manifest.json" conservative.json
+"$PYTHON" "$base/routing/fold_coverage.py" "$out" >/dev/null
+check_file "$out/routing/coverage-report.json" coverage-report.json
 cp "$base/routing/load_data.py" "$out/conservative/"
 for split in 0 1 2 3 4; do
   "$PYTHON" "$out/conservative/load_data.py" --holdout "$split" >/dev/null

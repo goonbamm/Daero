@@ -351,3 +351,37 @@ test(
     }
   }
 )
+test(
+  'held-out programs distinguish unseen operations from unseen connections',
+  { skip: !root },
+  () => {
+    const groups = jsonl(join(root, 'conservative'), 'groups.jsonl')
+    const folds = new Map(groups.map(({ root, fold }) => [root, fold]))
+    for (const x of groups) assert.equal(x.fold, folds.get(x.root))
+    const profiles = jsonl(join(root, 'train'), 'profiles.jsonl').filter((p) => folds.has(p.root))
+    const coverage = jsonl(join(root, 'routing'), 'coverage.jsonl')
+    const summary = JSON.parse(read(join(root, 'routing'), 'coverage-report.json'))
+    assert.equal(coverage.length, 160)
+    assert.equal(new Set(coverage.map((r) => r.root + '-' + r.side)).size, 160)
+    assert.equal(sha(read(join(root, 'routing'), 'coverage.jsonl')), summary.sha256)
+    for (const r of coverage) {
+      const expected = profiles.find((p) => p.root === r.root && p.side === r.side)
+      assert.equal(r.fold, folds.get(r.root))
+      const other = profiles.filter((p) => folds.get(p.root) !== r.fold)
+      assert(other.every((p) => p.core !== expected.core))
+      const absent = (key) => expected[key].filter((k) => !other.some((p) => p[key].includes(k)))
+      assert.deepEqual(absent('operations'), r.operationsOutsideFit)
+      assert.deepEqual(absent('edges'), r.linksOutsideFit)
+      assert.equal(
+        r.group,
+        expected.ambiguous
+          ? 'unresolved'
+          : absent('operations').length
+            ? 'newOperation'
+            : absent('edges').length
+              ? 'newConnection'
+              : 'knownParts'
+      )
+    }
+  }
+)

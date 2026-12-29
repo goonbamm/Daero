@@ -1,0 +1,110 @@
+{
+  "reference": "other four folds in conservative only",
+  "categories": {
+    "knownParts": 58,
+    "newConnection": 55,
+    "newOperation": 23,
+    "unresolved": 24
+  },
+  "limitRowsWithoutExactTag": 72,
+  "lengths": {
+    "build": {
+      "n": 480,
+      "medianCharacters": 92.5
+    },
+    "ask": {
+      "n": 80,
+      "medianCharacters": 99.0
+    },
+    "limit": {
+      "n": 80,
+      "medianCharacters": 106.0
+    }
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "roots": 16,
+      "programs": 32,
+      "categories": {
+        "knownParts": 9,
+        "newConnection": 10,
+        "newOperation": 8,
+        "unresolved": 5
+      },
+      "operationsOutsideFit": [
+        "filled",
+        "low",
+        "missing",
+        "shift"
+      ],
+      "limitRowsWithoutExactTag": 14
+    },
+    {
+      "fold": 1,
+      "roots": 16,
+      "programs": 32,
+      "categories": {
+        "knownParts": 11,
+        "newConnection": 10,
+        "newOperation": 3,
+        "unresolved": 8
+      },
+      "operationsOutsideFit": [
+        "abs"
+      ],
+      "limitRowsWithoutExactTag": 15
+    },
+    {
+      "fold": 2,
+      "roots": 16,
+      "programs": 32,
+      "categories": {
+        "knownParts": 8,
+        "newConnection": 14,
+        "newOperation": 5,
+        "unresolved": 5
+      },
+      "operationsOutsideFit": [
+        "case",
+        "joinSum"
+      ],
+      "limitRowsWithoutExactTag": 14
+    },
+    {
+      "fold": 3,
+      "roots": 16,
+      "programs": 32,
+      "categories": {
+        "knownParts": 16,
+        "newConnection": 10,
+        "newOperation": 5,
+        "unresolved": 1
+      },
+      "operationsOutsideFit": [
+        "gHigh",
+        "high",
+        "mean",
+        "rank"
+      ],
+      "limitRowsWithoutExactTag": 14
+    },
+    {
+      "fold": 4,
+      "roots": 16,
+      "programs": 32,
+      "categories": {
+        "knownParts": 14,
+        "newConnection": 11,
+        "newOperation": 2,
+        "unresolved": 5
+      },
+      "operationsOutsideFit": [
+        "align",
+        "clock"
+      ],
+      "limitRowsWithoutExactTag": 15
+    }
+  ],
+  "sha256": "8e865249e26b161a5294b8cdefb1e95610b117d704daca251597a18d079d145d"
+}
