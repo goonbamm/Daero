@@ -1,0 +1,189 @@
+{
+  "developmentOnly": true,
+  "rule": {
+    "pass": 6,
+    "wrong": 1,
+    "abstain": 9,
+    "rows": [
+      {
+        "id": "R03",
+        "pass": true,
+        "checks": 6,
+        "undos": 18
+      },
+      {
+        "id": "R04",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "R10",
+        "pass": true,
+        "checks": 5,
+        "undos": 10
+      },
+      {
+        "id": "R12",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "S02",
+        "pass": true,
+        "checks": 4,
+        "undos": 13
+      },
+      {
+        "id": "S05",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "S06",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "S13",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "R02",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "R09",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "R11",
+        "pass": true,
+        "checks": 5,
+        "undos": 13
+      },
+      {
+        "id": "R15",
+        "pass": true,
+        "checks": 4,
+        "undos": 15
+      },
+      {
+        "id": "S04",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "S08",
+        "pass": false,
+        "reason": "field 조회일"
+      },
+      {
+        "id": "S11",
+        "pass": true,
+        "checks": 4,
+        "undos": 18
+      },
+      {
+        "id": "S14",
+        "pass": false,
+        "reason": "abstain"
+      }
+    ]
+  },
+  "cp": {
+    "pass": 6,
+    "wrong": 1,
+    "abstain": 9,
+    "rows": [
+      {
+        "id": "R03",
+        "pass": true,
+        "checks": 6,
+        "undos": 18
+      },
+      {
+        "id": "R04",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "R10",
+        "pass": true,
+        "checks": 5,
+        "undos": 10
+      },
+      {
+        "id": "R12",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "S02",
+        "pass": true,
+        "checks": 4,
+        "undos": 13
+      },
+      {
+        "id": "S05",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "S06",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "S13",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "R02",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "R09",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "R11",
+        "pass": true,
+        "checks": 5,
+        "undos": 13
+      },
+      {
+        "id": "R15",
+        "pass": true,
+        "checks": 4,
+        "undos": 15
+      },
+      {
+        "id": "S04",
+        "pass": false,
+        "reason": "abstain"
+      },
+      {
+        "id": "S08",
+        "pass": false,
+        "reason": "field 조회일"
+      },
+      {
+        "id": "S11",
+        "pass": true,
+        "checks": 4,
+        "undos": 18
+      },
+      {
+        "id": "S14",
+        "pass": false,
+        "reason": "abstain"
+      }
+    ]
+  }
+}

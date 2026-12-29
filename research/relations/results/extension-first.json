@@ -1,0 +1,2880 @@
+{
+  "recall": 61,
+  "outside": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "gates": {
+    "coverage": true,
+    "median": true,
+    "wins": true,
+    "harms": false,
+    "selected": true
+  },
+  "eligible": false,
+  "summary": {
+    "rule": {
+      "pass": 58,
+      "wrong": 6,
+      "abstain": 0,
+      "pairs": 27,
+      "changed": [],
+      "added": [],
+      "lost": []
+    },
+    "suffix": {
+      "pass": 61,
+      "wrong": 3,
+      "abstain": 0,
+      "pairs": 30,
+      "changed": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "added": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "lost": []
+    },
+    "cp403": {
+      "pass": 61,
+      "wrong": 3,
+      "abstain": 0,
+      "pairs": 30,
+      "changed": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "added": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "lost": []
+    },
+    "linear403": {
+      "pass": 57,
+      "wrong": 7,
+      "abstain": 0,
+      "pairs": 27,
+      "changed": [
+        "scope-1-a",
+        "scope-1-b",
+        "order-1-b",
+        "write-4-a",
+        "write-4-b",
+        "scope-3-a",
+        "scope-3-b"
+      ],
+      "added": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "lost": [
+        "scope-1-a",
+        "write-4-a",
+        "write-4-b",
+        "scope-3-a"
+      ]
+    },
+    "cp404": {
+      "pass": 61,
+      "wrong": 3,
+      "abstain": 0,
+      "pairs": 30,
+      "changed": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "added": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "lost": []
+    },
+    "suffixCP": {
+      "pass": 61,
+      "wrong": 3,
+      "abstain": 0,
+      "pairs": 30,
+      "changed": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "added": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "lost": []
+    },
+    "linear404": {
+      "pass": 57,
+      "wrong": 7,
+      "abstain": 0,
+      "pairs": 27,
+      "changed": [
+        "scope-1-a",
+        "scope-1-b",
+        "order-1-b",
+        "write-4-a",
+        "write-4-b",
+        "scope-3-a",
+        "scope-3-b"
+      ],
+      "added": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "lost": [
+        "scope-1-a",
+        "write-4-a",
+        "write-4-b",
+        "scope-3-a"
+      ]
+    },
+    "cp405": {
+      "pass": 57,
+      "wrong": 7,
+      "abstain": 0,
+      "pairs": 27,
+      "changed": [
+        "scope-1-a",
+        "scope-1-b",
+        "order-1-b",
+        "write-4-a",
+        "write-4-b",
+        "scope-3-a",
+        "scope-3-b"
+      ],
+      "added": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "lost": [
+        "scope-1-a",
+        "write-4-a",
+        "write-4-b",
+        "scope-3-a"
+      ]
+    },
+    "linear405": {
+      "pass": 57,
+      "wrong": 7,
+      "abstain": 0,
+      "pairs": 27,
+      "changed": [
+        "scope-1-a",
+        "scope-1-b",
+        "order-1-b",
+        "write-4-a",
+        "write-4-b",
+        "scope-3-a",
+        "scope-3-b"
+      ],
+      "added": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "lost": [
+        "scope-1-a",
+        "write-4-a",
+        "write-4-b",
+        "scope-3-a"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "write-1-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "write-1-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "scope-1-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 2,
+        "pass": false,
+        "reason": "scalar"
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 2,
+        "pass": false,
+        "reason": "scalar"
+      },
+      "cp405": {
+        "rank": 2,
+        "pass": false,
+        "reason": "scalar"
+      },
+      "linear405": {
+        "rank": 2,
+        "pass": false,
+        "reason": "scalar"
+      }
+    },
+    {
+      "id": "scope-1-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": false,
+        "reason": "expected one table"
+      },
+      "suffix": {
+        "rank": 2,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 2,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 2,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 2,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 2,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 2,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 2,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 2,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-1-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-1-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-1-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-1-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-1-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-1-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": false,
+        "reason": "expected one table"
+      },
+      "suffix": {
+        "rank": 3,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 3,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 3,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 3,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 3,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 3,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 3,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 3,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-1-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-1-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "due-1-a",
+      "n": 2,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "due-1-b",
+      "n": 2,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-1-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-1-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "write-2-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "write-2-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "write-3-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "write-3-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "write-4-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 4,
+        "pass": false,
+        "reason": "scalar"
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 4,
+        "pass": false,
+        "reason": "scalar"
+      },
+      "cp405": {
+        "rank": 4,
+        "pass": false,
+        "reason": "scalar"
+      },
+      "linear405": {
+        "rank": 4,
+        "pass": false,
+        "reason": "scalar"
+      }
+    },
+    {
+      "id": "write-4-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 2,
+        "pass": false,
+        "reason": "scalar"
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 2,
+        "pass": false,
+        "reason": "scalar"
+      },
+      "cp405": {
+        "rank": 2,
+        "pass": false,
+        "reason": "scalar"
+      },
+      "linear405": {
+        "rank": 2,
+        "pass": false,
+        "reason": "scalar"
+      }
+    },
+    {
+      "id": "scope-2-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "scope-2-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "scope-3-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 2,
+        "pass": false,
+        "reason": "scalar"
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 2,
+        "pass": false,
+        "reason": "scalar"
+      },
+      "cp405": {
+        "rank": 2,
+        "pass": false,
+        "reason": "scalar"
+      },
+      "linear405": {
+        "rank": 2,
+        "pass": false,
+        "reason": "scalar"
+      }
+    },
+    {
+      "id": "scope-3-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": false,
+        "reason": "expected one table"
+      },
+      "suffix": {
+        "rank": 2,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 2,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 2,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 2,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 2,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 2,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 2,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 2,
+        "pass": true
+      }
+    },
+    {
+      "id": "scope-4-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "scope-4-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-2-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-2-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-3-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-3-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-4-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-4-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-2-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-2-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-3-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-3-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-4-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-4-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-2-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-2-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-3-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-3-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-4-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-4-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-2-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-2-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-3-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-3-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-4-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-4-b",
+      "n": 4,
+      "hit": false,
+      "rule": {
+        "rank": 1,
+        "pass": false,
+        "reason": "disabled"
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false,
+        "reason": "disabled"
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": false,
+        "reason": "disabled"
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": false,
+        "reason": "disabled"
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": false,
+        "reason": "disabled"
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false,
+        "reason": "disabled"
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": false,
+        "reason": "disabled"
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": false,
+        "reason": "disabled"
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": false,
+        "reason": "disabled"
+      }
+    },
+    {
+      "id": "due-2-a",
+      "n": 2,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "due-2-b",
+      "n": 2,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "due-3-a",
+      "n": 2,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "due-3-b",
+      "n": 2,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "due-4-a",
+      "n": 2,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "due-4-b",
+      "n": 2,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-2-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-2-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-3-a",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-3-b",
+      "n": 4,
+      "hit": true,
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": true
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-4-a",
+      "n": 4,
+      "hit": false,
+      "rule": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      }
+    },
+    {
+      "id": "rank-4-b",
+      "n": 4,
+      "hit": false,
+      "rule": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "cp403": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "linear403": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "cp404": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "linear404": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "cp405": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      },
+      "linear405": {
+        "rank": 1,
+        "pass": false,
+        "reason": "ambiguous key"
+      }
+    }
+  ]
+}

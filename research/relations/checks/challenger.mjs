@@ -7,7 +7,7 @@ import { loadSelector } from '../score.js'
 import { preferKey } from '../suffix.js'
 import model from '../model/selector.json' with { type: 'json' }
 import { createPlanner } from '../planner.js'
-const infer = createPlanner()
+const infer = createPlanner({ parse: typed.parse })
 const scorer = loadSelector(model)
 const data = questions([...read('first'), ...read('more')]).map((q) =>
   capture({ ...q, minimal: true }, typed)
