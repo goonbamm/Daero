@@ -1,0 +1,1142 @@
+[
+  {
+    "token": "9524e39b047f76",
+    "verdict": "reject",
+    "reason": "이름별 결제 합계만 내며 지출별 참여자를 지정하거나 순송금액을 구할 수 없다."
+  },
+  {
+    "token": "d187e5caf2ebae",
+    "verdict": "reject",
+    "reason": "기록을 누를 때마다 1씩 늘어날 뿐 결제자나 지출액을 입력할 수 없다."
+  },
+  {
+    "token": "580ce859b903e7",
+    "verdict": "reject",
+    "reason": "단가와 합계만 다루며 사진에서 송장을 가리거나 사본을 저장할 수 없다."
+  },
+  {
+    "token": "67185802b5c0ed",
+    "verdict": "reject",
+    "reason": "명단의 첫 사람을 뒤로 보내는 기능뿐이며 두 날짜 간격으로 휴무를 판별하지 않는다."
+  },
+  {
+    "token": "3239d1159f464b",
+    "verdict": "reject",
+    "reason": "이름과 분류별 최대 거리를 구할 뿐 마이크 입력과 녹음 재생이 없다."
+  },
+  {
+    "token": "b9c44d9f8f340b",
+    "verdict": "reject",
+    "reason": "두 문자 필드를 저장하고 검색할 수 있지만 실제 답변을 녹음하거나 다시 들을 수 없다."
+  },
+  {
+    "token": "75d0e330f40ccd",
+    "verdict": "reject",
+    "reason": "날짜별 글 기록만 가능해 비와 장작 소리를 틀 수 없다."
+  },
+  {
+    "token": "dfe093d518e57e",
+    "verdict": "reject",
+    "reason": "금액의 최솟값만 표시하고 두 환경음을 재생하는 기능이 없다."
+  },
+  {
+    "token": "ef94156e485763",
+    "verdict": "reject",
+    "reason": "수량을 기준으로 걸러 표에 보여 줄 뿐 음원 재생이나 음량 조절이 없다."
+  },
+  {
+    "token": "95b5afadc469bc",
+    "verdict": "reject",
+    "reason": "금액 가산과 분류별 집계만 제공해 9칸에 번갈아 두거나 승패를 정할 수 없다."
+  },
+  {
+    "token": "31b94a811e266e",
+    "verdict": "reject",
+    "reason": "보유량과 하한의 몫을 계산할 뿐 서울 날짜와 시각을 뉴욕 시각으로 변환하지 않는다."
+  },
+  {
+    "token": "57b2908e6c60eb",
+    "verdict": "reject",
+    "reason": "일정을 입력 시각 순으로 정리하지만 뉴욕 요일이나 서머타임을 계산하지 않는다."
+  },
+  {
+    "token": "ab12560e3ee5c7",
+    "verdict": "reject",
+    "reason": "온도 기록 건수만 표시해 서울 시각 입력과 현지 시각 변환이 없다."
+  },
+  {
+    "token": "34b990b2849f33",
+    "verdict": "reject",
+    "reason": "횟수 기록과 수정만 가능하며 운동과 휴식을 자동으로 전환하지 않는다."
+  },
+  {
+    "token": "d40ec4fa4824f2",
+    "verdict": "reject",
+    "reason": "마지막 휴식을 뺀 총시간은 계산하지만 실제 타이머와 소리 안내가 없다."
+  },
+  {
+    "token": "e881aef947b95c",
+    "verdict": "reject",
+    "reason": "금액 기록 건수만 세며 세트별 시간 설정이나 종료 신호가 없다."
+  },
+  {
+    "token": "047b185aec5ee5",
+    "verdict": "reject",
+    "reason": "이름별 시간을 합산할 뿐 두 PDF를 불러오거나 합치지 못한다."
+  },
+  {
+    "token": "c2b0587adaa9f2",
+    "verdict": "reject",
+    "reason": "마감일별 일정 관리만 되며 표지를 제외한 PDF를 만들 수 없다."
+  },
+  {
+    "token": "5388693b637c3b",
+    "verdict": "reject",
+    "reason": "이름별 선택과 중간 득표가 즉시 노출되며 최저 득표 항목을 뽑는다."
+  },
+  {
+    "token": "5e58f2f4b0fbe7",
+    "verdict": "reject",
+    "reason": "최다 득표 동점은 찾지만 매 표마다 수정 목록에 선택이 보이고 중간 선두가 공개된다."
+  },
+  {
+    "token": "c6ad5ef24cbf94",
+    "verdict": "reject",
+    "reason": "투표 내역과 집계를 줄곧 보여 주며 최다 득표 대신 최저 항목을 고른다."
+  },
+  {
+    "token": "e9cad5298a4035",
+    "verdict": "reject",
+    "reason": "이름별 한 표를 저장해도 삭제 목록과 득표 표에서 이전 선택을 볼 수 있다."
+  },
+  {
+    "token": "f63dda23708bd8",
+    "verdict": "reject",
+    "reason": "입력창은 초기화하지만 이름과 선택이 완료 목록에 남고 공동 1위를 집계하지 않는다."
+  },
+  {
+    "token": "2fd64b2a153ed8",
+    "verdict": "reject",
+    "reason": "기록 합계로 단수는 알 수 있어도 6단마다 언제 색을 바꿀지 알려 주지 않는다."
+  },
+  {
+    "token": "734a749b9f3198",
+    "verdict": "reject",
+    "reason": "날짜와 내용을 정렬해 보여 줄 뿐 단수 증감과 다음 교체 시점을 계산하지 않는다."
+  },
+  {
+    "token": "2679f5b4175ecf",
+    "verdict": "reject",
+    "reason": "입력한 두 값과 일치하는 건수를 셀 뿐 금지 조합을 피할 짝을 만들지 않는다."
+  },
+  {
+    "token": "b90830237db538",
+    "verdict": "reject",
+    "reason": "기준 미만 금액 중 최댓값을 찾으며 명단을 두 명씩 짝짓는 기능이 없다."
+  },
+  {
+    "token": "14964ad8c44639",
+    "verdict": "reject",
+    "reason": "재료 무게의 평균만 구하고 목표 개수에 따라 각 재료를 환산하지 않는다."
+  },
+  {
+    "token": "4ee2568f36fcc6",
+    "verdict": "reject",
+    "reason": "무게 입력 건수만 세고 8개분에서 다른 수량으로 바꾸는 계산이 없다."
+  },
+  {
+    "token": "63d2e79c3c8181",
+    "verdict": "reject",
+    "reason": "입력한 무게를 전부 더할 뿐 재료별로 목표 개수에 맞춰 조정하지 않는다."
+  },
+  {
+    "token": "76e7e54d83d169",
+    "verdict": "reject",
+    "reason": "그룹별로 두 수치의 합계를 따로 구하며 기존 배합에 목표 수량의 비율을 적용하지 않는다."
+  },
+  {
+    "token": "b12351e1803fb5",
+    "verdict": "reject",
+    "reason": "수량을 기록해 건수를 셀 뿐 재료 무게를 목표 개수에 맞춰 계산하지 않는다."
+  },
+  {
+    "token": "b2685195ea16ab",
+    "verdict": "reject",
+    "reason": "저장한 무게 중 최댓값만 구하며 수량에 따른 각 재료의 필요량이 없다."
+  },
+  {
+    "token": "d54687f5f198dd",
+    "verdict": "reject",
+    "reason": "사용자가 수량을 직접 넣어야 하며 후보 문구를 편집해 공백 포함 글자 수를 셀 수 없다."
+  },
+  {
+    "token": "1a8227eaf8ce8e",
+    "verdict": "reject",
+    "reason": "수량 평균을 표시할 뿐 주차 지점과 현재 위치를 얻을 수 없다."
+  },
+  {
+    "token": "34ef2a8c8aefee",
+    "verdict": "reject",
+    "reason": "수량 최솟값을 구하며 차량을 향한 방위나 거리를 계산하지 않는다."
+  },
+  {
+    "token": "70712b980b3688",
+    "verdict": "reject",
+    "reason": "숫자 합계만 보여 주며 주차 위치 보존과 현재 위치 비교가 없다."
+  },
+  {
+    "token": "d29d3cb7ebb8c7",
+    "verdict": "reject",
+    "reason": "항목별 원가를 입력해 더할 뿐 위치를 받아 차량까지의 거리를 구하지 않는다."
+  },
+  {
+    "token": "e4039c6d5b2628",
+    "verdict": "reject",
+    "reason": "물건과 보관 장소를 글로 저장하지만 바뀐 현 위치에서 차의 방향과 거리를 알려 주지 않는다."
+  },
+  {
+    "token": "eef7e8efe7eab6",
+    "verdict": "reject",
+    "reason": "수량 최댓값만 표시하며 두 위치 사이의 거리와 방위를 계산하지 않는다."
+  },
+  {
+    "token": "82f06d5dc98002",
+    "verdict": "reject",
+    "reason": "미반납 정렬과 완료 처리는 되지만 기존 대출 건의 반납일은 수정할 수 없다."
+  },
+  {
+    "token": "8ad7b1585e5328",
+    "verdict": "reject",
+    "reason": "숫자만 수정하고 합산할 수 있어 대출자와 책을 구분하거나 반납일 순으로 정렬할 수 없다."
+  },
+  {
+    "token": "00dcbe43bd6807",
+    "verdict": "reject",
+    "reason": "두 비용을 모두 합칠 뿐 사람별로 비용을 나누지 않는다."
+  },
+  {
+    "token": "13e99797ddd7fa",
+    "verdict": "reject",
+    "reason": "이름별 입력액 평균으로는 식대 4분의 1에 소라만 택시비 절반을 더할 수 없다."
+  },
+  {
+    "token": "27b91b4ad9a75c",
+    "verdict": "reject",
+    "reason": "모든 결제의 합계를 전체 참여자에게 똑같이 나눠 민호와 주영도 택시비를 부담한다."
+  },
+  {
+    "token": "35d1f328842642",
+    "verdict": "reject",
+    "reason": "인원 입력란은 계산에 쓰이지 않고 두 금액을 그대로 더한다."
+  },
+  {
+    "token": "8537598eeb61d0",
+    "verdict": "reject",
+    "reason": "이름별 단순 합산이라 각 비용을 사용자가 미리 나눠 넣어야 한다."
+  },
+  {
+    "token": "ad615d7fbc7cbe",
+    "verdict": "reject",
+    "reason": "이름별 금액을 덮어쓸 뿐 식비와 택시비를 서로 다른 인원으로 나누지 않는다."
+  },
+  {
+    "token": "b5af24ff20dbea",
+    "verdict": "reject",
+    "reason": "이름별 총액과 최고액만 표시하며 비용별 분담액을 구하지 않는다."
+  },
+  {
+    "token": "d0aeeac0180b40",
+    "verdict": "reject",
+    "reason": "가산 후 전체 합계를 한 값으로 나누므로 소라에게만 택시비 절반을 배정하지 못한다."
+  },
+  {
+    "token": "721c77585c0b01",
+    "verdict": "reject",
+    "reason": "이름별 온도 기록만 제공하며 색을 골라 선을 그릴 수 없다."
+  },
+  {
+    "token": "8ca8cae1bd66d7",
+    "verdict": "reject",
+    "reason": "거리와 건수를 집계할 뿐 좌우 대칭으로 선을 그리는 화면이 없다."
+  },
+  {
+    "token": "cf2f905b3f6841",
+    "verdict": "reject",
+    "reason": "금액과 수량의 기록 건수만 표시해 그리기나 선 색상 변경이 없다."
+  },
+  {
+    "token": "0c1a20d3e46b10",
+    "verdict": "reject",
+    "reason": "한 팩씩 기록해도 그룹별 건수만 나와 먼저 꺼낼 날짜를 정렬하거나 알려 주지 않는다."
+  },
+  {
+    "token": "9c2ae6555213eb",
+    "verdict": "reject",
+    "reason": "할인 후 값을 걸러 분류별 건수를 셀 뿐 가장 오래된 재고를 가려내지 않는다."
+  },
+  {
+    "token": "2ff801eeaa80c9",
+    "verdict": "reject",
+    "reason": "분 단위 수치로 기록을 걸러 합산하며 특정 배역의 대사를 가리거나 한 곳만 열 수 없다."
+  },
+  {
+    "token": "51ae867b9a949e",
+    "verdict": "reject",
+    "reason": "이름을 짝지어 회차별로 보여 줄 뿐 대본의 대사 선택과 가림이 없다."
+  },
+  {
+    "token": "5ef732d1027640",
+    "verdict": "reject",
+    "reason": "자정과 휴게는 처리하나 두 근무의 합계 500분이 아닌 평균 250분을 표시한다."
+  },
+  {
+    "token": "90119287a46a1d",
+    "verdict": "reject",
+    "reason": "자정은 처리하지만 휴식 차감이 없어 첫 근무부터 280분으로 계산된다."
+  },
+  {
+    "token": "a1064d3c92d73e",
+    "verdict": "reject",
+    "reason": "시작 시각에 사용자가 입력한 소요 분을 더해 종료 시각만 구한다."
+  },
+  {
+    "token": "ae994ab2e78e86",
+    "verdict": "reject",
+    "reason": "시간 숫자 중 최댓값을 찾을 뿐 출퇴근과 휴게를 반영해 합산하지 않는다."
+  },
+  {
+    "token": "f007bb0ba9f456",
+    "verdict": "reject",
+    "reason": "휴게 시간 없이 출퇴근 간격의 평균을 구해 실근무 합계가 나오지 않는다."
+  },
+  {
+    "token": "f476fba6cb518b",
+    "verdict": "test",
+    "reason": "자정을 넘는 경과 분에서 매번 휴식을 빼고 합산하며 기록 선택으로 퇴근 시각을 고칠 수 있다."
+  },
+  {
+    "token": "fa668a7a5b3da1",
+    "verdict": "reject",
+    "reason": "시간을 적어도 기록 건수만 표시해 실제 일한 시간을 합산할 수 없다."
+  },
+  {
+    "token": "19d412deafdb57",
+    "verdict": "reject",
+    "reason": "이름과 수량을 보관해도 목록을 누르면 삭제되고 한 문구만 크게 보여 주지 못한다."
+  },
+  {
+    "token": "5048ae99d64665",
+    "verdict": "reject",
+    "reason": "저장한 이름의 건수와 삭제 목록만 보여 주며 선택한 문구를 따로 표시하지 않는다."
+  },
+  {
+    "token": "95d8e5704cbaa8",
+    "verdict": "reject",
+    "reason": "모든 이름이 건수 표에 함께 나타나며 한 문구를 확대해 보여 주는 동작이 없다."
+  },
+  {
+    "token": "d508c89cd344ea",
+    "verdict": "reject",
+    "reason": "그룹별 합계와 선두 표가 보일 뿐 문구 한 개를 골라 다른 문구를 숨길 수 없다."
+  },
+  {
+    "token": "da475defaf0747",
+    "verdict": "reject",
+    "reason": "수량만 입력·수정할 수 있고 글로 된 요청을 저장할 입력란이 없다."
+  },
+  {
+    "token": "eacc3582765199",
+    "verdict": "reject",
+    "reason": "목표 10의 카운터만 설정되어 있어 문구를 저장해 선택할 수 없다."
+  },
+  {
+    "token": "0233bad4211dba",
+    "verdict": "reject",
+    "reason": "기준 미만 금액을 찾는 기능뿐이며 여덟 음의 선택이나 소리 재생이 없다."
+  },
+  {
+    "token": "029bb650bb0d0d",
+    "verdict": "reject",
+    "reason": "이름과 구역을 기록해도 그룹별 건수만 구하고 공통 안내문에 두 값을 넣지 않는다."
+  },
+  {
+    "token": "75bff416511ab6",
+    "verdict": "reject",
+    "reason": "목표 15인 카운터만 있고 번갈아 1~3개씩 가져가거나 마지막 차례의 패배를 판정하지 않는다."
+  },
+  {
+    "token": "7989ea842e330f",
+    "verdict": "reject",
+    "reason": "15 이하의 수량을 합산할 뿐 15개에서 돌을 빼거나 차례를 넘기지 않는다."
+  },
+  {
+    "token": "7dd93978271773",
+    "verdict": "reject",
+    "reason": "각 이름의 수량을 15로 제한해 더하므로 한 번에 1~3개씩 가져가는 규칙과 다르다."
+  },
+  {
+    "token": "8726e283de8e71",
+    "verdict": "reject",
+    "reason": "15 이하인 입력의 평균을 구하며 남은 돌이나 마지막 돌을 가져간 사람을 판정하지 않는다."
+  },
+  {
+    "token": "c85176556e4c94",
+    "verdict": "reject",
+    "reason": "이름별로 15 이하 수량을 표시하며 공통으로 남은 돌 수에 따른 이동 제한과 패배 판정이 없다."
+  },
+  {
+    "token": "d9da1d1ebe364f",
+    "verdict": "reject",
+    "reason": "두 번째 칸과 검색어가 일치하는 곳만 찾아 두 사람의 선택이 겹치는지 비교하지 않는다."
+  },
+  {
+    "token": "fff35bd9d80f23",
+    "verdict": "reject",
+    "reason": "장소별 수량을 합산해도 두 사람 모두 선택한 곳만 추리거나 빈 교집합을 표시하지 않는다."
+  },
+  {
+    "token": "2fa79c4701b3f7",
+    "verdict": "reject",
+    "reason": "동일 종의 마릿수를 평균 내므로 참새 4마리와 3마리가 3.5마리로 나온다."
+  },
+  {
+    "token": "4bcc4c41704fb8",
+    "verdict": "reject",
+    "reason": "입력한 마릿수를 무시하고 관찰 건수만 세므로 참새 4마리와 3마리를 2건으로 표시한다."
+  },
+  {
+    "token": "5f90d3a9b8755e",
+    "verdict": "reject",
+    "reason": "같은 종을 다시 저장하면 앞의 관찰량을 덮어써 참새가 7마리가 아닌 3마리로 남는다."
+  },
+  {
+    "token": "8d0a1b5ce4e533",
+    "verdict": "reject",
+    "reason": "수량 전체를 합산할 뿐 새 종류를 지정해 나눠 볼 수 없다."
+  },
+  {
+    "token": "aeed4218f1f25e",
+    "verdict": "reject",
+    "reason": "저축 버튼으로 전체 횟수만 올리며 종별 관찰 마릿수를 입력할 수 없다."
+  },
+  {
+    "token": "e80afa8efcb17e",
+    "verdict": "test",
+    "reason": "같은 종의 수량을 누적해 표로 보여 주며 산책이 끝나면 이전 기록을 삭제해 새로 셀 수 있다."
+  },
+  {
+    "token": "05c8955ce06ac7",
+    "verdict": "reject",
+    "reason": "수량과 한도만 입력해 두 인물이나 관계를 적을 수 없다."
+  },
+  {
+    "token": "a93c6ca0d897f3",
+    "verdict": "reject",
+    "reason": "이름과 분류별 무게를 합산하며 양쪽 인물 중 하나로 관계들을 모아 보는 기능이 없다."
+  },
+  {
+    "token": "fbca7cd943fbf1",
+    "verdict": "reject",
+    "reason": "이름별 최대 금액만 구해 상대 인물이나 관계 내용으로 조회할 수 없다."
+  },
+  {
+    "token": "04e2006eb68ffc",
+    "verdict": "reject",
+    "reason": "입력 시간에 상한을 적용해 표에 표시할 뿐 장마다 시간을 재거나 소리를 내지 않는다."
+  },
+  {
+    "token": "6c25e4f31a97b7",
+    "verdict": "reject",
+    "reason": "참여자의 가능한 날짜를 비교하는 기능으로 그리기 시간과 장수를 설정할 수 없다."
+  },
+  {
+    "token": "3249f65b513379",
+    "verdict": "reject",
+    "reason": "이름별 숫자 합계만 나오며 sc와 dc에 대응하는 미국식 뜨기 명칭이 없다."
+  },
+  {
+    "token": "60078d8007f693",
+    "verdict": "reject",
+    "reason": "금액 입력과 합계만 있어 코바늘 약어로 뜻을 찾을 수 없다."
+  },
+  {
+    "token": "033b43aa9e1981",
+    "verdict": "reject",
+    "reason": "후보 득표를 세며 향별 가격을 지정해 인쇄할 가격표를 만들지 않는다."
+  },
+  {
+    "token": "345c8475c453d5",
+    "verdict": "reject",
+    "reason": "이름과 가격을 수정할 수 있지만 평균과 관리 목록만 있고 한 장에 잘라 쓸 인쇄물이 없다."
+  },
+  {
+    "token": "3f62b6ec7c6d9c",
+    "verdict": "reject",
+    "reason": "이름별 금액을 갱신하지만 합계와 삭제 목록만 제공해 한 장에 가격표를 배치하지 않는다."
+  },
+  {
+    "token": "9307ff7893249d",
+    "verdict": "reject",
+    "reason": "최저 금액만 표시하며 각 가격과 짝지을 향 이름조차 입력할 수 없다."
+  },
+  {
+    "token": "f39e9e9f3ab588",
+    "verdict": "reject",
+    "reason": "이름과 금액의 합계 및 편집 목록만 있고 여러 가격표를 인쇄할 형식이 없다."
+  },
+  {
+    "token": "f76259afa12555",
+    "verdict": "unsure",
+    "reason": "이름과 금액을 행별로 출력하고 수정할 수 있으나 표를 한 장에 잘라 쓸 수 있게 인쇄할 수 있는지는 알 수 없다."
+  },
+  {
+    "token": "21ae0e1e4dc107",
+    "verdict": "reject",
+    "reason": "같은 이름의 온도는 교체하지만 최신 온도를 전부 더해 최고 온도가 나오지 않는다."
+  },
+  {
+    "token": "24563b0b8acd1d",
+    "verdict": "reject",
+    "reason": "어항별로 값을 갱신해도 등록된 이름 수만 표시한다."
+  },
+  {
+    "token": "3b7939bce9274d",
+    "verdict": "reject",
+    "reason": "온도를 누적해 이름별 측정 건수를 셀 뿐 최신 온도의 최댓값을 찾지 않는다."
+  },
+  {
+    "token": "3bcf25daf5a604",
+    "verdict": "reject",
+    "reason": "선택한 온도를 고쳐도 어항별 건수만 나오며 최고 온도 표시가 없다."
+  },
+  {
+    "token": "7062421c1b3635",
+    "verdict": "reject",
+    "reason": "날짜별로 추가된 수량을 전부 합산해 같은 어항의 과거 값을 제외하거나 최고 온도를 찾지 않는다."
+  },
+  {
+    "token": "e564e9a6323aac",
+    "verdict": "reject",
+    "reason": "이름마다 한 행을 유지하지만 결과는 각 이름의 건수뿐이며 온도를 비교하지 않는다."
+  },
+  {
+    "token": "fc8d3b54fea533",
+    "verdict": "reject",
+    "reason": "수치를 수정할 수는 있으나 전체 행 수만 세어 가장 높은 온도를 알리지 않는다."
+  },
+  {
+    "token": "06729f074785d0",
+    "verdict": "reject",
+    "reason": "이름만 추가해 전체 건수를 세므로 매점별 줄 인원을 입력하고 비교할 수 없다."
+  },
+  {
+    "token": "411997ed3b5596",
+    "verdict": "reject",
+    "reason": "각 매점의 과거 최댓값을 표시해 분식을 0명으로 추가해도 12명이 남는다."
+  },
+  {
+    "token": "76668cfae57a9e",
+    "verdict": "reject",
+    "reason": "이름이 기록된 횟수를 셀 뿐 매점별 최신 인원의 최댓값을 계산하지 않는다."
+  },
+  {
+    "token": "8a98300cf371cc",
+    "verdict": "test",
+    "reason": "매점당 한 행을 두고 수정을 눌러 0명까지 갱신하면 공동 선두 표가 현재 가장 긴 줄의 수를 보여 준다."
+  },
+  {
+    "token": "949929d7a69124",
+    "verdict": "reject",
+    "reason": "중복 이름을 덮어써 매점 수만 표시하며 대기 인원 입력이 없다."
+  },
+  {
+    "token": "b0497bbb34b6d7",
+    "verdict": "reject",
+    "reason": "이름만 저장하고 이름별 건수는 1로 남아 줄 길이를 갱신하거나 비교할 수 없다."
+  },
+  {
+    "token": "de5eccd8e58faf",
+    "verdict": "reject",
+    "reason": "기준 이상인 기록을 분류별로 합산할 뿐 최근 인원만 골라 최댓값을 찾지 않는다."
+  },
+  {
+    "token": "ee7bfc2e86da96",
+    "verdict": "reject",
+    "reason": "할 일과 담당자를 적고 완료 처리할 뿐 매점 수치를 받아 가장 긴 줄을 구하지 않는다."
+  },
+  {
+    "token": "2d825058f3be15",
+    "verdict": "reject",
+    "reason": "개별 기록이 10 이상인 것만 더하므로 여러 번 걸어 10km를 넘은 사람 수를 세지 못한다."
+  },
+  {
+    "token": "b2b22013769a59",
+    "verdict": "reject",
+    "reason": "개별 거리의 상한 조건으로 거르고 가산 후 합계를 내며 누적 10km 초과 인원수는 없다."
+  },
+  {
+    "token": "fdfb5baa0d6b5d",
+    "verdict": "reject",
+    "reason": "두 숫자 연산만 제공해 이름별 거리를 누적하거나 기준 초과 인원을 셀 수 없다."
+  },
+  {
+    "token": "123762ca98037e",
+    "verdict": "reject",
+    "reason": "동네 안에서 한 번에 받은 수량의 평균을 내므로 솔동이 10장 대신 5장으로 나온다."
+  },
+  {
+    "token": "16c9f1988e0bbe",
+    "verdict": "reject",
+    "reason": "이름 입력이 없어 동네 구분 없이 모두 더하고 대상 동네의 평균을 구하지 않는다."
+  },
+  {
+    "token": "9b11d6dc1ec341",
+    "verdict": "reject",
+    "reason": "동네별 합계는 얻지만 10장 이상인 합계만 골라 평균 내는 과정이 없다."
+  },
+  {
+    "token": "9e584303580cbc",
+    "verdict": "reject",
+    "reason": "그룹별로 기부 건당 평균을 내며 누적 10장 이상인 동네들의 평균이 없다."
+  },
+  {
+    "token": "ab697f8cfa7e9f",
+    "verdict": "reject",
+    "reason": "모든 기부 건의 평균을 구하며 동네별 누적이나 10장 기준을 적용하지 않는다."
+  },
+  {
+    "token": "bf36644f9ae762",
+    "verdict": "reject",
+    "reason": "같은 동네 수량을 덮어쓴 뒤 전체 평균을 내서 합계 10장 미만도 포함된다."
+  },
+  {
+    "token": "3cd4eb28f14b95",
+    "verdict": "reject",
+    "reason": "개별 기록을 60분으로 먼저 걸러 이름과 분류별로 평균 내므로 한결의 25분과 35분이 모두 빠진다."
+  },
+  {
+    "token": "4f6acca1c67653",
+    "verdict": "reject",
+    "reason": "전체 기록 평균의 상한을 60분으로 두어 대상 아이들의 평균 75분을 표시할 수 없다."
+  },
+  {
+    "token": "5c20dc9a907400",
+    "verdict": "reject",
+    "reason": "개인별 회당 평균이 60분 이상인지 보므로 합계 60분인 한결은 제외된다."
+  },
+  {
+    "token": "9820ce5e6cfb6a",
+    "verdict": "reject",
+    "reason": "60분 미만인 기록을 먼저 버리고 남은 기록의 이름별 평균만 표시한다."
+  },
+  {
+    "token": "c34d8de7aa9ffc",
+    "verdict": "reject",
+    "reason": "이름 없이 소요 시간 조건에 맞는 각 행의 독서 시간을 평균 내므로 아이별 누적을 못 한다."
+  },
+  {
+    "token": "cd266e0138579b",
+    "verdict": "reject",
+    "reason": "한 번에 60분 이상 읽은 기록만 평균 내므로 첫 결과가 75분 대신 90분이다."
+  },
+  {
+    "token": "f0735dff723f72",
+    "verdict": "reject",
+    "reason": "각 기록을 먼저 60분과 비교한 뒤 이름별 평균만 내므로 40분과 19분과 1분을 더해 포함하지 못한다."
+  },
+  {
+    "token": "0927ffff0cb631",
+    "verdict": "reject",
+    "reason": "자정과 휴식을 반영해도 모든 근무를 한꺼번에 합쳐 나래와 누리의 시간을 따로 알 수 없다."
+  },
+  {
+    "token": "2866a5693c1e38",
+    "verdict": "reject",
+    "reason": "이름과 분류별로 시간 숫자를 더하며 출퇴근 시각에서 휴식을 뺀 근무 시간은 직접 구해야 한다."
+  },
+  {
+    "token": "2cb80ed197b989",
+    "verdict": "test",
+    "reason": "자정을 넘는 근무의 경과 분을 구해 휴식을 차감한 뒤 각 사람의 여러 기록을 합산한다."
+  },
+  {
+    "token": "57b57697f25f4c",
+    "verdict": "reject",
+    "reason": "같은 이름의 이전 근무가 대체되고 남은 사람들의 실근무를 하나의 합계로 표시한다."
+  },
+  {
+    "token": "657378e9f27da3",
+    "verdict": "reject",
+    "reason": "두 숫자의 단순 연산만 지원하며 출퇴근과 휴식 기록을 사람별로 저장하거나 합산하지 못한다."
+  },
+  {
+    "token": "aa04f4103d996e",
+    "verdict": "reject",
+    "reason": "이름별 합산은 되지만 출퇴근과 휴게 분을 받지 않아 사용자가 순근무 시간을 먼저 계산해야 한다."
+  },
+  {
+    "token": "adcca4888ede9f",
+    "verdict": "reject",
+    "reason": "각 근무의 순시간을 구한 뒤 전체 근무의 평균을 표시해 개인별 합계가 없다."
+  },
+  {
+    "token": "d6526fdf948838",
+    "verdict": "reject",
+    "reason": "분류별 시간 합계와 선두만 구하며 자정 통과와 휴식 차감을 처리하지 않는다."
+  },
+  {
+    "token": "1ed0a5fed29432",
+    "verdict": "reject",
+    "reason": "망원경별 마지막 기록만 남기므로 달빛의 두 번째 기록이 첫 120분을 대체한다."
+  },
+  {
+    "token": "46e1baeeda5a98",
+    "verdict": "test",
+    "reason": "자정을 넘어간 관측마다 휴식 분을 빼고 기록을 이름별로 더해 두 망원경 모두 270분까지 누적할 수 있다."
+  },
+  {
+    "token": "5658c785b0e8cd",
+    "verdict": "reject",
+    "reason": "소요 시간을 직접 입력해야 하며 망원경을 구분하지 않고 합한다."
+  },
+  {
+    "token": "a5df93be20d20e",
+    "verdict": "reject",
+    "reason": "같은 이름의 관측은 덮어쓰고 다른 망원경의 시간까지 합산해 각 누적량을 볼 수 없다."
+  },
+  {
+    "token": "bdf4a11a6e554d",
+    "verdict": "reject",
+    "reason": "각 관측의 야간 시간과 휴식은 처리하나 망원경별 구분 없이 전체 합계만 낸다."
+  },
+  {
+    "token": "0c61fdf4a31a2b",
+    "verdict": "reject",
+    "reason": "100점 상한은 있지만 노랑의 65점을 35점으로 덮어써 두 점수를 누적하지 못한다."
+  },
+  {
+    "token": "526be539c2fa1e",
+    "verdict": "reject",
+    "reason": "팀별 누적 점수 순위를 보여 주지만 100점을 초과해도 원점수가 그대로 나온다."
+  },
+  {
+    "token": "56c5d55519b745",
+    "verdict": "reject",
+    "reason": "미션마다 100점을 적용해 더하므로 여러 미션을 합친 팀 점수가 100점을 넘을 수 있다."
+  },
+  {
+    "token": "741dd982a14ec7",
+    "verdict": "reject",
+    "reason": "팀별 마지막 점수만 남기고 전체 팀 합계에 한 번만 100점 상한을 적용한다."
+  },
+  {
+    "token": "8929f1be55cfad",
+    "verdict": "reject",
+    "reason": "100점 미만인 기록만 골라 더하므로 보라의 120점은 100점 인정 없이 빠진다."
+  },
+  {
+    "token": "90df7a8730f77b",
+    "verdict": "reject",
+    "reason": "같은 팀의 점수는 덮어쓰고 평균에 상한을 두어 주황의 두 점수 합계 95점이 나오지 않는다."
+  },
+  {
+    "token": "b693910c763bb5",
+    "verdict": "test",
+    "reason": "매 미션을 새 행으로 저장하고 팀별 합계를 낸 뒤 각 합계와 100 중 작은 값을 표시한다."
+  },
+  {
+    "token": "36e84304ac2d8f",
+    "verdict": "reject",
+    "reason": "개인별 최고 차비만 뽑아 다온의 두 건이 12,000원으로 합산되지 않는다."
+  },
+  {
+    "token": "8e748defbc7f64",
+    "verdict": "reject",
+    "reason": "같은 사람의 이전 비용이 대체되고 최고 금액만 가려내며 12,000원 상한도 없다."
+  },
+  {
+    "token": "b0afb7044a419e",
+    "verdict": "reject",
+    "reason": "이름별 합계는 내지만 최고 항목을 고를 뿐 지급 한도가 없어 다온이 15,000원으로 늘어난다."
+  },
+  {
+    "token": "b21bde42386d1e",
+    "verdict": "reject",
+    "reason": "개인별 탑승 금액 평균을 비교해 누적액에 12,000원 한도를 적용하지 않는다."
+  },
+  {
+    "token": "bbcccfbceee2b2",
+    "verdict": "reject",
+    "reason": "개인별 합계와 최저 항목만 제공하며 해솔의 14,000원도 그대로 표시된다."
+  },
+  {
+    "token": "ccb2424d5142ae",
+    "verdict": "reject",
+    "reason": "두 숫자를 입력해 조건에 맞는 최댓값만 구하므로 이름별 합산과 지급 한도 처리가 없다."
+  },
+  {
+    "token": "00f3197fb367b6",
+    "verdict": "reject",
+    "reason": "동일인의 영수증은 이전 금액을 덮어쓰고 건당 지원 한도도 적용하지 않는다."
+  },
+  {
+    "token": "19ecfad750c9f6",
+    "verdict": "reject",
+    "reason": "개인별 실지출을 모두 더해 여름의 첫 15,000원이 12,000원으로 제한되지 않는다."
+  },
+  {
+    "token": "290c390795323c",
+    "verdict": "reject",
+    "reason": "사람별 지출 합계를 정렬하지만 영수증별 12,000원 한도가 없어 여름의 두 건이 21,000원이 된다."
+  },
+  {
+    "token": "31d9431b242848",
+    "verdict": "reject",
+    "reason": "이름별로 입력액을 그대로 합산해 겨울의 마지막 13,000원이 전액 반영된다."
+  },
+  {
+    "token": "c5d69a7ea2ab23",
+    "verdict": "reject",
+    "reason": "이름을 입력해도 모든 영수증을 한데 더하고 개별 한도나 사람별 환급액은 없다."
+  },
+  {
+    "token": "f2606338cfa834",
+    "verdict": "reject",
+    "reason": "영수증 원금의 이름별 평균을 구하므로 건별 한도를 적용한 합계가 나오지 않는다."
+  },
+  {
+    "token": "33b014b5fd429e",
+    "verdict": "reject",
+    "reason": "개인 구분과 건별 상한 없이 모두 더해 첫 두 봉사가 합계 220분으로 나온다."
+  },
+  {
+    "token": "9ee68c88e5cd1c",
+    "verdict": "reject",
+    "reason": "모든 봉사 기록의 평균만 구하며 120분씩 제한한 개인별 누적을 하지 않는다."
+  },
+  {
+    "token": "b6d19c953929ac",
+    "verdict": "reject",
+    "reason": "사람별 최근 시간만 저장하고 전원의 시간을 더해 같은 날 두 번째 봉사를 누적하지 못한다."
+  },
+  {
+    "token": "cea18f7e41f865",
+    "verdict": "reject",
+    "reason": "이름과 분류별 최장 시간과 선두를 표시해 봉사마다 한도를 적용하거나 합산하지 않는다."
+  },
+  {
+    "token": "e4425fe2bf9e87",
+    "verdict": "reject",
+    "reason": "개인별 시간은 더하지만 한 번에 120분 제한이 없어 소리의 두 건이 230분이 된다."
+  },
+  {
+    "token": "e96ce1a60efc14",
+    "verdict": "reject",
+    "reason": "사람별로 두 숫자를 따로 합산할 뿐 입력한 분을 매번 120분 이하로 조정하지 않는다."
+  },
+  {
+    "token": "fbbd2cc90bfe75",
+    "verdict": "reject",
+    "reason": "모든 시간을 그대로 이름별로 합쳐 마루의 190분도 전부 더해져 330분이 된다."
+  },
+  {
+    "token": "2ed66dc8ebbb17",
+    "verdict": "test",
+    "reason": "반납일을 건별로 추가하고 기준일을 바꿀 때마다 당일보다 앞선 행만 세므로 같은 날 두 건도 구분한다."
+  },
+  {
+    "token": "55a98f63f4f6c1",
+    "verdict": "reject",
+    "reason": "금액 입력 전체 건수만 세며 기준일을 정해 그보다 앞선 대여만 셀 수 없다."
+  },
+  {
+    "token": "5843039934fb67",
+    "verdict": "reject",
+    "reason": "반납일 순서와 반납 처리는 지원하지만 기준일을 바꿔 이전 건수를 조회할 수 없다."
+  },
+  {
+    "token": "840b15e389bcb6",
+    "verdict": "reject",
+    "reason": "이름·분류별 건수와 선두만 구하고 날짜를 비교해 대상 건수를 다시 세지 않는다."
+  },
+  {
+    "token": "c0e4fcf5a48ce2",
+    "verdict": "reject",
+    "reason": "기준일도 포함해 1월 1일에 모자와 지팡이까지 3건으로 센다."
+  },
+  {
+    "token": "33d8ae26e46875",
+    "verdict": "reject",
+    "reason": "이름별 수량 기록의 건수만 표시하고 장보기 날짜와 소비기한을 비교하지 않는다."
+  },
+  {
+    "token": "3e85ab03c99b08",
+    "verdict": "reject",
+    "reason": "거리 입력 기록을 이름별로 셀 뿐 기준일 변경에 따라 소비기한이 지난 수를 계산하지 않는다."
+  },
+  {
+    "token": "73a1387cf62961",
+    "verdict": "reject",
+    "reason": "기준일보다 이른 날짜만 세어 2월 29일인 우유와 치즈를 당일에 제외한다."
+  },
+  {
+    "token": "e447ba0684624a",
+    "verdict": "test",
+    "reason": "소비기한을 한 건씩 기록하고 기준일 이하인 모든 행을 다시 세므로 같은 날의 식품 둘도 포함한다."
+  },
+  {
+    "token": "ecc04c7ddaada2",
+    "verdict": "reject",
+    "reason": "소비기한 순으로 목록을 정렬하지만 장 볼 날짜 입력란과 그날까지의 건수 계산이 없다."
+  },
+  {
+    "token": "13de2d556c1284",
+    "verdict": "reject",
+    "reason": "같은 사람의 마지막 거리만 남겨 라온의 평균이 5cm 대신 2cm로 잡힌다."
+  },
+  {
+    "token": "895e1e53730a58",
+    "verdict": "reject",
+    "reason": "평균 오차를 구하지만 가장 큰 평균을 공동 선두로 표시해 첫 단계부터 이든이 빠진다."
+  },
+  {
+    "token": "99585d2c647489",
+    "verdict": "reject",
+    "reason": "평균 대신 거리 합계가 가장 작은 사람을 골라 세 명의 평균이 같아도 보람만 선택한다."
+  },
+  {
+    "token": "ab2454b6d6a045",
+    "verdict": "reject",
+    "reason": "이름별 평균 중 최대를 뽑으므로 최저 오차의 동점자들을 따로 알려 주지 않는다."
+  },
+  {
+    "token": "b2ccf84f3ec667",
+    "verdict": "reject",
+    "reason": "기준보다 작은 투척만 집계하며 기준을 바꿔도 가장 작은 평균의 사람을 고르지 않는다."
+  },
+  {
+    "token": "b771be675793a3",
+    "verdict": "test",
+    "reason": "모든 투척을 이름별로 평균 내고 최저 평균과 일치하는 사람을 전부 찾아 표시한다."
+  },
+  {
+    "token": "dd96eb7df4fc04",
+    "verdict": "reject",
+    "reason": "사람별 평균 중 최댓값을 선두로 골라 마지막에 보람 대신 라온을 표시한다."
+  },
+  {
+    "token": "0d11cfb4414c77",
+    "verdict": "reject",
+    "reason": "전체 주행 기록의 평균과 최솟값만 구하므로 차별 평균과 선두를 알 수 없다."
+  },
+  {
+    "token": "229cb7cb42e2a7",
+    "verdict": "reject",
+    "reason": "차별 총시간을 비교해 같은 평균 11초라도 두 번 달린 구름이 바람과 함께 뽑히지 않는다."
+  },
+  {
+    "token": "30c745f80ba780",
+    "verdict": "reject",
+    "reason": "차마다 평균은 구하지만 최저 평균인 차를 고르거나 공동 선두를 구별해 표시하지 않는다."
+  },
+  {
+    "token": "3e233a3518f559",
+    "verdict": "reject",
+    "reason": "가장 긴 평균 시간을 선택해 첫 선두로 바람과 구름 대신 번개를 고른다."
+  },
+  {
+    "token": "46244a2425fb44",
+    "verdict": "reject",
+    "reason": "차별 기록을 덮어써 구름의 10초와 12초가 평균 11초로 합쳐지지 않는다."
+  },
+  {
+    "token": "51695de8d6a8a9",
+    "verdict": "reject",
+    "reason": "한 차의 가장 빠른 한 바퀴와 평균을 표시할 뿐 평균끼리 비교해 공동 선두를 고르지 않는다."
+  },
+  {
+    "token": "a6fbce8c339bba",
+    "verdict": "reject",
+    "reason": "이름과 분류별 평균 및 건수만 표시하며 평균이 가장 짧은 차들을 선별하지 않는다."
+  },
+  {
+    "token": "e11a098bb99a49",
+    "verdict": "test",
+    "reason": "각 주행 시간을 추가해 차별 평균을 구하고 전체 최소 평균과 같은 차 이름 모두를 다시 표시한다."
+  },
+  {
+    "token": "d2244d4a073b7d",
+    "verdict": "reject",
+    "reason": "작업별 분을 기록해 더할 뿐 공유 구글 캘린더의 주간 일정을 읽거나 바꾸지 않는다."
+  },
+  {
+    "token": "f966b4e9ce9da2",
+    "verdict": "reject",
+    "reason": "직접 입력한 시간을 수정하지만 같은 일정의 변경을 가족의 캘린더로 동기화하지 않는다."
+  },
+  {
+    "token": "7d1ae1f1406750",
+    "verdict": "reject",
+    "reason": "사용자가 적은 시간 중 27 이하인 건수만 세며 지정 노선의 실시간 정보 조회가 없다."
+  },
+  {
+    "token": "aa50efdee2c89a",
+    "verdict": "reject",
+    "reason": "직접 입력한 두 시간의 차이만 보여 주며 지연에 따른 도착 예정 시간을 외부에서 받아오지 않는다."
+  },
+  {
+    "token": "cdc270cdaa557f",
+    "verdict": "reject",
+    "reason": "항목과 분을 적고 지울 수 있을 뿐 정류장과 방향에 맞춰 다음 버스를 조회하지 않는다."
+  },
+  {
+    "token": "191cb7ef8464dc",
+    "verdict": "reject",
+    "reason": "이름별 횟수를 합산할 뿐 마이크에서 음높이를 분석하거나 기타 줄 조율 방향을 표시하지 않는다."
+  },
+  {
+    "token": "a829e288f35d7f",
+    "verdict": "reject",
+    "reason": "이름별 단가만 합산하며 공유 링크를 통해 여러 기기에서 날짜를 고를 수 없다."
+  },
+  {
+    "token": "e5dd1a22c5df03",
+    "verdict": "reject",
+    "reason": "한 기기에서 날짜별 참여자를 집계하지만 링크 공유와 다른 기기에서 수정한 응답의 반영이 없다."
+  },
+  {
+    "token": "f3e5ad0ae14ab4",
+    "verdict": "reject",
+    "reason": "이름과 분류에 따른 기록 건수만 구하며 원격 날짜 선택이나 기기 간 응답 공유가 없다."
+  },
+  {
+    "token": "3ac4e0e9f8a3ab",
+    "verdict": "reject",
+    "reason": "무게를 손으로 입력해 2 이하의 최댓값만 보므로 저울 수신과 2kg 초과 경고가 없다."
+  },
+  {
+    "token": "04fb30db35473b",
+    "verdict": "reject",
+    "reason": "금액을 수동으로 추가하고 건수만 표시하며 CSV의 판매 행을 읽지 못한다."
+  },
+  {
+    "token": "51ed57d863175d",
+    "verdict": "reject",
+    "reason": "입력한 금액의 평균만 제공해 CSV에서 취소를 걸러 메뉴 수량을 합칠 수 없다."
+  },
+  {
+    "token": "77ba8bd2d45ef9",
+    "verdict": "reject",
+    "reason": "숫자 한 칸과 건수만 있어 CSV 파일 선택과 메뉴별 판매 수량 집계가 없다."
+  },
+  {
+    "token": "affd8534aa8b75",
+    "verdict": "reject",
+    "reason": "수동 금액 중 최댓값만 찾으며 주문 파일의 메뉴와 상태 열을 읽지 않는다."
+  },
+  {
+    "token": "f23ed425f50128",
+    "verdict": "reject",
+    "reason": "직접 넣은 모든 금액을 합칠 뿐 CSV의 취소 주문을 구별하거나 메뉴별로 집계하지 못한다."
+  },
+  {
+    "token": "45620fab87a6d0",
+    "verdict": "reject",
+    "reason": "이름과 금액을 입력해 평균을 구하며 사진에서 상호와 날짜를 인식하지 않는다."
+  },
+  {
+    "token": "4aad6e81a84841",
+    "verdict": "reject",
+    "reason": "이름별로 수동 입력액을 표시할 뿐 앨범에서 영수증을 고르거나 결제일을 읽지 못한다."
+  },
+  {
+    "token": "535ba1af51ba26",
+    "verdict": "reject",
+    "reason": "날짜와 금액 및 내용을 기록할 수 있지만 사진 인식이 없어 세 값을 직접 적어야 한다."
+  },
+  {
+    "token": "6db3afb00a815c",
+    "verdict": "reject",
+    "reason": "이름별 금액만 저장하며 영수증 사진에서 결제일과 최종 금액을 추출하지 않는다."
+  },
+  {
+    "token": "bb437d75e6226b",
+    "verdict": "reject",
+    "reason": "직접 입력한 금액을 모두 더할 뿐 사진을 선택해 영수증 정보를 자동으로 채우지 않는다."
+  },
+  {
+    "token": "fd3e758840f3a7",
+    "verdict": "reject",
+    "reason": "금액 기록을 수정할 수 있지만 사진을 읽어 할인 전 합계와 최종 결제를 구별할 수 없다."
+  },
+  {
+    "token": "0af59dc986c795",
+    "verdict": "reject",
+    "reason": "수동 입력값과 200의 차이만 계산하고 실제 위치 확인이나 화면이 꺼진 동안의 알림이 없다."
+  },
+  {
+    "token": "5fe370d6dc1aec",
+    "verdict": "reject",
+    "reason": "문자 기록을 검색하는 기능뿐이며 지도에서 지정한 지점에 접근했는지 알 수 없다."
+  },
+  {
+    "token": "a1158b6df73a0c",
+    "verdict": "reject",
+    "reason": "직접 적은 거리 중 200 이상만 합산하며 실제 200m 안쪽 진입 감지나 알림이 없다."
+  },
+  {
+    "token": "ba100f517acd80",
+    "verdict": "reject",
+    "reason": "입력한 횟수의 건수만 세며 건강 앱에 모인 오늘의 걸음 수를 불러오지 않는다."
+  },
+  {
+    "token": "bf3db33a8a2db9",
+    "verdict": "reject",
+    "reason": "준비물 완료 목록이라 건강 기록을 읽거나 만 보까지 남은 걸음을 구할 수 없다."
+  },
+  {
+    "token": "c404668f8f075c",
+    "verdict": "reject",
+    "reason": "직접 적은 횟수를 기준으로 걸러 집계하며 워치가 반영된 건강 앱 조회나 남은 걸음 계산이 없다."
+  },
+  {
+    "token": "05a800001450c5",
+    "verdict": "reject",
+    "reason": "메모 도구만 설정되어 있으며 구글 드라이브의 지정 폴더에 텍스트 파일을 만들거나 갱신하는 연동이 없다."
+  },
+  {
+    "token": "0bbfb1bfb0ae79",
+    "verdict": "reject",
+    "reason": "20 미만의 금액을 합산할 뿐 침대 옆 실제 전구를 켜거나 20분 후 끄도록 예약할 수 없다."
+  },
+  {
+    "token": "aafff30128576d",
+    "verdict": "reject",
+    "reason": "직접 넣은 양수를 더할 뿐 카드사의 이번 달 거래나 취소 상태를 가져오지 않는다."
+  },
+  {
+    "token": "b3f418288deeec",
+    "verdict": "reject",
+    "reason": "기준값 이상인 수동 기록만 분류별로 합산하며 실제 카드 내역 조회와 취소 반영이 없다."
+  },
+  {
+    "token": "0a269ce1475ab4",
+    "verdict": "reject",
+    "reason": "이름별 점수를 관리할 뿐 도서 제목으로 두 도서관의 현재 대출 가능 여부를 조회하지 못한다."
+  },
+  {
+    "token": "c07d70a5165e1a",
+    "verdict": "reject",
+    "reason": "후보별 득표를 기록하며 상품 가격과 장수를 넣어 라벨 프린터로 전송할 수 없다."
+  },
+  {
+    "token": "2ed097b33e7172",
+    "verdict": "reject",
+    "reason": "이름별 최대 수량을 구할 뿐 USB 피아노의 실제 건반 신호를 받지 않는다."
+  },
+  {
+    "token": "e2c76ff9b926fe",
+    "verdict": "reject",
+    "reason": "이름과 분류별 금액을 더해 선두를 뽑으며 실제 건반 순서나 틀린 음 재시도를 확인하지 못한다."
+  }
+]
