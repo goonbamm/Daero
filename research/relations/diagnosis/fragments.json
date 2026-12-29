@@ -1,0 +1,6669 @@
+{
+  "trainingHash": "eea8fb2084226e89af9a23005c3bed8285572950d1a827e43de135c4dd7f9c28",
+  "logic": {
+    "shapes": 52,
+    "dictionary": {
+      "ea78088e6af676ed1829b3cc45c2a163be724a0c92abf9b262c7f2420d471f95": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "high",
+          3,
+          2
+        ]
+      ],
+      "895a972980e9df8941d62b8ca58cc191fc0cda74e679986cca5d7ae5847f4674": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "low",
+          2,
+          1
+        ]
+      ],
+      "17f54e58e64cbd87b481ac8712f2e0e653dea8d944ea379b4db120047e2876d9": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "high",
+          2,
+          1
+        ]
+      ],
+      "279006b6ce6a6576e6642b117146c2c529952b1f0fe3651a6a13e4967a7003f0": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gSum",
+          5,
+          0,
+          1
+        ]
+      ],
+      "52200ce218c17aa191c877da069a8a73977b58c988f39216148dec6742f58263": [
+        [
+          "num"
+        ],
+        [
+          "append",
+          0
+        ],
+        [
+          "const"
+        ],
+        [
+          "min",
+          0,
+          2
+        ],
+        [
+          "sum",
+          1,
+          3
+        ]
+      ],
+      "7090bac4fd5b122f783393dbe13d5a68cb71f377189f8fdd82de04dd973b1968": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "sum",
+          5,
+          1
+        ]
+      ],
+      "0738d6dc9b08d1fe4d950be82c4cd3e69d65b30bf765fead54814a4b4fe5e708": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "sum",
+          2,
+          1
+        ]
+      ],
+      "75b808b1934ed6cccaf9c326269705a9022ffbb0f262e2c0b649c567ef93bddb": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gSum",
+          2,
+          0,
+          1
+        ],
+        [
+          "top",
+          3,
+          1
+        ]
+      ],
+      "36765f47e2a50d47c57b4142c846ee8cbc5baa58654909cec594a803e026de05": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "num"
+        ],
+        [
+          "sub",
+          2,
+          3
+        ],
+        [
+          "min",
+          3,
+          4
+        ],
+        [
+          "nonnegative",
+          5
+        ],
+        [
+          "append",
+          0,
+          1,
+          3
+        ],
+        [
+          "guard",
+          7,
+          6
+        ],
+        [
+          "sum",
+          7,
+          4
+        ]
+      ],
+      "6038f7baae5b7f51b03829a105456c060d072001b1800972aedf32e3d7319d90": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "upsert",
+          0,
+          1
+        ],
+        [
+          "low",
+          2,
+          1
+        ]
+      ],
+      "c3757be9c8708d7b92cdf941ddeea37b4dfac470f4f3ccab39b3e5551d7c907b": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gCount",
+          2,
+          0
+        ]
+      ],
+      "261e6f4e8fde4edbe371d260902cb7505d6bbed2cdecbe37e8ff3b803c4e3dd2": [
+        [
+          "text"
+        ],
+        [
+          "date"
+        ],
+        [
+          "date"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "le",
+          1,
+          2
+        ],
+        [
+          "where",
+          3,
+          4
+        ]
+      ],
+      "e965f8bd63d1bc6b58e8bd53af5557db33d19afa253f7b3cff8e1b1cfbe025a0": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gSum",
+          2,
+          0,
+          1
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          4,
+          5
+        ]
+      ],
+      "3b961968faf7c14a1aaf78f9fa5477ffcfc3c4c09ac68dc2378fd2c4bb4c4338": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "mean",
+          2,
+          1
+        ]
+      ],
+      "edd4286efc889e465981cfb2d80a300d2b94a309e22821fba32fdc820a8795c1": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gSum",
+          2,
+          0,
+          1
+        ],
+        [
+          "bottom",
+          3,
+          1
+        ]
+      ],
+      "21ab322e748b758c91f6c7f815b7d319bc891169176065a8ebe313b5595893f7": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "low",
+          3,
+          2
+        ]
+      ],
+      "7e6bb886fbd3425a11e343b124e5cdf4894c359ed4d8f1818922916cc25223e5": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "sum",
+          5,
+          1
+        ]
+      ],
+      "67723d0b7b22e35baba075faa6acaf992923ce5b2fb897833572ec04ce11865a": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gSum",
+          5,
+          0,
+          1
+        ]
+      ],
+      "e1cc2f716d89d291cf04ac3ef4347542cdb0e12d32dc813d575c7a77118545b5": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "num"
+        ],
+        [
+          "sub",
+          2,
+          3
+        ],
+        [
+          "min",
+          3,
+          4
+        ],
+        [
+          "nonnegative",
+          5
+        ],
+        [
+          "append",
+          0,
+          1,
+          3
+        ],
+        [
+          "guard",
+          7,
+          6
+        ],
+        [
+          "mean",
+          7,
+          4
+        ]
+      ],
+      "588473742159447dc878d1efbd124516735a3d6e3a5d0e31ad772fd779904f3f": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "upsert",
+          0,
+          1
+        ],
+        [
+          "mean",
+          2,
+          1
+        ]
+      ],
+      "22f1b76bab47a012358fb5ab6f7d069e61a422544073c87d92dc9bf0f146f8bb": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gMean",
+          2,
+          0,
+          1
+        ]
+      ],
+      "b72345dc8f5bf43e2beccfc3a2e859037981fe50783a345aaa379105d6af76c8": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "low",
+          5,
+          1
+        ]
+      ],
+      "97b66fc5c400997108a617658148e76a634af30ed6867510e9f74a5a0dc30895": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gSum",
+          2,
+          0,
+          1
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          4,
+          5
+        ]
+      ],
+      "2a6fed9efbf8aae4e7792c6d9a92be599188f6d3a3520f85ef18fdd12ca29a81": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gLow",
+          2,
+          0,
+          1
+        ]
+      ],
+      "314bd42bf08d3cf5c9b0ceeac5f9b7503ef4fa2c00aaa62c455308b488281cb0": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gCount",
+          2,
+          0
+        ],
+        [
+          "bottom",
+          3,
+          3
+        ]
+      ],
+      "b8aaa271c3fcb503ddb528ad8eec89c1b932e893e9d48894a97c38008d03d969": [
+        [
+          "text"
+        ],
+        [
+          "date"
+        ],
+        [
+          "date"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "lt",
+          1,
+          2
+        ],
+        [
+          "where",
+          3,
+          4
+        ]
+      ],
+      "79b0ce402ddc37652c51bc3fdb055ea80ad931894913685449ecd49375c8b591": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "count",
+          2
+        ]
+      ],
+      "45ce0ac4ddbd8f4579bd61994c142bcfade6eee580148890d55038f3466378d4": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "num"
+        ],
+        [
+          "sub",
+          2,
+          3
+        ],
+        [
+          "min",
+          3,
+          4
+        ],
+        [
+          "nonnegative",
+          5
+        ],
+        [
+          "append",
+          0,
+          1,
+          3
+        ],
+        [
+          "guard",
+          7,
+          6
+        ],
+        [
+          "low",
+          7,
+          4
+        ]
+      ],
+      "e75b3834a308698b0225b5681890dad9771f87ce0fc095d532c76cdd5e807f5b": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "upsert",
+          0,
+          1
+        ],
+        [
+          "count",
+          2
+        ]
+      ],
+      "c26f18abae35865fd5c8c087177c11670a7c8728906b4a816fdc280ff4ce6e64": [
+        [
+          "num"
+        ],
+        [
+          "append",
+          0
+        ],
+        [
+          "const"
+        ],
+        [
+          "sum",
+          1,
+          0
+        ],
+        [
+          "min",
+          3,
+          2
+        ]
+      ],
+      "2b905335ee5c20d8716cdc6f8937a0625382d96e51946ceb06744f59d50da28b": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "mean",
+          3,
+          2
+        ]
+      ],
+      "d99be3aa1deaccd0c31629851aef12a3d4cd743f25b62b83e537cf37d6ca5378": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gCount",
+          5,
+          0
+        ]
+      ],
+      "db235beb3c41f1c93fea9d41618383ba7510e8f6b0ac6046f7e254116d0fb8b1": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gCount",
+          2,
+          0
+        ],
+        [
+          "top",
+          3,
+          3
+        ]
+      ],
+      "c308cf67faefcad502c7a986effaf8ade9c841636d1ce6cca4b5ba77ffb66e20": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "num"
+        ],
+        [
+          "sub",
+          2,
+          3
+        ],
+        [
+          "min",
+          3,
+          4
+        ],
+        [
+          "nonnegative",
+          5
+        ],
+        [
+          "append",
+          0,
+          1,
+          3
+        ],
+        [
+          "guard",
+          7,
+          6
+        ],
+        [
+          "high",
+          7,
+          4
+        ]
+      ],
+      "9ab9a2f5d0dc4abfedc1690f9681f03ca89a47204e926d108006eb10bf0a30cf": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gHigh",
+          5,
+          0,
+          1
+        ]
+      ],
+      "9acf1619d6dc52796c4f2f48bebd1ec7a053ae8c402a4522f044480875c9e5aa": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gHigh",
+          2,
+          0,
+          1
+        ]
+      ],
+      "40d96cd94d3feebe62240dda6e8985279fd6e0d5508094274b10f30a83d638a1": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gSum",
+          2,
+          0,
+          1
+        ]
+      ],
+      "feb6234e215908ba9c9d560860b98933c388d228d701dc638aa7a0f372215256": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gLow",
+          5,
+          0,
+          1
+        ]
+      ],
+      "eff8f287abc3bca1b0f2261906913be0f1c7260ac19a5a4213a19149c0432b61": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gMean",
+          5,
+          0,
+          1
+        ]
+      ],
+      "7aa52bd8a02203192f1909aadfaff36df44c8da8d1e9421b9e2bbb8d34b323a6": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gCount",
+          5,
+          0
+        ]
+      ],
+      "af4eea72a1cb6ab18e9c1006a40f91c371fa2f8c5f8fadbefb2abf847c949aa9": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gHigh",
+          5,
+          0,
+          1
+        ]
+      ],
+      "86834d11b8f0cd3ac241b8e09ebe888e03b325f04c345bf6f9edb188628d3670": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "upsert",
+          0,
+          1
+        ],
+        [
+          "sum",
+          2,
+          1
+        ]
+      ],
+      "99aa2fb9bfe77ba416420d5196db18a08226a6eced850b9030b458f8900abc44": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "high",
+          5,
+          1
+        ]
+      ],
+      "8eb8578157ea6b521bd3275c06d7119bbdbc4a55e5ec1ffac78ea0b3f29b2bbd": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "sum",
+          3,
+          2
+        ]
+      ],
+      "063575d71ba664bcc4c1764eb7e28b9cbc720734c40845a3bb30b81d2b0ee712": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gMean",
+          5,
+          0,
+          1
+        ]
+      ],
+      "a0de48ae4ee16ba8fbd68f649b69979de94a57ab0edbd620de2338be92d18de9": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "mean",
+          5,
+          1
+        ]
+      ],
+      "227056d72c4a2e268731f8bcb55ecf97f8295699e0c9cb83880da644cef81e3a": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "high",
+          5,
+          1
+        ]
+      ],
+      "3460f80b05300f951a3437448b250d2679cf94a0f9afe28fc484d8fba044dc7b": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "count",
+          5
+        ]
+      ],
+      "2608a65d372f0089145e7d7b3a778717168c02025bbea217482c0f5beb8b13a4": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "mean",
+          5,
+          1
+        ]
+      ],
+      "3367d052564f94ba31bd311866ce8ad945fae7c1552d611b532fa127208d5693": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "count",
+          5
+        ]
+      ],
+      "fa5b7bb8f120af9d4d259679ac02a3aee245fb4a63793de981e461cbc50f8d22": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gLow",
+          5,
+          0,
+          1
+        ]
+      ],
+      "d5d55b37be43508587d98274683b7c01256f03016792fe921010a5bfac7b5e56": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "low",
+          5,
+          1
+        ]
+      ]
+    },
+    "open": {
+      "n": 9,
+      "covered": {
+        "ops": 1,
+        "links": 1,
+        "local": 1
+      },
+      "same": 0,
+      "minSources": {
+        "1": 1,
+        "missing": 8
+      },
+      "missing": {
+        "ops": {
+          "div": 4,
+          "mul": 3,
+          "add": 2,
+          "day": 2,
+          "eq": 2,
+          "ceil": 1,
+          "clear": 1,
+          "explode": 1,
+          "filled": 1,
+          "floor": 1,
+          "if": 1,
+          "literal": 1,
+          "max": 1,
+          "not": 1,
+          "or": 1
+        },
+        "links": {
+          "const→div": 4,
+          "div": 4,
+          "mul": 3,
+          "add": 2,
+          "const→mul": 2,
+          "date→day": 2,
+          "day": 2,
+          "eq": 2,
+          "mul→sub": 2,
+          "num→div": 2,
+          "add→nonnegative": 1,
+          "append→clear": 1,
+          "ceil": 1,
+          "ceil→max": 1,
+          "clear": 1,
+          "const→eq": 1,
+          "const→max": 1,
+          "date→gSum": 1,
+          "day→bottom": 1,
+          "day→sub": 1,
+          "div→add": 1,
+          "div→ceil": 1,
+          "div→floor": 1,
+          "div→mul": 1,
+          "eq→or": 1,
+          "eq→where": 1,
+          "explode": 1,
+          "explode→gCount": 1,
+          "filled": 1,
+          "filled→not": 1,
+          "floor": 1,
+          "floor→mul": 1,
+          "gCount→eq": 1,
+          "gCount→where": 1,
+          "ge→if": 1,
+          "if": 1,
+          "literal": 1,
+          "literal→if": 1,
+          "max": 1,
+          "max→mul": 1,
+          "not": 1,
+          "not→or": 1,
+          "num→add": 1,
+          "num→mul": 1,
+          "or": 1,
+          "or→or": 1,
+          "or→where": 1,
+          "sub→div": 1,
+          "sub→ge": 1,
+          "sub→sub": 1,
+          "sum→add": 1,
+          "sum→div": 1,
+          "sum→sub": 1,
+          "text→eq": 1,
+          "text→explode": 1,
+          "text→filled": 1,
+          "upsert→explode": 1,
+          "where→bottom": 1
+        },
+        "local": {
+          "day(date#0)": 2,
+          "div(num#0,const#1)": 2,
+          "add(div#0,div#1)": 1,
+          "add(sum#0,num#1)": 1,
+          "append(date#0,num#1)": 1,
+          "append(text#0,text#1,text#2)": 1,
+          "bottom(where#0,day#1)": 1,
+          "ceil(div#0)": 1,
+          "clear(append#0)": 1,
+          "div(sub#0,const#1)": 1,
+          "div(sum#0,const#1)": 1,
+          "eq(gCount#0,const#1)": 1,
+          "eq(text#0,text#1)": 1,
+          "explode(upsert#0,text#1,text#2)": 1,
+          "filled(text#0)": 1,
+          "floor(div#0)": 1,
+          "gCount(explode#0,explode#0)": 1,
+          "gSum(append#0,date#1,num#2)": 1,
+          "ge(sub#0,const#1)": 1,
+          "if(ge#0,literal#1,literal#2)": 1,
+          "literal()": 1,
+          "max(ceil#0,const#1)": 1,
+          "mul(floor#0,const#1)": 1,
+          "mul(max#0,const#1)": 1,
+          "mul(num#0,div#1)": 1,
+          "nonnegative(add#0)": 1,
+          "not(filled#0)": 1,
+          "or(eq#0,eq#1)": 1,
+          "or(or#0,not#1)": 1,
+          "sub(day#0,day#1)": 1,
+          "sub(mul#0,sum#1)": 1,
+          "sub(sub#0,mul#1)": 1,
+          "upsert(text#0,text#1)": 1,
+          "where(append#0,or#1)": 1,
+          "where(gCount#0,eq#1)": 1
+        }
+      },
+      "rows": [
+        {
+          "id": "A03",
+          "shape": "f080da6c369fafff150a098980c81b602f4133b79291f9cd9e71365377efcd4f",
+          "same": false,
+          "missing": {
+            "ops": [
+              "day",
+              "div",
+              "floor",
+              "if",
+              "literal",
+              "mul"
+            ],
+            "links": [
+              "const→div",
+              "const→mul",
+              "date→day",
+              "day",
+              "day→sub",
+              "div",
+              "div→floor",
+              "floor",
+              "floor→mul",
+              "ge→if",
+              "if",
+              "literal",
+              "literal→if",
+              "mul",
+              "mul→sub",
+              "sub→div",
+              "sub→ge",
+              "sub→sub"
+            ],
+            "local": [
+              "day(date#0)",
+              "div(sub#0,const#1)",
+              "floor(div#0)",
+              "ge(sub#0,const#1)",
+              "if(ge#0,literal#1,literal#2)",
+              "literal()",
+              "mul(floor#0,const#1)",
+              "sub(day#0,day#1)",
+              "sub(sub#0,mul#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "A11",
+          "shape": "c7c44e04c956afbe4860a822606e5c83b8e9626e0e5fa50b6f6bafe8795fa356",
+          "same": false,
+          "missing": {
+            "ops": [
+              "add",
+              "ceil",
+              "div",
+              "max",
+              "mul"
+            ],
+            "links": [
+              "add",
+              "add→nonnegative",
+              "ceil",
+              "ceil→max",
+              "const→div",
+              "const→max",
+              "const→mul",
+              "div",
+              "div→ceil",
+              "max",
+              "max→mul",
+              "mul",
+              "mul→sub",
+              "num→add",
+              "sum→add",
+              "sum→div",
+              "sum→sub"
+            ],
+            "local": [
+              "add(sum#0,num#1)",
+              "ceil(div#0)",
+              "div(sum#0,const#1)",
+              "max(ceil#0,const#1)",
+              "mul(max#0,const#1)",
+              "nonnegative(add#0)",
+              "sub(mul#0,sum#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "A13",
+          "shape": "fefd069f72ea1ea978c22448e419e9560033cf8533f1e4e8502c84a6961aa3bf",
+          "same": false,
+          "missing": {
+            "ops": [
+              "div",
+              "mul"
+            ],
+            "links": [
+              "const→div",
+              "div",
+              "div→mul",
+              "mul",
+              "num→div",
+              "num→mul"
+            ],
+            "local": [
+              "div(num#0,const#1)",
+              "mul(num#0,div#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "B01",
+          "shape": "b47a52069c7204d5517d60f7aaefc34485a1840fa0629ddca877a5cbdd71e0f9",
+          "same": false,
+          "missing": {
+            "ops": [
+              "add",
+              "div"
+            ],
+            "links": [
+              "add",
+              "const→div",
+              "div",
+              "div→add",
+              "num→div"
+            ],
+            "local": [
+              "add(div#0,div#1)",
+              "div(num#0,const#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "B03",
+          "shape": "7daad5c1011f3862e24fa65fae9243e02227e2f843790589d8afbed7e7b991ae",
+          "same": false,
+          "missing": {
+            "ops": [
+              "day"
+            ],
+            "links": [
+              "date→day",
+              "date→gSum",
+              "day",
+              "day→bottom",
+              "where→bottom"
+            ],
+            "local": [
+              "append(date#0,num#1)",
+              "bottom(where#0,day#1)",
+              "day(date#0)",
+              "gSum(append#0,date#1,num#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "B05",
+          "shape": "ef69e66741ed82fddcac396becfdb09a0d6a833d3a27d64bbfa535caacccc4fe",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "36765f47e2a50d47c57b4142c846ee8cbc5baa58654909cec594a803e026de05"
+          ]
+        },
+        {
+          "id": "B10",
+          "shape": "649c81c54ee4280de62571b9d6a15bef508816d11fae4c14b41dfe7e011ef4ec",
+          "same": false,
+          "missing": {
+            "ops": [
+              "eq",
+              "explode"
+            ],
+            "links": [
+              "const→eq",
+              "eq",
+              "eq→where",
+              "explode",
+              "explode→gCount",
+              "gCount→eq",
+              "gCount→where",
+              "text→explode",
+              "upsert→explode"
+            ],
+            "local": [
+              "eq(gCount#0,const#1)",
+              "explode(upsert#0,text#1,text#2)",
+              "gCount(explode#0,explode#0)",
+              "upsert(text#0,text#1)",
+              "where(gCount#0,eq#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "B12",
+          "shape": "585425e2c5009ac8d729c832d991d60efb50a66af828496a62f3bcdd58cc1e71",
+          "same": false,
+          "missing": {
+            "ops": [
+              "clear"
+            ],
+            "links": [
+              "append→clear",
+              "clear"
+            ],
+            "local": [
+              "clear(append#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "B13",
+          "shape": "4c87500bcfbbf1aff4208b2a43d8b40b61ef192c7567bb522eda42913062c44e",
+          "same": false,
+          "missing": {
+            "ops": [
+              "eq",
+              "filled",
+              "not",
+              "or"
+            ],
+            "links": [
+              "eq",
+              "eq→or",
+              "filled",
+              "filled→not",
+              "not",
+              "not→or",
+              "or",
+              "or→or",
+              "or→where",
+              "text→eq",
+              "text→filled"
+            ],
+            "local": [
+              "append(text#0,text#1,text#2)",
+              "eq(text#0,text#1)",
+              "filled(text#0)",
+              "not(filled#0)",
+              "or(eq#0,eq#1)",
+              "or(or#0,not#1)",
+              "where(append#0,or#1)"
+            ]
+          },
+          "localFrom": null
+        }
+      ]
+    },
+    "targeted": {
+      "n": 16,
+      "covered": {
+        "ops": 16,
+        "links": 8,
+        "local": 8
+      },
+      "same": 0,
+      "minSources": {
+        "2": 8,
+        "missing": 8
+      },
+      "missing": {
+        "ops": {},
+        "links": {
+          "gMean→bottom": 2,
+          "min→gSum": 2,
+          "sub→gSum": 2,
+          "upsert→high": 2
+        },
+        "local": {
+          "append(text#0,time#1,time#2,num#3)": 2,
+          "bottom(gMean#0,num#1)": 2,
+          "gSum(append#0,text#1,min#2)": 2,
+          "gSum(append#0,text#1,sub#2)": 2,
+          "high(upsert#0,num#1)": 2
+        }
+      },
+      "rows": [
+        {
+          "id": "H1a",
+          "shape": "fe9e8ad565cee8065ba49f1e56454d6f52c0ed055cc876db0aa85e5de16f324a",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "upsert→high"
+            ],
+            "local": [
+              "high(upsert#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H1b",
+          "shape": "fe9e8ad565cee8065ba49f1e56454d6f52c0ed055cc876db0aa85e5de16f324a",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "upsert→high"
+            ],
+            "local": [
+              "high(upsert#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H2a",
+          "shape": "08f8105d6de445af8a639b2a41b9bf3ed6f112cef1221f1dd47b95c953e4ba16",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "97b66fc5c400997108a617658148e76a634af30ed6867510e9f74a5a0dc30895",
+            "3460f80b05300f951a3437448b250d2679cf94a0f9afe28fc484d8fba044dc7b"
+          ]
+        },
+        {
+          "id": "H2b",
+          "shape": "08f8105d6de445af8a639b2a41b9bf3ed6f112cef1221f1dd47b95c953e4ba16",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "97b66fc5c400997108a617658148e76a634af30ed6867510e9f74a5a0dc30895",
+            "3460f80b05300f951a3437448b250d2679cf94a0f9afe28fc484d8fba044dc7b"
+          ]
+        },
+        {
+          "id": "H3a",
+          "shape": "3c6cdb96d1e356f531be994c3bcc1f18d394bf79051c169083b1108964831881",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "e965f8bd63d1bc6b58e8bd53af5557db33d19afa253f7b3cff8e1b1cfbe025a0",
+            "a0de48ae4ee16ba8fbd68f649b69979de94a57ab0edbd620de2338be92d18de9"
+          ]
+        },
+        {
+          "id": "H3b",
+          "shape": "3c6cdb96d1e356f531be994c3bcc1f18d394bf79051c169083b1108964831881",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "e965f8bd63d1bc6b58e8bd53af5557db33d19afa253f7b3cff8e1b1cfbe025a0",
+            "a0de48ae4ee16ba8fbd68f649b69979de94a57ab0edbd620de2338be92d18de9"
+          ]
+        },
+        {
+          "id": "H4a",
+          "shape": "8a72e3cd6cd2f11f1d71e6fdbad7c6cf465f27ddb6c9e59412bf1a8faa9b29ac",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sub→gSum"
+            ],
+            "local": [
+              "append(text#0,time#1,time#2,num#3)",
+              "gSum(append#0,text#1,sub#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H4b",
+          "shape": "8a72e3cd6cd2f11f1d71e6fdbad7c6cf465f27ddb6c9e59412bf1a8faa9b29ac",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sub→gSum"
+            ],
+            "local": [
+              "append(text#0,time#1,time#2,num#3)",
+              "gSum(append#0,text#1,sub#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H5a",
+          "shape": "c3897460c341db8e16b4b2b901b17ad38a225c5139cb59fa41b3a28084a37ed9",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "75b808b1934ed6cccaf9c326269705a9022ffbb0f262e2c0b649c567ef93bddb",
+            "52200ce218c17aa191c877da069a8a73977b58c988f39216148dec6742f58263"
+          ]
+        },
+        {
+          "id": "H5b",
+          "shape": "c3897460c341db8e16b4b2b901b17ad38a225c5139cb59fa41b3a28084a37ed9",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "75b808b1934ed6cccaf9c326269705a9022ffbb0f262e2c0b649c567ef93bddb",
+            "52200ce218c17aa191c877da069a8a73977b58c988f39216148dec6742f58263"
+          ]
+        },
+        {
+          "id": "H6a",
+          "shape": "6d23d3564df2bdae722f5a5953e6cc3bf0565b69f0db49239f3dcebac5c86afb",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "min→gSum"
+            ],
+            "local": [
+              "gSum(append#0,text#1,min#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H6b",
+          "shape": "6d23d3564df2bdae722f5a5953e6cc3bf0565b69f0db49239f3dcebac5c86afb",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "min→gSum"
+            ],
+            "local": [
+              "gSum(append#0,text#1,min#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H7a",
+          "shape": "d76f35bcec854e0d3ab5d56e30dc76154d79737adc9f75bd5dba2b207918d511",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "b8aaa271c3fcb503ddb528ad8eec89c1b932e893e9d48894a97c38008d03d969",
+            "3460f80b05300f951a3437448b250d2679cf94a0f9afe28fc484d8fba044dc7b"
+          ]
+        },
+        {
+          "id": "H7b",
+          "shape": "e12c14f02824f9125ffae59bba42b4255315f1a4a33b68834f98b54c6f422f70",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "261e6f4e8fde4edbe371d260902cb7505d6bbed2cdecbe37e8ff3b803c4e3dd2",
+            "3460f80b05300f951a3437448b250d2679cf94a0f9afe28fc484d8fba044dc7b"
+          ]
+        },
+        {
+          "id": "H8a",
+          "shape": "a7ab4aac0f1f0473b23e73f4859399a1c1bd40cbe3a4a5b7e3c2e26c1ddbf74f",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gMean→bottom"
+            ],
+            "local": [
+              "bottom(gMean#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H8b",
+          "shape": "a7ab4aac0f1f0473b23e73f4859399a1c1bd40cbe3a4a5b7e3c2e26c1ddbf74f",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gMean→bottom"
+            ],
+            "local": [
+              "bottom(gMean#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        }
+      ]
+    },
+    "captured": {
+      "n": 6,
+      "covered": {
+        "ops": 6,
+        "links": 4,
+        "local": 2
+      },
+      "same": 2,
+      "minSources": {
+        "1": 2,
+        "missing": 4
+      },
+      "missing": {
+        "ops": {},
+        "links": {
+          "gMean→bottom": 2
+        },
+        "local": {
+          "append(date#0)": 2,
+          "bottom(gMean#0,num#1)": 2
+        }
+      },
+      "rows": [
+        {
+          "id": "B05",
+          "shape": "36765f47e2a50d47c57b4142c846ee8cbc5baa58654909cec594a803e026de05",
+          "same": true,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "36765f47e2a50d47c57b4142c846ee8cbc5baa58654909cec594a803e026de05"
+          ]
+        },
+        {
+          "id": "B12",
+          "shape": "40d96cd94d3feebe62240dda6e8985279fd6e0d5508094274b10f30a83d638a1",
+          "same": true,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "75b808b1934ed6cccaf9c326269705a9022ffbb0f262e2c0b649c567ef93bddb"
+          ]
+        },
+        {
+          "id": "H7a",
+          "shape": "f2f641f5849f6db3ffaa1d1b320192a1c883b29b3c9520cce2ac15bc40e15b2a",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "append(date#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H7b",
+          "shape": "8b1a6820eab8300f6c4c5bd849177f62e69bed86d7ac5ccffa16037331a3d9a8",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "append(date#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H8a",
+          "shape": "a7ab4aac0f1f0473b23e73f4859399a1c1bd40cbe3a4a5b7e3c2e26c1ddbf74f",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gMean→bottom"
+            ],
+            "local": [
+              "bottom(gMean#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H8b",
+          "shape": "a7ab4aac0f1f0473b23e73f4859399a1c1bd40cbe3a4a5b7e3c2e26c1ddbf74f",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gMean→bottom"
+            ],
+            "local": [
+              "bottom(gMean#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        }
+      ]
+    },
+    "leaveOneShapeOut": {
+      "n": 52,
+      "covered": {
+        "ops": 50,
+        "links": 28,
+        "local": 23
+      },
+      "same": 0,
+      "minSources": {
+        "1": 2,
+        "2": 21,
+        "missing": 29
+      },
+      "missing": {
+        "ops": {
+          "le": 1,
+          "lt": 1
+        },
+        "links": {
+          "append→count": 1,
+          "append→gHigh": 1,
+          "append→gLow": 1,
+          "append→gMean": 1,
+          "date→le": 1,
+          "date→lt": 1,
+          "elapsed→high": 1,
+          "elapsed→low": 1,
+          "elapsed→mean": 1,
+          "elapsed→sum": 1,
+          "gCount→bottom": 1,
+          "gCount→top": 1,
+          "gSum→bottom": 1,
+          "gSum→top": 1,
+          "le": 1,
+          "le→where": 1,
+          "lt": 1,
+          "lt→where": 1,
+          "min→sum": 1,
+          "num→bottom": 1,
+          "num→top": 1,
+          "sub→high": 1,
+          "sub→low": 1,
+          "sub→mean": 1,
+          "sub→sum": 1,
+          "sum→min": 1,
+          "upsert→count": 1,
+          "upsert→low": 1,
+          "upsert→mean": 1,
+          "upsert→sum": 1
+        },
+        "local": {
+          "bottom(gCount#0,gCount#0)": 1,
+          "bottom(gSum#0,num#1)": 1,
+          "count(append#0)": 1,
+          "count(upsert#0)": 1,
+          "gHigh(append#0,text#1,num#2)": 1,
+          "gLow(append#0,text#1,num#2)": 1,
+          "gMean(append#0,text#1,num#2)": 1,
+          "high(append#0,elapsed#1)": 1,
+          "high(append#0,num#1)": 1,
+          "high(append#0,sub#1)": 1,
+          "le(date#0,date#1)": 1,
+          "low(append#0,elapsed#1)": 1,
+          "low(append#0,num#1)": 1,
+          "low(append#0,sub#1)": 1,
+          "low(upsert#0,num#1)": 1,
+          "lt(date#0,date#1)": 1,
+          "mean(append#0,elapsed#1)": 1,
+          "mean(append#0,num#1)": 1,
+          "mean(append#0,sub#1)": 1,
+          "mean(upsert#0,num#1)": 1,
+          "min(num#0,const#1)": 1,
+          "min(sum#0,const#1)": 1,
+          "sum(append#0,elapsed#1)": 1,
+          "sum(append#0,min#1)": 1,
+          "sum(append#0,sub#1)": 1,
+          "sum(upsert#0,num#1)": 1,
+          "top(gCount#0,gCount#0)": 1,
+          "top(gSum#0,num#1)": 1,
+          "where(append#0,le#1)": 1,
+          "where(append#0,lt#1)": 1,
+          "where(gSum#0,ge#1)": 1,
+          "where(gSum#0,gt#1)": 1
+        }
+      },
+      "rows": [
+        {
+          "shape": "ea78088e6af676ed1829b3cc45c2a163be724a0c92abf9b262c7f2420d471f95",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "elapsed→high"
+            ],
+            "local": [
+              "high(append#0,elapsed#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "895a972980e9df8941d62b8ca58cc191fc0cda74e679986cca5d7ae5847f4674",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "low(append#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "17f54e58e64cbd87b481ac8712f2e0e653dea8d944ea379b4db120047e2876d9",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "high(append#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "279006b6ce6a6576e6642b117146c2c529952b1f0fe3651a6a13e4967a7003f0",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "7e6bb886fbd3425a11e343b124e5cdf4894c359ed4d8f1818922916cc25223e5",
+            "67723d0b7b22e35baba075faa6acaf992923ce5b2fb897833572ec04ce11865a"
+          ]
+        },
+        {
+          "shape": "52200ce218c17aa191c877da069a8a73977b58c988f39216148dec6742f58263",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "min→sum"
+            ],
+            "local": [
+              "min(num#0,const#1)",
+              "sum(append#0,min#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "7090bac4fd5b122f783393dbe13d5a68cb71f377189f8fdd82de04dd973b1968",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "7e6bb886fbd3425a11e343b124e5cdf4894c359ed4d8f1818922916cc25223e5",
+            "67723d0b7b22e35baba075faa6acaf992923ce5b2fb897833572ec04ce11865a"
+          ]
+        },
+        {
+          "shape": "0738d6dc9b08d1fe4d950be82c4cd3e69d65b30bf765fead54814a4b4fe5e708",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "895a972980e9df8941d62b8ca58cc191fc0cda74e679986cca5d7ae5847f4674",
+            "c26f18abae35865fd5c8c087177c11670a7c8728906b4a816fdc280ff4ce6e64"
+          ]
+        },
+        {
+          "shape": "75b808b1934ed6cccaf9c326269705a9022ffbb0f262e2c0b649c567ef93bddb",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gSum→top",
+              "num→top"
+            ],
+            "local": [
+              "top(gSum#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "36765f47e2a50d47c57b4142c846ee8cbc5baa58654909cec594a803e026de05",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sub→sum"
+            ],
+            "local": [
+              "sum(append#0,sub#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "6038f7baae5b7f51b03829a105456c060d072001b1800972aedf32e3d7319d90",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "upsert→low"
+            ],
+            "local": [
+              "low(upsert#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "c3757be9c8708d7b92cdf941ddeea37b4dfac470f4f3ccab39b3e5551d7c907b",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "314bd42bf08d3cf5c9b0ceeac5f9b7503ef4fa2c00aaa62c455308b488281cb0"
+          ]
+        },
+        {
+          "shape": "261e6f4e8fde4edbe371d260902cb7505d6bbed2cdecbe37e8ff3b803c4e3dd2",
+          "same": false,
+          "missing": {
+            "ops": [
+              "le"
+            ],
+            "links": [
+              "date→le",
+              "le",
+              "le→where"
+            ],
+            "local": [
+              "le(date#0,date#1)",
+              "where(append#0,le#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "e965f8bd63d1bc6b58e8bd53af5557db33d19afa253f7b3cff8e1b1cfbe025a0",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "where(gSum#0,ge#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "3b961968faf7c14a1aaf78f9fa5477ffcfc3c4c09ac68dc2378fd2c4bb4c4338",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "mean(append#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "edd4286efc889e465981cfb2d80a300d2b94a309e22821fba32fdc820a8795c1",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gSum→bottom",
+              "num→bottom"
+            ],
+            "local": [
+              "bottom(gSum#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "21ab322e748b758c91f6c7f815b7d319bc891169176065a8ebe313b5595893f7",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "elapsed→low"
+            ],
+            "local": [
+              "low(append#0,elapsed#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "7e6bb886fbd3425a11e343b124e5cdf4894c359ed4d8f1818922916cc25223e5",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "279006b6ce6a6576e6642b117146c2c529952b1f0fe3651a6a13e4967a7003f0",
+            "7090bac4fd5b122f783393dbe13d5a68cb71f377189f8fdd82de04dd973b1968"
+          ]
+        },
+        {
+          "shape": "67723d0b7b22e35baba075faa6acaf992923ce5b2fb897833572ec04ce11865a",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "279006b6ce6a6576e6642b117146c2c529952b1f0fe3651a6a13e4967a7003f0",
+            "7090bac4fd5b122f783393dbe13d5a68cb71f377189f8fdd82de04dd973b1968"
+          ]
+        },
+        {
+          "shape": "e1cc2f716d89d291cf04ac3ef4347542cdb0e12d32dc813d575c7a77118545b5",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sub→mean"
+            ],
+            "local": [
+              "mean(append#0,sub#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "588473742159447dc878d1efbd124516735a3d6e3a5d0e31ad772fd779904f3f",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "upsert→mean"
+            ],
+            "local": [
+              "mean(upsert#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "22f1b76bab47a012358fb5ab6f7d069e61a422544073c87d92dc9bf0f146f8bb",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "append→gMean"
+            ],
+            "local": [
+              "gMean(append#0,text#1,num#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "b72345dc8f5bf43e2beccfc3a2e859037981fe50783a345aaa379105d6af76c8",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "7090bac4fd5b122f783393dbe13d5a68cb71f377189f8fdd82de04dd973b1968",
+            "d5d55b37be43508587d98274683b7c01256f03016792fe921010a5bfac7b5e56"
+          ]
+        },
+        {
+          "shape": "97b66fc5c400997108a617658148e76a634af30ed6867510e9f74a5a0dc30895",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "where(gSum#0,gt#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "2a6fed9efbf8aae4e7792c6d9a92be599188f6d3a3520f85ef18fdd12ca29a81",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "append→gLow"
+            ],
+            "local": [
+              "gLow(append#0,text#1,num#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "314bd42bf08d3cf5c9b0ceeac5f9b7503ef4fa2c00aaa62c455308b488281cb0",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gCount→bottom"
+            ],
+            "local": [
+              "bottom(gCount#0,gCount#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "b8aaa271c3fcb503ddb528ad8eec89c1b932e893e9d48894a97c38008d03d969",
+          "same": false,
+          "missing": {
+            "ops": [
+              "lt"
+            ],
+            "links": [
+              "date→lt",
+              "lt",
+              "lt→where"
+            ],
+            "local": [
+              "lt(date#0,date#1)",
+              "where(append#0,lt#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "79b0ce402ddc37652c51bc3fdb055ea80ad931894913685449ecd49375c8b591",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "append→count"
+            ],
+            "local": [
+              "count(append#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "45ce0ac4ddbd8f4579bd61994c142bcfade6eee580148890d55038f3466378d4",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sub→low"
+            ],
+            "local": [
+              "low(append#0,sub#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "e75b3834a308698b0225b5681890dad9771f87ce0fc095d532c76cdd5e807f5b",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "upsert→count"
+            ],
+            "local": [
+              "count(upsert#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "c26f18abae35865fd5c8c087177c11670a7c8728906b4a816fdc280ff4ce6e64",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sum→min"
+            ],
+            "local": [
+              "min(sum#0,const#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "2b905335ee5c20d8716cdc6f8937a0625382d96e51946ceb06744f59d50da28b",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "elapsed→mean"
+            ],
+            "local": [
+              "mean(append#0,elapsed#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "d99be3aa1deaccd0c31629851aef12a3d4cd743f25b62b83e537cf37d6ca5378",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "279006b6ce6a6576e6642b117146c2c529952b1f0fe3651a6a13e4967a7003f0",
+            "7aa52bd8a02203192f1909aadfaff36df44c8da8d1e9421b9e2bbb8d34b323a6"
+          ]
+        },
+        {
+          "shape": "db235beb3c41f1c93fea9d41618383ba7510e8f6b0ac6046f7e254116d0fb8b1",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gCount→top"
+            ],
+            "local": [
+              "top(gCount#0,gCount#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "c308cf67faefcad502c7a986effaf8ade9c841636d1ce6cca4b5ba77ffb66e20",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sub→high"
+            ],
+            "local": [
+              "high(append#0,sub#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "9ab9a2f5d0dc4abfedc1690f9681f03ca89a47204e926d108006eb10bf0a30cf",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "7090bac4fd5b122f783393dbe13d5a68cb71f377189f8fdd82de04dd973b1968",
+            "af4eea72a1cb6ab18e9c1006a40f91c371fa2f8c5f8fadbefb2abf847c949aa9"
+          ]
+        },
+        {
+          "shape": "9acf1619d6dc52796c4f2f48bebd1ec7a053ae8c402a4522f044480875c9e5aa",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "append→gHigh"
+            ],
+            "local": [
+              "gHigh(append#0,text#1,num#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "40d96cd94d3feebe62240dda6e8985279fd6e0d5508094274b10f30a83d638a1",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "75b808b1934ed6cccaf9c326269705a9022ffbb0f262e2c0b649c567ef93bddb"
+          ]
+        },
+        {
+          "shape": "feb6234e215908ba9c9d560860b98933c388d228d701dc638aa7a0f372215256",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "7090bac4fd5b122f783393dbe13d5a68cb71f377189f8fdd82de04dd973b1968",
+            "fa5b7bb8f120af9d4d259679ac02a3aee245fb4a63793de981e461cbc50f8d22"
+          ]
+        },
+        {
+          "shape": "eff8f287abc3bca1b0f2261906913be0f1c7260ac19a5a4213a19149c0432b61",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "279006b6ce6a6576e6642b117146c2c529952b1f0fe3651a6a13e4967a7003f0",
+            "063575d71ba664bcc4c1764eb7e28b9cbc720734c40845a3bb30b81d2b0ee712"
+          ]
+        },
+        {
+          "shape": "7aa52bd8a02203192f1909aadfaff36df44c8da8d1e9421b9e2bbb8d34b323a6",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "7090bac4fd5b122f783393dbe13d5a68cb71f377189f8fdd82de04dd973b1968",
+            "d99be3aa1deaccd0c31629851aef12a3d4cd743f25b62b83e537cf37d6ca5378"
+          ]
+        },
+        {
+          "shape": "af4eea72a1cb6ab18e9c1006a40f91c371fa2f8c5f8fadbefb2abf847c949aa9",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "279006b6ce6a6576e6642b117146c2c529952b1f0fe3651a6a13e4967a7003f0",
+            "9ab9a2f5d0dc4abfedc1690f9681f03ca89a47204e926d108006eb10bf0a30cf"
+          ]
+        },
+        {
+          "shape": "86834d11b8f0cd3ac241b8e09ebe888e03b325f04c345bf6f9edb188628d3670",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "upsert→sum"
+            ],
+            "local": [
+              "sum(upsert#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "99aa2fb9bfe77ba416420d5196db18a08226a6eced850b9030b458f8900abc44",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "7090bac4fd5b122f783393dbe13d5a68cb71f377189f8fdd82de04dd973b1968",
+            "227056d72c4a2e268731f8bcb55ecf97f8295699e0c9cb83880da644cef81e3a"
+          ]
+        },
+        {
+          "shape": "8eb8578157ea6b521bd3275c06d7119bbdbc4a55e5ec1ffac78ea0b3f29b2bbd",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "elapsed→sum"
+            ],
+            "local": [
+              "sum(append#0,elapsed#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "063575d71ba664bcc4c1764eb7e28b9cbc720734c40845a3bb30b81d2b0ee712",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "7090bac4fd5b122f783393dbe13d5a68cb71f377189f8fdd82de04dd973b1968",
+            "eff8f287abc3bca1b0f2261906913be0f1c7260ac19a5a4213a19149c0432b61"
+          ]
+        },
+        {
+          "shape": "a0de48ae4ee16ba8fbd68f649b69979de94a57ab0edbd620de2338be92d18de9",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "7090bac4fd5b122f783393dbe13d5a68cb71f377189f8fdd82de04dd973b1968",
+            "2608a65d372f0089145e7d7b3a778717168c02025bbea217482c0f5beb8b13a4"
+          ]
+        },
+        {
+          "shape": "227056d72c4a2e268731f8bcb55ecf97f8295699e0c9cb83880da644cef81e3a",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "279006b6ce6a6576e6642b117146c2c529952b1f0fe3651a6a13e4967a7003f0",
+            "99aa2fb9bfe77ba416420d5196db18a08226a6eced850b9030b458f8900abc44"
+          ]
+        },
+        {
+          "shape": "3460f80b05300f951a3437448b250d2679cf94a0f9afe28fc484d8fba044dc7b",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "7090bac4fd5b122f783393dbe13d5a68cb71f377189f8fdd82de04dd973b1968",
+            "3367d052564f94ba31bd311866ce8ad945fae7c1552d611b532fa127208d5693"
+          ]
+        },
+        {
+          "shape": "2608a65d372f0089145e7d7b3a778717168c02025bbea217482c0f5beb8b13a4",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "279006b6ce6a6576e6642b117146c2c529952b1f0fe3651a6a13e4967a7003f0",
+            "a0de48ae4ee16ba8fbd68f649b69979de94a57ab0edbd620de2338be92d18de9"
+          ]
+        },
+        {
+          "shape": "3367d052564f94ba31bd311866ce8ad945fae7c1552d611b532fa127208d5693",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "279006b6ce6a6576e6642b117146c2c529952b1f0fe3651a6a13e4967a7003f0",
+            "3460f80b05300f951a3437448b250d2679cf94a0f9afe28fc484d8fba044dc7b"
+          ]
+        },
+        {
+          "shape": "fa5b7bb8f120af9d4d259679ac02a3aee245fb4a63793de981e461cbc50f8d22",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "279006b6ce6a6576e6642b117146c2c529952b1f0fe3651a6a13e4967a7003f0",
+            "feb6234e215908ba9c9d560860b98933c388d228d701dc638aa7a0f372215256"
+          ]
+        },
+        {
+          "shape": "d5d55b37be43508587d98274683b7c01256f03016792fe921010a5bfac7b5e56",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "279006b6ce6a6576e6642b117146c2c529952b1f0fe3651a6a13e4967a7003f0",
+            "b72345dc8f5bf43e2beccfc3a2e859037981fe50783a345aaa379105d6af76c8"
+          ]
+        }
+      ]
+    }
+  },
+  "full": {
+    "shapes": 52,
+    "dictionary": {
+      "dcd4837194c8828bc661667a766b81e0fcd30b952b246960e00edb58554f711f": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "high",
+          3,
+          2
+        ],
+        [
+          "show",
+          4
+        ],
+        [
+          "edit",
+          3
+        ],
+        [
+          "remove",
+          3
+        ]
+      ],
+      "8be06248fbae10e2eac0228bf2029b213e9a764b16c3e47ce0f6c77226df77cd": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "low",
+          2,
+          1
+        ],
+        [
+          "show",
+          3
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "e1cdb3549a5010533b6e5ac5f914388e6a419c621281bee49d0479fdd2ce93e0": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "high",
+          2,
+          1
+        ],
+        [
+          "show",
+          3
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "5426c839506dc01fb27033dddaec965ee6a1de26cdd576979dfdf963eae1c112": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gSum",
+          5,
+          0,
+          1
+        ],
+        [
+          "table",
+          6,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "23d6168bb7a5e340a4ca3b972bcdfa3dfeabea833a577fd0ed2edd37d6d21b3a": [
+        [
+          "num"
+        ],
+        [
+          "append",
+          0
+        ],
+        [
+          "const"
+        ],
+        [
+          "min",
+          0,
+          2
+        ],
+        [
+          "sum",
+          1,
+          3
+        ],
+        [
+          "show",
+          4
+        ],
+        [
+          "edit",
+          1
+        ],
+        [
+          "remove",
+          1
+        ]
+      ],
+      "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "sum",
+          5,
+          1
+        ],
+        [
+          "show",
+          6
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "5e2ff8ee700432c64a38b8f7ccb4997c538a4866eae74b37e2f7e76b6671a719": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "sum",
+          2,
+          1
+        ],
+        [
+          "show",
+          3
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "8e4103cde8b37d96bfe654eeb2129a8f8ea6fbd5d997aa4d5afb853b183d026d": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gSum",
+          2,
+          0,
+          1
+        ],
+        [
+          "top",
+          3,
+          1
+        ],
+        [
+          "list",
+          4,
+          0
+        ],
+        [
+          "table",
+          3,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "55257e79fdb042ca760cca62713cce9dfbda6fc9fe535e8cc6244432343b4c25": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "num"
+        ],
+        [
+          "sub",
+          2,
+          3
+        ],
+        [
+          "min",
+          3,
+          4
+        ],
+        [
+          "nonnegative",
+          5
+        ],
+        [
+          "append",
+          0,
+          1,
+          3
+        ],
+        [
+          "guard",
+          7,
+          6
+        ],
+        [
+          "sum",
+          7,
+          4
+        ],
+        [
+          "show",
+          9
+        ],
+        [
+          "edit",
+          7
+        ],
+        [
+          "remove",
+          7
+        ]
+      ],
+      "cd044416b305a1a7e7484a6d6981a924574dcef9f92c47e70429b2f1abe76ce8": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "upsert",
+          0,
+          1
+        ],
+        [
+          "low",
+          2,
+          1
+        ],
+        [
+          "show",
+          3
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "2741d6706e84ac5371ca0481958f42a1100e0843577e0ddd972b737282e97fbd": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gCount",
+          2,
+          0
+        ],
+        [
+          "table",
+          3,
+          0,
+          3
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "c08c492f4b46ab01060145d8fdb6b9834ceee8b017cff13d4873548326bc3c6f": [
+        [
+          "text"
+        ],
+        [
+          "date"
+        ],
+        [
+          "date"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "le",
+          1,
+          2
+        ],
+        [
+          "where",
+          3,
+          4
+        ],
+        [
+          "list",
+          5,
+          0
+        ],
+        [
+          "edit",
+          3
+        ],
+        [
+          "remove",
+          3
+        ]
+      ],
+      "3e7b3040e1543e2c10f4648051af1d60da7670b4791ca1f3d3d5f9c7af79f5f4": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gSum",
+          2,
+          0,
+          1
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          4,
+          5
+        ],
+        [
+          "table",
+          6,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "931b755958a0452280bc8f0cc3cbed87432480e4d0b4bb51ae357acd457e440a": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "mean",
+          2,
+          1
+        ],
+        [
+          "show",
+          3
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "bede9704bb8f61e20d8d688934e09714d51068d8103628c072ef03c69ede39c3": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gSum",
+          2,
+          0,
+          1
+        ],
+        [
+          "bottom",
+          3,
+          1
+        ],
+        [
+          "list",
+          4,
+          0
+        ],
+        [
+          "table",
+          3,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "aa280cc4be7ee1e3afe0f0052ed07a65894f9aba44582ab5141cb32b4d8aea28": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "low",
+          3,
+          2
+        ],
+        [
+          "show",
+          4
+        ],
+        [
+          "edit",
+          3
+        ],
+        [
+          "remove",
+          3
+        ]
+      ],
+      "7110f3a28504a39f1ad76703e5efe7afc9ce9f35fd83594da0208f349a14365f": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "sum",
+          5,
+          1
+        ],
+        [
+          "show",
+          6
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "909a486090dea0ee72204b526bfb973a5b3d9459506bf4b32c3fca2d758553fa": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gSum",
+          5,
+          0,
+          1
+        ],
+        [
+          "table",
+          6,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "a1361f52ca951d04d4fab30280d61dbdf11cf62fa806490edc8a7a8499f4def9": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "num"
+        ],
+        [
+          "sub",
+          2,
+          3
+        ],
+        [
+          "min",
+          3,
+          4
+        ],
+        [
+          "nonnegative",
+          5
+        ],
+        [
+          "append",
+          0,
+          1,
+          3
+        ],
+        [
+          "guard",
+          7,
+          6
+        ],
+        [
+          "mean",
+          7,
+          4
+        ],
+        [
+          "show",
+          9
+        ],
+        [
+          "edit",
+          7
+        ],
+        [
+          "remove",
+          7
+        ]
+      ],
+      "e284a5338cdcd2f4fba80be4b0179bdd07725a38ef923bf2343f047eae8b5fe1": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "upsert",
+          0,
+          1
+        ],
+        [
+          "mean",
+          2,
+          1
+        ],
+        [
+          "show",
+          3
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "b17a5c04e04e49722274a8433d11a604742d6fe9a7665962b6ab924558326f25": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gMean",
+          2,
+          0,
+          1
+        ],
+        [
+          "table",
+          3,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "f32ec5524c1c4223e9c3f68ce406b08b335988406ca43ae61b650be234e88f9e": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "low",
+          5,
+          1
+        ],
+        [
+          "show",
+          6
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "c374653bc3feefa1456b1fdc51e2362469bb38c9351302615c5e0e351895f384": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gSum",
+          2,
+          0,
+          1
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          4,
+          5
+        ],
+        [
+          "table",
+          6,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "023e91a488bc943d45f5d33d2152e2b416caf59f30c0bcfed13a52cd3f8ab52a": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gLow",
+          2,
+          0,
+          1
+        ],
+        [
+          "table",
+          3,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "70c7101b7a566da3b7a24f466dca8ae39e0fc09a3cc6fa1c9b1563ad9600cdcb": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gCount",
+          2,
+          0
+        ],
+        [
+          "bottom",
+          3,
+          3
+        ],
+        [
+          "list",
+          4,
+          0
+        ],
+        [
+          "table",
+          3,
+          0,
+          3
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "0ed3810cd8927adf8bcd6957582ccc94ae0cca89211002fc75775e768c02be6d": [
+        [
+          "text"
+        ],
+        [
+          "date"
+        ],
+        [
+          "date"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "lt",
+          1,
+          2
+        ],
+        [
+          "where",
+          3,
+          4
+        ],
+        [
+          "list",
+          5,
+          0
+        ],
+        [
+          "edit",
+          3
+        ],
+        [
+          "remove",
+          3
+        ]
+      ],
+      "2a36d52f8ca1e48ba91247792063e2e2a93556c0645fb25f8c07cb0336e02502": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "count",
+          2
+        ],
+        [
+          "show",
+          3
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "985ac08c64b6bbc7330527dde4b7fac093eaf16d61d7281ca47d8e60f4f06ceb": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "num"
+        ],
+        [
+          "sub",
+          2,
+          3
+        ],
+        [
+          "min",
+          3,
+          4
+        ],
+        [
+          "nonnegative",
+          5
+        ],
+        [
+          "append",
+          0,
+          1,
+          3
+        ],
+        [
+          "guard",
+          7,
+          6
+        ],
+        [
+          "low",
+          7,
+          4
+        ],
+        [
+          "show",
+          9
+        ],
+        [
+          "edit",
+          7
+        ],
+        [
+          "remove",
+          7
+        ]
+      ],
+      "e6732f7651d499b58c0729f6fdc0a5ec23c60ae9f79d97d3d480fc6aff1b5b3f": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "upsert",
+          0,
+          1
+        ],
+        [
+          "count",
+          2
+        ],
+        [
+          "show",
+          3
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "8ecd53d0333c4a765bcb5f80f75182870df91e23cd81901321becfaf02e8fcaa": [
+        [
+          "num"
+        ],
+        [
+          "append",
+          0
+        ],
+        [
+          "const"
+        ],
+        [
+          "sum",
+          1,
+          0
+        ],
+        [
+          "min",
+          3,
+          2
+        ],
+        [
+          "show",
+          4
+        ],
+        [
+          "edit",
+          1
+        ],
+        [
+          "remove",
+          1
+        ]
+      ],
+      "41384eb74f58383d0969c769b8a09f345ca217c9d8521c2ffda906832c90100e": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "mean",
+          3,
+          2
+        ],
+        [
+          "show",
+          4
+        ],
+        [
+          "edit",
+          3
+        ],
+        [
+          "remove",
+          3
+        ]
+      ],
+      "67372a0a5332b267a4edc5e84e8023cc48c17b603cfe0f558402057b02b47056": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gCount",
+          5,
+          0
+        ],
+        [
+          "table",
+          6,
+          0,
+          6
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "44a2400fb162ccdaecf2e95da41e8363f0a5951a92dbcd77ecc23c8efd3dc2c0": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gCount",
+          2,
+          0
+        ],
+        [
+          "top",
+          3,
+          3
+        ],
+        [
+          "list",
+          4,
+          0
+        ],
+        [
+          "table",
+          3,
+          0,
+          3
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "54af2868019de1e60a1568a3dfeb11bbc9677731cded42143c1faf2bf4bf9fed": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "num"
+        ],
+        [
+          "sub",
+          2,
+          3
+        ],
+        [
+          "min",
+          3,
+          4
+        ],
+        [
+          "nonnegative",
+          5
+        ],
+        [
+          "append",
+          0,
+          1,
+          3
+        ],
+        [
+          "guard",
+          7,
+          6
+        ],
+        [
+          "high",
+          7,
+          4
+        ],
+        [
+          "show",
+          9
+        ],
+        [
+          "edit",
+          7
+        ],
+        [
+          "remove",
+          7
+        ]
+      ],
+      "9fff2ee27da6b80035933993b16170a49d6ebfa42c570162b60e680171d7b054": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gHigh",
+          5,
+          0,
+          1
+        ],
+        [
+          "table",
+          6,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "7a8f6cff714c19681278d2f31691a27d1f8ebeb53c1cce9a6cbe81cde03b62f8": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gHigh",
+          2,
+          0,
+          1
+        ],
+        [
+          "table",
+          3,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "7b71ed222cb5707966af226b56b919aa4335176433ebbcf0f203de629aac8762": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "gSum",
+          2,
+          0,
+          1
+        ],
+        [
+          "table",
+          3,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "84876bbf90f155c507e63d891cc826c02bdf86d8361fb01b11b859b09702e0d3": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gLow",
+          5,
+          0,
+          1
+        ],
+        [
+          "table",
+          6,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "474bb41fbd95b538a8f2186f1a337829ca04152f868b78b9dcc71769c97cf73a": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gMean",
+          5,
+          0,
+          1
+        ],
+        [
+          "table",
+          6,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "73966479c987aa248c4bd6e77f3edf812beda52266603106ac939d1363014891": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gCount",
+          5,
+          0
+        ],
+        [
+          "table",
+          6,
+          0,
+          6
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "4f9afca442a67fda553b3c6d5436dad3adddc79b62597a346ae1ea874b7d879e": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gHigh",
+          5,
+          0,
+          1
+        ],
+        [
+          "table",
+          6,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "c3ec5b81af02eda3178c75db612f9b9c8c2f586f01179bf47ffbd1de63bfffe5": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "upsert",
+          0,
+          1
+        ],
+        [
+          "sum",
+          2,
+          1
+        ],
+        [
+          "show",
+          3
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "cddafcba844c18c762e063451dd29d53dd0d2d57610d97bbe489a50ad1cc28c8": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "high",
+          5,
+          1
+        ],
+        [
+          "show",
+          6
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "4e84897c1c48dc0752e3e8603d0feb3cd422f173d9490d8332bc75d40ed39c49": [
+        [
+          "time"
+        ],
+        [
+          "time"
+        ],
+        [
+          "elapsed",
+          0,
+          1
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "sum",
+          3,
+          2
+        ],
+        [
+          "show",
+          4
+        ],
+        [
+          "edit",
+          3
+        ],
+        [
+          "remove",
+          3
+        ]
+      ],
+      "ca41eb22e44ab18e40c3f4b502d81a231e25ca29c763914eb8e09dcfc117f431": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gMean",
+          5,
+          0,
+          1
+        ],
+        [
+          "table",
+          6,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "ba0481b4af8bb3dddfd80477146cc3cd8451bb5f652e379f60c802e42dd62e49": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "mean",
+          5,
+          1
+        ],
+        [
+          "show",
+          6
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "03e069265da8ce24f1e3e128d421b75e22e2112b792eb9b1c4f118e2533089cf": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "high",
+          5,
+          1
+        ],
+        [
+          "show",
+          6
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "628a4757a5c42e72dd5b4c325951a1bcd2076086a86974aace0a9c2412653078": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "ge",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "count",
+          5
+        ],
+        [
+          "show",
+          6
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "a6ae49d2db4c7b495dedd6e3de0da9d1ff0edf2b030a5e15cdbb55ec48444d31": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "mean",
+          5,
+          1
+        ],
+        [
+          "show",
+          6
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "461171d509eeffed8fd19eeb068ea53b4fa2dc62b19c980ea81188e4be28f4af": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "count",
+          5
+        ],
+        [
+          "show",
+          6
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "8d32478d47bfdfbd28decb2e8a9571eb5dc38dc31d80d9d0fcfba746fca762f1": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "gLow",
+          5,
+          0,
+          1
+        ],
+        [
+          "table",
+          6,
+          0,
+          1
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ],
+      "573437723774f4a74cea8ff56d3ea0fcee5c55345e09f46045cced2918ef83e5": [
+        [
+          "text"
+        ],
+        [
+          "num"
+        ],
+        [
+          "append",
+          0,
+          1
+        ],
+        [
+          "const"
+        ],
+        [
+          "gt",
+          1,
+          3
+        ],
+        [
+          "where",
+          2,
+          4
+        ],
+        [
+          "low",
+          5,
+          1
+        ],
+        [
+          "show",
+          6
+        ],
+        [
+          "edit",
+          2
+        ],
+        [
+          "remove",
+          2
+        ]
+      ]
+    },
+    "open": {
+      "n": 9,
+      "covered": {
+        "ops": 1,
+        "links": 1,
+        "local": 1
+      },
+      "same": 0,
+      "minSources": {
+        "1": 1,
+        "missing": 8
+      },
+      "missing": {
+        "ops": {
+          "div": 4,
+          "mul": 3,
+          "add": 2,
+          "day": 2,
+          "eq": 2,
+          "ceil": 1,
+          "clear": 1,
+          "explode": 1,
+          "filled": 1,
+          "floor": 1,
+          "if": 1,
+          "literal": 1,
+          "max": 1,
+          "not": 1,
+          "or": 1
+        },
+        "links": {
+          "const→div": 4,
+          "div": 4,
+          "mul": 3,
+          "add": 2,
+          "const→mul": 2,
+          "date→day": 2,
+          "day": 2,
+          "eq": 2,
+          "mul→sub": 2,
+          "num→div": 2,
+          "add→nonnegative": 1,
+          "add→show": 1,
+          "append→clear": 1,
+          "append→table": 1,
+          "ceil": 1,
+          "ceil→max": 1,
+          "clear": 1,
+          "const→eq": 1,
+          "const→max": 1,
+          "date→gSum": 1,
+          "date→list": 1,
+          "date→table": 1,
+          "day→bottom": 1,
+          "day→sub": 1,
+          "div→add": 1,
+          "div→ceil": 1,
+          "div→floor": 1,
+          "div→mul": 1,
+          "div→show": 1,
+          "eq→or": 1,
+          "eq→where": 1,
+          "explode": 1,
+          "explode→gCount": 1,
+          "explode→list": 1,
+          "filled": 1,
+          "filled→not": 1,
+          "floor": 1,
+          "floor→mul": 1,
+          "gCount→eq": 1,
+          "gCount→where": 1,
+          "ge→if": 1,
+          "if": 1,
+          "if→show": 1,
+          "literal": 1,
+          "literal→if": 1,
+          "max": 1,
+          "max→mul": 1,
+          "mul→table": 1,
+          "not": 1,
+          "not→or": 1,
+          "num→add": 1,
+          "num→mul": 1,
+          "or": 1,
+          "or→or": 1,
+          "or→where": 1,
+          "sub→div": 1,
+          "sub→ge": 1,
+          "sub→show": 1,
+          "sub→sub": 1,
+          "sum→add": 1,
+          "sum→div": 1,
+          "sum→sub": 1,
+          "text→eq": 1,
+          "text→explode": 1,
+          "text→filled": 1,
+          "upsert→explode": 1,
+          "where→bottom": 1
+        },
+        "local": {
+          "day(date#0)": 2,
+          "div(num#0,const#1)": 2,
+          "add(div#0,div#1)": 1,
+          "add(sum#0,num#1)": 1,
+          "append(date#0,num#1)": 1,
+          "append(text#0,text#1,text#2)": 1,
+          "bottom(where#0,day#1)": 1,
+          "ceil(div#0)": 1,
+          "clear(append#0)": 1,
+          "div(sub#0,const#1)": 1,
+          "div(sum#0,const#1)": 1,
+          "eq(gCount#0,const#1)": 1,
+          "eq(text#0,text#1)": 1,
+          "explode(upsert#0,text#1,text#2)": 1,
+          "filled(text#0)": 1,
+          "floor(div#0)": 1,
+          "gCount(explode#0,explode#0)": 1,
+          "gSum(append#0,date#1,num#2)": 1,
+          "ge(sub#0,const#1)": 1,
+          "if(ge#0,literal#1,literal#2)": 1,
+          "list(bottom#0,date#1)": 1,
+          "list(where#0,explode#1)": 1,
+          "literal()": 1,
+          "max(ceil#0,const#1)": 1,
+          "mul(floor#0,const#1)": 1,
+          "mul(max#0,const#1)": 1,
+          "mul(num#0,div#1)": 1,
+          "nonnegative(add#0)": 1,
+          "not(filled#0)": 1,
+          "or(eq#0,eq#1)": 1,
+          "or(or#0,not#1)": 1,
+          "show(add#0)": 1,
+          "show(div#0)": 1,
+          "show(if#0)": 1,
+          "show(sub#0)": 1,
+          "sub(day#0,day#1)": 1,
+          "sub(mul#0,sum#1)": 1,
+          "sub(sub#0,mul#1)": 1,
+          "table(append#0,text#1,mul#2)": 1,
+          "table(where#0,date#1,num#2)": 1,
+          "table(where#0,text#1,text#2,text#3)": 1,
+          "upsert(text#0,text#1)": 1,
+          "where(append#0,or#1)": 1,
+          "where(gCount#0,eq#1)": 1
+        }
+      },
+      "rows": [
+        {
+          "id": "A03",
+          "shape": "b1b4c60c424eb4a47815ce28a6959ca39443863f4dea7835eebbf68659f16dbb",
+          "same": false,
+          "missing": {
+            "ops": [
+              "day",
+              "div",
+              "floor",
+              "if",
+              "literal",
+              "mul"
+            ],
+            "links": [
+              "const→div",
+              "const→mul",
+              "date→day",
+              "day",
+              "day→sub",
+              "div",
+              "div→floor",
+              "floor",
+              "floor→mul",
+              "ge→if",
+              "if",
+              "if→show",
+              "literal",
+              "literal→if",
+              "mul",
+              "mul→sub",
+              "sub→div",
+              "sub→ge",
+              "sub→sub"
+            ],
+            "local": [
+              "day(date#0)",
+              "div(sub#0,const#1)",
+              "floor(div#0)",
+              "ge(sub#0,const#1)",
+              "if(ge#0,literal#1,literal#2)",
+              "literal()",
+              "mul(floor#0,const#1)",
+              "show(if#0)",
+              "sub(day#0,day#1)",
+              "sub(sub#0,mul#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "A11",
+          "shape": "21860f9464fe6514065a4adeb24a3dc3a4a3f6bfda9051c7f716d76a23d46f77",
+          "same": false,
+          "missing": {
+            "ops": [
+              "add",
+              "ceil",
+              "div",
+              "max",
+              "mul"
+            ],
+            "links": [
+              "add",
+              "add→nonnegative",
+              "ceil",
+              "ceil→max",
+              "const→div",
+              "const→max",
+              "const→mul",
+              "div",
+              "div→ceil",
+              "max",
+              "max→mul",
+              "mul",
+              "mul→sub",
+              "num→add",
+              "sub→show",
+              "sum→add",
+              "sum→div",
+              "sum→sub"
+            ],
+            "local": [
+              "add(sum#0,num#1)",
+              "ceil(div#0)",
+              "div(sum#0,const#1)",
+              "max(ceil#0,const#1)",
+              "mul(max#0,const#1)",
+              "nonnegative(add#0)",
+              "show(sub#0)",
+              "sub(mul#0,sum#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "A13",
+          "shape": "fbd96ba32a9bd24da41a42657f63571920e974d6d61e1bdb9553afcc8509b19d",
+          "same": false,
+          "missing": {
+            "ops": [
+              "div",
+              "mul"
+            ],
+            "links": [
+              "append→table",
+              "const→div",
+              "div",
+              "div→mul",
+              "mul",
+              "mul→table",
+              "num→div",
+              "num→mul"
+            ],
+            "local": [
+              "div(num#0,const#1)",
+              "mul(num#0,div#1)",
+              "table(append#0,text#1,mul#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "B01",
+          "shape": "1a45f66e361b934020d7cb21a4dc3e4f70cf62c8bef3d065237420e39d7d8329",
+          "same": false,
+          "missing": {
+            "ops": [
+              "add",
+              "div"
+            ],
+            "links": [
+              "add",
+              "add→show",
+              "const→div",
+              "div",
+              "div→add",
+              "div→show",
+              "num→div"
+            ],
+            "local": [
+              "add(div#0,div#1)",
+              "div(num#0,const#1)",
+              "show(add#0)",
+              "show(div#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "B03",
+          "shape": "d62302824778fd377e9f7362f3615dd8e3beff991b646ccbd69d6cae7e778bc2",
+          "same": false,
+          "missing": {
+            "ops": [
+              "day"
+            ],
+            "links": [
+              "date→day",
+              "date→gSum",
+              "date→list",
+              "date→table",
+              "day",
+              "day→bottom",
+              "where→bottom"
+            ],
+            "local": [
+              "append(date#0,num#1)",
+              "bottom(where#0,day#1)",
+              "day(date#0)",
+              "gSum(append#0,date#1,num#2)",
+              "list(bottom#0,date#1)",
+              "table(where#0,date#1,num#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "B05",
+          "shape": "d1f71e0e9c10d76e4aaaee11a01c1cbefabdcdc114e0e3ba972d16dc080f188d",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "55257e79fdb042ca760cca62713cce9dfbda6fc9fe535e8cc6244432343b4c25"
+          ]
+        },
+        {
+          "id": "B10",
+          "shape": "15c8284bb080f721167642307409a3b05ecf2c7de6ee9f0e2813feb71c5105f3",
+          "same": false,
+          "missing": {
+            "ops": [
+              "eq",
+              "explode"
+            ],
+            "links": [
+              "const→eq",
+              "eq",
+              "eq→where",
+              "explode",
+              "explode→gCount",
+              "explode→list",
+              "gCount→eq",
+              "gCount→where",
+              "text→explode",
+              "upsert→explode"
+            ],
+            "local": [
+              "eq(gCount#0,const#1)",
+              "explode(upsert#0,text#1,text#2)",
+              "gCount(explode#0,explode#0)",
+              "list(where#0,explode#1)",
+              "upsert(text#0,text#1)",
+              "where(gCount#0,eq#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "B12",
+          "shape": "f3980e8389a5ab2debe06ac7ce6d1d592dd70adef2842ff70ec5b9bd802b67d7",
+          "same": false,
+          "missing": {
+            "ops": [
+              "clear"
+            ],
+            "links": [
+              "append→clear",
+              "clear"
+            ],
+            "local": [
+              "clear(append#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "B13",
+          "shape": "4d5090d083b872ab4c2c13ef9e89d2f67d6d34b20f54ecf8368f228b7143a6a3",
+          "same": false,
+          "missing": {
+            "ops": [
+              "eq",
+              "filled",
+              "not",
+              "or"
+            ],
+            "links": [
+              "eq",
+              "eq→or",
+              "filled",
+              "filled→not",
+              "not",
+              "not→or",
+              "or",
+              "or→or",
+              "or→where",
+              "text→eq",
+              "text→filled"
+            ],
+            "local": [
+              "append(text#0,text#1,text#2)",
+              "eq(text#0,text#1)",
+              "filled(text#0)",
+              "not(filled#0)",
+              "or(eq#0,eq#1)",
+              "or(or#0,not#1)",
+              "table(where#0,text#1,text#2,text#3)",
+              "where(append#0,or#1)"
+            ]
+          },
+          "localFrom": null
+        }
+      ]
+    },
+    "targeted": {
+      "n": 16,
+      "covered": {
+        "ops": 16,
+        "links": 6,
+        "local": 6
+      },
+      "same": 0,
+      "minSources": {
+        "2": 6,
+        "missing": 10
+      },
+      "missing": {
+        "ops": {},
+        "links": {
+          "min→table": 4,
+          "gMean→bottom": 2,
+          "min→gSum": 2,
+          "sub→gSum": 2,
+          "sub→table": 2,
+          "upsert→high": 2
+        },
+        "local": {
+          "table(gSum#0,text#1,min#2)": 4,
+          "append(text#0,time#1,time#2,num#3)": 2,
+          "bottom(gMean#0,num#1)": 2,
+          "gSum(append#0,text#1,min#2)": 2,
+          "gSum(append#0,text#1,sub#2)": 2,
+          "high(upsert#0,num#1)": 2,
+          "table(gSum#0,text#1,sub#2)": 2
+        }
+      },
+      "rows": [
+        {
+          "id": "H1a",
+          "shape": "db868cd5cf507ff4bb0780d0fb7ee3074bcc3870558b1f4f40e1e162611ce51a",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "upsert→high"
+            ],
+            "local": [
+              "high(upsert#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H1b",
+          "shape": "db868cd5cf507ff4bb0780d0fb7ee3074bcc3870558b1f4f40e1e162611ce51a",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "upsert→high"
+            ],
+            "local": [
+              "high(upsert#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H2a",
+          "shape": "0734a06c578df973d9b4bc332dd2991763f87b6c19cd588f9461c84aedd255f9",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "c374653bc3feefa1456b1fdc51e2362469bb38c9351302615c5e0e351895f384",
+            "628a4757a5c42e72dd5b4c325951a1bcd2076086a86974aace0a9c2412653078"
+          ]
+        },
+        {
+          "id": "H2b",
+          "shape": "0734a06c578df973d9b4bc332dd2991763f87b6c19cd588f9461c84aedd255f9",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "c374653bc3feefa1456b1fdc51e2362469bb38c9351302615c5e0e351895f384",
+            "628a4757a5c42e72dd5b4c325951a1bcd2076086a86974aace0a9c2412653078"
+          ]
+        },
+        {
+          "id": "H3a",
+          "shape": "35168d96387275bbf77586f34e5611201ead2a18046566677bfaf3e725bc29b5",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "3e7b3040e1543e2c10f4648051af1d60da7670b4791ca1f3d3d5f9c7af79f5f4",
+            "ba0481b4af8bb3dddfd80477146cc3cd8451bb5f652e379f60c802e42dd62e49"
+          ]
+        },
+        {
+          "id": "H3b",
+          "shape": "35168d96387275bbf77586f34e5611201ead2a18046566677bfaf3e725bc29b5",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "3e7b3040e1543e2c10f4648051af1d60da7670b4791ca1f3d3d5f9c7af79f5f4",
+            "ba0481b4af8bb3dddfd80477146cc3cd8451bb5f652e379f60c802e42dd62e49"
+          ]
+        },
+        {
+          "id": "H4a",
+          "shape": "5a5dbd17a7148e0ee9eea17b85e4f796f7f48894d208821637add7b548ff7c45",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sub→gSum",
+              "sub→table"
+            ],
+            "local": [
+              "append(text#0,time#1,time#2,num#3)",
+              "gSum(append#0,text#1,sub#2)",
+              "table(gSum#0,text#1,sub#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H4b",
+          "shape": "5a5dbd17a7148e0ee9eea17b85e4f796f7f48894d208821637add7b548ff7c45",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sub→gSum",
+              "sub→table"
+            ],
+            "local": [
+              "append(text#0,time#1,time#2,num#3)",
+              "gSum(append#0,text#1,sub#2)",
+              "table(gSum#0,text#1,sub#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H5a",
+          "shape": "60ed0f4fd5cd61021df099993a56c49ff9cc60ee220f59bb72f8122b929873c9",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "min→table"
+            ],
+            "local": [
+              "table(gSum#0,text#1,min#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H5b",
+          "shape": "60ed0f4fd5cd61021df099993a56c49ff9cc60ee220f59bb72f8122b929873c9",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "min→table"
+            ],
+            "local": [
+              "table(gSum#0,text#1,min#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H6a",
+          "shape": "94578f217dadc7df871c911a183abb83a3a8b2f531963d57bdf4954d7feb2064",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "min→gSum",
+              "min→table"
+            ],
+            "local": [
+              "gSum(append#0,text#1,min#2)",
+              "table(gSum#0,text#1,min#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H6b",
+          "shape": "94578f217dadc7df871c911a183abb83a3a8b2f531963d57bdf4954d7feb2064",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "min→gSum",
+              "min→table"
+            ],
+            "local": [
+              "gSum(append#0,text#1,min#2)",
+              "table(gSum#0,text#1,min#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H7a",
+          "shape": "dbc8840cc96736d7efe685583ddd65e061a0d57b8301b9d69b058db2e1a130e3",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "0ed3810cd8927adf8bcd6957582ccc94ae0cca89211002fc75775e768c02be6d",
+            "628a4757a5c42e72dd5b4c325951a1bcd2076086a86974aace0a9c2412653078"
+          ]
+        },
+        {
+          "id": "H7b",
+          "shape": "684a1ef5ca9c7b327e451c47dc651299e913060ad33fa1530346e9d31db3b7ee",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "c08c492f4b46ab01060145d8fdb6b9834ceee8b017cff13d4873548326bc3c6f",
+            "628a4757a5c42e72dd5b4c325951a1bcd2076086a86974aace0a9c2412653078"
+          ]
+        },
+        {
+          "id": "H8a",
+          "shape": "8098952e97f8ffc61cfce32b76e9df974813356f35b53e0f16cd4acf2df39164",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gMean→bottom"
+            ],
+            "local": [
+              "bottom(gMean#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H8b",
+          "shape": "8098952e97f8ffc61cfce32b76e9df974813356f35b53e0f16cd4acf2df39164",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gMean→bottom"
+            ],
+            "local": [
+              "bottom(gMean#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        }
+      ]
+    },
+    "captured": {
+      "n": 6,
+      "covered": {
+        "ops": 6,
+        "links": 4,
+        "local": 2
+      },
+      "same": 2,
+      "minSources": {
+        "1": 2,
+        "missing": 4
+      },
+      "missing": {
+        "ops": {},
+        "links": {
+          "gMean→bottom": 2
+        },
+        "local": {
+          "append(date#0)": 2,
+          "bottom(gMean#0,num#1)": 2
+        }
+      },
+      "rows": [
+        {
+          "id": "B05",
+          "shape": "55257e79fdb042ca760cca62713cce9dfbda6fc9fe535e8cc6244432343b4c25",
+          "same": true,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "55257e79fdb042ca760cca62713cce9dfbda6fc9fe535e8cc6244432343b4c25"
+          ]
+        },
+        {
+          "id": "B12",
+          "shape": "7b71ed222cb5707966af226b56b919aa4335176433ebbcf0f203de629aac8762",
+          "same": true,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "8e4103cde8b37d96bfe654eeb2129a8f8ea6fbd5d997aa4d5afb853b183d026d"
+          ]
+        },
+        {
+          "id": "H7a",
+          "shape": "41b67f8379937e5fa56dc968d774c58cc958b6985ef2bdad96636383ee56d3d2",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "append(date#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H7b",
+          "shape": "4a594e5a61b6c90d3be00c6b5302295fdc11aa4bc69165f586e0c192531794bb",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "append(date#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H8a",
+          "shape": "906b0ada6e95098858bda67e7e017a6c93f7e857a45f369966fbc81bb316db41",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gMean→bottom"
+            ],
+            "local": [
+              "bottom(gMean#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "id": "H8b",
+          "shape": "906b0ada6e95098858bda67e7e017a6c93f7e857a45f369966fbc81bb316db41",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gMean→bottom"
+            ],
+            "local": [
+              "bottom(gMean#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        }
+      ]
+    },
+    "leaveOneShapeOut": {
+      "n": 52,
+      "covered": {
+        "ops": 50,
+        "links": 28,
+        "local": 23
+      },
+      "same": 0,
+      "minSources": {
+        "1": 2,
+        "2": 21,
+        "missing": 29
+      },
+      "missing": {
+        "ops": {
+          "le": 1,
+          "lt": 1
+        },
+        "links": {
+          "append→count": 1,
+          "append→gHigh": 1,
+          "append→gLow": 1,
+          "append→gMean": 1,
+          "date→le": 1,
+          "date→lt": 1,
+          "elapsed→high": 1,
+          "elapsed→low": 1,
+          "elapsed→mean": 1,
+          "elapsed→sum": 1,
+          "gCount→bottom": 1,
+          "gCount→top": 1,
+          "gSum→bottom": 1,
+          "gSum→top": 1,
+          "le": 1,
+          "le→where": 1,
+          "lt": 1,
+          "lt→where": 1,
+          "min→show": 1,
+          "min→sum": 1,
+          "num→bottom": 1,
+          "num→top": 1,
+          "sub→high": 1,
+          "sub→low": 1,
+          "sub→mean": 1,
+          "sub→sum": 1,
+          "sum→min": 1,
+          "upsert→count": 1,
+          "upsert→low": 1,
+          "upsert→mean": 1,
+          "upsert→sum": 1
+        },
+        "local": {
+          "bottom(gCount#0,gCount#0)": 1,
+          "bottom(gSum#0,num#1)": 1,
+          "count(append#0)": 1,
+          "count(upsert#0)": 1,
+          "gHigh(append#0,text#1,num#2)": 1,
+          "gLow(append#0,text#1,num#2)": 1,
+          "gMean(append#0,text#1,num#2)": 1,
+          "high(append#0,elapsed#1)": 1,
+          "high(append#0,num#1)": 1,
+          "high(append#0,sub#1)": 1,
+          "le(date#0,date#1)": 1,
+          "low(append#0,elapsed#1)": 1,
+          "low(append#0,num#1)": 1,
+          "low(append#0,sub#1)": 1,
+          "low(upsert#0,num#1)": 1,
+          "lt(date#0,date#1)": 1,
+          "mean(append#0,elapsed#1)": 1,
+          "mean(append#0,num#1)": 1,
+          "mean(append#0,sub#1)": 1,
+          "mean(upsert#0,num#1)": 1,
+          "min(num#0,const#1)": 1,
+          "min(sum#0,const#1)": 1,
+          "show(min#0)": 1,
+          "sum(append#0,elapsed#1)": 1,
+          "sum(append#0,min#1)": 1,
+          "sum(append#0,sub#1)": 1,
+          "sum(upsert#0,num#1)": 1,
+          "top(gCount#0,gCount#0)": 1,
+          "top(gSum#0,num#1)": 1,
+          "where(append#0,le#1)": 1,
+          "where(append#0,lt#1)": 1,
+          "where(gSum#0,ge#1)": 1,
+          "where(gSum#0,gt#1)": 1
+        }
+      },
+      "rows": [
+        {
+          "shape": "dcd4837194c8828bc661667a766b81e0fcd30b952b246960e00edb58554f711f",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "elapsed→high"
+            ],
+            "local": [
+              "high(append#0,elapsed#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "8be06248fbae10e2eac0228bf2029b213e9a764b16c3e47ce0f6c77226df77cd",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "low(append#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "e1cdb3549a5010533b6e5ac5f914388e6a419c621281bee49d0479fdd2ce93e0",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "high(append#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "5426c839506dc01fb27033dddaec965ee6a1de26cdd576979dfdf963eae1c112",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "7110f3a28504a39f1ad76703e5efe7afc9ce9f35fd83594da0208f349a14365f",
+            "909a486090dea0ee72204b526bfb973a5b3d9459506bf4b32c3fca2d758553fa"
+          ]
+        },
+        {
+          "shape": "23d6168bb7a5e340a4ca3b972bcdfa3dfeabea833a577fd0ed2edd37d6d21b3a",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "min→sum"
+            ],
+            "local": [
+              "min(num#0,const#1)",
+              "sum(append#0,min#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "7110f3a28504a39f1ad76703e5efe7afc9ce9f35fd83594da0208f349a14365f",
+            "909a486090dea0ee72204b526bfb973a5b3d9459506bf4b32c3fca2d758553fa"
+          ]
+        },
+        {
+          "shape": "5e2ff8ee700432c64a38b8f7ccb4997c538a4866eae74b37e2f7e76b6671a719",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66",
+            "8ecd53d0333c4a765bcb5f80f75182870df91e23cd81901321becfaf02e8fcaa"
+          ]
+        },
+        {
+          "shape": "8e4103cde8b37d96bfe654eeb2129a8f8ea6fbd5d997aa4d5afb853b183d026d",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gSum→top",
+              "num→top"
+            ],
+            "local": [
+              "top(gSum#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "55257e79fdb042ca760cca62713cce9dfbda6fc9fe535e8cc6244432343b4c25",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sub→sum"
+            ],
+            "local": [
+              "sum(append#0,sub#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "cd044416b305a1a7e7484a6d6981a924574dcef9f92c47e70429b2f1abe76ce8",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "upsert→low"
+            ],
+            "local": [
+              "low(upsert#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "2741d6706e84ac5371ca0481958f42a1100e0843577e0ddd972b737282e97fbd",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "70c7101b7a566da3b7a24f466dca8ae39e0fc09a3cc6fa1c9b1563ad9600cdcb"
+          ]
+        },
+        {
+          "shape": "c08c492f4b46ab01060145d8fdb6b9834ceee8b017cff13d4873548326bc3c6f",
+          "same": false,
+          "missing": {
+            "ops": [
+              "le"
+            ],
+            "links": [
+              "date→le",
+              "le",
+              "le→where"
+            ],
+            "local": [
+              "le(date#0,date#1)",
+              "where(append#0,le#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "3e7b3040e1543e2c10f4648051af1d60da7670b4791ca1f3d3d5f9c7af79f5f4",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "where(gSum#0,ge#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "931b755958a0452280bc8f0cc3cbed87432480e4d0b4bb51ae357acd457e440a",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "mean(append#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "bede9704bb8f61e20d8d688934e09714d51068d8103628c072ef03c69ede39c3",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gSum→bottom",
+              "num→bottom"
+            ],
+            "local": [
+              "bottom(gSum#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "aa280cc4be7ee1e3afe0f0052ed07a65894f9aba44582ab5141cb32b4d8aea28",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "elapsed→low"
+            ],
+            "local": [
+              "low(append#0,elapsed#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "7110f3a28504a39f1ad76703e5efe7afc9ce9f35fd83594da0208f349a14365f",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "5426c839506dc01fb27033dddaec965ee6a1de26cdd576979dfdf963eae1c112",
+            "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66"
+          ]
+        },
+        {
+          "shape": "909a486090dea0ee72204b526bfb973a5b3d9459506bf4b32c3fca2d758553fa",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "5426c839506dc01fb27033dddaec965ee6a1de26cdd576979dfdf963eae1c112",
+            "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66"
+          ]
+        },
+        {
+          "shape": "a1361f52ca951d04d4fab30280d61dbdf11cf62fa806490edc8a7a8499f4def9",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sub→mean"
+            ],
+            "local": [
+              "mean(append#0,sub#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "e284a5338cdcd2f4fba80be4b0179bdd07725a38ef923bf2343f047eae8b5fe1",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "upsert→mean"
+            ],
+            "local": [
+              "mean(upsert#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "b17a5c04e04e49722274a8433d11a604742d6fe9a7665962b6ab924558326f25",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "append→gMean"
+            ],
+            "local": [
+              "gMean(append#0,text#1,num#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "f32ec5524c1c4223e9c3f68ce406b08b335988406ca43ae61b650be234e88f9e",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66",
+            "573437723774f4a74cea8ff56d3ea0fcee5c55345e09f46045cced2918ef83e5"
+          ]
+        },
+        {
+          "shape": "c374653bc3feefa1456b1fdc51e2362469bb38c9351302615c5e0e351895f384",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": [
+              "where(gSum#0,gt#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "023e91a488bc943d45f5d33d2152e2b416caf59f30c0bcfed13a52cd3f8ab52a",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "append→gLow"
+            ],
+            "local": [
+              "gLow(append#0,text#1,num#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "70c7101b7a566da3b7a24f466dca8ae39e0fc09a3cc6fa1c9b1563ad9600cdcb",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gCount→bottom"
+            ],
+            "local": [
+              "bottom(gCount#0,gCount#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "0ed3810cd8927adf8bcd6957582ccc94ae0cca89211002fc75775e768c02be6d",
+          "same": false,
+          "missing": {
+            "ops": [
+              "lt"
+            ],
+            "links": [
+              "date→lt",
+              "lt",
+              "lt→where"
+            ],
+            "local": [
+              "lt(date#0,date#1)",
+              "where(append#0,lt#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "2a36d52f8ca1e48ba91247792063e2e2a93556c0645fb25f8c07cb0336e02502",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "append→count"
+            ],
+            "local": [
+              "count(append#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "985ac08c64b6bbc7330527dde4b7fac093eaf16d61d7281ca47d8e60f4f06ceb",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sub→low"
+            ],
+            "local": [
+              "low(append#0,sub#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "e6732f7651d499b58c0729f6fdc0a5ec23c60ae9f79d97d3d480fc6aff1b5b3f",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "upsert→count"
+            ],
+            "local": [
+              "count(upsert#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "8ecd53d0333c4a765bcb5f80f75182870df91e23cd81901321becfaf02e8fcaa",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "min→show",
+              "sum→min"
+            ],
+            "local": [
+              "min(sum#0,const#1)",
+              "show(min#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "41384eb74f58383d0969c769b8a09f345ca217c9d8521c2ffda906832c90100e",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "elapsed→mean"
+            ],
+            "local": [
+              "mean(append#0,elapsed#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "67372a0a5332b267a4edc5e84e8023cc48c17b603cfe0f558402057b02b47056",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "5426c839506dc01fb27033dddaec965ee6a1de26cdd576979dfdf963eae1c112",
+            "73966479c987aa248c4bd6e77f3edf812beda52266603106ac939d1363014891"
+          ]
+        },
+        {
+          "shape": "44a2400fb162ccdaecf2e95da41e8363f0a5951a92dbcd77ecc23c8efd3dc2c0",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "gCount→top"
+            ],
+            "local": [
+              "top(gCount#0,gCount#0)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "54af2868019de1e60a1568a3dfeb11bbc9677731cded42143c1faf2bf4bf9fed",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "sub→high"
+            ],
+            "local": [
+              "high(append#0,sub#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "9fff2ee27da6b80035933993b16170a49d6ebfa42c570162b60e680171d7b054",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66",
+            "4f9afca442a67fda553b3c6d5436dad3adddc79b62597a346ae1ea874b7d879e"
+          ]
+        },
+        {
+          "shape": "7a8f6cff714c19681278d2f31691a27d1f8ebeb53c1cce9a6cbe81cde03b62f8",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "append→gHigh"
+            ],
+            "local": [
+              "gHigh(append#0,text#1,num#2)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "7b71ed222cb5707966af226b56b919aa4335176433ebbcf0f203de629aac8762",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "8e4103cde8b37d96bfe654eeb2129a8f8ea6fbd5d997aa4d5afb853b183d026d"
+          ]
+        },
+        {
+          "shape": "84876bbf90f155c507e63d891cc826c02bdf86d8361fb01b11b859b09702e0d3",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66",
+            "8d32478d47bfdfbd28decb2e8a9571eb5dc38dc31d80d9d0fcfba746fca762f1"
+          ]
+        },
+        {
+          "shape": "474bb41fbd95b538a8f2186f1a337829ca04152f868b78b9dcc71769c97cf73a",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "5426c839506dc01fb27033dddaec965ee6a1de26cdd576979dfdf963eae1c112",
+            "ca41eb22e44ab18e40c3f4b502d81a231e25ca29c763914eb8e09dcfc117f431"
+          ]
+        },
+        {
+          "shape": "73966479c987aa248c4bd6e77f3edf812beda52266603106ac939d1363014891",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66",
+            "67372a0a5332b267a4edc5e84e8023cc48c17b603cfe0f558402057b02b47056"
+          ]
+        },
+        {
+          "shape": "4f9afca442a67fda553b3c6d5436dad3adddc79b62597a346ae1ea874b7d879e",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "5426c839506dc01fb27033dddaec965ee6a1de26cdd576979dfdf963eae1c112",
+            "9fff2ee27da6b80035933993b16170a49d6ebfa42c570162b60e680171d7b054"
+          ]
+        },
+        {
+          "shape": "c3ec5b81af02eda3178c75db612f9b9c8c2f586f01179bf47ffbd1de63bfffe5",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "upsert→sum"
+            ],
+            "local": [
+              "sum(upsert#0,num#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "cddafcba844c18c762e063451dd29d53dd0d2d57610d97bbe489a50ad1cc28c8",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66",
+            "03e069265da8ce24f1e3e128d421b75e22e2112b792eb9b1c4f118e2533089cf"
+          ]
+        },
+        {
+          "shape": "4e84897c1c48dc0752e3e8603d0feb3cd422f173d9490d8332bc75d40ed39c49",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [
+              "elapsed→sum"
+            ],
+            "local": [
+              "sum(append#0,elapsed#1)"
+            ]
+          },
+          "localFrom": null
+        },
+        {
+          "shape": "ca41eb22e44ab18e40c3f4b502d81a231e25ca29c763914eb8e09dcfc117f431",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66",
+            "474bb41fbd95b538a8f2186f1a337829ca04152f868b78b9dcc71769c97cf73a"
+          ]
+        },
+        {
+          "shape": "ba0481b4af8bb3dddfd80477146cc3cd8451bb5f652e379f60c802e42dd62e49",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66",
+            "a6ae49d2db4c7b495dedd6e3de0da9d1ff0edf2b030a5e15cdbb55ec48444d31"
+          ]
+        },
+        {
+          "shape": "03e069265da8ce24f1e3e128d421b75e22e2112b792eb9b1c4f118e2533089cf",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "5426c839506dc01fb27033dddaec965ee6a1de26cdd576979dfdf963eae1c112",
+            "cddafcba844c18c762e063451dd29d53dd0d2d57610d97bbe489a50ad1cc28c8"
+          ]
+        },
+        {
+          "shape": "628a4757a5c42e72dd5b4c325951a1bcd2076086a86974aace0a9c2412653078",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "86d5ddf30dd213100569ee083ac49e8ffcdc964a1e8a06e6babb8a5960210f66",
+            "461171d509eeffed8fd19eeb068ea53b4fa2dc62b19c980ea81188e4be28f4af"
+          ]
+        },
+        {
+          "shape": "a6ae49d2db4c7b495dedd6e3de0da9d1ff0edf2b030a5e15cdbb55ec48444d31",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "5426c839506dc01fb27033dddaec965ee6a1de26cdd576979dfdf963eae1c112",
+            "ba0481b4af8bb3dddfd80477146cc3cd8451bb5f652e379f60c802e42dd62e49"
+          ]
+        },
+        {
+          "shape": "461171d509eeffed8fd19eeb068ea53b4fa2dc62b19c980ea81188e4be28f4af",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "5426c839506dc01fb27033dddaec965ee6a1de26cdd576979dfdf963eae1c112",
+            "628a4757a5c42e72dd5b4c325951a1bcd2076086a86974aace0a9c2412653078"
+          ]
+        },
+        {
+          "shape": "8d32478d47bfdfbd28decb2e8a9571eb5dc38dc31d80d9d0fcfba746fca762f1",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "5426c839506dc01fb27033dddaec965ee6a1de26cdd576979dfdf963eae1c112",
+            "84876bbf90f155c507e63d891cc826c02bdf86d8361fb01b11b859b09702e0d3"
+          ]
+        },
+        {
+          "shape": "573437723774f4a74cea8ff56d3ea0fcee5c55345e09f46045cced2918ef83e5",
+          "same": false,
+          "missing": {
+            "ops": [],
+            "links": [],
+            "local": []
+          },
+          "localFrom": [
+            "5426c839506dc01fb27033dddaec965ee6a1de26cdd576979dfdf963eae1c112",
+            "f32ec5524c1c4223e9c3f68ce406b08b335988406ca43ae61b650be234e88f9e"
+          ]
+        }
+      ]
+    }
+  }
+}
