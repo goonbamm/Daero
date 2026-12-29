@@ -1,0 +1,40 @@
+{
+  "equal": true,
+  "outcomes": {
+    "typing": {
+      "sentences": 64,
+      "revisions": 5200,
+      "emitted": 3430,
+      "edges": 8924,
+      "logits": 26644
+    },
+    "backspace": {
+      "sentences": 64,
+      "revisions": 5200,
+      "emitted": 3430,
+      "edges": 8924,
+      "logits": 26644
+    },
+    "splice": {
+      "sentences": 64,
+      "revisions": 320,
+      "emitted": 320,
+      "edges": 1000,
+      "logits": 2840
+    },
+    "speech": {
+      "sentences": 8,
+      "revisions": 71,
+      "emitted": 53,
+      "edges": 77,
+      "logits": 313
+    },
+    "limits": {
+      "sentences": 1,
+      "revisions": 4,
+      "emitted": 1,
+      "edges": 1,
+      "logits": 5
+    }
+  }
+}

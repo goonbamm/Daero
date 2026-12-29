@@ -1,0 +1,1273 @@
+{
+  "posthoc": true,
+  "outOfScope": 12,
+  "falseApps": 0,
+  "summary": {
+    "rule": {
+      "success": 46,
+      "pairs": 18,
+      "wrong": 18,
+      "gainsOverRule": [],
+      "lossesOverRule": [],
+      "differentProgramFromCP": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ]
+    },
+    "cp": {
+      "success": 49,
+      "pairs": 21,
+      "wrong": 15,
+      "gainsOverRule": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "lossesOverRule": [],
+      "differentProgramFromCP": []
+    },
+    "suffix": {
+      "success": 49,
+      "pairs": 21,
+      "wrong": 15,
+      "gainsOverRule": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "lossesOverRule": [],
+      "differentProgramFromCP": []
+    },
+    "suffixCP": {
+      "success": 49,
+      "pairs": 21,
+      "wrong": 15,
+      "gainsOverRule": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "lossesOverRule": [],
+      "differentProgramFromCP": []
+    }
+  },
+  "rows": [
+    {
+      "id": "write-1-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "write-1-b",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "scope-1-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "scope-1-b",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 2,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 2,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 2,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-1-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-1-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-1-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-1-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-1-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-1-b",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 3,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 3,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 3,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-1-a",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "clock-1-b",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "due-1-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "due-1-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-1-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-1-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "write-2-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "write-2-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "write-3-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "write-3-b",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "write-4-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "write-4-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "scope-2-a",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "scope-2-b",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "scope-3-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "scope-3-b",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 2,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 2,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 2,
+        "pass": true
+      }
+    },
+    {
+      "id": "scope-4-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "scope-4-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-2-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-2-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-3-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-3-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-4-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "bound-4-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-2-a",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "cap-2-b",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "cap-3-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-3-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-4-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "cap-4-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-2-a",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "order-2-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-3-a",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "order-3-b",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "order-4-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "order-4-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-2-a",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "clock-2-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-3-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-3-b",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "clock-4-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "clock-4-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "due-2-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "due-2-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "due-3-a",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "due-3-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "due-4-a",
+      "rule": {
+        "rank": 1,
+        "pass": false
+      },
+      "cp": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": false
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": false
+      }
+    },
+    {
+      "id": "due-4-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-2-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-2-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-3-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-3-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-4-a",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    },
+    {
+      "id": "rank-4-b",
+      "rule": {
+        "rank": 1,
+        "pass": true
+      },
+      "cp": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffix": {
+        "rank": 1,
+        "pass": true
+      },
+      "suffixCP": {
+        "rank": 1,
+        "pass": true
+      }
+    }
+  ]
+}
