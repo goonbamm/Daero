@@ -8,7 +8,7 @@
 
 ![한 번의 합성 음성으로 세 방법을 비교하는 개인 점검 화면](../../selfcheck/preview.png)
 
-위 [개인 점검](../../selfcheck/README.md)에서는 한 번 말하면 세 방법의 결과를 함께 볼 수 있다. `--checkup`으로 실행하고 `http://127.0.0.1:8787/check`에서 시작한다.
+위 [개인 점검](../../selfcheck/README.md)에서는 한 번 말하면 세 방법의 결과를 함께 볼 수 있다. Node 22 이상과 uv가 있다면 저장소에서 `uv run research/acoustic/try_voice.py --download`를 실행하고 `http://127.0.0.1:8787/check`에서 시작한다. 아래 수동 설치는 직접 모델만 시험할 때 쓴다.
 
 ## 직접 써 보기
 

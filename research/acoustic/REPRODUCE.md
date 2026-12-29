@@ -4,6 +4,18 @@ Start at the repository root on `research/scale`. Use Node 22 or later, Python 3
 
 ## Microphone
 
+**Quick start for the three-way check.** Use Node 22+ and [uv](https://docs.astral.sh/uv/getting-started/installation/) on the same computer as Chromium. From this checkout, run the first command once. Open `http://127.0.0.1:8787/check` or `http://127.0.0.1:8787/?mode=staged`. Stop with Ctrl+C before using another command.
+
+```sh
+uv run research/acoustic/try_voice.py --download
+# Subsequent starts with the same Python, package and model caches
+uv run --offline research/acoustic/try_voice.py
+```
+
+The [launcher](try_voice.py) uses pinned inline requirements. It fetches missing model files from the [Korean Zipformer snapshot](https://huggingface.co/k2-fsa/sherpa-onnx-streaming-zipformer-korean-2024-06-16/tree/84fd200583460a3adb7f68b8dd6a740359a775ff) only with `--download`, verifies file sizes and SHA-256 hashes and refuses to replace unexpected files. The four files total 132,455,211 bytes. Cache root is `$XDG_CACHE_HOME/daero` or `~/.cache/daero`. To reuse a manual installation, pass `--model-dir "$M"`. Add `--verify-only` to check without starting the server. Run `python3.12 research/acoustic/test_try_voice.py` for offline installer tests with tiny fixtures.
+
+**Manual setup for individual experiments.** Use this option for the following research commands. It sets `A`, `D`, `M` and the active Python environment. For the three-way check add `--checkup` to the last line.
+
 ```sh
 python3.12 -m venv ../daero-voice-env
 . ../daero-voice-env/bin/activate

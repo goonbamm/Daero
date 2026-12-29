@@ -6,17 +6,26 @@
 
 ## 시작하기
 
-[마이크 설치 안내](../REPRODUCE.md#microphone)를 따라 한국어 Zipformer, Node 22 이상, Python 3.12와 의존성을 준비한다. 기존에 실행한 서버는 먼저 중지한다. 저장소 루트에서 아래 명령으로 새로 시작한다.
+컴퓨터에 [Node.js 22 이상](https://nodejs.org/en/download)과 [uv](https://docs.astral.sh/uv/getting-started/installation/)가 있으면 된다. 마이크를 쓸 컴퓨터에 `research/scale` 브랜치의 [소스 ZIP](https://github.com/goonbamm/Daero/archive/refs/heads/research/scale.zip)을 내려받아 푼다. 이미 이 브랜치를 사용 중이면 그대로 쓴다. 저장소 루트에서 아래 명령을 실행한다.
 
 ```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-python research/acoustic/serve.py ../daero-voice-data/zip-stream --checkup
+uv run research/acoustic/try_voice.py --download
 ```
+
+처음에는 uv가 Python 3.12와 필요한 패키지를 준비하고 [실행기](../try_voice.py)가 Hugging Face에서 [한국어 Zipformer](https://huggingface.co/k2-fsa/sherpa-onnx-streaming-zipformer-korean-2024-06-16/tree/84fd200583460a3adb7f68b8dd6a740359a775ff) 파일 4개(약 126.3MiB)를 받는다. 모델 파일의 크기와 SHA-256을 확인한 후 서버를 시작한다. GPU, API 키, npm 설치는 필요 없다. 서버를 끄려면 터미널에서 Ctrl+C를 누른다.
+
+## 한 번 말하고 세 결과 보기
 
 1. 서버와 같은 기기의 Chromium에서 [직접 종료](http://127.0.0.1:8787/check) 또는 [무음 1.6초 뒤 종료](http://127.0.0.1:8787/check?end=auto)를 연다. 깃허브 미리보기에서 링크가 열리지 않으면 주소창에 `http://127.0.0.1:8787/check`를 입력한다. 14초 제한이 있다.
 2. 제시된 목표를 보고 **마이크 시작**을 눌러 본인 말로 한 번 부탁한다. 예를 들어 첫 목표는 팀 점수를 각 팀 안에서 모두 합산하는 것이다. 단위를 바꾸거나 다른 목표를 말해도 현재 표시된 목표로 채점한다. 말하다가 **취소**하면 집계에 들어가지 않는다.
 3. **입력 종료**를 누른다. 새 직접 모델의 프로그램과 세 방법의 판정이 나타난다. 팀 이름과 점수를 입력하고 **추가**를 눌러 현재 앱이 동작하는지 직접 확인할 수 있다. 편집한 초안을 유지한 경우 표는 마지막 제안에 대한 평가다.
 4. **다음 목표**로 넘어간다. 지원 목표 8개와 미지원 목표 4개를 합쳐 총 12개다. **집계 저장**은 그때까지 나온 건수만 JSON으로 내려받는다. 새로고침하면 처음부터 시작한다. 자유롭게 말을 해 보고 싶다면 같은 서버의 [일반 실험 화면](http://127.0.0.1:8787/?mode=staged)을 연다.
+
+## 다시 실행하거나 기존 모델 쓰기
+
+- 같은 컴퓨터에서 한 번 설치한 뒤에는 `uv run --offline research/acoustic/try_voice.py`로 실행할 수 있다. 기본 모델 보관 위치는 `~/.cache/daero/` 아래다. `XDG_CACHE_HOME`을 설정했다면 그 폴더를 사용한다.
+- 이미 받아 둔 모델은 `uv run research/acoustic/try_voice.py --model-dir ../daero-voice-data/zip-stream`으로 지정한다. `--verify-only`를 덧붙이면 서버를 시작하지 않고 설치와 지문을 확인한다. 기존 파일과 지문이 다르면 덮어쓰지 않는다. 다른 빈 폴더를 `--model-dir`로 지정한 뒤 `--download`를 사용한다.
+- 서버가 이미 실행 중이면 `--port 8788`처럼 다른 포트를 지정하고 터미널에 표시된 주소를 연다. uv 없이 실행하려면 [Python 설치 안내](../REPRODUCE.md#microphone)를 따라 `python research/acoustic/serve.py ../daero-voice-data/zip-stream --checkup`을 쓴다.
 
 ## 판정과 개인정보
 
@@ -39,4 +48,4 @@ python "$A/selfcheck/verify_http.py" "$M"
 node "$A/selfcheck/browser.mjs" http://127.0.0.1:8787 "$T/wav/example.wav"
 ```
 
-**English** · Run the server with `--checkup` to enable the optional local `/check` page. Describe each of 12 goals once in Korean. Two direct models and one ASR-based planner share a streaming encoder. Only the active program and a scorecard are displayed. Scoring uses local VM actions. Refresh to discard the scores, or save a counts-only JSON file. The server does not store audio or transcripts. These are guided personal checks, with no claim of human-speech accuracy.
+**English** · With Node 22+ and uv, run `uv run research/acoustic/try_voice.py --download` from the repository root. The launcher downloads and verifies four pinned model files (126.3 MiB) on first use. Open `http://127.0.0.1:8787/check` in Chromium on the same computer. Describe each of 12 goals once in Korean. Two direct models and one ASR-based planner share a streaming encoder. Only the active program and a scorecard are displayed. Scoring uses local VM actions. Refresh to discard the scores, or save a counts-only JSON file. The server does not store audio or transcripts. These are guided personal checks, with no claim of human-speech accuracy.

@@ -30,6 +30,12 @@ Daero takes its name from the Korean phrase *말하는 대로*, “as you say it
 
 The two planners in the diagram belong to different builds. The **public demo** uses the default planner below. The [research build](research/relations/README.md#english) uses 32-dimensional character-fragment embeddings to rank rule-generated plans. Its 99,496 parameters belong to the ranker alone. The example translates the Korean prompt `팀별 점수 합계를 보여 줘`.
 
+**Try your voice locally.** With Node 22+ and [uv](https://docs.astral.sh/uv/getting-started/installation/), run this from the checkout and open `http://127.0.0.1:8787/check` in Chromium on the same computer. [First use](research/acoustic/selfcheck/README.md) downloads 126.3 MiB of Korean speech model files plus Python dependencies. This scorecard processes audio on your device.
+
+```sh
+uv run research/acoustic/try_voice.py --download
+```
+
 ## What runs in the browser?
 
 Daero combines task-specific predictors with rules. **The default text planner has no pretrained base LLM.** Ridge regression and averaged perceptrons identify cues and field roles. An arithmetic classifier and convolutional parsers interpret quantities and record queries. A compiler builds the executable program.
