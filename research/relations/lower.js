@@ -50,11 +50,11 @@ export function graphFor(packet) {
   const items = []
   const buttons = new Set()
   const labels = new Set()
-  const relation = (x, cols, tree, parent = null) => {
+  const relation = (x, cols, tree, ...parents) => {
     unique(cols)
     x.cols = cols
     x.source = symbol(x)
-    x.blocked = new Set([...(parent?.blocked ?? []), ...(parent?.cols ?? [])])
+    x.blocked = new Set(parents.flatMap((p) => [...p.blocked, ...p.cols]))
     if (tree) nodes.push(['let', identifier(x), tree])
   }
   // Limit expansion independently of Flow's AST and VM limits.
@@ -174,6 +174,14 @@ export function graphFor(packet) {
       case 'remove':
       case 'clear': {
         stored(r)
+        check(
+          !slots.some(
+            ([action, , target]) =>
+              target === r.id &&
+              (action === 'appendTo' || (action === 'transfer' && op === 'remove'))
+          ),
+          'deletion would orphan a dependent row or split a transfer'
+        )
         const writes = [[identifier(r), op === 'clear' ? row() : ['remove', ref(r), '$i']]]
         if (r.edit) writes.push([r.edit, -1])
         if (op === 'clear') button(x, ['>', len(ref(r)), 0], writes)
@@ -186,7 +194,11 @@ export function graphFor(packet) {
         check(root.cols[0] === a && b !== a && b.type === c.type)
         const i = ['index', map(ref(root), cell(0)), '$it']
         const pos = column(root, b)
-        const updated = set(at(ref(root), i), pos, val(c))
+        // Bind to the one displayed row, even for a non-contiguous filter.
+        // The live form is intentionally accessible via an explicit global.
+        const selected = row(at(ref(r), '$i'))
+        const next = at(map(selected, val(c, r)), 0)
+        const updated = set(at(ref(root), i), pos, next)
         output('list', x, map(ref(r), cell(column(r, a))), [
           [identifier(root), set(ref(root), i, updated)],
         ])
@@ -337,7 +349,8 @@ export function graphFor(packet) {
           x,
           [...r.cols, x],
           ['reduce', ref(r), row(), ['append', '$acc', add('$it', row(amount))]],
-          r
+          r,
+          a
         )
         break
       }
@@ -372,7 +385,9 @@ export function graphFor(packet) {
           x,
           [...r.cols, x],
           ['reduce', ref(r), row(), ['append', '$acc', add('$it', row(diff))]],
-          r
+          r,
+          a,
+          b
         )
         break
       }
