@@ -1,0 +1,231 @@
+{
+  "observers": "one AI reading per prompt, no human ratings",
+  "manifest": {
+    "lotus": {
+      "count": 149,
+      "input": "490e6b95540b28af196e6c660690fe8e6632ad3789af659c7d671bf1b429a796",
+      "judgements": "75d4feecea8e0514416db2d33dddc1246242a63d9d64c83a6d8ba9ef163a833c"
+    },
+    "mango": {
+      "count": 145,
+      "input": "90b174ac0e97ccb1d6ba845f070ea6c1fdc810659381a487d26a411dbd99bb30",
+      "judgements": "5f8d02d9f640d029ca6ae0e418a6e30aa3b7fd71379674449129ff1d5475b474"
+    },
+    "pine": {
+      "count": 154,
+      "input": "347de53a38e6d8a8e1e9f2bade972ecc6c36f9e0580c629c9e22f03ea0913789",
+      "judgements": "5e84ec24841aec935756f23ace7486b1d2b76d3dd1fc38460fda84c28b2fbadd"
+    }
+  },
+  "all": {
+    "n": 448,
+    "agree": 419,
+    "disagree": 29,
+    "matrix": {
+      "build": {
+        "build": 158,
+        "ask": 2,
+        "limit": 0
+      },
+      "ask": {
+        "build": 27,
+        "ask": 117,
+        "limit": 0
+      },
+      "limit": {
+        "build": 0,
+        "ask": 0,
+        "limit": 144
+      }
+    },
+    "differentQuestion": 16
+  },
+  "dev": {
+    "n": 64,
+    "agree": 64,
+    "disagree": 0,
+    "matrix": {
+      "build": {
+        "build": 32,
+        "ask": 0,
+        "limit": 0
+      },
+      "ask": {
+        "build": 0,
+        "ask": 16,
+        "limit": 0
+      },
+      "limit": {
+        "build": 0,
+        "ask": 0,
+        "limit": 16
+      }
+    },
+    "differentQuestion": 1
+  },
+  "train": {
+    "n": 384,
+    "agree": 355,
+    "disagree": 29,
+    "matrix": {
+      "build": {
+        "build": 126,
+        "ask": 2,
+        "limit": 0
+      },
+      "ask": {
+        "build": 27,
+        "ask": 101,
+        "limit": 0
+      },
+      "limit": {
+        "build": 0,
+        "ask": 0,
+        "limit": 128
+      }
+    },
+    "differentQuestion": 15
+  },
+  "causes": {
+    "default": 14,
+    "parameter": 2,
+    "reader": 1,
+    "scope": 11,
+    "unclear": 1
+  },
+  "conservative": {
+    "hold": {
+      "shared": [
+        "T002",
+        "T009",
+        "T015",
+        "T019",
+        "T037"
+      ],
+      "action": [
+        "T004",
+        "T008",
+        "T011",
+        "T027",
+        "T028",
+        "T036",
+        "T038",
+        "T039",
+        "T043",
+        "T044",
+        "T051",
+        "T052",
+        "T061",
+        "T065",
+        "T070",
+        "T075",
+        "T081",
+        "T082",
+        "T084",
+        "T087",
+        "T104",
+        "T105",
+        "T106",
+        "T111",
+        "T112",
+        "T117",
+        "T124",
+        "T125",
+        "T128"
+      ],
+      "options": [
+        "T001",
+        "T008",
+        "T016",
+        "T024",
+        "T025",
+        "T030",
+        "T040",
+        "T047",
+        "T067",
+        "T089",
+        "T096",
+        "T099",
+        "T101",
+        "T123",
+        "T126"
+      ],
+      "union": [
+        "T001",
+        "T002",
+        "T004",
+        "T008",
+        "T009",
+        "T011",
+        "T015",
+        "T016",
+        "T019",
+        "T024",
+        "T025",
+        "T027",
+        "T028",
+        "T030",
+        "T036",
+        "T037",
+        "T038",
+        "T039",
+        "T040",
+        "T043",
+        "T044",
+        "T047",
+        "T051",
+        "T052",
+        "T061",
+        "T065",
+        "T067",
+        "T070",
+        "T075",
+        "T081",
+        "T082",
+        "T084",
+        "T087",
+        "T089",
+        "T096",
+        "T099",
+        "T101",
+        "T104",
+        "T105",
+        "T106",
+        "T111",
+        "T112",
+        "T117",
+        "T123",
+        "T124",
+        "T125",
+        "T126",
+        "T128"
+      ]
+    },
+    "roots": 80,
+    "first": 640,
+    "counts": {
+      "build": 480,
+      "ask": 80,
+      "limit": 80
+    },
+    "programs": 160,
+    "forms": 148,
+    "resolvedForms": 127,
+    "links": 164,
+    "files": {
+      "examples.jsonl": {
+        "rows": 640,
+        "sha256": "274d1fa4983ebd8328e8c2d76ef87163352a9954bb19c0ca91cf4bf226fb1d28"
+      },
+      "followups.jsonl": {
+        "rows": 160,
+        "sha256": "9ab8fe388508e33e1202e58b311aade15bbea5b9d68ef8cd26fd4906e33e872f"
+      },
+      "comparisons.jsonl": {
+        "rows": 960,
+        "sha256": "1ab26eb57abc6cabf923e3fc0b3a4f33477f6d8fb2c4261ec462becc56db2bec"
+      }
+    }
+  },
+  "ratings": "b8d99f496f5eb53bcc16c0a7449e2113a2de6684972a428c19b555fdd1177221"
+}

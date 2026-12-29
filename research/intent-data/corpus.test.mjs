@@ -249,3 +249,105 @@ test('raw first turns cannot contain later wishes or reference code', { skip: !r
     for (const { witness } of negatives) assert.notDeepEqual(witness.actual, witness.expected)
   }
 })
+test(
+  'the conservative export removes whole families across first turns, clarifications, choices and updates',
+  { skip: !root },
+  () => {
+    const folder = join(root, 'conservative')
+    const source = byID(jsonl(join(root, 'train'), 'targets.jsonl'))
+    const report = JSON.parse(read(join(root, 'routing'), 'report.json'))
+    const drops = new Set(report.conservative.hold.union)
+    assert.equal(report.all.n, 448)
+    assert.equal(drops.size, 48)
+    const ratings = jsonl(join(root, 'routing'), 'ratings.jsonl')
+    for (const name of ['lotus', 'pine', 'mango']) {
+      const reads = ratings.filter((x) => x.reader === name)
+      assert.equal(new Set(reads.map((x) => x.root)).size, reads.length)
+    }
+    for (const row of ratings)
+      if (row.group === 'train' && row.assessment) assert(drops.has(row.root))
+    const kept = new Set([...source.values()].filter((x) => !drops.has(x.root)).map((t) => t.root))
+    const f = (x) => source.get(sha(x).slice(0, 20)).root
+    for (const [file, weight] of Object.entries({
+      examples: 8,
+      followups: 2,
+      comparisons: 12,
+      updates: 13,
+    })) {
+      const rows = jsonl(folder, file + '.jsonl')
+      const seen = new Map()
+      for (const row of rows) {
+        const key = f(row.input?.request ?? row.input ?? row.history[0])
+        assert(!drops.has(key))
+        seen.set(key, (seen.get(key) || 0) + 1)
+      }
+      assert.deepEqual(new Set(seen.keys()), kept)
+      assert([...seen.values()].every((v) => v === weight))
+    }
+    const signatures = (part) => jsonl(join(root, part), 'profiles.jsonl')
+    const dev = new Set(signatures('dev').map((x) => x.core))
+    const training = signatures('train').filter((x) => kept.has(x.root))
+    assert(!training.some((p) => dev.has(p.core)))
+    assert.equal(new Set(training.filter((x) => !x.ambiguous).map((x) => x.core)).size, 127)
+  }
+)
+test(
+  'no branch ID or future words enter the dialogue input, and a withdrawn reply cannot submit',
+  { skip: !root },
+  () => {
+    const dir = join(root, 'routing')
+    const states = byID(jsonl(dir, 'states.jsonl'))
+    assert.equal(states.size, 1664)
+    const endings = jsonl(dir, 'stop-pairs.jsonl')
+    assert.equal(endings.length, 256)
+    for (const { input, target, id } of states.values()) {
+      assert.equal(sha(JSON.stringify(input)).slice(0, 20), id)
+      assert.deepEqual(
+        Object.keys(input),
+        input.reply ? ['request', 'question', 'reply', 'final'] : ['request']
+      )
+      if (!input.final || target.action !== 'build') assert(!target.slots)
+      if (!input.final && input.reply) assert(['wait', 'preview'].includes(target.action))
+      for (const f of target.fields || [])
+        for (const [i, j] of f.spans) assert.equal(input.request.slice(i, j), f.phrase)
+    }
+    for (const { pending, keep, reask, preview } of endings) {
+      const steps = [preview, pending, reask, keep].map((id) => states.get(id))
+      assert.deepEqual(
+        steps.map((s) => s.target.action),
+        ['preview', 'wait', 'ask', 'build']
+      )
+      const [x, y, z, w] = steps.map((s) => s.input)
+      assert.deepEqual(z, { ...y, final: true })
+      assert.equal(w.final, true)
+      assert(y.reply.startsWith(x.reply) && w.reply.startsWith(x.reply))
+      assert.notEqual(z.reply, w.reply)
+      assert.equal(z.question, w.question)
+      assert.equal(z.request, w.request)
+      assert.deepEqual(steps[0].target.fields, steps[2].target.fields)
+    }
+  }
+)
+test(
+  'surface replay and retention counts preserve denominators and missing fields',
+  { skip: !root },
+  () => {
+    const stats = JSON.parse(read(join(root, 'dev'), 'surface-report.json'))
+    assert.equal(stats.rows, 3 * 2 * 3 * 128)
+    for (const v of stats.viewports) {
+      for (const mode of ['full', 'auto'])
+        for (const arm of ['release', 'research', 'direct']) {
+          const r = v[mode][arm]
+          const e = r.editing
+          assert.equal(e.matchingField + e.absentField, e.attempted)
+          assert.equal(e.lostSameField + e.kept, e.matchingField)
+          assert.equal(e.sameWriteKept + e.differentWriteKept, e.kept)
+          assert(e.vmHitAndKept <= e.vmHitWithEdit && e.vmHitWithEdit <= r.vmHit)
+          assert.equal(r.stopToSecondFrame.n, 128)
+          assert.equal(r.stopToSecondFrameIfShown.n, r.displayed)
+          if (mode === 'auto') assert.equal(r.fileToSecondFrameIfComplete.n, 115)
+          else assert.equal(r.fileToSecondFrameIfComplete, null)
+        }
+    }
+  }
+)

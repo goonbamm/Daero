@@ -8,7 +8,7 @@ from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter_ns
 
-from recognize import Engine, Scope, load, blocks
+from recognize import Engine, Scope, blocks, load
 
 
 def emit(obj):

@@ -36,6 +36,10 @@ node "$base/profiles.mjs" "$out" > /dev/null
 node "$base/evidence.mjs" "$out" > /dev/null
 node "$base/original/verify.mjs" "$out" > /dev/null
 check_file "$out/original/report.json" original-report.json
+node "$base/routing/audit.mjs" "$out" >/dev/null
+check_file "$out/routing/report.json" routing-report.json
+node "$base/routing/drafts.mjs" "$out" >/dev/null
+check_file "$out/routing/draft-report.json" draft-report.json
 for key in audit export-report profile-report evidence-report; do
   check_file "$out/$key.json" "$key.json"
 done

@@ -1,0 +1,43 @@
+{
+  "all": {
+    "roots": 128,
+    "roles": 436,
+    "shared": 14,
+    "repeated": 107,
+    "episodes": 768,
+    "stopPairs": 256,
+    "uniqueInputs": 1664,
+    "actions": {
+      "ask": 384,
+      "preview": 256,
+      "wait": 256,
+      "build": 768
+    },
+    "forkAndUndo": 1536,
+    "results": 8028
+  },
+  "conservative": {
+    "roots": 80,
+    "roles": 272,
+    "shared": 9,
+    "repeated": 58,
+    "episodes": 480,
+    "stopPairs": 160,
+    "uniqueInputs": 1040,
+    "actions": {
+      "ask": 240,
+      "preview": 160,
+      "wait": 160,
+      "build": 480
+    },
+    "forkAndUndo": 960,
+    "results": 5004
+  },
+  "sha256": {
+    "routing/drafts.jsonl": "9edf9d01c283e3da47a93374826d27ced618dc4cc218a44b5263d876800ccdf4",
+    "routing/episodes.jsonl": "bff84baae069dcd65982b661ecf8b13ac24c2f9f829bff7f737511959e841ef8",
+    "routing/stop-pairs.jsonl": "cdefccb5418d7a3c2901490ff246c1d762d8b637309e0fadf6a3f281051caf0d",
+    "routing/states.jsonl": "69603f2b98d41537dd3e41c50e2d0e211a4c6faf200b134b60cfde3bf158887a",
+    "conservative/updates.jsonl": "d4828458594020ad7e55255e9feb2e6c7bfe764972b8d5a2374b4e814ef18057"
+  }
+}
