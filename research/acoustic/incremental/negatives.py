@@ -16,7 +16,7 @@ from replay import Comparison, file_hash
 ARCHIVE_SHA = "3489e529f2aad18d3357b746c5f955941d258b79dc60d8a102d5bced2a223184"
 
 
-def select(path, offset=0):
+def select(path, offset=0, *, count=64, longer=False):
     if file_hash(path) != ARCHIVE_SHA:
         raise ValueError("Expected pinned FLEURS ko_kr test.tar.gz")
     # No file extraction, transcripts, signal-based trim or clip selection by model response.
@@ -29,20 +29,24 @@ def select(path, offset=0):
             assert info.size < 10_000_000
             y, sr = sf.read(io.BytesIO(f.extractfile(info).read()), dtype="float32")
             assert y.ndim == 1 and sr == 16000 and np.isfinite(y).all()
-            if 2 * sr <= len(y) <= 12 * sr:
+            eligible = (
+                12 * sr < len(y) <= 14 * sr if longer else 2 * sr <= len(y) <= 12 * sr
+            )
+            if eligible:
                 rank = sha(("voice-control-1/" + info.name).encode())
                 pcm = np.clip(np.rint(y * 32768), -32768, 32767).astype("<i2").tobytes()
                 rows.append((rank, pcm))
-    assert 0 <= offset <= len(rows) - 64
+    assert len(rows) == (95 if longer else 173)
+    assert 0 < count and 0 <= offset <= len(rows) - count
     ranked = sorted(rows)
-    sample = ranked[offset : offset + 64]
-    assert len({sha(x) for _, x in sample}) == 64
+    sample = ranked[offset : offset + count]
+    assert len({sha(x) for _, x in sample}) == count
     assert not {sha(x) for _, x in ranked[:offset]} & {sha(x) for _, x in sample}
     return sample
 
 
-def run(args, *, profile=None):
-    rows = select(args.input, args.offset)
+def run(args, *, profile=None, count=64, longer=False):
+    rows = select(args.input, args.offset, count=count, longer=longer)
     routes = ("staged", "direct")
     models = Comparison(args.zipformer, args.head, routes)
     if profile is not None:
@@ -84,6 +88,11 @@ def run(args, *, profile=None):
                 "n": len(rows),
                 "sourceSHA256": ARCHIVE_SHA,
                 **({"profile": type(profile).__name__} if profile else {}),
+                **(
+                    {"durationSeconds": "(12,14]" if longer else "[2,12]"}
+                    if profile
+                    else {}
+                ),
                 **({"offset": args.offset} if args.offset else {}),
                 "counts": summary,
                 "rows": result,
