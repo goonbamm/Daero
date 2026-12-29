@@ -1,0 +1,93 @@
+{
+  "source": "689f93395272456a7ab2c8c959b5a48d26471d2d2f3c1328140fa48e991422e7",
+  "seed": 403,
+  "D": 32,
+  "K": 8,
+  "R": 8,
+  "steps": 64,
+  "order": [
+    "012",
+    "120",
+    "201",
+    "210",
+    "021",
+    "102"
+  ],
+  "started": "2026-12-29T00:29:41.078Z",
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "results": [
+    {
+      "n": 16,
+      "rows": [
+        {
+          "expanded": 18887784,
+          "factorized": 3364459,
+          "oneChanged": 265002
+        },
+        {
+          "factorized": 3329333,
+          "oneChanged": 301101,
+          "expanded": 18727748
+        },
+        {
+          "oneChanged": 278277,
+          "expanded": 16364685,
+          "factorized": 3709170
+        },
+        {
+          "oneChanged": 305718,
+          "factorized": 3638022,
+          "expanded": 29843530
+        },
+        {
+          "expanded": 24674705,
+          "oneChanged": 289064,
+          "factorized": 5259753
+        },
+        {
+          "factorized": 5382101,
+          "expanded": 23783872,
+          "oneChanged": 264461
+        }
+      ],
+      "checksum": 1192212
+    },
+    {
+      "n": 24,
+      "rows": [
+        {
+          "expanded": 55238659,
+          "factorized": 11914084,
+          "oneChanged": 626373
+        },
+        {
+          "factorized": 9171366,
+          "oneChanged": 2184246,
+          "expanded": 44059429
+        },
+        {
+          "oneChanged": 603966,
+          "expanded": 41899740,
+          "factorized": 9128213
+        },
+        {
+          "oneChanged": 674781,
+          "factorized": 6772424,
+          "expanded": 38166899
+        },
+        {
+          "expanded": 38209701,
+          "oneChanged": 1658339,
+          "factorized": 9181007
+        },
+        {
+          "factorized": 10226271,
+          "expanded": 61014391,
+          "oneChanged": 498098
+        }
+      ],
+      "checksum": -228069
+    }
+  ]
+}
