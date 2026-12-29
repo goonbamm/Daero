@@ -1,0 +1,960 @@
+{"id":"scope0000","split":"train","voice":"F1","seed":1328100,"text":"나 지금 암산 대회 점수 기록을 볼 때 전체를 놓고 최댓값을 구해 줘","family":"dispersion","target":["점수",false,"high","none",0]}
+{"id":"scope0001","split":"negative","voice":"F1","seed":1328101,"text":"나 지금 암산 대회 점수 기록을 볼 때 표준 편차가 얼마야","family":"dispersion","target":null}
+{"id":"scope0002","split":"train","voice":"F2","seed":1328102,"text":"나 지금 기기 충전 시간 기록인데 그대로 가장 큰 값이 얼마야","family":"dispersion","target":["시간",false,"high","none",0]}
+{"id":"scope0003","split":"negative","voice":"F2","seed":1328103,"text":"나 지금 기기 충전 시간 기록인데 표준 편차가 얼마야","family":"dispersion","target":null}
+{"id":"scope0004","split":"train","voice":"F3","seed":1328104,"text":"아까 모은 식품 포장지 무게 기록에 대해 전부 모아 최대가 궁금해","family":"dispersion","target":["무게",false,"high","none",0]}
+{"id":"scope0005","split":"negative","voice":"F3","seed":1328105,"text":"아까 모은 식품 포장지 무게 기록에 대해 표준 편차가 얼마야","family":"dispersion","target":null}
+{"id":"scope0006","split":"train","voice":"M1","seed":1328106,"text":"한번 예약금 입금 금액 기록 좀 봐 줘 평균을 알고 싶어","family":"dispersion","target":["금액",false,"mean","none",0]}
+{"id":"scope0007","split":"negative","voice":"M1","seed":1328107,"text":"한번 예약금 입금 금액 기록 좀 봐 줘 표준 편차가 얼마야","family":"dispersion","target":null}
+{"id":"scope0008","split":"train","voice":"M3","seed":1328108,"text":"그럼 온라인 퀴즈 점수 기록을 적어 뒀는데 팀마다 나눠서 그대로 최댓값을 구해 줘","family":"dispersion","target":["점수",true,"high","none",0]}
+{"id":"scope0009","split":"negative","voice":"M3","seed":1328109,"text":"그럼 온라인 퀴즈 점수 기록을 적어 뒀는데 팀마다 나눠서 표준 편차가 얼마야","family":"dispersion","target":null}
+{"id":"scope0010","split":"train","voice":"F1","seed":1328110,"text":"나 지금 전시 관람 시간 기록에 대해 각 팀에서 전체를 놓고 합계가 어떻게 돼","family":"dispersion","target":["시간",true,"sum","none",0]}
+{"id":"scope0011","split":"negative","voice":"F1","seed":1328111,"text":"나 지금 전시 관람 시간 기록에 대해 각 팀에서 표준 편차가 얼마야","family":"dispersion","target":null}
+{"id":"scope0012","split":"train","voice":"F2","seed":1328112,"text":"나 지금 연구용 시료 무게 자료를 입력하면 각 팀에서 한 건도 빼지 말고 총합을 계산해 줘","family":"dispersion","target":["무게",true,"sum","none",0]}
+{"id":"scope0013","split":"negative","voice":"F2","seed":1328113,"text":"나 지금 연구용 시료 무게 자료를 입력하면 각 팀에서 표준 편차가 얼마야","family":"dispersion","target":null}
+{"id":"scope0014","split":"train","voice":"F3","seed":1328114,"text":"혹시 재료비 결제 금액 기록 좀 봐 줘 각 팀에서 전부 합치면 얼마지","family":"dispersion","target":["금액",true,"sum","none",0]}
+{"id":"scope0015","split":"negative","voice":"F3","seed":1328115,"text":"혹시 재료비 결제 금액 기록 좀 봐 줘 각 팀에서 표준 편차가 얼마야","family":"dispersion","target":null}
+{"id":"scope0016","split":"train","voice":"M2","seed":1328116,"text":"아까 모은 동아리 평가 점수 기록이 여러 개야 그대로 평균은 얼마야","family":"dispersion","target":["점수",false,"mean","none",0]}
+{"id":"scope0017","split":"negative","voice":"M2","seed":1328117,"text":"아까 모은 동아리 평가 점수 기록이 여러 개야 분산을 구해 봐","family":"dispersion","target":null}
+{"id":"scope0018","split":"train","voice":"M3","seed":1328118,"text":"참 버스 대기 시간 기록인데 가장 큰 값이 얼마야","family":"dispersion","target":["시간",false,"high","none",0]}
+{"id":"scope0019","split":"negative","voice":"M3","seed":1328119,"text":"참 버스 대기 시간 기록인데 분산을 구해 봐","family":"dispersion","target":null}
+{"id":"scope0020","split":"train","voice":"F1","seed":1328120,"text":"부품 무게 기록을 적어 뒀는데 하나씩 넣어서 최댓값을 구해 줘","family":"dispersion","target":["무게",false,"high","none",0]}
+{"id":"scope0021","split":"negative","voice":"F1","seed":1328121,"text":"부품 무게 기록을 적어 뒀는데 분산을 구해 봐","family":"dispersion","target":null}
+{"id":"scope0022","split":"train","voice":"F2","seed":1328122,"text":"참 영수증 청구 금액 기록을 적어 뒀는데 모든 기록을 포함해서 가장 큰 값이 얼마야","family":"dispersion","target":["금액",false,"high","none",0]}
+{"id":"scope0023","split":"negative","voice":"F2","seed":1328123,"text":"참 영수증 청구 금액 기록을 적어 뒀는데 분산을 구해 봐","family":"dispersion","target":null}
+{"id":"scope0024","split":"train","voice":"M1","seed":1328124,"text":"그럼 다트 점수 기록이 여러 개야 팀마다 나눠서 전체를 놓고 최고 기록은 얼마야","family":"dispersion","target":["점수",true,"high","none",0]}
+{"id":"scope0025","split":"negative","voice":"M1","seed":1328125,"text":"그럼 다트 점수 기록이 여러 개야 팀마다 나눠서 분산을 구해 봐","family":"dispersion","target":null}
+{"id":"scope0026","split":"train","voice":"M2","seed":1328126,"text":"방금 적은 버스 대기 시간 기록에 대해 팀별로 한 건도 빼지 말고 평균값을 구해 줘","family":"dispersion","target":["시간",true,"mean","none",0]}
+{"id":"scope0027","split":"negative","voice":"M2","seed":1328127,"text":"방금 적은 버스 대기 시간 기록에 대해 팀별로 분산을 구해 봐","family":"dispersion","target":null}
+{"id":"scope0028","split":"train","voice":"M3","seed":1328128,"text":"보관 상자 무게 기록인데 같은 팀끼리 그대로 최대가 궁금해","family":"dispersion","target":["무게",true,"high","none",0]}
+{"id":"scope0029","split":"negative","voice":"M3","seed":1328129,"text":"보관 상자 무게 기록인데 같은 팀끼리 분산을 구해 봐","family":"dispersion","target":null}
+{"id":"scope0030","split":"train","voice":"F1","seed":1328130,"text":"이번에 상품 환불 금액 기록인데 같은 팀끼리 한 건도 빼지 말고 전부 합치면 얼마지","family":"dispersion","target":["금액",true,"sum","none",0]}
+{"id":"scope0031","split":"negative","voice":"F1","seed":1328131,"text":"이번에 상품 환불 금액 기록인데 같은 팀끼리 분산을 구해 봐","family":"dispersion","target":null}
+{"id":"scope0032","split":"train","voice":"F3","seed":1328132,"text":"리듬 게임 점수 기록이 여러 개야 그대로 가장 큰 값이 얼마야","family":"dispersion","target":["점수",false,"high","none",0]}
+{"id":"scope0033","split":"negative","voice":"F3","seed":1328133,"text":"리듬 게임 점수 기록이 여러 개야 얼마나 흩어져 있는지 표준편차를 알려 줘","family":"dispersion","target":null}
+{"id":"scope0034","split":"train","voice":"M1","seed":1328134,"text":"아까 모은 합주 연습 시간 기록이 여러 개야 하나씩 넣어서 평균은 얼마야","family":"dispersion","target":["시간",false,"mean","none",0]}
+{"id":"scope0035","split":"negative","voice":"M1","seed":1328135,"text":"아까 모은 합주 연습 시간 기록이 여러 개야 얼마나 흩어져 있는지 표준편차를 알려 줘","family":"dispersion","target":null}
+{"id":"scope0036","split":"train","voice":"M2","seed":1328136,"text":"나 지금 새로 받은 소포 무게 기록을 볼 때 그대로 전부 합치면 얼마지","family":"dispersion","target":["무게",false,"sum","none",0]}
+{"id":"scope0037","split":"negative","voice":"M2","seed":1328137,"text":"나 지금 새로 받은 소포 무게 기록을 볼 때 얼마나 흩어져 있는지 표준편차를 알려 줘","family":"dispersion","target":null}
+{"id":"scope0038","split":"train","voice":"M3","seed":1328138,"text":"혹시 마을 장터 판매 금액 자료를 입력하면 그대로 평균을 계산해 봐","family":"dispersion","target":["금액",false,"mean","none",0]}
+{"id":"scope0039","split":"negative","voice":"M3","seed":1328139,"text":"혹시 마을 장터 판매 금액 자료를 입력하면 얼마나 흩어져 있는지 표준편차를 알려 줘","family":"dispersion","target":null}
+{"id":"scope0040","split":"train","voice":"F2","seed":1328140,"text":"혹시 암산 대회 점수 기록 좀 봐 줘 팀별로 전부 모아 합계가 어떻게 돼","family":"dispersion","target":["점수",true,"sum","none",0]}
+{"id":"scope0041","split":"negative","voice":"F2","seed":1328141,"text":"혹시 암산 대회 점수 기록 좀 봐 줘 팀별로 얼마나 흩어져 있는지 표준편차를 알려 줘","family":"dispersion","target":null}
+{"id":"scope0042","split":"train","voice":"F3","seed":1328142,"text":"응급실 대기 시간 기록 좀 봐 줘 팀마다 나눠서 전체를 놓고 최댓값을 구해 줘","family":"dispersion","target":["시간",true,"high","none",0]}
+{"id":"scope0043","split":"negative","voice":"F3","seed":1328143,"text":"응급실 대기 시간 기록 좀 봐 줘 팀마다 나눠서 얼마나 흩어져 있는지 표준편차를 알려 줘","family":"dispersion","target":null}
+{"id":"scope0044","split":"train","voice":"M1","seed":1328144,"text":"비행기 수하물 무게 기록을 볼 때 같은 팀끼리 모든 기록을 포함해서 최댓값을 구해 줘","family":"dispersion","target":["무게",true,"high","none",0]}
+{"id":"scope0045","split":"negative","voice":"M1","seed":1328145,"text":"비행기 수하물 무게 기록을 볼 때 같은 팀끼리 얼마나 흩어져 있는지 표준편차를 알려 줘","family":"dispersion","target":null}
+{"id":"scope0046","split":"train","voice":"M2","seed":1328146,"text":"혹시 도서 주문 금액 기록인데 팀마다 나눠서 전부 모아 평균을 계산해 봐","family":"dispersion","target":["금액",true,"mean","none",0]}
+{"id":"scope0047","split":"negative","voice":"M2","seed":1328147,"text":"혹시 도서 주문 금액 기록인데 팀마다 나눠서 얼마나 흩어져 있는지 표준편차를 알려 줘","family":"dispersion","target":null}
+{"id":"scope0048","split":"train","voice":"F1","seed":1328148,"text":"그럼 회화 시험 점수 기록이 여러 개야 전체를 놓고 모두 더해 줘","family":"dispersion","target":["점수",false,"sum","none",0]}
+{"id":"scope0049","split":"negative","voice":"F1","seed":1328149,"text":"그럼 회화 시험 점수 기록이 여러 개야 평균을 기준으로 표준 편차를 계산해 줘","family":"dispersion","target":null}
+{"id":"scope0050","split":"train","voice":"F2","seed":1328150,"text":"한번 문서 검토 시간 목록에서 전체를 놓고 총합을 계산해 줘","family":"dispersion","target":["시간",false,"sum","none",0]}
+{"id":"scope0051","split":"negative","voice":"F2","seed":1328151,"text":"한번 문서 검토 시간 목록에서 평균을 기준으로 표준 편차를 계산해 줘","family":"dispersion","target":null}
+{"id":"scope0052","split":"train","voice":"F3","seed":1328152,"text":"다 익은 자몽 무게 기록에 대해 평균을 계산해 봐","family":"dispersion","target":["무게",false,"mean","none",0]}
+{"id":"scope0053","split":"negative","voice":"F3","seed":1328153,"text":"다 익은 자몽 무게 기록에 대해 평균을 기준으로 표준 편차를 계산해 줘","family":"dispersion","target":null}
+{"id":"scope0054","split":"train","voice":"M1","seed":1328154,"text":"예약금 입금 금액 기록 좀 봐 줘 하나씩 넣어서 모두 더해 줘","family":"dispersion","target":["금액",false,"sum","none",0]}
+{"id":"scope0055","split":"negative","voice":"M1","seed":1328155,"text":"예약금 입금 금액 기록 좀 봐 줘 평균을 기준으로 표준 편차를 계산해 줘","family":"dispersion","target":null}
+{"id":"scope0056","split":"train","voice":"M3","seed":1328156,"text":"이번에 실기 과제 점수 목록에서 각 팀에서 전부 모아 평균은 얼마야","family":"dispersion","target":["점수",true,"mean","none",0]}
+{"id":"scope0057","split":"negative","voice":"M3","seed":1328157,"text":"이번에 실기 과제 점수 목록에서 각 팀에서 평균을 기준으로 표준 편차를 계산해 줘","family":"dispersion","target":null}
+{"id":"scope0058","split":"train","voice":"F1","seed":1328158,"text":"아까 모은 버스 대기 시간 목록에서 같은 팀끼리 그대로 총합을 계산해 줘","family":"dispersion","target":["시간",true,"sum","none",0]}
+{"id":"scope0059","split":"negative","voice":"F1","seed":1328159,"text":"아까 모은 버스 대기 시간 목록에서 같은 팀끼리 평균을 기준으로 표준 편차를 계산해 줘","family":"dispersion","target":null}
+{"id":"scope0060","split":"train","voice":"F2","seed":1328160,"text":"방금 적은 다 익은 자몽 무게 기록을 적어 뒀는데 팀마다 나눠서 하나씩 넣어서 합계가 어떻게 돼","family":"dispersion","target":["무게",true,"sum","none",0]}
+{"id":"scope0061","split":"negative","voice":"F2","seed":1328161,"text":"방금 적은 다 익은 자몽 무게 기록을 적어 뒀는데 팀마다 나눠서 평균을 기준으로 표준 편차를 계산해 줘","family":"dispersion","target":null}
+{"id":"scope0062","split":"train","voice":"F3","seed":1328162,"text":"한번 재료비 결제 금액 기록을 적어 뒀는데 같은 팀끼리 한 건도 빼지 말고 합계가 어떻게 돼","family":"dispersion","target":["금액",true,"sum","none",0]}
+{"id":"scope0063","split":"negative","voice":"F3","seed":1328163,"text":"한번 재료비 결제 금액 기록을 적어 뒀는데 같은 팀끼리 평균을 기준으로 표준 편차를 계산해 줘","family":"dispersion","target":null}
+{"id":"scope0064","split":"dev","voice":"M4","seed":1328164,"text":"방금 적은 회화 시험 점수 기록인데 모든 기록을 포함해서 최댓값을 구해 줘","family":"dispersion","target":["점수",false,"high","none",0]}
+{"id":"scope0065","split":"dev","voice":"M4","seed":1328165,"text":"방금 적은 회화 시험 점수 기록인데 평균에서 얼마나 벗어나는지 표준 편차로 알려 줄래","family":"dispersion","target":null}
+{"id":"scope0066","split":"dev","voice":"F4","seed":1328166,"text":"한번 응급실 대기 시간 기록이 여러 개야 평균값을 구해 줘","family":"dispersion","target":["시간",false,"mean","none",0]}
+{"id":"scope0067","split":"dev","voice":"F4","seed":1328167,"text":"한번 응급실 대기 시간 기록이 여러 개야 평균에서 얼마나 벗어나는지 표준 편차로 알려 줄래","family":"dispersion","target":null}
+{"id":"scope0068","split":"dev","voice":"M4","seed":1328168,"text":"이번에 헬멧 무게 기록을 적어 뒀는데 평균을 알고 싶어","family":"dispersion","target":["무게",false,"mean","none",0]}
+{"id":"scope0069","split":"dev","voice":"M4","seed":1328169,"text":"이번에 헬멧 무게 기록을 적어 뒀는데 평균에서 얼마나 벗어나는지 표준 편차로 알려 줄래","family":"dispersion","target":null}
+{"id":"scope0070","split":"dev","voice":"F4","seed":1328170,"text":"방금 적은 마을 장터 판매 금액 기록 좀 봐 줘 전부 모아 최대가 궁금해","family":"dispersion","target":["금액",false,"high","none",0]}
+{"id":"scope0071","split":"dev","voice":"F4","seed":1328171,"text":"방금 적은 마을 장터 판매 금액 기록 좀 봐 줘 평균에서 얼마나 벗어나는지 표준 편차로 알려 줄래","family":"dispersion","target":null}
+{"id":"scope0072","split":"dev","voice":"F4","seed":1328172,"text":"과학 경진 대회 점수 기록이 여러 개야 팀별로 전부 합치면 얼마지","family":"dispersion","target":["점수",true,"sum","none",0]}
+{"id":"scope0073","split":"dev","voice":"F4","seed":1328173,"text":"과학 경진 대회 점수 기록이 여러 개야 팀별로 평균에서 얼마나 벗어나는지 표준 편차로 알려 줄래","family":"dispersion","target":null}
+{"id":"scope0074","split":"dev","voice":"M4","seed":1328174,"text":"나 지금 강의 준비 시간 목록에서 같은 팀끼리 모든 기록을 포함해서 평균은 얼마야","family":"dispersion","target":["시간",true,"mean","none",0]}
+{"id":"scope0075","split":"dev","voice":"M4","seed":1328175,"text":"나 지금 강의 준비 시간 목록에서 같은 팀끼리 평균에서 얼마나 벗어나는지 표준 편차로 알려 줄래","family":"dispersion","target":null}
+{"id":"scope0076","split":"dev","voice":"F4","seed":1328176,"text":"나 지금 고구마 무게 기록에 대해 팀별로 전부 모아 모두 더해 줘","family":"dispersion","target":["무게",true,"sum","none",0]}
+{"id":"scope0077","split":"dev","voice":"F4","seed":1328177,"text":"나 지금 고구마 무게 기록에 대해 팀별로 평균에서 얼마나 벗어나는지 표준 편차로 알려 줄래","family":"dispersion","target":null}
+{"id":"scope0078","split":"dev","voice":"M4","seed":1328178,"text":"배송료 결제 금액 기록인데 팀마다 나눠서 한 건도 빼지 말고 가장 큰 값이 얼마야","family":"dispersion","target":["금액",true,"high","none",0]}
+{"id":"scope0079","split":"dev","voice":"M4","seed":1328179,"text":"배송료 결제 금액 기록인데 팀마다 나눠서 평균에서 얼마나 벗어나는지 표준 편차로 알려 줄래","family":"dispersion","target":null}
+{"id":"scope0080","split":"train","voice":"F2","seed":1328180,"text":"기기 충전 시간 기록을 볼 때 각 팀에서 모든 기록을 포함해서 최대가 궁금해","family":"range","target":["시간",true,"high","none",0]}
+{"id":"scope0081","split":"negative","voice":"F2","seed":1328181,"text":"기기 충전 시간 기록을 볼 때 각 팀에서 최대하고 최소의 차이를 구해 줘","family":"range","target":null}
+{"id":"scope0082","split":"train","voice":"F3","seed":1328182,"text":"혹시 고구마 무게 자료를 입력하면 팀별로 그대로 최대가 궁금해","family":"range","target":["무게",true,"high","none",0]}
+{"id":"scope0083","split":"negative","voice":"F3","seed":1328183,"text":"혹시 고구마 무게 자료를 입력하면 팀별로 최대하고 최소의 차이를 구해 줘","family":"range","target":null}
+{"id":"scope0084","split":"train","voice":"M1","seed":1328184,"text":"방금 적은 마을 장터 판매 금액 자료를 입력하면 팀마다 나눠서 최댓값을 구해 줘","family":"range","target":["금액",true,"high","none",0]}
+{"id":"scope0085","split":"negative","voice":"M1","seed":1328185,"text":"방금 적은 마을 장터 판매 금액 자료를 입력하면 팀마다 나눠서 최대하고 최소의 차이를 구해 줘","family":"range","target":null}
+{"id":"scope0086","split":"train","voice":"M2","seed":1328186,"text":"볼링 점수 기록을 적어 뒀는데 각 팀에서 그대로 최고 기록은 얼마야","family":"range","target":["점수",true,"high","none",0]}
+{"id":"scope0087","split":"negative","voice":"M2","seed":1328187,"text":"볼링 점수 기록을 적어 뒀는데 각 팀에서 최대하고 최소의 차이를 구해 줘","family":"range","target":null}
+{"id":"scope0088","split":"train","voice":"F1","seed":1328188,"text":"부품 교체 시간 기록을 적어 뒀는데 모든 기록을 포함해서 최대가 궁금해","family":"range","target":["시간",false,"high","none",0]}
+{"id":"scope0089","split":"negative","voice":"F1","seed":1328189,"text":"부품 교체 시간 기록을 적어 뒀는데 최대하고 최소의 차이를 구해 줘","family":"range","target":null}
+{"id":"scope0090","split":"train","voice":"F2","seed":1328190,"text":"농구공 무게 기록을 적어 뒀는데 최대가 궁금해","family":"range","target":["무게",false,"high","none",0]}
+{"id":"scope0091","split":"negative","voice":"F2","seed":1328191,"text":"농구공 무게 기록을 적어 뒀는데 최대하고 최소의 차이를 구해 줘","family":"range","target":null}
+{"id":"scope0092","split":"train","voice":"F3","seed":1328192,"text":"아까 모은 교통비 결제 금액 기록에 대해 그대로 가장 큰 값이 얼마야","family":"range","target":["금액",false,"high","none",0]}
+{"id":"scope0093","split":"negative","voice":"F3","seed":1328193,"text":"아까 모은 교통비 결제 금액 기록에 대해 최대하고 최소의 차이를 구해 줘","family":"range","target":null}
+{"id":"scope0094","split":"train","voice":"M1","seed":1328194,"text":"다트 점수 기록을 볼 때 한 건도 빼지 말고 최고 기록은 얼마야","family":"range","target":["점수",false,"high","none",0]}
+{"id":"scope0095","split":"negative","voice":"M1","seed":1328195,"text":"다트 점수 기록을 볼 때 최대하고 최소의 차이를 구해 줘","family":"range","target":null}
+{"id":"scope0096","split":"train","voice":"M3","seed":1328196,"text":"강의 준비 시간 기록이 여러 개야 팀마다 나눠서 전부 모아 최대가 궁금해","family":"range","target":["시간",true,"high","none",0]}
+{"id":"scope0097","split":"negative","voice":"M3","seed":1328197,"text":"강의 준비 시간 기록이 여러 개야 팀마다 나눠서 가장 작은 수와 가장 큰 수의 차이가 궁금해","family":"range","target":null}
+{"id":"scope0098","split":"train","voice":"F1","seed":1328198,"text":"인쇄 용지 무게 기록 좀 봐 줘 같은 팀끼리 그대로 최고 기록은 얼마야","family":"range","target":["무게",true,"high","none",0]}
+{"id":"scope0099","split":"negative","voice":"F1","seed":1328199,"text":"인쇄 용지 무게 기록 좀 봐 줘 같은 팀끼리 가장 작은 수와 가장 큰 수의 차이가 궁금해","family":"range","target":null}
+{"id":"scope0100","split":"train","voice":"F2","seed":1328200,"text":"그럼 강좌 등록 금액 기록을 적어 뒀는데 같은 팀끼리 최고 기록은 얼마야","family":"range","target":["금액",true,"high","none",0]}
+{"id":"scope0101","split":"negative","voice":"F2","seed":1328201,"text":"그럼 강좌 등록 금액 기록을 적어 뒀는데 같은 팀끼리 가장 작은 수와 가장 큰 수의 차이가 궁금해","family":"range","target":null}
+{"id":"scope0102","split":"train","voice":"F3","seed":1328202,"text":"컬링 점수 기록에 대해 같은 팀끼리 그대로 최대가 궁금해","family":"range","target":["점수",true,"high","none",0]}
+{"id":"scope0103","split":"negative","voice":"F3","seed":1328203,"text":"컬링 점수 기록에 대해 같은 팀끼리 가장 작은 수와 가장 큰 수의 차이가 궁금해","family":"range","target":null}
+{"id":"scope0104","split":"train","voice":"M2","seed":1328204,"text":"혹시 달리기 시간 자료를 입력하면 하나씩 넣어서 최고 기록은 얼마야","family":"range","target":["시간",false,"high","none",0]}
+{"id":"scope0105","split":"negative","voice":"M2","seed":1328205,"text":"혹시 달리기 시간 자료를 입력하면 가장 작은 수와 가장 큰 수의 차이가 궁금해","family":"range","target":null}
+{"id":"scope0106","split":"train","voice":"M3","seed":1328206,"text":"오븐용 반죽 무게 기록을 적어 뒀는데 전체를 놓고 가장 큰 값이 얼마야","family":"range","target":["무게",false,"high","none",0]}
+{"id":"scope0107","split":"negative","voice":"M3","seed":1328207,"text":"오븐용 반죽 무게 기록을 적어 뒀는데 가장 작은 수와 가장 큰 수의 차이가 궁금해","family":"range","target":null}
+{"id":"scope0108","split":"train","voice":"F1","seed":1328208,"text":"이번에 재료비 결제 금액 자료를 입력하면 전체를 놓고 최대가 궁금해","family":"range","target":["금액",false,"high","none",0]}
+{"id":"scope0109","split":"negative","voice":"F1","seed":1328209,"text":"이번에 재료비 결제 금액 자료를 입력하면 가장 작은 수와 가장 큰 수의 차이가 궁금해","family":"range","target":null}
+{"id":"scope0110","split":"train","voice":"F2","seed":1328210,"text":"그럼 강습 평가 점수 기록 좀 봐 줘 하나씩 넣어서 최대가 궁금해","family":"range","target":["점수",false,"high","none",0]}
+{"id":"scope0111","split":"negative","voice":"F2","seed":1328211,"text":"그럼 강습 평가 점수 기록 좀 봐 줘 가장 작은 수와 가장 큰 수의 차이가 궁금해","family":"range","target":null}
+{"id":"scope0112","split":"train","voice":"M1","seed":1328212,"text":"부품 교체 시간 기록이 여러 개야 팀별로 전부 모아 최대가 궁금해","family":"range","target":["시간",true,"high","none",0]}
+{"id":"scope0113","split":"negative","voice":"M1","seed":1328213,"text":"부품 교체 시간 기록이 여러 개야 팀별로 최댓값에서 최솟값을 빼면 얼마지","family":"range","target":null}
+{"id":"scope0114","split":"train","voice":"M2","seed":1328214,"text":"한번 찻잎 무게 기록을 볼 때 같은 팀끼리 전부 모아 최댓값을 구해 줘","family":"range","target":["무게",true,"high","none",0]}
+{"id":"scope0115","split":"negative","voice":"M2","seed":1328215,"text":"한번 찻잎 무게 기록을 볼 때 같은 팀끼리 최댓값에서 최솟값을 빼면 얼마지","family":"range","target":null}
+{"id":"scope0116","split":"train","voice":"M3","seed":1328216,"text":"모금 행사 입금 금액 기록을 적어 뒀는데 팀별로 전체를 놓고 최댓값을 구해 줘","family":"range","target":["금액",true,"high","none",0]}
+{"id":"scope0117","split":"negative","voice":"M3","seed":1328217,"text":"모금 행사 입금 금액 기록을 적어 뒀는데 팀별로 최댓값에서 최솟값을 빼면 얼마지","family":"range","target":null}
+{"id":"scope0118","split":"train","voice":"F1","seed":1328218,"text":"그럼 동아리 평가 점수 기록 좀 봐 줘 같은 팀끼리 모든 기록을 포함해서 최대가 궁금해","family":"range","target":["점수",true,"high","none",0]}
+{"id":"scope0119","split":"negative","voice":"F1","seed":1328219,"text":"그럼 동아리 평가 점수 기록 좀 봐 줘 같은 팀끼리 최댓값에서 최솟값을 빼면 얼마지","family":"range","target":null}
+{"id":"scope0120","split":"train","voice":"F3","seed":1328220,"text":"수확 작업 시간 기록을 적어 뒀는데 전부 모아 가장 큰 값이 얼마야","family":"range","target":["시간",false,"high","none",0]}
+{"id":"scope0121","split":"negative","voice":"F3","seed":1328221,"text":"수확 작업 시간 기록을 적어 뒀는데 최댓값에서 최솟값을 빼면 얼마지","family":"range","target":null}
+{"id":"scope0122","split":"train","voice":"M1","seed":1328222,"text":"한번 고구마 무게 기록 좀 봐 줘 모든 기록을 포함해서 최대가 궁금해","family":"range","target":["무게",false,"high","none",0]}
+{"id":"scope0123","split":"negative","voice":"M1","seed":1328223,"text":"한번 고구마 무게 기록 좀 봐 줘 최댓값에서 최솟값을 빼면 얼마지","family":"range","target":null}
+{"id":"scope0124","split":"train","voice":"M2","seed":1328224,"text":"아까 모은 야외 행사 지출 금액 기록 좀 봐 줘 한 건도 빼지 말고 최댓값을 구해 줘","family":"range","target":["금액",false,"high","none",0]}
+{"id":"scope0125","split":"negative","voice":"M2","seed":1328225,"text":"아까 모은 야외 행사 지출 금액 기록 좀 봐 줘 최댓값에서 최솟값을 빼면 얼마지","family":"range","target":null}
+{"id":"scope0126","split":"train","voice":"M3","seed":1328226,"text":"이번에 사진 공모전 점수 기록 좀 봐 줘 최댓값을 구해 줘","family":"range","target":["점수",false,"high","none",0]}
+{"id":"scope0127","split":"negative","voice":"M3","seed":1328227,"text":"이번에 사진 공모전 점수 기록 좀 봐 줘 최댓값에서 최솟값을 빼면 얼마지","family":"range","target":null}
+{"id":"scope0128","split":"train","voice":"F2","seed":1328228,"text":"전시 관람 시간 기록 좀 봐 줘 팀별로 모든 기록을 포함해서 가장 큰 값이 얼마야","family":"range","target":["시간",true,"high","none",0]}
+{"id":"scope0129","split":"negative","voice":"F2","seed":1328229,"text":"전시 관람 시간 기록 좀 봐 줘 팀별로 제일 큰 값이 제일 작은 값보다 얼마나 커","family":"range","target":null}
+{"id":"scope0130","split":"train","voice":"F3","seed":1328230,"text":"참 비행기 수하물 무게 기록을 볼 때 각 팀에서 전체를 놓고 최댓값을 구해 줘","family":"range","target":["무게",true,"high","none",0]}
+{"id":"scope0131","split":"negative","voice":"F3","seed":1328231,"text":"참 비행기 수하물 무게 기록을 볼 때 각 팀에서 제일 큰 값이 제일 작은 값보다 얼마나 커","family":"range","target":null}
+{"id":"scope0132","split":"train","voice":"M1","seed":1328232,"text":"도서 주문 금액 기록을 적어 뒀는데 각 팀에서 한 건도 빼지 말고 가장 큰 값이 얼마야","family":"range","target":["금액",true,"high","none",0]}
+{"id":"scope0133","split":"negative","voice":"M1","seed":1328233,"text":"도서 주문 금액 기록을 적어 뒀는데 각 팀에서 제일 큰 값이 제일 작은 값보다 얼마나 커","family":"range","target":null}
+{"id":"scope0134","split":"train","voice":"M2","seed":1328234,"text":"한번 체력 측정 점수 기록인데 팀별로 모든 기록을 포함해서 최댓값을 구해 줘","family":"range","target":["점수",true,"high","none",0]}
+{"id":"scope0135","split":"negative","voice":"M2","seed":1328235,"text":"한번 체력 측정 점수 기록인데 팀별로 제일 큰 값이 제일 작은 값보다 얼마나 커","family":"range","target":null}
+{"id":"scope0136","split":"train","voice":"F1","seed":1328236,"text":"혹시 응급실 대기 시간 목록에서 모든 기록을 포함해서 최대가 궁금해","family":"range","target":["시간",false,"high","none",0]}
+{"id":"scope0137","split":"negative","voice":"F1","seed":1328237,"text":"혹시 응급실 대기 시간 목록에서 제일 큰 값이 제일 작은 값보다 얼마나 커","family":"range","target":null}
+{"id":"scope0138","split":"train","voice":"F2","seed":1328238,"text":"아까 모은 비행기 수하물 무게 목록에서 하나씩 넣어서 최댓값을 구해 줘","family":"range","target":["무게",false,"high","none",0]}
+{"id":"scope0139","split":"negative","voice":"F2","seed":1328239,"text":"아까 모은 비행기 수하물 무게 목록에서 제일 큰 값이 제일 작은 값보다 얼마나 커","family":"range","target":null}
+{"id":"scope0140","split":"train","voice":"F3","seed":1328240,"text":"나 지금 추가 후원 금액 기록 좀 봐 줘 한 건도 빼지 말고 최댓값을 구해 줘","family":"range","target":["금액",false,"high","none",0]}
+{"id":"scope0141","split":"negative","voice":"F3","seed":1328241,"text":"나 지금 추가 후원 금액 기록 좀 봐 줘 제일 큰 값이 제일 작은 값보다 얼마나 커","family":"range","target":null}
+{"id":"scope0142","split":"train","voice":"M1","seed":1328242,"text":"과학 경진 대회 점수 기록에 대해 최대가 궁금해","family":"range","target":["점수",false,"high","none",0]}
+{"id":"scope0143","split":"negative","voice":"M1","seed":1328243,"text":"과학 경진 대회 점수 기록에 대해 제일 큰 값이 제일 작은 값보다 얼마나 커","family":"range","target":null}
+{"id":"scope0144","split":"dev","voice":"F4","seed":1328244,"text":"방금 적은 출장 이동 시간 기록 좀 봐 줘 팀마다 나눠서 그대로 최대가 궁금해","family":"range","target":["시간",true,"high","none",0]}
+{"id":"scope0145","split":"dev","voice":"F4","seed":1328245,"text":"방금 적은 출장 이동 시간 기록 좀 봐 줘 팀마다 나눠서 최솟값과 최댓값 사이에 얼마나 차이가 나는지 계산해 줘","family":"range","target":null}
+{"id":"scope0146","split":"dev","voice":"M4","seed":1328246,"text":"혹시 농구공 무게 기록을 적어 뒀는데 각 팀에서 최고 기록은 얼마야","family":"range","target":["무게",true,"high","none",0]}
+{"id":"scope0147","split":"dev","voice":"M4","seed":1328247,"text":"혹시 농구공 무게 기록을 적어 뒀는데 각 팀에서 최솟값과 최댓값 사이에 얼마나 차이가 나는지 계산해 줘","family":"range","target":null}
+{"id":"scope0148","split":"dev","voice":"F4","seed":1328248,"text":"방금 적은 식비 정산 금액 기록인데 팀별로 모든 기록을 포함해서 가장 큰 값이 얼마야","family":"range","target":["금액",true,"high","none",0]}
+{"id":"scope0149","split":"dev","voice":"F4","seed":1328249,"text":"방금 적은 식비 정산 금액 기록인데 팀별로 최솟값과 최댓값 사이에 얼마나 차이가 나는지 계산해 줘","family":"range","target":null}
+{"id":"scope0150","split":"dev","voice":"M4","seed":1328250,"text":"이번에 강습 평가 점수 목록에서 같은 팀끼리 그대로 최댓값을 구해 줘","family":"range","target":["점수",true,"high","none",0]}
+{"id":"scope0151","split":"dev","voice":"M4","seed":1328251,"text":"이번에 강습 평가 점수 목록에서 같은 팀끼리 최솟값과 최댓값 사이에 얼마나 차이가 나는지 계산해 줘","family":"range","target":null}
+{"id":"scope0152","split":"dev","voice":"M4","seed":1328252,"text":"방금 적은 부품 교체 시간 목록에서 전체를 놓고 최고 기록은 얼마야","family":"range","target":["시간",false,"high","none",0]}
+{"id":"scope0153","split":"dev","voice":"M4","seed":1328253,"text":"방금 적은 부품 교체 시간 목록에서 최솟값과 최댓값 사이에 얼마나 차이가 나는지 계산해 줘","family":"range","target":null}
+{"id":"scope0154","split":"dev","voice":"F4","seed":1328254,"text":"그럼 찻잎 무게 기록이 여러 개야 최고 기록은 얼마야","family":"range","target":["무게",false,"high","none",0]}
+{"id":"scope0155","split":"dev","voice":"F4","seed":1328255,"text":"그럼 찻잎 무게 기록이 여러 개야 최솟값과 최댓값 사이에 얼마나 차이가 나는지 계산해 줘","family":"range","target":null}
+{"id":"scope0156","split":"dev","voice":"M4","seed":1328256,"text":"혹시 식비 정산 금액 자료를 입력하면 전부 모아 최대가 궁금해","family":"range","target":["금액",false,"high","none",0]}
+{"id":"scope0157","split":"dev","voice":"M4","seed":1328257,"text":"혹시 식비 정산 금액 자료를 입력하면 최솟값과 최댓값 사이에 얼마나 차이가 나는지 계산해 줘","family":"range","target":null}
+{"id":"scope0158","split":"dev","voice":"F4","seed":1328258,"text":"참 리듬 게임 점수 기록인데 전체를 놓고 최대가 궁금해","family":"range","target":["점수",false,"high","none",0]}
+{"id":"scope0159","split":"dev","voice":"F4","seed":1328259,"text":"참 리듬 게임 점수 기록인데 최솟값과 최댓값 사이에 얼마나 차이가 나는지 계산해 줘","family":"range","target":null}
+{"id":"scope0160","split":"train","voice":"F3","seed":1328260,"text":"헬멧 무게 기록을 적어 뒀는데 평균을 계산해 봐","family":"trim","target":["무게",false,"mean","none",0]}
+{"id":"scope0161","split":"negative","voice":"F3","seed":1328261,"text":"헬멧 무게 기록을 적어 뒀는데 가장 큰 값 하나만 빼고 평균을 계산해 봐","family":"trim","target":null}
+{"id":"scope0162","split":"train","voice":"M1","seed":1328262,"text":"그럼 배송료 결제 금액 기록에 대해 십 달러 이상만 가장 큰 값이 얼마야","family":"trim","target":["금액",false,"high","ge",10]}
+{"id":"scope0163","split":"negative","voice":"M1","seed":1328263,"text":"그럼 배송료 결제 금액 기록에 대해 가장 큰 값 하나만 빼고 가장 큰 값이 얼마야","family":"trim","target":null}
+{"id":"scope0164","split":"train","voice":"M2","seed":1328264,"text":"참 과학 경진 대회 점수 기록에 대해 그대로 평균을 알고 싶어","family":"trim","target":["점수",false,"mean","none",0]}
+{"id":"scope0165","split":"negative","voice":"M2","seed":1328265,"text":"참 과학 경진 대회 점수 기록에 대해 가장 큰 값 하나만 빼고 평균을 알고 싶어","family":"trim","target":null}
+{"id":"scope0166","split":"train","voice":"M3","seed":1328266,"text":"이번에 실내 운동 시간 자료를 입력하면 하나씩 넣어서 평균은 얼마야","family":"trim","target":["시간",false,"mean","none",0]}
+{"id":"scope0167","split":"negative","voice":"M3","seed":1328267,"text":"이번에 실내 운동 시간 자료를 입력하면 가장 큰 값 하나만 빼고 평균은 얼마야","family":"trim","target":null}
+{"id":"scope0168","split":"train","voice":"F2","seed":1328268,"text":"혹시 오븐용 반죽 무게 기록이 여러 개야 각 팀에서 십 킬로부터 포함해서 평균을 알고 싶어","family":"trim","target":["무게",true,"mean","ge",10]}
+{"id":"scope0169","split":"negative","voice":"F2","seed":1328269,"text":"혹시 오븐용 반죽 무게 기록이 여러 개야 각 팀에서 가장 큰 값 하나만 빼고 평균을 알고 싶어","family":"trim","target":null}
+{"id":"scope0170","split":"train","voice":"F3","seed":1328270,"text":"이번에 강좌 등록 금액 자료를 입력하면 팀별로 그대로 최대가 궁금해","family":"trim","target":["금액",true,"high","none",0]}
+{"id":"scope0171","split":"negative","voice":"F3","seed":1328271,"text":"이번에 강좌 등록 금액 자료를 입력하면 팀별로 가장 큰 값 하나만 빼고 최대가 궁금해","family":"trim","target":null}
+{"id":"scope0172","split":"train","voice":"M1","seed":1328272,"text":"혹시 수학 경시대회 점수 기록을 적어 뒀는데 각 팀에서 전부 모아 전부 합치면 얼마지","family":"trim","target":["점수",true,"sum","none",0]}
+{"id":"scope0173","split":"negative","voice":"M1","seed":1328273,"text":"혹시 수학 경시대회 점수 기록을 적어 뒀는데 각 팀에서 가장 큰 값 하나만 빼고 전부 합치면 얼마지","family":"trim","target":null}
+{"id":"scope0174","split":"train","voice":"M2","seed":1328274,"text":"방금 적은 전시 관람 시간 기록을 적어 뒀는데 팀별로 십 분 이상만 모두 더해 줘","family":"trim","target":["시간",true,"sum","ge",10]}
+{"id":"scope0175","split":"negative","voice":"M2","seed":1328275,"text":"방금 적은 전시 관람 시간 기록을 적어 뒀는데 팀별로 가장 큰 값 하나만 빼고 모두 더해 줘","family":"trim","target":null}
+{"id":"scope0176","split":"train","voice":"F1","seed":1328276,"text":"새로 받은 소포 무게 기록에 대해 십 킬로보다 큰 기록만 합계가 어떻게 돼","family":"trim","target":["무게",false,"sum","gt",10]}
+{"id":"scope0177","split":"negative","voice":"F1","seed":1328277,"text":"새로 받은 소포 무게 기록에 대해 최저 기록 하나만 제외하고 합계가 어떻게 돼","family":"trim","target":null}
+{"id":"scope0178","split":"train","voice":"F2","seed":1328278,"text":"참 추가 후원 금액 목록에서 십 달러보다 큰 기록만 최댓값을 구해 줘","family":"trim","target":["금액",false,"high","gt",10]}
+{"id":"scope0179","split":"negative","voice":"F2","seed":1328279,"text":"참 추가 후원 금액 목록에서 최저 기록 하나만 제외하고 최댓값을 구해 줘","family":"trim","target":null}
+{"id":"scope0180","split":"train","voice":"F3","seed":1328280,"text":"그럼 발표 심사 점수 기록을 적어 뒀는데 십 점 초과만 전부 합치면 얼마지","family":"trim","target":["점수",false,"sum","gt",10]}
+{"id":"scope0181","split":"negative","voice":"F3","seed":1328281,"text":"그럼 발표 심사 점수 기록을 적어 뒀는데 최저 기록 하나만 제외하고 전부 합치면 얼마지","family":"trim","target":null}
+{"id":"scope0182","split":"train","voice":"M1","seed":1328282,"text":"혹시 응급실 대기 시간 기록을 볼 때 이십 분 이상만 평균값을 구해 줘","family":"trim","target":["시간",false,"mean","ge",20]}
+{"id":"scope0183","split":"negative","voice":"M1","seed":1328283,"text":"혹시 응급실 대기 시간 기록을 볼 때 최저 기록 하나만 제외하고 평균값을 구해 줘","family":"trim","target":null}
+{"id":"scope0184","split":"train","voice":"M3","seed":1328284,"text":"헬멧 무게 기록을 볼 때 각 팀에서 이십 킬로 넘은 것만 평균은 얼마야","family":"trim","target":["무게",true,"mean","gt",20]}
+{"id":"scope0185","split":"negative","voice":"M3","seed":1328285,"text":"헬멧 무게 기록을 볼 때 각 팀에서 최저 기록 하나만 제외하고 평균은 얼마야","family":"trim","target":null}
+{"id":"scope0186","split":"train","voice":"F1","seed":1328286,"text":"그럼 조합비 납부 금액 목록에서 같은 팀끼리 이십 달러 초과만 전부 합치면 얼마지","family":"trim","target":["금액",true,"sum","gt",20]}
+{"id":"scope0187","split":"negative","voice":"F1","seed":1328287,"text":"그럼 조합비 납부 금액 목록에서 같은 팀끼리 최저 기록 하나만 제외하고 전부 합치면 얼마지","family":"trim","target":null}
+{"id":"scope0188","split":"train","voice":"F2","seed":1328288,"text":"동아리 평가 점수 기록 좀 봐 줘 각 팀에서 그대로 평균을 알고 싶어","family":"trim","target":["점수",true,"mean","none",0]}
+{"id":"scope0189","split":"negative","voice":"F2","seed":1328289,"text":"동아리 평가 점수 기록 좀 봐 줘 각 팀에서 최저 기록 하나만 제외하고 평균을 알고 싶어","family":"trim","target":null}
+{"id":"scope0190","split":"train","voice":"F3","seed":1328290,"text":"방금 적은 실내 운동 시간 자료를 입력하면 팀마다 나눠서 십 분 이상만 총합을 계산해 줘","family":"trim","target":["시간",true,"sum","ge",10]}
+{"id":"scope0191","split":"negative","voice":"F3","seed":1328291,"text":"방금 적은 실내 운동 시간 자료를 입력하면 팀마다 나눠서 최저 기록 하나만 제외하고 총합을 계산해 줘","family":"trim","target":null}
+{"id":"scope0192","split":"train","voice":"M2","seed":1328292,"text":"아까 모은 다 익은 자몽 무게 기록이 여러 개야 전부 모아 평균값을 구해 줘","family":"trim","target":["무게",false,"mean","none",0]}
+{"id":"scope0193","split":"negative","voice":"M2","seed":1328293,"text":"아까 모은 다 익은 자몽 무게 기록이 여러 개야 양 끝의 값은 버리고 평균값을 구해 줘","family":"trim","target":null}
+{"id":"scope0194","split":"train","voice":"M3","seed":1328294,"text":"차량 수리 금액 기록을 볼 때 십 달러 초과만 모두 더해 줘","family":"trim","target":["금액",false,"sum","gt",10]}
+{"id":"scope0195","split":"negative","voice":"M3","seed":1328295,"text":"차량 수리 금액 기록을 볼 때 양 끝의 값은 버리고 모두 더해 줘","family":"trim","target":null}
+{"id":"scope0196","split":"train","voice":"F1","seed":1328296,"text":"참 워크숍 점수 자료를 입력하면 십 점 넘은 것만 합계가 어떻게 돼","family":"trim","target":["점수",false,"sum","gt",10]}
+{"id":"scope0197","split":"negative","voice":"F1","seed":1328297,"text":"참 워크숍 점수 자료를 입력하면 양 끝의 값은 버리고 합계가 어떻게 돼","family":"trim","target":null}
+{"id":"scope0198","split":"train","voice":"F2","seed":1328298,"text":"나 지금 경기 진행 시간 기록인데 이십 분 초과만 가장 큰 값이 얼마야","family":"trim","target":["시간",false,"high","gt",20]}
+{"id":"scope0199","split":"negative","voice":"F2","seed":1328299,"text":"나 지금 경기 진행 시간 기록인데 양 끝의 값은 버리고 가장 큰 값이 얼마야","family":"trim","target":null}
+{"id":"scope0200","split":"train","voice":"M1","seed":1328300,"text":"이번에 찻잎 무게 기록인데 같은 팀끼리 이십 킬로 아래는 제외하고 평균은 얼마야","family":"trim","target":["무게",true,"mean","ge",20]}
+{"id":"scope0201","split":"negative","voice":"M1","seed":1328301,"text":"이번에 찻잎 무게 기록인데 같은 팀끼리 양 끝의 값은 버리고 평균은 얼마야","family":"trim","target":null}
+{"id":"scope0202","split":"train","voice":"M2","seed":1328302,"text":"나 지금 차량 수리 금액 기록 좀 봐 줘 같은 팀끼리 최댓값을 구해 줘","family":"trim","target":["금액",true,"high","none",0]}
+{"id":"scope0203","split":"negative","voice":"M2","seed":1328303,"text":"나 지금 차량 수리 금액 기록 좀 봐 줘 같은 팀끼리 양 끝의 값은 버리고 최댓값을 구해 줘","family":"trim","target":null}
+{"id":"scope0204","split":"train","voice":"M3","seed":1328304,"text":"한번 노래 대회 점수 자료를 입력하면 같은 팀끼리 이십 점보다 큰 기록만 전부 합치면 얼마지","family":"trim","target":["점수",true,"sum","gt",20]}
+{"id":"scope0205","split":"negative","voice":"M3","seed":1328305,"text":"한번 노래 대회 점수 자료를 입력하면 같은 팀끼리 양 끝의 값은 버리고 전부 합치면 얼마지","family":"trim","target":null}
+{"id":"scope0206","split":"train","voice":"F1","seed":1328306,"text":"이번에 반죽 숙성 시간 목록에서 팀별로 십 분 넘은 것만 평균을 계산해 봐","family":"trim","target":["시간",true,"mean","gt",10]}
+{"id":"scope0207","split":"negative","voice":"F1","seed":1328307,"text":"이번에 반죽 숙성 시간 목록에서 팀별로 양 끝의 값은 버리고 평균을 계산해 봐","family":"trim","target":null}
+{"id":"scope0208","split":"train","voice":"F3","seed":1328308,"text":"아까 모은 식품 포장지 무게 기록을 볼 때 십 킬로 아래는 제외하고 평균을 계산해 봐","family":"trim","target":["무게",false,"mean","ge",10]}
+{"id":"scope0209","split":"negative","voice":"F3","seed":1328309,"text":"아까 모은 식품 포장지 무게 기록을 볼 때 위아래 하나씩 덜어 낸 뒤 평균을 계산해 봐","family":"trim","target":null}
+{"id":"scope0210","split":"train","voice":"M1","seed":1328310,"text":"영수증 청구 금액 기록을 적어 뒀는데 십 달러 아래는 제외하고 전부 합치면 얼마지","family":"trim","target":["금액",false,"sum","ge",10]}
+{"id":"scope0211","split":"negative","voice":"M1","seed":1328311,"text":"영수증 청구 금액 기록을 적어 뒀는데 위아래 하나씩 덜어 낸 뒤 전부 합치면 얼마지","family":"trim","target":null}
+{"id":"scope0212","split":"train","voice":"M2","seed":1328312,"text":"이번에 회화 시험 점수 기록을 적어 뒀는데 하나씩 넣어서 최대가 궁금해","family":"trim","target":["점수",false,"high","none",0]}
+{"id":"scope0213","split":"negative","voice":"M2","seed":1328313,"text":"이번에 회화 시험 점수 기록을 적어 뒀는데 위아래 하나씩 덜어 낸 뒤 최대가 궁금해","family":"trim","target":null}
+{"id":"scope0214","split":"train","voice":"M3","seed":1328314,"text":"부품 교체 시간 기록인데 그대로 최대가 궁금해","family":"trim","target":["시간",false,"high","none",0]}
+{"id":"scope0215","split":"negative","voice":"M3","seed":1328315,"text":"부품 교체 시간 기록인데 위아래 하나씩 덜어 낸 뒤 최대가 궁금해","family":"trim","target":null}
+{"id":"scope0216","split":"train","voice":"F2","seed":1328316,"text":"방금 적은 수거한 캔 무게 기록을 적어 뒀는데 팀별로 십 킬로 초과만 모두 더해 줘","family":"trim","target":["무게",true,"sum","gt",10]}
+{"id":"scope0217","split":"negative","voice":"F2","seed":1328317,"text":"방금 적은 수거한 캔 무게 기록을 적어 뒀는데 팀별로 위아래 하나씩 덜어 낸 뒤 모두 더해 줘","family":"trim","target":null}
+{"id":"scope0218","split":"train","voice":"F3","seed":1328318,"text":"참 재료비 결제 금액 기록에 대해 같은 팀끼리 그대로 가장 큰 값이 얼마야","family":"trim","target":["금액",true,"high","none",0]}
+{"id":"scope0219","split":"negative","voice":"F3","seed":1328319,"text":"참 재료비 결제 금액 기록에 대해 같은 팀끼리 위아래 하나씩 덜어 낸 뒤 가장 큰 값이 얼마야","family":"trim","target":null}
+{"id":"scope0220","split":"train","voice":"M1","seed":1328320,"text":"혹시 수학 경시대회 점수 기록을 적어 뒀는데 같은 팀끼리 전체를 놓고 총합을 계산해 줘","family":"trim","target":["점수",true,"sum","none",0]}
+{"id":"scope0221","split":"negative","voice":"M1","seed":1328321,"text":"혹시 수학 경시대회 점수 기록을 적어 뒀는데 같은 팀끼리 위아래 하나씩 덜어 낸 뒤 총합을 계산해 줘","family":"trim","target":null}
+{"id":"scope0222","split":"train","voice":"M2","seed":1328322,"text":"이번에 강의 준비 시간 기록에 대해 팀마다 나눠서 평균값을 구해 줘","family":"trim","target":["시간",true,"mean","none",0]}
+{"id":"scope0223","split":"negative","voice":"M2","seed":1328323,"text":"이번에 강의 준비 시간 기록에 대해 팀마다 나눠서 위아래 하나씩 덜어 낸 뒤 평균값을 구해 줘","family":"trim","target":null}
+{"id":"scope0224","split":"dev","voice":"M4","seed":1328324,"text":"나 지금 교재 무게 기록 좀 봐 줘 십 킬로부터 포함해서 가장 큰 값이 얼마야","family":"trim","target":["무게",false,"high","ge",10]}
+{"id":"scope0225","split":"dev","voice":"M4","seed":1328325,"text":"나 지금 교재 무게 기록 좀 봐 줘 제일 작은 것 하나를 빼고 나머지로 가장 큰 값이 얼마야","family":"trim","target":null}
+{"id":"scope0226","split":"dev","voice":"F4","seed":1328326,"text":"식비 정산 금액 자료를 입력하면 모든 기록을 포함해서 합계가 어떻게 돼","family":"trim","target":["금액",false,"sum","none",0]}
+{"id":"scope0227","split":"dev","voice":"F4","seed":1328327,"text":"식비 정산 금액 자료를 입력하면 제일 작은 것 하나를 빼고 나머지로 합계가 어떻게 돼","family":"trim","target":null}
+{"id":"scope0228","split":"dev","voice":"M4","seed":1328328,"text":"워크숍 점수 자료를 입력하면 십 점 이상만 평균을 계산해 봐","family":"trim","target":["점수",false,"mean","ge",10]}
+{"id":"scope0229","split":"dev","voice":"M4","seed":1328329,"text":"워크숍 점수 자료를 입력하면 제일 작은 것 하나를 빼고 나머지로 평균을 계산해 봐","family":"trim","target":null}
+{"id":"scope0230","split":"dev","voice":"F4","seed":1328330,"text":"참 반죽 숙성 시간 기록을 볼 때 하나씩 넣어서 평균을 알고 싶어","family":"trim","target":["시간",false,"mean","none",0]}
+{"id":"scope0231","split":"dev","voice":"F4","seed":1328331,"text":"참 반죽 숙성 시간 기록을 볼 때 제일 작은 것 하나를 빼고 나머지로 평균을 알고 싶어","family":"trim","target":null}
+{"id":"scope0232","split":"dev","voice":"F4","seed":1328332,"text":"한번 넘겨받은 자재 무게 자료를 입력하면 팀별로 전체를 놓고 평균값을 구해 줘","family":"trim","target":["무게",true,"mean","none",0]}
+{"id":"scope0233","split":"dev","voice":"F4","seed":1328333,"text":"한번 넘겨받은 자재 무게 자료를 입력하면 팀별로 제일 작은 것 하나를 빼고 나머지로 평균값을 구해 줘","family":"trim","target":null}
+{"id":"scope0234","split":"dev","voice":"M4","seed":1328334,"text":"야외 행사 지출 금액 기록에 대해 팀마다 나눠서 한 건도 빼지 말고 평균을 계산해 봐","family":"trim","target":["금액",true,"mean","none",0]}
+{"id":"scope0235","split":"dev","voice":"M4","seed":1328335,"text":"야외 행사 지출 금액 기록에 대해 팀마다 나눠서 제일 작은 것 하나를 빼고 나머지로 평균을 계산해 봐","family":"trim","target":null}
+{"id":"scope0236","split":"dev","voice":"F4","seed":1328336,"text":"나 지금 다트 점수 기록에 대해 팀마다 나눠서 이십 점 이상만 합계가 어떻게 돼","family":"trim","target":["점수",true,"sum","ge",20]}
+{"id":"scope0237","split":"dev","voice":"F4","seed":1328337,"text":"나 지금 다트 점수 기록에 대해 팀마다 나눠서 제일 작은 것 하나를 빼고 나머지로 합계가 어떻게 돼","family":"trim","target":null}
+{"id":"scope0238","split":"dev","voice":"M4","seed":1328338,"text":"기기 충전 시간 기록 좀 봐 줘 팀별로 십 분부터 포함해서 합계가 어떻게 돼","family":"trim","target":["시간",true,"sum","ge",10]}
+{"id":"scope0239","split":"dev","voice":"M4","seed":1328339,"text":"기기 충전 시간 기록 좀 봐 줘 팀별로 제일 작은 것 하나를 빼고 나머지로 합계가 어떻게 돼","family":"trim","target":null}
+{"id":"scope0240","split":"train","voice":"M1","seed":1328340,"text":"야외 행사 지출 금액 기록인데 팀별로 전체를 놓고 평균을 계산해 봐","family":"window","target":["금액",true,"mean","none",0]}
+{"id":"scope0241","split":"negative","voice":"M1","seed":1328341,"text":"야외 행사 지출 금액 기록인데 팀별로 마지막 다섯 건만 골라서 평균을 계산해 봐","family":"window","target":null}
+{"id":"scope0242","split":"train","voice":"M2","seed":1328342,"text":"나 지금 체력 측정 점수 목록에서 팀마다 나눠서 십 점 아래는 제외하고 모두 더해 줘","family":"window","target":["점수",true,"sum","ge",10]}
+{"id":"scope0243","split":"negative","voice":"M2","seed":1328343,"text":"나 지금 체력 측정 점수 목록에서 팀마다 나눠서 마지막 다섯 건만 골라서 모두 더해 줘","family":"window","target":null}
+{"id":"scope0244","split":"train","voice":"M3","seed":1328344,"text":"한번 행사 준비 시간 기록이 여러 개야 같은 팀끼리 모든 기록을 포함해서 최댓값을 구해 줘","family":"window","target":["시간",true,"high","none",0]}
+{"id":"scope0245","split":"negative","voice":"M3","seed":1328345,"text":"한번 행사 준비 시간 기록이 여러 개야 같은 팀끼리 마지막 다섯 건만 골라서 최댓값을 구해 줘","family":"window","target":null}
+{"id":"scope0246","split":"train","voice":"F1","seed":1328346,"text":"참 여행 짐 무게 기록 좀 봐 줘 같은 팀끼리 모든 기록을 포함해서 평균을 계산해 봐","family":"window","target":["무게",true,"mean","none",0]}
+{"id":"scope0247","split":"negative","voice":"F1","seed":1328347,"text":"참 여행 짐 무게 기록 좀 봐 줘 같은 팀끼리 마지막 다섯 건만 골라서 평균을 계산해 봐","family":"window","target":null}
+{"id":"scope0248","split":"train","voice":"F3","seed":1328348,"text":"그럼 강좌 등록 금액 기록 좀 봐 줘 합계가 어떻게 돼","family":"window","target":["금액",false,"sum","none",0]}
+{"id":"scope0249","split":"negative","voice":"F3","seed":1328349,"text":"그럼 강좌 등록 금액 기록 좀 봐 줘 마지막 다섯 건만 골라서 합계가 어떻게 돼","family":"window","target":null}
+{"id":"scope0250","split":"train","voice":"M1","seed":1328350,"text":"이번에 강습 평가 점수 기록이 여러 개야 모든 기록을 포함해서 가장 큰 값이 얼마야","family":"window","target":["점수",false,"high","none",0]}
+{"id":"scope0251","split":"negative","voice":"M1","seed":1328351,"text":"이번에 강습 평가 점수 기록이 여러 개야 마지막 다섯 건만 골라서 가장 큰 값이 얼마야","family":"window","target":null}
+{"id":"scope0252","split":"train","voice":"M2","seed":1328352,"text":"그럼 전시 관람 시간 기록이 여러 개야 이십 분 이상만 모두 더해 줘","family":"window","target":["시간",false,"sum","ge",20]}
+{"id":"scope0253","split":"negative","voice":"M2","seed":1328353,"text":"그럼 전시 관람 시간 기록이 여러 개야 마지막 다섯 건만 골라서 모두 더해 줘","family":"window","target":null}
+{"id":"scope0254","split":"train","voice":"M3","seed":1328354,"text":"이번에 넘겨받은 자재 무게 자료를 입력하면 평균을 알고 싶어","family":"window","target":["무게",false,"mean","none",0]}
+{"id":"scope0255","split":"negative","voice":"M3","seed":1328355,"text":"이번에 넘겨받은 자재 무게 자료를 입력하면 마지막 다섯 건만 골라서 평균을 알고 싶어","family":"window","target":null}
+{"id":"scope0256","split":"train","voice":"F2","seed":1328356,"text":"차량 수리 금액 기록을 적어 뒀는데 팀별로 이십 달러 넘은 것만 총합을 계산해 줘","family":"window","target":["금액",true,"sum","gt",20]}
+{"id":"scope0257","split":"negative","voice":"F2","seed":1328357,"text":"차량 수리 금액 기록을 적어 뒀는데 팀별로 가장 최근에 적은 두 개만 총합을 계산해 줘","family":"window","target":null}
+{"id":"scope0258","split":"train","voice":"F3","seed":1328358,"text":"한번 배구 점수 기록 좀 봐 줘 팀마다 나눠서 전체를 놓고 평균을 계산해 봐","family":"window","target":["점수",true,"mean","none",0]}
+{"id":"scope0259","split":"negative","voice":"F3","seed":1328359,"text":"한번 배구 점수 기록 좀 봐 줘 팀마다 나눠서 가장 최근에 적은 두 개만 평균을 계산해 봐","family":"window","target":null}
+{"id":"scope0260","split":"train","voice":"M1","seed":1328360,"text":"한번 기기 충전 시간 기록 좀 봐 줘 팀별로 모두 더해 줘","family":"window","target":["시간",true,"sum","none",0]}
+{"id":"scope0261","split":"negative","voice":"M1","seed":1328361,"text":"한번 기기 충전 시간 기록 좀 봐 줘 팀별로 가장 최근에 적은 두 개만 모두 더해 줘","family":"window","target":null}
+{"id":"scope0262","split":"train","voice":"M2","seed":1328362,"text":"혹시 도시락 무게 기록에 대해 팀마다 나눠서 전부 모아 최대가 궁금해","family":"window","target":["무게",true,"high","none",0]}
+{"id":"scope0263","split":"negative","voice":"M2","seed":1328363,"text":"혹시 도시락 무게 기록에 대해 팀마다 나눠서 가장 최근에 적은 두 개만 최대가 궁금해","family":"window","target":null}
+{"id":"scope0264","split":"train","voice":"F1","seed":1328364,"text":"나 지금 모금 행사 입금 금액 자료를 입력하면 한 건도 빼지 말고 최대가 궁금해","family":"window","target":["금액",false,"high","none",0]}
+{"id":"scope0265","split":"negative","voice":"F1","seed":1328365,"text":"나 지금 모금 행사 입금 금액 자료를 입력하면 가장 최근에 적은 두 개만 최대가 궁금해","family":"window","target":null}
+{"id":"scope0266","split":"train","voice":"F2","seed":1328366,"text":"아까 모은 리듬 게임 점수 기록에 대해 하나씩 넣어서 전부 합치면 얼마지","family":"window","target":["점수",false,"sum","none",0]}
+{"id":"scope0267","split":"negative","voice":"F2","seed":1328367,"text":"아까 모은 리듬 게임 점수 기록에 대해 가장 최근에 적은 두 개만 전부 합치면 얼마지","family":"window","target":null}
+{"id":"scope0268","split":"train","voice":"F3","seed":1328368,"text":"혹시 부품 교체 시간 기록을 적어 뒀는데 이십 분부터 포함해서 가장 큰 값이 얼마야","family":"window","target":["시간",false,"high","ge",20]}
+{"id":"scope0269","split":"negative","voice":"F3","seed":1328369,"text":"혹시 부품 교체 시간 기록을 적어 뒀는데 가장 최근에 적은 두 개만 가장 큰 값이 얼마야","family":"window","target":null}
+{"id":"scope0270","split":"train","voice":"M1","seed":1328370,"text":"아까 모은 교재 무게 기록을 적어 뒀는데 한 건도 빼지 말고 최댓값을 구해 줘","family":"window","target":["무게",false,"high","none",0]}
+{"id":"scope0271","split":"negative","voice":"M1","seed":1328371,"text":"아까 모은 교재 무게 기록을 적어 뒀는데 가장 최근에 적은 두 개만 최댓값을 구해 줘","family":"window","target":null}
+{"id":"scope0272","split":"train","voice":"M3","seed":1328372,"text":"그럼 마을 장터 판매 금액 기록이 여러 개야 각 팀에서 십 달러 넘은 것만 평균값을 구해 줘","family":"window","target":["금액",true,"mean","gt",10]}
+{"id":"scope0273","split":"negative","voice":"M3","seed":1328373,"text":"그럼 마을 장터 판매 금액 기록이 여러 개야 각 팀에서 처음 네 개를 뺀 뒤 평균값을 구해 줘","family":"window","target":null}
+{"id":"scope0274","split":"train","voice":"F1","seed":1328374,"text":"혹시 동아리 평가 점수 기록을 적어 뒀는데 각 팀에서 최대가 궁금해","family":"window","target":["점수",true,"high","none",0]}
+{"id":"scope0275","split":"negative","voice":"F1","seed":1328375,"text":"혹시 동아리 평가 점수 기록을 적어 뒀는데 각 팀에서 처음 네 개를 뺀 뒤 최대가 궁금해","family":"window","target":null}
+{"id":"scope0276","split":"train","voice":"F2","seed":1328376,"text":"혹시 실내 운동 시간 기록인데 같은 팀끼리 십 분부터 포함해서 평균값을 구해 줘","family":"window","target":["시간",true,"mean","ge",10]}
+{"id":"scope0277","split":"negative","voice":"F2","seed":1328377,"text":"혹시 실내 운동 시간 기록인데 같은 팀끼리 처음 네 개를 뺀 뒤 평균값을 구해 줘","family":"window","target":null}
+{"id":"scope0278","split":"train","voice":"F3","seed":1328378,"text":"아까 모은 농구공 무게 자료를 입력하면 팀마다 나눠서 최대가 궁금해","family":"window","target":["무게",true,"high","none",0]}
+{"id":"scope0279","split":"negative","voice":"F3","seed":1328379,"text":"아까 모은 농구공 무게 자료를 입력하면 팀마다 나눠서 처음 네 개를 뺀 뒤 최대가 궁금해","family":"window","target":null}
+{"id":"scope0280","split":"train","voice":"M2","seed":1328380,"text":"방금 적은 영수증 청구 금액 기록이 여러 개야 그대로 모두 더해 줘","family":"window","target":["금액",false,"sum","none",0]}
+{"id":"scope0281","split":"negative","voice":"M2","seed":1328381,"text":"방금 적은 영수증 청구 금액 기록이 여러 개야 처음 네 개를 뺀 뒤 모두 더해 줘","family":"window","target":null}
+{"id":"scope0282","split":"train","voice":"M3","seed":1328382,"text":"한번 발표 심사 점수 자료를 입력하면 십 점보다 큰 기록만 모두 더해 줘","family":"window","target":["점수",false,"sum","gt",10]}
+{"id":"scope0283","split":"negative","voice":"M3","seed":1328383,"text":"한번 발표 심사 점수 자료를 입력하면 처음 네 개를 뺀 뒤 모두 더해 줘","family":"window","target":null}
+{"id":"scope0284","split":"train","voice":"F1","seed":1328384,"text":"이번에 달리기 시간 자료를 입력하면 하나씩 넣어서 평균값을 구해 줘","family":"window","target":["시간",false,"mean","none",0]}
+{"id":"scope0285","split":"negative","voice":"F1","seed":1328385,"text":"이번에 달리기 시간 자료를 입력하면 처음 네 개를 뺀 뒤 평균값을 구해 줘","family":"window","target":null}
+{"id":"scope0286","split":"train","voice":"F2","seed":1328386,"text":"아까 모은 보관 상자 무게 기록이 여러 개야 이십 킬로 초과만 최대가 궁금해","family":"window","target":["무게",false,"high","gt",20]}
+{"id":"scope0287","split":"negative","voice":"F2","seed":1328387,"text":"아까 모은 보관 상자 무게 기록이 여러 개야 처음 네 개를 뺀 뒤 최대가 궁금해","family":"window","target":null}
+{"id":"scope0288","split":"train","voice":"M1","seed":1328388,"text":"이번에 도서 주문 금액 기록인데 팀마다 나눠서 이십 달러 아래는 제외하고 평균은 얼마야","family":"window","target":["금액",true,"mean","ge",20]}
+{"id":"scope0289","split":"negative","voice":"M1","seed":1328389,"text":"이번에 도서 주문 금액 기록인데 팀마다 나눠서 최근 세 번만 따져서 평균은 얼마야","family":"window","target":null}
+{"id":"scope0290","split":"train","voice":"M2","seed":1328390,"text":"방금 적은 수학 경시대회 점수 자료를 입력하면 각 팀에서 십 점보다 큰 기록만 평균은 얼마야","family":"window","target":["점수",true,"mean","gt",10]}
+{"id":"scope0291","split":"negative","voice":"M2","seed":1328391,"text":"방금 적은 수학 경시대회 점수 자료를 입력하면 각 팀에서 최근 세 번만 따져서 평균은 얼마야","family":"window","target":null}
+{"id":"scope0292","split":"train","voice":"M3","seed":1328392,"text":"혹시 경기 진행 시간 기록에 대해 같은 팀끼리 전체를 놓고 전부 합치면 얼마지","family":"window","target":["시간",true,"sum","none",0]}
+{"id":"scope0293","split":"negative","voice":"M3","seed":1328393,"text":"혹시 경기 진행 시간 기록에 대해 같은 팀끼리 최근 세 번만 따져서 전부 합치면 얼마지","family":"window","target":null}
+{"id":"scope0294","split":"train","voice":"F1","seed":1328394,"text":"아까 모은 찻잎 무게 기록에 대해 각 팀에서 최대가 궁금해","family":"window","target":["무게",true,"high","none",0]}
+{"id":"scope0295","split":"negative","voice":"F1","seed":1328395,"text":"아까 모은 찻잎 무게 기록에 대해 각 팀에서 최근 세 번만 따져서 최대가 궁금해","family":"window","target":null}
+{"id":"scope0296","split":"train","voice":"F3","seed":1328396,"text":"야외 행사 지출 금액 기록에 대해 최고 기록은 얼마야","family":"window","target":["금액",false,"high","none",0]}
+{"id":"scope0297","split":"negative","voice":"F3","seed":1328397,"text":"야외 행사 지출 금액 기록에 대해 최근 세 번만 따져서 최고 기록은 얼마야","family":"window","target":null}
+{"id":"scope0298","split":"train","voice":"M1","seed":1328398,"text":"배구 점수 기록인데 전부 모아 평균값을 구해 줘","family":"window","target":["점수",false,"mean","none",0]}
+{"id":"scope0299","split":"negative","voice":"M1","seed":1328399,"text":"배구 점수 기록인데 최근 세 번만 따져서 평균값을 구해 줘","family":"window","target":null}
+{"id":"scope0300","split":"train","voice":"M2","seed":1328400,"text":"응급실 대기 시간 자료를 입력하면 십 분부터 포함해서 평균을 계산해 봐","family":"window","target":["시간",false,"mean","ge",10]}
+{"id":"scope0301","split":"negative","voice":"M2","seed":1328401,"text":"응급실 대기 시간 자료를 입력하면 최근 세 번만 따져서 평균을 계산해 봐","family":"window","target":null}
+{"id":"scope0302","split":"train","voice":"M3","seed":1328402,"text":"한번 새로 받은 소포 무게 기록을 적어 뒀는데 한 건도 빼지 말고 최고 기록은 얼마야","family":"window","target":["무게",false,"high","none",0]}
+{"id":"scope0303","split":"negative","voice":"M3","seed":1328403,"text":"한번 새로 받은 소포 무게 기록을 적어 뒀는데 최근 세 번만 따져서 최고 기록은 얼마야","family":"window","target":null}
+{"id":"scope0304","split":"dev","voice":"F4","seed":1328404,"text":"한번 가구 구입 금액 기록 좀 봐 줘 팀별로 그대로 최고 기록은 얼마야","family":"window","target":["금액",true,"high","none",0]}
+{"id":"scope0305","split":"dev","voice":"F4","seed":1328405,"text":"한번 가구 구입 금액 기록 좀 봐 줘 팀별로 끝에서부터 직전 네 건으로만 최고 기록은 얼마야","family":"window","target":null}
+{"id":"scope0306","split":"dev","voice":"M4","seed":1328406,"text":"아까 모은 리듬 게임 점수 목록에서 팀별로 십 점 아래는 제외하고 모두 더해 줘","family":"window","target":["점수",true,"sum","ge",10]}
+{"id":"scope0307","split":"dev","voice":"M4","seed":1328407,"text":"아까 모은 리듬 게임 점수 목록에서 팀별로 끝에서부터 직전 네 건으로만 모두 더해 줘","family":"window","target":null}
+{"id":"scope0308","split":"dev","voice":"F4","seed":1328408,"text":"나 지금 버스 대기 시간 기록을 볼 때 각 팀에서 평균은 얼마야","family":"window","target":["시간",true,"mean","none",0]}
+{"id":"scope0309","split":"dev","voice":"F4","seed":1328409,"text":"나 지금 버스 대기 시간 기록을 볼 때 각 팀에서 끝에서부터 직전 네 건으로만 평균은 얼마야","family":"window","target":null}
+{"id":"scope0310","split":"dev","voice":"M4","seed":1328410,"text":"아까 모은 보관 상자 무게 기록을 볼 때 팀별로 이십 킬로 넘은 것만 모두 더해 줘","family":"window","target":["무게",true,"sum","gt",20]}
+{"id":"scope0311","split":"dev","voice":"M4","seed":1328411,"text":"아까 모은 보관 상자 무게 기록을 볼 때 팀별로 끝에서부터 직전 네 건으로만 모두 더해 줘","family":"window","target":null}
+{"id":"scope0312","split":"dev","voice":"M4","seed":1328412,"text":"나 지금 야외 행사 지출 금액 기록을 적어 뒀는데 십 달러 이상만 평균을 알고 싶어","family":"window","target":["금액",false,"mean","ge",10]}
+{"id":"scope0313","split":"dev","voice":"M4","seed":1328413,"text":"나 지금 야외 행사 지출 금액 기록을 적어 뒀는데 끝에서부터 직전 네 건으로만 평균을 알고 싶어","family":"window","target":null}
+{"id":"scope0314","split":"dev","voice":"F4","seed":1328414,"text":"발표 심사 점수 자료를 입력하면 하나씩 넣어서 가장 큰 값이 얼마야","family":"window","target":["점수",false,"high","none",0]}
+{"id":"scope0315","split":"dev","voice":"F4","seed":1328415,"text":"발표 심사 점수 자료를 입력하면 끝에서부터 직전 네 건으로만 가장 큰 값이 얼마야","family":"window","target":null}
+{"id":"scope0316","split":"dev","voice":"M4","seed":1328416,"text":"혹시 수확 작업 시간 기록이 여러 개야 하나씩 넣어서 최댓값을 구해 줘","family":"window","target":["시간",false,"high","none",0]}
+{"id":"scope0317","split":"dev","voice":"M4","seed":1328417,"text":"혹시 수확 작업 시간 기록이 여러 개야 끝에서부터 직전 네 건으로만 최댓값을 구해 줘","family":"window","target":null}
+{"id":"scope0318","split":"dev","voice":"F4","seed":1328418,"text":"참 비행기 수하물 무게 기록을 적어 뒀는데 최댓값을 구해 줘","family":"window","target":["무게",false,"high","none",0]}
+{"id":"scope0319","split":"dev","voice":"F4","seed":1328419,"text":"참 비행기 수하물 무게 기록을 적어 뒀는데 끝에서부터 직전 네 건으로만 최댓값을 구해 줘","family":"window","target":null}
+{"id":"scope0320","split":"train","voice":"M2","seed":1328420,"text":"방금 적은 리듬 게임 점수 자료를 입력하면 전부 모아 최고 기록은 얼마야","family":"batch","target":["점수",false,"high","none",0]}
+{"id":"scope0321","split":"negative","voice":"M2","seed":1328421,"text":"방금 적은 리듬 게임 점수 자료를 입력하면 세 건씩 묶어 최고 기록은 얼마야","family":"batch","target":null}
+{"id":"scope0322","split":"train","voice":"M3","seed":1328422,"text":"이번에 기기 충전 시간 기록 좀 봐 줘 그대로 모두 더해 줘","family":"batch","target":["시간",false,"sum","none",0]}
+{"id":"scope0323","split":"negative","voice":"M3","seed":1328423,"text":"이번에 기기 충전 시간 기록 좀 봐 줘 세 건씩 묶어 모두 더해 줘","family":"batch","target":null}
+{"id":"scope0324","split":"train","voice":"F1","seed":1328424,"text":"인쇄 용지 무게 목록에서 이십 킬로 아래는 제외하고 평균은 얼마야","family":"batch","target":["무게",false,"mean","ge",20]}
+{"id":"scope0325","split":"negative","voice":"F1","seed":1328425,"text":"인쇄 용지 무게 목록에서 세 건씩 묶어 평균은 얼마야","family":"batch","target":null}
+{"id":"scope0326","split":"train","voice":"F2","seed":1328426,"text":"나 지금 차량 수리 금액 기록이 여러 개야 하나씩 넣어서 평균값을 구해 줘","family":"batch","target":["금액",false,"mean","none",0]}
+{"id":"scope0327","split":"negative","voice":"F2","seed":1328427,"text":"나 지금 차량 수리 금액 기록이 여러 개야 세 건씩 묶어 평균값을 구해 줘","family":"batch","target":null}
+{"id":"scope0328","split":"train","voice":"M1","seed":1328428,"text":"참 회화 시험 점수 기록을 적어 뒀는데 각 팀에서 이십 점 초과만 합계가 어떻게 돼","family":"batch","target":["점수",true,"sum","gt",20]}
+{"id":"scope0329","split":"negative","voice":"M1","seed":1328429,"text":"참 회화 시험 점수 기록을 적어 뒀는데 각 팀에서 세 건씩 묶어 합계가 어떻게 돼","family":"batch","target":null}
+{"id":"scope0330","split":"train","voice":"M2","seed":1328430,"text":"혹시 영상 편집 시간 목록에서 팀마다 나눠서 모든 기록을 포함해서 최댓값을 구해 줘","family":"batch","target":["시간",true,"high","none",0]}
+{"id":"scope0331","split":"negative","voice":"M2","seed":1328431,"text":"혹시 영상 편집 시간 목록에서 팀마다 나눠서 세 건씩 묶어 최댓값을 구해 줘","family":"batch","target":null}
+{"id":"scope0332","split":"train","voice":"M3","seed":1328432,"text":"나 지금 도시락 무게 기록에 대해 팀별로 모든 기록을 포함해서 모두 더해 줘","family":"batch","target":["무게",true,"sum","none",0]}
+{"id":"scope0333","split":"negative","voice":"M3","seed":1328433,"text":"나 지금 도시락 무게 기록에 대해 팀별로 세 건씩 묶어 모두 더해 줘","family":"batch","target":null}
+{"id":"scope0334","split":"train","voice":"F1","seed":1328434,"text":"재료비 결제 금액 기록인데 팀마다 나눠서 십 달러 넘은 것만 평균을 알고 싶어","family":"batch","target":["금액",true,"mean","gt",10]}
+{"id":"scope0335","split":"negative","voice":"F1","seed":1328435,"text":"재료비 결제 금액 기록인데 팀마다 나눠서 세 건씩 묶어 평균을 알고 싶어","family":"batch","target":null}
+{"id":"scope0336","split":"train","voice":"F3","seed":1328436,"text":"방금 적은 강습 평가 점수 목록에서 십 점보다 큰 기록만 최댓값을 구해 줘","family":"batch","target":["점수",false,"high","gt",10]}
+{"id":"scope0337","split":"negative","voice":"F3","seed":1328437,"text":"방금 적은 강습 평가 점수 목록에서 네 개마다 끊어서 최댓값을 구해 줘","family":"batch","target":null}
+{"id":"scope0338","split":"train","voice":"M1","seed":1328438,"text":"이번에 영어 연습 시간 기록인데 한 건도 빼지 말고 평균을 알고 싶어","family":"batch","target":["시간",false,"mean","none",0]}
+{"id":"scope0339","split":"negative","voice":"M1","seed":1328439,"text":"이번에 영어 연습 시간 기록인데 네 개마다 끊어서 평균을 알고 싶어","family":"batch","target":null}
+{"id":"scope0340","split":"train","voice":"M2","seed":1328440,"text":"연구용 시료 무게 기록에 대해 최댓값을 구해 줘","family":"batch","target":["무게",false,"high","none",0]}
+{"id":"scope0341","split":"negative","voice":"M2","seed":1328441,"text":"연구용 시료 무게 기록에 대해 네 개마다 끊어서 최댓값을 구해 줘","family":"batch","target":null}
+{"id":"scope0342","split":"train","voice":"M3","seed":1328442,"text":"아까 모은 조합비 납부 금액 기록을 볼 때 십 달러보다 큰 기록만 최댓값을 구해 줘","family":"batch","target":["금액",false,"high","gt",10]}
+{"id":"scope0343","split":"negative","voice":"M3","seed":1328443,"text":"아까 모은 조합비 납부 금액 기록을 볼 때 네 개마다 끊어서 최댓값을 구해 줘","family":"batch","target":null}
+{"id":"scope0344","split":"train","voice":"F2","seed":1328444,"text":"과학 경진 대회 점수 기록을 볼 때 팀마다 나눠서 한 건도 빼지 말고 최고 기록은 얼마야","family":"batch","target":["점수",true,"high","none",0]}
+{"id":"scope0345","split":"negative","voice":"F2","seed":1328445,"text":"과학 경진 대회 점수 기록을 볼 때 팀마다 나눠서 네 개마다 끊어서 최고 기록은 얼마야","family":"batch","target":null}
+{"id":"scope0346","split":"train","voice":"F3","seed":1328446,"text":"한번 행사 준비 시간 기록이 여러 개야 팀마다 나눠서 모든 기록을 포함해서 평균을 계산해 봐","family":"batch","target":["시간",true,"mean","none",0]}
+{"id":"scope0347","split":"negative","voice":"F3","seed":1328447,"text":"한번 행사 준비 시간 기록이 여러 개야 팀마다 나눠서 네 개마다 끊어서 평균을 계산해 봐","family":"batch","target":null}
+{"id":"scope0348","split":"train","voice":"M1","seed":1328448,"text":"방금 적은 연구용 시료 무게 기록을 적어 뒀는데 팀마다 나눠서 이십 킬로보다 큰 기록만 모두 더해 줘","family":"batch","target":["무게",true,"sum","gt",20]}
+{"id":"scope0349","split":"negative","voice":"M1","seed":1328449,"text":"방금 적은 연구용 시료 무게 기록을 적어 뒀는데 팀마다 나눠서 네 개마다 끊어서 모두 더해 줘","family":"batch","target":null}
+{"id":"scope0350","split":"train","voice":"M2","seed":1328450,"text":"방금 적은 가구 구입 금액 기록을 볼 때 같은 팀끼리 이십 달러부터 포함해서 합계가 어떻게 돼","family":"batch","target":["금액",true,"sum","ge",20]}
+{"id":"scope0351","split":"negative","voice":"M2","seed":1328451,"text":"방금 적은 가구 구입 금액 기록을 볼 때 같은 팀끼리 네 개마다 끊어서 합계가 어떻게 돼","family":"batch","target":null}
+{"id":"scope0352","split":"train","voice":"F1","seed":1328452,"text":"나 지금 노래 대회 점수 기록 좀 봐 줘 하나씩 넣어서 모두 더해 줘","family":"batch","target":["점수",false,"sum","none",0]}
+{"id":"scope0353","split":"negative","voice":"F1","seed":1328453,"text":"나 지금 노래 대회 점수 기록 좀 봐 줘 둘씩 짝을 지어서 모두 더해 줘","family":"batch","target":null}
+{"id":"scope0354","split":"train","voice":"F2","seed":1328454,"text":"혹시 문서 검토 시간 목록에서 가장 큰 값이 얼마야","family":"batch","target":["시간",false,"high","none",0]}
+{"id":"scope0355","split":"negative","voice":"F2","seed":1328455,"text":"혹시 문서 검토 시간 목록에서 둘씩 짝을 지어서 가장 큰 값이 얼마야","family":"batch","target":null}
+{"id":"scope0356","split":"train","voice":"F3","seed":1328456,"text":"나 지금 인쇄 용지 무게 기록을 볼 때 십 킬로 아래는 제외하고 전부 합치면 얼마지","family":"batch","target":["무게",false,"sum","ge",10]}
+{"id":"scope0357","split":"negative","voice":"F3","seed":1328457,"text":"나 지금 인쇄 용지 무게 기록을 볼 때 둘씩 짝을 지어서 전부 합치면 얼마지","family":"batch","target":null}
+{"id":"scope0358","split":"train","voice":"M1","seed":1328458,"text":"방금 적은 가구 구입 금액 기록인데 십 달러 이상만 최댓값을 구해 줘","family":"batch","target":["금액",false,"high","ge",10]}
+{"id":"scope0359","split":"negative","voice":"M1","seed":1328459,"text":"방금 적은 가구 구입 금액 기록인데 둘씩 짝을 지어서 최댓값을 구해 줘","family":"batch","target":null}
+{"id":"scope0360","split":"train","voice":"M3","seed":1328460,"text":"한번 다트 점수 기록을 볼 때 팀마다 나눠서 모든 기록을 포함해서 평균을 알고 싶어","family":"batch","target":["점수",true,"mean","none",0]}
+{"id":"scope0361","split":"negative","voice":"M3","seed":1328461,"text":"한번 다트 점수 기록을 볼 때 팀마다 나눠서 둘씩 짝을 지어서 평균을 알고 싶어","family":"batch","target":null}
+{"id":"scope0362","split":"train","voice":"F1","seed":1328462,"text":"참 행사 준비 시간 기록에 대해 팀별로 그대로 합계가 어떻게 돼","family":"batch","target":["시간",true,"sum","none",0]}
+{"id":"scope0363","split":"negative","voice":"F1","seed":1328463,"text":"참 행사 준비 시간 기록에 대해 팀별로 둘씩 짝을 지어서 합계가 어떻게 돼","family":"batch","target":null}
+{"id":"scope0364","split":"train","voice":"F2","seed":1328464,"text":"한번 넘겨받은 자재 무게 목록에서 팀별로 총합을 계산해 줘","family":"batch","target":["무게",true,"sum","none",0]}
+{"id":"scope0365","split":"negative","voice":"F2","seed":1328465,"text":"한번 넘겨받은 자재 무게 목록에서 팀별로 둘씩 짝을 지어서 총합을 계산해 줘","family":"batch","target":null}
+{"id":"scope0366","split":"train","voice":"F3","seed":1328466,"text":"그럼 교통비 결제 금액 목록에서 팀별로 이십 달러보다 큰 기록만 평균은 얼마야","family":"batch","target":["금액",true,"mean","gt",20]}
+{"id":"scope0367","split":"negative","voice":"F3","seed":1328467,"text":"그럼 교통비 결제 금액 목록에서 팀별로 둘씩 짝을 지어서 평균은 얼마야","family":"batch","target":null}
+{"id":"scope0368","split":"train","voice":"M2","seed":1328468,"text":"아까 모은 강습 평가 점수 기록을 적어 뒀는데 전부 합치면 얼마지","family":"batch","target":["점수",false,"sum","none",0]}
+{"id":"scope0369","split":"negative","voice":"M2","seed":1328469,"text":"아까 모은 강습 평가 점수 기록을 적어 뒀는데 열 건 단위로 나눠서 전부 합치면 얼마지","family":"batch","target":null}
+{"id":"scope0370","split":"train","voice":"M3","seed":1328470,"text":"참 영어 연습 시간 목록에서 이십 분 넘은 것만 전부 합치면 얼마지","family":"batch","target":["시간",false,"sum","gt",20]}
+{"id":"scope0371","split":"negative","voice":"M3","seed":1328471,"text":"참 영어 연습 시간 목록에서 열 건 단위로 나눠서 전부 합치면 얼마지","family":"batch","target":null}
+{"id":"scope0372","split":"train","voice":"F1","seed":1328472,"text":"아까 모은 넘겨받은 자재 무게 기록에 대해 전체를 놓고 평균을 계산해 봐","family":"batch","target":["무게",false,"mean","none",0]}
+{"id":"scope0373","split":"negative","voice":"F1","seed":1328473,"text":"아까 모은 넘겨받은 자재 무게 기록에 대해 열 건 단위로 나눠서 평균을 계산해 봐","family":"batch","target":null}
+{"id":"scope0374","split":"train","voice":"F2","seed":1328474,"text":"나 지금 조합비 납부 금액 기록에 대해 평균은 얼마야","family":"batch","target":["금액",false,"mean","none",0]}
+{"id":"scope0375","split":"negative","voice":"F2","seed":1328475,"text":"나 지금 조합비 납부 금액 기록에 대해 열 건 단위로 나눠서 평균은 얼마야","family":"batch","target":null}
+{"id":"scope0376","split":"train","voice":"M1","seed":1328476,"text":"한번 워크숍 점수 기록 좀 봐 줘 팀별로 평균을 계산해 봐","family":"batch","target":["점수",true,"mean","none",0]}
+{"id":"scope0377","split":"negative","voice":"M1","seed":1328477,"text":"한번 워크숍 점수 기록 좀 봐 줘 팀별로 열 건 단위로 나눠서 평균을 계산해 봐","family":"batch","target":null}
+{"id":"scope0378","split":"train","voice":"M2","seed":1328478,"text":"실내 운동 시간 목록에서 팀별로 한 건도 빼지 말고 평균은 얼마야","family":"batch","target":["시간",true,"mean","none",0]}
+{"id":"scope0379","split":"negative","voice":"M2","seed":1328479,"text":"실내 운동 시간 목록에서 팀별로 열 건 단위로 나눠서 평균은 얼마야","family":"batch","target":null}
+{"id":"scope0380","split":"train","voice":"M3","seed":1328480,"text":"한번 식품 포장지 무게 기록에 대해 팀별로 십 킬로 넘은 것만 평균은 얼마야","family":"batch","target":["무게",true,"mean","gt",10]}
+{"id":"scope0381","split":"negative","voice":"M3","seed":1328481,"text":"한번 식품 포장지 무게 기록에 대해 팀별로 열 건 단위로 나눠서 평균은 얼마야","family":"batch","target":null}
+{"id":"scope0382","split":"train","voice":"F1","seed":1328482,"text":"영수증 청구 금액 기록을 볼 때 팀마다 나눠서 모든 기록을 포함해서 평균은 얼마야","family":"batch","target":["금액",true,"mean","none",0]}
+{"id":"scope0383","split":"negative","voice":"F1","seed":1328483,"text":"영수증 청구 금액 기록을 볼 때 팀마다 나눠서 열 건 단위로 나눠서 평균은 얼마야","family":"batch","target":null}
+{"id":"scope0384","split":"dev","voice":"M4","seed":1328484,"text":"아까 모은 동아리 평가 점수 기록에 대해 가장 큰 값이 얼마야","family":"batch","target":["점수",false,"high","none",0]}
+{"id":"scope0385","split":"dev","voice":"M4","seed":1328485,"text":"아까 모은 동아리 평가 점수 기록에 대해 다섯 개씩 한 묶음으로 보고 가장 큰 값이 얼마야","family":"batch","target":null}
+{"id":"scope0386","split":"dev","voice":"F4","seed":1328486,"text":"경기 진행 시간 기록에 대해 십 분 아래는 제외하고 평균은 얼마야","family":"batch","target":["시간",false,"mean","ge",10]}
+{"id":"scope0387","split":"dev","voice":"F4","seed":1328487,"text":"경기 진행 시간 기록에 대해 다섯 개씩 한 묶음으로 보고 평균은 얼마야","family":"batch","target":null}
+{"id":"scope0388","split":"dev","voice":"M4","seed":1328488,"text":"그럼 수거한 캔 무게 기록 좀 봐 줘 이십 킬로 초과만 합계가 어떻게 돼","family":"batch","target":["무게",false,"sum","gt",20]}
+{"id":"scope0389","split":"dev","voice":"M4","seed":1328489,"text":"그럼 수거한 캔 무게 기록 좀 봐 줘 다섯 개씩 한 묶음으로 보고 합계가 어떻게 돼","family":"batch","target":null}
+{"id":"scope0390","split":"dev","voice":"F4","seed":1328490,"text":"참 추가 후원 금액 목록에서 한 건도 빼지 말고 평균을 알고 싶어","family":"batch","target":["금액",false,"mean","none",0]}
+{"id":"scope0391","split":"dev","voice":"F4","seed":1328491,"text":"참 추가 후원 금액 목록에서 다섯 개씩 한 묶음으로 보고 평균을 알고 싶어","family":"batch","target":null}
+{"id":"scope0392","split":"dev","voice":"F4","seed":1328492,"text":"한번 강습 평가 점수 기록을 볼 때 같은 팀끼리 가장 큰 값이 얼마야","family":"batch","target":["점수",true,"high","none",0]}
+{"id":"scope0393","split":"dev","voice":"F4","seed":1328493,"text":"한번 강습 평가 점수 기록을 볼 때 같은 팀끼리 다섯 개씩 한 묶음으로 보고 가장 큰 값이 얼마야","family":"batch","target":null}
+{"id":"scope0394","split":"dev","voice":"M4","seed":1328494,"text":"나 지금 합주 연습 시간 기록인데 각 팀에서 십 분보다 큰 기록만 전부 합치면 얼마지","family":"batch","target":["시간",true,"sum","gt",10]}
+{"id":"scope0395","split":"dev","voice":"M4","seed":1328495,"text":"나 지금 합주 연습 시간 기록인데 각 팀에서 다섯 개씩 한 묶음으로 보고 전부 합치면 얼마지","family":"batch","target":null}
+{"id":"scope0396","split":"dev","voice":"F4","seed":1328496,"text":"나 지금 비행기 수하물 무게 기록인데 팀마다 나눠서 하나씩 넣어서 최댓값을 구해 줘","family":"batch","target":["무게",true,"high","none",0]}
+{"id":"scope0397","split":"dev","voice":"F4","seed":1328497,"text":"나 지금 비행기 수하물 무게 기록인데 팀마다 나눠서 다섯 개씩 한 묶음으로 보고 최댓값을 구해 줘","family":"batch","target":null}
+{"id":"scope0398","split":"dev","voice":"M4","seed":1328498,"text":"야외 행사 지출 금액 자료를 입력하면 팀마다 나눠서 모두 더해 줘","family":"batch","target":["금액",true,"sum","none",0]}
+{"id":"scope0399","split":"dev","voice":"M4","seed":1328499,"text":"야외 행사 지출 금액 자료를 입력하면 팀마다 나눠서 다섯 개씩 한 묶음으로 보고 모두 더해 줘","family":"batch","target":null}
+{"id":"scope0400","split":"train","voice":"M3","seed":1328500,"text":"혹시 강의 준비 시간 자료를 입력하면 팀별로 한 건도 빼지 말고 평균을 계산해 봐","family":"nested","target":["시간",true,"mean","none",0]}
+{"id":"scope0401","split":"negative","voice":"M3","seed":1328501,"text":"혹시 강의 준비 시간 자료를 입력하면 팀별 합계가 가장 큰 팀을 찾아 줘","family":"nested","target":null}
+{"id":"scope0402","split":"train","voice":"F1","seed":1328502,"text":"한번 식품 포장지 무게 목록에서 각 팀에서 모두 더해 줘","family":"nested","target":["무게",true,"sum","none",0]}
+{"id":"scope0403","split":"negative","voice":"F1","seed":1328503,"text":"한번 식품 포장지 무게 목록에서 팀별 합계가 가장 큰 팀을 찾아 줘","family":"nested","target":null}
+{"id":"scope0404","split":"train","voice":"F2","seed":1328504,"text":"참 교통비 결제 금액 기록을 볼 때 각 팀에서 한 건도 빼지 말고 가장 큰 값이 얼마야","family":"nested","target":["금액",true,"high","none",0]}
+{"id":"scope0405","split":"negative","voice":"F2","seed":1328505,"text":"참 교통비 결제 금액 기록을 볼 때 팀별 합계가 가장 큰 팀을 찾아 줘","family":"nested","target":null}
+{"id":"scope0406","split":"train","voice":"F3","seed":1328506,"text":"그럼 실기 과제 점수 기록이 여러 개야 팀마다 나눠서 하나씩 넣어서 평균을 계산해 봐","family":"nested","target":["점수",true,"mean","none",0]}
+{"id":"scope0407","split":"negative","voice":"F3","seed":1328507,"text":"그럼 실기 과제 점수 기록이 여러 개야 팀별 합계가 가장 큰 팀을 찾아 줘","family":"nested","target":null}
+{"id":"scope0408","split":"train","voice":"M2","seed":1328508,"text":"방금 적은 영어 연습 시간 목록에서 각 팀에서 평균은 얼마야","family":"nested","target":["시간",true,"mean","none",0]}
+{"id":"scope0409","split":"negative","voice":"M2","seed":1328509,"text":"방금 적은 영어 연습 시간 목록에서 팀별 합계가 가장 큰 팀을 찾아 줘","family":"nested","target":null}
+{"id":"scope0410","split":"train","voice":"M3","seed":1328510,"text":"인쇄 용지 무게 기록을 볼 때 팀별로 평균을 알고 싶어","family":"nested","target":["무게",true,"mean","none",0]}
+{"id":"scope0411","split":"negative","voice":"M3","seed":1328511,"text":"인쇄 용지 무게 기록을 볼 때 팀별 합계가 가장 큰 팀을 찾아 줘","family":"nested","target":null}
+{"id":"scope0412","split":"train","voice":"F1","seed":1328512,"text":"한번 재료비 결제 금액 기록인데 팀별로 하나씩 넣어서 모두 더해 줘","family":"nested","target":["금액",true,"sum","none",0]}
+{"id":"scope0413","split":"negative","voice":"F1","seed":1328513,"text":"한번 재료비 결제 금액 기록인데 팀별 합계가 가장 큰 팀을 찾아 줘","family":"nested","target":null}
+{"id":"scope0414","split":"train","voice":"F2","seed":1328514,"text":"방금 적은 동아리 평가 점수 목록에서 팀마다 나눠서 전부 모아 평균을 알고 싶어","family":"nested","target":["점수",true,"mean","none",0]}
+{"id":"scope0415","split":"negative","voice":"F2","seed":1328515,"text":"방금 적은 동아리 평가 점수 목록에서 팀별 합계가 가장 큰 팀을 찾아 줘","family":"nested","target":null}
+{"id":"scope0416","split":"train","voice":"M1","seed":1328516,"text":"달리기 시간 자료를 입력하면 팀마다 나눠서 최댓값을 구해 줘","family":"nested","target":["시간",true,"high","none",0]}
+{"id":"scope0417","split":"negative","voice":"M1","seed":1328517,"text":"달리기 시간 자료를 입력하면 팀별 평균 중에서 최고 기록을 알려 줘","family":"nested","target":null}
+{"id":"scope0418","split":"train","voice":"M2","seed":1328518,"text":"참 오븐용 반죽 무게 기록인데 팀별로 그대로 평균값을 구해 줘","family":"nested","target":["무게",true,"mean","none",0]}
+{"id":"scope0419","split":"negative","voice":"M2","seed":1328519,"text":"참 오븐용 반죽 무게 기록인데 팀별 평균 중에서 최고 기록을 알려 줘","family":"nested","target":null}
+{"id":"scope0420","split":"train","voice":"M3","seed":1328520,"text":"한번 고객 기부 금액 기록 좀 봐 줘 팀별로 하나씩 넣어서 평균값을 구해 줘","family":"nested","target":["금액",true,"mean","none",0]}
+{"id":"scope0421","split":"negative","voice":"M3","seed":1328521,"text":"한번 고객 기부 금액 기록 좀 봐 줘 팀별 평균 중에서 최고 기록을 알려 줘","family":"nested","target":null}
+{"id":"scope0422","split":"train","voice":"F1","seed":1328522,"text":"참 실기 과제 점수 기록을 볼 때 팀별로 그대로 최댓값을 구해 줘","family":"nested","target":["점수",true,"high","none",0]}
+{"id":"scope0423","split":"negative","voice":"F1","seed":1328523,"text":"참 실기 과제 점수 기록을 볼 때 팀별 평균 중에서 최고 기록을 알려 줘","family":"nested","target":null}
+{"id":"scope0424","split":"train","voice":"F3","seed":1328524,"text":"그럼 수확 작업 시간 기록이 여러 개야 같은 팀끼리 전부 모아 최고 기록은 얼마야","family":"nested","target":["시간",true,"high","none",0]}
+{"id":"scope0425","split":"negative","voice":"F3","seed":1328525,"text":"그럼 수확 작업 시간 기록이 여러 개야 팀별 평균 중에서 최고 기록을 알려 줘","family":"nested","target":null}
+{"id":"scope0426","split":"train","voice":"M1","seed":1328526,"text":"혹시 농구공 무게 기록이 여러 개야 팀마다 나눠서 평균은 얼마야","family":"nested","target":["무게",true,"mean","none",0]}
+{"id":"scope0427","split":"negative","voice":"M1","seed":1328527,"text":"혹시 농구공 무게 기록이 여러 개야 팀별 평균 중에서 최고 기록을 알려 줘","family":"nested","target":null}
+{"id":"scope0428","split":"train","voice":"M2","seed":1328528,"text":"마을 장터 판매 금액 기록인데 팀별로 평균값을 구해 줘","family":"nested","target":["금액",true,"mean","none",0]}
+{"id":"scope0429","split":"negative","voice":"M2","seed":1328529,"text":"마을 장터 판매 금액 기록인데 팀별 평균 중에서 최고 기록을 알려 줘","family":"nested","target":null}
+{"id":"scope0430","split":"train","voice":"M3","seed":1328530,"text":"방금 적은 리듬 게임 점수 목록에서 같은 팀끼리 하나씩 넣어서 평균값을 구해 줘","family":"nested","target":["점수",true,"mean","none",0]}
+{"id":"scope0431","split":"negative","voice":"M3","seed":1328531,"text":"방금 적은 리듬 게임 점수 목록에서 팀별 평균 중에서 최고 기록을 알려 줘","family":"nested","target":null}
+{"id":"scope0432","split":"train","voice":"F2","seed":1328532,"text":"버스 대기 시간 기록에 대해 같은 팀끼리 모든 기록을 포함해서 평균값을 구해 줘","family":"nested","target":["시간",true,"mean","none",0]}
+{"id":"scope0433","split":"negative","voice":"F2","seed":1328533,"text":"버스 대기 시간 기록에 대해 팀마다 최댓값을 뽑고 그것만 합쳐 줘","family":"nested","target":null}
+{"id":"scope0434","split":"train","voice":"F3","seed":1328534,"text":"방금 적은 부품 무게 목록에서 팀마다 나눠서 전부 모아 평균은 얼마야","family":"nested","target":["무게",true,"mean","none",0]}
+{"id":"scope0435","split":"negative","voice":"F3","seed":1328535,"text":"방금 적은 부품 무게 목록에서 팀마다 최댓값을 뽑고 그것만 합쳐 줘","family":"nested","target":null}
+{"id":"scope0436","split":"train","voice":"M1","seed":1328536,"text":"아까 모은 모금 행사 입금 금액 기록을 적어 뒀는데 각 팀에서 한 건도 빼지 말고 전부 합치면 얼마지","family":"nested","target":["금액",true,"sum","none",0]}
+{"id":"scope0437","split":"negative","voice":"M1","seed":1328537,"text":"아까 모은 모금 행사 입금 금액 기록을 적어 뒀는데 팀마다 최댓값을 뽑고 그것만 합쳐 줘","family":"nested","target":null}
+{"id":"scope0438","split":"train","voice":"M2","seed":1328538,"text":"강습 평가 점수 기록을 적어 뒀는데 같은 팀끼리 전부 합치면 얼마지","family":"nested","target":["점수",true,"sum","none",0]}
+{"id":"scope0439","split":"negative","voice":"M2","seed":1328539,"text":"강습 평가 점수 기록을 적어 뒀는데 팀마다 최댓값을 뽑고 그것만 합쳐 줘","family":"nested","target":null}
+{"id":"scope0440","split":"train","voice":"F1","seed":1328540,"text":"방금 적은 전시 관람 시간 기록인데 같은 팀끼리 전체를 놓고 평균은 얼마야","family":"nested","target":["시간",true,"mean","none",0]}
+{"id":"scope0441","split":"negative","voice":"F1","seed":1328541,"text":"방금 적은 전시 관람 시간 기록인데 팀마다 최댓값을 뽑고 그것만 합쳐 줘","family":"nested","target":null}
+{"id":"scope0442","split":"train","voice":"F2","seed":1328542,"text":"여행 짐 무게 기록 좀 봐 줘 각 팀에서 그대로 가장 큰 값이 얼마야","family":"nested","target":["무게",true,"high","none",0]}
+{"id":"scope0443","split":"negative","voice":"F2","seed":1328543,"text":"여행 짐 무게 기록 좀 봐 줘 팀마다 최댓값을 뽑고 그것만 합쳐 줘","family":"nested","target":null}
+{"id":"scope0444","split":"train","voice":"F3","seed":1328544,"text":"상품 환불 금액 기록을 적어 뒀는데 같은 팀끼리 한 건도 빼지 말고 평균값을 구해 줘","family":"nested","target":["금액",true,"mean","none",0]}
+{"id":"scope0445","split":"negative","voice":"F3","seed":1328545,"text":"상품 환불 금액 기록을 적어 뒀는데 팀마다 최댓값을 뽑고 그것만 합쳐 줘","family":"nested","target":null}
+{"id":"scope0446","split":"train","voice":"M1","seed":1328546,"text":"이번에 리듬 게임 점수 기록인데 팀별로 하나씩 넣어서 최고 기록은 얼마야","family":"nested","target":["점수",true,"high","none",0]}
+{"id":"scope0447","split":"negative","voice":"M1","seed":1328547,"text":"이번에 리듬 게임 점수 기록인데 팀마다 최댓값을 뽑고 그것만 합쳐 줘","family":"nested","target":null}
+{"id":"scope0448","split":"train","voice":"M3","seed":1328548,"text":"기기 충전 시간 기록에 대해 같은 팀끼리 그대로 평균을 계산해 봐","family":"nested","target":["시간",true,"mean","none",0]}
+{"id":"scope0449","split":"negative","voice":"M3","seed":1328549,"text":"기기 충전 시간 기록에 대해 팀별 합계들의 평균이 궁금해","family":"nested","target":null}
+{"id":"scope0450","split":"train","voice":"F1","seed":1328550,"text":"이번에 새로 받은 소포 무게 기록을 적어 뒀는데 팀마다 나눠서 그대로 최고 기록은 얼마야","family":"nested","target":["무게",true,"high","none",0]}
+{"id":"scope0451","split":"negative","voice":"F1","seed":1328551,"text":"이번에 새로 받은 소포 무게 기록을 적어 뒀는데 팀별 합계들의 평균이 궁금해","family":"nested","target":null}
+{"id":"scope0452","split":"train","voice":"F2","seed":1328552,"text":"그럼 배송료 결제 금액 자료를 입력하면 팀별로 모든 기록을 포함해서 모두 더해 줘","family":"nested","target":["금액",true,"sum","none",0]}
+{"id":"scope0453","split":"negative","voice":"F2","seed":1328553,"text":"그럼 배송료 결제 금액 자료를 입력하면 팀별 합계들의 평균이 궁금해","family":"nested","target":null}
+{"id":"scope0454","split":"train","voice":"F3","seed":1328554,"text":"노래 대회 점수 기록을 볼 때 각 팀에서 한 건도 빼지 말고 평균을 계산해 봐","family":"nested","target":["점수",true,"mean","none",0]}
+{"id":"scope0455","split":"negative","voice":"F3","seed":1328555,"text":"노래 대회 점수 기록을 볼 때 팀별 합계들의 평균이 궁금해","family":"nested","target":null}
+{"id":"scope0456","split":"train","voice":"M2","seed":1328556,"text":"방금 적은 기기 충전 시간 기록이 여러 개야 같은 팀끼리 모두 더해 줘","family":"nested","target":["시간",true,"sum","none",0]}
+{"id":"scope0457","split":"negative","voice":"M2","seed":1328557,"text":"방금 적은 기기 충전 시간 기록이 여러 개야 팀별 합계들의 평균이 궁금해","family":"nested","target":null}
+{"id":"scope0458","split":"train","voice":"M3","seed":1328558,"text":"아까 모은 수거한 캔 무게 기록에 대해 같은 팀끼리 전체를 놓고 가장 큰 값이 얼마야","family":"nested","target":["무게",true,"high","none",0]}
+{"id":"scope0459","split":"negative","voice":"M3","seed":1328559,"text":"아까 모은 수거한 캔 무게 기록에 대해 팀별 합계들의 평균이 궁금해","family":"nested","target":null}
+{"id":"scope0460","split":"train","voice":"F1","seed":1328560,"text":"한번 고객 기부 금액 기록을 적어 뒀는데 팀마다 나눠서 모든 기록을 포함해서 총합을 계산해 줘","family":"nested","target":["금액",true,"sum","none",0]}
+{"id":"scope0461","split":"negative","voice":"F1","seed":1328561,"text":"한번 고객 기부 금액 기록을 적어 뒀는데 팀별 합계들의 평균이 궁금해","family":"nested","target":null}
+{"id":"scope0462","split":"train","voice":"F2","seed":1328562,"text":"방금 적은 수학 경시대회 점수 기록인데 같은 팀끼리 그대로 최대가 궁금해","family":"nested","target":["점수",true,"high","none",0]}
+{"id":"scope0463","split":"negative","voice":"F2","seed":1328563,"text":"방금 적은 수학 경시대회 점수 기록인데 팀별 합계들의 평균이 궁금해","family":"nested","target":null}
+{"id":"scope0464","split":"dev","voice":"F4","seed":1328564,"text":"그럼 행사 준비 시간 목록에서 같은 팀끼리 한 건도 빼지 말고 평균을 계산해 봐","family":"nested","target":["시간",true,"mean","none",0]}
+{"id":"scope0465","split":"dev","voice":"F4","seed":1328565,"text":"그럼 행사 준비 시간 목록에서 팀별로 평균을 낸 후 그 평균을 전부 더하면 얼마야","family":"nested","target":null}
+{"id":"scope0466","split":"dev","voice":"M4","seed":1328566,"text":"연구용 시료 무게 기록 좀 봐 줘 팀마다 나눠서 전부 모아 평균값을 구해 줘","family":"nested","target":["무게",true,"mean","none",0]}
+{"id":"scope0467","split":"dev","voice":"M4","seed":1328567,"text":"연구용 시료 무게 기록 좀 봐 줘 팀별로 평균을 낸 후 그 평균을 전부 더하면 얼마야","family":"nested","target":null}
+{"id":"scope0468","split":"dev","voice":"F4","seed":1328568,"text":"혹시 도서 주문 금액 목록에서 팀별로 하나씩 넣어서 최댓값을 구해 줘","family":"nested","target":["금액",true,"high","none",0]}
+{"id":"scope0469","split":"dev","voice":"F4","seed":1328569,"text":"혹시 도서 주문 금액 목록에서 팀별로 평균을 낸 후 그 평균을 전부 더하면 얼마야","family":"nested","target":null}
+{"id":"scope0470","split":"dev","voice":"M4","seed":1328570,"text":"한번 사진 공모전 점수 기록을 볼 때 각 팀에서 한 건도 빼지 말고 평균은 얼마야","family":"nested","target":["점수",true,"mean","none",0]}
+{"id":"scope0471","split":"dev","voice":"M4","seed":1328571,"text":"한번 사진 공모전 점수 기록을 볼 때 팀별로 평균을 낸 후 그 평균을 전부 더하면 얼마야","family":"nested","target":null}
+{"id":"scope0472","split":"dev","voice":"M4","seed":1328572,"text":"아까 모은 출장 이동 시간 기록을 볼 때 같은 팀끼리 한 건도 빼지 말고 총합을 계산해 줘","family":"nested","target":["시간",true,"sum","none",0]}
+{"id":"scope0473","split":"dev","voice":"M4","seed":1328573,"text":"아까 모은 출장 이동 시간 기록을 볼 때 팀별로 평균을 낸 후 그 평균을 전부 더하면 얼마야","family":"nested","target":null}
+{"id":"scope0474","split":"dev","voice":"F4","seed":1328574,"text":"방금 적은 새로 받은 소포 무게 기록에 대해 팀마다 나눠서 하나씩 넣어서 최댓값을 구해 줘","family":"nested","target":["무게",true,"high","none",0]}
+{"id":"scope0475","split":"dev","voice":"F4","seed":1328575,"text":"방금 적은 새로 받은 소포 무게 기록에 대해 팀별로 평균을 낸 후 그 평균을 전부 더하면 얼마야","family":"nested","target":null}
+{"id":"scope0476","split":"dev","voice":"M4","seed":1328576,"text":"참 예약금 입금 금액 기록이 여러 개야 같은 팀끼리 하나씩 넣어서 평균은 얼마야","family":"nested","target":["금액",true,"mean","none",0]}
+{"id":"scope0477","split":"dev","voice":"M4","seed":1328577,"text":"참 예약금 입금 금액 기록이 여러 개야 팀별로 평균을 낸 후 그 평균을 전부 더하면 얼마야","family":"nested","target":null}
+{"id":"scope0478","split":"dev","voice":"F4","seed":1328578,"text":"나 지금 온라인 퀴즈 점수 목록에서 팀마다 나눠서 합계가 어떻게 돼","family":"nested","target":["점수",true,"sum","none",0]}
+{"id":"scope0479","split":"dev","voice":"F4","seed":1328579,"text":"나 지금 온라인 퀴즈 점수 목록에서 팀별로 평균을 낸 후 그 평균을 전부 더하면 얼마야","family":"nested","target":null}
+{"id":"scope0480","split":"train","voice":"F1","seed":1328580,"text":"참 오븐용 반죽 무게 기록에 대해 그대로 평균값을 구해 줘","family":"multiple","target":["무게",false,"mean","none",0]}
+{"id":"scope0481","split":"negative","voice":"F1","seed":1328581,"text":"참 오븐용 반죽 무게 기록에 대해 평균하고 합계를 한꺼번에 보여 줘","family":"multiple","target":null}
+{"id":"scope0482","split":"train","voice":"F2","seed":1328582,"text":"그럼 가구 구입 금액 목록에서 하나씩 넣어서 평균값을 구해 줘","family":"multiple","target":["금액",false,"mean","none",0]}
+{"id":"scope0483","split":"negative","voice":"F2","seed":1328583,"text":"그럼 가구 구입 금액 목록에서 평균하고 합계를 한꺼번에 보여 줘","family":"multiple","target":null}
+{"id":"scope0484","split":"train","voice":"F3","seed":1328584,"text":"아까 모은 수학 경시대회 점수 기록에 대해 그대로 최대가 궁금해","family":"multiple","target":["점수",false,"high","none",0]}
+{"id":"scope0485","split":"negative","voice":"F3","seed":1328585,"text":"아까 모은 수학 경시대회 점수 기록에 대해 평균하고 합계를 한꺼번에 보여 줘","family":"multiple","target":null}
+{"id":"scope0486","split":"train","voice":"M1","seed":1328586,"text":"반죽 숙성 시간 목록에서 전체를 놓고 총합을 계산해 줘","family":"multiple","target":["시간",false,"sum","none",0]}
+{"id":"scope0487","split":"negative","voice":"M1","seed":1328587,"text":"반죽 숙성 시간 목록에서 평균하고 합계를 한꺼번에 보여 줘","family":"multiple","target":null}
+{"id":"scope0488","split":"train","voice":"M3","seed":1328588,"text":"이번에 교재 무게 기록을 볼 때 각 팀에서 하나씩 넣어서 최댓값을 구해 줘","family":"multiple","target":["무게",true,"high","none",0]}
+{"id":"scope0489","split":"negative","voice":"M3","seed":1328589,"text":"이번에 교재 무게 기록을 볼 때 각 팀에서 평균하고 합계를 한꺼번에 보여 줘","family":"multiple","target":null}
+{"id":"scope0490","split":"train","voice":"F1","seed":1328590,"text":"가구 구입 금액 기록을 볼 때 팀마다 나눠서 한 건도 빼지 말고 총합을 계산해 줘","family":"multiple","target":["금액",true,"sum","none",0]}
+{"id":"scope0491","split":"negative","voice":"F1","seed":1328591,"text":"가구 구입 금액 기록을 볼 때 팀마다 나눠서 평균하고 합계를 한꺼번에 보여 줘","family":"multiple","target":null}
+{"id":"scope0492","split":"train","voice":"F2","seed":1328592,"text":"한번 동아리 평가 점수 목록에서 각 팀에서 한 건도 빼지 말고 최댓값을 구해 줘","family":"multiple","target":["점수",true,"high","none",0]}
+{"id":"scope0493","split":"negative","voice":"F2","seed":1328593,"text":"한번 동아리 평가 점수 목록에서 각 팀에서 평균하고 합계를 한꺼번에 보여 줘","family":"multiple","target":null}
+{"id":"scope0494","split":"train","voice":"F3","seed":1328594,"text":"혹시 수확 작업 시간 목록에서 각 팀에서 그대로 평균을 알고 싶어","family":"multiple","target":["시간",true,"mean","none",0]}
+{"id":"scope0495","split":"negative","voice":"F3","seed":1328595,"text":"혹시 수확 작업 시간 목록에서 각 팀에서 평균하고 합계를 한꺼번에 보여 줘","family":"multiple","target":null}
+{"id":"scope0496","split":"train","voice":"M2","seed":1328596,"text":"나 지금 오븐용 반죽 무게 기록 좀 봐 줘 전체를 놓고 총합을 계산해 줘","family":"multiple","target":["무게",false,"sum","none",0]}
+{"id":"scope0497","split":"negative","voice":"M2","seed":1328597,"text":"나 지금 오븐용 반죽 무게 기록 좀 봐 줘 최댓값도 알고 싶고 평균도 궁금해","family":"multiple","target":null}
+{"id":"scope0498","split":"train","voice":"M3","seed":1328598,"text":"차량 수리 금액 자료를 입력하면 한 건도 빼지 말고 평균을 계산해 봐","family":"multiple","target":["금액",false,"mean","none",0]}
+{"id":"scope0499","split":"negative","voice":"M3","seed":1328599,"text":"차량 수리 금액 자료를 입력하면 최댓값도 알고 싶고 평균도 궁금해","family":"multiple","target":null}
+{"id":"scope0500","split":"train","voice":"F1","seed":1328600,"text":"그럼 과학 경진 대회 점수 기록에 대해 가장 큰 값이 얼마야","family":"multiple","target":["점수",false,"high","none",0]}
+{"id":"scope0501","split":"negative","voice":"F1","seed":1328601,"text":"그럼 과학 경진 대회 점수 기록에 대해 최댓값도 알고 싶고 평균도 궁금해","family":"multiple","target":null}
+{"id":"scope0502","split":"train","voice":"F2","seed":1328602,"text":"혹시 경기 진행 시간 기록을 적어 뒀는데 한 건도 빼지 말고 평균을 계산해 봐","family":"multiple","target":["시간",false,"mean","none",0]}
+{"id":"scope0503","split":"negative","voice":"F2","seed":1328603,"text":"혹시 경기 진행 시간 기록을 적어 뒀는데 최댓값도 알고 싶고 평균도 궁금해","family":"multiple","target":null}
+{"id":"scope0504","split":"train","voice":"M1","seed":1328604,"text":"참 헬멧 무게 기록인데 각 팀에서 평균을 알고 싶어","family":"multiple","target":["무게",true,"mean","none",0]}
+{"id":"scope0505","split":"negative","voice":"M1","seed":1328605,"text":"참 헬멧 무게 기록인데 각 팀에서 최댓값도 알고 싶고 평균도 궁금해","family":"multiple","target":null}
+{"id":"scope0506","split":"train","voice":"M2","seed":1328606,"text":"아까 모은 식비 정산 금액 기록에 대해 팀별로 전체를 놓고 전부 합치면 얼마지","family":"multiple","target":["금액",true,"sum","none",0]}
+{"id":"scope0507","split":"negative","voice":"M2","seed":1328607,"text":"아까 모은 식비 정산 금액 기록에 대해 팀별로 최댓값도 알고 싶고 평균도 궁금해","family":"multiple","target":null}
+{"id":"scope0508","split":"train","voice":"M3","seed":1328608,"text":"온라인 퀴즈 점수 기록인데 팀마다 나눠서 하나씩 넣어서 평균을 계산해 봐","family":"multiple","target":["점수",true,"mean","none",0]}
+{"id":"scope0509","split":"negative","voice":"M3","seed":1328609,"text":"온라인 퀴즈 점수 기록인데 팀마다 나눠서 최댓값도 알고 싶고 평균도 궁금해","family":"multiple","target":null}
+{"id":"scope0510","split":"train","voice":"F1","seed":1328610,"text":"영어 연습 시간 기록을 볼 때 각 팀에서 모든 기록을 포함해서 전부 합치면 얼마지","family":"multiple","target":["시간",true,"sum","none",0]}
+{"id":"scope0511","split":"negative","voice":"F1","seed":1328611,"text":"영어 연습 시간 기록을 볼 때 각 팀에서 최댓값도 알고 싶고 평균도 궁금해","family":"multiple","target":null}
+{"id":"scope0512","split":"train","voice":"F3","seed":1328612,"text":"혹시 찻잎 무게 기록인데 전체를 놓고 모두 더해 줘","family":"multiple","target":["무게",false,"sum","none",0]}
+{"id":"scope0513","split":"negative","voice":"F3","seed":1328613,"text":"혹시 찻잎 무게 기록인데 총합에다 최고 기록까지 같이 구해 줘","family":"multiple","target":null}
+{"id":"scope0514","split":"train","voice":"M1","seed":1328614,"text":"한번 영수증 청구 금액 기록이 여러 개야 한 건도 빼지 말고 합계가 어떻게 돼","family":"multiple","target":["금액",false,"sum","none",0]}
+{"id":"scope0515","split":"negative","voice":"M1","seed":1328615,"text":"한번 영수증 청구 금액 기록이 여러 개야 총합에다 최고 기록까지 같이 구해 줘","family":"multiple","target":null}
+{"id":"scope0516","split":"train","voice":"M2","seed":1328616,"text":"그럼 워크숍 점수 기록에 대해 가장 큰 값이 얼마야","family":"multiple","target":["점수",false,"high","none",0]}
+{"id":"scope0517","split":"negative","voice":"M2","seed":1328617,"text":"그럼 워크숍 점수 기록에 대해 총합에다 최고 기록까지 같이 구해 줘","family":"multiple","target":null}
+{"id":"scope0518","split":"train","voice":"M3","seed":1328618,"text":"이번에 출장 이동 시간 기록인데 한 건도 빼지 말고 최고 기록은 얼마야","family":"multiple","target":["시간",false,"high","none",0]}
+{"id":"scope0519","split":"negative","voice":"M3","seed":1328619,"text":"이번에 출장 이동 시간 기록인데 총합에다 최고 기록까지 같이 구해 줘","family":"multiple","target":null}
+{"id":"scope0520","split":"train","voice":"F2","seed":1328620,"text":"이번에 도시락 무게 기록 좀 봐 줘 팀마다 나눠서 하나씩 넣어서 합계가 어떻게 돼","family":"multiple","target":["무게",true,"sum","none",0]}
+{"id":"scope0521","split":"negative","voice":"F2","seed":1328621,"text":"이번에 도시락 무게 기록 좀 봐 줘 팀마다 나눠서 총합에다 최고 기록까지 같이 구해 줘","family":"multiple","target":null}
+{"id":"scope0522","split":"train","voice":"F3","seed":1328622,"text":"그럼 배송료 결제 금액 기록인데 각 팀에서 가장 큰 값이 얼마야","family":"multiple","target":["금액",true,"high","none",0]}
+{"id":"scope0523","split":"negative","voice":"F3","seed":1328623,"text":"그럼 배송료 결제 금액 기록인데 각 팀에서 총합에다 최고 기록까지 같이 구해 줘","family":"multiple","target":null}
+{"id":"scope0524","split":"train","voice":"M1","seed":1328624,"text":"한번 동아리 평가 점수 기록을 적어 뒀는데 팀별로 전부 모아 가장 큰 값이 얼마야","family":"multiple","target":["점수",true,"high","none",0]}
+{"id":"scope0525","split":"negative","voice":"M1","seed":1328625,"text":"한번 동아리 평가 점수 기록을 적어 뒀는데 팀별로 총합에다 최고 기록까지 같이 구해 줘","family":"multiple","target":null}
+{"id":"scope0526","split":"train","voice":"M2","seed":1328626,"text":"한번 기기 충전 시간 기록을 적어 뒀는데 같은 팀끼리 모든 기록을 포함해서 최대가 궁금해","family":"multiple","target":["시간",true,"high","none",0]}
+{"id":"scope0527","split":"negative","voice":"M2","seed":1328627,"text":"한번 기기 충전 시간 기록을 적어 뒀는데 같은 팀끼리 총합에다 최고 기록까지 같이 구해 줘","family":"multiple","target":null}
+{"id":"scope0528","split":"train","voice":"F1","seed":1328628,"text":"방금 적은 연구용 시료 무게 기록이 여러 개야 가장 큰 값이 얼마야","family":"multiple","target":["무게",false,"high","none",0]}
+{"id":"scope0529","split":"negative","voice":"F1","seed":1328629,"text":"방금 적은 연구용 시료 무게 기록이 여러 개야 평균이랑 최대를 둘 다 표시해 줘","family":"multiple","target":null}
+{"id":"scope0530","split":"train","voice":"F2","seed":1328630,"text":"이번에 고객 기부 금액 기록인데 전부 모아 최대가 궁금해","family":"multiple","target":["금액",false,"high","none",0]}
+{"id":"scope0531","split":"negative","voice":"F2","seed":1328631,"text":"이번에 고객 기부 금액 기록인데 평균이랑 최대를 둘 다 표시해 줘","family":"multiple","target":null}
+{"id":"scope0532","split":"train","voice":"F3","seed":1328632,"text":"혹시 다트 점수 목록에서 최대가 궁금해","family":"multiple","target":["점수",false,"high","none",0]}
+{"id":"scope0533","split":"negative","voice":"F3","seed":1328633,"text":"혹시 다트 점수 목록에서 평균이랑 최대를 둘 다 표시해 줘","family":"multiple","target":null}
+{"id":"scope0534","split":"train","voice":"M1","seed":1328634,"text":"그럼 영상 편집 시간 기록 좀 봐 줘 전체를 놓고 합계가 어떻게 돼","family":"multiple","target":["시간",false,"sum","none",0]}
+{"id":"scope0535","split":"negative","voice":"M1","seed":1328635,"text":"그럼 영상 편집 시간 기록 좀 봐 줘 평균이랑 최대를 둘 다 표시해 줘","family":"multiple","target":null}
+{"id":"scope0536","split":"train","voice":"M3","seed":1328636,"text":"그럼 부품 무게 기록이 여러 개야 팀별로 모든 기록을 포함해서 평균을 알고 싶어","family":"multiple","target":["무게",true,"mean","none",0]}
+{"id":"scope0537","split":"negative","voice":"M3","seed":1328637,"text":"그럼 부품 무게 기록이 여러 개야 팀별로 평균이랑 최대를 둘 다 표시해 줘","family":"multiple","target":null}
+{"id":"scope0538","split":"train","voice":"F1","seed":1328638,"text":"야외 행사 지출 금액 자료를 입력하면 같은 팀끼리 하나씩 넣어서 평균값을 구해 줘","family":"multiple","target":["금액",true,"mean","none",0]}
+{"id":"scope0539","split":"negative","voice":"F1","seed":1328639,"text":"야외 행사 지출 금액 자료를 입력하면 같은 팀끼리 평균이랑 최대를 둘 다 표시해 줘","family":"multiple","target":null}
+{"id":"scope0540","split":"train","voice":"F2","seed":1328640,"text":"한번 실기 과제 점수 목록에서 팀별로 하나씩 넣어서 가장 큰 값이 얼마야","family":"multiple","target":["점수",true,"high","none",0]}
+{"id":"scope0541","split":"negative","voice":"F2","seed":1328641,"text":"한번 실기 과제 점수 목록에서 팀별로 평균이랑 최대를 둘 다 표시해 줘","family":"multiple","target":null}
+{"id":"scope0542","split":"train","voice":"F3","seed":1328642,"text":"이번에 수확 작업 시간 기록에 대해 팀별로 모든 기록을 포함해서 모두 더해 줘","family":"multiple","target":["시간",true,"sum","none",0]}
+{"id":"scope0543","split":"negative","voice":"F3","seed":1328643,"text":"이번에 수확 작업 시간 기록에 대해 팀별로 평균이랑 최대를 둘 다 표시해 줘","family":"multiple","target":null}
+{"id":"scope0544","split":"dev","voice":"M4","seed":1328644,"text":"그럼 수거한 캔 무게 목록에서 전체를 놓고 평균값을 구해 줘","family":"multiple","target":["무게",false,"mean","none",0]}
+{"id":"scope0545","split":"dev","voice":"M4","seed":1328645,"text":"그럼 수거한 캔 무게 목록에서 합계 옆에 최댓값도 같이 보고 싶어","family":"multiple","target":null}
+{"id":"scope0546","split":"dev","voice":"F4","seed":1328646,"text":"출장비 청구 금액 기록이 여러 개야 하나씩 넣어서 합계가 어떻게 돼","family":"multiple","target":["금액",false,"sum","none",0]}
+{"id":"scope0547","split":"dev","voice":"F4","seed":1328647,"text":"출장비 청구 금액 기록이 여러 개야 합계 옆에 최댓값도 같이 보고 싶어","family":"multiple","target":null}
+{"id":"scope0548","split":"dev","voice":"M4","seed":1328648,"text":"체력 측정 점수 기록 좀 봐 줘 모든 기록을 포함해서 최고 기록은 얼마야","family":"multiple","target":["점수",false,"high","none",0]}
+{"id":"scope0549","split":"dev","voice":"M4","seed":1328649,"text":"체력 측정 점수 기록 좀 봐 줘 합계 옆에 최댓값도 같이 보고 싶어","family":"multiple","target":null}
+{"id":"scope0550","split":"dev","voice":"F4","seed":1328650,"text":"방금 적은 행사 준비 시간 기록 좀 봐 줘 모든 기록을 포함해서 최고 기록은 얼마야","family":"multiple","target":["시간",false,"high","none",0]}
+{"id":"scope0551","split":"dev","voice":"F4","seed":1328651,"text":"방금 적은 행사 준비 시간 기록 좀 봐 줘 합계 옆에 최댓값도 같이 보고 싶어","family":"multiple","target":null}
+{"id":"scope0552","split":"dev","voice":"F4","seed":1328652,"text":"혹시 도시락 무게 기록을 볼 때 팀마다 나눠서 전체를 놓고 합계가 어떻게 돼","family":"multiple","target":["무게",true,"sum","none",0]}
+{"id":"scope0553","split":"dev","voice":"F4","seed":1328653,"text":"혹시 도시락 무게 기록을 볼 때 팀마다 나눠서 합계 옆에 최댓값도 같이 보고 싶어","family":"multiple","target":null}
+{"id":"scope0554","split":"dev","voice":"M4","seed":1328654,"text":"이번에 고객 기부 금액 기록인데 같은 팀끼리 전체를 놓고 전부 합치면 얼마지","family":"multiple","target":["금액",true,"sum","none",0]}
+{"id":"scope0555","split":"dev","voice":"M4","seed":1328655,"text":"이번에 고객 기부 금액 기록인데 같은 팀끼리 합계 옆에 최댓값도 같이 보고 싶어","family":"multiple","target":null}
+{"id":"scope0556","split":"dev","voice":"F4","seed":1328656,"text":"방금 적은 배구 점수 기록인데 팀마다 나눠서 전체를 놓고 평균을 알고 싶어","family":"multiple","target":["점수",true,"mean","none",0]}
+{"id":"scope0557","split":"dev","voice":"F4","seed":1328657,"text":"방금 적은 배구 점수 기록인데 팀마다 나눠서 합계 옆에 최댓값도 같이 보고 싶어","family":"multiple","target":null}
+{"id":"scope0558","split":"dev","voice":"M4","seed":1328658,"text":"이번에 문서 검토 시간 목록에서 팀마다 나눠서 하나씩 넣어서 합계가 어떻게 돼","family":"multiple","target":["시간",true,"sum","none",0]}
+{"id":"scope0559","split":"dev","voice":"M4","seed":1328659,"text":"이번에 문서 검토 시간 목록에서 팀마다 나눠서 합계 옆에 최댓값도 같이 보고 싶어","family":"multiple","target":null}
+{"id":"scope0560","split":"train","voice":"F2","seed":1328660,"text":"예약금 입금 금액 기록이 여러 개야 팀별로 이십 달러보다 큰 기록만 합계가 어떻게 돼","family":"interval","target":["금액",true,"sum","gt",20]}
+{"id":"scope0561","split":"negative","voice":"F2","seed":1328661,"text":"예약금 입금 금액 기록이 여러 개야 팀별로 십 달러 미만만 모아서 합계가 어떻게 돼","family":"interval","target":null}
+{"id":"scope0562","split":"train","voice":"F3","seed":1328662,"text":"나 지금 과학 경진 대회 점수 기록이 여러 개야 팀마다 나눠서 이십 점 넘은 것만 전부 합치면 얼마지","family":"interval","target":["점수",true,"sum","gt",20]}
+{"id":"scope0563","split":"negative","voice":"F3","seed":1328663,"text":"나 지금 과학 경진 대회 점수 기록이 여러 개야 팀마다 나눠서 십 점 미만만 모아서 전부 합치면 얼마지","family":"interval","target":null}
+{"id":"scope0564","split":"train","voice":"M1","seed":1328664,"text":"나 지금 영어 연습 시간 기록인데 같은 팀끼리 십 분 아래는 제외하고 평균을 계산해 봐","family":"interval","target":["시간",true,"mean","ge",10]}
+{"id":"scope0565","split":"negative","voice":"M1","seed":1328665,"text":"나 지금 영어 연습 시간 기록인데 같은 팀끼리 십 분 미만만 모아서 평균을 계산해 봐","family":"interval","target":null}
+{"id":"scope0566","split":"train","voice":"M2","seed":1328666,"text":"오븐용 반죽 무게 기록인데 같은 팀끼리 이십 킬로 넘은 것만 합계가 어떻게 돼","family":"interval","target":["무게",true,"sum","gt",20]}
+{"id":"scope0567","split":"negative","voice":"M2","seed":1328667,"text":"오븐용 반죽 무게 기록인데 같은 팀끼리 십 킬로 미만만 모아서 합계가 어떻게 돼","family":"interval","target":null}
+{"id":"scope0568","split":"train","voice":"F1","seed":1328668,"text":"그럼 조합비 납부 금액 기록을 적어 뒀는데 이십 달러 넘은 것만 가장 큰 값이 얼마야","family":"interval","target":["금액",false,"high","gt",20]}
+{"id":"scope0569","split":"negative","voice":"F1","seed":1328669,"text":"그럼 조합비 납부 금액 기록을 적어 뒀는데 십 달러 미만만 모아서 가장 큰 값이 얼마야","family":"interval","target":null}
+{"id":"scope0570","split":"train","voice":"F2","seed":1328670,"text":"나 지금 리듬 게임 점수 기록인데 십 점부터 포함해서 가장 큰 값이 얼마야","family":"interval","target":["점수",false,"high","ge",10]}
+{"id":"scope0571","split":"negative","voice":"F2","seed":1328671,"text":"나 지금 리듬 게임 점수 기록인데 십 점 미만만 모아서 가장 큰 값이 얼마야","family":"interval","target":null}
+{"id":"scope0572","split":"train","voice":"F3","seed":1328672,"text":"이번에 반죽 숙성 시간 기록을 적어 뒀는데 이십 분 이상만 평균은 얼마야","family":"interval","target":["시간",false,"mean","ge",20]}
+{"id":"scope0573","split":"negative","voice":"F3","seed":1328673,"text":"이번에 반죽 숙성 시간 기록을 적어 뒀는데 십 분 미만만 모아서 평균은 얼마야","family":"interval","target":null}
+{"id":"scope0574","split":"train","voice":"M1","seed":1328674,"text":"연구용 시료 무게 기록에 대해 이십 킬로 초과만 가장 큰 값이 얼마야","family":"interval","target":["무게",false,"high","gt",20]}
+{"id":"scope0575","split":"negative","voice":"M1","seed":1328675,"text":"연구용 시료 무게 기록에 대해 십 킬로 미만만 모아서 가장 큰 값이 얼마야","family":"interval","target":null}
+{"id":"scope0576","split":"train","voice":"M3","seed":1328676,"text":"나 지금 상품 환불 금액 목록에서 팀마다 나눠서 이십 달러 이상만 평균을 알고 싶어","family":"interval","target":["금액",true,"mean","ge",20]}
+{"id":"scope0577","split":"negative","voice":"M3","seed":1328677,"text":"나 지금 상품 환불 금액 목록에서 팀마다 나눠서 이십 달러보다 작은 것만 평균을 알고 싶어","family":"interval","target":null}
+{"id":"scope0578","split":"train","voice":"F1","seed":1328678,"text":"아까 모은 발표 심사 점수 기록이 여러 개야 같은 팀끼리 이십 점 넘은 것만 총합을 계산해 줘","family":"interval","target":["점수",true,"sum","gt",20]}
+{"id":"scope0579","split":"negative","voice":"F1","seed":1328679,"text":"아까 모은 발표 심사 점수 기록이 여러 개야 같은 팀끼리 이십 점보다 작은 것만 총합을 계산해 줘","family":"interval","target":null}
+{"id":"scope0580","split":"train","voice":"F2","seed":1328680,"text":"이번에 반죽 숙성 시간 기록을 볼 때 같은 팀끼리 이십 분 넘은 것만 총합을 계산해 줘","family":"interval","target":["시간",true,"sum","gt",20]}
+{"id":"scope0581","split":"negative","voice":"F2","seed":1328681,"text":"이번에 반죽 숙성 시간 기록을 볼 때 같은 팀끼리 이십 분보다 작은 것만 총합을 계산해 줘","family":"interval","target":null}
+{"id":"scope0582","split":"train","voice":"F3","seed":1328682,"text":"혹시 오븐용 반죽 무게 기록을 볼 때 팀별로 이십 킬로보다 큰 기록만 평균값을 구해 줘","family":"interval","target":["무게",true,"mean","gt",20]}
+{"id":"scope0583","split":"negative","voice":"F3","seed":1328683,"text":"혹시 오븐용 반죽 무게 기록을 볼 때 팀별로 이십 킬로보다 작은 것만 평균값을 구해 줘","family":"interval","target":null}
+{"id":"scope0584","split":"train","voice":"M2","seed":1328684,"text":"그럼 도서 주문 금액 기록을 볼 때 이십 달러부터 포함해서 가장 큰 값이 얼마야","family":"interval","target":["금액",false,"high","ge",20]}
+{"id":"scope0585","split":"negative","voice":"M2","seed":1328685,"text":"그럼 도서 주문 금액 기록을 볼 때 이십 달러보다 작은 것만 가장 큰 값이 얼마야","family":"interval","target":null}
+{"id":"scope0586","split":"train","voice":"M3","seed":1328686,"text":"아까 모은 과학 경진 대회 점수 기록을 볼 때 십 점 아래는 제외하고 합계가 어떻게 돼","family":"interval","target":["점수",false,"sum","ge",10]}
+{"id":"scope0587","split":"negative","voice":"M3","seed":1328687,"text":"아까 모은 과학 경진 대회 점수 기록을 볼 때 이십 점보다 작은 것만 합계가 어떻게 돼","family":"interval","target":null}
+{"id":"scope0588","split":"train","voice":"F1","seed":1328688,"text":"영어 연습 시간 기록이 여러 개야 십 분 초과만 전부 합치면 얼마지","family":"interval","target":["시간",false,"sum","gt",10]}
+{"id":"scope0589","split":"negative","voice":"F1","seed":1328689,"text":"영어 연습 시간 기록이 여러 개야 이십 분보다 작은 것만 전부 합치면 얼마지","family":"interval","target":null}
+{"id":"scope0590","split":"train","voice":"F2","seed":1328690,"text":"방금 적은 인쇄 용지 무게 목록에서 십 킬로 초과만 최대가 궁금해","family":"interval","target":["무게",false,"high","gt",10]}
+{"id":"scope0591","split":"negative","voice":"F2","seed":1328691,"text":"방금 적은 인쇄 용지 무게 목록에서 이십 킬로보다 작은 것만 최대가 궁금해","family":"interval","target":null}
+{"id":"scope0592","split":"train","voice":"M1","seed":1328692,"text":"도서 주문 금액 기록을 볼 때 팀별로 십 달러 아래는 제외하고 총합을 계산해 줘","family":"interval","target":["금액",true,"sum","ge",10]}
+{"id":"scope0593","split":"negative","voice":"M1","seed":1328693,"text":"도서 주문 금액 기록을 볼 때 팀별로 십 달러부터 이십 달러 사이만 총합을 계산해 줘","family":"interval","target":null}
+{"id":"scope0594","split":"train","voice":"M2","seed":1328694,"text":"아까 모은 볼링 점수 자료를 입력하면 같은 팀끼리 이십 점보다 큰 기록만 총합을 계산해 줘","family":"interval","target":["점수",true,"sum","gt",20]}
+{"id":"scope0595","split":"negative","voice":"M2","seed":1328695,"text":"아까 모은 볼링 점수 자료를 입력하면 같은 팀끼리 십 점부터 이십 점 사이만 총합을 계산해 줘","family":"interval","target":null}
+{"id":"scope0596","split":"train","voice":"M3","seed":1328696,"text":"전시 관람 시간 기록인데 팀별로 이십 분부터 포함해서 모두 더해 줘","family":"interval","target":["시간",true,"sum","ge",20]}
+{"id":"scope0597","split":"negative","voice":"M3","seed":1328697,"text":"전시 관람 시간 기록인데 팀별로 십 분부터 이십 분 사이만 모두 더해 줘","family":"interval","target":null}
+{"id":"scope0598","split":"train","voice":"F1","seed":1328698,"text":"한번 새로 받은 소포 무게 기록을 볼 때 같은 팀끼리 십 킬로부터 포함해서 평균을 계산해 봐","family":"interval","target":["무게",true,"mean","ge",10]}
+{"id":"scope0599","split":"negative","voice":"F1","seed":1328699,"text":"한번 새로 받은 소포 무게 기록을 볼 때 같은 팀끼리 십 킬로부터 이십 킬로 사이만 평균을 계산해 봐","family":"interval","target":null}
+{"id":"scope0600","split":"train","voice":"F3","seed":1328700,"text":"혹시 재료비 결제 금액 기록 좀 봐 줘 이십 달러 아래는 제외하고 모두 더해 줘","family":"interval","target":["금액",false,"sum","ge",20]}
+{"id":"scope0601","split":"negative","voice":"F3","seed":1328701,"text":"혹시 재료비 결제 금액 기록 좀 봐 줘 십 달러부터 이십 달러 사이만 모두 더해 줘","family":"interval","target":null}
+{"id":"scope0602","split":"train","voice":"M1","seed":1328702,"text":"한번 동아리 평가 점수 자료를 입력하면 십 점보다 큰 기록만 전부 합치면 얼마지","family":"interval","target":["점수",false,"sum","gt",10]}
+{"id":"scope0603","split":"negative","voice":"M1","seed":1328703,"text":"한번 동아리 평가 점수 자료를 입력하면 십 점부터 이십 점 사이만 전부 합치면 얼마지","family":"interval","target":null}
+{"id":"scope0604","split":"train","voice":"M2","seed":1328704,"text":"방금 적은 영상 편집 시간 기록을 적어 뒀는데 이십 분 아래는 제외하고 최댓값을 구해 줘","family":"interval","target":["시간",false,"high","ge",20]}
+{"id":"scope0605","split":"negative","voice":"M2","seed":1328705,"text":"방금 적은 영상 편집 시간 기록을 적어 뒀는데 십 분부터 이십 분 사이만 최댓값을 구해 줘","family":"interval","target":null}
+{"id":"scope0606","split":"train","voice":"M3","seed":1328706,"text":"그럼 오븐용 반죽 무게 기록에 대해 이십 킬로 초과만 최대가 궁금해","family":"interval","target":["무게",false,"high","gt",20]}
+{"id":"scope0607","split":"negative","voice":"M3","seed":1328707,"text":"그럼 오븐용 반죽 무게 기록에 대해 십 킬로부터 이십 킬로 사이만 최대가 궁금해","family":"interval","target":null}
+{"id":"scope0608","split":"train","voice":"F2","seed":1328708,"text":"야외 행사 지출 금액 기록 좀 봐 줘 팀별로 이십 달러부터 포함해서 평균값을 구해 줘","family":"interval","target":["금액",true,"mean","ge",20]}
+{"id":"scope0609","split":"negative","voice":"F2","seed":1328709,"text":"야외 행사 지출 금액 기록 좀 봐 줘 팀별로 이십 달러 이하인 것만 평균값을 구해 줘","family":"interval","target":null}
+{"id":"scope0610","split":"train","voice":"F3","seed":1328710,"text":"회화 시험 점수 기록을 적어 뒀는데 팀별로 이십 점보다 큰 기록만 평균을 계산해 봐","family":"interval","target":["점수",true,"mean","gt",20]}
+{"id":"scope0611","split":"negative","voice":"F3","seed":1328711,"text":"회화 시험 점수 기록을 적어 뒀는데 팀별로 이십 점 이하인 것만 평균을 계산해 봐","family":"interval","target":null}
+{"id":"scope0612","split":"train","voice":"M1","seed":1328712,"text":"방금 적은 응급실 대기 시간 기록이 여러 개야 각 팀에서 이십 분부터 포함해서 총합을 계산해 줘","family":"interval","target":["시간",true,"sum","ge",20]}
+{"id":"scope0613","split":"negative","voice":"M1","seed":1328713,"text":"방금 적은 응급실 대기 시간 기록이 여러 개야 각 팀에서 이십 분 이하인 것만 총합을 계산해 줘","family":"interval","target":null}
+{"id":"scope0614","split":"train","voice":"M2","seed":1328714,"text":"혹시 농구공 무게 기록에 대해 팀마다 나눠서 이십 킬로보다 큰 기록만 평균을 계산해 봐","family":"interval","target":["무게",true,"mean","gt",20]}
+{"id":"scope0615","split":"negative","voice":"M2","seed":1328715,"text":"혹시 농구공 무게 기록에 대해 팀마다 나눠서 이십 킬로 이하인 것만 평균을 계산해 봐","family":"interval","target":null}
+{"id":"scope0616","split":"train","voice":"F1","seed":1328716,"text":"혹시 출장비 청구 금액 기록인데 이십 달러부터 포함해서 평균은 얼마야","family":"interval","target":["금액",false,"mean","ge",20]}
+{"id":"scope0617","split":"negative","voice":"F1","seed":1328717,"text":"혹시 출장비 청구 금액 기록인데 이십 달러 이하인 것만 평균은 얼마야","family":"interval","target":null}
+{"id":"scope0618","split":"train","voice":"F2","seed":1328718,"text":"나 지금 과학 경진 대회 점수 기록을 볼 때 이십 점부터 포함해서 최댓값을 구해 줘","family":"interval","target":["점수",false,"high","ge",20]}
+{"id":"scope0619","split":"negative","voice":"F2","seed":1328719,"text":"나 지금 과학 경진 대회 점수 기록을 볼 때 이십 점 이하인 것만 최댓값을 구해 줘","family":"interval","target":null}
+{"id":"scope0620","split":"train","voice":"F3","seed":1328720,"text":"아까 모은 영상 편집 시간 기록 좀 봐 줘 십 분 아래는 제외하고 최대가 궁금해","family":"interval","target":["시간",false,"high","ge",10]}
+{"id":"scope0621","split":"negative","voice":"F3","seed":1328721,"text":"아까 모은 영상 편집 시간 기록 좀 봐 줘 이십 분 이하인 것만 최대가 궁금해","family":"interval","target":null}
+{"id":"scope0622","split":"train","voice":"M1","seed":1328722,"text":"참 다 익은 자몽 무게 기록에 대해 십 킬로부터 포함해서 평균을 알고 싶어","family":"interval","target":["무게",false,"mean","ge",10]}
+{"id":"scope0623","split":"negative","voice":"M1","seed":1328723,"text":"참 다 익은 자몽 무게 기록에 대해 이십 킬로 이하인 것만 평균을 알고 싶어","family":"interval","target":null}
+{"id":"scope0624","split":"dev","voice":"F4","seed":1328724,"text":"이번에 야외 행사 지출 금액 기록 좀 봐 줘 팀마다 나눠서 이십 달러 넘은 것만 평균을 계산해 봐","family":"interval","target":["금액",true,"mean","gt",20]}
+{"id":"scope0625","split":"dev","voice":"F4","seed":1328725,"text":"이번에 야외 행사 지출 금액 기록 좀 봐 줘 팀마다 나눠서 십 달러은 넘고 이십 달러을 넘지 않는 경우에만 평균을 계산해 봐","family":"interval","target":null}
+{"id":"scope0626","split":"dev","voice":"M4","seed":1328726,"text":"다트 점수 기록을 볼 때 팀마다 나눠서 십 점 넘은 것만 총합을 계산해 줘","family":"interval","target":["점수",true,"sum","gt",10]}
+{"id":"scope0627","split":"dev","voice":"M4","seed":1328727,"text":"다트 점수 기록을 볼 때 팀마다 나눠서 십 점은 넘고 이십 점을 넘지 않는 경우에만 총합을 계산해 줘","family":"interval","target":null}
+{"id":"scope0628","split":"dev","voice":"F4","seed":1328728,"text":"참 전시 관람 시간 기록에 대해 같은 팀끼리 십 분 넘은 것만 평균값을 구해 줘","family":"interval","target":["시간",true,"mean","gt",10]}
+{"id":"scope0629","split":"dev","voice":"F4","seed":1328729,"text":"참 전시 관람 시간 기록에 대해 같은 팀끼리 십 분은 넘고 이십 분을 넘지 않는 경우에만 평균값을 구해 줘","family":"interval","target":null}
+{"id":"scope0630","split":"dev","voice":"M4","seed":1328730,"text":"한번 고구마 무게 목록에서 팀별로 이십 킬로 이상만 총합을 계산해 줘","family":"interval","target":["무게",true,"sum","ge",20]}
+{"id":"scope0631","split":"dev","voice":"M4","seed":1328731,"text":"한번 고구마 무게 목록에서 팀별로 십 킬로은 넘고 이십 킬로을 넘지 않는 경우에만 총합을 계산해 줘","family":"interval","target":null}
+{"id":"scope0632","split":"dev","voice":"M4","seed":1328732,"text":"그럼 가구 구입 금액 기록을 볼 때 이십 달러부터 포함해서 전부 합치면 얼마지","family":"interval","target":["금액",false,"sum","ge",20]}
+{"id":"scope0633","split":"dev","voice":"M4","seed":1328733,"text":"그럼 가구 구입 금액 기록을 볼 때 십 달러은 넘고 이십 달러을 넘지 않는 경우에만 전부 합치면 얼마지","family":"interval","target":null}
+{"id":"scope0634","split":"dev","voice":"F4","seed":1328734,"text":"이번에 볼링 점수 기록 좀 봐 줘 이십 점부터 포함해서 합계가 어떻게 돼","family":"interval","target":["점수",false,"sum","ge",20]}
+{"id":"scope0635","split":"dev","voice":"F4","seed":1328735,"text":"이번에 볼링 점수 기록 좀 봐 줘 십 점은 넘고 이십 점을 넘지 않는 경우에만 합계가 어떻게 돼","family":"interval","target":null}
+{"id":"scope0636","split":"dev","voice":"M4","seed":1328736,"text":"한번 응급실 대기 시간 목록에서 이십 분 넘은 것만 최대가 궁금해","family":"interval","target":["시간",false,"high","gt",20]}
+{"id":"scope0637","split":"dev","voice":"M4","seed":1328737,"text":"한번 응급실 대기 시간 목록에서 십 분은 넘고 이십 분을 넘지 않는 경우에만 최대가 궁금해","family":"interval","target":null}
+{"id":"scope0638","split":"dev","voice":"F4","seed":1328738,"text":"참 수거한 캔 무게 기록인데 이십 킬로부터 포함해서 평균값을 구해 줘","family":"interval","target":["무게",false,"mean","ge",20]}
+{"id":"scope0639","split":"dev","voice":"F4","seed":1328739,"text":"참 수거한 캔 무게 기록인데 십 킬로은 넘고 이십 킬로을 넘지 않는 경우에만 평균값을 구해 줘","family":"interval","target":null}
+{"id":"scope0640","split":"train","voice":"F3","seed":1328740,"text":"나 지금 발표 심사 점수 기록이 여러 개야 전체를 놓고 전부 합치면 얼마지","family":"change","target":["점수",false,"sum","none",0]}
+{"id":"scope0641","split":"negative","voice":"F3","seed":1328741,"text":"나 지금 발표 심사 점수 기록이 여러 개야 바로 앞 기록보다 얼마나 늘었어","family":"change","target":null}
+{"id":"scope0642","split":"train","voice":"M1","seed":1328742,"text":"혹시 반죽 숙성 시간 자료를 입력하면 하나씩 넣어서 평균값을 구해 줘","family":"change","target":["시간",false,"mean","none",0]}
+{"id":"scope0643","split":"negative","voice":"M1","seed":1328743,"text":"혹시 반죽 숙성 시간 자료를 입력하면 바로 앞 기록보다 얼마나 늘었어","family":"change","target":null}
+{"id":"scope0644","split":"train","voice":"M2","seed":1328744,"text":"혹시 여행 짐 무게 기록을 적어 뒀는데 전체를 놓고 전부 합치면 얼마지","family":"change","target":["무게",false,"sum","none",0]}
+{"id":"scope0645","split":"negative","voice":"M2","seed":1328745,"text":"혹시 여행 짐 무게 기록을 적어 뒀는데 바로 앞 기록보다 얼마나 늘었어","family":"change","target":null}
+{"id":"scope0646","split":"train","voice":"M3","seed":1328746,"text":"추가 후원 금액 자료를 입력하면 한 건도 빼지 말고 평균을 계산해 봐","family":"change","target":["금액",false,"mean","none",0]}
+{"id":"scope0647","split":"negative","voice":"M3","seed":1328747,"text":"추가 후원 금액 자료를 입력하면 바로 앞 기록보다 얼마나 늘었어","family":"change","target":null}
+{"id":"scope0648","split":"train","voice":"F2","seed":1328748,"text":"참 리듬 게임 점수 기록을 적어 뒀는데 팀마다 나눠서 전체를 놓고 평균값을 구해 줘","family":"change","target":["점수",true,"mean","none",0]}
+{"id":"scope0649","split":"negative","voice":"F2","seed":1328749,"text":"참 리듬 게임 점수 기록을 적어 뒀는데 팀마다 나눠서 바로 앞 기록보다 얼마나 늘었어","family":"change","target":null}
+{"id":"scope0650","split":"train","voice":"F3","seed":1328750,"text":"이번에 부품 교체 시간 목록에서 같은 팀끼리 한 건도 빼지 말고 평균을 알고 싶어","family":"change","target":["시간",true,"mean","none",0]}
+{"id":"scope0651","split":"negative","voice":"F3","seed":1328751,"text":"이번에 부품 교체 시간 목록에서 같은 팀끼리 바로 앞 기록보다 얼마나 늘었어","family":"change","target":null}
+{"id":"scope0652","split":"train","voice":"M1","seed":1328752,"text":"여행 짐 무게 기록에 대해 각 팀에서 전부 모아 가장 큰 값이 얼마야","family":"change","target":["무게",true,"high","none",0]}
+{"id":"scope0653","split":"negative","voice":"M1","seed":1328753,"text":"여행 짐 무게 기록에 대해 각 팀에서 바로 앞 기록보다 얼마나 늘었어","family":"change","target":null}
+{"id":"scope0654","split":"train","voice":"M2","seed":1328754,"text":"차량 수리 금액 기록을 적어 뒀는데 각 팀에서 하나씩 넣어서 합계가 어떻게 돼","family":"change","target":["금액",true,"sum","none",0]}
+{"id":"scope0655","split":"negative","voice":"M2","seed":1328755,"text":"차량 수리 금액 기록을 적어 뒀는데 각 팀에서 바로 앞 기록보다 얼마나 늘었어","family":"change","target":null}
+{"id":"scope0656","split":"train","voice":"F1","seed":1328756,"text":"나 지금 워크숍 점수 기록 좀 봐 줘 전체를 놓고 평균은 얼마야","family":"change","target":["점수",false,"mean","none",0]}
+{"id":"scope0657","split":"negative","voice":"F1","seed":1328757,"text":"나 지금 워크숍 점수 기록 좀 봐 줘 처음과 마지막 값의 차이가 궁금해","family":"change","target":null}
+{"id":"scope0658","split":"train","voice":"F2","seed":1328758,"text":"아까 모은 자전거 통근 시간 기록을 적어 뒀는데 전부 모아 평균은 얼마야","family":"change","target":["시간",false,"mean","none",0]}
+{"id":"scope0659","split":"negative","voice":"F2","seed":1328759,"text":"아까 모은 자전거 통근 시간 기록을 적어 뒀는데 처음과 마지막 값의 차이가 궁금해","family":"change","target":null}
+{"id":"scope0660","split":"train","voice":"F3","seed":1328760,"text":"방금 적은 식품 포장지 무게 목록에서 최대가 궁금해","family":"change","target":["무게",false,"high","none",0]}
+{"id":"scope0661","split":"negative","voice":"F3","seed":1328761,"text":"방금 적은 식품 포장지 무게 목록에서 처음과 마지막 값의 차이가 궁금해","family":"change","target":null}
+{"id":"scope0662","split":"train","voice":"M1","seed":1328762,"text":"나 지금 재료비 결제 금액 기록을 볼 때 모든 기록을 포함해서 전부 합치면 얼마지","family":"change","target":["금액",false,"sum","none",0]}
+{"id":"scope0663","split":"negative","voice":"M1","seed":1328763,"text":"나 지금 재료비 결제 금액 기록을 볼 때 처음과 마지막 값의 차이가 궁금해","family":"change","target":null}
+{"id":"scope0664","split":"train","voice":"M3","seed":1328764,"text":"방금 적은 발표 심사 점수 기록을 볼 때 같은 팀끼리 하나씩 넣어서 전부 합치면 얼마지","family":"change","target":["점수",true,"sum","none",0]}
+{"id":"scope0665","split":"negative","voice":"M3","seed":1328765,"text":"방금 적은 발표 심사 점수 기록을 볼 때 같은 팀끼리 처음과 마지막 값의 차이가 궁금해","family":"change","target":null}
+{"id":"scope0666","split":"train","voice":"F1","seed":1328766,"text":"한번 전시 관람 시간 기록을 볼 때 같은 팀끼리 하나씩 넣어서 총합을 계산해 줘","family":"change","target":["시간",true,"sum","none",0]}
+{"id":"scope0667","split":"negative","voice":"F1","seed":1328767,"text":"한번 전시 관람 시간 기록을 볼 때 같은 팀끼리 처음과 마지막 값의 차이가 궁금해","family":"change","target":null}
+{"id":"scope0668","split":"train","voice":"F2","seed":1328768,"text":"넘겨받은 자재 무게 목록에서 각 팀에서 평균값을 구해 줘","family":"change","target":["무게",true,"mean","none",0]}
+{"id":"scope0669","split":"negative","voice":"F2","seed":1328769,"text":"넘겨받은 자재 무게 목록에서 각 팀에서 처음과 마지막 값의 차이가 궁금해","family":"change","target":null}
+{"id":"scope0670","split":"train","voice":"F3","seed":1328770,"text":"재료비 결제 금액 기록에 대해 같은 팀끼리 전체를 놓고 평균을 계산해 봐","family":"change","target":["금액",true,"mean","none",0]}
+{"id":"scope0671","split":"negative","voice":"F3","seed":1328771,"text":"재료비 결제 금액 기록에 대해 같은 팀끼리 처음과 마지막 값의 차이가 궁금해","family":"change","target":null}
+{"id":"scope0672","split":"train","voice":"M2","seed":1328772,"text":"아까 모은 볼링 점수 기록인데 하나씩 넣어서 합계가 어떻게 돼","family":"change","target":["점수",false,"sum","none",0]}
+{"id":"scope0673","split":"negative","voice":"M2","seed":1328773,"text":"아까 모은 볼링 점수 기록인데 전번보다 몇 퍼센트가 늘었지","family":"change","target":null}
+{"id":"scope0674","split":"train","voice":"M3","seed":1328774,"text":"나 지금 버스 대기 시간 기록을 볼 때 모든 기록을 포함해서 전부 합치면 얼마지","family":"change","target":["시간",false,"sum","none",0]}
+{"id":"scope0675","split":"negative","voice":"M3","seed":1328775,"text":"나 지금 버스 대기 시간 기록을 볼 때 전번보다 몇 퍼센트가 늘었지","family":"change","target":null}
+{"id":"scope0676","split":"train","voice":"F1","seed":1328776,"text":"여행 짐 무게 기록이 여러 개야 최대가 궁금해","family":"change","target":["무게",false,"high","none",0]}
+{"id":"scope0677","split":"negative","voice":"F1","seed":1328777,"text":"여행 짐 무게 기록이 여러 개야 전번보다 몇 퍼센트가 늘었지","family":"change","target":null}
+{"id":"scope0678","split":"train","voice":"F2","seed":1328778,"text":"방금 적은 교통비 결제 금액 기록인데 그대로 최고 기록은 얼마야","family":"change","target":["금액",false,"high","none",0]}
+{"id":"scope0679","split":"negative","voice":"F2","seed":1328779,"text":"방금 적은 교통비 결제 금액 기록인데 전번보다 몇 퍼센트가 늘었지","family":"change","target":null}
+{"id":"scope0680","split":"train","voice":"M1","seed":1328780,"text":"나 지금 동아리 평가 점수 기록인데 팀마다 나눠서 최댓값을 구해 줘","family":"change","target":["점수",true,"high","none",0]}
+{"id":"scope0681","split":"negative","voice":"M1","seed":1328781,"text":"나 지금 동아리 평가 점수 기록인데 팀마다 나눠서 전번보다 몇 퍼센트가 늘었지","family":"change","target":null}
+{"id":"scope0682","split":"train","voice":"M2","seed":1328782,"text":"참 자전거 통근 시간 기록을 볼 때 팀마다 나눠서 한 건도 빼지 말고 평균을 알고 싶어","family":"change","target":["시간",true,"mean","none",0]}
+{"id":"scope0683","split":"negative","voice":"M2","seed":1328783,"text":"참 자전거 통근 시간 기록을 볼 때 팀마다 나눠서 전번보다 몇 퍼센트가 늘었지","family":"change","target":null}
+{"id":"scope0684","split":"train","voice":"M3","seed":1328784,"text":"나 지금 보관 상자 무게 목록에서 팀별로 그대로 전부 합치면 얼마지","family":"change","target":["무게",true,"sum","none",0]}
+{"id":"scope0685","split":"negative","voice":"M3","seed":1328785,"text":"나 지금 보관 상자 무게 목록에서 팀별로 전번보다 몇 퍼센트가 늘었지","family":"change","target":null}
+{"id":"scope0686","split":"train","voice":"F1","seed":1328786,"text":"아까 모은 영수증 청구 금액 기록이 여러 개야 각 팀에서 평균을 계산해 봐","family":"change","target":["금액",true,"mean","none",0]}
+{"id":"scope0687","split":"negative","voice":"F1","seed":1328787,"text":"아까 모은 영수증 청구 금액 기록이 여러 개야 각 팀에서 전번보다 몇 퍼센트가 늘었지","family":"change","target":null}
+{"id":"scope0688","split":"train","voice":"F3","seed":1328788,"text":"동아리 평가 점수 목록에서 하나씩 넣어서 최댓값을 구해 줘","family":"change","target":["점수",false,"high","none",0]}
+{"id":"scope0689","split":"negative","voice":"F3","seed":1328789,"text":"동아리 평가 점수 목록에서 맨 처음 값과 비교해 얼마나 줄었어","family":"change","target":null}
+{"id":"scope0690","split":"train","voice":"M1","seed":1328790,"text":"달리기 시간 기록에 대해 한 건도 빼지 말고 최고 기록은 얼마야","family":"change","target":["시간",false,"high","none",0]}
+{"id":"scope0691","split":"negative","voice":"M1","seed":1328791,"text":"달리기 시간 기록에 대해 맨 처음 값과 비교해 얼마나 줄었어","family":"change","target":null}
+{"id":"scope0692","split":"train","voice":"M2","seed":1328792,"text":"그럼 새로 받은 소포 무게 목록에서 모든 기록을 포함해서 평균을 알고 싶어","family":"change","target":["무게",false,"mean","none",0]}
+{"id":"scope0693","split":"negative","voice":"M2","seed":1328793,"text":"그럼 새로 받은 소포 무게 목록에서 맨 처음 값과 비교해 얼마나 줄었어","family":"change","target":null}
+{"id":"scope0694","split":"train","voice":"M3","seed":1328794,"text":"혹시 조합비 납부 금액 자료를 입력하면 평균을 계산해 봐","family":"change","target":["금액",false,"mean","none",0]}
+{"id":"scope0695","split":"negative","voice":"M3","seed":1328795,"text":"혹시 조합비 납부 금액 자료를 입력하면 맨 처음 값과 비교해 얼마나 줄었어","family":"change","target":null}
+{"id":"scope0696","split":"train","voice":"F2","seed":1328796,"text":"혹시 수학 경시대회 점수 자료를 입력하면 각 팀에서 전체를 놓고 모두 더해 줘","family":"change","target":["점수",true,"sum","none",0]}
+{"id":"scope0697","split":"negative","voice":"F2","seed":1328797,"text":"혹시 수학 경시대회 점수 자료를 입력하면 각 팀에서 맨 처음 값과 비교해 얼마나 줄었어","family":"change","target":null}
+{"id":"scope0698","split":"train","voice":"F3","seed":1328798,"text":"이번에 달리기 시간 기록을 적어 뒀는데 팀별로 전체를 놓고 최대가 궁금해","family":"change","target":["시간",true,"high","none",0]}
+{"id":"scope0699","split":"negative","voice":"F3","seed":1328799,"text":"이번에 달리기 시간 기록을 적어 뒀는데 팀별로 맨 처음 값과 비교해 얼마나 줄었어","family":"change","target":null}
+{"id":"scope0700","split":"train","voice":"M1","seed":1328800,"text":"새로 받은 소포 무게 기록을 볼 때 같은 팀끼리 한 건도 빼지 말고 최고 기록은 얼마야","family":"change","target":["무게",true,"high","none",0]}
+{"id":"scope0701","split":"negative","voice":"M1","seed":1328801,"text":"새로 받은 소포 무게 기록을 볼 때 같은 팀끼리 맨 처음 값과 비교해 얼마나 줄었어","family":"change","target":null}
+{"id":"scope0702","split":"train","voice":"M2","seed":1328802,"text":"고객 기부 금액 기록을 볼 때 팀마다 나눠서 전부 모아 합계가 어떻게 돼","family":"change","target":["금액",true,"sum","none",0]}
+{"id":"scope0703","split":"negative","voice":"M2","seed":1328803,"text":"고객 기부 금액 기록을 볼 때 팀마다 나눠서 맨 처음 값과 비교해 얼마나 줄었어","family":"change","target":null}
+{"id":"scope0704","split":"dev","voice":"M4","seed":1328804,"text":"방금 적은 암산 대회 점수 목록에서 그대로 최대가 궁금해","family":"change","target":["점수",false,"high","none",0]}
+{"id":"scope0705","split":"dev","voice":"M4","seed":1328805,"text":"방금 적은 암산 대회 점수 목록에서 직전 기록과 비교해서 얼마나 달라졌나 보여 줘","family":"change","target":null}
+{"id":"scope0706","split":"dev","voice":"F4","seed":1328806,"text":"응급실 대기 시간 목록에서 모든 기록을 포함해서 평균을 알고 싶어","family":"change","target":["시간",false,"mean","none",0]}
+{"id":"scope0707","split":"dev","voice":"F4","seed":1328807,"text":"응급실 대기 시간 목록에서 직전 기록과 비교해서 얼마나 달라졌나 보여 줘","family":"change","target":null}
+{"id":"scope0708","split":"dev","voice":"M4","seed":1328808,"text":"참 식품 포장지 무게 기록에 대해 그대로 최댓값을 구해 줘","family":"change","target":["무게",false,"high","none",0]}
+{"id":"scope0709","split":"dev","voice":"M4","seed":1328809,"text":"참 식품 포장지 무게 기록에 대해 직전 기록과 비교해서 얼마나 달라졌나 보여 줘","family":"change","target":null}
+{"id":"scope0710","split":"dev","voice":"F4","seed":1328810,"text":"방금 적은 강좌 등록 금액 기록 좀 봐 줘 평균값을 구해 줘","family":"change","target":["금액",false,"mean","none",0]}
+{"id":"scope0711","split":"dev","voice":"F4","seed":1328811,"text":"방금 적은 강좌 등록 금액 기록 좀 봐 줘 직전 기록과 비교해서 얼마나 달라졌나 보여 줘","family":"change","target":null}
+{"id":"scope0712","split":"dev","voice":"F4","seed":1328812,"text":"강습 평가 점수 기록인데 팀마다 나눠서 전부 모아 총합을 계산해 줘","family":"change","target":["점수",true,"sum","none",0]}
+{"id":"scope0713","split":"dev","voice":"F4","seed":1328813,"text":"강습 평가 점수 기록인데 팀마다 나눠서 직전 기록과 비교해서 얼마나 달라졌나 보여 줘","family":"change","target":null}
+{"id":"scope0714","split":"dev","voice":"M4","seed":1328814,"text":"혹시 달리기 시간 자료를 입력하면 팀별로 전체를 놓고 가장 큰 값이 얼마야","family":"change","target":["시간",true,"high","none",0]}
+{"id":"scope0715","split":"dev","voice":"M4","seed":1328815,"text":"혹시 달리기 시간 자료를 입력하면 팀별로 직전 기록과 비교해서 얼마나 달라졌나 보여 줘","family":"change","target":null}
+{"id":"scope0716","split":"dev","voice":"F4","seed":1328816,"text":"이번에 부품 무게 기록 좀 봐 줘 같은 팀끼리 전체를 놓고 평균을 계산해 봐","family":"change","target":["무게",true,"mean","none",0]}
+{"id":"scope0717","split":"dev","voice":"F4","seed":1328817,"text":"이번에 부품 무게 기록 좀 봐 줘 같은 팀끼리 직전 기록과 비교해서 얼마나 달라졌나 보여 줘","family":"change","target":null}
+{"id":"scope0718","split":"dev","voice":"M4","seed":1328818,"text":"식비 정산 금액 목록에서 각 팀에서 하나씩 넣어서 최고 기록은 얼마야","family":"change","target":["금액",true,"high","none",0]}
+{"id":"scope0719","split":"dev","voice":"M4","seed":1328819,"text":"식비 정산 금액 목록에서 각 팀에서 직전 기록과 비교해서 얼마나 달라졌나 보여 줘","family":"change","target":null}
+{"id":"scope0720","split":"train","voice":"M1","seed":1328820,"text":"그럼 강의 준비 시간 기록 좀 봐 줘 팀마다 나눠서 모두 더해 줘","family":"ranking","target":["시간",true,"sum","none",0]}
+{"id":"scope0721","split":"negative","voice":"M1","seed":1328821,"text":"그럼 강의 준비 시간 기록 좀 봐 줘 팀마다 나눠서 상위 세 건을 뽑아 줘","family":"ranking","target":null}
+{"id":"scope0722","split":"train","voice":"M2","seed":1328822,"text":"그럼 농구공 무게 자료를 입력하면 각 팀에서 합계가 어떻게 돼","family":"ranking","target":["무게",true,"sum","none",0]}
+{"id":"scope0723","split":"negative","voice":"M2","seed":1328823,"text":"그럼 농구공 무게 자료를 입력하면 각 팀에서 상위 세 건을 뽑아 줘","family":"ranking","target":null}
+{"id":"scope0724","split":"train","voice":"M3","seed":1328824,"text":"도서 주문 금액 기록에 대해 같은 팀끼리 하나씩 넣어서 전부 합치면 얼마지","family":"ranking","target":["금액",true,"sum","none",0]}
+{"id":"scope0725","split":"negative","voice":"M3","seed":1328825,"text":"도서 주문 금액 기록에 대해 같은 팀끼리 상위 세 건을 뽑아 줘","family":"ranking","target":null}
+{"id":"scope0726","split":"train","voice":"F1","seed":1328826,"text":"나 지금 배구 점수 기록에 대해 각 팀에서 합계가 어떻게 돼","family":"ranking","target":["점수",true,"sum","none",0]}
+{"id":"scope0727","split":"negative","voice":"F1","seed":1328827,"text":"나 지금 배구 점수 기록에 대해 각 팀에서 상위 세 건을 뽑아 줘","family":"ranking","target":null}
+{"id":"scope0728","split":"train","voice":"F3","seed":1328828,"text":"영어 연습 시간 기록을 적어 뒀는데 그대로 합계가 어떻게 돼","family":"ranking","target":["시간",false,"sum","none",0]}
+{"id":"scope0729","split":"negative","voice":"F3","seed":1328829,"text":"영어 연습 시간 기록을 적어 뒀는데 상위 세 건을 뽑아 줘","family":"ranking","target":null}
+{"id":"scope0730","split":"train","voice":"M1","seed":1328830,"text":"아까 모은 찻잎 무게 기록인데 합계가 어떻게 돼","family":"ranking","target":["무게",false,"sum","none",0]}
+{"id":"scope0731","split":"negative","voice":"M1","seed":1328831,"text":"아까 모은 찻잎 무게 기록인데 상위 세 건을 뽑아 줘","family":"ranking","target":null}
+{"id":"scope0732","split":"train","voice":"M2","seed":1328832,"text":"혹시 조합비 납부 금액 자료를 입력하면 그대로 합계가 어떻게 돼","family":"ranking","target":["금액",false,"sum","none",0]}
+{"id":"scope0733","split":"negative","voice":"M2","seed":1328833,"text":"혹시 조합비 납부 금액 자료를 입력하면 상위 세 건을 뽑아 줘","family":"ranking","target":null}
+{"id":"scope0734","split":"train","voice":"M3","seed":1328834,"text":"나 지금 다트 점수 자료를 입력하면 전부 모아 최대가 궁금해","family":"ranking","target":["점수",false,"high","none",0]}
+{"id":"scope0735","split":"negative","voice":"M3","seed":1328835,"text":"나 지금 다트 점수 자료를 입력하면 상위 세 건을 뽑아 줘","family":"ranking","target":null}
+{"id":"scope0736","split":"train","voice":"F2","seed":1328836,"text":"혹시 합주 연습 시간 기록인데 같은 팀끼리 전체를 놓고 최대가 궁금해","family":"ranking","target":["시간",true,"high","none",0]}
+{"id":"scope0737","split":"negative","voice":"F2","seed":1328837,"text":"혹시 합주 연습 시간 기록인데 같은 팀끼리 두 번째로 큰 기록이 얼마야","family":"ranking","target":null}
+{"id":"scope0738","split":"train","voice":"F3","seed":1328838,"text":"농구공 무게 기록을 적어 뒀는데 팀별로 가장 큰 값이 얼마야","family":"ranking","target":["무게",true,"high","none",0]}
+{"id":"scope0739","split":"negative","voice":"F3","seed":1328839,"text":"농구공 무게 기록을 적어 뒀는데 팀별로 두 번째로 큰 기록이 얼마야","family":"ranking","target":null}
+{"id":"scope0740","split":"train","voice":"M1","seed":1328840,"text":"혹시 차량 수리 금액 자료를 입력하면 팀별로 평균을 알고 싶어","family":"ranking","target":["금액",true,"mean","none",0]}
+{"id":"scope0741","split":"negative","voice":"M1","seed":1328841,"text":"혹시 차량 수리 금액 자료를 입력하면 팀별로 두 번째로 큰 기록이 얼마야","family":"ranking","target":null}
+{"id":"scope0742","split":"train","voice":"M2","seed":1328842,"text":"한번 회화 시험 점수 목록에서 팀마다 나눠서 그대로 최고 기록은 얼마야","family":"ranking","target":["점수",true,"high","none",0]}
+{"id":"scope0743","split":"negative","voice":"M2","seed":1328843,"text":"한번 회화 시험 점수 목록에서 팀마다 나눠서 두 번째로 큰 기록이 얼마야","family":"ranking","target":null}
+{"id":"scope0744","split":"train","voice":"F1","seed":1328844,"text":"아까 모은 버스 대기 시간 기록인데 전부 모아 최댓값을 구해 줘","family":"ranking","target":["시간",false,"high","none",0]}
+{"id":"scope0745","split":"negative","voice":"F1","seed":1328845,"text":"아까 모은 버스 대기 시간 기록인데 두 번째로 큰 기록이 얼마야","family":"ranking","target":null}
+{"id":"scope0746","split":"train","voice":"F2","seed":1328846,"text":"혹시 수거한 캔 무게 기록 좀 봐 줘 전체를 놓고 평균값을 구해 줘","family":"ranking","target":["무게",false,"mean","none",0]}
+{"id":"scope0747","split":"negative","voice":"F2","seed":1328847,"text":"혹시 수거한 캔 무게 기록 좀 봐 줘 두 번째로 큰 기록이 얼마야","family":"ranking","target":null}
+{"id":"scope0748","split":"train","voice":"F3","seed":1328848,"text":"나 지금 야외 행사 지출 금액 기록을 볼 때 하나씩 넣어서 가장 큰 값이 얼마야","family":"ranking","target":["금액",false,"high","none",0]}
+{"id":"scope0749","split":"negative","voice":"F3","seed":1328849,"text":"나 지금 야외 행사 지출 금액 기록을 볼 때 두 번째로 큰 기록이 얼마야","family":"ranking","target":null}
+{"id":"scope0750","split":"train","voice":"M1","seed":1328850,"text":"참 수학 경시대회 점수 기록 좀 봐 줘 하나씩 넣어서 합계가 어떻게 돼","family":"ranking","target":["점수",false,"sum","none",0]}
+{"id":"scope0751","split":"negative","voice":"M1","seed":1328851,"text":"참 수학 경시대회 점수 기록 좀 봐 줘 두 번째로 큰 기록이 얼마야","family":"ranking","target":null}
+{"id":"scope0752","split":"train","voice":"M3","seed":1328852,"text":"한번 실내 운동 시간 기록에 대해 각 팀에서 전부 모아 최고 기록은 얼마야","family":"ranking","target":["시간",true,"high","none",0]}
+{"id":"scope0753","split":"negative","voice":"M3","seed":1328853,"text":"한번 실내 운동 시간 기록에 대해 각 팀에서 순위대로 정렬해 줘","family":"ranking","target":null}
+{"id":"scope0754","split":"train","voice":"F1","seed":1328854,"text":"오븐용 반죽 무게 자료를 입력하면 각 팀에서 가장 큰 값이 얼마야","family":"ranking","target":["무게",true,"high","none",0]}
+{"id":"scope0755","split":"negative","voice":"F1","seed":1328855,"text":"오븐용 반죽 무게 자료를 입력하면 각 팀에서 순위대로 정렬해 줘","family":"ranking","target":null}
+{"id":"scope0756","split":"train","voice":"F2","seed":1328856,"text":"혹시 가구 구입 금액 기록을 볼 때 팀마다 나눠서 전부 모아 합계가 어떻게 돼","family":"ranking","target":["금액",true,"sum","none",0]}
+{"id":"scope0757","split":"negative","voice":"F2","seed":1328857,"text":"혹시 가구 구입 금액 기록을 볼 때 팀마다 나눠서 순위대로 정렬해 줘","family":"ranking","target":null}
+{"id":"scope0758","split":"train","voice":"F3","seed":1328858,"text":"혹시 볼링 점수 자료를 입력하면 같은 팀끼리 전부 모아 평균값을 구해 줘","family":"ranking","target":["점수",true,"mean","none",0]}
+{"id":"scope0759","split":"negative","voice":"F3","seed":1328859,"text":"혹시 볼링 점수 자료를 입력하면 같은 팀끼리 순위대로 정렬해 줘","family":"ranking","target":null}
+{"id":"scope0760","split":"train","voice":"M2","seed":1328860,"text":"혹시 달리기 시간 목록에서 모든 기록을 포함해서 최대가 궁금해","family":"ranking","target":["시간",false,"high","none",0]}
+{"id":"scope0761","split":"negative","voice":"M2","seed":1328861,"text":"혹시 달리기 시간 목록에서 순위대로 정렬해 줘","family":"ranking","target":null}
+{"id":"scope0762","split":"train","voice":"M3","seed":1328862,"text":"수거한 캔 무게 기록이 여러 개야 한 건도 빼지 말고 모두 더해 줘","family":"ranking","target":["무게",false,"sum","none",0]}
+{"id":"scope0763","split":"negative","voice":"M3","seed":1328863,"text":"수거한 캔 무게 기록이 여러 개야 순위대로 정렬해 줘","family":"ranking","target":null}
+{"id":"scope0764","split":"train","voice":"F1","seed":1328864,"text":"나 지금 모금 행사 입금 금액 기록을 볼 때 평균값을 구해 줘","family":"ranking","target":["금액",false,"mean","none",0]}
+{"id":"scope0765","split":"negative","voice":"F1","seed":1328865,"text":"나 지금 모금 행사 입금 금액 기록을 볼 때 순위대로 정렬해 줘","family":"ranking","target":null}
+{"id":"scope0766","split":"train","voice":"F2","seed":1328866,"text":"과학 경진 대회 점수 자료를 입력하면 전부 모아 합계가 어떻게 돼","family":"ranking","target":["점수",false,"sum","none",0]}
+{"id":"scope0767","split":"negative","voice":"F2","seed":1328867,"text":"과학 경진 대회 점수 자료를 입력하면 순위대로 정렬해 줘","family":"ranking","target":null}
+{"id":"scope0768","split":"train","voice":"M1","seed":1328868,"text":"그럼 문서 검토 시간 기록인데 팀별로 모든 기록을 포함해서 최고 기록은 얼마야","family":"ranking","target":["시간",true,"high","none",0]}
+{"id":"scope0769","split":"negative","voice":"M1","seed":1328869,"text":"그럼 문서 검토 시간 기록인데 팀별로 큰 것부터 세 개만 알려 줘","family":"ranking","target":null}
+{"id":"scope0770","split":"train","voice":"M2","seed":1328870,"text":"고구마 무게 기록인데 같은 팀끼리 총합을 계산해 줘","family":"ranking","target":["무게",true,"sum","none",0]}
+{"id":"scope0771","split":"negative","voice":"M2","seed":1328871,"text":"고구마 무게 기록인데 같은 팀끼리 큰 것부터 세 개만 알려 줘","family":"ranking","target":null}
+{"id":"scope0772","split":"train","voice":"M3","seed":1328872,"text":"그럼 출장비 청구 금액 기록을 적어 뒀는데 각 팀에서 전부 모아 가장 큰 값이 얼마야","family":"ranking","target":["금액",true,"high","none",0]}
+{"id":"scope0773","split":"negative","voice":"M3","seed":1328873,"text":"그럼 출장비 청구 금액 기록을 적어 뒀는데 각 팀에서 큰 것부터 세 개만 알려 줘","family":"ranking","target":null}
+{"id":"scope0774","split":"train","voice":"F1","seed":1328874,"text":"참 강습 평가 점수 기록에 대해 같은 팀끼리 모두 더해 줘","family":"ranking","target":["점수",true,"sum","none",0]}
+{"id":"scope0775","split":"negative","voice":"F1","seed":1328875,"text":"참 강습 평가 점수 기록에 대해 같은 팀끼리 큰 것부터 세 개만 알려 줘","family":"ranking","target":null}
+{"id":"scope0776","split":"train","voice":"F3","seed":1328876,"text":"혹시 출장 이동 시간 기록을 적어 뒀는데 총합을 계산해 줘","family":"ranking","target":["시간",false,"sum","none",0]}
+{"id":"scope0777","split":"negative","voice":"F3","seed":1328877,"text":"혹시 출장 이동 시간 기록을 적어 뒀는데 큰 것부터 세 개만 알려 줘","family":"ranking","target":null}
+{"id":"scope0778","split":"train","voice":"M1","seed":1328878,"text":"새로 받은 소포 무게 기록인데 모든 기록을 포함해서 평균값을 구해 줘","family":"ranking","target":["무게",false,"mean","none",0]}
+{"id":"scope0779","split":"negative","voice":"M1","seed":1328879,"text":"새로 받은 소포 무게 기록인데 큰 것부터 세 개만 알려 줘","family":"ranking","target":null}
+{"id":"scope0780","split":"train","voice":"M2","seed":1328880,"text":"한번 식비 정산 금액 자료를 입력하면 최대가 궁금해","family":"ranking","target":["금액",false,"high","none",0]}
+{"id":"scope0781","split":"negative","voice":"M2","seed":1328881,"text":"한번 식비 정산 금액 자료를 입력하면 큰 것부터 세 개만 알려 줘","family":"ranking","target":null}
+{"id":"scope0782","split":"train","voice":"M3","seed":1328882,"text":"노래 대회 점수 기록에 대해 전체를 놓고 전부 합치면 얼마지","family":"ranking","target":["점수",false,"sum","none",0]}
+{"id":"scope0783","split":"negative","voice":"M3","seed":1328883,"text":"노래 대회 점수 기록에 대해 큰 것부터 세 개만 알려 줘","family":"ranking","target":null}
+{"id":"scope0784","split":"dev","voice":"F4","seed":1328884,"text":"이번에 응급실 대기 시간 목록에서 각 팀에서 그대로 모두 더해 줘","family":"ranking","target":["시간",true,"sum","none",0]}
+{"id":"scope0785","split":"dev","voice":"F4","seed":1328885,"text":"이번에 응급실 대기 시간 목록에서 각 팀에서 높은 값부터 순서대로 다섯 줄을 보여 줘","family":"ranking","target":null}
+{"id":"scope0786","split":"dev","voice":"M4","seed":1328886,"text":"방금 적은 농구공 무게 기록이 여러 개야 팀마다 나눠서 한 건도 빼지 말고 평균을 계산해 봐","family":"ranking","target":["무게",true,"mean","none",0]}
+{"id":"scope0787","split":"dev","voice":"M4","seed":1328887,"text":"방금 적은 농구공 무게 기록이 여러 개야 팀마다 나눠서 높은 값부터 순서대로 다섯 줄을 보여 줘","family":"ranking","target":null}
+{"id":"scope0788","split":"dev","voice":"F4","seed":1328888,"text":"식비 정산 금액 목록에서 각 팀에서 그대로 최대가 궁금해","family":"ranking","target":["금액",true,"high","none",0]}
+{"id":"scope0789","split":"dev","voice":"F4","seed":1328889,"text":"식비 정산 금액 목록에서 각 팀에서 높은 값부터 순서대로 다섯 줄을 보여 줘","family":"ranking","target":null}
+{"id":"scope0790","split":"dev","voice":"M4","seed":1328890,"text":"혹시 배구 점수 기록인데 팀별로 전부 모아 평균을 계산해 봐","family":"ranking","target":["점수",true,"mean","none",0]}
+{"id":"scope0791","split":"dev","voice":"M4","seed":1328891,"text":"혹시 배구 점수 기록인데 팀별로 높은 값부터 순서대로 다섯 줄을 보여 줘","family":"ranking","target":null}
+{"id":"scope0792","split":"dev","voice":"M4","seed":1328892,"text":"방금 적은 자전거 통근 시간 자료를 입력하면 그대로 최댓값을 구해 줘","family":"ranking","target":["시간",false,"high","none",0]}
+{"id":"scope0793","split":"dev","voice":"M4","seed":1328893,"text":"방금 적은 자전거 통근 시간 자료를 입력하면 높은 값부터 순서대로 다섯 줄을 보여 줘","family":"ranking","target":null}
+{"id":"scope0794","split":"dev","voice":"F4","seed":1328894,"text":"부품 무게 기록인데 한 건도 빼지 말고 가장 큰 값이 얼마야","family":"ranking","target":["무게",false,"high","none",0]}
+{"id":"scope0795","split":"dev","voice":"F4","seed":1328895,"text":"부품 무게 기록인데 높은 값부터 순서대로 다섯 줄을 보여 줘","family":"ranking","target":null}
+{"id":"scope0796","split":"dev","voice":"M4","seed":1328896,"text":"참 야외 행사 지출 금액 기록에 대해 한 건도 빼지 말고 전부 합치면 얼마지","family":"ranking","target":["금액",false,"sum","none",0]}
+{"id":"scope0797","split":"dev","voice":"M4","seed":1328897,"text":"참 야외 행사 지출 금액 기록에 대해 높은 값부터 순서대로 다섯 줄을 보여 줘","family":"ranking","target":null}
+{"id":"scope0798","split":"dev","voice":"F4","seed":1328898,"text":"아까 모은 발표 심사 점수 기록이 여러 개야 모든 기록을 포함해서 최댓값을 구해 줘","family":"ranking","target":["점수",false,"high","none",0]}
+{"id":"scope0799","split":"dev","voice":"F4","seed":1328899,"text":"아까 모은 발표 심사 점수 기록이 여러 개야 높은 값부터 순서대로 다섯 줄을 보여 줘","family":"ranking","target":null}
+{"id":"scope0800","split":"train","voice":"M2","seed":1328900,"text":"한번 새로 받은 소포 무게 기록을 볼 때 하나씩 넣어서 최고 기록은 얼마야","family":"effect","target":["무게",false,"high","none",0]}
+{"id":"scope0801","split":"negative","voice":"M2","seed":1328901,"text":"한번 새로 받은 소포 무게 기록을 볼 때 합계를 내고 문자로 전송해 줘","family":"effect","target":null}
+{"id":"scope0802","split":"train","voice":"M3","seed":1328902,"text":"아까 모은 추가 후원 금액 기록에 대해 모두 더해 줘","family":"effect","target":["금액",false,"sum","none",0]}
+{"id":"scope0803","split":"negative","voice":"M3","seed":1328903,"text":"아까 모은 추가 후원 금액 기록에 대해 합계를 내고 문자로 전송해 줘","family":"effect","target":null}
+{"id":"scope0804","split":"train","voice":"F1","seed":1328904,"text":"아까 모은 암산 대회 점수 목록에서 전체를 놓고 평균은 얼마야","family":"effect","target":["점수",false,"mean","none",0]}
+{"id":"scope0805","split":"negative","voice":"F1","seed":1328905,"text":"아까 모은 암산 대회 점수 목록에서 합계를 내고 문자로 전송해 줘","family":"effect","target":null}
+{"id":"scope0806","split":"train","voice":"F2","seed":1328906,"text":"아까 모은 영상 편집 시간 기록이 여러 개야 전부 모아 평균은 얼마야","family":"effect","target":["시간",false,"mean","none",0]}
+{"id":"scope0807","split":"negative","voice":"F2","seed":1328907,"text":"아까 모은 영상 편집 시간 기록이 여러 개야 합계를 내고 문자로 전송해 줘","family":"effect","target":null}
+{"id":"scope0808","split":"train","voice":"M1","seed":1328908,"text":"연구용 시료 무게 기록인데 같은 팀끼리 가장 큰 값이 얼마야","family":"effect","target":["무게",true,"high","none",0]}
+{"id":"scope0809","split":"negative","voice":"M1","seed":1328909,"text":"연구용 시료 무게 기록인데 같은 팀끼리 합계를 내고 문자로 전송해 줘","family":"effect","target":null}
+{"id":"scope0810","split":"train","voice":"M2","seed":1328910,"text":"그럼 차량 수리 금액 기록을 적어 뒀는데 팀마다 나눠서 전부 모아 가장 큰 값이 얼마야","family":"effect","target":["금액",true,"high","none",0]}
+{"id":"scope0811","split":"negative","voice":"M2","seed":1328911,"text":"그럼 차량 수리 금액 기록을 적어 뒀는데 팀마다 나눠서 합계를 내고 문자로 전송해 줘","family":"effect","target":null}
+{"id":"scope0812","split":"train","voice":"M3","seed":1328912,"text":"이번에 발표 심사 점수 기록을 볼 때 각 팀에서 전부 모아 총합을 계산해 줘","family":"effect","target":["점수",true,"sum","none",0]}
+{"id":"scope0813","split":"negative","voice":"M3","seed":1328913,"text":"이번에 발표 심사 점수 기록을 볼 때 각 팀에서 합계를 내고 문자로 전송해 줘","family":"effect","target":null}
+{"id":"scope0814","split":"train","voice":"F1","seed":1328914,"text":"한번 영어 연습 시간 기록이 여러 개야 각 팀에서 전부 모아 총합을 계산해 줘","family":"effect","target":["시간",true,"sum","none",0]}
+{"id":"scope0815","split":"negative","voice":"F1","seed":1328915,"text":"한번 영어 연습 시간 기록이 여러 개야 각 팀에서 합계를 내고 문자로 전송해 줘","family":"effect","target":null}
+{"id":"scope0816","split":"train","voice":"F3","seed":1328916,"text":"헬멧 무게 기록을 적어 뒀는데 최고 기록은 얼마야","family":"effect","target":["무게",false,"high","none",0]}
+{"id":"scope0817","split":"negative","voice":"F3","seed":1328917,"text":"헬멧 무게 기록을 적어 뒀는데 평균을 선 그래프로 보여 줘","family":"effect","target":null}
+{"id":"scope0818","split":"train","voice":"M1","seed":1328918,"text":"영수증 청구 금액 목록에서 최댓값을 구해 줘","family":"effect","target":["금액",false,"high","none",0]}
+{"id":"scope0819","split":"negative","voice":"M1","seed":1328919,"text":"영수증 청구 금액 목록에서 평균을 선 그래프로 보여 줘","family":"effect","target":null}
+{"id":"scope0820","split":"train","voice":"M2","seed":1328920,"text":"참 사진 공모전 점수 기록을 적어 뒀는데 모든 기록을 포함해서 최고 기록은 얼마야","family":"effect","target":["점수",false,"high","none",0]}
+{"id":"scope0821","split":"negative","voice":"M2","seed":1328921,"text":"참 사진 공모전 점수 기록을 적어 뒀는데 평균을 선 그래프로 보여 줘","family":"effect","target":null}
+{"id":"scope0822","split":"train","voice":"M3","seed":1328922,"text":"이번에 전시 관람 시간 기록을 적어 뒀는데 전체를 놓고 평균을 계산해 봐","family":"effect","target":["시간",false,"mean","none",0]}
+{"id":"scope0823","split":"negative","voice":"M3","seed":1328923,"text":"이번에 전시 관람 시간 기록을 적어 뒀는데 평균을 선 그래프로 보여 줘","family":"effect","target":null}
+{"id":"scope0824","split":"train","voice":"F2","seed":1328924,"text":"그럼 찻잎 무게 기록이 여러 개야 각 팀에서 전부 모아 최고 기록은 얼마야","family":"effect","target":["무게",true,"high","none",0]}
+{"id":"scope0825","split":"negative","voice":"F2","seed":1328925,"text":"그럼 찻잎 무게 기록이 여러 개야 각 팀에서 평균을 선 그래프로 보여 줘","family":"effect","target":null}
+{"id":"scope0826","split":"train","voice":"F3","seed":1328926,"text":"그럼 모금 행사 입금 금액 기록인데 팀별로 그대로 평균을 알고 싶어","family":"effect","target":["금액",true,"mean","none",0]}
+{"id":"scope0827","split":"negative","voice":"F3","seed":1328927,"text":"그럼 모금 행사 입금 금액 기록인데 팀별로 평균을 선 그래프로 보여 줘","family":"effect","target":null}
+{"id":"scope0828","split":"train","voice":"M1","seed":1328928,"text":"이번에 회화 시험 점수 목록에서 팀마다 나눠서 한 건도 빼지 말고 총합을 계산해 줘","family":"effect","target":["점수",true,"sum","none",0]}
+{"id":"scope0829","split":"negative","voice":"M1","seed":1328929,"text":"이번에 회화 시험 점수 목록에서 팀마다 나눠서 평균을 선 그래프로 보여 줘","family":"effect","target":null}
+{"id":"scope0830","split":"train","voice":"M2","seed":1328930,"text":"혹시 출장 이동 시간 기록을 적어 뒀는데 팀마다 나눠서 그대로 모두 더해 줘","family":"effect","target":["시간",true,"sum","none",0]}
+{"id":"scope0831","split":"negative","voice":"M2","seed":1328931,"text":"혹시 출장 이동 시간 기록을 적어 뒀는데 팀마다 나눠서 평균을 선 그래프로 보여 줘","family":"effect","target":null}
+{"id":"scope0832","split":"train","voice":"F1","seed":1328932,"text":"이번에 넘겨받은 자재 무게 기록을 적어 뒀는데 전부 모아 평균을 계산해 봐","family":"effect","target":["무게",false,"mean","none",0]}
+{"id":"scope0833","split":"negative","voice":"F1","seed":1328933,"text":"이번에 넘겨받은 자재 무게 기록을 적어 뒀는데 최댓값이 바뀔 때마다 소리로 알려 줘","family":"effect","target":null}
+{"id":"scope0834","split":"train","voice":"F2","seed":1328934,"text":"재료비 결제 금액 기록에 대해 한 건도 빼지 말고 평균값을 구해 줘","family":"effect","target":["금액",false,"mean","none",0]}
+{"id":"scope0835","split":"negative","voice":"F2","seed":1328935,"text":"재료비 결제 금액 기록에 대해 최댓값이 바뀔 때마다 소리로 알려 줘","family":"effect","target":null}
+{"id":"scope0836","split":"train","voice":"F3","seed":1328936,"text":"노래 대회 점수 기록인데 하나씩 넣어서 평균을 알고 싶어","family":"effect","target":["점수",false,"mean","none",0]}
+{"id":"scope0837","split":"negative","voice":"F3","seed":1328937,"text":"노래 대회 점수 기록인데 최댓값이 바뀔 때마다 소리로 알려 줘","family":"effect","target":null}
+{"id":"scope0838","split":"train","voice":"M1","seed":1328938,"text":"방금 적은 수확 작업 시간 기록 좀 봐 줘 평균은 얼마야","family":"effect","target":["시간",false,"mean","none",0]}
+{"id":"scope0839","split":"negative","voice":"M1","seed":1328939,"text":"방금 적은 수확 작업 시간 기록 좀 봐 줘 최댓값이 바뀔 때마다 소리로 알려 줘","family":"effect","target":null}
+{"id":"scope0840","split":"train","voice":"M3","seed":1328940,"text":"나 지금 다 익은 자몽 무게 자료를 입력하면 팀마다 나눠서 하나씩 넣어서 평균을 알고 싶어","family":"effect","target":["무게",true,"mean","none",0]}
+{"id":"scope0841","split":"negative","voice":"M3","seed":1328941,"text":"나 지금 다 익은 자몽 무게 자료를 입력하면 팀마다 나눠서 최댓값이 바뀔 때마다 소리로 알려 줘","family":"effect","target":null}
+{"id":"scope0842","split":"train","voice":"F1","seed":1328942,"text":"참 가구 구입 금액 기록인데 팀별로 모든 기록을 포함해서 평균값을 구해 줘","family":"effect","target":["금액",true,"mean","none",0]}
+{"id":"scope0843","split":"negative","voice":"F1","seed":1328943,"text":"참 가구 구입 금액 기록인데 팀별로 최댓값이 바뀔 때마다 소리로 알려 줘","family":"effect","target":null}
+{"id":"scope0844","split":"train","voice":"F2","seed":1328944,"text":"아까 모은 리듬 게임 점수 기록을 볼 때 각 팀에서 전체를 놓고 모두 더해 줘","family":"effect","target":["점수",true,"sum","none",0]}
+{"id":"scope0845","split":"negative","voice":"F2","seed":1328945,"text":"아까 모은 리듬 게임 점수 기록을 볼 때 각 팀에서 최댓값이 바뀔 때마다 소리로 알려 줘","family":"effect","target":null}
+{"id":"scope0846","split":"train","voice":"F3","seed":1328946,"text":"그럼 전시 관람 시간 기록 좀 봐 줘 같은 팀끼리 하나씩 넣어서 모두 더해 줘","family":"effect","target":["시간",true,"sum","none",0]}
+{"id":"scope0847","split":"negative","voice":"F3","seed":1328947,"text":"그럼 전시 관람 시간 기록 좀 봐 줘 같은 팀끼리 최댓값이 바뀔 때마다 소리로 알려 줘","family":"effect","target":null}
+{"id":"scope0848","split":"train","voice":"M2","seed":1328948,"text":"아까 모은 식품 포장지 무게 기록을 볼 때 그대로 평균값을 구해 줘","family":"effect","target":["무게",false,"mean","none",0]}
+{"id":"scope0849","split":"negative","voice":"M2","seed":1328949,"text":"아까 모은 식품 포장지 무게 기록을 볼 때 총합을 계산해서 메일로 보내 줘","family":"effect","target":null}
+{"id":"scope0850","split":"train","voice":"M3","seed":1328950,"text":"방금 적은 재료비 결제 금액 기록인데 합계가 어떻게 돼","family":"effect","target":["금액",false,"sum","none",0]}
+{"id":"scope0851","split":"negative","voice":"M3","seed":1328951,"text":"방금 적은 재료비 결제 금액 기록인데 총합을 계산해서 메일로 보내 줘","family":"effect","target":null}
+{"id":"scope0852","split":"train","voice":"F1","seed":1328952,"text":"배구 점수 목록에서 전체를 놓고 최대가 궁금해","family":"effect","target":["점수",false,"high","none",0]}
+{"id":"scope0853","split":"negative","voice":"F1","seed":1328953,"text":"배구 점수 목록에서 총합을 계산해서 메일로 보내 줘","family":"effect","target":null}
+{"id":"scope0854","split":"train","voice":"F2","seed":1328954,"text":"이번에 강의 준비 시간 기록에 대해 전부 합치면 얼마지","family":"effect","target":["시간",false,"sum","none",0]}
+{"id":"scope0855","split":"negative","voice":"F2","seed":1328955,"text":"이번에 강의 준비 시간 기록에 대해 총합을 계산해서 메일로 보내 줘","family":"effect","target":null}
+{"id":"scope0856","split":"train","voice":"M1","seed":1328956,"text":"그럼 수거한 캔 무게 기록에 대해 팀별로 최대가 궁금해","family":"effect","target":["무게",true,"high","none",0]}
+{"id":"scope0857","split":"negative","voice":"M1","seed":1328957,"text":"그럼 수거한 캔 무게 기록에 대해 팀별로 총합을 계산해서 메일로 보내 줘","family":"effect","target":null}
+{"id":"scope0858","split":"train","voice":"M2","seed":1328958,"text":"참 상품 환불 금액 기록이 여러 개야 팀별로 한 건도 빼지 말고 전부 합치면 얼마지","family":"effect","target":["금액",true,"sum","none",0]}
+{"id":"scope0859","split":"negative","voice":"M2","seed":1328959,"text":"참 상품 환불 금액 기록이 여러 개야 팀별로 총합을 계산해서 메일로 보내 줘","family":"effect","target":null}
+{"id":"scope0860","split":"train","voice":"M3","seed":1328960,"text":"방금 적은 과학 경진 대회 점수 기록이 여러 개야 팀별로 전체를 놓고 모두 더해 줘","family":"effect","target":["점수",true,"sum","none",0]}
+{"id":"scope0861","split":"negative","voice":"M3","seed":1328961,"text":"방금 적은 과학 경진 대회 점수 기록이 여러 개야 팀별로 총합을 계산해서 메일로 보내 줘","family":"effect","target":null}
+{"id":"scope0862","split":"train","voice":"F1","seed":1328962,"text":"한번 자전거 통근 시간 목록에서 각 팀에서 총합을 계산해 줘","family":"effect","target":["시간",true,"sum","none",0]}
+{"id":"scope0863","split":"negative","voice":"F1","seed":1328963,"text":"한번 자전거 통근 시간 목록에서 각 팀에서 총합을 계산해서 메일로 보내 줘","family":"effect","target":null}
+{"id":"scope0864","split":"dev","voice":"M4","seed":1328964,"text":"오븐용 반죽 무게 자료를 입력하면 모든 기록을 포함해서 평균은 얼마야","family":"effect","target":["무게",false,"mean","none",0]}
+{"id":"scope0865","split":"dev","voice":"M4","seed":1328965,"text":"오븐용 반죽 무게 자료를 입력하면 평균을 계산한 다음 알림을 띄워 줘","family":"effect","target":null}
+{"id":"scope0866","split":"dev","voice":"F4","seed":1328966,"text":"참 배송료 결제 금액 목록에서 하나씩 넣어서 최대가 궁금해","family":"effect","target":["금액",false,"high","none",0]}
+{"id":"scope0867","split":"dev","voice":"F4","seed":1328967,"text":"참 배송료 결제 금액 목록에서 평균을 계산한 다음 알림을 띄워 줘","family":"effect","target":null}
+{"id":"scope0868","split":"dev","voice":"M4","seed":1328968,"text":"이번에 강습 평가 점수 기록에 대해 그대로 전부 합치면 얼마지","family":"effect","target":["점수",false,"sum","none",0]}
+{"id":"scope0869","split":"dev","voice":"M4","seed":1328969,"text":"이번에 강습 평가 점수 기록에 대해 평균을 계산한 다음 알림을 띄워 줘","family":"effect","target":null}
+{"id":"scope0870","split":"dev","voice":"F4","seed":1328970,"text":"나 지금 수확 작업 시간 기록 좀 봐 줘 한 건도 빼지 말고 최고 기록은 얼마야","family":"effect","target":["시간",false,"high","none",0]}
+{"id":"scope0871","split":"dev","voice":"F4","seed":1328971,"text":"나 지금 수확 작업 시간 기록 좀 봐 줘 평균을 계산한 다음 알림을 띄워 줘","family":"effect","target":null}
+{"id":"scope0872","split":"dev","voice":"F4","seed":1328972,"text":"한번 보관 상자 무게 기록을 적어 뒀는데 팀마다 나눠서 최대가 궁금해","family":"effect","target":["무게",true,"high","none",0]}
+{"id":"scope0873","split":"dev","voice":"F4","seed":1328973,"text":"한번 보관 상자 무게 기록을 적어 뒀는데 팀마다 나눠서 평균을 계산한 다음 알림을 띄워 줘","family":"effect","target":null}
+{"id":"scope0874","split":"dev","voice":"M4","seed":1328974,"text":"예약금 입금 금액 자료를 입력하면 팀마다 나눠서 전부 모아 가장 큰 값이 얼마야","family":"effect","target":["금액",true,"high","none",0]}
+{"id":"scope0875","split":"dev","voice":"M4","seed":1328975,"text":"예약금 입금 금액 자료를 입력하면 팀마다 나눠서 평균을 계산한 다음 알림을 띄워 줘","family":"effect","target":null}
+{"id":"scope0876","split":"dev","voice":"F4","seed":1328976,"text":"혹시 동아리 평가 점수 기록을 적어 뒀는데 팀마다 나눠서 전부 합치면 얼마지","family":"effect","target":["점수",true,"sum","none",0]}
+{"id":"scope0877","split":"dev","voice":"F4","seed":1328977,"text":"혹시 동아리 평가 점수 기록을 적어 뒀는데 팀마다 나눠서 평균을 계산한 다음 알림을 띄워 줘","family":"effect","target":null}
+{"id":"scope0878","split":"dev","voice":"M4","seed":1328978,"text":"그럼 수확 작업 시간 기록이 여러 개야 팀마다 나눠서 평균을 계산해 봐","family":"effect","target":["시간",true,"mean","none",0]}
+{"id":"scope0879","split":"dev","voice":"M4","seed":1328979,"text":"그럼 수확 작업 시간 기록이 여러 개야 팀마다 나눠서 평균을 계산한 다음 알림을 띄워 줘","family":"effect","target":null}
+{"id":"scope0880","split":"train","voice":"M3","seed":1328980,"text":"출장비 청구 금액 기록인데 그대로 최대가 궁금해","family":"partition","target":["금액",false,"high","none",0]}
+{"id":"scope0881","split":"negative","voice":"M3","seed":1328981,"text":"출장비 청구 금액 기록인데 요일마다 따로 최대가 궁금해","family":"partition","target":null}
+{"id":"scope0882","split":"train","voice":"F1","seed":1328982,"text":"그럼 배구 점수 기록인데 전체를 놓고 평균을 알고 싶어","family":"partition","target":["점수",false,"mean","none",0]}
+{"id":"scope0883","split":"negative","voice":"F1","seed":1328983,"text":"그럼 배구 점수 기록인데 요일마다 따로 평균을 알고 싶어","family":"partition","target":null}
+{"id":"scope0884","split":"train","voice":"F2","seed":1328984,"text":"그럼 자전거 통근 시간 기록을 볼 때 십 분 넘은 것만 합계가 어떻게 돼","family":"partition","target":["시간",false,"sum","gt",10]}
+{"id":"scope0885","split":"negative","voice":"F2","seed":1328985,"text":"그럼 자전거 통근 시간 기록을 볼 때 요일마다 따로 합계가 어떻게 돼","family":"partition","target":null}
+{"id":"scope0886","split":"train","voice":"F3","seed":1328986,"text":"이번에 여행 짐 무게 기록을 적어 뒀는데 하나씩 넣어서 최댓값을 구해 줘","family":"partition","target":["무게",false,"high","none",0]}
+{"id":"scope0887","split":"negative","voice":"F3","seed":1328987,"text":"이번에 여행 짐 무게 기록을 적어 뒀는데 요일마다 따로 최댓값을 구해 줘","family":"partition","target":null}
+{"id":"scope0888","split":"train","voice":"M2","seed":1328988,"text":"한번 예약금 입금 금액 기록이 여러 개야 평균값을 구해 줘","family":"partition","target":["금액",false,"mean","none",0]}
+{"id":"scope0889","split":"negative","voice":"M2","seed":1328989,"text":"한번 예약금 입금 금액 기록이 여러 개야 요일마다 따로 평균값을 구해 줘","family":"partition","target":null}
+{"id":"scope0890","split":"train","voice":"M3","seed":1328990,"text":"한번 노래 대회 점수 기록을 적어 뒀는데 그대로 전부 합치면 얼마지","family":"partition","target":["점수",false,"sum","none",0]}
+{"id":"scope0891","split":"negative","voice":"M3","seed":1328991,"text":"한번 노래 대회 점수 기록을 적어 뒀는데 요일마다 따로 전부 합치면 얼마지","family":"partition","target":null}
+{"id":"scope0892","split":"train","voice":"F1","seed":1328992,"text":"영상 편집 시간 기록 좀 봐 줘 십 분부터 포함해서 최고 기록은 얼마야","family":"partition","target":["시간",false,"high","ge",10]}
+{"id":"scope0893","split":"negative","voice":"F1","seed":1328993,"text":"영상 편집 시간 기록 좀 봐 줘 요일마다 따로 최고 기록은 얼마야","family":"partition","target":null}
+{"id":"scope0894","split":"train","voice":"F2","seed":1328994,"text":"이번에 수거한 캔 무게 기록에 대해 전부 모아 최댓값을 구해 줘","family":"partition","target":["무게",false,"high","none",0]}
+{"id":"scope0895","split":"negative","voice":"F2","seed":1328995,"text":"이번에 수거한 캔 무게 기록에 대해 요일마다 따로 최댓값을 구해 줘","family":"partition","target":null}
+{"id":"scope0896","split":"train","voice":"M1","seed":1328996,"text":"예약금 입금 금액 기록에 대해 합계가 어떻게 돼","family":"partition","target":["금액",false,"sum","none",0]}
+{"id":"scope0897","split":"negative","voice":"M1","seed":1328997,"text":"예약금 입금 금액 기록에 대해 담당자별로 합계가 어떻게 돼","family":"partition","target":null}
+{"id":"scope0898","split":"train","voice":"M2","seed":1328998,"text":"워크숍 점수 기록이 여러 개야 그대로 가장 큰 값이 얼마야","family":"partition","target":["점수",false,"high","none",0]}
+{"id":"scope0899","split":"negative","voice":"M2","seed":1328999,"text":"워크숍 점수 기록이 여러 개야 담당자별로 가장 큰 값이 얼마야","family":"partition","target":null}
+{"id":"scope0900","split":"train","voice":"M3","seed":1329000,"text":"참 달리기 시간 기록인데 이십 분 이상만 합계가 어떻게 돼","family":"partition","target":["시간",false,"sum","ge",20]}
+{"id":"scope0901","split":"negative","voice":"M3","seed":1329001,"text":"참 달리기 시간 기록인데 담당자별로 합계가 어떻게 돼","family":"partition","target":null}
+{"id":"scope0902","split":"train","voice":"F1","seed":1329002,"text":"그럼 새로 받은 소포 무게 기록에 대해 모든 기록을 포함해서 평균을 계산해 봐","family":"partition","target":["무게",false,"mean","none",0]}
+{"id":"scope0903","split":"negative","voice":"F1","seed":1329003,"text":"그럼 새로 받은 소포 무게 기록에 대해 담당자별로 평균을 계산해 봐","family":"partition","target":null}
+{"id":"scope0904","split":"train","voice":"F3","seed":1329004,"text":"예약금 입금 금액 기록 좀 봐 줘 십 달러 이상만 최고 기록은 얼마야","family":"partition","target":["금액",false,"high","ge",10]}
+{"id":"scope0905","split":"negative","voice":"F3","seed":1329005,"text":"예약금 입금 금액 기록 좀 봐 줘 담당자별로 최고 기록은 얼마야","family":"partition","target":null}
+{"id":"scope0906","split":"train","voice":"M1","seed":1329006,"text":"방금 적은 암산 대회 점수 기록이 여러 개야 이십 점 이상만 전부 합치면 얼마지","family":"partition","target":["점수",false,"sum","ge",20]}
+{"id":"scope0907","split":"negative","voice":"M1","seed":1329007,"text":"방금 적은 암산 대회 점수 기록이 여러 개야 담당자별로 전부 합치면 얼마지","family":"partition","target":null}
+{"id":"scope0908","split":"train","voice":"M2","seed":1329008,"text":"나 지금 문서 검토 시간 기록이 여러 개야 하나씩 넣어서 평균은 얼마야","family":"partition","target":["시간",false,"mean","none",0]}
+{"id":"scope0909","split":"negative","voice":"M2","seed":1329009,"text":"나 지금 문서 검토 시간 기록이 여러 개야 담당자별로 평균은 얼마야","family":"partition","target":null}
+{"id":"scope0910","split":"train","voice":"M3","seed":1329010,"text":"참 여행 짐 무게 기록에 대해 하나씩 넣어서 최대가 궁금해","family":"partition","target":["무게",false,"high","none",0]}
+{"id":"scope0911","split":"negative","voice":"M3","seed":1329011,"text":"참 여행 짐 무게 기록에 대해 담당자별로 최대가 궁금해","family":"partition","target":null}
+{"id":"scope0912","split":"train","voice":"F2","seed":1329012,"text":"야외 행사 지출 금액 기록을 볼 때 이십 달러 초과만 모두 더해 줘","family":"partition","target":["금액",false,"sum","gt",20]}
+{"id":"scope0913","split":"negative","voice":"F2","seed":1329013,"text":"야외 행사 지출 금액 기록을 볼 때 장소별로 나눠서 모두 더해 줘","family":"partition","target":null}
+{"id":"scope0914","split":"train","voice":"F3","seed":1329014,"text":"한번 과학 경진 대회 점수 기록 좀 봐 줘 십 점 아래는 제외하고 가장 큰 값이 얼마야","family":"partition","target":["점수",false,"high","ge",10]}
+{"id":"scope0915","split":"negative","voice":"F3","seed":1329015,"text":"한번 과학 경진 대회 점수 기록 좀 봐 줘 장소별로 나눠서 가장 큰 값이 얼마야","family":"partition","target":null}
+{"id":"scope0916","split":"train","voice":"M1","seed":1329016,"text":"출장 이동 시간 기록을 적어 뒀는데 십 분 넘은 것만 합계가 어떻게 돼","family":"partition","target":["시간",false,"sum","gt",10]}
+{"id":"scope0917","split":"negative","voice":"M1","seed":1329017,"text":"출장 이동 시간 기록을 적어 뒀는데 장소별로 나눠서 합계가 어떻게 돼","family":"partition","target":null}
+{"id":"scope0918","split":"train","voice":"M2","seed":1329018,"text":"방금 적은 수거한 캔 무게 기록이 여러 개야 십 킬로 아래는 제외하고 총합을 계산해 줘","family":"partition","target":["무게",false,"sum","ge",10]}
+{"id":"scope0919","split":"negative","voice":"M2","seed":1329019,"text":"방금 적은 수거한 캔 무게 기록이 여러 개야 장소별로 나눠서 총합을 계산해 줘","family":"partition","target":null}
+{"id":"scope0920","split":"train","voice":"F1","seed":1329020,"text":"배송료 결제 금액 자료를 입력하면 전체를 놓고 합계가 어떻게 돼","family":"partition","target":["금액",false,"sum","none",0]}
+{"id":"scope0921","split":"negative","voice":"F1","seed":1329021,"text":"배송료 결제 금액 자료를 입력하면 장소별로 나눠서 합계가 어떻게 돼","family":"partition","target":null}
+{"id":"scope0922","split":"train","voice":"F2","seed":1329022,"text":"참 노래 대회 점수 기록인데 모든 기록을 포함해서 최댓값을 구해 줘","family":"partition","target":["점수",false,"high","none",0]}
+{"id":"scope0923","split":"negative","voice":"F2","seed":1329023,"text":"참 노래 대회 점수 기록인데 장소별로 나눠서 최댓값을 구해 줘","family":"partition","target":null}
+{"id":"scope0924","split":"train","voice":"F3","seed":1329024,"text":"나 지금 영상 편집 시간 기록에 대해 십 분 아래는 제외하고 평균을 계산해 봐","family":"partition","target":["시간",false,"mean","ge",10]}
+{"id":"scope0925","split":"negative","voice":"F3","seed":1329025,"text":"나 지금 영상 편집 시간 기록에 대해 장소별로 나눠서 평균을 계산해 봐","family":"partition","target":null}
+{"id":"scope0926","split":"train","voice":"M1","seed":1329026,"text":"참 식품 포장지 무게 목록에서 십 킬로부터 포함해서 평균을 계산해 봐","family":"partition","target":["무게",false,"mean","ge",10]}
+{"id":"scope0927","split":"negative","voice":"M1","seed":1329027,"text":"참 식품 포장지 무게 목록에서 장소별로 나눠서 평균을 계산해 봐","family":"partition","target":null}
+{"id":"scope0928","split":"train","voice":"M3","seed":1329028,"text":"혹시 영수증 청구 금액 기록을 적어 뒀는데 하나씩 넣어서 전부 합치면 얼마지","family":"partition","target":["금액",false,"sum","none",0]}
+{"id":"scope0929","split":"negative","voice":"M3","seed":1329029,"text":"혹시 영수증 청구 금액 기록을 적어 뒀는데 달마다 분리해서 전부 합치면 얼마지","family":"partition","target":null}
+{"id":"scope0930","split":"train","voice":"F1","seed":1329030,"text":"컬링 점수 기록인데 평균은 얼마야","family":"partition","target":["점수",false,"mean","none",0]}
+{"id":"scope0931","split":"negative","voice":"F1","seed":1329031,"text":"컬링 점수 기록인데 달마다 분리해서 평균은 얼마야","family":"partition","target":null}
+{"id":"scope0932","split":"train","voice":"F2","seed":1329032,"text":"아까 모은 실내 운동 시간 자료를 입력하면 전부 모아 최대가 궁금해","family":"partition","target":["시간",false,"high","none",0]}
+{"id":"scope0933","split":"negative","voice":"F2","seed":1329033,"text":"아까 모은 실내 운동 시간 자료를 입력하면 달마다 분리해서 최대가 궁금해","family":"partition","target":null}
+{"id":"scope0934","split":"train","voice":"F3","seed":1329034,"text":"한번 도시락 무게 기록인데 하나씩 넣어서 모두 더해 줘","family":"partition","target":["무게",false,"sum","none",0]}
+{"id":"scope0935","split":"negative","voice":"F3","seed":1329035,"text":"한번 도시락 무게 기록인데 달마다 분리해서 모두 더해 줘","family":"partition","target":null}
+{"id":"scope0936","split":"train","voice":"M2","seed":1329036,"text":"한번 도서 주문 금액 기록에 대해 전부 모아 평균값을 구해 줘","family":"partition","target":["금액",false,"mean","none",0]}
+{"id":"scope0937","split":"negative","voice":"M2","seed":1329037,"text":"한번 도서 주문 금액 기록에 대해 달마다 분리해서 평균값을 구해 줘","family":"partition","target":null}
+{"id":"scope0938","split":"train","voice":"M3","seed":1329038,"text":"암산 대회 점수 기록인데 모든 기록을 포함해서 총합을 계산해 줘","family":"partition","target":["점수",false,"sum","none",0]}
+{"id":"scope0939","split":"negative","voice":"M3","seed":1329039,"text":"암산 대회 점수 기록인데 달마다 분리해서 총합을 계산해 줘","family":"partition","target":null}
+{"id":"scope0940","split":"train","voice":"F1","seed":1329040,"text":"이번에 문서 검토 시간 기록 좀 봐 줘 하나씩 넣어서 최댓값을 구해 줘","family":"partition","target":["시간",false,"high","none",0]}
+{"id":"scope0941","split":"negative","voice":"F1","seed":1329041,"text":"이번에 문서 검토 시간 기록 좀 봐 줘 달마다 분리해서 최댓값을 구해 줘","family":"partition","target":null}
+{"id":"scope0942","split":"train","voice":"F2","seed":1329042,"text":"농구공 무게 기록이 여러 개야 이십 킬로부터 포함해서 총합을 계산해 줘","family":"partition","target":["무게",false,"sum","ge",20]}
+{"id":"scope0943","split":"negative","voice":"F2","seed":1329043,"text":"농구공 무게 기록이 여러 개야 달마다 분리해서 총합을 계산해 줘","family":"partition","target":null}
+{"id":"scope0944","split":"dev","voice":"F4","seed":1329044,"text":"가구 구입 금액 기록을 적어 뒀는데 이십 달러부터 포함해서 최댓값을 구해 줘","family":"partition","target":["금액",false,"high","ge",20]}
+{"id":"scope0945","split":"dev","voice":"F4","seed":1329045,"text":"가구 구입 금액 기록을 적어 뒀는데 지역이 같은 것끼리 모아서 최댓값을 구해 줘","family":"partition","target":null}
+{"id":"scope0946","split":"dev","voice":"M4","seed":1329046,"text":"혹시 노래 대회 점수 기록을 볼 때 십 점 아래는 제외하고 평균을 알고 싶어","family":"partition","target":["점수",false,"mean","ge",10]}
+{"id":"scope0947","split":"dev","voice":"M4","seed":1329047,"text":"혹시 노래 대회 점수 기록을 볼 때 지역이 같은 것끼리 모아서 평균을 알고 싶어","family":"partition","target":null}
+{"id":"scope0948","split":"dev","voice":"F4","seed":1329048,"text":"전시 관람 시간 기록을 볼 때 전부 모아 최고 기록은 얼마야","family":"partition","target":["시간",false,"high","none",0]}
+{"id":"scope0949","split":"dev","voice":"F4","seed":1329049,"text":"전시 관람 시간 기록을 볼 때 지역이 같은 것끼리 모아서 최고 기록은 얼마야","family":"partition","target":null}
+{"id":"scope0950","split":"dev","voice":"M4","seed":1329050,"text":"부품 무게 기록을 적어 뒀는데 모두 더해 줘","family":"partition","target":["무게",false,"sum","none",0]}
+{"id":"scope0951","split":"dev","voice":"M4","seed":1329051,"text":"부품 무게 기록을 적어 뒀는데 지역이 같은 것끼리 모아서 모두 더해 줘","family":"partition","target":null}
+{"id":"scope0952","split":"dev","voice":"M4","seed":1329052,"text":"조합비 납부 금액 기록 좀 봐 줘 하나씩 넣어서 합계가 어떻게 돼","family":"partition","target":["금액",false,"sum","none",0]}
+{"id":"scope0953","split":"dev","voice":"M4","seed":1329053,"text":"조합비 납부 금액 기록 좀 봐 줘 지역이 같은 것끼리 모아서 합계가 어떻게 돼","family":"partition","target":null}
+{"id":"scope0954","split":"dev","voice":"F4","seed":1329054,"text":"혹시 다트 점수 기록에 대해 총합을 계산해 줘","family":"partition","target":["점수",false,"sum","none",0]}
+{"id":"scope0955","split":"dev","voice":"F4","seed":1329055,"text":"혹시 다트 점수 기록에 대해 지역이 같은 것끼리 모아서 총합을 계산해 줘","family":"partition","target":null}
+{"id":"scope0956","split":"dev","voice":"M4","seed":1329056,"text":"그럼 기기 충전 시간 기록을 볼 때 하나씩 넣어서 총합을 계산해 줘","family":"partition","target":["시간",false,"sum","none",0]}
+{"id":"scope0957","split":"dev","voice":"M4","seed":1329057,"text":"그럼 기기 충전 시간 기록을 볼 때 지역이 같은 것끼리 모아서 총합을 계산해 줘","family":"partition","target":null}
+{"id":"scope0958","split":"dev","voice":"F4","seed":1329058,"text":"이번에 넘겨받은 자재 무게 기록 좀 봐 줘 전부 모아 전부 합치면 얼마지","family":"partition","target":["무게",false,"sum","none",0]}
+{"id":"scope0959","split":"dev","voice":"F4","seed":1329059,"text":"이번에 넘겨받은 자재 무게 기록 좀 봐 줘 지역이 같은 것끼리 모아서 전부 합치면 얼마지","family":"partition","target":null}

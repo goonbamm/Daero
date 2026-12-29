@@ -45,15 +45,19 @@ def select(path, offset=0, *, count=64, longer=False):
     return sample
 
 
-def run(args, *, profile=None, count=64, longer=False):
+def run(args, *, profile=None, count=64, longer=False, previous_profile=None):
     rows = select(args.input, args.offset, count=count, longer=longer)
     routes = ("staged", "direct")
     models = Comparison(args.zipformer, args.head, routes)
     if profile is not None:
         assert not profile.decode
         models.routes["staged"] = profile
-    if args.previous:
-        models.routes["previous"] = Staged(args.previous)
+    if args.previous or previous_profile is not None:
+        if previous_profile is not None:
+            assert not previous_profile.decode and not args.previous
+        models.routes["previous"] = (
+            previous_profile if previous_profile is not None else Staged(args.previous)
+        )
         routes = ("staged", "previous", "direct")
     result = []
     try:
@@ -88,6 +92,11 @@ def run(args, *, profile=None, count=64, longer=False):
                 "n": len(rows),
                 "sourceSHA256": ARCHIVE_SHA,
                 **({"profile": type(profile).__name__} if profile else {}),
+                **(
+                    {"previousProfile": type(previous_profile).__name__}
+                    if previous_profile is not None
+                    else {}
+                ),
                 **(
                     {"durationSeconds": "(12,14]" if longer else "[2,12]"}
                     if profile

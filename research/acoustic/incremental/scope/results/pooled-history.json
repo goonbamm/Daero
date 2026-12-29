@@ -1,0 +1,142 @@
+{
+  "type": "local",
+  "seed": 20171,
+  "localized": false,
+  "epochs": 16,
+  "selected": 6,
+  "parameters": 29005,
+  "trainingParameters": 30965,
+  "trainingRequests": 5355,
+  "history": [
+    {
+      "epoch": 2,
+      "dev": {
+        "AUROC": 0.557943,
+        "true": 76,
+        "false": 35,
+        "falseAt90": 41
+      },
+      "contrast": {
+        "AUROC": 0.828993,
+        "true": 75,
+        "false": 20,
+        "falseAt90": 32
+      },
+      "cpuSec": 31.82
+    },
+    {
+      "epoch": 4,
+      "dev": {
+        "AUROC": 0.528212,
+        "true": 81,
+        "false": 38,
+        "falseAt90": 43
+      },
+      "contrast": {
+        "AUROC": 0.844076,
+        "true": 87,
+        "false": 29,
+        "falseAt90": 29
+      },
+      "cpuSec": 71.93
+    },
+    {
+      "epoch": 6,
+      "dev": {
+        "AUROC": 0.648438,
+        "true": 85,
+        "false": 31,
+        "falseAt90": 34
+      },
+      "contrast": {
+        "AUROC": 0.896267,
+        "true": 93,
+        "false": 30,
+        "falseAt90": 23
+      },
+      "cpuSec": 96.41
+    },
+    {
+      "epoch": 8,
+      "dev": {
+        "AUROC": 0.644748,
+        "true": 81,
+        "false": 32,
+        "falseAt90": 33
+      },
+      "contrast": {
+        "AUROC": 0.869683,
+        "true": 91,
+        "false": 33,
+        "falseAt90": 27
+      },
+      "cpuSec": 121.56
+    },
+    {
+      "epoch": 10,
+      "dev": {
+        "AUROC": 0.646918,
+        "true": 80,
+        "false": 31,
+        "falseAt90": 36
+      },
+      "contrast": {
+        "AUROC": 0.890951,
+        "true": 93,
+        "false": 28,
+        "falseAt90": 24
+      },
+      "cpuSec": 150.94
+    },
+    {
+      "epoch": 12,
+      "dev": {
+        "AUROC": 0.614366,
+        "true": 78,
+        "false": 33,
+        "falseAt90": 36
+      },
+      "contrast": {
+        "AUROC": 0.885959,
+        "true": 95,
+        "false": 29,
+        "falseAt90": 22
+      },
+      "cpuSec": 179.86
+    },
+    {
+      "epoch": 14,
+      "dev": {
+        "AUROC": 0.643229,
+        "true": 78,
+        "false": 31,
+        "falseAt90": 38
+      },
+      "contrast": {
+        "AUROC": 0.894206,
+        "true": 95,
+        "false": 27,
+        "falseAt90": 19
+      },
+      "cpuSec": 214.67
+    },
+    {
+      "epoch": 16,
+      "dev": {
+        "AUROC": 0.651693,
+        "true": 76,
+        "false": 32,
+        "falseAt90": 36
+      },
+      "contrast": {
+        "AUROC": 0.882161,
+        "true": 94,
+        "false": 28,
+        "falseAt90": 18
+      },
+      "cpuSec": 248.97
+    }
+  ],
+  "audio": "dcf7f7bb030a8ab7a603c247da84330b5ed217ff4bc46d0604ea9d8dcf10d67a",
+  "sha256": "99755f17fc30fe78c041b0fc7276c6ecc54ab0e6743d04896406d52a95e272c3"
+}

@@ -1,0 +1,109 @@
+{
+  "type": "pairs",
+  "classes": [
+    "batch",
+    "change",
+    "dispersion",
+    "effect",
+    "interval",
+    "multiple",
+    "nested",
+    "partition",
+    "range",
+    "ranking",
+    "trim",
+    "window"
+  ],
+  "seed": 17531,
+  "width": 40,
+  "train": 3984,
+  "positivesFromBase": 3216,
+  "pairs": 384,
+  "parameters": 30445,
+  "rank": 0.5,
+  "epochs": 32,
+  "history": [
+    {
+      "epoch": 4,
+      "AUROC": 0.864909,
+      "true": 95,
+      "false": 46,
+      "falseAt90": 29,
+      "ordered": 88,
+      "both": 50,
+      "cpuSec": 8.08
+    },
+    {
+      "epoch": 8,
+      "AUROC": 0.822374,
+      "true": 96,
+      "false": 62,
+      "falseAt90": 32,
+      "ordered": 80,
+      "both": 34,
+      "cpuSec": 14.07
+    },
+    {
+      "epoch": 12,
+      "AUROC": 0.818359,
+      "true": 96,
+      "false": 74,
+      "falseAt90": 33,
+      "ordered": 82,
+      "both": 22,
+      "cpuSec": 19.07
+    },
+    {
+      "epoch": 16,
+      "AUROC": 0.804796,
+      "true": 96,
+      "false": 68,
+      "falseAt90": 34,
+      "ordered": 81,
+      "both": 28,
+      "cpuSec": 24.83
+    },
+    {
+      "epoch": 20,
+      "AUROC": 0.824653,
+      "true": 96,
+      "false": 75,
+      "falseAt90": 32,
+      "ordered": 82,
+      "both": 21,
+      "cpuSec": 31.11
+    },
+    {
+      "epoch": 24,
+      "AUROC": 0.821506,
+      "true": 96,
+      "false": 74,
+      "falseAt90": 38,
+      "ordered": 85,
+      "both": 22,
+      "cpuSec": 37.1
+    },
+    {
+      "epoch": 28,
+      "AUROC": 0.81543,
+      "true": 96,
+      "false": 73,
+      "falseAt90": 37,
+      "ordered": 84,
+      "both": 23,
+      "cpuSec": 42.08
+    },
+    {
+      "epoch": 32,
+      "AUROC": 0.82053,
+      "true": 96,
+      "false": 74,
+      "falseAt90": 37,
+      "ordered": 82,
+      "both": 22,
+      "cpuSec": 47.26
+    }
+  ],
+  "pcm": "3ac2254b4e90955fc262df723fd353dbde1ac2fcb8de68bc3bf190c9b3dc8801",
+  "sha256": "794875cdf2a6bd490e31cb48caa3fd8c663058661e7cb85f39b9b1062c092214"
+}

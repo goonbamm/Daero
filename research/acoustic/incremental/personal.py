@@ -46,6 +46,10 @@ def run(args):
         from agreement.consensus import Consensus
 
         models.routes["staged"] = Consensus()
+    if args.scope:
+        from scope.scope_model import Scope
+
+        models.routes["staged"] = Scope()
     with subprocess.Popen(
         ["node", HERE / "private.mjs"],
         stdin=subprocess.PIPE,
@@ -88,4 +92,5 @@ if __name__ == "__main__":
     options = p.add_mutually_exclusive_group()
     options.add_argument("--head", type=Path, default=HERE / "model")
     options.add_argument("--agreement", action="store_true")
+    options.add_argument("--scope", action="store_true")
     run(p.parse_args())

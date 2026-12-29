@@ -1,0 +1,48 @@
+{
+  "transitions": {
+    "mismatch": false,
+    "midIME": false,
+    "pass": true,
+    "values": [
+      "청",
+      "32"
+    ]
+  },
+  "results": [
+    {
+      "input": "example",
+      "frames": 38,
+      "teamMs": 800,
+      "fieldMs": 1760,
+      "planMs": 2720,
+      "firstDraft": true,
+      "enteredBeforeStopMs": 1149,
+      "computedBeforeStopMs": 88,
+      "stopToFinalMs": 110,
+      "retained": true,
+      "behavior": {
+        "pass": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "input": "mic",
+      "frames": 44,
+      "teamMs": 800,
+      "fieldMs": 1760,
+      "planMs": 2720,
+      "firstDraft": true,
+      "enteredBeforeStopMs": 1620,
+      "computedBeforeStopMs": 594,
+      "stopToFinalMs": 40,
+      "retained": true,
+      "behavior": {
+        "pass": true,
+        "reason": "ok"
+      }
+    }
+  ],
+  "noiseSuppression": false,
+  "smallViewport": true,
+  "cancel": true
+}

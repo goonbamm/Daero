@@ -1,0 +1,86 @@
+{
+  "sharedTraining": {
+    "n": 4976,
+    "supported": 3216,
+    "outside": 1760,
+    "meanChars": [
+      25.192,
+      20.07
+    ],
+    "uniquePlans": 96,
+    "untrainedPlans": 0,
+    "voices": {
+      "F1": 810,
+      "F2": 810,
+      "F3": 832,
+      "M1": 838,
+      "M2": 832,
+      "M3": 854
+    }
+  },
+  "additionalTraining": {
+    "n": 768,
+    "supported": 384,
+    "outside": 384,
+    "meanChars": [
+      28.117,
+      29.43
+    ],
+    "uniquePlans": 75,
+    "untrainedPlans": 0,
+    "voices": {
+      "F1": 128,
+      "F2": 128,
+      "F3": 128,
+      "M1": 128,
+      "M2": 128,
+      "M3": 128
+    }
+  },
+  "detectorTrainingCount": 5355,
+  "originalDev": {
+    "n": 144,
+    "supported": 96,
+    "outside": 48,
+    "meanChars": [
+      20.865,
+      17.688
+    ],
+    "uniquePlans": 96,
+    "untrainedPlans": 0,
+    "voices": {
+      "F4": 72,
+      "M4": 72
+    }
+  },
+  "pairDev": {
+    "n": 192,
+    "supported": 96,
+    "outside": 96,
+    "meanChars": [
+      27.927,
+      34.354
+    ],
+    "uniquePlans": 42,
+    "untrainedPlans": 0,
+    "voices": {
+      "F4": 96,
+      "M4": 96
+    }
+  },
+  "previousSyntheticHoldoutsUsedForCalibration": 360,
+  "previousReadControlsUsedForCalibration": 128,
+  "uniqueHistoricalTexts": 9005,
+  "priorPCM": 8888,
+  "settings": {
+    "sha256": "b48b49ec679160cabd717956aba0c2ad7c45e4fffc39a0a957376dfdb90e72f2",
+    "parameters": 29005,
+    "shared": 267312,
+    "total": 296317,
+    "rejectAbove": 4.0,
+    "relaxAtMost": 0.0,
+    "normalFloor": 0.6,
+    "relaxedFinal": 0.4,
+    "mix": 0.5
+  }
+}

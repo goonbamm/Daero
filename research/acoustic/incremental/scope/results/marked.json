@@ -1,0 +1,846 @@
+{
+  "checkpoint": "b48b49ec679160cabd717956aba0c2ad7c45e4fffc39a0a957376dfdb90e72f2",
+  "commonPrefixMaxDiff": 3.0994415283203125e-06,
+  "trials": [
+    {
+      "rule": {
+        "floor": 0.6,
+        "vetoAbove": null
+      },
+      "dev": {
+        "final": 80,
+        "early40": 68,
+        "clean40": 67,
+        "wrong": 2,
+        "false": 4,
+        "outsideDraft": 5
+      },
+      "shift": {
+        "final": 79,
+        "early40": 66,
+        "clean40": 65,
+        "wrong": 5,
+        "false": 4,
+        "outsideDraft": 4
+      },
+      "pairs": {
+        "final": 79,
+        "early40": 76,
+        "clean40": 76,
+        "wrong": 2,
+        "false": 58,
+        "outsideDraft": 76
+      },
+      "second": {
+        "final": 95,
+        "early40": 91,
+        "clean40": 79,
+        "wrong": 17,
+        "false": 2,
+        "outsideDraft": 4
+      },
+      "read2": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 3,
+        "outsideDraft": 3
+      },
+      "third": {
+        "final": 98,
+        "early40": 94,
+        "clean40": 85,
+        "wrong": 12,
+        "false": 7,
+        "outsideDraft": 7
+      },
+      "read3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 1
+      },
+      "long3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 2
+      }
+    },
+    {
+      "rule": {
+        "floor": 0.6,
+        "vetoAbove": 4.0
+      },
+      "dev": {
+        "final": 77,
+        "early40": 65,
+        "clean40": 64,
+        "wrong": 2,
+        "false": 4,
+        "outsideDraft": 5
+      },
+      "shift": {
+        "final": 76,
+        "early40": 63,
+        "clean40": 62,
+        "wrong": 4,
+        "false": 3,
+        "outsideDraft": 3
+      },
+      "pairs": {
+        "final": 79,
+        "early40": 76,
+        "clean40": 76,
+        "wrong": 2,
+        "false": 38,
+        "outsideDraft": 73
+      },
+      "second": {
+        "final": 93,
+        "early40": 89,
+        "clean40": 77,
+        "wrong": 17,
+        "false": 1,
+        "outsideDraft": 4
+      },
+      "read2": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 3,
+        "outsideDraft": 3
+      },
+      "third": {
+        "final": 95,
+        "early40": 91,
+        "clean40": 83,
+        "wrong": 11,
+        "false": 5,
+        "outsideDraft": 6
+      },
+      "read3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 1
+      },
+      "long3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 2
+      }
+    },
+    {
+      "rule": {
+        "floor": 0.6,
+        "vetoAbove": 2.0
+      },
+      "dev": {
+        "final": 74,
+        "early40": 63,
+        "clean40": 62,
+        "wrong": 2,
+        "false": 3,
+        "outsideDraft": 4
+      },
+      "shift": {
+        "final": 75,
+        "early40": 62,
+        "clean40": 61,
+        "wrong": 4,
+        "false": 2,
+        "outsideDraft": 2
+      },
+      "pairs": {
+        "final": 79,
+        "early40": 76,
+        "clean40": 76,
+        "wrong": 2,
+        "false": 34,
+        "outsideDraft": 64
+      },
+      "second": {
+        "final": 85,
+        "early40": 81,
+        "clean40": 69,
+        "wrong": 17,
+        "false": 1,
+        "outsideDraft": 4
+      },
+      "read2": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 3,
+        "outsideDraft": 3
+      },
+      "third": {
+        "final": 86,
+        "early40": 82,
+        "clean40": 74,
+        "wrong": 11,
+        "false": 3,
+        "outsideDraft": 6
+      },
+      "read3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 1
+      },
+      "long3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 2
+      }
+    },
+    {
+      "rule": {
+        "floor": 0.6,
+        "vetoAbove": 0.0
+      },
+      "dev": {
+        "final": 70,
+        "early40": 59,
+        "clean40": 58,
+        "wrong": 2,
+        "false": 3,
+        "outsideDraft": 4
+      },
+      "shift": {
+        "final": 71,
+        "early40": 58,
+        "clean40": 57,
+        "wrong": 4,
+        "false": 2,
+        "outsideDraft": 2
+      },
+      "pairs": {
+        "final": 79,
+        "early40": 76,
+        "clean40": 76,
+        "wrong": 2,
+        "false": 26,
+        "outsideDraft": 57
+      },
+      "second": {
+        "final": 77,
+        "early40": 73,
+        "clean40": 61,
+        "wrong": 16,
+        "false": 1,
+        "outsideDraft": 3
+      },
+      "read2": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 3,
+        "outsideDraft": 3
+      },
+      "third": {
+        "final": 79,
+        "early40": 75,
+        "clean40": 67,
+        "wrong": 10,
+        "false": 2,
+        "outsideDraft": 6
+      },
+      "read3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 0
+      },
+      "long3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 2
+      }
+    },
+    {
+      "rule": {
+        "floor": 0.5,
+        "vetoAbove": null
+      },
+      "dev": {
+        "final": 80,
+        "early40": 69,
+        "clean40": 67,
+        "wrong": 3,
+        "false": 4,
+        "outsideDraft": 5
+      },
+      "shift": {
+        "final": 79,
+        "early40": 66,
+        "clean40": 64,
+        "wrong": 6,
+        "false": 4,
+        "outsideDraft": 4
+      },
+      "pairs": {
+        "final": 79,
+        "early40": 76,
+        "clean40": 76,
+        "wrong": 2,
+        "false": 61,
+        "outsideDraft": 76
+      },
+      "second": {
+        "final": 99,
+        "early40": 94,
+        "clean40": 81,
+        "wrong": 19,
+        "false": 6,
+        "outsideDraft": 8
+      },
+      "read2": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 3,
+        "outsideDraft": 3
+      },
+      "third": {
+        "final": 99,
+        "early40": 95,
+        "clean40": 83,
+        "wrong": 15,
+        "false": 7,
+        "outsideDraft": 7
+      },
+      "read3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 1,
+        "outsideDraft": 1
+      },
+      "long3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 2
+      }
+    },
+    {
+      "rule": {
+        "floor": 0.5,
+        "vetoAbove": 4.0
+      },
+      "dev": {
+        "final": 77,
+        "early40": 66,
+        "clean40": 65,
+        "wrong": 2,
+        "false": 4,
+        "outsideDraft": 5
+      },
+      "shift": {
+        "final": 76,
+        "early40": 63,
+        "clean40": 61,
+        "wrong": 5,
+        "false": 3,
+        "outsideDraft": 3
+      },
+      "pairs": {
+        "final": 79,
+        "early40": 76,
+        "clean40": 76,
+        "wrong": 2,
+        "false": 40,
+        "outsideDraft": 73
+      },
+      "second": {
+        "final": 97,
+        "early40": 92,
+        "clean40": 79,
+        "wrong": 19,
+        "false": 5,
+        "outsideDraft": 8
+      },
+      "read2": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 3,
+        "outsideDraft": 3
+      },
+      "third": {
+        "final": 96,
+        "early40": 92,
+        "clean40": 81,
+        "wrong": 14,
+        "false": 5,
+        "outsideDraft": 6
+      },
+      "read3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 1,
+        "outsideDraft": 1
+      },
+      "long3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 2
+      }
+    },
+    {
+      "rule": {
+        "floor": 0.5,
+        "vetoAbove": 2.0
+      },
+      "dev": {
+        "final": 74,
+        "early40": 64,
+        "clean40": 63,
+        "wrong": 2,
+        "false": 3,
+        "outsideDraft": 4
+      },
+      "shift": {
+        "final": 75,
+        "early40": 62,
+        "clean40": 60,
+        "wrong": 5,
+        "false": 2,
+        "outsideDraft": 2
+      },
+      "pairs": {
+        "final": 79,
+        "early40": 76,
+        "clean40": 76,
+        "wrong": 2,
+        "false": 35,
+        "outsideDraft": 64
+      },
+      "second": {
+        "final": 89,
+        "early40": 84,
+        "clean40": 71,
+        "wrong": 19,
+        "false": 5,
+        "outsideDraft": 8
+      },
+      "read2": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 3,
+        "outsideDraft": 3
+      },
+      "third": {
+        "final": 87,
+        "early40": 83,
+        "clean40": 72,
+        "wrong": 14,
+        "false": 3,
+        "outsideDraft": 6
+      },
+      "read3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 1,
+        "outsideDraft": 1
+      },
+      "long3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 2
+      }
+    },
+    {
+      "rule": {
+        "floor": 0.5,
+        "vetoAbove": 0.0
+      },
+      "dev": {
+        "final": 70,
+        "early40": 60,
+        "clean40": 59,
+        "wrong": 2,
+        "false": 3,
+        "outsideDraft": 4
+      },
+      "shift": {
+        "final": 71,
+        "early40": 58,
+        "clean40": 56,
+        "wrong": 5,
+        "false": 2,
+        "outsideDraft": 2
+      },
+      "pairs": {
+        "final": 79,
+        "early40": 76,
+        "clean40": 76,
+        "wrong": 2,
+        "false": 27,
+        "outsideDraft": 57
+      },
+      "second": {
+        "final": 81,
+        "early40": 76,
+        "clean40": 63,
+        "wrong": 18,
+        "false": 3,
+        "outsideDraft": 5
+      },
+      "read2": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 3,
+        "outsideDraft": 3
+      },
+      "third": {
+        "final": 80,
+        "early40": 76,
+        "clean40": 65,
+        "wrong": 13,
+        "false": 2,
+        "outsideDraft": 6
+      },
+      "read3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 0
+      },
+      "long3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 2
+      }
+    },
+    {
+      "rule": {
+        "floor": 0.4,
+        "vetoAbove": null
+      },
+      "dev": {
+        "final": 81,
+        "early40": 72,
+        "clean40": 70,
+        "wrong": 3,
+        "false": 4,
+        "outsideDraft": 5
+      },
+      "shift": {
+        "final": 80,
+        "early40": 67,
+        "clean40": 65,
+        "wrong": 7,
+        "false": 4,
+        "outsideDraft": 4
+      },
+      "pairs": {
+        "final": 80,
+        "early40": 76,
+        "clean40": 75,
+        "wrong": 4,
+        "false": 64,
+        "outsideDraft": 78
+      },
+      "second": {
+        "final": 100,
+        "early40": 97,
+        "clean40": 84,
+        "wrong": 20,
+        "false": 6,
+        "outsideDraft": 9
+      },
+      "read2": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 3,
+        "outsideDraft": 8
+      },
+      "third": {
+        "final": 102,
+        "early40": 96,
+        "clean40": 84,
+        "wrong": 15,
+        "false": 8,
+        "outsideDraft": 8
+      },
+      "read3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 1,
+        "outsideDraft": 7
+      },
+      "long3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 2
+      }
+    },
+    {
+      "rule": {
+        "floor": 0.4,
+        "vetoAbove": 4.0
+      },
+      "dev": {
+        "final": 78,
+        "early40": 69,
+        "clean40": 68,
+        "wrong": 2,
+        "false": 4,
+        "outsideDraft": 5
+      },
+      "shift": {
+        "final": 77,
+        "early40": 64,
+        "clean40": 62,
+        "wrong": 6,
+        "false": 3,
+        "outsideDraft": 3
+      },
+      "pairs": {
+        "final": 80,
+        "early40": 76,
+        "clean40": 75,
+        "wrong": 4,
+        "false": 43,
+        "outsideDraft": 75
+      },
+      "second": {
+        "final": 98,
+        "early40": 95,
+        "clean40": 82,
+        "wrong": 20,
+        "false": 5,
+        "outsideDraft": 9
+      },
+      "read2": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 3,
+        "outsideDraft": 8
+      },
+      "third": {
+        "final": 99,
+        "early40": 93,
+        "clean40": 82,
+        "wrong": 14,
+        "false": 6,
+        "outsideDraft": 7
+      },
+      "read3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 1,
+        "outsideDraft": 7
+      },
+      "long3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 2
+      }
+    },
+    {
+      "rule": {
+        "floor": 0.4,
+        "vetoAbove": 2.0
+      },
+      "dev": {
+        "final": 75,
+        "early40": 67,
+        "clean40": 66,
+        "wrong": 2,
+        "false": 3,
+        "outsideDraft": 4
+      },
+      "shift": {
+        "final": 75,
+        "early40": 62,
+        "clean40": 60,
+        "wrong": 6,
+        "false": 2,
+        "outsideDraft": 2
+      },
+      "pairs": {
+        "final": 80,
+        "early40": 76,
+        "clean40": 75,
+        "wrong": 4,
+        "false": 37,
+        "outsideDraft": 66
+      },
+      "second": {
+        "final": 90,
+        "early40": 87,
+        "clean40": 74,
+        "wrong": 20,
+        "false": 5,
+        "outsideDraft": 9
+      },
+      "read2": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 3,
+        "outsideDraft": 8
+      },
+      "third": {
+        "final": 90,
+        "early40": 84,
+        "clean40": 73,
+        "wrong": 14,
+        "false": 4,
+        "outsideDraft": 7
+      },
+      "read3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 1,
+        "outsideDraft": 7
+      },
+      "long3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 2
+      }
+    },
+    {
+      "rule": {
+        "floor": 0.4,
+        "vetoAbove": 0.0
+      },
+      "dev": {
+        "final": 71,
+        "early40": 63,
+        "clean40": 62,
+        "wrong": 2,
+        "false": 3,
+        "outsideDraft": 4
+      },
+      "shift": {
+        "final": 71,
+        "early40": 58,
+        "clean40": 56,
+        "wrong": 6,
+        "false": 2,
+        "outsideDraft": 2
+      },
+      "pairs": {
+        "final": 80,
+        "early40": 76,
+        "clean40": 75,
+        "wrong": 4,
+        "false": 29,
+        "outsideDraft": 59
+      },
+      "second": {
+        "final": 81,
+        "early40": 78,
+        "clean40": 65,
+        "wrong": 19,
+        "false": 3,
+        "outsideDraft": 6
+      },
+      "read2": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 3,
+        "outsideDraft": 8
+      },
+      "third": {
+        "final": 83,
+        "early40": 77,
+        "clean40": 66,
+        "wrong": 13,
+        "false": 2,
+        "outsideDraft": 6
+      },
+      "read3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 6
+      },
+      "long3": {
+        "final": 0,
+        "early40": 0,
+        "clean40": 0,
+        "wrong": 0,
+        "false": 0,
+        "outsideDraft": 2
+      }
+    }
+  ]
+}

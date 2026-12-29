@@ -1,0 +1,109 @@
+{
+  "type": "pairs",
+  "classes": [
+    "batch",
+    "change",
+    "dispersion",
+    "effect",
+    "interval",
+    "multiple",
+    "nested",
+    "partition",
+    "range",
+    "ranking",
+    "trim",
+    "window"
+  ],
+  "seed": 17531,
+  "width": 40,
+  "train": 3984,
+  "positivesFromBase": 3216,
+  "pairs": 384,
+  "parameters": 30445,
+  "rank": 0.0,
+  "epochs": 32,
+  "history": [
+    {
+      "epoch": 4,
+      "AUROC": 0.874566,
+      "true": 95,
+      "false": 47,
+      "falseAt90": 36,
+      "ordered": 85,
+      "both": 48,
+      "cpuSec": 6.19
+    },
+    {
+      "epoch": 8,
+      "AUROC": 0.859592,
+      "true": 96,
+      "false": 45,
+      "falseAt90": 29,
+      "ordered": 84,
+      "both": 51,
+      "cpuSec": 10.74
+    },
+    {
+      "epoch": 12,
+      "AUROC": 0.847114,
+      "true": 96,
+      "false": 55,
+      "falseAt90": 27,
+      "ordered": 83,
+      "both": 41,
+      "cpuSec": 15.6
+    },
+    {
+      "epoch": 16,
+      "AUROC": 0.851128,
+      "true": 96,
+      "false": 55,
+      "falseAt90": 24,
+      "ordered": 83,
+      "both": 41,
+      "cpuSec": 21.03
+    },
+    {
+      "epoch": 20,
+      "AUROC": 0.857205,
+      "true": 96,
+      "false": 53,
+      "falseAt90": 24,
+      "ordered": 84,
+      "both": 43,
+      "cpuSec": 27.68
+    },
+    {
+      "epoch": 24,
+      "AUROC": 0.859049,
+      "true": 96,
+      "false": 74,
+      "falseAt90": 25,
+      "ordered": 86,
+      "both": 22,
+      "cpuSec": 34.35
+    },
+    {
+      "epoch": 28,
+      "AUROC": 0.856228,
+      "true": 96,
+      "false": 70,
+      "falseAt90": 25,
+      "ordered": 85,
+      "both": 26,
+      "cpuSec": 39.8
+    },
+    {
+      "epoch": 32,
+      "AUROC": 0.852648,
+      "true": 96,
+      "false": 74,
+      "falseAt90": 25,
+      "ordered": 85,
+      "both": 22,
+      "cpuSec": 45.55
+    }
+  ],
+  "pcm": "3ac2254b4e90955fc262df723fd353dbde1ac2fcb8de68bc3bf190c9b3dc8801",
+  "sha256": "4be38320463572258ee1d07f5fd1038700969e52d430c8957a2ae6e7fe5ff998"
+}

@@ -1,0 +1,143 @@
+{
+  "type": "guard",
+  "train": 4976,
+  "seed": 6583,
+  "aux": 2.5,
+  "context": true,
+  "parameters": 31869,
+  "width": 40,
+  "epochs": 16,
+  "selected": 16,
+  "history": [
+    {
+      "epoch": 1,
+      "AUROC": 0.748698,
+      "true": 96,
+      "false": 48,
+      "falseAt90": 27,
+      "cpuSec": 9.79
+    },
+    {
+      "epoch": 2,
+      "AUROC": 0.756944,
+      "true": 56,
+      "false": 14,
+      "falseAt90": 24,
+      "cpuSec": 16.62
+    },
+    {
+      "epoch": 3,
+      "AUROC": 0.746094,
+      "true": 55,
+      "false": 12,
+      "falseAt90": 28,
+      "cpuSec": 22.56
+    },
+    {
+      "epoch": 4,
+      "AUROC": 0.751519,
+      "true": 75,
+      "false": 23,
+      "falseAt90": 30,
+      "cpuSec": 28.83
+    },
+    {
+      "epoch": 5,
+      "AUROC": 0.75651,
+      "true": 71,
+      "false": 18,
+      "falseAt90": 27,
+      "cpuSec": 34.25
+    },
+    {
+      "epoch": 6,
+      "AUROC": 0.755425,
+      "true": 58,
+      "false": 12,
+      "falseAt90": 29,
+      "cpuSec": 39.87
+    },
+    {
+      "epoch": 7,
+      "AUROC": 0.774957,
+      "true": 74,
+      "false": 19,
+      "falseAt90": 28,
+      "cpuSec": 46.97
+    },
+    {
+      "epoch": 8,
+      "AUROC": 0.766493,
+      "true": 73,
+      "false": 20,
+      "falseAt90": 29,
+      "cpuSec": 53.81
+    },
+    {
+      "epoch": 9,
+      "AUROC": 0.755208,
+      "true": 70,
+      "false": 15,
+      "falseAt90": 32,
+      "cpuSec": 59.96
+    },
+    {
+      "epoch": 10,
+      "AUROC": 0.739149,
+      "true": 59,
+      "false": 11,
+      "falseAt90": 33,
+      "cpuSec": 70.65
+    },
+    {
+      "epoch": 11,
+      "AUROC": 0.769097,
+      "true": 75,
+      "false": 18,
+      "falseAt90": 31,
+      "cpuSec": 76.54
+    },
+    {
+      "epoch": 12,
+      "AUROC": 0.766493,
+      "true": 73,
+      "false": 18,
+      "falseAt90": 29,
+      "cpuSec": 83.07
+    },
+    {
+      "epoch": 13,
+      "AUROC": 0.770399,
+      "true": 70,
+      "false": 19,
+      "falseAt90": 30,
+      "cpuSec": 88.89
+    },
+    {
+      "epoch": 14,
+      "AUROC": 0.779731,
+      "true": 68,
+      "false": 11,
+      "falseAt90": 32,
+      "cpuSec": 94.47
+    },
+    {
+      "epoch": 15,
+      "AUROC": 0.78125,
+      "true": 69,
+      "false": 13,
+      "falseAt90": 29,
+      "cpuSec": 100.94
+    },
+    {
+      "epoch": 16,
+      "AUROC": 0.784722,
+      "true": 78,
+      "false": 19,
+      "falseAt90": 29,
+      "cpuSec": 107.42
+    }
+  ],
+  "audio": "2eab1676475ea256956ead5de07767222e0275d6007529189868dcc751cabd14",
+  "sha256": "4cd1ba3b5dbef1150b5c8c12842a2a464b0a4a742884078d361a7bde0cd3ebd8"
+}

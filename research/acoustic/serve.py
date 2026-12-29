@@ -79,8 +79,10 @@ async def local(request, handler):
     return await handler(request)
 
 
-def create_app(model_dir, example=None, *, idle=10, head=None, agreement=False):
-    if head and agreement:
+def create_app(
+    model_dir, example=None, *, idle=10, head=None, agreement=False, scope=False
+):
+    if sum(map(bool, (head, agreement, scope))) > 1:
         raise ValueError("Select one staged model")
     app = web.Application(middlewares=[local], client_max_size=4096)
     paths = files(example)
@@ -90,7 +92,11 @@ def create_app(model_dir, example=None, *, idle=10, head=None, agreement=False):
         nonlocal engine, run, staged
         with ThreadPoolExecutor(max_workers=1) as worker:
             run = partial(asyncio.get_running_loop().run_in_executor, worker)
-            if agreement:
+            if scope:
+                from scope.scope_model import Scope
+
+                staged = await run(Scope)
+            elif agreement:
                 from agreement.consensus import Consensus
 
                 staged = await run(Consensus)
@@ -202,10 +208,19 @@ if __name__ == "__main__":
     profiles.add_argument(
         "--agreement", action="store_true", help="Use the two-head agreement profile"
     )
+    profiles.add_argument(
+        "--scope",
+        action="store_true",
+        help="Check extra acoustic constraints before executing",
+    )
     args = parser.parse_args()
     web.run_app(
         create_app(
-            args.model_dir, args.example, head=args.head, agreement=args.agreement
+            args.model_dir,
+            args.example,
+            head=args.head,
+            agreement=args.agreement,
+            scope=args.scope,
         ),
         host=HOST,
         port=args.port,
