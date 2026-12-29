@@ -1,0 +1,1813 @@
+{
+  "goal": {
+    "accuracy": true,
+    "early": true,
+    "wrong": false,
+    "outside": false,
+    "p95": false,
+    "rtf": true
+  },
+  "categories": {
+    "positive": {
+      "staged": {
+        "n": 120,
+        "pass": 99,
+        "app": 111,
+        "other": 0,
+        "work": [
+          563.228,
+          806.949
+        ],
+        "early": 95,
+        "by250": 99,
+        "clean": 80,
+        "wrong": 25,
+        "partialUI": 116,
+        "partialInput": 84,
+        "wrongCue": 2,
+        "anyWrong": 25,
+        "stopMs": [
+          62.152,
+          108.874
+        ],
+        "endMs": [
+          100.818,
+          152.046
+        ],
+        "maxLag": [
+          41.836,
+          96.219
+        ],
+        "leadMedian": 888.871,
+        "inputMedian": 2745.16,
+        "rtf": 0.112083,
+        "mean": {
+          "encoder": 561.332,
+          "decode": 0,
+          "head": 15.278,
+          "planner": 1.914,
+          "work": 581.788
+        }
+      },
+      "previous": {
+        "n": 120,
+        "pass": 22,
+        "app": 29,
+        "other": 0,
+        "work": [
+          581.143,
+          796.328
+        ],
+        "early": 19,
+        "by250": 22,
+        "clean": 18,
+        "wrong": 7,
+        "partialUI": 118,
+        "partialInput": 92,
+        "wrongCue": 5,
+        "anyWrong": 12,
+        "stopMs": [
+          61.437,
+          100.212
+        ],
+        "endMs": [
+          97.507,
+          155.02
+        ],
+        "maxLag": [
+          41.835,
+          100.953
+        ],
+        "leadMedian": 817.21,
+        "inputMedian": 2495.435,
+        "rtf": 0.113698,
+        "mean": {
+          "encoder": 572.432,
+          "decode": 0,
+          "head": 13.687,
+          "planner": 0.46,
+          "work": 590.169
+        }
+      },
+      "direct": {
+        "n": 120,
+        "pass": 51,
+        "app": 99,
+        "other": 0,
+        "work": [
+          568.319,
+          842.148
+        ],
+        "early": 47,
+        "by250": 51,
+        "clean": 19,
+        "wrong": 69,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 69,
+        "stopMs": [
+          63.602,
+          102.442
+        ],
+        "endMs": [
+          101.777,
+          146.314
+        ],
+        "maxLag": [
+          42.951,
+          81.518
+        ],
+        "leadMedian": 1141.554,
+        "inputMedian": null,
+        "rtf": 0.112735,
+        "mean": {
+          "encoder": 572.723,
+          "decode": 0,
+          "head": 6.502,
+          "planner": 2.704,
+          "work": 585.172
+        }
+      },
+      "text": {
+        "n": 120,
+        "pass": 39,
+        "app": 102,
+        "other": 4,
+        "work": [
+          639.416,
+          872.234
+        ],
+        "early": 28,
+        "by250": 39,
+        "clean": 11,
+        "wrong": 76,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 76,
+        "stopMs": [
+          67.531,
+          94.764
+        ],
+        "endMs": [
+          102.78,
+          148.486
+        ],
+        "maxLag": [
+          46.287,
+          111.277
+        ],
+        "leadMedian": 671.159,
+        "inputMedian": null,
+        "rtf": 0.123176,
+        "mean": {
+          "encoder": 571.575,
+          "decode": 28.837,
+          "head": 0,
+          "planner": 33.042,
+          "work": 639.365
+        }
+      },
+      "lexical": {
+        "n": 120,
+        "pass": 62,
+        "app": 92,
+        "other": 0,
+        "work": [
+          609.115,
+          866.026
+        ],
+        "early": 48,
+        "by250": 62,
+        "clean": 37,
+        "wrong": 39,
+        "partialUI": 103,
+        "partialInput": 79,
+        "wrongCue": 6,
+        "anyWrong": 39,
+        "stopMs": [
+          66.349,
+          93.912
+        ],
+        "endMs": [
+          103.333,
+          150.236
+        ],
+        "maxLag": [
+          45.153,
+          98.91
+        ],
+        "leadMedian": 872.888,
+        "inputMedian": 2749.038,
+        "rtf": 0.119374,
+        "mean": {
+          "encoder": 577.327,
+          "decode": 29.564,
+          "head": 6.426,
+          "planner": 2.251,
+          "work": 619.633
+        }
+      },
+      "joint": {
+        "n": 120,
+        "pass": 99,
+        "app": 111,
+        "other": 0,
+        "work": [
+          593.256,
+          852.169
+        ],
+        "early": 94,
+        "by250": 98,
+        "clean": 78,
+        "wrong": 26,
+        "partialUI": 115,
+        "partialInput": 83,
+        "wrongCue": 2,
+        "anyWrong": 26,
+        "stopMs": [
+          66.251,
+          98.536
+        ],
+        "endMs": [
+          107.082,
+          159.751
+        ],
+        "maxLag": [
+          42.984,
+          88.62
+        ],
+        "leadMedian": 967.988,
+        "inputMedian": 2747.131,
+        "rtf": 0.119093,
+        "mean": {
+          "encoder": 565.145,
+          "decode": 28.549,
+          "head": 18.064,
+          "planner": 2.024,
+          "work": 618.173
+        }
+      },
+      "clean-text": {
+        "n": 120,
+        "pass": 47,
+        "app": 114,
+        "other": 0,
+        "work": [
+          1.712,
+          8.183
+        ]
+      }
+    },
+    "novel": {
+      "staged": {
+        "n": 24,
+        "pass": 16,
+        "app": 22,
+        "other": 0,
+        "work": [
+          617.888,
+          840.744
+        ],
+        "early": 15,
+        "by250": 16,
+        "clean": 13,
+        "wrong": 6,
+        "partialUI": 24,
+        "partialInput": 19,
+        "wrongCue": 1,
+        "anyWrong": 6,
+        "stopMs": [
+          62.21,
+          123.915
+        ],
+        "endMs": [
+          100.345,
+          157.253
+        ],
+        "maxLag": [
+          39.536,
+          60.013
+        ],
+        "leadMedian": 1031.816,
+        "inputMedian": 2749.769,
+        "rtf": 0.109505,
+        "mean": {
+          "encoder": 602.271,
+          "decode": 0,
+          "head": 16.349,
+          "planner": 1.815,
+          "work": 623.953
+        }
+      },
+      "previous": {
+        "n": 24,
+        "pass": 5,
+        "app": 7,
+        "other": 0,
+        "work": [
+          626.804,
+          889.998
+        ],
+        "early": 5,
+        "by250": 5,
+        "clean": 5,
+        "wrong": 1,
+        "partialUI": 24,
+        "partialInput": 21,
+        "wrongCue": 0,
+        "anyWrong": 1,
+        "stopMs": [
+          62.481,
+          116.329
+        ],
+        "endMs": [
+          102.632,
+          171.891
+        ],
+        "maxLag": [
+          44.168,
+          75.933
+        ],
+        "leadMedian": 951.017,
+        "inputMedian": 3389.173,
+        "rtf": 0.115043,
+        "mean": {
+          "encoder": 635.058,
+          "decode": 0,
+          "head": 16.01,
+          "planner": 0.493,
+          "work": 655.508
+        }
+      },
+      "direct": {
+        "n": 24,
+        "pass": 7,
+        "app": 19,
+        "other": 0,
+        "work": [
+          637.304,
+          884.223
+        ],
+        "early": 6,
+        "by250": 7,
+        "clean": 0,
+        "wrong": 16,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 16,
+        "stopMs": [
+          65.531,
+          103.629
+        ],
+        "endMs": [
+          109.122,
+          156.505
+        ],
+        "maxLag": [
+          43.673,
+          73.632
+        ],
+        "leadMedian": 1027.099,
+        "inputMedian": null,
+        "rtf": 0.116455,
+        "mean": {
+          "encoder": 648.07,
+          "decode": 0,
+          "head": 7.936,
+          "planner": 4.062,
+          "work": 663.556
+        }
+      },
+      "text": {
+        "n": 24,
+        "pass": 6,
+        "app": 23,
+        "other": 1,
+        "work": [
+          656.42,
+          1032.919
+        ],
+        "early": 5,
+        "by250": 6,
+        "clean": 3,
+        "wrong": 17,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 17,
+        "stopMs": [
+          66.951,
+          129.555
+        ],
+        "endMs": [
+          100.671,
+          176.82
+        ],
+        "maxLag": [
+          45.45,
+          119.109
+        ],
+        "leadMedian": 430.174,
+        "inputMedian": null,
+        "rtf": 0.122484,
+        "mean": {
+          "encoder": 619.967,
+          "decode": 31.489,
+          "head": 0,
+          "planner": 40.746,
+          "work": 697.906
+        }
+      },
+      "lexical": {
+        "n": 24,
+        "pass": 9,
+        "app": 19,
+        "other": 0,
+        "work": [
+          648.521,
+          1061.83
+        ],
+        "early": 7,
+        "by250": 9,
+        "clean": 6,
+        "wrong": 8,
+        "partialUI": 21,
+        "partialInput": 16,
+        "wrongCue": 2,
+        "anyWrong": 8,
+        "stopMs": [
+          67.646,
+          115.73
+        ],
+        "endMs": [
+          110.162,
+          150.355
+        ],
+        "maxLag": [
+          39.656,
+          94.004
+        ],
+        "leadMedian": 971.355,
+        "inputMedian": 2770.141,
+        "rtf": 0.121673,
+        "mean": {
+          "encoder": 645.227,
+          "decode": 33.358,
+          "head": 7.4,
+          "planner": 2.697,
+          "work": 693.285
+        }
+      },
+      "joint": {
+        "n": 24,
+        "pass": 16,
+        "app": 22,
+        "other": 0,
+        "work": [
+          663.613,
+          952.92
+        ],
+        "early": 15,
+        "by250": 16,
+        "clean": 13,
+        "wrong": 6,
+        "partialUI": 24,
+        "partialInput": 19,
+        "wrongCue": 1,
+        "anyWrong": 6,
+        "stopMs": [
+          65.474,
+          98.536
+        ],
+        "endMs": [
+          101.728,
+          172.411
+        ],
+        "maxLag": [
+          43.644,
+          135.936
+        ],
+        "leadMedian": 1030.954,
+        "inputMedian": 2753.435,
+        "rtf": 0.123392,
+        "mean": {
+          "encoder": 641.67,
+          "decode": 33.148,
+          "head": 21.621,
+          "planner": 2.308,
+          "work": 703.085
+        }
+      },
+      "clean-text": {
+        "n": 24,
+        "pass": 5,
+        "app": 23,
+        "other": 0,
+        "work": [
+          1.351,
+          14.627
+        ]
+      }
+    },
+    "familiar": {
+      "staged": {
+        "n": 96,
+        "pass": 83,
+        "app": 89,
+        "other": 0,
+        "work": [
+          558.757,
+          806.949
+        ],
+        "early": 80,
+        "by250": 83,
+        "clean": 67,
+        "wrong": 19,
+        "partialUI": 92,
+        "partialInput": 65,
+        "wrongCue": 1,
+        "anyWrong": 19,
+        "stopMs": [
+          61.869,
+          108.874
+        ],
+        "endMs": [
+          100.818,
+          152.046
+        ],
+        "maxLag": [
+          42.222,
+          99.935
+        ],
+        "leadMedian": 845.719,
+        "inputMedian": 2432.473,
+        "rtf": 0.112808,
+        "mean": {
+          "encoder": 551.097,
+          "decode": 0,
+          "head": 15.01,
+          "planner": 1.939,
+          "work": 571.246
+        }
+      },
+      "previous": {
+        "n": 96,
+        "pass": 17,
+        "app": 22,
+        "other": 0,
+        "work": [
+          555.789,
+          796.328
+        ],
+        "early": 14,
+        "by250": 17,
+        "clean": 13,
+        "wrong": 6,
+        "partialUI": 94,
+        "partialInput": 71,
+        "wrongCue": 5,
+        "anyWrong": 11,
+        "stopMs": [
+          61.08,
+          100.212
+        ],
+        "endMs": [
+          96.267,
+          155.02
+        ],
+        "maxLag": [
+          40.975,
+          103.168
+        ],
+        "leadMedian": 660.786,
+        "inputMedian": 2429.805,
+        "rtf": 0.113319,
+        "mean": {
+          "encoder": 556.776,
+          "decode": 0,
+          "head": 13.106,
+          "planner": 0.451,
+          "work": 573.834
+        }
+      },
+      "direct": {
+        "n": 96,
+        "pass": 44,
+        "app": 80,
+        "other": 0,
+        "work": [
+          551.318,
+          818.127
+        ],
+        "early": 41,
+        "by250": 44,
+        "clean": 19,
+        "wrong": 53,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 53,
+        "stopMs": [
+          63.064,
+          96.367
+        ],
+        "endMs": [
+          100.203,
+          146.314
+        ],
+        "maxLag": [
+          42.675,
+          85.802
+        ],
+        "leadMedian": 1160.14,
+        "inputMedian": null,
+        "rtf": 0.111689,
+        "mean": {
+          "encoder": 553.886,
+          "decode": 0,
+          "head": 6.144,
+          "planner": 2.364,
+          "work": 565.577
+        }
+      },
+      "text": {
+        "n": 96,
+        "pass": 33,
+        "app": 79,
+        "other": 3,
+        "work": [
+          623.367,
+          872.234
+        ],
+        "early": 23,
+        "by250": 33,
+        "clean": 8,
+        "wrong": 59,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 59,
+        "stopMs": [
+          67.531,
+          94.764
+        ],
+        "endMs": [
+          102.78,
+          148.486
+        ],
+        "maxLag": [
+          46.287,
+          111.277
+        ],
+        "leadMedian": 868.075,
+        "inputMedian": null,
+        "rtf": 0.12337,
+        "mean": {
+          "encoder": 559.477,
+          "decode": 28.174,
+          "head": 0,
+          "planner": 31.116,
+          "work": 624.73
+        }
+      },
+      "lexical": {
+        "n": 96,
+        "pass": 53,
+        "app": 73,
+        "other": 0,
+        "work": [
+          588.918,
+          866.026
+        ],
+        "early": 41,
+        "by250": 53,
+        "clean": 31,
+        "wrong": 31,
+        "partialUI": 82,
+        "partialInput": 63,
+        "wrongCue": 4,
+        "anyWrong": 31,
+        "stopMs": [
+          65.815,
+          90.228
+        ],
+        "endMs": [
+          102.981,
+          150.236
+        ],
+        "maxLag": [
+          45.577,
+          113.707
+        ],
+        "leadMedian": 842.657,
+        "inputMedian": 2748.707,
+        "rtf": 0.118727,
+        "mean": {
+          "encoder": 560.351,
+          "decode": 28.615,
+          "head": 6.182,
+          "planner": 2.14,
+          "work": 601.219
+        }
+      },
+      "joint": {
+        "n": 96,
+        "pass": 83,
+        "app": 89,
+        "other": 0,
+        "work": [
+          574.937,
+          811.568
+        ],
+        "early": 79,
+        "by250": 82,
+        "clean": 65,
+        "wrong": 20,
+        "partialUI": 91,
+        "partialInput": 64,
+        "wrongCue": 1,
+        "anyWrong": 20,
+        "stopMs": [
+          66.572,
+          113.175
+        ],
+        "endMs": [
+          107.49,
+          159.751
+        ],
+        "maxLag": [
+          42.666,
+          88.62
+        ],
+        "leadMedian": 929.894,
+        "inputMedian": 2427.858,
+        "rtf": 0.117883,
+        "mean": {
+          "encoder": 546.014,
+          "decode": 27.399,
+          "head": 17.175,
+          "planner": 1.953,
+          "work": 596.945
+        }
+      },
+      "clean-text": {
+        "n": 96,
+        "pass": 42,
+        "app": 91,
+        "other": 0,
+        "work": [
+          1.735,
+          8.183
+        ]
+      }
+    },
+    "near": {
+      "staged": {
+        "n": 36,
+        "pass": 31,
+        "app": 5,
+        "other": 0,
+        "work": [
+          458.758,
+          723.548
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 7,
+        "partialUI": 31,
+        "partialInput": 0,
+        "wrongCue": 31,
+        "anyWrong": 33,
+        "stopMs": [
+          63.813,
+          101.286
+        ],
+        "endMs": [
+          106.594,
+          153.078
+        ],
+        "maxLag": [
+          37.85,
+          119.487
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.11416,
+        "mean": {
+          "encoder": 476.974,
+          "decode": 0,
+          "head": 12.737,
+          "planner": 0.291,
+          "work": 493.083
+        }
+      },
+      "previous": {
+        "n": 36,
+        "pass": 35,
+        "app": 1,
+        "other": 0,
+        "work": [
+          473.672,
+          720.034
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 2,
+        "partialUI": 30,
+        "partialInput": 0,
+        "wrongCue": 30,
+        "anyWrong": 30,
+        "stopMs": [
+          62.327,
+          123.576
+        ],
+        "endMs": [
+          114.113,
+          179.305
+        ],
+        "maxLag": [
+          41.354,
+          101.775
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.11567,
+        "mean": {
+          "encoder": 485.677,
+          "decode": 0,
+          "head": 10.966,
+          "planner": 0.076,
+          "work": 499.604
+        }
+      },
+      "direct": {
+        "n": 36,
+        "pass": 13,
+        "app": 23,
+        "other": 0,
+        "work": [
+          472.858,
+          699.072
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 18,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 18,
+        "stopMs": [
+          60.02,
+          93.487
+        ],
+        "endMs": [
+          100.654,
+          164.362
+        ],
+        "maxLag": [
+          36.193,
+          78.388
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.109238,
+        "mean": {
+          "encoder": 462.477,
+          "decode": 0,
+          "head": 5.184,
+          "planner": 1.573,
+          "work": 471.825
+        }
+      },
+      "text": {
+        "n": 36,
+        "pass": 13,
+        "app": 23,
+        "other": 3,
+        "work": [
+          515.913,
+          814.207
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 15,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 15,
+        "stopMs": [
+          70.002,
+          114.21
+        ],
+        "endMs": [
+          106.685,
+          181.098
+        ],
+        "maxLag": [
+          46.138,
+          93.79
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.124551,
+        "mean": {
+          "encoder": 478.553,
+          "decode": 24.137,
+          "head": 0,
+          "planner": 29.842,
+          "work": 537.962
+        }
+      },
+      "lexical": {
+        "n": 36,
+        "pass": 29,
+        "app": 7,
+        "other": 0,
+        "work": [
+          489.405,
+          697.62
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 3,
+        "partialUI": 26,
+        "partialInput": 0,
+        "wrongCue": 26,
+        "anyWrong": 26,
+        "stopMs": [
+          63.255,
+          95.632
+        ],
+        "endMs": [
+          99.658,
+          157.257
+        ],
+        "maxLag": [
+          42.985,
+          107.491
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.119159,
+        "mean": {
+          "encoder": 480.855,
+          "decode": 24.367,
+          "head": 5.34,
+          "planner": 0.728,
+          "work": 514.676
+        }
+      },
+      "joint": {
+        "n": 36,
+        "pass": 32,
+        "app": 4,
+        "other": 0,
+        "work": [
+          510.841,
+          687.175
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 6,
+        "partialUI": 31,
+        "partialInput": 0,
+        "wrongCue": 31,
+        "anyWrong": 33,
+        "stopMs": [
+          63.607,
+          109.826
+        ],
+        "endMs": [
+          104.061,
+          161.449
+        ],
+        "maxLag": [
+          41.178,
+          71.339
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.1194,
+        "mean": {
+          "encoder": 474.006,
+          "decode": 24.147,
+          "head": 13.76,
+          "planner": 0.295,
+          "work": 515.714
+        }
+      },
+      "clean-text": {
+        "n": 36,
+        "pass": 10,
+        "app": 26,
+        "other": 3,
+        "work": [
+          3.428,
+          12.392
+        ]
+      }
+    },
+    "far": {
+      "staged": {
+        "n": 24,
+        "pass": 22,
+        "app": 2,
+        "other": 0,
+        "work": [
+          455.916,
+          593.06
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 3,
+        "partialUI": 3,
+        "partialInput": 0,
+        "wrongCue": 3,
+        "anyWrong": 4,
+        "stopMs": [
+          63.234,
+          86.398
+        ],
+        "endMs": [
+          105.365,
+          137.303
+        ],
+        "maxLag": [
+          42.963,
+          95.034
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.111143,
+        "mean": {
+          "encoder": 456.967,
+          "decode": 0,
+          "head": 11.544,
+          "planner": 0.174,
+          "work": 471.278
+        }
+      },
+      "previous": {
+        "n": 24,
+        "pass": 24,
+        "app": 0,
+        "other": 0,
+        "work": [
+          460.799,
+          567.726
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 0,
+        "partialUI": 3,
+        "partialInput": 0,
+        "wrongCue": 3,
+        "anyWrong": 3,
+        "stopMs": [
+          65.577,
+          95.149
+        ],
+        "endMs": [
+          114.989,
+          154.462
+        ],
+        "maxLag": [
+          36.213,
+          69.834
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.107716,
+        "mean": {
+          "encoder": 443.744,
+          "decode": 0,
+          "head": 10.395,
+          "planner": 0,
+          "work": 456.745
+        }
+      },
+      "direct": {
+        "n": 24,
+        "pass": 13,
+        "app": 11,
+        "other": 0,
+        "work": [
+          451.781,
+          599.42
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 7,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 7,
+        "stopMs": [
+          59.393,
+          80.882
+        ],
+        "endMs": [
+          105.877,
+          139.981
+        ],
+        "maxLag": [
+          40.018,
+          62.786
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.111608,
+        "mean": {
+          "encoder": 463.961,
+          "decode": 0,
+          "head": 4.955,
+          "planner": 1.662,
+          "work": 473.249
+        }
+      },
+      "text": {
+        "n": 24,
+        "pass": 23,
+        "app": 1,
+        "other": 0,
+        "work": [
+          530.218,
+          700.425
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 1,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 1,
+        "stopMs": [
+          69.092,
+          117.37
+        ],
+        "endMs": [
+          119.212,
+          163.87
+        ],
+        "maxLag": [
+          49.182,
+          72.757
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.124699,
+        "mean": {
+          "encoder": 474.297,
+          "decode": 23.348,
+          "head": 0,
+          "planner": 25.284,
+          "work": 528.757
+        }
+      },
+      "lexical": {
+        "n": 24,
+        "pass": 24,
+        "app": 0,
+        "other": 0,
+        "work": [
+          479.655,
+          589.591
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 0,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 0,
+        "stopMs": [
+          64.568,
+          92.969
+        ],
+        "endMs": [
+          115.758,
+          155.823
+        ],
+        "maxLag": [
+          42.135,
+          78.842
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.115837,
+        "mean": {
+          "encoder": 460.488,
+          "decode": 23.098,
+          "head": 4.588,
+          "planner": 0,
+          "work": 491.18
+        }
+      },
+      "joint": {
+        "n": 24,
+        "pass": 23,
+        "app": 1,
+        "other": 0,
+        "work": [
+          503.912,
+          579.443
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 3,
+        "partialUI": 3,
+        "partialInput": 0,
+        "wrongCue": 3,
+        "anyWrong": 4,
+        "stopMs": [
+          62.482,
+          87.126
+        ],
+        "endMs": [
+          107.059,
+          145.189
+        ],
+        "maxLag": [
+          46.147,
+          89.15
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.116325,
+        "mean": {
+          "encoder": 451.275,
+          "decode": 22.794,
+          "head": 15.99,
+          "planner": 0.162,
+          "work": 493.247
+        }
+      },
+      "clean-text": {
+        "n": 24,
+        "pass": 22,
+        "app": 2,
+        "other": 0,
+        "work": [
+          2.696,
+          5.408
+        ]
+      }
+    },
+    "outside": {
+      "staged": {
+        "n": 60,
+        "pass": 53,
+        "app": 7,
+        "other": 0,
+        "work": [
+          458.758,
+          631.887
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 10,
+        "partialUI": 34,
+        "partialInput": 0,
+        "wrongCue": 34,
+        "anyWrong": 37,
+        "stopMs": [
+          63.813,
+          86.398
+        ],
+        "endMs": [
+          106.594,
+          152.563
+        ],
+        "maxLag": [
+          39.284,
+          95.034
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.112967,
+        "mean": {
+          "encoder": 468.971,
+          "decode": 0,
+          "head": 12.26,
+          "planner": 0.244,
+          "work": 484.361
+        }
+      },
+      "previous": {
+        "n": 60,
+        "pass": 59,
+        "app": 1,
+        "other": 0,
+        "work": [
+          463.667,
+          691.763
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 2,
+        "partialUI": 33,
+        "partialInput": 0,
+        "wrongCue": 33,
+        "anyWrong": 33,
+        "stopMs": [
+          63.3,
+          104.43
+        ],
+        "endMs": [
+          114.195,
+          158.773
+        ],
+        "maxLag": [
+          37.955,
+          85.314
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.112523,
+        "mean": {
+          "encoder": 468.904,
+          "decode": 0,
+          "head": 10.738,
+          "planner": 0.046,
+          "work": 482.46
+        }
+      },
+      "direct": {
+        "n": 60,
+        "pass": 26,
+        "app": 34,
+        "other": 0,
+        "work": [
+          458.467,
+          629.164
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 25,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 25,
+        "stopMs": [
+          59.609,
+          89.562
+        ],
+        "endMs": [
+          105.877,
+          150.395
+        ],
+        "maxLag": [
+          38.771,
+          66.032
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.110176,
+        "mean": {
+          "encoder": 463.07,
+          "decode": 0,
+          "head": 5.093,
+          "planner": 1.609,
+          "work": 472.395
+        }
+      },
+      "text": {
+        "n": 60,
+        "pass": 36,
+        "app": 24,
+        "other": 3,
+        "work": [
+          517.903,
+          717.637
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 16,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 16,
+        "stopMs": [
+          69.864,
+          114.21
+        ],
+        "endMs": [
+          115.319,
+          163.87
+        ],
+        "maxLag": [
+          46.79,
+          72.757
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.124609,
+        "mean": {
+          "encoder": 476.851,
+          "decode": 23.821,
+          "head": 0,
+          "planner": 28.019,
+          "work": 534.28
+        }
+      },
+      "lexical": {
+        "n": 60,
+        "pass": 53,
+        "app": 7,
+        "other": 0,
+        "work": [
+          484.4,
+          693.689
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 3,
+        "partialUI": 26,
+        "partialInput": 0,
+        "wrongCue": 26,
+        "anyWrong": 26,
+        "stopMs": [
+          64.059,
+          92.969
+        ],
+        "endMs": [
+          106.743,
+          155.823
+        ],
+        "maxLag": [
+          42.985,
+          79.756
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.117845,
+        "mean": {
+          "encoder": 472.708,
+          "decode": 23.859,
+          "head": 5.039,
+          "planner": 0.437,
+          "work": 505.278
+        }
+      },
+      "joint": {
+        "n": 60,
+        "pass": 55,
+        "app": 5,
+        "other": 0,
+        "work": [
+          510.841,
+          650.518
+        ],
+        "early": 0,
+        "by250": 0,
+        "clean": 0,
+        "wrong": 9,
+        "partialUI": 34,
+        "partialInput": 0,
+        "wrongCue": 34,
+        "anyWrong": 37,
+        "stopMs": [
+          63.607,
+          96.145
+        ],
+        "endMs": [
+          106.567,
+          146.479
+        ],
+        "maxLag": [
+          45.436,
+          87.379
+        ],
+        "leadMedian": null,
+        "inputMedian": null,
+        "rtf": 0.118183,
+        "mean": {
+          "encoder": 464.914,
+          "decode": 23.606,
+          "head": 14.652,
+          "planner": 0.242,
+          "work": 506.727
+        }
+      },
+      "clean-text": {
+        "n": 60,
+        "pass": 32,
+        "app": 28,
+        "other": 3,
+        "work": [
+          2.828,
+          12.005
+        ]
+      }
+    },
+    "all": {
+      "staged": {
+        "n": 180,
+        "pass": 152,
+        "app": 118,
+        "other": 0,
+        "work": [
+          531.538,
+          774.341
+        ],
+        "early": 95,
+        "by250": 99,
+        "clean": 80,
+        "wrong": 35,
+        "partialUI": 150,
+        "partialInput": 84,
+        "wrongCue": 36,
+        "anyWrong": 62,
+        "stopMs": [
+          62.335,
+          101.691
+        ],
+        "endMs": [
+          104.154,
+          152.563
+        ],
+        "maxLag": [
+          40.967,
+          96.219
+        ],
+        "leadMedian": 888.871,
+        "inputMedian": 2745.16,
+        "rtf": 0.112341,
+        "mean": {
+          "encoder": 530.545,
+          "decode": 0,
+          "head": 14.272,
+          "planner": 1.357,
+          "work": 549.312
+        }
+      },
+      "previous": {
+        "n": 180,
+        "pass": 81,
+        "app": 30,
+        "other": 0,
+        "work": [
+          537.655,
+          752.951
+        ],
+        "early": 19,
+        "by250": 22,
+        "clean": 18,
+        "wrong": 9,
+        "partialUI": 151,
+        "partialInput": 92,
+        "wrongCue": 38,
+        "anyWrong": 45,
+        "stopMs": [
+          62.229,
+          101.059
+        ],
+        "endMs": [
+          100.546,
+          158.773
+        ],
+        "maxLag": [
+          40.95,
+          97.037
+        ],
+        "leadMedian": 817.21,
+        "inputMedian": 2495.435,
+        "rtf": 0.113354,
+        "mean": {
+          "encoder": 537.923,
+          "decode": 0,
+          "head": 12.704,
+          "planner": 0.322,
+          "work": 554.266
+        }
+      },
+      "direct": {
+        "n": 180,
+        "pass": 77,
+        "app": 133,
+        "other": 0,
+        "work": [
+          523.257,
+          820.98
+        ],
+        "early": 47,
+        "by250": 51,
+        "clean": 19,
+        "wrong": 94,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 94,
+        "stopMs": [
+          62.181,
+          96.367
+        ],
+        "endMs": [
+          102.212,
+          147.098
+        ],
+        "maxLag": [
+          41.312,
+          78.388
+        ],
+        "leadMedian": 1141.554,
+        "inputMedian": null,
+        "rtf": 0.111987,
+        "mean": {
+          "encoder": 536.172,
+          "decode": 0,
+          "head": 6.032,
+          "planner": 2.339,
+          "work": 547.58
+        }
+      },
+      "text": {
+        "n": 180,
+        "pass": 75,
+        "app": 126,
+        "other": 7,
+        "work": [
+          592.078,
+          850.485
+        ],
+        "early": 28,
+        "by250": 39,
+        "clean": 11,
+        "wrong": 92,
+        "partialUI": 0,
+        "partialInput": 0,
+        "wrongCue": 0,
+        "anyWrong": 92,
+        "stopMs": [
+          68.016,
+          102.098
+        ],
+        "endMs": [
+          106.208,
+          156.035
+        ],
+        "maxLag": [
+          46.306,
+          109.591
+        ],
+        "leadMedian": 671.159,
+        "inputMedian": null,
+        "rtf": 0.123595,
+        "mean": {
+          "encoder": 540,
+          "decode": 27.165,
+          "head": 0,
+          "planner": 31.368,
+          "work": 604.337
+        }
+      },
+      "lexical": {
+        "n": 180,
+        "pass": 115,
+        "app": 99,
+        "other": 0,
+        "work": [
+          564.315,
+          813.484
+        ],
+        "early": 48,
+        "by250": 62,
+        "clean": 37,
+        "wrong": 42,
+        "partialUI": 129,
+        "partialInput": 79,
+        "wrongCue": 32,
+        "anyWrong": 65,
+        "stopMs": [
+          65.573,
+          93.912
+        ],
+        "endMs": [
+          103.664,
+          150.355
+        ],
+        "maxLag": [
+          43.627,
+          98.621
+        ],
+        "leadMedian": 872.888,
+        "inputMedian": 2749.038,
+        "rtf": 0.118927,
+        "mean": {
+          "encoder": 542.454,
+          "decode": 27.662,
+          "head": 5.964,
+          "planner": 1.647,
+          "work": 581.514
+        }
+      },
+      "joint": {
+        "n": 180,
+        "pass": 154,
+        "app": 116,
+        "other": 0,
+        "work": [
+          549.843,
+          805.293
+        ],
+        "early": 94,
+        "by250": 98,
+        "clean": 78,
+        "wrong": 35,
+        "partialUI": 149,
+        "partialInput": 83,
+        "wrongCue": 36,
+        "anyWrong": 63,
+        "stopMs": [
+          65.603,
+          98.536
+        ],
+        "endMs": [
+          107.059,
+          154.978
+        ],
+        "maxLag": [
+          43.418,
+          88.62
+        ],
+        "leadMedian": 967.988,
+        "inputMedian": 2747.131,
+        "rtf": 0.118827,
+        "mean": {
+          "encoder": 531.735,
+          "decode": 26.901,
+          "head": 16.927,
+          "planner": 1.43,
+          "work": 581.025
+        }
+      },
+      "clean-text": {
+        "n": 180,
+        "pass": 79,
+        "app": 142,
+        "other": 3,
+        "work": [
+          2.105,
+          9.274
+        ]
+      }
+    }
+  },
+  "paired": {
+    "previous": {
+      "wins": 79,
+      "losses": 2,
+      "ties": 39,
+      "pTwoSided": 2.747893994901158e-21,
+      "pairedWorkSavedMedianMs": 4.48
+    },
+    "direct": {
+      "wins": 51,
+      "losses": 3,
+      "ties": 66,
+      "pTwoSided": 2.9187763317395365e-12,
+      "pairedWorkSavedMedianMs": 0.759
+    },
+    "text": {
+      "wins": 64,
+      "losses": 4,
+      "ties": 52,
+      "pTwoSided": 5.873990530091966e-15,
+      "pairedWorkSavedMedianMs": 51.553
+    },
+    "lexical": {
+      "wins": 44,
+      "losses": 7,
+      "ties": 69,
+      "pTwoSided": 1.2115257419509362e-7,
+      "pairedWorkSavedMedianMs": 24.899
+    },
+    "joint": {
+      "wins": 1,
+      "losses": 1,
+      "ties": 118,
+      "pTwoSided": 1,
+      "pairedWorkSavedMedianMs": 33.045
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Daero · 말하면서 시작하는 기록 앱
 
+> **후속 연구** · [일상 표현을 늘려 학습한 두 번째 모델](context/README.md)의 [새로운 180건 비교](context/RESULTS.ko.md)와 [자유 요청 36건](context/results/FREE.ko.md)을 공개했다. 아래는 첫 시험의 모델과 결과다. [첫 시험의 대화형 기록](results/replay.html?raw=true)을 내려받아 브라우저로 볼 수 있다.
+
 **“팀별로 점수를 기록하고 합계를 보여 줘.”** 말하는 도중에 팀 이름을 넣고 점수를 쓸 수 있다. 음성에서 계산 방식을 알아내면 같은 자리에 실행 가능한 기록 앱이 나타난다. 이미 입력한 값은 이름과 자료형이 일치할 때만 옮긴다.
 
 [측정 결과와 한계](RESULTS.ko.md) · [180건 모두 보기](results/CASES.ko.md) · [개발 실험](DEVELOPMENT.ko.md) · [시험 전 계획](PROTOCOL.ko.md) · [실행과 재현](REPRODUCE.md) · [English](#english)
