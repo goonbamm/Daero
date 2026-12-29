@@ -1,0 +1,778 @@
+{
+  "size": {
+    "train": 8192,
+    "validation": 256,
+    "development": 110,
+    "published": 480
+  },
+  "overlaps": [
+    {
+      "id": "A01",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.13043,
+      "closest": {
+        "set": "published",
+        "i": 2,
+        "text": "셋이 밥 먹고 한 명이 다 냈어. 밥값은 셋이 똑같이, 술값은 마신 사람끼리만 나눠서 누가 결제한 사람한테 얼마 보내야 하는지 알려줘."
+      }
+    },
+    {
+      "id": "A02",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.09091,
+      "closest": {
+        "set": "train",
+        "i": 3441,
+        "text": "연습실 할 때 이름과 거리 기록을 쌓을래. 지난 내용도 그대로 두고 새로 쌓아. 이름을 따지지 않고 총합 보고 싶어."
+      }
+    },
+    {
+      "id": "A03",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.05747,
+      "closest": {
+        "set": "published",
+        "i": 255,
+        "text": "기부받은 쌀 포대마다 무게를 적을 테니 17kg을 초과하는 포대가 총 몇 포대인지, 그 포대들만 합치면 몇 킬로그램인지 알려 주세요."
+      }
+    },
+    {
+      "id": "A04",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.08333,
+      "closest": {
+        "set": "published",
+        "i": 339,
+        "text": "밤새 텐트 안 온도를 기록해서 평균 몇 도였고 가장 추울 땐 몇 도였는지 알아보고 싶어요."
+      }
+    },
+    {
+      "id": "A05",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.12676,
+      "closest": {
+        "set": "train",
+        "i": 6618,
+        "text": "소풍에서 이름과 시간 입력을 받아. 사람마다 따로 가장 작은 값 볼 수 있으면 좋겠어."
+      }
+    },
+    {
+      "id": "A06",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.0396,
+      "closest": {
+        "set": "train",
+        "i": 3509,
+        "text": "중고 매장 할 때 이름과 거리 기록을 남겨. 먼저 꼭 73보다 커야 하고 개별 입력만 남겨서 통틀어서 하나로 누계 볼 수 있으면 좋겠어."
+      }
+    },
+    {
+      "id": "A07",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.05102,
+      "closest": {
+        "set": "train",
+        "i": 1439,
+        "text": "대회 준비에서 이름과 수량 기록을 쌓을래. 누구 건지 나눠서 몇 줄인지 결과를 놓고 맨 아래에 있는 이름 전부. 동점도 다 알려 줘."
+      }
+    },
+    {
+      "id": "A08",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.07813,
+      "closest": {
+        "set": "published",
+        "i": 36,
+        "text": "점수 기록을 추가하면 합계가 바로 바뀌게 해 줘."
+      }
+    },
+    {
+      "id": "A09",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.02667,
+      "closest": {
+        "set": "development",
+        "i": 76,
+        "text": "사람 이름과 점수를 적을게. 같은 이름은 최신 값 하나만 남겨서 전체 최댓값을 알려 줘."
+      }
+    },
+    {
+      "id": "A10",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.07087,
+      "closest": {
+        "set": "published",
+        "i": 7,
+        "text": "독서 모임 날짜를 잡으려고 해. 사람마다 되는 날짜를 적으면 가장 많이 올 수 있는 날을 동점까지 전부 알려 주고, 그날 못 오는 사람이 누군지도 알려 줘. 답변이 바뀌면 다시 반영하고 싶어."
+      }
+    },
+    {
+      "id": "A11",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.12037,
+      "closest": {
+        "set": "development",
+        "i": 10,
+        "text": "다큐 편집을 시작한 시각과 마친 시각을 작업할 때마다 적을게. 자정을 넘겨서 끝날 때도 있어. 중간에 쉰 시간까지 포함해서 지금까지 총 몇 분 편집했는지 알려 줘."
+      }
+    },
+    {
+      "id": "A12",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.05607,
+      "closest": {
+        "set": "train",
+        "i": 937,
+        "text": "체험관 관련해서 이름과 점수 기록을 쌓을래. 같은 이름으로 다시 적으면 마지막 것만 남겨. 이름은 구분하지 말고 다 같이 몇 줄인지 궁금해."
+      }
+    },
+    {
+      "id": "A13",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.11111,
+      "closest": {
+        "set": "published",
+        "i": 31,
+        "text": "집에서 쿠키를 구울 때 원래 레시피로 나오는 개수랑 재료별 그램 수를 적어 두고, 만들 개수에 맞춰 양을 바꾸고 싶어. 집에 있는 재료 양도 넣으면 뭘 몇 그램 더 사야 하는지까지 알려 줘."
+      }
+    },
+    {
+      "id": "A14",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.0989,
+      "closest": {
+        "set": "validation",
+        "i": 74,
+        "text": "활동 센터 용도야. 이름과 금액 정보를 남겨. 앞서 쓴 내용까지 다 있어야 해. 이름을 기준으로 갈라서 몇 건 되는지 보고 싶어."
+      }
+    },
+    {
+      "id": "A15",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.08247,
+      "closest": {
+        "set": "published",
+        "i": 90,
+        "text": "도시락 주문이 들어올 때마다 주문 수량을 적으면 주문 한 건에 평균 몇 개가 나가는지 알 수 있으면 좋겠어요."
+      }
+    },
+    {
+      "id": "A16",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.09302,
+      "closest": {
+        "set": "published",
+        "i": 25,
+        "text": "동네 공구함에서 공구를 빌려주는 일을 맡았어. 공구마다 누가 언제까지 빌렸는지 적고, 내가 지정한 날에 바로 빌려줄 수 있는 것과 반납일이 지난 걸 구분해서 보고 싶어. 반납받으면 다시 대여할 수 있어야 해."
+      }
+    },
+    {
+      "id": "B01",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.08911,
+      "closest": {
+        "set": "published",
+        "i": 2,
+        "text": "셋이 밥 먹고 한 명이 다 냈어. 밥값은 셋이 똑같이, 술값은 마신 사람끼리만 나눠서 누가 결제한 사람한테 얼마 보내야 하는지 알려줘."
+      }
+    },
+    {
+      "id": "B02",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.06061,
+      "closest": {
+        "set": "train",
+        "i": 9,
+        "text": "소풍 건으로 이름과 점수 정보를 남겨. 이전 건을 빼고 새로운 값으로 바꿔. 이름은 구분하지 말고 다 같이 최소치 볼 수 있으면 좋겠어."
+      }
+    },
+    {
+      "id": "B03",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.06897,
+      "closest": {
+        "set": "published",
+        "i": 64,
+        "text": "보물찾기에서 찾은 카드마다 적힌 점수를 기록하면서 총 몇 점을 모았는지 알고 싶어요."
+      }
+    },
+    {
+      "id": "B04",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.10465,
+      "closest": {
+        "set": "train",
+        "i": 3693,
+        "text": "연구실 할 때 매번 점수 기록을 쌓을래. 건마다 33 넘는 부분은 버린 다음 합친 값 볼 수 있으면 좋겠어."
+      }
+    },
+    {
+      "id": "B05",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.15873,
+      "closest": {
+        "set": "development",
+        "i": 97,
+        "text": "연습 시작과 종료 시각을 기록하고 쉰 시간은 빼고 총 몇 분인지 알려 줘."
+      }
+    },
+    {
+      "id": "B06",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.09195,
+      "closest": {
+        "set": "train",
+        "i": 5541,
+        "text": "작은 가게에서 이름과 무게 정보를 남겨. 60부터 기록만 골라 한데 묶어서 전체의 모두 합한 값 보고 싶어."
+      }
+    },
+    {
+      "id": "B07",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.08108,
+      "closest": {
+        "set": "train",
+        "i": 4893,
+        "text": "연습실에서 매번 무게 기록을 남겨. 건별로 37까지 잘라서 더한 값 보고 싶어."
+      }
+    },
+    {
+      "id": "B08",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.10843,
+      "closest": {
+        "set": "train",
+        "i": 7542,
+        "text": "자원 봉사 관련해서 이름과 시간 입력을 받아. 사람마다 따로 최고치 보여 줄래?"
+      }
+    },
+    {
+      "id": "B09",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.06383,
+      "closest": {
+        "set": "train",
+        "i": 4553,
+        "text": "공유 부엌에서 이름과 금액 입력을 받아. 처음 적은 값은 버리고 마지막 것만 반영해. 통틀어서 하나로 합친 값 궁금해."
+      }
+    },
+    {
+      "id": "B10",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.07143,
+      "closest": {
+        "set": "published",
+        "i": 431,
+        "text": "여행 예산하고 지금까지 쓴 돈을 만 원 단위로 적어서 남은 예산도 만 원으로 확인하고 싶어요."
+      }
+    },
+    {
+      "id": "B11",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.06186,
+      "closest": {
+        "set": "train",
+        "i": 6216,
+        "text": "체험관 건으로 시작과 끝난 시각을 여러 번 기록할 거야. 다음날에 끝나기도 해. 쉰 분만큼 줄여서 가장 작은 수치 보고 싶어."
+      }
+    },
+    {
+      "id": "B12",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.14493,
+      "closest": {
+        "set": "published",
+        "i": 324,
+        "text": "산책 중에 짖은 횟수를 적어 두고 강아지 이름별로 최소 몇 번, 최대 몇 번 짖었는지 보고 싶어."
+      }
+    },
+    {
+      "id": "B13",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.09302,
+      "closest": {
+        "set": "train",
+        "i": 5314,
+        "text": "수리소 건으로 이름과 시간 값을 적어 둘게. 모두 한꺼번에 가장 큰 값 보고 싶어."
+      }
+    },
+    {
+      "id": "B14",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.09302,
+      "closest": {
+        "set": "train",
+        "i": 6492,
+        "text": "보관소에서 매번 시간 값을 적어 둘게. 누계를 내고 마지막에만 53으로 제한해"
+      }
+    },
+    {
+      "id": "B15",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.075,
+      "closest": {
+        "set": "train",
+        "i": 6158,
+        "text": "주말 장터 용도야. 이름과 거리 정보를 남겨. 같은 이름끼리 모은 몇 번인지 볼 수 있으면 좋겠어."
+      }
+    },
+    {
+      "id": "B16",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.11364,
+      "closest": {
+        "set": "train",
+        "i": 569,
+        "text": "주말 장터에서 이름과 점수 값을 적어 둘게. 동일한 이름은 최종분만 인정해. 통틀어서 하나로 산술 평균 궁금해."
+      }
+    },
+    {
+      "id": "H1a",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.14286,
+      "closest": {
+        "set": "train",
+        "i": 1609,
+        "text": "교류회 건으로 이름과 수량 값을 적어 둘게. 이전 건을 빼고 새로운 값으로 바꿔. 구별 없이 통합한 기록이 몇 개인지 보고 싶어."
+      }
+    },
+    {
+      "id": "H1b",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.125,
+      "closest": {
+        "set": "development",
+        "i": 77,
+        "text": "이름과 거리 기록에서 이름별로 더해서 합계가 35km를 넘은 사람이 몇 명인지 알려 줘."
+      }
+    },
+    {
+      "id": "H2a",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.11688,
+      "closest": {
+        "set": "published",
+        "i": 189,
+        "text": "배달 시킬 때 식당 이름이랑 결제 금액을 적어 두면 12000원을 넘긴 주문이 식당마다 몇 건인지 알 수 있어?"
+      }
+    },
+    {
+      "id": "H2b",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.14118,
+      "closest": {
+        "set": "published",
+        "i": 157,
+        "text": "아이들이 받아쓰기를 할 때마다 이름이랑 점수를 적어 뒀어요. 아이별로 가장 낮았던 점수를 알고 싶어요."
+      }
+    },
+    {
+      "id": "H3a",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.1,
+      "closest": {
+        "set": "published",
+        "i": 313,
+        "text": "학교 쪽지시험 점수를 모아서 과목별로 평균 몇 점인지 보고 싶어요."
+      }
+    },
+    {
+      "id": "H3b",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.16092,
+      "closest": {
+        "set": "development",
+        "i": 2,
+        "text": "녹음할 때마다 성우 이름이랑 녹음한 시간을 분 단위로 적을게. 지금까지 적은 시간을 다 더해서 전체 녹음 시간이 몇 분인지 알려 줘."
+      }
+    },
+    {
+      "id": "H4a",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.21296,
+      "closest": {
+        "set": "published",
+        "i": 3,
+        "text": "편의점 야간 알바를 하는데, 날짜별로 출근이랑 퇴근 시각, 쉰 시간을 적고 실제 일한 시간을 건별로도 보고 전부 합쳐서도 보고 싶어. 새벽에 끝나는 날도 있고 기록을 나중에 고칠 때도 있어."
+      }
+    },
+    {
+      "id": "H4b",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.14414,
+      "closest": {
+        "set": "development",
+        "i": 10,
+        "text": "다큐 편집을 시작한 시각과 마친 시각을 작업할 때마다 적을게. 자정을 넘겨서 끝날 때도 있어. 중간에 쉰 시간까지 포함해서 지금까지 총 몇 분 편집했는지 알려 줘."
+      }
+    },
+    {
+      "id": "H5a",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.17949,
+      "closest": {
+        "set": "development",
+        "i": 6,
+        "text": "드론 경주에 나갈 때마다 얻은 점수를 적을게. 경주마다 최대 60점까지만 인정해서 누적 점수를 내 줘."
+      }
+    },
+    {
+      "id": "H5b",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.11765,
+      "closest": {
+        "set": "published",
+        "i": 127,
+        "text": "동물병원에 다녀올 때마다 고양이 이름이랑 진료비를 남겨요. 고양이마다 한 번에 가장 많이 나온 진료비가 얼마인지 보고 싶어요."
+      }
+    },
+    {
+      "id": "H6a",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.08602,
+      "closest": {
+        "set": "published",
+        "i": 377,
+        "text": "주유소마다 가장 많이 낸 돈이 얼마인지 보려고 매번 주유소 이름이랑 결제 금액을 원 단위로 적어 두려 해요."
+      }
+    },
+    {
+      "id": "H6b",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.10891,
+      "closest": {
+        "set": "published",
+        "i": 41,
+        "text": "우리 독서 모임에선 한 번에 아무리 많이 읽어도 25쪽까지만 인정해. 모일 때마다 평균 몇 쪽씩 읽은 걸로 인정되는지 계산해 줘."
+      }
+    },
+    {
+      "id": "H7a",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.13095,
+      "closest": {
+        "set": "train",
+        "i": 7987,
+        "text": "보관소 용도야. 이름과 날짜를 기록하고 기준일을 정하면 그날보다 앞선 이름만 보고 싶어."
+      }
+    },
+    {
+      "id": "H7b",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.19048,
+      "closest": {
+        "set": "published",
+        "i": 11,
+        "text": "냉장고를 정리할 때 쓸 거야. 식품마다 소비기한을 적어 두고 내가 정한 날짜 기준으로 이미 지난 것과 그날부터 이틀 뒤까지 기한이 오는 걸 따로 보고 싶어. 다 먹은 건 빼 줘."
+      }
+    },
+    {
+      "id": "H8a",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.11321,
+      "closest": {
+        "set": "train",
+        "i": 497,
+        "text": "자원 봉사에서 이름과 거리 입력을 받아. 중복돼도 빼지 말고 다 계산해. 사람을 나누지 않고 하나의 한 건당 평균 알려 줘."
+      }
+    },
+    {
+      "id": "H8b",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.11,
+      "closest": {
+        "set": "train",
+        "i": 2809,
+        "text": "대회 준비 할 때 이름과 금액 기록을 쌓을래. 이름이 같으면 갱신이야. 한 사람씩이 아니라 다 같이 적은 횟수 보고 싶어."
+      }
+    },
+    {
+      "id": "X01",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.11111,
+      "closest": {
+        "set": "development",
+        "i": 64,
+        "text": "공방 체험 예약자 이름과 시간을 적으면 내 구글 캘린더에도 자동으로 예약 일정을 등록해 줘."
+      }
+    },
+    {
+      "id": "X02",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.08,
+      "closest": {
+        "set": "published",
+        "i": 438,
+        "text": "도금판 양쪽 끝에서 두께를 한 번씩 재요. 왼쪽 끝 두께와 오른쪽 끝 두께를 각각 μm로 적으면 두 지점의 평균 두께를 같은 단위로 확인할 수 있게 해 주세요."
+      }
+    },
+    {
+      "id": "X03",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.08696,
+      "closest": {
+        "set": "train",
+        "i": 1079,
+        "text": "연습실에서 이름과 무게 기록을 쌓을래. 이름마다 각각의 몇 건인지 결과를 놓고 가장 큰 기록의 주인 전부. 동점도 다 알려 줘."
+      }
+    },
+    {
+      "id": "X04",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.08911,
+      "closest": {
+        "set": "train",
+        "i": 5243,
+        "text": "어학 동아리에서 이름과 날짜를 기록하고 기준일을 정하면 기준일 이전과 당일에 해당하는 이름만 볼 수 있으면 좋겠어."
+      }
+    },
+    {
+      "id": "X05",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.06593,
+      "closest": {
+        "set": "train",
+        "i": 5333,
+        "text": "보관소 할 때 이름과 무게 입력을 받아. 각 기록이 58을 넘겼을 때만 경우만 모아서 모두 한꺼번에 더한 값 궁금해."
+      }
+    },
+    {
+      "id": "X06",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.08861,
+      "closest": {
+        "set": "published",
+        "i": 58,
+        "text": "밖에서 점심을 먹을 때마다 밥값을 적어서 한 끼에 평균 얼마를 쓰는지 보고 싶어요."
+      }
+    },
+    {
+      "id": "X07",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.1,
+      "closest": {
+        "set": "published",
+        "i": 189,
+        "text": "배달 시킬 때 식당 이름이랑 결제 금액을 적어 두면 12000원을 넘긴 주문이 식당마다 몇 건인지 알 수 있어?"
+      }
+    },
+    {
+      "id": "X08",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.06757,
+      "closest": {
+        "set": "train",
+        "i": 973,
+        "text": "보관소에서 매번 거리 정보를 남겨. 각각 최대 19으로 제한한 뒤 총계 알려 줘."
+      }
+    },
+    {
+      "id": "X09",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.07692,
+      "closest": {
+        "set": "published",
+        "i": 366,
+        "text": "재고를 기록하다가 품목별 수량이 부족해지면 거래처에 이메일로 발주서를 보내고 싶어."
+      }
+    },
+    {
+      "id": "X10",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.10959,
+      "closest": {
+        "set": "published",
+        "i": 66,
+        "text": "모의고사를 볼 때마다 영어 점수를 적어 두고 지금까지 평균 몇 점을 받았는지 보고 싶어요."
+      }
+    },
+    {
+      "id": "X11",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.05607,
+      "closest": {
+        "set": "train",
+        "i": 3993,
+        "text": "주말 장터에서 이름과 거리 입력을 받아. 같은 이름으로 다시 적으면 마지막 것만 남겨. 이름을 따지지 않고 합친 결과 보고 싶어."
+      }
+    },
+    {
+      "id": "X12",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.05155,
+      "closest": {
+        "set": "train",
+        "i": 3625,
+        "text": "수리소에서 이름과 수량 기록을 남겨. 처음 적은 값은 버리고 마지막 것만 반영해. 이름은 구분하지 말고 다 같이 합친 값 표시해 줘."
+      }
+    },
+    {
+      "id": "X13",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.16667,
+      "closest": {
+        "set": "published",
+        "i": 360,
+        "text": "카드사에서 내 결제 내역을 바로 불러와서 가맹점별 지출액을 합산하고 싶어요."
+      }
+    },
+    {
+      "id": "X14",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.07407,
+      "closest": {
+        "set": "train",
+        "i": 765,
+        "text": "체험관에서 매번 시간 정보를 남겨. 각각 최대 31으로 제한한 뒤 더한 값 보고 싶어."
+      }
+    },
+    {
+      "id": "X15",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.07955,
+      "closest": {
+        "set": "published",
+        "i": 177,
+        "text": "밴드 운동을 할 때 동작 이름이랑 그 세트에서 반복한 횟수를 남겨요. 동작마다 여태 몇 번씩 했는지 다 합쳐 보고 싶어요."
+      }
+    },
+    {
+      "id": "X16",
+      "raw": [],
+      "normalized": [],
+      "duplicates": [],
+      "bigramJaccard": 0.07143,
+      "closest": {
+        "set": "published",
+        "i": 0,
+        "text": "애랑 나들이 갈 때 준비물을 자꾸 빼먹어. 늘 물이랑 돗자리는 챙기고, 비 오면 우산, 아이가 같이 가면 간식도 필요해. 챙긴 걸 빼고 뭐가 남았는지 보고 싶어."
+      }
+    }
+  ]
+}

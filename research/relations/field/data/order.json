@@ -1,0 +1,533 @@
+{
+  "protocol": "daero-field-1",
+  "mode": "submit",
+  "width": 390,
+  "height": 844,
+  "count": 64,
+  "attempts": 192,
+  "inputHash": "78eb745e0341c4d5209c75b0a4816dc0d89b89f1a033895c64e6927f7beb5e72",
+  "scripts": {
+    "browser.mjs": "2dce6a46184d06dd7a85da1373f34fa78d3417ffa47adbc9fe365e9052a4d9b2",
+    "measure.mjs": "23e98473c3f8f7a9066c7b71e2128006f7ae69d800d7f22c8c5ad492b94daa0f",
+    "../field/capture.mjs": "b0eba8766547e38005319c2216c36aea2e3a904d895043d41e6764f791dc4ca2"
+  },
+  "html": {
+    "release": "0bc96d0e85b3bf6c96e2a221b461ff9c203668babdaa4c8ce9f864fdb846830a",
+    "guarded": "d9be1fc4f50775b4e4cccb8f34bf7ee23dc41ceb692a263b61d0628f6342bcb9",
+    "lab": "cbd7669dfccdb882053aa0bb02c10db5f40e5159f9728da4b68e008f186bf09b"
+  },
+  "order": [
+    {
+      "id": "H2a",
+      "arms": [
+        "release",
+        "guarded",
+        "lab"
+      ]
+    },
+    {
+      "id": "H7a",
+      "arms": [
+        "guarded",
+        "lab",
+        "release"
+      ]
+    },
+    {
+      "id": "B15",
+      "arms": [
+        "lab",
+        "release",
+        "guarded"
+      ]
+    },
+    {
+      "id": "H7b",
+      "arms": [
+        "release",
+        "lab",
+        "guarded"
+      ]
+    },
+    {
+      "id": "A16",
+      "arms": [
+        "lab",
+        "guarded",
+        "release"
+      ]
+    },
+    {
+      "id": "B12",
+      "arms": [
+        "guarded",
+        "release",
+        "lab"
+      ]
+    },
+    {
+      "id": "X14",
+      "arms": [
+        "release",
+        "guarded",
+        "lab"
+      ]
+    },
+    {
+      "id": "B04",
+      "arms": [
+        "guarded",
+        "lab",
+        "release"
+      ]
+    },
+    {
+      "id": "H3b",
+      "arms": [
+        "lab",
+        "release",
+        "guarded"
+      ]
+    },
+    {
+      "id": "A11",
+      "arms": [
+        "release",
+        "lab",
+        "guarded"
+      ]
+    },
+    {
+      "id": "X02",
+      "arms": [
+        "lab",
+        "guarded",
+        "release"
+      ]
+    },
+    {
+      "id": "H1b",
+      "arms": [
+        "guarded",
+        "release",
+        "lab"
+      ]
+    },
+    {
+      "id": "B03",
+      "arms": [
+        "release",
+        "guarded",
+        "lab"
+      ]
+    },
+    {
+      "id": "A09",
+      "arms": [
+        "guarded",
+        "lab",
+        "release"
+      ]
+    },
+    {
+      "id": "A15",
+      "arms": [
+        "lab",
+        "release",
+        "guarded"
+      ]
+    },
+    {
+      "id": "A07",
+      "arms": [
+        "release",
+        "lab",
+        "guarded"
+      ]
+    },
+    {
+      "id": "X11",
+      "arms": [
+        "lab",
+        "guarded",
+        "release"
+      ]
+    },
+    {
+      "id": "X06",
+      "arms": [
+        "guarded",
+        "release",
+        "lab"
+      ]
+    },
+    {
+      "id": "B10",
+      "arms": [
+        "release",
+        "guarded",
+        "lab"
+      ]
+    },
+    {
+      "id": "H3a",
+      "arms": [
+        "guarded",
+        "lab",
+        "release"
+      ]
+    },
+    {
+      "id": "B08",
+      "arms": [
+        "lab",
+        "release",
+        "guarded"
+      ]
+    },
+    {
+      "id": "X07",
+      "arms": [
+        "release",
+        "lab",
+        "guarded"
+      ]
+    },
+    {
+      "id": "X08",
+      "arms": [
+        "lab",
+        "guarded",
+        "release"
+      ]
+    },
+    {
+      "id": "X16",
+      "arms": [
+        "guarded",
+        "release",
+        "lab"
+      ]
+    },
+    {
+      "id": "X10",
+      "arms": [
+        "release",
+        "guarded",
+        "lab"
+      ]
+    },
+    {
+      "id": "X04",
+      "arms": [
+        "guarded",
+        "lab",
+        "release"
+      ]
+    },
+    {
+      "id": "A06",
+      "arms": [
+        "lab",
+        "release",
+        "guarded"
+      ]
+    },
+    {
+      "id": "A03",
+      "arms": [
+        "release",
+        "lab",
+        "guarded"
+      ]
+    },
+    {
+      "id": "B02",
+      "arms": [
+        "lab",
+        "guarded",
+        "release"
+      ]
+    },
+    {
+      "id": "X12",
+      "arms": [
+        "guarded",
+        "release",
+        "lab"
+      ]
+    },
+    {
+      "id": "X01",
+      "arms": [
+        "release",
+        "guarded",
+        "lab"
+      ]
+    },
+    {
+      "id": "B13",
+      "arms": [
+        "guarded",
+        "lab",
+        "release"
+      ]
+    },
+    {
+      "id": "H5b",
+      "arms": [
+        "lab",
+        "release",
+        "guarded"
+      ]
+    },
+    {
+      "id": "H2b",
+      "arms": [
+        "release",
+        "lab",
+        "guarded"
+      ]
+    },
+    {
+      "id": "B01",
+      "arms": [
+        "lab",
+        "guarded",
+        "release"
+      ]
+    },
+    {
+      "id": "A13",
+      "arms": [
+        "guarded",
+        "release",
+        "lab"
+      ]
+    },
+    {
+      "id": "A12",
+      "arms": [
+        "release",
+        "guarded",
+        "lab"
+      ]
+    },
+    {
+      "id": "H6a",
+      "arms": [
+        "guarded",
+        "lab",
+        "release"
+      ]
+    },
+    {
+      "id": "H6b",
+      "arms": [
+        "lab",
+        "release",
+        "guarded"
+      ]
+    },
+    {
+      "id": "A10",
+      "arms": [
+        "release",
+        "lab",
+        "guarded"
+      ]
+    },
+    {
+      "id": "A02",
+      "arms": [
+        "lab",
+        "guarded",
+        "release"
+      ]
+    },
+    {
+      "id": "B14",
+      "arms": [
+        "guarded",
+        "release",
+        "lab"
+      ]
+    },
+    {
+      "id": "H1a",
+      "arms": [
+        "release",
+        "guarded",
+        "lab"
+      ]
+    },
+    {
+      "id": "B09",
+      "arms": [
+        "guarded",
+        "lab",
+        "release"
+      ]
+    },
+    {
+      "id": "B16",
+      "arms": [
+        "lab",
+        "release",
+        "guarded"
+      ]
+    },
+    {
+      "id": "H8b",
+      "arms": [
+        "release",
+        "lab",
+        "guarded"
+      ]
+    },
+    {
+      "id": "B11",
+      "arms": [
+        "lab",
+        "guarded",
+        "release"
+      ]
+    },
+    {
+      "id": "A14",
+      "arms": [
+        "guarded",
+        "release",
+        "lab"
+      ]
+    },
+    {
+      "id": "X09",
+      "arms": [
+        "release",
+        "guarded",
+        "lab"
+      ]
+    },
+    {
+      "id": "B06",
+      "arms": [
+        "guarded",
+        "lab",
+        "release"
+      ]
+    },
+    {
+      "id": "X03",
+      "arms": [
+        "lab",
+        "release",
+        "guarded"
+      ]
+    },
+    {
+      "id": "H4a",
+      "arms": [
+        "release",
+        "lab",
+        "guarded"
+      ]
+    },
+    {
+      "id": "B07",
+      "arms": [
+        "lab",
+        "guarded",
+        "release"
+      ]
+    },
+    {
+      "id": "H8a",
+      "arms": [
+        "guarded",
+        "release",
+        "lab"
+      ]
+    },
+    {
+      "id": "A08",
+      "arms": [
+        "release",
+        "guarded",
+        "lab"
+      ]
+    },
+    {
+      "id": "A04",
+      "arms": [
+        "guarded",
+        "lab",
+        "release"
+      ]
+    },
+    {
+      "id": "H5a",
+      "arms": [
+        "lab",
+        "release",
+        "guarded"
+      ]
+    },
+    {
+      "id": "X15",
+      "arms": [
+        "release",
+        "lab",
+        "guarded"
+      ]
+    },
+    {
+      "id": "X05",
+      "arms": [
+        "lab",
+        "guarded",
+        "release"
+      ]
+    },
+    {
+      "id": "A01",
+      "arms": [
+        "guarded",
+        "release",
+        "lab"
+      ]
+    },
+    {
+      "id": "X13",
+      "arms": [
+        "release",
+        "guarded",
+        "lab"
+      ]
+    },
+    {
+      "id": "B05",
+      "arms": [
+        "guarded",
+        "lab",
+        "release"
+      ]
+    },
+    {
+      "id": "H4b",
+      "arms": [
+        "lab",
+        "release",
+        "guarded"
+      ]
+    },
+    {
+      "id": "A05",
+      "arms": [
+        "release",
+        "lab",
+        "guarded"
+      ]
+    }
+  ]
+}
