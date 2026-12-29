@@ -1,4 +1,4 @@
-// Only the local example WAV varies. Use the original 80 ms playback,
+// Only the local example WAV varies. Use the current 80 ms playback,
 // loopback WebSocket, production VM and renderer. Never request a microphone.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -147,6 +147,12 @@ async function playback({ id, target }, mode) {
     assert(sent.every((x) => x.length === 2560))
     assert.equal(log.sent.length, sent.length)
     assert.equal(hash(Buffer.concat(sent)), hash(padded))
+    const sentMs = log.sent.map((at) => round(at - log.start))
+    // performance.now() is rounded by Chromium. The final packet can
+    // contain zeros, so only its non-padding samples have a deadline.
+    for (const [i, ms] of sentMs.entries()) {
+      assert(ms + 0.11 >= Math.min(duration, (i + 1) * 80), 'PCM sent before playback')
+    }
     const stop = log.stops[0]
     const end = packets.at(-1)
     assert(end.final && end.audioMs === 80 * sent.length)
@@ -179,6 +185,7 @@ async function playback({ id, target }, mode) {
       duration,
       packets: sent.length,
       sendStartMs: round(log.sent[0] - log.start),
+      sentMs,
       stopMs: round(stop - log.start),
       stopToDOM: round(log.end - stop),
       audioEndToDOM: round(log.end - log.start - duration),

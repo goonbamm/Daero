@@ -19,7 +19,9 @@ hf download k2-fsa/sherpa-onnx-streaming-zipformer-korean-2024-06-16 \
 python "$A/serve.py" "$M"
 ```
 
-Open `http://127.0.0.1:8787/` in Chromium on **the same machine**. Click **마이크 시작**, grant permission, say “팀별로 점수를 기록하고 합계를 보여 줘.”, then click **입력 종료** or wait for the 14 s cap. Use **음성으로 직접** for direct prediction and **텍스트 경유** for transcription with the research planner. The model is warm after server startup. Stop the server with Ctrl+C. The local server exposes a small renderer allowlist and the optional example, accepts one same-origin WebSocket, and persists no microphone audio, transcript or entries. Reloading loses edits.
+Open `http://127.0.0.1:8787/` in Chromium on **the same machine**. Click **마이크 시작**, grant permission, say “팀별로 점수를 기록하고 합계를 보여 줘.”, then click **입력 종료** or wait for the 14 s cap. Use **기존 직접** for direct prediction and **텍스트 경유** for transcription with the research planner. The model is warm after server startup. Stop the server with Ctrl+C. The local server exposes a small renderer allowlist and the optional example, accepts one same-origin WebSocket, and persists no microphone audio, transcript or entries. Reloading loses edits.
+
+To try the two-head profile with editable inputs during speech, start the server with `python "$A/serve.py" "$M" --agreement` and open [the staged mode](http://127.0.0.1:8787/?mode=staged). To use [optional automatic stop](endpoint/README.md) check the quiet interval before opening the microphone, or append `&end=auto` to that URL. The server is still local and one turn remains capped at 14 seconds.
 
 ## Regrade the published outputs
 

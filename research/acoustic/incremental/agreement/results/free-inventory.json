@@ -1,0 +1,584 @@
+{
+  "typedPublic": {
+    "freea000": {
+      "number": 1,
+      "text": [
+        "이름"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가",
+        "추첨"
+      ]
+    },
+    "freea003": {
+      "number": 4,
+      "text": [],
+      "numeric": [
+        "수량"
+      ],
+      "actions": [
+        "기록"
+      ]
+    },
+    "freea005": {
+      "number": 6,
+      "text": [
+        "기록일",
+        "기록"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ]
+    },
+    "freea010": {
+      "number": 11,
+      "text": [
+        "대상",
+        "날짜",
+        "담당자",
+        "회차"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freea010"
+    },
+    "freea011": {
+      "number": 12,
+      "text": [
+        "참여자",
+        "가능한_날짜"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freea011"
+    },
+    "freeb013": {
+      "number": 14,
+      "text": [],
+      "numeric": [
+        "총액_원",
+        "인원"
+      ],
+      "actions": [],
+      "actionTrace": "freeb013"
+    },
+    "freeb014": {
+      "number": 15,
+      "text": [
+        "대상",
+        "날짜",
+        "담당자",
+        "회차"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freeb014"
+    },
+    "freeb022": {
+      "number": 23,
+      "text": [
+        "참여자",
+        "가능한_날짜"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ]
+    },
+    "freeb023": {
+      "number": 24,
+      "text": [
+        "입력_세탁기",
+        "입력_돌_때쯤_이불",
+        "일치_돌_때쯤_이불"
+      ],
+      "numeric": [],
+      "actions": [
+        "기록",
+        "수정 저장",
+        "수정 취소",
+        "선택한 기록 삭제"
+      ]
+    },
+    "freec025": {
+      "number": 26,
+      "text": [
+        "이름"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가",
+        "섞기"
+      ],
+      "first": [
+        "녹두",
+        "감자",
+        "콩"
+      ],
+      "remaining": [
+        "녹두",
+        "콩"
+      ]
+    },
+    "freec026": {
+      "number": 27,
+      "text": [
+        "대상",
+        "날짜",
+        "담당자",
+        "회차"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freec026"
+    },
+    "freec029": {
+      "number": 30,
+      "text": [
+        "이름",
+        "물건"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freec029"
+    },
+    "freec031": {
+      "number": 32,
+      "text": [
+        "항목"
+      ],
+      "numeric": [
+        "가격_원"
+      ],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freec031"
+    },
+    "freec032": {
+      "number": 33,
+      "text": [],
+      "numeric": [
+        "목표_원",
+        "금액_원"
+      ],
+      "actions": [
+        "저축"
+      ]
+    }
+  },
+  "typedResearch": {
+    "freea000": {
+      "number": 1,
+      "text": [
+        "이름"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가",
+        "추첨"
+      ]
+    },
+    "freea003": {
+      "number": 4,
+      "text": [],
+      "numeric": [
+        "수량"
+      ],
+      "actions": [
+        "추가"
+      ]
+    },
+    "freea005": {
+      "number": 6,
+      "text": [
+        "기록일",
+        "기록"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ]
+    },
+    "freea010": {
+      "number": 11,
+      "text": [
+        "대상",
+        "날짜",
+        "담당자",
+        "회차"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freea010"
+    },
+    "freea011": {
+      "number": 12,
+      "text": [
+        "참여자",
+        "가능한_날짜"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freea011"
+    },
+    "freeb013": {
+      "number": 14,
+      "text": [],
+      "numeric": [
+        "총액_원",
+        "인원"
+      ],
+      "actions": [],
+      "actionTrace": "freeb013"
+    },
+    "freeb014": {
+      "number": 15,
+      "text": [
+        "대상",
+        "날짜",
+        "담당자",
+        "회차"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freeb014"
+    },
+    "freeb020": {
+      "number": 21,
+      "text": [],
+      "numeric": [
+        "금액"
+      ],
+      "actions": [
+        "추가"
+      ]
+    },
+    "freeb022": {
+      "number": 23,
+      "text": [
+        "참여자",
+        "가능한_날짜"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ]
+    },
+    "freeb023": {
+      "number": 24,
+      "text": [
+        "입력_세탁기",
+        "입력_돌_때쯤_이불",
+        "일치_돌_때쯤_이불"
+      ],
+      "numeric": [],
+      "actions": [
+        "기록",
+        "수정 저장",
+        "수정 취소",
+        "선택한 기록 삭제"
+      ]
+    },
+    "freec025": {
+      "number": 26,
+      "text": [
+        "이름"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가",
+        "섞기"
+      ],
+      "first": [
+        "녹두",
+        "감자",
+        "콩"
+      ],
+      "remaining": [
+        "녹두",
+        "콩"
+      ]
+    },
+    "freec026": {
+      "number": 27,
+      "text": [
+        "대상",
+        "날짜",
+        "담당자",
+        "회차"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freec026"
+    },
+    "freec029": {
+      "number": 30,
+      "text": [
+        "이름",
+        "물건"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freec029"
+    },
+    "freec031": {
+      "number": 32,
+      "text": [
+        "항목"
+      ],
+      "numeric": [
+        "가격_원"
+      ],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freec031"
+    },
+    "freec032": {
+      "number": 33,
+      "text": [],
+      "numeric": [
+        "목표_원",
+        "금액_원"
+      ],
+      "actions": [
+        "저축"
+      ]
+    }
+  },
+  "asrPublic": {
+    "freea003": {
+      "number": 4,
+      "text": [],
+      "numeric": [
+        "수량"
+      ],
+      "actions": [
+        "기록"
+      ]
+    },
+    "freea011": {
+      "number": 12,
+      "text": [
+        "일정",
+        "날짜",
+        "시작_시각"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ]
+    },
+    "freeb013": {
+      "number": 14,
+      "text": [],
+      "numeric": [
+        "총액_원",
+        "인원"
+      ],
+      "actions": [],
+      "actionTrace": "freeb013"
+    },
+    "freeb019": {
+      "number": 20,
+      "text": [],
+      "numeric": [
+        "목표_원",
+        "금액_원"
+      ],
+      "actions": [
+        "저축"
+      ]
+    },
+    "freeb022": {
+      "number": 23,
+      "text": [
+        "참여자",
+        "가능한_날짜"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ]
+    },
+    "freec025": {
+      "number": 26,
+      "text": [
+        "이름"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가",
+        "섞기"
+      ],
+      "first": [
+        "녹두",
+        "감자",
+        "콩"
+      ],
+      "remaining": [
+        "녹두",
+        "콩"
+      ]
+    },
+    "freec029": {
+      "number": 30,
+      "text": [
+        "이름",
+        "물건"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freec029"
+    },
+    "freec031": {
+      "number": 32,
+      "text": [
+        "항목"
+      ],
+      "numeric": [
+        "가격_원"
+      ],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freec031"
+    }
+  },
+  "asrResearch": {
+    "freea003": {
+      "number": 4,
+      "text": [],
+      "numeric": [
+        "수량"
+      ],
+      "actions": [
+        "기록"
+      ]
+    },
+    "freea011": {
+      "number": 12,
+      "text": [
+        "일정",
+        "날짜",
+        "시작_시각"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ]
+    },
+    "freeb013": {
+      "number": 14,
+      "text": [],
+      "numeric": [
+        "총액_원",
+        "인원"
+      ],
+      "actions": [],
+      "actionTrace": "freeb013"
+    },
+    "freeb019": {
+      "number": 20,
+      "text": [],
+      "numeric": [
+        "목표_원",
+        "금액_원"
+      ],
+      "actions": [
+        "저축"
+      ]
+    },
+    "freeb020": {
+      "number": 21,
+      "text": [],
+      "numeric": [
+        "금액"
+      ],
+      "actions": [
+        "추가"
+      ]
+    },
+    "freeb022": {
+      "number": 23,
+      "text": [
+        "참여자",
+        "가능한_날짜"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ]
+    },
+    "freec025": {
+      "number": 26,
+      "text": [
+        "이름"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가",
+        "섞기"
+      ],
+      "first": [
+        "녹두",
+        "감자",
+        "콩"
+      ],
+      "remaining": [
+        "녹두",
+        "콩"
+      ]
+    },
+    "freec029": {
+      "number": 30,
+      "text": [
+        "이름",
+        "물건"
+      ],
+      "numeric": [],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freec029"
+    },
+    "freec031": {
+      "number": 32,
+      "text": [
+        "항목"
+      ],
+      "numeric": [
+        "가격_원"
+      ],
+      "actions": [
+        "추가"
+      ],
+      "actionTrace": "freec031"
+    }
+  }
+}

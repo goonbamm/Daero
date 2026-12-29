@@ -18,12 +18,12 @@
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python research/acoustic/serve.py ../daero-voice-data/zip-stream
 ```
 
-1. 같은 컴퓨터에서 `http://127.0.0.1:8787/`을 엽니다. **음성으로 직접**을 선택하고 **마이크 시작**을 누릅니다.
+1. 같은 컴퓨터에서 `http://127.0.0.1:8787/`을 엽니다. **기존 직접**을 선택하고 **마이크 시작**을 누릅니다.
 2. “팀별로 점수를 기록하고 합계를 보여 줘.”라고 말합니다. 초안에 팀과 점수 입력란이 나타나면 **청팀**, **47**을 입력하고 **추가**를 누릅니다.
 3. **입력 종료**를 누릅니다. 최종 설계와 저장 방식이 같으면 입력을 유지합니다. 달라지면 편집한 초안과 최종안을 나누어 보여 줍니다. **설계와 실행 코드**를 열어 집계와 저장 동작을 확인할 수 있습니다.
 4. **텍스트 경유**로 바꾸면 음성 인식문도 보입니다. 같은 음성을 쓰려면 [합성 예시](REPRODUCE.md#synthetic-example-and-live-browser-test)로 서버를 실행하고 **예시 듣기**를 선택합니다.
 
-한 번에 한 사람, 요청 하나, 최대 14초입니다. 사용자가 종료를 누르거나 시간 제한에 도달하면 마지막 결과가 나옵니다. 자동으로 말끝을 감지하는 기능은 없습니다. 서버는 루프백에만 열리고 음성·인식문을 파일로 남기지 않습니다. 마이크 실험은 GitHub Pages의 기본 동작과 분리했습니다.
+한 번에 한 사람, 요청 하나, 최대 14초입니다. 기본은 수동 종료입니다. 마이크를 열기 전에 [자동 종료](endpoint/README.md)를 선택하면 말한 뒤 약 1.6초간 조용할 때 종료를 요청합니다. 서버는 루프백에만 열리고 음성·인식문을 파일로 남기지 않습니다. 마이크 실험은 GitHub Pages의 기본 동작과 분리했습니다.
 
 ## 음성에서 앱까지
 
@@ -83,6 +83,6 @@ The browser streams 80 ms PCM16 blocks over a loopback WebSocket. A frozen Korea
 | ASR and public planner | 1/24 | 1/24 | 20/24 | 63.2 ms |
 | ASR and domain rules | 8/24 | 7/24 | 9/24 | 58.4 ms |
 
-These are warm CPU measurements with simulated block arrivals. A separate [live browser check](results/browser.json) used a synthetic microphone and retained a row entered during speech. Stopping is manual with a 14-second cap. Human voices, noise, automatic endpointing and hardware microphone latency remain untested.
+These are warm CPU measurements with simulated block arrivals. A separate [live browser check](results/browser.json) used a synthetic microphone and retained a row entered during speech. This trial used explicit stopping. The [optional silence detector](endpoint/README.md) was added in a later study. Human app requests and hardware microphone latency remain unverified.
 
 A separate AI author wrote the prompts after the model was frozen. Direct prediction passed 24/24 held-out combinations in a controlled wording, but only 2 of the 4 free-form requests with held-out combinations. It emitted a records app for 10/12 out-of-domain requests. Only 6/24 new in-domain utterances got a stable early answer without a preceding wrong draft. The paired result against the research planner was inconclusive (6 wins, 2 losses, two-sided exact p = 0.289). The output domain is limited to 120 combinations. This experiment leaves the public demo unchanged.

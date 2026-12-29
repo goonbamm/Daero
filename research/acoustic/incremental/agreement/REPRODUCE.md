@@ -128,7 +128,7 @@ Stop both servers with Ctrl+C. The archived results can also be checked offline 
 node "$J/verify_browser.mjs" "$J/results" "$J/results/live.json"
 ```
 
-The [selection plan](BROWSER.ko.md) fixes 18 utterances before the primary run. Playwright supplies the chosen WAV at the local `/example.wav` route. All computation runs through the real servers. The page schedules 80 ms sends at playback speed. A browser timestamp records the start call, each send, and each animation frame where the screen state changed. The final time comes from the first such frame after the stream has settled. A second check verifies the byte-for-byte padded WebSocket data, the original PCM digest, the actions available and VM behavior for the emitted programs. It also checks that the final visible source matches the received source.
+The [selection plan](BROWSER.ko.md) fixes 18 utterances before the primary run. Playwright supplies the chosen WAV at the local `/example.wav` route. All computation runs through the real servers. The page schedules 80 ms sends at playback speed. For the original timer and event format use [the archived code](https://github.com/goonbamm/Daero/tree/4a3ebcca1a0d86f2b5f5a20545e285e7ccce50eb/research/acoustic/incremental/agreement). Current runs use [absolute playback deadlines](../../endpoint/README.md) and log the time of each send. A browser timestamp records the start call, each send, and each animation frame where the screen state changed. The final time comes from the first such frame after the stream has settled. A second check verifies the byte-for-byte padded WebSocket data, the original PCM digest, the actions available and VM behavior for the emitted programs. It also checks that the final visible source matches the received source.
 
 This exact-label browser test requires an **추가** button along with a VM pass. A correct VM using a different action label is counted separately under `vmPass`. After the last time sample the test enters 47, adds that row and checks that a displayed number or table cell contains 47. The action check is additional evidence and does not change the recorded times.
 
@@ -150,4 +150,6 @@ cmp "$J/results/open-audio.json" "$T/open-audio.json"
 cmp "$J/results/open-specs.json" "$T/open-specs.json"
 node "$J/free_actions.mjs" "$T/open-specs.json" > "$T/open-actions.json"
 cmp "$J/results/open-actions.json" "$T/open-actions.json"
+node "$J/free_inventory.mjs" "$T/open-specs.json" "$T/open-actions.json" > "$T/free-inventory.json"
+cmp "$J/results/free-inventory.json" "$T/free-inventory.json"
 ```

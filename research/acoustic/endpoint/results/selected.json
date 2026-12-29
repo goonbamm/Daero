@@ -1,0 +1,5072 @@
+{
+  "task": "check",
+  "n": 180,
+  "summary": [
+    {
+      "ms": 1600,
+      "clean": {
+        "early": 0,
+        "complete": 180,
+        "missing": 0,
+        "p50": 1633.5,
+        "p95": 1673.5
+      },
+      "noise": {
+        "early": 0,
+        "complete": 180,
+        "missing": 0,
+        "p50": 1604.38,
+        "p95": 1650.13
+      },
+      "pause": {
+        "early": 0,
+        "complete": 180,
+        "missing": 0,
+        "p50": 1633.5,
+        "p95": 1673.5
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "sealca000",
+      "pcm": "0b954db5d273562a4077906cad46f3dd0557bc649be54c07a9272fdf24e93d48",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 4935.875,
+        "stops": [
+          6560
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 4935.875,
+        "stops": [
+          6560
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 5255.875,
+        "stops": [
+          6880
+        ]
+      }
+    },
+    {
+      "id": "sealca001",
+      "pcm": "952cfd1d20586ee3526bd9a4b3881427276146a965961b188aa10e20dbec4fa2",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 4863.0625,
+        "stops": [
+          6480
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 4863.0625,
+        "stops": [
+          6480
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5183.0625,
+        "stops": [
+          6800
+        ]
+      }
+    },
+    {
+      "id": "sealca002",
+      "pcm": "7654dde566cdd86fb10c88c8dfde981524b405ba12d6756959d95a6ec5bfc202",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5399.6875,
+        "stops": [
+          7040
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5399.6875,
+        "stops": [
+          6960
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 5719.6875,
+        "stops": [
+          7360
+        ]
+      }
+    },
+    {
+      "id": "sealca003",
+      "pcm": "8a5a1bab41a5c890d35df07214b3367aa6bf5e56573141fdec49c42def034c35",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7154,
+        "stops": [
+          8800
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7154,
+        "stops": [
+          8800
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 7474,
+        "stops": [
+          9120
+        ]
+      }
+    },
+    {
+      "id": "sealca004",
+      "pcm": "5769b7f0f13ef2e257d8badab83cec0c25013d017c1014396c84ded8ef152ac7",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5218.625,
+        "stops": [
+          6880
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5218.625,
+        "stops": [
+          6800
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 5538.625,
+        "stops": [
+          7200
+        ]
+      }
+    },
+    {
+      "id": "sealca005",
+      "pcm": "794256bfeacb127778aa2706856baa452ee2348b2b5d9e0bbd7fc60e965cdc0d",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 7162.4375,
+        "stops": [
+          8800
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 7162.4375,
+        "stops": [
+          8720
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 7482.4375,
+        "stops": [
+          9120
+        ]
+      }
+    },
+    {
+      "id": "sealca006",
+      "pcm": "e8f7e5eeb6ab6b81895041ed2c366e793073df51d09c9a8b326e13ac6ede7719",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 4801.4375,
+        "stops": [
+          6480
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 4801.4375,
+        "stops": [
+          6400
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5121.4375,
+        "stops": [
+          6800
+        ]
+      }
+    },
+    {
+      "id": "sealca007",
+      "pcm": "c0b9a2e64b722f369a219ecc34916e53014dddd32e7a6e591f3790ba306af67e",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4614.5,
+        "stops": [
+          6240
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4614.5,
+        "stops": [
+          6240
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 4934.5,
+        "stops": [
+          6560
+        ]
+      }
+    },
+    {
+      "id": "sealca008",
+      "pcm": "4bb26490b6ba25e6bd23a31aff63b503c7da4ee1ad01ad911a6f31b22bfec0a9",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 4980.3125,
+        "stops": [
+          6640
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 4980.3125,
+        "stops": [
+          6640
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 5300.3125,
+        "stops": [
+          6960
+        ]
+      }
+    },
+    {
+      "id": "sealca009",
+      "pcm": "1bac57695d9230f342da7c2405c8949a24122f9d8a37c47fd8f730f69a6945b2",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6464.6875,
+        "stops": [
+          8080
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6464.6875,
+        "stops": [
+          8080
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 6784.6875,
+        "stops": [
+          8400
+        ]
+      }
+    },
+    {
+      "id": "sealca010",
+      "pcm": "2c6b1447e2cfb4968cd1d6c6bc5af044b5e0e2eccd8c411c313e1e8504f29cd1",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5988.9375,
+        "stops": [
+          7600
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5988.9375,
+        "stops": [
+          7600
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6308.9375,
+        "stops": [
+          7920
+        ]
+      }
+    },
+    {
+      "id": "sealca011",
+      "pcm": "1b963badb577643632a67ef8872d860fd940d6382d4c37de8f73e37749515917",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5423.3125,
+        "stops": [
+          7040
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5423.3125,
+        "stops": [
+          7040
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5743.3125,
+        "stops": [
+          7360
+        ]
+      }
+    },
+    {
+      "id": "sealca012",
+      "pcm": "d2994387d5728ff48f390d958f9461d6ee4308c0929bc4327543b2a340911e67",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5869.6875,
+        "stops": [
+          7520
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5869.6875,
+        "stops": [
+          7520
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6189.6875,
+        "stops": [
+          7840
+        ]
+      }
+    },
+    {
+      "id": "sealca013",
+      "pcm": "86c1a2b38c50fdd2976b435ca19389a04fad9da3158b0b5464c431cb98132b85",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6622.125,
+        "stops": [
+          8240
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6622.125,
+        "stops": [
+          8240
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6942.125,
+        "stops": [
+          8560
+        ]
+      }
+    },
+    {
+      "id": "sealca014",
+      "pcm": "7bf4514e1f36c8b5eb6eb1711c576ce8564ee61aefbeb05b7191e33fbd1baa8c",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5013.75,
+        "stops": [
+          6640
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5013.75,
+        "stops": [
+          6640
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 5333.75,
+        "stops": [
+          6960
+        ]
+      }
+    },
+    {
+      "id": "sealca015",
+      "pcm": "7220e1d5f9df83d0cedc43313743f7e00c218725d6757c13a6ac6e0674f3812d",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6556.125,
+        "stops": [
+          8160
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6556.125,
+        "stops": [
+          8160
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6876.125,
+        "stops": [
+          8480
+        ]
+      }
+    },
+    {
+      "id": "sealca016",
+      "pcm": "be69bff5ed30763a855c8c603fbeaf7ef6c7c2ef1392a8b99432c0e88f8577b0",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 4200.0625,
+        "stops": [
+          5840
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 4200.0625,
+        "stops": [
+          5840
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 4520.0625,
+        "stops": [
+          6160
+        ]
+      }
+    },
+    {
+      "id": "sealca017",
+      "pcm": "83fe8fd16c6dcb054f59dbf3a3da3dd708db8ca9bbdfa8c3d8ffb3c73241fc75",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4689.0625,
+        "stops": [
+          6320
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4689.0625,
+        "stops": [
+          6320
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 5009.0625,
+        "stops": [
+          6640
+        ]
+      }
+    },
+    {
+      "id": "sealca018",
+      "pcm": "31b869adf9b842c1297441d928c13aa781a91afdee8bb4a9877b2f585b7cf8c8",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6514.875,
+        "stops": [
+          8160
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6514.875,
+        "stops": [
+          8080
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6834.875,
+        "stops": [
+          8480
+        ]
+      }
+    },
+    {
+      "id": "sealca019",
+      "pcm": "a59743617b8afbead576703312698c81051b00ef855abf0eb68ff7cba2eac4b6",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6634.5,
+        "stops": [
+          8240
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6634.5,
+        "stops": [
+          8160
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 6954.5,
+        "stops": [
+          8560
+        ]
+      }
+    },
+    {
+      "id": "sealca020",
+      "pcm": "4822b4bf9da4952719307a1a4a419e4038220508d29f6b68a03f69c523838328",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5792.5,
+        "stops": [
+          7440
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5792.5,
+        "stops": [
+          7360
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6112.5,
+        "stops": [
+          7760
+        ]
+      }
+    },
+    {
+      "id": "sealca021",
+      "pcm": "06eefacf260f2fe3e2290795fef720f9a159ec5b107ba8cf85cc2839780d3bbf",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5803.5625,
+        "stops": [
+          7440
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5803.5625,
+        "stops": [
+          7440
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 6123.5625,
+        "stops": [
+          7760
+        ]
+      }
+    },
+    {
+      "id": "sealca022",
+      "pcm": "bc028ef12ac5303209a13703a666110d1db4c16db5744c4c3808db4b2073cfab",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5461,
+        "stops": [
+          7120
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5461,
+        "stops": [
+          7040
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 5781,
+        "stops": [
+          7440
+        ]
+      }
+    },
+    {
+      "id": "sealca023",
+      "pcm": "1a086195be13ab9aecd962929d979be100d68b3098e69a301f59cd3ba3ddd8e6",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 4869.5625,
+        "stops": [
+          6480
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 4869.5625,
+        "stops": [
+          6400
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 5189.5625,
+        "stops": [
+          6800
+        ]
+      }
+    },
+    {
+      "id": "sealca024",
+      "pcm": "c7bcdf6e1069e1b58b74e3a792b7110d10cfe49786fa5f9edc761600feec4429",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6954.5625,
+        "stops": [
+          8560
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6954.5625,
+        "stops": [
+          8560
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 7274.5625,
+        "stops": [
+          8880
+        ]
+      }
+    },
+    {
+      "id": "sealca025",
+      "pcm": "2ae29076057bb9a1ec265d5355313c89dcbb317a84d042cced9bb08b1c978dc5",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5835.8125,
+        "stops": [
+          7440
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5835.8125,
+        "stops": [
+          7440
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6155.8125,
+        "stops": [
+          7760
+        ]
+      }
+    },
+    {
+      "id": "sealca026",
+      "pcm": "ca6f5ed10a96b5c4a3d62e286d65090f461c6629b55445bca6a78ef7052b6f85",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5456.625,
+        "stops": [
+          7120
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5456.625,
+        "stops": [
+          7040
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5776.625,
+        "stops": [
+          7440
+        ]
+      }
+    },
+    {
+      "id": "sealca027",
+      "pcm": "240285ad9d1e0d5f7de6f042fb8a8e8c20e7254272c21ddd9b31502f83c44ddf",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5804.125,
+        "stops": [
+          7440
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5804.125,
+        "stops": [
+          7440
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6124.125,
+        "stops": [
+          7760
+        ]
+      }
+    },
+    {
+      "id": "sealca028",
+      "pcm": "bcc066f9e102bd4f483750ec5eab4c40999f2adf65776546dd3288088cc85a7f",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6352.5625,
+        "stops": [
+          8000
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6352.5625,
+        "stops": [
+          8000
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6672.5625,
+        "stops": [
+          8320
+        ]
+      }
+    },
+    {
+      "id": "sealca029",
+      "pcm": "f5d052b2929c52c4bfc15394793e9c4424b6f60896bf4265390eb470b7e660a2",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6746.25,
+        "stops": [
+          8400
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6746.25,
+        "stops": [
+          8400
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 7066.25,
+        "stops": [
+          8720
+        ]
+      }
+    },
+    {
+      "id": "sealca030",
+      "pcm": "3dbb284817d0cf0109a8579f735ab5a9e6ced5c3b49adb0a505600f397b634df",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5635.875,
+        "stops": [
+          7280
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5635.875,
+        "stops": [
+          7200
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 5955.875,
+        "stops": [
+          7600
+        ]
+      }
+    },
+    {
+      "id": "sealca031",
+      "pcm": "eaaf6c58216be246d4db59be20b1a661d1fa71e57092aa81c251142adfb433b0",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5749.875,
+        "stops": [
+          7360
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5749.875,
+        "stops": [
+          7360
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 6069.875,
+        "stops": [
+          7680
+        ]
+      }
+    },
+    {
+      "id": "sealca032",
+      "pcm": "9b42604771c7d6cf613f3799fafd427c5462c769466b3f2c96bafb92b6c4a40d",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4497.1875,
+        "stops": [
+          6160
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4497.1875,
+        "stops": [
+          6160
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 4817.1875,
+        "stops": [
+          6480
+        ]
+      }
+    },
+    {
+      "id": "sealca033",
+      "pcm": "47072a24f4d556de3622a1e658e4f131860d3b233e10d54279cd1d9acc1cdc9e",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7486.5,
+        "stops": [
+          9120
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7486.5,
+        "stops": [
+          9120
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 7806.5,
+        "stops": [
+          9440
+        ]
+      }
+    },
+    {
+      "id": "sealca034",
+      "pcm": "1ac79ab90a7c0724bdd90d04a9353ae053246e016b3e53a891f5d549c2c7a6b2",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 4052.25,
+        "stops": [
+          5680
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 4052.25,
+        "stops": [
+          5680
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 4372.25,
+        "stops": [
+          6000
+        ]
+      }
+    },
+    {
+      "id": "sealca035",
+      "pcm": "92d05226c8a4e7ebacf2007cc3ff61a16d472db8b7f294d7d5e125ee017f2a7c",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6111.0625,
+        "stops": [
+          7760
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6111.0625,
+        "stops": [
+          7680
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6431.0625,
+        "stops": [
+          8080
+        ]
+      }
+    },
+    {
+      "id": "sealca036",
+      "pcm": "cb79e161079456b5de1eb92eab4b223db5682cd364b9841610901b89ce5c3ae5",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5514.875,
+        "stops": [
+          7120
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5514.875,
+        "stops": [
+          7120
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5834.875,
+        "stops": [
+          7440
+        ]
+      }
+    },
+    {
+      "id": "sealca037",
+      "pcm": "f6912538fde7dc0f55bb348a3fac4166d58eb4beed6ed632f230c1e83e0691f3",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4760.0625,
+        "stops": [
+          6400
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4760.0625,
+        "stops": [
+          6400
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 5080.0625,
+        "stops": [
+          6720
+        ]
+      }
+    },
+    {
+      "id": "sealca038",
+      "pcm": "11c72370989f6c8b3b67642cf57bf845363cce9b230ac6eeefa94e09429f42d1",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6376.375,
+        "stops": [
+          8000
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6376.375,
+        "stops": [
+          8000
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6696.375,
+        "stops": [
+          8320
+        ]
+      }
+    },
+    {
+      "id": "sealca039",
+      "pcm": "d3c85a998b50ce7ec75d71493fea859de79d6adb1c8abbda804b74a174005405",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6833.5625,
+        "stops": [
+          8480
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6833.5625,
+        "stops": [
+          8400
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 7153.5625,
+        "stops": [
+          8800
+        ]
+      }
+    },
+    {
+      "id": "sealca040",
+      "pcm": "fecd556e7649d0efd2973eaf642feed4b53f3608685655ba1e562217e7298d6c",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5214.3125,
+        "stops": [
+          6880
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5214.3125,
+        "stops": [
+          6880
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 5534.3125,
+        "stops": [
+          7200
+        ]
+      }
+    },
+    {
+      "id": "sealca041",
+      "pcm": "42b806a19638985f1779b3eeea66d436a6c0841466d6474313b6fbaa603505b4",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6156.6875,
+        "stops": [
+          7760
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6156.6875,
+        "stops": [
+          7760
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 6476.6875,
+        "stops": [
+          8080
+        ]
+      }
+    },
+    {
+      "id": "sealca042",
+      "pcm": "a94357d70f708d87350c79aba9cbf49e94571e2794e76bce744835c48034dac2",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4263.9375,
+        "stops": [
+          5920
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4263.9375,
+        "stops": [
+          5840
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 4583.9375,
+        "stops": [
+          6240
+        ]
+      }
+    },
+    {
+      "id": "sealca043",
+      "pcm": "b466cae6243384eb864aab64c3b98a92aa0eb8e13ac815efb8ef1c817d58cbfc",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6451.5,
+        "stops": [
+          8000
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6451.5,
+        "stops": [
+          8000
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6771.5,
+        "stops": [
+          8320
+        ]
+      }
+    },
+    {
+      "id": "sealca044",
+      "pcm": "171d8a2cca110f84ab2a13be837131233d0f632c7e522f4ede29f32d8ef44222",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5468.1875,
+        "stops": [
+          7120
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5468.1875,
+        "stops": [
+          7120
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 5788.1875,
+        "stops": [
+          7440
+        ]
+      }
+    },
+    {
+      "id": "sealca045",
+      "pcm": "ffbbd667fd0fc8a8d7d7d0dacbde9adf2af73575f34946dec42df0990c54d9fc",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6552.6875,
+        "stops": [
+          8160
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6552.6875,
+        "stops": [
+          8080
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6872.6875,
+        "stops": [
+          8480
+        ]
+      }
+    },
+    {
+      "id": "sealca046",
+      "pcm": "dbffc5db183a4c13080be5a3c70457bb9c1926362f4abb85c37b68b74d2d10e9",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5654.6875,
+        "stops": [
+          7280
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5654.6875,
+        "stops": [
+          7280
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5974.6875,
+        "stops": [
+          7600
+        ]
+      }
+    },
+    {
+      "id": "sealca047",
+      "pcm": "f90cca65f3592818cffc6f3bd82856bb980c19cdeea568f39aec77973607a0ab",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4564.4375,
+        "stops": [
+          6240
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4564.4375,
+        "stops": [
+          6160
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 4884.4375,
+        "stops": [
+          6560
+        ]
+      }
+    },
+    {
+      "id": "sealca048",
+      "pcm": "c026926e8bd5dfb8d9a4ece305c126da17c7d836ccdbd947216538e5b8242c67",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5122.4375,
+        "stops": [
+          6800
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5122.4375,
+        "stops": [
+          6720
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 5442.4375,
+        "stops": [
+          7120
+        ]
+      }
+    },
+    {
+      "id": "sealca049",
+      "pcm": "a16579fc5d540171d4e284b161dc79a975560e75f4763924d7f6435ff23b3663",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6223.0625,
+        "stops": [
+          7840
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6223.0625,
+        "stops": [
+          7840
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 6543.0625,
+        "stops": [
+          8160
+        ]
+      }
+    },
+    {
+      "id": "sealca050",
+      "pcm": "f295ceffe79b2811f4dfd42c4f686e03b07f33df19b19097d91023e61b3e6ea0",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5007.125,
+        "stops": [
+          6640
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5007.125,
+        "stops": [
+          6560
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 5327.125,
+        "stops": [
+          6960
+        ]
+      }
+    },
+    {
+      "id": "sealca051",
+      "pcm": "d9d41cd60561dd657ed34cbd6ab6d0cc949e327f586f7b0b8aecfccba4f6c97e",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5461.3125,
+        "stops": [
+          7120
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5461.3125,
+        "stops": [
+          7040
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5781.3125,
+        "stops": [
+          7440
+        ]
+      }
+    },
+    {
+      "id": "sealca052",
+      "pcm": "b5fd8f318c470e09331af345091632481130f60eefb7eacda5da9107e32155a8",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4547.0625,
+        "stops": [
+          6160
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4547.0625,
+        "stops": [
+          6160
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 4867.0625,
+        "stops": [
+          6480
+        ]
+      }
+    },
+    {
+      "id": "sealca053",
+      "pcm": "c13427aa55e8cb23631d105176355515e37c23f0fda5ac528d11fd94bbe27ca9",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5180.8125,
+        "stops": [
+          6800
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5180.8125,
+        "stops": [
+          6800
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 5500.8125,
+        "stops": [
+          7120
+        ]
+      }
+    },
+    {
+      "id": "sealca054",
+      "pcm": "508bbe16a938e113836e66afc172688ea4aea6a025d3ee822337480553e143c9",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 4565.5,
+        "stops": [
+          6240
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 4565.5,
+        "stops": [
+          6160
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 4885.5,
+        "stops": [
+          6560
+        ]
+      }
+    },
+    {
+      "id": "sealca055",
+      "pcm": "211e2d9b5e3035c4d27fd2cedd476f270a5ac5a40407e6d333feb9c901cfee15",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6065.25,
+        "stops": [
+          7680
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6065.25,
+        "stops": [
+          7680
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6385.25,
+        "stops": [
+          8000
+        ]
+      }
+    },
+    {
+      "id": "sealca056",
+      "pcm": "99819820beddba84c398d845b6150372ebb2f4323087be17abc72b12cf602f77",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5526.5,
+        "stops": [
+          7200
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5526.5,
+        "stops": [
+          7120
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5846.5,
+        "stops": [
+          7520
+        ]
+      }
+    },
+    {
+      "id": "sealca057",
+      "pcm": "c354887a191f2c5fcd9e6567168d0c958a314ce9c884a02a10f159fd83573f52",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5195,
+        "stops": [
+          6800
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5195,
+        "stops": [
+          6800
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 5515,
+        "stops": [
+          7120
+        ]
+      }
+    },
+    {
+      "id": "sealca058",
+      "pcm": "c17707fb89706e4a0c399ad8ccc302568590cc391520c428b45fd568f1972359",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 4415.25,
+        "stops": [
+          6080
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 4415.25,
+        "stops": [
+          6000
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 4735.25,
+        "stops": [
+          6400
+        ]
+      }
+    },
+    {
+      "id": "sealca059",
+      "pcm": "e939f4ace8dda61d2cab2616b9d134d83f9d08a53d2c7629bc9b22b8af5a7603",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6586.5,
+        "stops": [
+          8240
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6586.5,
+        "stops": [
+          8160
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 6906.5,
+        "stops": [
+          8560
+        ]
+      }
+    },
+    {
+      "id": "sealcb060",
+      "pcm": "0065dc9c2832a8844b9208a477f041af917fcaeb92f6f34661b2c6a2f30f5ed5",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 7714.1875,
+        "stops": [
+          9360
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 7714.1875,
+        "stops": [
+          9280
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 8034.1875,
+        "stops": [
+          9680
+        ]
+      }
+    },
+    {
+      "id": "sealcb061",
+      "pcm": "8c5f150350c53e1b76e06923ae0c59a651860f0bef3bec0144e8e4e0f714e607",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5502.8125,
+        "stops": [
+          7120
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5502.8125,
+        "stops": [
+          7120
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5822.8125,
+        "stops": [
+          7440
+        ]
+      }
+    },
+    {
+      "id": "sealcb062",
+      "pcm": "b1ebf1f4e4feb6742dc2f2c26ff75df10c0c22eabe51e229329adafcb2e9b694",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 7250.9375,
+        "stops": [
+          8880
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 7250.9375,
+        "stops": [
+          8800
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 7570.9375,
+        "stops": [
+          9200
+        ]
+      }
+    },
+    {
+      "id": "sealcb063",
+      "pcm": "cc3de6a2da0f1f4c08387a20896eacd331d4fc228d02efbbdad44b0212dd2f14",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5764.0625,
+        "stops": [
+          7440
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5764.0625,
+        "stops": [
+          7360
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6084.0625,
+        "stops": [
+          7760
+        ]
+      }
+    },
+    {
+      "id": "sealcb064",
+      "pcm": "421315fb5155f934c3147e8949a5cbb30e29a1a608df31bbc7f87020078d8871",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7501.875,
+        "stops": [
+          9120
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7501.875,
+        "stops": [
+          9120
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 7821.875,
+        "stops": [
+          9440
+        ]
+      }
+    },
+    {
+      "id": "sealcb065",
+      "pcm": "29f9e70266bdafc539e1d61c5cf47e7c9d8c86cc0e58aa51327577c875e29129",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6173.875,
+        "stops": [
+          7840
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6173.875,
+        "stops": [
+          7760
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6493.875,
+        "stops": [
+          8160
+        ]
+      }
+    },
+    {
+      "id": "sealcb066",
+      "pcm": "5142d9ea7772fd669b06f6964b419693b9dff2fee49caf153237e59db34d50bc",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6849.4375,
+        "stops": [
+          8480
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6849.4375,
+        "stops": [
+          8400
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 7169.4375,
+        "stops": [
+          8800
+        ]
+      }
+    },
+    {
+      "id": "sealcb067",
+      "pcm": "a51b1e47ca53b93a272054663d04bcc03b6c4f7572c4958941ed02932b230809",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 7282.4375,
+        "stops": [
+          8880
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 7282.4375,
+        "stops": [
+          8880
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 7602.4375,
+        "stops": [
+          9200
+        ]
+      }
+    },
+    {
+      "id": "sealcb068",
+      "pcm": "6c7b3a86d2551e2e9ca423bb745464f52289f316287eac5caaba1f7ca82f6f40",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5828.9375,
+        "stops": [
+          7440
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5828.9375,
+        "stops": [
+          7360
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6148.9375,
+        "stops": [
+          7760
+        ]
+      }
+    },
+    {
+      "id": "sealcb069",
+      "pcm": "0856610fdc8a9875a033d9ef5ad6a28362b497cc15a08f5419a933069b9c2102",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5032.5625,
+        "stops": [
+          6640
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5032.5625,
+        "stops": [
+          6640
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 5352.5625,
+        "stops": [
+          6960
+        ]
+      }
+    },
+    {
+      "id": "sealcb070",
+      "pcm": "775bc0a763727413c10c00733c515d95d6e76a0b727caee291497f670cda9d3b",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5799.4375,
+        "stops": [
+          7440
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5799.4375,
+        "stops": [
+          7440
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6119.4375,
+        "stops": [
+          7760
+        ]
+      }
+    },
+    {
+      "id": "sealcb071",
+      "pcm": "966e20d478bf275a0fd27a828cf36040b25336dcc9ecf930fa8a6065dc12db88",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5386.375,
+        "stops": [
+          7040
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5386.375,
+        "stops": [
+          6960
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5706.375,
+        "stops": [
+          7360
+        ]
+      }
+    },
+    {
+      "id": "sealcb072",
+      "pcm": "a7473a8fef05b265aff9f2f3ba6f614d19e786b0ddc37b413017155688e67105",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6877.75,
+        "stops": [
+          8480
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6877.75,
+        "stops": [
+          8480
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 7197.75,
+        "stops": [
+          8800
+        ]
+      }
+    },
+    {
+      "id": "sealcb073",
+      "pcm": "1fe935a83fa95eaf71770306bb83bafeac2c66ee3f9877ebdd3751fc54c527d8",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6070.8125,
+        "stops": [
+          7680
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6070.8125,
+        "stops": [
+          7680
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6390.8125,
+        "stops": [
+          8000
+        ]
+      }
+    },
+    {
+      "id": "sealcb074",
+      "pcm": "a737e41b4a622df1dddd85d0603a154c86a929f5f6cf433f65c5013e9e87bd6e",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6980,
+        "stops": [
+          8640
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6980,
+        "stops": [
+          8560
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 7300,
+        "stops": [
+          8960
+        ]
+      }
+    },
+    {
+      "id": "sealcb075",
+      "pcm": "d2266cd63aa52daef6d68c84a7787d6a208dd860c5ea827290d686042a92af46",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6733.6875,
+        "stops": [
+          8400
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6733.6875,
+        "stops": [
+          8400
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 7053.6875,
+        "stops": [
+          8720
+        ]
+      }
+    },
+    {
+      "id": "sealcb076",
+      "pcm": "1aa2a176e80ad224fd48a1a03ed82cadc2d8f2b918311bd4d261859a2d7143dd",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5500.9375,
+        "stops": [
+          7120
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5500.9375,
+        "stops": [
+          7120
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5820.9375,
+        "stops": [
+          7440
+        ]
+      }
+    },
+    {
+      "id": "sealcb077",
+      "pcm": "a30086bc53033faf225f5801577fcdfebb278013f502d817bca9a96fd9e076f3",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6163.375,
+        "stops": [
+          7760
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6163.375,
+        "stops": [
+          7760
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6483.375,
+        "stops": [
+          8080
+        ]
+      }
+    },
+    {
+      "id": "sealcb078",
+      "pcm": "2ac00573afc1eb513ea6ad46715d66d69e51afe0938a7c90fff263d25b49a95a",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7926.625,
+        "stops": [
+          9600
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7926.625,
+        "stops": [
+          9520
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 8246.625,
+        "stops": [
+          9920
+        ]
+      }
+    },
+    {
+      "id": "sealcb079",
+      "pcm": "8b503a60499bdecdf283b317e8003c9c6cb7cfe3cd11cac7e73e6ee3fdb34278",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5202.5625,
+        "stops": [
+          6880
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5202.5625,
+        "stops": [
+          6800
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 5522.5625,
+        "stops": [
+          7200
+        ]
+      }
+    },
+    {
+      "id": "sealcb080",
+      "pcm": "ac79960c6f6eb897eaeaace5a69e897c68206618987e1a3a7eeefc2e568cd2e2",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6212.8125,
+        "stops": [
+          7840
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6212.8125,
+        "stops": [
+          7840
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6532.8125,
+        "stops": [
+          8160
+        ]
+      }
+    },
+    {
+      "id": "sealcb081",
+      "pcm": "3a8a7dbfbfb8ae80def2653e2d5ecbb957fadb25c5c995ac3056144a3a9e6306",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6498.3125,
+        "stops": [
+          8160
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6498.3125,
+        "stops": [
+          8080
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 6818.3125,
+        "stops": [
+          8480
+        ]
+      }
+    },
+    {
+      "id": "sealcb082",
+      "pcm": "0163e9312fdf7bb18e5eff85399e192a750ff379cb6c61578fd1533a9d0dd9a8",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 7466,
+        "stops": [
+          9120
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 7466,
+        "stops": [
+          9040
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 7786,
+        "stops": [
+          9440
+        ]
+      }
+    },
+    {
+      "id": "sealcb083",
+      "pcm": "6170b9302ccf8059cf520833b26808a547c888215e644c6af29b4c75295f26c6",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6348.4375,
+        "stops": [
+          8000
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6348.4375,
+        "stops": [
+          8000
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6668.4375,
+        "stops": [
+          8320
+        ]
+      }
+    },
+    {
+      "id": "sealcb084",
+      "pcm": "a4054a54973e699c7590d27b354e26e5048836a4915be578d04f67db11fd7f68",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7776.0625,
+        "stops": [
+          9360
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7776.0625,
+        "stops": [
+          9360
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 8096.0625,
+        "stops": [
+          9680
+        ]
+      }
+    },
+    {
+      "id": "sealcb085",
+      "pcm": "5c51202c883f7a410c9983aa56676da58e4220fa115722a96b101ac936f7bd12",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5335.1875,
+        "stops": [
+          6960
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5335.1875,
+        "stops": [
+          6960
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 5655.1875,
+        "stops": [
+          7280
+        ]
+      }
+    },
+    {
+      "id": "sealcb086",
+      "pcm": "90224f5192ad8930f4950cf2c25d625a98127087e3363a60a1f936667077976e",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 8872.3125,
+        "stops": [
+          10480
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 8872.3125,
+        "stops": [
+          10480
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 9192.3125,
+        "stops": [
+          10800
+        ]
+      }
+    },
+    {
+      "id": "sealcb087",
+      "pcm": "f4140116b74e64208676c9deb1040e5d72907d5d8a844bc3a0005123569f5d41",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5453.875,
+        "stops": [
+          7120
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5453.875,
+        "stops": [
+          7040
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 5773.875,
+        "stops": [
+          7440
+        ]
+      }
+    },
+    {
+      "id": "sealcb088",
+      "pcm": "7cac5d1b11d9e7fd1d8df870db28e2528706ae8d4d2e2d642fbc63db1eb63a9f",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7009.875,
+        "stops": [
+          8640
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7009.875,
+        "stops": [
+          8560
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 7329.875,
+        "stops": [
+          8960
+        ]
+      }
+    },
+    {
+      "id": "sealcb089",
+      "pcm": "416d769b8d0b24cd9dec93a0a526f7cd42da4d95f5675e04eedbe7f5c270af3c",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6729.5,
+        "stops": [
+          8400
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6729.5,
+        "stops": [
+          8320
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 7049.5,
+        "stops": [
+          8720
+        ]
+      }
+    },
+    {
+      "id": "sealcb090",
+      "pcm": "678ad224fbd3752160e7a227ca9b24d31085885b8a0c9cdc3df43abb3da20860",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6702.4375,
+        "stops": [
+          8320
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6702.4375,
+        "stops": [
+          8320
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 7022.4375,
+        "stops": [
+          8640
+        ]
+      }
+    },
+    {
+      "id": "sealcb091",
+      "pcm": "af8ba725447a9397d5ee397e61c89b59a5e1566405aa1c9ff94524ec0c4bc36c",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5652.8125,
+        "stops": [
+          7280
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5652.8125,
+        "stops": [
+          7280
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5972.8125,
+        "stops": [
+          7600
+        ]
+      }
+    },
+    {
+      "id": "sealcb092",
+      "pcm": "2e624873766eb219720e20b6cbe449975b47f2e59befdd3eb6572493ca781785",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6182.75,
+        "stops": [
+          7840
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6182.75,
+        "stops": [
+          7760
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6502.75,
+        "stops": [
+          8160
+        ]
+      }
+    },
+    {
+      "id": "sealcb093",
+      "pcm": "42ba301d8be6fa8cb52eebe5c6724b8bc17e95eb86659032e43ead4c86ba4c70",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 4499.125,
+        "stops": [
+          6160
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 4499.125,
+        "stops": [
+          6080
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 4819.125,
+        "stops": [
+          6480
+        ]
+      }
+    },
+    {
+      "id": "sealcb094",
+      "pcm": "2965af487a3d69664bddba53f6db3c823e1d46c50260aee87737a50c115cc18b",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7188.1875,
+        "stops": [
+          8800
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7188.1875,
+        "stops": [
+          8800
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 7508.1875,
+        "stops": [
+          9120
+        ]
+      }
+    },
+    {
+      "id": "sealcb095",
+      "pcm": "c091c80c0964175342068aaae1b15b2a035025206a8cd18c3bcaf4e161ebe5f5",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5355.375,
+        "stops": [
+          6960
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5355.375,
+        "stops": [
+          6960
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 5675.375,
+        "stops": [
+          7280
+        ]
+      }
+    },
+    {
+      "id": "sealcb096",
+      "pcm": "06b724f59dd039cd901e28a869e88f0db26bbc9dd025b2c4c12596432488a299",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 8083.5,
+        "stops": [
+          9760
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 8083.5,
+        "stops": [
+          9680
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 8403.5,
+        "stops": [
+          10080
+        ]
+      }
+    },
+    {
+      "id": "sealcb097",
+      "pcm": "fecec1f9a7cf7d040cd1539eb0fe7a45e7e3bfd116b4ac318a74fe029adefbda",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 7335.5,
+        "stops": [
+          8960
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 7335.5,
+        "stops": [
+          8960
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 7655.5,
+        "stops": [
+          9280
+        ]
+      }
+    },
+    {
+      "id": "sealcb098",
+      "pcm": "8c3713f1708e784ecea3f93382ebe8756bc627662d9b5d4e3d0105a23a38fc4d",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7010.6875,
+        "stops": [
+          8640
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7010.6875,
+        "stops": [
+          8640
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 7330.6875,
+        "stops": [
+          8960
+        ]
+      }
+    },
+    {
+      "id": "sealcb099",
+      "pcm": "3b50b906a75b3ecafb7f11bf584522f12da1bb9a3d44fcf350a5ec95651a2d27",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7054.8125,
+        "stops": [
+          8720
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7054.8125,
+        "stops": [
+          8640
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 7374.8125,
+        "stops": [
+          9040
+        ]
+      }
+    },
+    {
+      "id": "sealcb100",
+      "pcm": "158be5dc3ff475d9375a0e406a7574e4f716d84303aecf85d13454cd478250d1",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6735.0625,
+        "stops": [
+          8400
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6735.0625,
+        "stops": [
+          8320
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 7055.0625,
+        "stops": [
+          8720
+        ]
+      }
+    },
+    {
+      "id": "sealcb101",
+      "pcm": "ef0983a2191d7b8d5fefa937012276ba8908046cb704e695fa0cd7b6f0adfb1b",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5435.625,
+        "stops": [
+          7040
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5435.625,
+        "stops": [
+          7040
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5755.625,
+        "stops": [
+          7360
+        ]
+      }
+    },
+    {
+      "id": "sealcb102",
+      "pcm": "e7375568fe21f37da931f30dbf452f7b5f8e16468c5634ecc504c4a00d948f87",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6344.125,
+        "stops": [
+          8000
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6344.125,
+        "stops": [
+          7920
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6664.125,
+        "stops": [
+          8320
+        ]
+      }
+    },
+    {
+      "id": "sealcb103",
+      "pcm": "894d90cc5dbb2f234b8671b170406a083c976fcd0c553864fcfc4aa8ef3bdb1b",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5760.375,
+        "stops": [
+          7360
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5760.375,
+        "stops": [
+          7360
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6080.375,
+        "stops": [
+          7680
+        ]
+      }
+    },
+    {
+      "id": "sealcb104",
+      "pcm": "44ca674976ded83d27c0d63e2c36e491a4de6e56a5cf804953761d010d8be8d0",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5828.625,
+        "stops": [
+          7440
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5828.625,
+        "stops": [
+          7440
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 6148.625,
+        "stops": [
+          7760
+        ]
+      }
+    },
+    {
+      "id": "sealcb105",
+      "pcm": "696abedf3d4c8f86795f0fccbded15e6810f5d4cebf013d69f8a0e91b590e79d",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5194.6875,
+        "stops": [
+          6800
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5194.6875,
+        "stops": [
+          6800
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 5514.6875,
+        "stops": [
+          7120
+        ]
+      }
+    },
+    {
+      "id": "sealcb106",
+      "pcm": "9590d534bff93b2c5ebaddd717389dcf85e5d20e93951fef52d3842127365825",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6574.0625,
+        "stops": [
+          8240
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6574.0625,
+        "stops": [
+          8160
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 6894.0625,
+        "stops": [
+          8560
+        ]
+      }
+    },
+    {
+      "id": "sealcb107",
+      "pcm": "899df85164ce795a15dd1c8ae4956faea00f9da3a360dfcb0c239f084134be3b",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6273.125,
+        "stops": [
+          7920
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6273.125,
+        "stops": [
+          7840
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6593.125,
+        "stops": [
+          8240
+        ]
+      }
+    },
+    {
+      "id": "sealcb108",
+      "pcm": "489f2c96d3addf7ade5dde5c98c1827d5d5e07c74a6630b8fca35244a5544f12",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5695.9375,
+        "stops": [
+          7360
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5695.9375,
+        "stops": [
+          7280
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6015.9375,
+        "stops": [
+          7680
+        ]
+      }
+    },
+    {
+      "id": "sealcb109",
+      "pcm": "4b10647667091886306c54d29e2c1fe38d258545c58ee46a8e00452b82f30ba1",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6038.5,
+        "stops": [
+          7680
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6038.5,
+        "stops": [
+          7680
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 6358.5,
+        "stops": [
+          8000
+        ]
+      }
+    },
+    {
+      "id": "sealcb110",
+      "pcm": "68bd7566b58cd5b792d64c238272897d3626bff2be85bf17869789efd244769d",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 7644.4375,
+        "stops": [
+          9280
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 7644.4375,
+        "stops": [
+          9280
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 7964.4375,
+        "stops": [
+          9600
+        ]
+      }
+    },
+    {
+      "id": "sealcb111",
+      "pcm": "db61628aaccec01b5b194a49abf4f92f7d5d9797f8835bd88f4a24871a9dfb2a",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5844.375,
+        "stops": [
+          7520
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5844.375,
+        "stops": [
+          7440
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 6164.375,
+        "stops": [
+          7840
+        ]
+      }
+    },
+    {
+      "id": "sealcb112",
+      "pcm": "940f5354e421ac772baa10d7ef23ca9b37b5569cff59899addcb611037a3c958",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4743.75,
+        "stops": [
+          6400
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4743.75,
+        "stops": [
+          6320
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 5063.75,
+        "stops": [
+          6720
+        ]
+      }
+    },
+    {
+      "id": "sealcb113",
+      "pcm": "5144e8e54f2c6481e9b3f44c12fd8a44cb2fad4f189925f52dd9c24163bf0c23",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 4928.9375,
+        "stops": [
+          6560
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 4928.9375,
+        "stops": [
+          6560
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 5248.9375,
+        "stops": [
+          6880
+        ]
+      }
+    },
+    {
+      "id": "sealcb114",
+      "pcm": "84e6e8f10d69f8e86545841e101d1e28924f46ab9480035ef575d8936a8b78ea",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6327.875,
+        "stops": [
+          7920
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6327.875,
+        "stops": [
+          7920
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 6647.875,
+        "stops": [
+          8240
+        ]
+      }
+    },
+    {
+      "id": "sealcb115",
+      "pcm": "e387bedc5609be0a60c904ec1966a2299ad86b655b5130cdefa115732b398c12",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 4122.875,
+        "stops": [
+          5760
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 4122.875,
+        "stops": [
+          5760
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 4442.875,
+        "stops": [
+          6080
+        ]
+      }
+    },
+    {
+      "id": "sealcb116",
+      "pcm": "159fdc87c3e7f84e53454f2b340f8eacf5bca74efb81536a079a7c1ee5b3e2ce",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5270.5,
+        "stops": [
+          6880
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5270.5,
+        "stops": [
+          6880
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5590.5,
+        "stops": [
+          7200
+        ]
+      }
+    },
+    {
+      "id": "sealcb117",
+      "pcm": "bb34fae65e11486df45ef350498ce23c72b22a352a9290cd84909e54f79312c7",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4821.25,
+        "stops": [
+          6480
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 4821.25,
+        "stops": [
+          6400
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 5141.25,
+        "stops": [
+          6800
+        ]
+      }
+    },
+    {
+      "id": "sealcb118",
+      "pcm": "27d8a69d938bb815910272bd51e4b8b205afad01a15a1571701d985e273f9a80",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 4783.75,
+        "stops": [
+          6400
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 4783.75,
+        "stops": [
+          6400
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 5103.75,
+        "stops": [
+          6720
+        ]
+      }
+    },
+    {
+      "id": "sealcb119",
+      "pcm": "79694c1f5a727828b24d6dc2030a99b10b7ca9429a99eb7ab742ca90209ee9f6",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 4241.5625,
+        "stops": [
+          5840
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 4241.5625,
+        "stops": [
+          5840
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 4561.5625,
+        "stops": [
+          6160
+        ]
+      }
+    },
+    {
+      "id": "sealcc120",
+      "pcm": "b5cf5dfc08c2b34f9e5eb616743b3cec3744dc06df32c3e52f00a14827265ba5",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 4502.5625,
+        "stops": [
+          6160
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 4502.5625,
+        "stops": [
+          6080
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 4822.5625,
+        "stops": [
+          6480
+        ]
+      }
+    },
+    {
+      "id": "sealcc121",
+      "pcm": "f640477050b6438e5ae3ab37e7a7669bfc523bcbfe6a40ee2260747b1c471ecf",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5201.1875,
+        "stops": [
+          6800
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5201.1875,
+        "stops": [
+          6800
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5521.1875,
+        "stops": [
+          7120
+        ]
+      }
+    },
+    {
+      "id": "sealcc122",
+      "pcm": "30918ba3736a08c49b483a408a822fdc0490d5a52989fbb4bd754a52845bf602",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5769.9375,
+        "stops": [
+          7440
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5769.9375,
+        "stops": [
+          7360
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6089.9375,
+        "stops": [
+          7760
+        ]
+      }
+    },
+    {
+      "id": "sealcc123",
+      "pcm": "1083bf3f67eff0ee9b875924e6afeedc2541e0be5dceb2b05c9bdfa03c6416fa",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7044.75,
+        "stops": [
+          8720
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7044.75,
+        "stops": [
+          8640
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 7364.75,
+        "stops": [
+          9040
+        ]
+      }
+    },
+    {
+      "id": "sealcc124",
+      "pcm": "bef62dd1e18de8dd51027407ca326be1e06ad643d606980a020cb77ee6469fc6",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7709.875,
+        "stops": [
+          9360
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7709.875,
+        "stops": [
+          9360
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 8029.875,
+        "stops": [
+          9680
+        ]
+      }
+    },
+    {
+      "id": "sealcc125",
+      "pcm": "d42b793c63f843c367235ec05ec0e72ec932a589a01d62ed9e77440441edb81e",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5612.125,
+        "stops": [
+          7280
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5612.125,
+        "stops": [
+          7200
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 5932.125,
+        "stops": [
+          7600
+        ]
+      }
+    },
+    {
+      "id": "sealcc126",
+      "pcm": "1fd57efef281f19bec8b6408f87ed76e037134598cec1a9b45b12895e78508f6",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5727.5625,
+        "stops": [
+          7360
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5727.5625,
+        "stops": [
+          7360
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 6047.5625,
+        "stops": [
+          7680
+        ]
+      }
+    },
+    {
+      "id": "sealcc127",
+      "pcm": "122037dae9c849503fd910d6bedefc8eb1e8f5289920e6506c6f88c399d41a07",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5391.5625,
+        "stops": [
+          7040
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5391.5625,
+        "stops": [
+          6960
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 5711.5625,
+        "stops": [
+          7360
+        ]
+      }
+    },
+    {
+      "id": "sealcc128",
+      "pcm": "6210ed43100495999ad3fcd927ef354153e55d3c5108b691f97fdc6f28c82ad5",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6767.375,
+        "stops": [
+          8400
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6767.375,
+        "stops": [
+          8400
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 7087.375,
+        "stops": [
+          8720
+        ]
+      }
+    },
+    {
+      "id": "sealcc129",
+      "pcm": "5dd7bad690d1932f9c9fe5c3fbafe59dc0fc634f2b2229b298d2f4a4cc993235",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7293.3125,
+        "stops": [
+          8960
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7293.3125,
+        "stops": [
+          8880
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 7613.3125,
+        "stops": [
+          9280
+        ]
+      }
+    },
+    {
+      "id": "sealcc130",
+      "pcm": "84884799fed06bed7a9528e31530ece7bc1b40d7e0ed915bf9167546123dd031",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6602.6875,
+        "stops": [
+          8240
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6602.6875,
+        "stops": [
+          8240
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6922.6875,
+        "stops": [
+          8560
+        ]
+      }
+    },
+    {
+      "id": "sealcc131",
+      "pcm": "3445810be2410e002a86d7b9c864155a43403def68ba1127c4c3eaaf73b0a5ba",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5581.6875,
+        "stops": [
+          7200
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5581.6875,
+        "stops": [
+          7200
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5901.6875,
+        "stops": [
+          7520
+        ]
+      }
+    },
+    {
+      "id": "sealcc132",
+      "pcm": "9eda4eebfa3f86bcd0e9c8d399c99c3949a8815e81abf8e663dcb7d7a659eb5c",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5727.375,
+        "stops": [
+          7360
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5727.375,
+        "stops": [
+          7360
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6047.375,
+        "stops": [
+          7680
+        ]
+      }
+    },
+    {
+      "id": "sealcc133",
+      "pcm": "3475e69d2807a1c5f46a7fd97f45b98e3d5f871a77ed8965bc3cfc117fa8e1c7",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6413.3125,
+        "stops": [
+          8080
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6413.3125,
+        "stops": [
+          8000
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6733.3125,
+        "stops": [
+          8400
+        ]
+      }
+    },
+    {
+      "id": "sealcc134",
+      "pcm": "b5049f170d863c5456e471f4dca0f32fb1eec9fc3f63607e126a77759582e2e6",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6679.125,
+        "stops": [
+          8320
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6679.125,
+        "stops": [
+          8320
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 6999.125,
+        "stops": [
+          8640
+        ]
+      }
+    },
+    {
+      "id": "sealcc135",
+      "pcm": "72ccd9ff0ef0ea032116e8c9a6c05b91a2a29ba5aa5c94d334f7a5b9c67f9f18",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5875.125,
+        "stops": [
+          7520
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5875.125,
+        "stops": [
+          7440
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6195.125,
+        "stops": [
+          7840
+        ]
+      }
+    },
+    {
+      "id": "sealcc136",
+      "pcm": "e63550fc42075d1558ad7e54911bc0178d094fb59f0a8daded934edc5f3016ad",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6146.75,
+        "stops": [
+          7760
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6146.75,
+        "stops": [
+          7760
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 6466.75,
+        "stops": [
+          8080
+        ]
+      }
+    },
+    {
+      "id": "sealcc137",
+      "pcm": "3f365326a8a70b9f10e426998ad468c0e97898675c2362dafbe2f0486a9a6ec9",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5804.8125,
+        "stops": [
+          7440
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5804.8125,
+        "stops": [
+          7360
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6124.8125,
+        "stops": [
+          7760
+        ]
+      }
+    },
+    {
+      "id": "sealcc138",
+      "pcm": "c92e630d90526cb041fee805e336d0d903e955144066b68d99115e259d46ad4e",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 3716.625,
+        "stops": [
+          5360
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 3716.625,
+        "stops": [
+          5360
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 4036.625,
+        "stops": [
+          5680
+        ]
+      }
+    },
+    {
+      "id": "sealcc139",
+      "pcm": "f0230d271e1227f09d1cfd6ad4af2e88899703f351c7cb9c095164388482e1f0",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6253.8125,
+        "stops": [
+          7920
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 6253.8125,
+        "stops": [
+          7840
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 6573.8125,
+        "stops": [
+          8240
+        ]
+      }
+    },
+    {
+      "id": "sealcc140",
+      "pcm": "def0d0454bc691e04a6711fbaf8d52325ea7c19298e6f5a4c0e012b3cc5ef992",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5011,
+        "stops": [
+          6640
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5011,
+        "stops": [
+          6640
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 5331,
+        "stops": [
+          6960
+        ]
+      }
+    },
+    {
+      "id": "sealcc141",
+      "pcm": "4e6d4998d57f76679080bdcddcc855a2b16ddff3b11cbb55b73754c6def1338f",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5874.625,
+        "stops": [
+          7520
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5874.625,
+        "stops": [
+          7440
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 6194.625,
+        "stops": [
+          7840
+        ]
+      }
+    },
+    {
+      "id": "sealcc142",
+      "pcm": "d0edf329bbedd179a820c63e255bcd7175ee142afe779c734d8b49872ee07093",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6920.5625,
+        "stops": [
+          8560
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6920.5625,
+        "stops": [
+          8560
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 7240.5625,
+        "stops": [
+          8880
+        ]
+      }
+    },
+    {
+      "id": "sealcc143",
+      "pcm": "1c77af0b53bfefec6931cd85c32a5578aba97816289144107b0ea8996666fa21",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6186.875,
+        "stops": [
+          7760
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6186.875,
+        "stops": [
+          7760
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6506.875,
+        "stops": [
+          8080
+        ]
+      }
+    },
+    {
+      "id": "sealcc144",
+      "pcm": "8d8abd8ac11022f1b3c7ee14d788608704302e04dfbf10b04a7cd7ac945554fa",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5339.9375,
+        "stops": [
+          6960
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5339.9375,
+        "stops": [
+          6960
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 5659.9375,
+        "stops": [
+          7280
+        ]
+      }
+    },
+    {
+      "id": "sealcc145",
+      "pcm": "38a5764bfb751cccf819096bb3043bdf850be88974c119a79343219d68f082ae",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5310.125,
+        "stops": [
+          6960
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5310.125,
+        "stops": [
+          6880
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 5630.125,
+        "stops": [
+          7280
+        ]
+      }
+    },
+    {
+      "id": "sealcc146",
+      "pcm": "c9b3ce434d6b1fa5063aae340310a9a4f3792e181a9910b24e924cb26759f203",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 7048.5625,
+        "stops": [
+          8720
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 7048.5625,
+        "stops": [
+          8640
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 7368.5625,
+        "stops": [
+          9040
+        ]
+      }
+    },
+    {
+      "id": "sealcc147",
+      "pcm": "b2ebe66581648b82a8eb771a273834a8bb9c1561e61e018ab799ef1da452b91d",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6057.9375,
+        "stops": [
+          7680
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6057.9375,
+        "stops": [
+          7680
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6377.9375,
+        "stops": [
+          8000
+        ]
+      }
+    },
+    {
+      "id": "sealcc148",
+      "pcm": "5089b76136864660133882cf6bf21d6faf6bacd8fa52563968d16745db25d49a",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6372.3125,
+        "stops": [
+          8000
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6372.3125,
+        "stops": [
+          8000
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6692.3125,
+        "stops": [
+          8320
+        ]
+      }
+    },
+    {
+      "id": "sealcc149",
+      "pcm": "e690949fcd61aa152b549a0eca860973936c1267648433b07b9288fe84c2e3b9",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7483.1875,
+        "stops": [
+          9120
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7483.1875,
+        "stops": [
+          9040
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 7803.1875,
+        "stops": [
+          9440
+        ]
+      }
+    },
+    {
+      "id": "sealcc150",
+      "pcm": "d4f80211f7fabceaff20e9a44d5253fbfde53de7c7d6d3eadb85f170560faed6",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6470.875,
+        "stops": [
+          8080
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6470.875,
+        "stops": [
+          8080
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6790.875,
+        "stops": [
+          8400
+        ]
+      }
+    },
+    {
+      "id": "sealcc151",
+      "pcm": "7e7e7fae88d6dedb98a057974e4f11e60c9ed481b4374dacd9fe03ef0e8db409",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5111.4375,
+        "stops": [
+          6720
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 5111.4375,
+        "stops": [
+          6720
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5431.4375,
+        "stops": [
+          7040
+        ]
+      }
+    },
+    {
+      "id": "sealcc152",
+      "pcm": "a0c842dd10ae29c0a9324b58367f12bea35cd58f93c1d3ade7f92e9f77639d75",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5652.125,
+        "stops": [
+          7280
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5652.125,
+        "stops": [
+          7280
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 5972.125,
+        "stops": [
+          7600
+        ]
+      }
+    },
+    {
+      "id": "sealcc153",
+      "pcm": "761897948f4356bd879fbfb193a8c0cca44c6bafaa02f5a24e4f41619f4e5ab6",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7067.5,
+        "stops": [
+          8720
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 7067.5,
+        "stops": [
+          8640
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 7387.5,
+        "stops": [
+          9040
+        ]
+      }
+    },
+    {
+      "id": "sealcc154",
+      "pcm": "f970ad207727249720ceb9727d8ff0b41e28a21751be0314b79c37e66ba20255",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5344.5625,
+        "stops": [
+          6960
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5344.5625,
+        "stops": [
+          6960
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 5664.5625,
+        "stops": [
+          7280
+        ]
+      }
+    },
+    {
+      "id": "sealcc155",
+      "pcm": "21d165ca561c51ef04bb7e770f49c41e30def80d72207fd8a3531bd5affbe316",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6366.25,
+        "stops": [
+          8000
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 6366.25,
+        "stops": [
+          8000
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6686.25,
+        "stops": [
+          8320
+        ]
+      }
+    },
+    {
+      "id": "sealcc156",
+      "pcm": "13368d29fe1f7eee0d09b6f4bd936c232e4b54d3e91425af203a02a33d0426f8",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6397.25,
+        "stops": [
+          8000
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6397.25,
+        "stops": [
+          8000
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 6717.25,
+        "stops": [
+          8320
+        ]
+      }
+    },
+    {
+      "id": "sealcc157",
+      "pcm": "cd3b0d8def7d5406fee315f859603bea0430b53ecd91906d885f06a26adfe7c7",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6293.75,
+        "stops": [
+          7920
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6293.75,
+        "stops": [
+          7840
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6613.75,
+        "stops": [
+          8240
+        ]
+      }
+    },
+    {
+      "id": "sealcc158",
+      "pcm": "6b2c845bf8b0379022af93a95fde58fd0bd3330a66aaf10b18325d13e3fd05b9",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5081.875,
+        "stops": [
+          6720
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5081.875,
+        "stops": [
+          6720
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 5401.875,
+        "stops": [
+          7040
+        ]
+      }
+    },
+    {
+      "id": "sealcc159",
+      "pcm": "55f44592fef901b6b954842d64ce2aaf4a12de37cb743d739289ebfb17b4b53d",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5538,
+        "stops": [
+          7200
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5538,
+        "stops": [
+          7200
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 5858,
+        "stops": [
+          7520
+        ]
+      }
+    },
+    {
+      "id": "sealcc160",
+      "pcm": "71bbb7128009edb235604f006951f8540b36c410744dbb34ef918a6c1e781620",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5519,
+        "stops": [
+          7120
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5519,
+        "stops": [
+          7120
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 5839,
+        "stops": [
+          7440
+        ]
+      }
+    },
+    {
+      "id": "sealcc161",
+      "pcm": "be8f8e8cbc14ac19028a1ed9fd8e6a477ddc415c74679367c575962889f900c5",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 4973.5625,
+        "stops": [
+          6640
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 4973.5625,
+        "stops": [
+          6560
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5293.5625,
+        "stops": [
+          6960
+        ]
+      }
+    },
+    {
+      "id": "sealcc162",
+      "pcm": "04e560cfd039fbbb4afc550b5ab2a175f5065fc8650fdf0574061730741ef027",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5975.125,
+        "stops": [
+          7600
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5975.125,
+        "stops": [
+          7600
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6295.125,
+        "stops": [
+          7920
+        ]
+      }
+    },
+    {
+      "id": "sealcc163",
+      "pcm": "681521e2f77f3abc5257a621899d092cf967143c6c4b98ad9bc4281f3659b1a8",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6606.75,
+        "stops": [
+          8240
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6606.75,
+        "stops": [
+          8240
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6926.75,
+        "stops": [
+          8560
+        ]
+      }
+    },
+    {
+      "id": "sealcc164",
+      "pcm": "25e1bcb0ad4cdb21cec674ebf93bf73fa1f6177eac00ee6e9eb75dafb5b3b72e",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 4924.125,
+        "stops": [
+          6560
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 4924.125,
+        "stops": [
+          6560
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 5244.125,
+        "stops": [
+          6880
+        ]
+      }
+    },
+    {
+      "id": "sealcc165",
+      "pcm": "3cadcffae7b31af9d62a17890704603da49498b93ca5e3370d6786afa738c19c",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5834.9375,
+        "stops": [
+          7440
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5834.9375,
+        "stops": [
+          7440
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6154.9375,
+        "stops": [
+          7760
+        ]
+      }
+    },
+    {
+      "id": "sealcc166",
+      "pcm": "77718a406f833a9fa40d58c89ae4083afb1bff638547a6a016c1b3293fc2d2b3",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 4961.75,
+        "stops": [
+          6560
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 4961.75,
+        "stops": [
+          6560
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 5281.75,
+        "stops": [
+          6880
+        ]
+      }
+    },
+    {
+      "id": "sealcc167",
+      "pcm": "04e165b1bc584003df1ae3aa3612870e2bb9bd538aa8d3700ac9bc3a44ef9f81",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5741.5,
+        "stops": [
+          7360
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5741.5,
+        "stops": [
+          7360
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 6061.5,
+        "stops": [
+          7680
+        ]
+      }
+    },
+    {
+      "id": "sealcc168",
+      "pcm": "b391f91574f1edd5a6f0a7202be51e5bb9a0d531a292a9a9111b1cf76942cbab",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5631.625,
+        "stops": [
+          7280
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5631.625,
+        "stops": [
+          7280
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 5951.625,
+        "stops": [
+          7600
+        ]
+      }
+    },
+    {
+      "id": "sealcc169",
+      "pcm": "0b66e15c24521da6efd9b64ea978f8dc052226efd4e63a34353e424be0dc67b9",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7271.8125,
+        "stops": [
+          8880
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 7271.8125,
+        "stops": [
+          8880
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 7591.8125,
+        "stops": [
+          9200
+        ]
+      }
+    },
+    {
+      "id": "sealcc170",
+      "pcm": "6c28a94142988e575e49916de466cd9b235a294c41dbd92906813eb2ce961ef0",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5726.125,
+        "stops": [
+          7360
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5726.125,
+        "stops": [
+          7360
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 6046.125,
+        "stops": [
+          7680
+        ]
+      }
+    },
+    {
+      "id": "sealcc171",
+      "pcm": "36339b455b870a397b8e5e6785fd547fc08fe3cbec2a1f0cf02e5d8cac67dba2",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 7410.9375,
+        "stops": [
+          8960
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 7410.9375,
+        "stops": [
+          8960
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 7730.9375,
+        "stops": [
+          9280
+        ]
+      }
+    },
+    {
+      "id": "sealcc172",
+      "pcm": "d51767f2fbaec8b2fd1b03463881ecd61f9ba8c20ca7ed1dab56c42ed920522b",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5238.25,
+        "stops": [
+          6880
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 5238.25,
+        "stops": [
+          6880
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 5558.25,
+        "stops": [
+          7200
+        ]
+      }
+    },
+    {
+      "id": "sealcc173",
+      "pcm": "5562627590945c7fa5de8b0d728c2c9c9d3e44b26e8eab8bd0e50fcae68168ac",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6479.9375,
+        "stops": [
+          8080
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 6479.9375,
+        "stops": [
+          8000
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 6799.9375,
+        "stops": [
+          8400
+        ]
+      }
+    },
+    {
+      "id": "sealcc174",
+      "pcm": "3ba49512df5fd4f7165fdf79acd8e0c733c4f0ee8ebff27c21bc6e9eaf6ef29a",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 4844.625,
+        "stops": [
+          6480
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 4844.625,
+        "stops": [
+          6480
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 5164.625,
+        "stops": [
+          6800
+        ]
+      }
+    },
+    {
+      "id": "sealcc175",
+      "pcm": "92d4df8cd65d5c9d75a86016ab58438ced8b4e15ca4852ae30850a46b6df28ba",
+      "clean": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5264.5,
+        "stops": [
+          6880
+        ]
+      },
+      "noise": {
+        "lead": 320,
+        "extra": 0,
+        "end": 5264.5,
+        "stops": [
+          6640
+        ]
+      },
+      "pause": {
+        "lead": 320,
+        "extra": 320,
+        "end": 5584.5,
+        "stops": [
+          7200
+        ]
+      }
+    },
+    {
+      "id": "sealcc176",
+      "pcm": "3c1a6dcf9134b7052255460d3dc0a69bf17db37328de2cf64492f35668eb61c2",
+      "clean": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6084.8125,
+        "stops": [
+          7680
+        ]
+      },
+      "noise": {
+        "lead": 400,
+        "extra": 0,
+        "end": 6084.8125,
+        "stops": [
+          7680
+        ]
+      },
+      "pause": {
+        "lead": 400,
+        "extra": 320,
+        "end": 6404.8125,
+        "stops": [
+          8000
+        ]
+      }
+    },
+    {
+      "id": "sealcc177",
+      "pcm": "1d7977ba7c068d88e625025a2365ee3702b763ce95ed972c44018726e08e2ac0",
+      "clean": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6769.5,
+        "stops": [
+          8400
+        ]
+      },
+      "noise": {
+        "lead": 480,
+        "extra": 0,
+        "end": 6769.5,
+        "stops": [
+          8320
+        ]
+      },
+      "pause": {
+        "lead": 480,
+        "extra": 320,
+        "end": 7089.5,
+        "stops": [
+          8720
+        ]
+      }
+    },
+    {
+      "id": "sealcc178",
+      "pcm": "9bd94d6c146e6a91e7ca04a51fa5f333964947f0fb6ffc0fbd17f6ff37dd30e9",
+      "clean": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5667.6875,
+        "stops": [
+          7280
+        ]
+      },
+      "noise": {
+        "lead": 560,
+        "extra": 0,
+        "end": 5667.6875,
+        "stops": [
+          7280
+        ]
+      },
+      "pause": {
+        "lead": 560,
+        "extra": 320,
+        "end": 5987.6875,
+        "stops": [
+          7600
+        ]
+      }
+    },
+    {
+      "id": "sealcc179",
+      "pcm": "478d5945b2f2a2c4ff447746b7da8002f84128040c38a95dbbad85fa10aff54f",
+      "clean": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5697.1875,
+        "stops": [
+          7360
+        ]
+      },
+      "noise": {
+        "lead": 640,
+        "extra": 0,
+        "end": 5697.1875,
+        "stops": [
+          7280
+        ]
+      },
+      "pause": {
+        "lead": 640,
+        "extra": 320,
+        "end": 6017.1875,
+        "stops": [
+          7680
+        ]
+      }
+    }
+  ]
+}

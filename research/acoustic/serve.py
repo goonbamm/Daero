@@ -45,7 +45,7 @@ ASSETS = (
 
 def files(example):
     paths = {"/": HERE / "web/index.html"}
-    for name in ("app.js", "stage.js", "style.css", "pcm.js"):
+    for name in ("app.js", "stage.js", "style.css", "pcm.js", "endpoint.js"):
         paths["/" + name] = HERE / "web" / name
     for name in ASSETS:
         paths["/public/" + name] = PUBLIC / name

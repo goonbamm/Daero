@@ -2,6 +2,7 @@ import { createRenderer } from '/public/widgets.js'
 import { writeKey } from '/public/program.js'
 import { icon } from '/public/icons.js'
 import { cues, stage, migrate } from './stage.js'
+import { Endpoint } from './endpoint.js'
 
 const $ = (id) => document.getElementById(id)
 const modes = document.querySelectorAll('input[name=mode]')
@@ -50,6 +51,7 @@ function modeChanged() {
 
 function controls(state) {
   const busy = !!active
+  $('endpoint').disabled = busy || !hasMic
   for (const radio of modes) radio.disabled = busy
   for (const id of ['mic', 'example']) {
     $(id).disabled = busy || !(id === 'example' ? hasExample : hasMic)
@@ -319,8 +321,8 @@ function receive(run, packet) {
   settle(run, packet.source ? '입력 완료' : '설계 보류')
 }
 
-// Play the local example at real speed. Send only the 80 ms that has
-// already played. A delayed timer never replays a burst of future blocks.
+// Pace the local example against absolute playback deadlines. Waiting a
+// fresh 80 ms after every send accumulated timer and drawing overhead.
 async function example(run) {
   const response = await fetch('/example.wav', { signal: run.fetcher.signal })
   if (!response.ok) throw Error('Example unavailable')
@@ -336,10 +338,27 @@ async function example(run) {
   player.connect(run.ctx.destination)
   run.input = player
   run.start = () => {
+    const audioStart = run.ctx.currentTime
     player.start()
+    const started = performance.now()
     let offset = 0
+    const nextMs = () => (Math.min(offset + blockBytes / 2, channel.length) * 1000) / wav.sampleRate
+    function schedule() {
+      const elapsed = Math.min(
+        performance.now() - started,
+        (run.ctx.currentTime - audioStart) * 1000
+      )
+      run.timer = setTimeout(transmit, Math.max(1, Math.ceil(nextMs() - elapsed)))
+    }
     function transmit() {
       if (active !== run || !run.listening) return
+      // Both clocks must cover these samples. Timers can fire early or the
+      // audio device may be suspended. Never expose the next packet early.
+      if (
+        performance.now() - started < nextMs() ||
+        (run.ctx.currentTime - audioStart) * 1000 < nextMs()
+      )
+        return schedule()
       const packet = new DataView(new ArrayBuffer(blockBytes))
       for (let i = 0; i < blockBytes / 2 && offset < channel.length; i++) {
         const sample = Math.round(channel[offset++] * 32768)
@@ -347,9 +366,9 @@ async function example(run) {
       }
       send(run, packet.buffer)
       if (offset === channel.length) finish(run)
-      else if (active === run && run.listening) run.timer = setTimeout(transmit, blockMs)
+      else if (active === run && run.listening) schedule()
     }
-    run.timer = setTimeout(transmit, blockMs)
+    schedule()
   }
 }
 
@@ -370,7 +389,19 @@ async function microphone(run) {
   run.audio = audio
   const input = (run.input = run.ctx.createMediaStreamSource(audio))
   const processor = (run.processor = new AudioWorkletNode(run.ctx, 'daero-pcm'))
-  processor.port.onmessage = ({ data }) => (data === 'flushed' ? endStream(run) : send(run, data))
+  const endpoint = $('endpoint').checked ? new Endpoint() : null
+  processor.port.onmessage = ({ data }) => {
+    if (active !== run || !run.listening) return
+    if (data === 'flushed') return endStream(run)
+    send(run, data)
+    if (!endpoint || active !== run || run.draining) return
+    if (endpoint.accept(data)) return finish(run)
+    const waiting = endpoint.quiet >= 32
+    if (waiting !== !!run.waiting) {
+      run.waiting = waiting
+      $('status').textContent = waiting ? '이어 말해도 돼요' : '듣고 있습니다'
+    }
+  }
   processor.onprocessorerror = () => cancel(run, '음성 입력을 처리할 수 없습니다.')
   audio.getAudioTracks()[0].onended = () => finish(run)
   run.start = () => {
@@ -492,6 +523,17 @@ window.addEventListener('keydown', (event) => {
 })
 if (new URLSearchParams(location.search).get('mode') === 'staged')
   document.querySelector('input[value=staged]').checked = true
+$('endpoint-option').hidden = !hasMic
+$('endpoint').checked = hasMic && new URLSearchParams(location.search).get('end') === 'auto'
+const manualTip = $('tip').textContent
+function updateTip() {
+  if (hasMic)
+    $('tip').textContent = $('endpoint').checked
+      ? '말을 길게 쉬면 중간에 끝날 수 있어요. 최대 14초 동안 이 컴퓨터 안에서 처리합니다.'
+      : manualTip
+}
+$('endpoint').onchange = updateTip
+updateTip()
 reset()
 if (!hasMic)
   $('tip').textContent = local

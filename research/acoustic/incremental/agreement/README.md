@@ -21,7 +21,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 
 1. 같은 컴퓨터에서 [단계별 직접 모드](http://127.0.0.1:8787/?mode=staged&denoise=off)를 열고 **마이크 시작**을 누른다. 예시처럼 한 문장을 말한다. `denoise=off`는 브라우저에 잡음 억제 해제를 요청한다. [기본 잡음 억제 설정](http://127.0.0.1:8787/?mode=staged)도 사용할 수 있다.
 2. **입력 준비**에서 팀과 점수를 쓴다. 아직 저장되지 않는다. **초안**이 열리면 연산과 조건을 확인하고 **추가**를 누른다. 같은 이름과 자료형의 값만 옮긴다.
-3. **입력 종료**를 누른다. 무음을 포함해 14초가 되면 자동으로 종료한다. 발화 종료를 스스로 판별하는 기능은 없다. **취소**를 누르면 이번 입력을 폐기한다.
+3. **입력 종료**를 누른다. 무음을 포함해 14초가 되면 자동으로 종료한다. 마이크를 열기 전에 [자동 종료](../../endpoint/README.md)를 선택하면 말한 뒤 조용한 시간이 1.6초 이어질 때 입력을 끝낸다. **취소**를 누르면 이번 입력을 폐기한다.
 
 브라우저에서 `127.0.0.1`의 서버와 마이크를 연결한다. 서버는 녹음과 전사문을 저장하지 않는다. 실험 중 입력한 기록은 새로고침하면 사라진다. 기존 서버의 기본 모델과 GitHub Pages의 [공개판](https://goonbamm.github.io/Daero/)은 변경하지 않았다.
 
@@ -70,7 +70,7 @@ flowchart TD
 
 [Local setup and reproduction](REPRODUCE.md) · [Offline timeline](results/replay.html?raw=true) · [CPU results](results/summary.json) · [Browser traces](results/live.json)
 
-This opt-in CPU profile streams Korean microphone audio into a frozen Zipformer. Two learned heads share each encoder update and score the same five choices. Their output logits are averaged, with a separate check for joint evidence before a program may run. The 267,312 head parameters were trained in the previous study. This experiment adds no learned weights. The direct path uses no transcript. The browser can present editable inputs while waiting for a complete program. The user explicitly stops the stream.
+This opt-in CPU profile streams Korean microphone audio into a frozen Zipformer. Two learned heads share each encoder update and score the same five choices. Their output logits are averaged, with a separate check for joint evidence before a program may run. The 267,312 head parameters were trained in the previous study. This experiment adds no learned weights. The direct path uses no transcript. The browser can present editable inputs while waiting for a complete program. The study used an explicit stop. The local app also offers [optional silence detection](../../endpoint/README.md).
 
 The third trial passed five of six criteria. The model produced a correct final program for 98/120 supported synthetic requests, stable before speech ended for 94/120. It incorrectly committed 7/60 unsupported requests against a limit of six. The CPU stop-to-code p95 was 85.15 ms. In a separate 12-request browser check the stop-to-screen p95 was 106 ms, the maximum of this small sample. The test entered and added a value on all 10 correct final screens.
 
