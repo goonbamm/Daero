@@ -1,5 +1,7 @@
 # Daero 음성 실험실
 
+> **후속 실험** · [입력란을 먼저 여는 단계별 직접 모드](incremental/README.md)와 [새 음성 180건의 CPU 비교](incremental/RESULTS.ko.md)를 공개했습니다. 아래는 첫 번째 직접 모델의 설명과 당시의 결과입니다. 두 모델을 같은 [로컬 서버](REPRODUCE.md#microphone)에서 비교할 수 있습니다.
+
 **말하는 도중에 기록 앱을 열어 값을 넣을 수 있습니다.** 이 연구판은 마이크로 들어오는 한국어 음성에서 입력란과 집계 조건을 직접 예측합니다. 같은 컴퓨터에서 음성을 문자로 바꾼 뒤 기존 설계기로 보내는 경로도 선택할 수 있습니다.
 
 **새 한국어 요청 24건 중 직접 경로 12건, 기존 전사 경로 8건이 실행 검사를 통과했습니다.** 지원 범위 밖 요청 12건 중 10건에도 기록 앱이 나왔습니다. 합성 음성에 한정된 결과입니다.
@@ -67,6 +69,8 @@ flowchart TD
 - [Arora 외, Rethinking End-to-End Evaluation of Decomposable Tasks](https://arxiv.org/abs/2106.15065)를 참고해 음색, 표현, 연산 조합을 나누었습니다. 합성 음색 분리는 실제 화자 검증을 대신할 수 없습니다.
 
 ## English
+
+[New staged microphone experiment](incremental/README.md#english) · [Replay the 180-utterance comparison](incremental/REPRODUCE.md). The results below refer to the original direct model.
 
 [Run the local microphone demo](REPRODUCE.md#microphone) · [CPU protocol in Korean](PROTOCOL.ko.md) · [Replay the published traces](REPRODUCE.md#regrade-the-published-outputs) · [Case by case](CASES.ko.md)
 

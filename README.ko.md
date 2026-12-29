@@ -26,7 +26,7 @@
 
 - **기본 마이크**는 브라우저의 `SpeechRecognition` 또는 `webkitSpeechRecognition`을 씁니다. 브라우저가 음성 인식 엔진을 선택하며 외부 서비스에 소리를 보낼 수 있습니다. Daero에는 이 엔진의 내부 인코더나 가중치가 제공되지 않습니다. [개인정보와 보안](SECURITY.md)
 - **[선택형 로컬 서버](examples/voice/README.md#한국어-설정)**는 16kHz 모노 음성(PCM)을 80ms씩 받아 Vosk 또는 [Zipformer](examples/voice/zipformer.py)로 인식합니다. Zipformer의 음성 인코더가 소리를 처리하고, 결합기(joiner)가 그 결과와 디코더가 읽은 이전 토큰 정보를 합쳐 다음 토큰을 예측합니다. 이 인식기는 별도로 설치합니다.
-- **[음성에서 직접 설계하는 CPU 실험](research/acoustic/README.md)**에서는 마이크 음성을 80ms씩 전송합니다. Zipformer 인코더에 붙인 42,897개 계수의 모델이 문자 변환 없이 입력란과 계산을 예측합니다. 개인 컴퓨터에서 별도로 실행하며, 말하는 도중에 생성된 앱을 조작할 수 있습니다.
+- **[음성에서 직접 설계하는 CPU 실험](research/acoustic/incremental/README.md)**에서는 80ms마다 음성을 전송합니다. 고정한 한국어 Zipformer의 출력으로 두 모델(총 189,826개 계수)이 문자 변환 없이 입력란과 계산을 예측합니다. 계산을 정하는 동안 먼저 값을 입력할 수 있습니다. 지원 범위는 기록 앱 120가지 조합입니다. [새 요청 180건 비교](research/acoustic/incremental/RESULTS.ko.md)에는 [기존 직접 모델](research/acoustic/README.md)과 전사를 사용하는 세 경로를 함께 실었습니다.
 
 그림의 왼쪽과 오른쪽은 같은 요청을 두 버전으로 처리한 예입니다. **공개 데모**에서는 아래의 기본 설계기가 동작합니다. [연구판](research/relations/README.md)은 문자 조각을 32차원 벡터로 바꿔 규칙이 만든 후보의 순위를 매깁니다. 99,496개는 이 선택기의 계수 수입니다.
 

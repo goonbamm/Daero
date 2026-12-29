@@ -1,0 +1,56 @@
+{
+  "train": {
+    "n": 4976,
+    "supported": 3600,
+    "outside": 1376,
+    "meanChars": [
+      23.531,
+      18.412
+    ],
+    "uniquePlans": 96,
+    "untrainedPlans": 0,
+    "voices": {
+      "F1": 800,
+      "F2": 848,
+      "F3": 826,
+      "M1": 802,
+      "M2": 841,
+      "M3": 859
+    }
+  },
+  "development": {
+    "n": 120,
+    "supported": 80,
+    "outside": 40,
+    "meanChars": [
+      25.575,
+      24.175
+    ],
+    "uniquePlans": 77,
+    "untrainedPlans": 13,
+    "voices": {
+      "F4": 60,
+      "M4": 60
+    }
+  },
+  "model": "full/slots+context",
+  "headParameters": 189826,
+  "trainDevPCMs": 5096,
+  "test": {
+    "n": 180,
+    "supported": 120,
+    "outside": 60,
+    "meanChars": [
+      23.025,
+      21.45
+    ],
+    "uniquePlans": 120,
+    "untrainedPlans": 24,
+    "voices": {
+      "F5": 90,
+      "M5": 90
+    }
+  },
+  "testSHA256": "2e929837e684bf44598f4619dccc9be232ada2068cbc51434a667c075fba6dfe",
+  "distinctPCMIncludingTest": 5276
+}

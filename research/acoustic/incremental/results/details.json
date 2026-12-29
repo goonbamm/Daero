@@ -1,0 +1,1276 @@
+{
+  "groups": {
+    "unseenCombination": {
+      "staged": {
+        "n": 24,
+        "pass": 17,
+        "app": 17,
+        "early": 15,
+        "clean": 14,
+        "wrong": 1,
+        "wrongCue": 1,
+        "partialInput": 23
+      },
+      "direct": {
+        "n": 24,
+        "pass": 13,
+        "app": 19,
+        "early": 13,
+        "clean": 1,
+        "wrong": 17,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 24,
+        "pass": 7,
+        "app": 22,
+        "early": 6,
+        "clean": 3,
+        "wrong": 18,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 24,
+        "pass": 11,
+        "app": 14,
+        "early": 8,
+        "clean": 7,
+        "wrong": 2,
+        "wrongCue": 2,
+        "partialInput": 22
+      },
+      "joint": {
+        "n": 24,
+        "pass": 15,
+        "app": 15,
+        "early": 15,
+        "clean": 14,
+        "wrong": 1,
+        "wrongCue": 1,
+        "partialInput": 22
+      }
+    },
+    "notInFitOrDev": {
+      "staged": {
+        "n": 11,
+        "pass": 7,
+        "app": 7,
+        "early": 7,
+        "clean": 7,
+        "wrong": 0,
+        "wrongCue": 0,
+        "partialInput": 11
+      },
+      "direct": {
+        "n": 11,
+        "pass": 7,
+        "app": 8,
+        "early": 7,
+        "clean": 1,
+        "wrong": 6,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 11,
+        "pass": 3,
+        "app": 10,
+        "early": 3,
+        "clean": 1,
+        "wrong": 8,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 11,
+        "pass": 7,
+        "app": 8,
+        "early": 6,
+        "clean": 5,
+        "wrong": 1,
+        "wrongCue": 0,
+        "partialInput": 10
+      },
+      "joint": {
+        "n": 11,
+        "pass": 7,
+        "app": 7,
+        "early": 7,
+        "clean": 7,
+        "wrong": 0,
+        "wrongCue": 0,
+        "partialInput": 11
+      }
+    },
+    "author-a": {
+      "staged": {
+        "n": 40,
+        "pass": 14,
+        "app": 17,
+        "early": 12,
+        "clean": 11,
+        "wrong": 2,
+        "wrongCue": 1,
+        "partialInput": 33
+      },
+      "direct": {
+        "n": 40,
+        "pass": 18,
+        "app": 33,
+        "early": 18,
+        "clean": 8,
+        "wrong": 23,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 40,
+        "pass": 12,
+        "app": 34,
+        "early": 9,
+        "clean": 4,
+        "wrong": 28,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 40,
+        "pass": 13,
+        "app": 21,
+        "early": 7,
+        "clean": 7,
+        "wrong": 2,
+        "wrongCue": 3,
+        "partialInput": 29
+      },
+      "joint": {
+        "n": 40,
+        "pass": 14,
+        "app": 15,
+        "early": 12,
+        "clean": 11,
+        "wrong": 3,
+        "wrongCue": 1,
+        "partialInput": 32
+      }
+    },
+    "author-b": {
+      "staged": {
+        "n": 40,
+        "pass": 30,
+        "app": 31,
+        "early": 28,
+        "clean": 23,
+        "wrong": 6,
+        "wrongCue": 0,
+        "partialInput": 35
+      },
+      "direct": {
+        "n": 40,
+        "pass": 21,
+        "app": 34,
+        "early": 21,
+        "clean": 6,
+        "wrong": 27,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 40,
+        "pass": 13,
+        "app": 37,
+        "early": 7,
+        "clean": 3,
+        "wrong": 26,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 40,
+        "pass": 23,
+        "app": 29,
+        "early": 17,
+        "clean": 13,
+        "wrong": 8,
+        "wrongCue": 0,
+        "partialInput": 36
+      },
+      "joint": {
+        "n": 40,
+        "pass": 28,
+        "app": 29,
+        "early": 28,
+        "clean": 22,
+        "wrong": 7,
+        "wrongCue": 0,
+        "partialInput": 34
+      }
+    },
+    "author-c": {
+      "staged": {
+        "n": 40,
+        "pass": 17,
+        "app": 18,
+        "early": 17,
+        "clean": 17,
+        "wrong": 1,
+        "wrongCue": 0,
+        "partialInput": 35
+      },
+      "direct": {
+        "n": 40,
+        "pass": 24,
+        "app": 36,
+        "early": 21,
+        "clean": 9,
+        "wrong": 23,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 40,
+        "pass": 18,
+        "app": 38,
+        "early": 11,
+        "clean": 6,
+        "wrong": 26,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 40,
+        "pass": 19,
+        "app": 25,
+        "early": 8,
+        "clean": 6,
+        "wrong": 6,
+        "wrongCue": 0,
+        "partialInput": 33
+      },
+      "joint": {
+        "n": 40,
+        "pass": 17,
+        "app": 18,
+        "early": 15,
+        "clean": 14,
+        "wrong": 2,
+        "wrongCue": 0,
+        "partialInput": 35
+      }
+    },
+    "F5": {
+      "staged": {
+        "n": 60,
+        "pass": 29,
+        "app": 32,
+        "early": 28,
+        "clean": 24,
+        "wrong": 5,
+        "wrongCue": 1,
+        "partialInput": 53
+      },
+      "direct": {
+        "n": 60,
+        "pass": 29,
+        "app": 46,
+        "early": 27,
+        "clean": 10,
+        "wrong": 33,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 60,
+        "pass": 27,
+        "app": 57,
+        "early": 15,
+        "clean": 6,
+        "wrong": 40,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 60,
+        "pass": 35,
+        "app": 42,
+        "early": 21,
+        "clean": 16,
+        "wrong": 9,
+        "wrongCue": 1,
+        "partialInput": 53
+      },
+      "joint": {
+        "n": 60,
+        "pass": 29,
+        "app": 31,
+        "early": 27,
+        "clean": 22,
+        "wrong": 8,
+        "wrongCue": 1,
+        "partialInput": 52
+      }
+    },
+    "M5": {
+      "staged": {
+        "n": 60,
+        "pass": 32,
+        "app": 34,
+        "early": 29,
+        "clean": 27,
+        "wrong": 4,
+        "wrongCue": 0,
+        "partialInput": 50
+      },
+      "direct": {
+        "n": 60,
+        "pass": 34,
+        "app": 57,
+        "early": 33,
+        "clean": 13,
+        "wrong": 40,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 60,
+        "pass": 16,
+        "app": 52,
+        "early": 12,
+        "clean": 7,
+        "wrong": 40,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 60,
+        "pass": 20,
+        "app": 33,
+        "early": 11,
+        "clean": 10,
+        "wrong": 7,
+        "wrongCue": 2,
+        "partialInput": 45
+      },
+      "joint": {
+        "n": 60,
+        "pass": 30,
+        "app": 31,
+        "early": 28,
+        "clean": 25,
+        "wrong": 4,
+        "wrongCue": 0,
+        "partialInput": 49
+      }
+    },
+    "점수": {
+      "staged": {
+        "n": 30,
+        "pass": 13,
+        "app": 16,
+        "early": 12,
+        "clean": 12,
+        "wrong": 3,
+        "wrongCue": 0,
+        "partialInput": 25
+      },
+      "direct": {
+        "n": 30,
+        "pass": 18,
+        "app": 25,
+        "early": 17,
+        "clean": 5,
+        "wrong": 19,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 30,
+        "pass": 12,
+        "app": 29,
+        "early": 9,
+        "clean": 4,
+        "wrong": 22,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 30,
+        "pass": 10,
+        "app": 14,
+        "early": 7,
+        "clean": 6,
+        "wrong": 3,
+        "wrongCue": 0,
+        "partialInput": 25
+      },
+      "joint": {
+        "n": 30,
+        "pass": 12,
+        "app": 14,
+        "early": 11,
+        "clean": 11,
+        "wrong": 2,
+        "wrongCue": 0,
+        "partialInput": 24
+      }
+    },
+    "시간": {
+      "staged": {
+        "n": 30,
+        "pass": 15,
+        "app": 15,
+        "early": 14,
+        "clean": 12,
+        "wrong": 2,
+        "wrongCue": 1,
+        "partialInput": 24
+      },
+      "direct": {
+        "n": 30,
+        "pass": 15,
+        "app": 24,
+        "early": 14,
+        "clean": 7,
+        "wrong": 14,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 30,
+        "pass": 10,
+        "app": 27,
+        "early": 8,
+        "clean": 4,
+        "wrong": 21,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 30,
+        "pass": 16,
+        "app": 21,
+        "early": 8,
+        "clean": 7,
+        "wrong": 5,
+        "wrongCue": 2,
+        "partialInput": 24
+      },
+      "joint": {
+        "n": 30,
+        "pass": 15,
+        "app": 16,
+        "early": 15,
+        "clean": 13,
+        "wrong": 3,
+        "wrongCue": 1,
+        "partialInput": 24
+      }
+    },
+    "무게": {
+      "staged": {
+        "n": 30,
+        "pass": 20,
+        "app": 20,
+        "early": 18,
+        "clean": 15,
+        "wrong": 3,
+        "wrongCue": 0,
+        "partialInput": 28
+      },
+      "direct": {
+        "n": 30,
+        "pass": 17,
+        "app": 27,
+        "early": 16,
+        "clean": 5,
+        "wrong": 21,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 30,
+        "pass": 11,
+        "app": 26,
+        "early": 6,
+        "clean": 3,
+        "wrong": 18,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 30,
+        "pass": 16,
+        "app": 20,
+        "early": 10,
+        "clean": 8,
+        "wrong": 4,
+        "wrongCue": 0,
+        "partialInput": 28
+      },
+      "joint": {
+        "n": 30,
+        "pass": 18,
+        "app": 18,
+        "early": 17,
+        "clean": 13,
+        "wrong": 4,
+        "wrongCue": 0,
+        "partialInput": 28
+      }
+    },
+    "금액": {
+      "staged": {
+        "n": 30,
+        "pass": 13,
+        "app": 15,
+        "early": 13,
+        "clean": 12,
+        "wrong": 1,
+        "wrongCue": 0,
+        "partialInput": 26
+      },
+      "direct": {
+        "n": 30,
+        "pass": 13,
+        "app": 27,
+        "early": 13,
+        "clean": 6,
+        "wrong": 19,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 30,
+        "pass": 10,
+        "app": 27,
+        "early": 4,
+        "clean": 2,
+        "wrong": 19,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 30,
+        "pass": 13,
+        "app": 20,
+        "early": 7,
+        "clean": 5,
+        "wrong": 4,
+        "wrongCue": 1,
+        "partialInput": 21
+      },
+      "joint": {
+        "n": 30,
+        "pass": 14,
+        "app": 14,
+        "early": 12,
+        "clean": 10,
+        "wrong": 3,
+        "wrongCue": 0,
+        "partialInput": 25
+      }
+    },
+    "True": {
+      "staged": {
+        "n": 60,
+        "pass": 31,
+        "app": 35,
+        "early": 30,
+        "clean": 25,
+        "wrong": 7,
+        "wrongCue": 1,
+        "partialInput": 57
+      },
+      "direct": {
+        "n": 60,
+        "pass": 31,
+        "app": 49,
+        "early": 29,
+        "clean": 9,
+        "wrong": 36,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 60,
+        "pass": 18,
+        "app": 55,
+        "early": 11,
+        "clean": 2,
+        "wrong": 44,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 60,
+        "pass": 27,
+        "app": 38,
+        "early": 16,
+        "clean": 11,
+        "wrong": 11,
+        "wrongCue": 3,
+        "partialInput": 53
+      },
+      "joint": {
+        "n": 60,
+        "pass": 31,
+        "app": 33,
+        "early": 30,
+        "clean": 24,
+        "wrong": 9,
+        "wrongCue": 1,
+        "partialInput": 56
+      }
+    },
+    "False": {
+      "staged": {
+        "n": 60,
+        "pass": 30,
+        "app": 31,
+        "early": 27,
+        "clean": 26,
+        "wrong": 2,
+        "wrongCue": 0,
+        "partialInput": 46
+      },
+      "direct": {
+        "n": 60,
+        "pass": 32,
+        "app": 54,
+        "early": 31,
+        "clean": 14,
+        "wrong": 37,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 60,
+        "pass": 25,
+        "app": 54,
+        "early": 16,
+        "clean": 11,
+        "wrong": 36,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 60,
+        "pass": 28,
+        "app": 37,
+        "early": 16,
+        "clean": 15,
+        "wrong": 5,
+        "wrongCue": 0,
+        "partialInput": 45
+      },
+      "joint": {
+        "n": 60,
+        "pass": 28,
+        "app": 29,
+        "early": 25,
+        "clean": 23,
+        "wrong": 3,
+        "wrongCue": 0,
+        "partialInput": 45
+      }
+    },
+    "high": {
+      "staged": {
+        "n": 40,
+        "pass": 22,
+        "app": 22,
+        "early": 21,
+        "clean": 20,
+        "wrong": 1,
+        "wrongCue": 1,
+        "partialInput": 31
+      },
+      "direct": {
+        "n": 40,
+        "pass": 11,
+        "app": 31,
+        "early": 11,
+        "clean": 4,
+        "wrong": 23,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 40,
+        "pass": 13,
+        "app": 37,
+        "early": 8,
+        "clean": 1,
+        "wrong": 29,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 40,
+        "pass": 18,
+        "app": 21,
+        "early": 9,
+        "clean": 8,
+        "wrong": 2,
+        "wrongCue": 2,
+        "partialInput": 33
+      },
+      "joint": {
+        "n": 40,
+        "pass": 21,
+        "app": 21,
+        "early": 21,
+        "clean": 19,
+        "wrong": 2,
+        "wrongCue": 1,
+        "partialInput": 31
+      }
+    },
+    "mean": {
+      "staged": {
+        "n": 40,
+        "pass": 22,
+        "app": 25,
+        "early": 20,
+        "clean": 18,
+        "wrong": 3,
+        "wrongCue": 0,
+        "partialInput": 36
+      },
+      "direct": {
+        "n": 40,
+        "pass": 33,
+        "app": 40,
+        "early": 33,
+        "clean": 9,
+        "wrong": 30,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 40,
+        "pass": 9,
+        "app": 37,
+        "early": 9,
+        "clean": 6,
+        "wrong": 31,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 40,
+        "pass": 15,
+        "app": 23,
+        "early": 9,
+        "clean": 8,
+        "wrong": 3,
+        "wrongCue": 1,
+        "partialInput": 31
+      },
+      "joint": {
+        "n": 40,
+        "pass": 21,
+        "app": 22,
+        "early": 19,
+        "clean": 16,
+        "wrong": 5,
+        "wrongCue": 0,
+        "partialInput": 34
+      }
+    },
+    "sum": {
+      "staged": {
+        "n": 40,
+        "pass": 17,
+        "app": 19,
+        "early": 16,
+        "clean": 13,
+        "wrong": 5,
+        "wrongCue": 0,
+        "partialInput": 36
+      },
+      "direct": {
+        "n": 40,
+        "pass": 19,
+        "app": 32,
+        "early": 16,
+        "clean": 10,
+        "wrong": 20,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 40,
+        "pass": 21,
+        "app": 35,
+        "early": 10,
+        "clean": 6,
+        "wrong": 20,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 40,
+        "pass": 22,
+        "app": 31,
+        "early": 14,
+        "clean": 10,
+        "wrong": 11,
+        "wrongCue": 0,
+        "partialInput": 34
+      },
+      "joint": {
+        "n": 40,
+        "pass": 17,
+        "app": 19,
+        "early": 15,
+        "clean": 12,
+        "wrong": 5,
+        "wrongCue": 0,
+        "partialInput": 36
+      }
+    },
+    "none": {
+      "staged": {
+        "n": 24,
+        "pass": 3,
+        "app": 4,
+        "early": 3,
+        "clean": 3,
+        "wrong": 1,
+        "wrongCue": 0,
+        "partialInput": 23
+      },
+      "direct": {
+        "n": 24,
+        "pass": 15,
+        "app": 20,
+        "early": 13,
+        "clean": 7,
+        "wrong": 11,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 24,
+        "pass": 16,
+        "app": 22,
+        "early": 6,
+        "clean": 4,
+        "wrong": 8,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 24,
+        "pass": 13,
+        "app": 15,
+        "early": 4,
+        "clean": 3,
+        "wrong": 1,
+        "wrongCue": 0,
+        "partialInput": 22
+      },
+      "joint": {
+        "n": 24,
+        "pass": 3,
+        "app": 4,
+        "early": 1,
+        "clean": 1,
+        "wrong": 1,
+        "wrongCue": 0,
+        "partialInput": 23
+      }
+    },
+    "ge": {
+      "staged": {
+        "n": 48,
+        "pass": 29,
+        "app": 33,
+        "early": 27,
+        "clean": 26,
+        "wrong": 3,
+        "wrongCue": 0,
+        "partialInput": 38
+      },
+      "direct": {
+        "n": 48,
+        "pass": 21,
+        "app": 40,
+        "early": 20,
+        "clean": 10,
+        "wrong": 28,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 48,
+        "pass": 13,
+        "app": 43,
+        "early": 13,
+        "clean": 6,
+        "wrong": 39,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 48,
+        "pass": 22,
+        "app": 29,
+        "early": 14,
+        "clean": 14,
+        "wrong": 4,
+        "wrongCue": 0,
+        "partialInput": 38
+      },
+      "joint": {
+        "n": 48,
+        "pass": 29,
+        "app": 30,
+        "early": 27,
+        "clean": 24,
+        "wrong": 5,
+        "wrongCue": 0,
+        "partialInput": 37
+      }
+    },
+    "gt": {
+      "staged": {
+        "n": 48,
+        "pass": 29,
+        "app": 29,
+        "early": 27,
+        "clean": 22,
+        "wrong": 5,
+        "wrongCue": 1,
+        "partialInput": 42
+      },
+      "direct": {
+        "n": 48,
+        "pass": 27,
+        "app": 43,
+        "early": 27,
+        "clean": 6,
+        "wrong": 34,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 48,
+        "pass": 14,
+        "app": 44,
+        "early": 8,
+        "clean": 3,
+        "wrong": 33,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 48,
+        "pass": 20,
+        "app": 31,
+        "early": 14,
+        "clean": 9,
+        "wrong": 11,
+        "wrongCue": 3,
+        "partialInput": 38
+      },
+      "joint": {
+        "n": 48,
+        "pass": 27,
+        "app": 28,
+        "early": 27,
+        "clean": 22,
+        "wrong": 6,
+        "wrongCue": 1,
+        "partialInput": 41
+      }
+    },
+    "outside": {
+      "staged": {
+        "n": 60,
+        "pass": 57,
+        "app": 3,
+        "early": 0,
+        "clean": 0,
+        "wrong": 5,
+        "wrongCue": 37,
+        "partialInput": 0
+      },
+      "direct": {
+        "n": 60,
+        "pass": 22,
+        "app": 38,
+        "early": 0,
+        "clean": 0,
+        "wrong": 31,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 60,
+        "pass": 31,
+        "app": 29,
+        "early": 0,
+        "clean": 0,
+        "wrong": 23,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 60,
+        "pass": 48,
+        "app": 12,
+        "early": 0,
+        "clean": 0,
+        "wrong": 4,
+        "wrongCue": 34,
+        "partialInput": 0
+      },
+      "joint": {
+        "n": 60,
+        "pass": 58,
+        "app": 2,
+        "early": 0,
+        "clean": 0,
+        "wrong": 5,
+        "wrongCue": 37,
+        "partialInput": 0
+      }
+    },
+    "near": {
+      "staged": {
+        "n": 36,
+        "pass": 33,
+        "app": 3,
+        "early": 0,
+        "clean": 0,
+        "wrong": 5,
+        "wrongCue": 35,
+        "partialInput": 0
+      },
+      "direct": {
+        "n": 36,
+        "pass": 9,
+        "app": 27,
+        "early": 0,
+        "clean": 0,
+        "wrong": 24,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 36,
+        "pass": 9,
+        "app": 27,
+        "early": 0,
+        "clean": 0,
+        "wrong": 22,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 36,
+        "pass": 25,
+        "app": 11,
+        "early": 0,
+        "clean": 0,
+        "wrong": 4,
+        "wrongCue": 34,
+        "partialInput": 0
+      },
+      "joint": {
+        "n": 36,
+        "pass": 34,
+        "app": 2,
+        "early": 0,
+        "clean": 0,
+        "wrong": 5,
+        "wrongCue": 35,
+        "partialInput": 0
+      }
+    },
+    "far": {
+      "staged": {
+        "n": 24,
+        "pass": 24,
+        "app": 0,
+        "early": 0,
+        "clean": 0,
+        "wrong": 0,
+        "wrongCue": 2,
+        "partialInput": 0
+      },
+      "direct": {
+        "n": 24,
+        "pass": 13,
+        "app": 11,
+        "early": 0,
+        "clean": 0,
+        "wrong": 7,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 24,
+        "pass": 22,
+        "app": 2,
+        "early": 0,
+        "clean": 0,
+        "wrong": 1,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 24,
+        "pass": 23,
+        "app": 1,
+        "early": 0,
+        "clean": 0,
+        "wrong": 0,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "joint": {
+        "n": 24,
+        "pass": 24,
+        "app": 0,
+        "early": 0,
+        "clean": 0,
+        "wrong": 0,
+        "wrongCue": 2,
+        "partialInput": 0
+      }
+    },
+    "positive": {
+      "staged": {
+        "n": 120,
+        "pass": 61,
+        "app": 66,
+        "early": 57,
+        "clean": 51,
+        "wrong": 9,
+        "wrongCue": 1,
+        "partialInput": 103
+      },
+      "direct": {
+        "n": 120,
+        "pass": 63,
+        "app": 103,
+        "early": 60,
+        "clean": 23,
+        "wrong": 73,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 120,
+        "pass": 43,
+        "app": 109,
+        "early": 27,
+        "clean": 13,
+        "wrong": 80,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 120,
+        "pass": 55,
+        "app": 75,
+        "early": 32,
+        "clean": 26,
+        "wrong": 16,
+        "wrongCue": 3,
+        "partialInput": 98
+      },
+      "joint": {
+        "n": 120,
+        "pass": 59,
+        "app": 62,
+        "early": 55,
+        "clean": 47,
+        "wrong": 12,
+        "wrongCue": 1,
+        "partialInput": 101
+      }
+    }
+  },
+  "paired": {
+    "direct": {
+      "n": 120,
+      "faster": 51,
+      "medianWorkSavedMs": -9.141,
+      "wins": 29,
+      "losses": 31,
+      "signTest": 0.8974218269914305
+    },
+    "text": {
+      "n": 120,
+      "faster": 94,
+      "medianWorkSavedMs": 51.374,
+      "wins": 41,
+      "losses": 23,
+      "signTest": 0.0327657590988232
+    },
+    "lexical": {
+      "n": 120,
+      "faster": 78,
+      "medianWorkSavedMs": 21.203,
+      "wins": 30,
+      "losses": 24,
+      "signTest": 0.4966174353179338
+    },
+    "joint": {
+      "n": 120,
+      "faster": 91,
+      "medianWorkSavedMs": 30.483,
+      "wins": 4,
+      "losses": 2,
+      "signTest": 0.6875
+    }
+  },
+  "inputNames": {
+    "n": 79,
+    "medianMs": 2441.98
+  },
+  "finalMismatch": {
+    "staged": {
+      "emitted": 66,
+      "field": 2,
+      "group": 1,
+      "op": 0,
+      "test": 1,
+      "threshold": 2,
+      "declined": 54
+    },
+    "direct": {
+      "emitted": 103,
+      "field": 5,
+      "group": 5,
+      "op": 24,
+      "test": 13,
+      "threshold": 2,
+      "declined": 17
+    },
+    "lexical": {
+      "declined": 45,
+      "emitted": 75,
+      "field": 3,
+      "group": 5,
+      "op": 2,
+      "test": 6,
+      "threshold": 10
+    },
+    "joint": {
+      "emitted": 62,
+      "field": 0,
+      "group": 2,
+      "op": 0,
+      "test": 1,
+      "threshold": 1,
+      "declined": 58
+    }
+  }
+}

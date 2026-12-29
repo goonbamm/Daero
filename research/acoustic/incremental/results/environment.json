@@ -1,0 +1,31 @@
+{
+  "machine": "x86_64",
+  "python": "3.12.14",
+  "node": "v24.22.3",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "kaldi-native-fbank": "1.22.3",
+    "supertonic": "1.3.1"
+  },
+  "artifacts": {
+    "guard.npz": "b5807243e1527c8097298832198557357c64f4046b5c1cde243b1c7577a1bfbd",
+    "lexical.npz": "1d9fd64d6b60b7f4c1d18d174a9adfec562a29334605cb786a793c6a07632eaf",
+    "weights.npz": "739a12c6fed570c555a99518a3ebd84a3de5be8fe2fe7f39cd48f4c7c1af81af",
+    "config.json": "9659a02eb41f03a8a1b0018d89f38e9132b198a96876e2f5ca1bc196b6d35cea",
+    "holdout.jsonl": "2e929837e684bf44598f4619dccc9be232ada2068cbc51434a667c075fba6dfe",
+    "decoder-epoch-99-avg-1.int8.onnx": "68ea197936aabd249f38b53a87c775422bca64428ad4427d0e6e8092593e71fb",
+    "encoder-epoch-99-avg-1.int8.onnx": "8d0b1aa24fbedd4e3948564ab7facd151b8ce9b0c48fc987c541de2de3af5697",
+    "joiner-epoch-99-avg-1.int8.onnx": "128b80a66a1f718488af8560f9d15895109b99ff3e573f0a0130e03774ef1ced",
+    "tokens.txt": "016bdf0965029263b7ad01b742366ee542ef0bef38261510e8176ff6f2e9e668"
+  },
+  "routes": [
+    "staged",
+    "direct",
+    "text",
+    "lexical",
+    "joint"
+  ],
+  "order": 15364,
+  "seed": 17021
+}
