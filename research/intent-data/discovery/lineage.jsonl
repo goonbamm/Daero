@@ -1,0 +1,80 @@
+{"id":"T001","origin":"a10","side":0,"relation":"specified","note":"후속에서 더 떠야 할 단 수를 요청했고, 이를 옷별로 계산해 목표를 넘으면 0단으로 표시한다."}
+{"id":"T002","origin":"a11","side":null,"relation":"specified","note":"맛별 합계를 원했지만 대기 주문까지 예약에 넣을지 확정분만 셀지는 두 발화 모두 밝히지 않았다."}
+{"id":"T003","origin":"a20","side":0,"relation":"changed","note":"후속에서 구간마다 몇 초씩 초과했는지 물었지만 늦어진 구간의 초과분을 합한 총시간만 구한다."}
+{"id":"T004","origin":"a07","side":0,"relation":"specified","note":"날짜별 총시간을 분으로 합산하되 한 건은 하루 미만으로 제한하고 자정을 넘어도 시작일에 넣는다."}
+{"id":"T005","origin":"a42","side":0,"relation":"changed","note":"사람마다 먹을 메뉴가 있어야 한다는 후속 조건을 영업 중인 식당의 채식·저염 메뉴 유무로 대체했다."}
+{"id":"T006","origin":"b04","side":0,"relation":"specified","note":"처음의 완성 지름 15센티를 목표값으로 입력하고 후속의 시험편 수축을 굽기 전 지름 기준의 수축률로 받는다."}
+{"id":"T007","origin":"a14","side":1,"relation":"changed","note":"후속에서 할인 후 10미터당 가격을 싼 순으로 보려 했지만 미터당 가격이 가장 낮은 상품만 고른다."}
+{"id":"T008","origin":"a35","side":0,"relation":"changed","note":"추가로 받을 인원을 구하되 처음 밝힌 전시 정원 10명을 방마다 25명으로 바꿨다."}
+{"id":"T009","origin":"b42","side":0,"relation":"specified","note":"후속에서 파울을 넣고 견제구를 뺀 투수별 누계를 요청했고, 이닝마다 세 종류의 공을 따로 기록하게 했다."}
+{"id":"T010","origin":"a27","side":null,"relation":"changed","note":"후속에서는 같은 화분의 전년 대비 개화일 차이를 원했지만 서로 다른 식물 중 가장 먼저 핀 것을 고른다."}
+{"id":"T011","origin":"d09","side":0,"relation":"changed","note":"후속에서 동전 부족분을 낱개로 원했지만 이를 초과할 수 있는 최소 묶음 수를 구한다."}
+{"id":"T012","origin":"c32","side":0,"relation":"changed","note":"맞교환 제외 조건은 유지하지만 축제 보증금 통 잔액을 컵당 천 원으로 계산한 매장별 순액으로 바꿨다."}
+{"id":"T013","origin":"c35","side":1,"relation":"changed","note":"시판 액자 중 맞는 규격을 찾는 절차가 빠지고 퍼즐을 가운데 놓았을 때 왼쪽 가림 폭만 계산한다."}
+{"id":"T014","origin":"a44","side":0,"relation":"aligned","note":"후속에서 밝힌 대로 이번에 운전할 수 있는 사람 중 운전 횟수가 가장 적은 사람을 고른다."}
+{"id":"T015","origin":"c37","side":null,"relation":"changed","note":"혼합 세트의 스티커 재고와 추가 제작 가능 수를 구하던 목적이 엽서 판매량이나 포장 수 집계로 바뀌었다."}
+{"id":"T016","origin":"a23","side":0,"relation":"specified","note":"색별 재고와 소요량으로 최대 반지 수를 구하되 반지당 흰색 세 알과 파란색 두 알로 한정했다."}
+{"id":"T017","origin":"a01","side":null,"relation":"changed","note":"후속에서는 음식마다 경과 일수를 보려 했지만 두 목표는 닷새를 기준으로 통을 나눠 한쪽만 보여 준다."}
+{"id":"T018","origin":"a18","side":1,"relation":"changed","note":"진료 때 읽을 미답변 질문을 남기는 대신 아직 묻지 않은 질문까지 포함한 상담처별 건수만 센다."}
+{"id":"T019","origin":"a21","side":null,"relation":"changed","note":"후속에서는 한 명만 맞힌 문제를 설명할 사람별로 나누려 했지만 각 목표는 한쪽의 문제만 보여 준다."}
+{"id":"T020","origin":"a22","side":0,"relation":"changed","note":"버스 대기를 포함하되 어느 쪽이 몇 분 빠른지 알려 주는 대신 버스가 빠른 구간만 고른다."}
+{"id":"T021","origin":"a33","side":0,"relation":"specified","note":"처음의 2주 간격과 후속의 첫 파종일 기준을 유지하고 밭마다 지정한 회차의 날짜를 구한다."}
+{"id":"T022","origin":"a37","side":null,"relation":"changed","note":"무료 30분과 이후 10분 단위는 유지하지만 다음 요금 인상까지 남은 시간 대신 차량별 요금을 구한다."}
+{"id":"T023","origin":"a39","side":1,"relation":"changed","note":"후속에서 사료가 사흘치 남는 날짜를 물었지만 결과는 사흘치를 비축하고도 먹일 수 있는 온전한 일수다."}
+{"id":"T024","origin":"a45","side":null,"relation":"changed","note":"방문할 도서관의 책을 기한순으로 보려 했지만 도서관을 구분하지 않고 연체 또는 당일 마감 도서만 고른다."}
+{"id":"T025","origin":"a46","side":null,"relation":"changed","note":"미용사가 손을 비울 수 있는 시간대 대신 좌석별 예약 사이에 20분 커트가 가능한 자리를 고른다."}
+{"id":"T026","origin":"a48","side":0,"relation":"specified","note":"후속의 주당 필요 횟수를 한 주 이상 남은 이용권별 주당 평균으로 정해 소수도 표시한다."}
+{"id":"T027","origin":"a50","side":0,"relation":"aligned","note":"처음과 후속에서 정한 이튿날과 정확히 일주일 뒤의 두 복습 시점을 그대로 적용해 해당 단어를 모은다."}
+{"id":"T028","origin":"c40","side":0,"relation":"changed","note":"후속에서 승강기 대기와 탑승 여유를 모두 원했지만 대기와 도보 시간만 빼서 버스 출발 정각에 맞춘다."}
+{"id":"T029","origin":"c11","side":null,"relation":"changed","note":"결석마다 보강을 연결하지만 이번 달에 남은 보강 전체 대신 예약 상태 한쪽만 과목별로 센다."}
+{"id":"T030","origin":"c31","side":0,"relation":"changed","note":"회사에서 극장까지의 이동과 광고 길이 계산이 빠지고 역까지의 도보 시간을 일률적으로 10분으로 잡는다."}
+{"id":"T031","origin":"b28","side":0,"relation":"changed","note":"처음의 4근 2휴 주기로 설 연휴 중 쉴 날짜를 찾는 대신 날짜별 출퇴근 표시를 받아 온전한 휴일 수만 센다."}
+{"id":"T032","origin":"d07","side":0,"relation":"changed","note":"녹음 중 남긴 표시를 초까지 찾으려 했지만 시각을 분까지만 직접 적어 분 안의 위치를 구분할 수 없다."}
+{"id":"T033","origin":"a25","side":0,"relation":"changed","note":"후속에서 혼자 산 날은 전액, 함께 산 날은 절반씩 내기로 했지만 전체 요금을 누적 거주 일수에 비례해 나눈다."}
+{"id":"T034","origin":"d26","side":0,"relation":"changed","note":"시간대별 인원에 따른 개인 정산이 합주당 균등 분담으로, 시간당 2만 원이 분당 200원으로 바뀌었다."}
+{"id":"T035","origin":"b10","side":1,"relation":"changed","note":"첫 요청의 추가 구매액과 후속의 행사 기간·대상점·중복 확인은 빠지고 가게별 인정액 3만 원당 사은권 수만 센다."}
+{"id":"T036","origin":"d48","side":null,"relation":"changed","note":"후속 예시의 적립률을 3%에서 4%로 바꾸고 유리한 카드를 추천하는 대신 특정 혜택이 더 큰 주유소만 고른다."}
+{"id":"T037","origin":"b15","side":null,"relation":"changed","note":"후속에서 증발과 물갈이 이력을 구분해 남은 농도를 보려 했지만 각 목표는 한 가지 상황에서 남는 소금 무게를 구한다."}
+{"id":"T038","origin":"b17","side":null,"relation":"changed","note":"폭이 다른 글자를 각각 달 위치 대신 같은 폭의 글자들을 가운데 붙일 때의 왼쪽 여백을 구한다."}
+{"id":"T039","origin":"b32","side":0,"relation":"changed","note":"대야 측정과 가족 사용 횟수에 따른 월간 추정이 수도꼭지별 대기 기록에서 받아 쓴 물을 빼는 누계로 바뀌었다."}
+{"id":"T040","origin":"b40","side":0,"relation":"changed","note":"높이는 유지하되 사각 틀 대신 다른 원형 틀에 맞추고 후속에서 요구한 달걀의 그램 환산은 빠졌다."}
+{"id":"T041","origin":"c18","side":0,"relation":"changed","note":"덤을 포함한 100그램당 가격과 결제 총액을 함께 보려 했지만 결제액은 입력으로만 쓰고 단가만 보여 준다."}
+{"id":"T042","origin":"c43","side":0,"relation":"changed","note":"남은 양과 흘린 양을 모두 빼되 교체 전후 일주일씩의 하루 평균 비교가 고양이별 한 끼 평균으로 바뀌었다."}
+{"id":"T043","origin":"d10","side":0,"relation":"changed","note":"편도와 왕복을 함께 세지만 후속의 당일 수영 거리 대신 여러 날을 합친 수영장별 총거리를 구한다."}
+{"id":"T044","origin":"d17","side":0,"relation":"changed","note":"후속에서 쌀 분량에 따라 엿기름과 물까지 모두 줄이려 했지만 열 명분 기준으로 곡물만 인분에 맞춰 되로 환산한다."}
+{"id":"T045","origin":"d27","side":0,"relation":"specified","note":"부족분을 채울 최소 단 수는 같고 후속 예시의 네 단을 구입할 꽃의 수인 40송이로 표시한다."}
+{"id":"T046","origin":"a29","side":0,"relation":"changed","note":"휴게 시간을 빼서 일한 만큼 계산하되 실제 세전 급여와의 차액 대신 근무지별 예상 급여 합계만 보여 준다."}
+{"id":"T047","origin":"d21","side":0,"relation":"aligned","note":"후속 예시처럼 여덟 단 무늬를 35단까지 뜨면 다음은 네 번째 단임을 누적 단 수와 반복 길이로 구한다."}
+{"id":"T048","origin":"b41","side":1,"relation":"specified","note":"남은 주문을 다 만들 수 있다고 가정해 주문량을 뺀 뒤 추가로 만들 수 있는 버거 수가 가장 적은 재료를 고른다."}
+{"id":"T049","origin":"d01","side":1,"relation":"changed","note":"출고 전 어떤 수선이 남았는지 알려 달라는 후속 요청에 검수 절차를 추가하고 옷별 미완료 건수만 센다."}
+{"id":"T050","origin":"c07","side":null,"relation":"changed","note":"마감 때 미해결인 일만 넘기려 했지만 두 목표 모두 긴급·인계 표시가 없는 미해결 일을 제외한다."}
+{"id":"T051","origin":"b09","side":0,"relation":"changed","note":"후속에서 취소를 반영해 내일 쓸 준비물을 찾으려 했지만 사용일과 물품명 없이 아이별 준비물 수만 합친다."}
+{"id":"T052","origin":"a12","side":null,"relation":"changed","note":"내일까지 내야 할 미준비 물품을 아이별로 고르는 대신 두 아이의 공유 여부와 재고로 구매 수량을 구한다."}
+{"id":"T053","origin":"a30","side":0,"relation":"changed","note":"마감이 가장 가까운 지원처와 빠진 서류를 보여 주는 대신 오늘부터 사흘 뒤까지 마감하는 미준비 지원처를 고른다."}
+{"id":"T054","origin":"a32","side":0,"relation":"changed","note":"후속에서 새로 들이거나 치울 소품이 무엇인지 보려 했지만 이동할 소품의 총개수만 센다."}
+{"id":"T055","origin":"a47","side":1,"relation":"changed","note":"두 사람이 고른 사진 중 이미 인화한 것을 제외하고 후속에서 밝힌 촬영 순서도 반영하지 않는다."}
+{"id":"T056","origin":"a49","side":1,"relation":"specified","note":"회수하지 않은 공구를 누적 반출량과 회수량의 차이로 판정하고 증빙 없는 현장 폐기는 차감하지 않는다."}
+{"id":"T057","origin":"b16","side":0,"relation":"changed","note":"후속에서 누구에게 어떤 장비가 남았는지 물었지만 대여·반납 수량만 비교해 덜 돌려준 사람의 이름만 보여 준다."}
+{"id":"T058","origin":"b25","side":null,"relation":"changed","note":"후속에서 둑별 청소 위치와 자루 보관 장소, 건너뛴 구간을 인계하려 했지만 두 목표는 둑별 청소율만 보여 준다."}
+{"id":"T059","origin":"d03","side":0,"relation":"changed","note":"후속에서 여러 밭에 놓고 온 도구와 수량을 고려하려 했지만 한 밭에 없고 집에 있는 도구만 챙기는 조건으로 바뀌었다."}
+{"id":"T060","origin":"d06","side":null,"relation":"changed","note":"오후 네 시에도 볕이 남은 연습 장소를 찾는 대신 마른 곳에서 인원이 가장 적은 장소를 고른다."}
+{"id":"T061","origin":"d39","side":1,"relation":"changed","note":"후속의 비 오는 수요일 재택을 비 오는 휴일로 바꿔 출근용은 빼지만 수요일 분리배출 조건을 잃었다."}
+{"id":"T062","origin":"c27","side":null,"relation":"changed","note":"빌려준 책을 포함해 특정 판본과 권을 가졌는지 확인하는 대신 시리즈별 한정판이나 일반판의 수만 센다."}
+{"id":"T063","origin":"c33","side":null,"relation":"changed","note":"세 명이 함께 탄 구간의 연속 좌석이 어느 칸에 있는지 찾는 대신 창가를 포함한 두 좌석 쌍의 개수를 센다."}
+{"id":"T064","origin":"d14","side":0,"relation":"specified","note":"누적 출전 시간이 가장 짧은 선수를 찾되 구간을 분으로 적고 휴식만 한 선수도 0분으로 포함해 동률까지 고른다."}
+{"id":"T065","origin":"a15","side":0,"relation":"changed","note":"처음의 매 판 꼴찌가 천 원씩 내는 규칙을 면제권을 쓰지 않은 꼴찌만 판당 500원씩 내는 규칙으로 바꿨다."}
+{"id":"T066","origin":"a19","side":null,"relation":"changed","note":"후속에서는 메뉴마다 뜨거운 음료와 찬 음료의 잔 수를 각각 원했지만 두 목표 모두 두 수량의 차이만 보여 준다."}
+{"id":"T067","origin":"a24","side":0,"relation":"changed","note":"여러 지역에서 근무가 겹치는 구간을 현지 시각으로 보려 했지만 같은 시간대인 두 사람의 중복 시간만 분으로 구한다."}
+{"id":"T068","origin":"a34","side":0,"relation":"specified","note":"침대와 책상 사이 30센티 조건을 책상과 서랍장의 폭과 간격을 직접 넣어 맞는 벽을 찾는 방식으로 바꿨다."}
+{"id":"T069","origin":"a38","side":1,"relation":"changed","note":"어머니께 돌려줄 통의 생김새와 개수 대신 이웃마다 남은 통을 합친 전체 개수만 보여 준다."}
+{"id":"T070","origin":"a41","side":0,"relation":"specified","note":"세 틀 분량을 틀 하나의 무게로 정하던 것을 목표 반죽 총량 입력으로 바꾸고 배합에 맞춰 재료별 그램 수를 구한다."}
+{"id":"T071","origin":"a43","side":null,"relation":"changed","note":"같은 낚시터의 시간대별 입질 빈도를 원했지만 두 목표 모두 시간대를 구분하지 않고 장소별로 집계한다."}
+{"id":"T072","origin":"b24","side":0,"relation":"changed","note":"방 이동과 퇴실 완료 여부가 빠지고 오늘 다시 쓸 미교체 침대 중 다음 입실이 가장 빠른 것만 고른다."}
+{"id":"T073","origin":"b37","side":null,"relation":"changed","note":"식사 가능 여부와 최종 귀환 시각 대신 시내 체류 시간이나 한 시간 이상 머물 수 있는 편만 구한다."}
+{"id":"T074","origin":"b39","side":0,"relation":"changed","note":"찻잎 무게와 물 온도, 회차별 실제 우림 시간을 기억하는 대신 매번 일정한 초를 더해 해당 회차의 시간을 구한다."}
+{"id":"T075","origin":"c02","side":null,"relation":"changed","note":"후속의 두 자리 봉지 번호로 국 종류와 인분, 냉동일을 찾는 대신 가장 먼저 얼린 날의 인분을 합산한다."}
+{"id":"T076","origin":"c19","side":null,"relation":"changed","note":"소비 속도에 맞춘 세 통의 파종 간격 대신 통마다 먹을 날을 정해 놓고 파종일을 역산한다."}
+{"id":"T077","origin":"c30","side":null,"relation":"changed","note":"최종 테이크의 소품 위치와 물 높이, 배우가 든 손을 함께 보려 했지만 물 높이는 빠지고 위치나 동작 하나만 남는다."}
+{"id":"T078","origin":"c34","side":0,"relation":"changed","note":"후속에서 대조하려던 음반 번호와 발매 국가, 수록곡 순서 중 순서를 빼고 번호와 국가만 맞으면 고른다."}
+{"id":"T079","origin":"d02","side":0,"relation":"changed","note":"한 주의 근무와 수면을 피한 통화 가능 시간대 대신 지정한 통화 시각에 깨어 있는 날짜만 고른다."}
+{"id":"T080","origin":"a06","side":null,"relation":"changed","note":"처음부터 주차한 층과 기둥을 함께 원했지만 각 목표는 아직 출차하지 않은 차의 층이나 기둥만 보여 준다."}

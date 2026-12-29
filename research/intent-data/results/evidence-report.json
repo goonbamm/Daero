@@ -1,0 +1,59 @@
+{
+  "lineage": {
+    "aligned": 3,
+    "specified": 14,
+    "changed": 63
+  },
+  "train": {
+    "records": 1024,
+    "annotated": 256,
+    "inputs": 872,
+    "withText": 872,
+    "sharedCues": [
+      "T055-0",
+      "T067-1",
+      "T052-0",
+      "T085-0",
+      "T086-1",
+      "T086-0",
+      "T113-1",
+      "T052-1",
+      "T113-0",
+      "T087-0",
+      "T067-0",
+      "T088-1",
+      "T055-1",
+      "T087-1",
+      "T085-1",
+      "T088-0"
+    ],
+    "repeatedSubstring": 313,
+    "missing": [],
+    "numericPhrases": 154,
+    "converted": 7,
+    "sha256": {
+      "evidence.jsonl": "8085d7cf7c771d2fcfd62d29431914ef92e4c89aead0d4df83ab5930064ae0f5",
+      "provenance.jsonl": "36ee624c9872360a3709a2e07ca093e570701ec87a9781432d89f7a573aa63fe"
+    }
+  },
+  "dev": {
+    "records": 96,
+    "annotated": 64,
+    "inputs": 160,
+    "withText": 156,
+    "sharedCues": [],
+    "repeatedSubstring": 39,
+    "missing": [
+      "D04-1",
+      "D04-0",
+      "D07-0",
+      "D07-1"
+    ],
+    "numericPhrases": 34,
+    "converted": 0,
+    "sha256": {
+      "evidence.jsonl": "479ca27a6c70fd0ad0e62d22d724a121059a66494624396b18e349d94fcdc591",
+      "provenance.jsonl": "751428d6c7b567fd577c4cb2eefa42ca659d47e18a02a4f1ec076dff690733d5"
+    }
+  }
+}
