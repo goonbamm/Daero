@@ -1,4 +1,4 @@
-"""Real loopback WS checks with Zipformer and both planners. No microphone."""
+"""Real loopback WS checks with Zipformer and all three modes. No microphone."""
 
 import argparse
 import asyncio
@@ -33,10 +33,14 @@ async def exchange(client, origin, mode, blocks):
         assert len(packets) >= 2 and packets[-1]["final"]
         assert all(not p["final"] for p in packets[:-1])
         assert packets[-1]["audioMs"] == 80 * len(blocks)
-        if mode == "direct":
+        if mode in ("direct", "staged"):
             assert all(p["transcript"] is None for p in packets)
         else:
             assert all(isinstance(p["transcript"], str) for p in packets)
+        if mode == "staged":
+            assert all(not p["partial"] for p in packets if p["source"] or p["final"])
+            if not any(any(block) for block in blocks):
+                assert all(not p["source"] and not p["partial"] for p in packets)
         return packets[-1]
 
 
@@ -49,6 +53,9 @@ async def check(client, origin, example):
         "/public/app.js",
         "/public/package.json",
         "/model/direct.npz",
+        "/incremental/model/weights.npz",
+        "/incremental/model/config.json",
+        "/incremental/data/dev.jsonl",
         "/serve.py",
     ]
     if example is None:
@@ -64,6 +71,8 @@ async def check(client, origin, example):
     await refused(client, 403, origin=origin, headers={"Host": "other.invalid"})
     await refused(client, 400, "/stream?mode=unknown", origin=origin)
     await refused(client, 400, DIRECT + "&mode=text", origin=origin)
+    await refused(client, 400, "/stream?mode=joint", origin=origin)
+    await refused(client, 400, "/stream?mode=lexical", origin=origin)
 
     async with client.ws_connect(DIRECT, origin=origin) as ws:
         assert await ws.receive_json() == {"ready": True}
@@ -88,19 +97,25 @@ async def check(client, origin, example):
         assert packets[-1]["error"] and all(not p.get("final") for p in packets)
         assert ws.close_code == WSCloseCode.POLICY_VIOLATION
 
-    for mode in ("direct", "text"):
+    for mode in ("direct", "staged", "text"):
         if example is not None:
             with wave.open(str(example), "rb") as audio:
                 blocks = []
                 while data := audio.readframes(BLOCK):
                     blocks.append(data.ljust(2 * BLOCK, b"\0"))
             result = await exchange(client, origin, mode, blocks)
-            if mode == "direct":
+            if mode in ("direct", "staged"):
                 assert result["source"]
+                if mode == "staged":
+                    assert result["prediction"] == ["점수", True, "sum", "none", 0]
             else:
                 assert result["transcript"]
         quiet = await exchange(client, origin, mode, [SILENCE] * 8)
         assert quiet["source"] is None and not quiet["transcript"]
+        if mode == "staged":
+            click = b"\0\x80" + SILENCE[2:]
+            short = await exchange(client, origin, mode, [click] * 2 + [SILENCE] * 7)
+            assert short["source"] is None and not short["partial"]
 
 
 async def main(args):
@@ -110,7 +125,7 @@ async def main(args):
         async with ClientSession(base_url=origin) as client:
             await asyncio.wait_for(check(client, origin, args.example), timeout=45)
     print(
-        "Loopback OK: assets, origin, busy, cancel, invalid PCM, idle, 15s limit, direct + text."
+        "Loopback OK: assets, origin, busy, cancel, invalid PCM, idle, 15s limit, staged + direct + text."
     )
 
 

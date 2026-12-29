@@ -1,0 +1,98 @@
+{
+  "staged": {
+    "label": "full/slots+context",
+    "events": 1838,
+    "logitMaxError": 7.62939453125e-06,
+    "metrics": {
+      "n": 80,
+      "final": 62,
+      "beforeFlush": 58,
+      "clean": 47,
+      "wrong": 14,
+      "declined": 15,
+      "outside": 40,
+      "false": 10,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        77,
+        68,
+        72
+      ],
+      "early40": 56,
+      "clean40": 45
+    },
+    "partial": {
+      "input40": 78,
+      "cue": 80,
+      "wrong": 0,
+      "outside": 37,
+      "outsideInput": 37
+    }
+  },
+  "lexical": {
+    "label": "lexical",
+    "events": 1838,
+    "logitMaxError": 0.0,
+    "metrics": {
+      "n": 80,
+      "final": 53,
+      "beforeFlush": 32,
+      "clean": 27,
+      "wrong": 12,
+      "declined": 14,
+      "outside": 40,
+      "false": 14,
+      "outsideDraft": 11,
+      "slots": [
+        77,
+        71,
+        72,
+        73,
+        71
+      ],
+      "early40": 30,
+      "clean40": 25
+    },
+    "partial": {
+      "input40": 77,
+      "cue": 78,
+      "wrong": 3,
+      "outside": 35,
+      "outsideInput": 35
+    }
+  },
+  "joint": {
+    "label": "joint0",
+    "events": 1838,
+    "logitMaxError": 6.67572021484375e-06,
+    "metrics": {
+      "n": 80,
+      "final": 61,
+      "beforeFlush": 57,
+      "clean": 53,
+      "wrong": 6,
+      "declined": 16,
+      "outside": 40,
+      "false": 11,
+      "outsideDraft": 13,
+      "slots": [
+        80,
+        79,
+        77,
+        68,
+        72
+      ],
+      "early40": 55,
+      "clean40": 51
+    },
+    "partial": {
+      "input40": 78,
+      "cue": 80,
+      "wrong": 0,
+      "outside": 37,
+      "outsideInput": 37
+    }
+  }
+}

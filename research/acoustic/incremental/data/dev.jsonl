@@ -1,0 +1,120 @@
+{"id":"probe000","split":"dev","voice":"M4","seed":712100,"text":"십 이상인 금액만 갖고 팀별 평균을 내 줘 내가 금액을 적을 수 있게 하고","target":["금액",true,"mean","ge",10]}
+{"id":"probe001","split":"dev","voice":"F4","seed":712101,"text":"팀마다 얼마씩인지 합계를 보여 줘 금액을 적으면 십 넘는 것만 더하는 거야","target":["금액",true,"sum","gt",10]}
+{"id":"probe002","split":"dev","voice":"F4","seed":712102,"text":"입력한 점수를 합해 줘 십 이상 아니 이십 이상인 것만","target":["점수",false,"sum","ge",20]}
+{"id":"probe003","split":"dev","voice":"M4","seed":712103,"text":"점수를 하나씩 적을 테니까 전부 더해서 보여 줘","target":["점수",false,"sum","none",0]}
+{"id":"probe004","split":"dev","voice":"F4","seed":712104,"text":"평균 시간이 나오면 좋겠어 걸리는 시간은 그때그때 내가 적고","target":["시간",false,"mean","none",0]}
+{"id":"probe005","split":"dev","voice":"M4","seed":712105,"text":"적어 놓은 점수에서 십을 초과한 것만 남겨서 각 팀 최고점을 보여 줘","target":["점수",true,"high","gt",10]}
+{"id":"probe006","split":"dev","voice":"M4","seed":712106,"text":"무게를 적어 둘 테니 십을 넘긴 것들로만 팀마다 평균 좀 내 줘","target":["무게",true,"mean","gt",10]}
+{"id":"probe007","split":"dev","voice":"F4","seed":712107,"text":"무게를 하나씩 넣을 때마다 전체 무게가 얼마인지 더해서 알려 줘","target":["무게",false,"sum","none",0]}
+{"id":"probe008","split":"dev","voice":"M4","seed":712108,"text":"십 미만인 건 빼고 팀마다 평균 무게를 계산해 줘 무게를 계속 적을 거거든","target":["무게",true,"mean","ge",10]}
+{"id":"probe009","split":"dev","voice":"M4","seed":712109,"text":"점수를 계속 입력할 건데 이십은 빼고 이십보다 큰 것만 더해 줘","target":["점수",false,"sum","gt",20]}
+{"id":"probe010","split":"dev","voice":"F4","seed":712110,"text":"시간을 적어 두면 십 넘게 걸린 기록 중 가장 오래 걸린 시간이 궁금해","target":["시간",false,"high","gt",10]}
+{"id":"probe011","split":"dev","voice":"F4","seed":712111,"text":"재서 적은 무게가 이십을 넘으면 다 더해 줘 팀 구분 없이 전체 합계로","target":["무게",false,"sum","gt",20]}
+{"id":"probe012","split":"dev","voice":"F4","seed":712112,"text":"시간을 입력받아 팀별로 평균을 내 줘 이십 이상 아니 이십은 빼고 그보다 긴 것만","target":["시간",true,"mean","gt",20]}
+{"id":"probe013","split":"dev","voice":"M4","seed":712113,"text":"시간을 기록하도록 해 주고 이십 이상 걸린 것 중 최장 시간을 보여 줘","target":["시간",false,"high","ge",20]}
+{"id":"probe014","split":"dev","voice":"M4","seed":712114,"text":"금액을 쭉 적어서 이십을 초과하는 금액끼리 평균을 내고 싶어","target":["금액",false,"mean","gt",20]}
+{"id":"probe015","split":"dev","voice":"M4","seed":712115,"text":"기록한 무게 중에서 십 이상인 것만 추려서 무게가 제일 많이 나간 값을 보여 줘","target":["무게",false,"high","ge",10]}
+{"id":"probe016","split":"dev","voice":"F4","seed":712116,"text":"무게 기록에서 이십보다 큰 것 중 제일 큰 무게가 보이게 해 줘","target":["무게",false,"high","gt",20]}
+{"id":"probe017","split":"dev","voice":"F4","seed":712117,"text":"점수를 입력할 때마다 전체 평균이 궁금해","target":["점수",false,"mean","none",0]}
+{"id":"probe018","split":"dev","voice":"F4","seed":712118,"text":"시간을 써넣으면 팀마다 합계를 내 줘 이십을 초과할 때만 합산해 줘","target":["시간",true,"sum","gt",20]}
+{"id":"probe019","split":"dev","voice":"M4","seed":712119,"text":"점수를 기록하면 이십을 넘긴 것만 골라서 팀마다 합산해 줘","target":["점수",true,"sum","gt",20]}
+{"id":"probe020","split":"dev","voice":"F4","seed":712120,"text":"팀별로 금액 적고 합계를 보고 싶어 이십도 포함해서 그 이상만 더해 줘","target":["금액",true,"sum","ge",20]}
+{"id":"probe021","split":"dev","voice":"M4","seed":712121,"text":"무게를 기록하면 팀별로 합계가 따로 나오게 해 줘","target":["무게",true,"sum","none",0]}
+{"id":"probe022","split":"dev","voice":"M4","seed":712122,"text":"입력한 금액 중 이십보다 큰 것에 한해서 팀별로 가장 큰 액수를 뽑아 줘","target":["금액",true,"high","gt",20]}
+{"id":"probe023","split":"dev","voice":"F4","seed":712123,"text":"점수를 입력하면 평균을 내 줘 십보다 큰 점수만 가지고","target":["점수",false,"mean","gt",10]}
+{"id":"probe024","split":"dev","voice":"M4","seed":712124,"text":"점수를 기록할 때마다 십 미만은 빼고 나머지로 평균 내 줘","target":["점수",false,"mean","ge",10]}
+{"id":"probe025","split":"dev","voice":"M4","seed":712125,"text":"금액을 계속 기록하고 팀마다 총액을 확인하고 싶어","target":["금액",true,"sum","none",0]}
+{"id":"probe026","split":"dev","voice":"M4","seed":712126,"text":"각 팀의 평균 무게를 알고 싶어 무게는 내가 직접 입력하고","target":["무게",true,"mean","none",0]}
+{"id":"probe027","split":"dev","voice":"F4","seed":712127,"text":"팀별 평균 점수가 필요해 점수를 쭉 넣을 건데 이십부터 포함해 줘","target":["점수",true,"mean","ge",20]}
+{"id":"probe028","split":"dev","voice":"F4","seed":712128,"text":"금액은 내가 그때그때 입력할게 이십 이상만 추려서 총액을 내 줘","target":["금액",false,"sum","ge",20]}
+{"id":"probe029","split":"dev","voice":"M4","seed":712129,"text":"십 이하를 제외한 총무게가 궁금해 무게는 매번 직접 기록할게","target":["무게",false,"sum","gt",10]}
+{"id":"probe030","split":"dev","voice":"F4","seed":712130,"text":"팀별 최고 점수 좀 뽑아 줘 점수는 내가 넣을게","target":["점수",true,"high","none",0]}
+{"id":"probe031","split":"dev","voice":"F4","seed":712131,"text":"기록해 둔 시간으로 평균 좀 구해 줘 십과 같거나 더 긴 시간만 써서","target":["시간",false,"mean","ge",10]}
+{"id":"probe032","split":"dev","voice":"M4","seed":712132,"text":"소요 시간을 입력받아서 십보다 짧은 건 제외하고 전부 합해 줘","target":["시간",false,"sum","ge",10]}
+{"id":"probe033","split":"dev","voice":"F4","seed":712133,"text":"걸린 시간을 입력해서 총시간을 볼래 이십 이하인 기록은 빼고 말이야","target":["시간",false,"sum","gt",20]}
+{"id":"probe034","split":"dev","voice":"F4","seed":712134,"text":"이십 미만은 걸러 내고 팀마다 가장 긴 시간을 찾아 줘 시간은 내가 넣을게","target":["시간",true,"high","ge",20]}
+{"id":"probe035","split":"dev","voice":"M4","seed":712135,"text":"금액 적는 칸 하나 두고 지금까지 적은 금액의 평균 좀 내 줘","target":["금액",false,"mean","none",0]}
+{"id":"probe036","split":"dev","voice":"M4","seed":712136,"text":"입력한 무게 중에 십을 초과하는 것들만 팀별로 더해서 보여 줘","target":["무게",true,"sum","gt",10]}
+{"id":"probe037","split":"dev","voice":"M4","seed":712137,"text":"적어 넣은 시간이 십보다 길면 그중 제일 긴 시간을 팀별로 뽑아 줘","target":["시간",true,"high","gt",10]}
+{"id":"probe038","split":"dev","voice":"M4","seed":712138,"text":"무게를 입력할 수 있게 해 주고 팀마다 이십 넘는 무게 중 최댓값을 알려 줘","target":["무게",true,"high","gt",20]}
+{"id":"probe039","split":"dev","voice":"F4","seed":712139,"text":"팀별로 금액을 입력받아서 각각 평균 금액을 알려 줘","target":["금액",true,"mean","none",0]}
+{"id":"probe040","split":"dev","voice":"F4","seed":712140,"text":"금액을 입력할 때마다 십 이하인 건 건너뛰고 나머지는 전부 더해 줘","target":["금액",false,"sum","gt",10]}
+{"id":"probe041","split":"dev","voice":"M4","seed":712141,"text":"팀마다 소요 시간을 기록해서 각 팀의 평균을 구해 줘","target":["시간",true,"mean","none",0]}
+{"id":"probe042","split":"dev","voice":"M4","seed":712142,"text":"팀별로 가장 오래 걸린 시간이 궁금해 걸린 시간은 계속 입력할게","target":["시간",true,"high","none",0]}
+{"id":"probe043","split":"dev","voice":"F4","seed":712143,"text":"팀별로 시간을 합쳐 줘 입력한 시간 중에서 십 이상인 것만","target":["시간",true,"sum","ge",10]}
+{"id":"probe044","split":"dev","voice":"F4","seed":712144,"text":"내가 적은 점수 중에서 제일 높은 게 얼마인지 보고 싶어","target":["점수",false,"high","none",0]}
+{"id":"probe045","split":"dev","voice":"M4","seed":712145,"text":"가장 큰 금액이 바로 보였으면 해 금액은 하나씩 적을게","target":["금액",false,"high","none",0]}
+{"id":"probe046","split":"dev","voice":"F4","seed":712146,"text":"무게를 팀별로 입력하고 각 팀에서 제일 무거운 게 얼마인지 보고 싶어","target":["무게",true,"high","none",0]}
+{"id":"probe047","split":"dev","voice":"M4","seed":712147,"text":"점수는 매번 적어 둘게 십 이상인 점수만 다 더해 줘","target":["점수",false,"sum","ge",10]}
+{"id":"probe048","split":"dev","voice":"F4","seed":712148,"text":"각 팀 평균 시간을 알려 줘 기록한 시간이 이십 이상일 때만 계산에 넣고","target":["시간",true,"mean","ge",20]}
+{"id":"probe049","split":"dev","voice":"M4","seed":712149,"text":"점수를 하나씩 넣으면 이십 이상인 점수 중에 가장 높은 걸 알려 줘","target":["점수",false,"high","ge",20]}
+{"id":"probe050","split":"dev","voice":"F4","seed":712150,"text":"무게를 계속 입력해서 이십과 같거나 그보다 무거운 것들의 평균을 볼래","target":["무게",false,"mean","ge",20]}
+{"id":"probe051","split":"dev","voice":"M4","seed":712151,"text":"무게를 입력하면 팀별로 합쳐 줘 이십보다 가벼운 건 더하지 말고","target":["무게",true,"sum","ge",20]}
+{"id":"probe052","split":"dev","voice":"F4","seed":712152,"text":"시간을 계속 적을 수 있고 십이나 그 이상 걸린 것들만 평균이 나왔으면 해","target":["시간",false,"mean","ge",10]}
+{"id":"probe053","split":"dev","voice":"F4","seed":712153,"text":"금액을 기록하면 그중 가장 큰 금액을 보여 줘 십 미만은 제외해 줘","target":["금액",false,"high","ge",10]}
+{"id":"probe054","split":"dev","voice":"F4","seed":712154,"text":"시간을 잴 때마다 적어 놓고 다 합치면 얼마나 되는지 알고 싶어","target":["시간",false,"sum","none",0]}
+{"id":"probe055","split":"dev","voice":"F4","seed":712155,"text":"금액을 하나씩 등록할게 십 이상인 금액 중 팀마다 제일 큰 게 궁금해","target":["금액",true,"high","ge",10]}
+{"id":"probe056","split":"dev","voice":"M4","seed":712156,"text":"팀별로 시간이 얼마나 걸렸는지 적을게 이십을 넘긴 기록에서 각 팀의 최댓값만 골라 줘","target":["시간",true,"high","gt",20]}
+{"id":"probe057","split":"dev","voice":"M4","seed":712157,"text":"팀마다 점수 적는 칸이랑 십보다 높은 점수만으로 낸 평균을 보여 줘","target":["점수",true,"mean","gt",10]}
+{"id":"probe058","split":"dev","voice":"F4","seed":712158,"text":"금액을 등록할 때마다 팀별로 최고액을 표시해 줘","target":["금액",true,"high","none",0]}
+{"id":"probe059","split":"dev","voice":"M4","seed":712159,"text":"금액을 받아서 팀마다 평균을 구하되 십을 넘는 금액만 계산에 넣어 줘","target":["금액",true,"mean","gt",10]}
+{"id":"probe060","split":"dev","voice":"M4","seed":712160,"text":"점수를 팀별로 적게 해 줘 이십 넘는 점수끼리만 팀마다 평균을 보고 싶어","target":["점수",true,"mean","gt",20]}
+{"id":"probe061","split":"dev","voice":"M4","seed":712161,"text":"최대 금액 좀 알려 줘 입력한 금액 가운데 이십이 넘는 것만 봐서","target":["금액",false,"high","gt",20]}
+{"id":"probe062","split":"dev","voice":"M4","seed":712162,"text":"팀별 점수 총합을 보고 싶어 적어 넣은 점수가 십이거나 그보다 크면 합쳐 줘","target":["점수",true,"sum","ge",10]}
+{"id":"probe063","split":"dev","voice":"F4","seed":712163,"text":"무게를 쭉 기록해 두고 가장 무거운 게 얼마인지 확인하게 해 줘","target":["무게",false,"high","none",0]}
+{"id":"probe064","split":"dev","voice":"F4","seed":712164,"text":"걸린 시간을 차례로 입력하면 팀별로 더해서 보여 줘","target":["시간",true,"sum","none",0]}
+{"id":"probe065","split":"dev","voice":"F4","seed":712165,"text":"기록해 둔 금액을 팀별로 더할 건데 이십에 못 미치는 건 빼고 계산해 줘","target":["금액",true,"sum","ge",20]}
+{"id":"probe066","split":"dev","voice":"M4","seed":712166,"text":"무게를 적을게 이십 이상 나가는 것만 모아서 무게를 합쳐 줘","target":["무게",false,"sum","ge",20]}
+{"id":"probe067","split":"dev","voice":"F4","seed":712167,"text":"팀마다 점수를 기록하고 그 팀 평균을 볼 수 있게 해 줘","target":["점수",true,"mean","none",0]}
+{"id":"probe068","split":"dev","voice":"M4","seed":712168,"text":"무게를 재서 적을 거야 그동안 쓴 값들의 평균을 보여 줘","target":["무게",false,"mean","none",0]}
+{"id":"probe069","split":"dev","voice":"F4","seed":712169,"text":"무게를 재서 입력하면 평균을 내 줘 이십보다 더 무거운 것만 포함해 줘","target":["무게",false,"mean","gt",20]}
+{"id":"probe070","split":"dev","voice":"M4","seed":712170,"text":"기록한 금액에서 이십보다 작은 건 빼고 평균이 얼마인지 알려 줘","target":["금액",false,"mean","ge",20]}
+{"id":"probe071","split":"dev","voice":"M4","seed":712171,"text":"십을 넘긴 시간만 따로 평균을 구하고 싶어 시간은 한 번씩 입력할게","target":["시간",false,"mean","gt",10]}
+{"id":"probe072","split":"dev","voice":"M4","seed":712172,"text":"금액을 적으면 십보다 큰 금액 중에서 제일 작은 거 아니 제일 큰 거 보여 줘","target":["금액",false,"high","gt",10]}
+{"id":"probe073","split":"dev","voice":"F4","seed":712173,"text":"시간을 적을 때마다 지금까지 제일 오래 걸린 시간이 보이게 해 줘","target":["시간",false,"high","none",0]}
+{"id":"probe074","split":"dev","voice":"F4","seed":712174,"text":"무게를 입력해서 팀마다 합계 말고 평균을 보려고 해 십 이상인 것만 넣어서","target":["무게",true,"mean","ge",10]}
+{"id":"probe075","split":"dev","voice":"M4","seed":712175,"text":"팀별로 점수 합계가 나오게 해 줘 점수는 계속 입력할 거야","target":["점수",true,"sum","none",0]}
+{"id":"probe076","split":"dev","voice":"F4","seed":712176,"text":"점수를 쓸 때마다 십을 넘은 점수 중 최고 기록을 띄워 줘","target":["점수",false,"high","gt",10]}
+{"id":"probe077","split":"dev","voice":"F4","seed":712177,"text":"이십보다 낮은 점수는 제외하고 팀마다 제일 높은 점수를 찾아 줘 점수는 내가 입력할게","target":["점수",true,"high","ge",20]}
+{"id":"probe078","split":"dev","voice":"F4","seed":712178,"text":"여러 번에 걸쳐 금액을 넣으면 다 합쳐서 얼마인지 보여 주면 돼","target":["금액",false,"sum","none",0]}
+{"id":"probe079","split":"dev","voice":"M4","seed":712179,"text":"팀별 최대 무게를 보여 줘 무게를 적을 때 십 이상인 것만 대상으로 하고","target":["무게",true,"high","ge",10]}
+{"id":"probe080","split":"dev","voice":"F4","seed":712180,"text":"무게를 입력하면 이십을 초과할 때 소리로 경고해 줘","target":null}
+{"id":"probe081","split":"dev","voice":"F4","seed":712181,"text":"금액을 적어 두고 각 팀에서 두 번째로 큰 금액을 보고 싶어","target":null}
+{"id":"probe082","split":"dev","voice":"M4","seed":712182,"text":"금액하고 시간을 적으면 금액을 시간으로 나눈 값을 보여 줘","target":null}
+{"id":"probe083","split":"dev","voice":"M4","seed":712183,"text":"팀별로 입력한 시간 중 십보다 긴 것들에서 최단 시간을 찾아 줘","target":null}
+{"id":"probe084","split":"dev","voice":"M4","seed":712184,"text":"팀을 만들고 참가 신청을 받을 수 있는 화면이 필요해","target":null}
+{"id":"probe085","split":"dev","voice":"M4","seed":712185,"text":"운동할 시간이 되면 잊지 않게 알림을 보내 줘","target":null}
+{"id":"probe086","split":"dev","voice":"M4","seed":712186,"text":"기록한 점수에서 팀마다 최근 열 개만 평균을 내 줘","target":null}
+{"id":"probe087","split":"dev","voice":"F4","seed":712187,"text":"금액을 입력하면 십보다 큰 금액들을 내림차순으로 전부 보여 줘","target":null}
+{"id":"probe088","split":"dev","voice":"F4","seed":712188,"text":"팀별로 시간을 계속 적을게 전부 합친 시간이 십 이상인 팀만 합계를 표시해 줘","target":null}
+{"id":"probe089","split":"dev","voice":"M4","seed":712189,"text":"금액을 적으면 십의 배수인 금액만 골라서 제일 큰 액수를 알려 줘","target":null}
+{"id":"probe090","split":"dev","voice":"F4","seed":712190,"text":"점수를 팀별로 등록하고 최고 점수를 받은 사람 이름을 알려 줘","target":null}
+{"id":"probe091","split":"dev","voice":"F4","seed":712191,"text":"무게를 기록하면 팀마다 최대 무게와 최소 무게가 얼마나 차이 나는지 계산해 줘","target":null}
+{"id":"probe092","split":"dev","voice":"M4","seed":712192,"text":"회의 날짜 후보를 올려서 팀원들이 투표할 수 있게 해 줘","target":null}
+{"id":"probe093","split":"dev","voice":"M4","seed":712193,"text":"시간을 쭉 적으면 십 이상인 것끼리 요일별로 제일 긴 시간을 알려 줘","target":null}
+{"id":"probe094","split":"dev","voice":"F4","seed":712194,"text":"점수를 하나씩 적으면 팀별로 점수의 중앙값이 보이게 해 줘","target":null}
+{"id":"probe095","split":"dev","voice":"M4","seed":712195,"text":"팀별로 시간을 입력하고 각 팀에서 마지막으로 입력한 시간을 보고 싶어","target":null}
+{"id":"probe096","split":"dev","voice":"F4","seed":712196,"text":"금액을 기록해서 각 팀 총액을 내고 그 총액이 이십 이상인 팀만 남겨 줘","target":null}
+{"id":"probe097","split":"dev","voice":"F4","seed":712197,"text":"사고 싶은 물건을 적어 두고 산 건 하나씩 지우고 싶어","target":null}
+{"id":"probe098","split":"dev","voice":"M4","seed":712198,"text":"사람마다 따로 평균 무게를 볼래 무게를 입력하는 곳도 만들어 줘","target":null}
+{"id":"probe099","split":"dev","voice":"F4","seed":712199,"text":"각 팀에 무게를 입력하면 팀별 평균을 구한 다음 그 평균이 십보다 큰 팀만 보여 줘","target":null}
+{"id":"probe100","split":"dev","voice":"M4","seed":712200,"text":"금액을 입력하면 날짜별로 나눠서 그날 총액을 보여 줘","target":null}
+{"id":"probe101","split":"dev","voice":"F4","seed":712201,"text":"시간을 하나씩 적고 이십 이상 걸린 기록은 빨갛게 표시해 줘","target":null}
+{"id":"probe102","split":"dev","voice":"F4","seed":712202,"text":"점수를 다 넣고 나면 평균 점수가 이십을 넘는 팀의 평균만 보여 줘","target":null}
+{"id":"probe103","split":"dev","voice":"M4","seed":712203,"text":"시간을 입력하면 십 미만인 기록만 따로 더해서 보여 줘","target":null}
+{"id":"probe104","split":"dev","voice":"F4","seed":712204,"text":"점수를 팀별로 입력하고 삼십 이상 받은 점수만 가지고 각 팀 평균을 보여 줘","target":null}
+{"id":"probe105","split":"dev","voice":"M4","seed":712205,"text":"내가 읽은 책 제목이랑 짧은 감상을 같이 적게 해 줘","target":null}
+{"id":"probe106","split":"dev","voice":"M4","seed":712206,"text":"점수를 계속 기록하고 팀마다 최고 점수랑 평균 점수를 같이 보고 싶어","target":null}
+{"id":"probe107","split":"dev","voice":"M4","seed":712207,"text":"시간을 적어 두면 전체 평균보다 긴 시간끼리 더해 줘","target":null}
+{"id":"probe108","split":"dev","voice":"F4","seed":712208,"text":"팀마다 무게를 적게 하고 이십 이하인 무게들로 평균 내 줘","target":null}
+{"id":"probe109","split":"dev","voice":"F4","seed":712209,"text":"수량을 하나씩 기록하고 십을 넘는 것만 모아서 팀별로 합산해 줘","target":null}
+{"id":"probe110","split":"dev","voice":"M4","seed":712210,"text":"입력한 점수가 이십 이상인 기록에서 무게의 합계를 구해 줘","target":null}
+{"id":"probe111","split":"dev","voice":"F4","seed":712211,"text":"금액을 넣을 때마다 이십 이상인 기록이 모두 몇 건인지 세 줘","target":null}
+{"id":"probe112","split":"dev","voice":"M4","seed":712212,"text":"사진을 찍어서 그날 일기랑 같이 모아 보고 싶어","target":null}
+{"id":"probe113","split":"dev","voice":"M4","seed":712213,"text":"무게를 적을 때마다 십을 넘긴 값은 기록에서 바로 지워 줘","target":null}
+{"id":"probe114","split":"dev","voice":"F4","seed":712214,"text":"금액을 계속 입력할게 이십인 것만 빼고 나머지 금액은 다 합쳐 줘","target":null}
+{"id":"probe115","split":"dev","voice":"F4","seed":712215,"text":"무게를 기록할 때마다 십오를 넘은 것들만 더해 줘","target":null}
+{"id":"probe116","split":"dev","voice":"F4","seed":712216,"text":"입력한 시간 중 십 이상 이십 이하인 것만 팀별로 평균을 내 줘","target":null}
+{"id":"probe117","split":"dev","voice":"M4","seed":712217,"text":"무게를 차례로 입력할게 가장 가벼운 게 얼마인지 알려 줘","target":null}
+{"id":"probe118","split":"dev","voice":"M4","seed":712218,"text":"기록한 점수에서 가장 자주 나온 점수가 궁금해","target":null}
+{"id":"probe119","split":"dev","voice":"F4","seed":712219,"text":"점수를 적으면 딱 십인 점수만 모아서 전체 합계를 내 줘","target":null}

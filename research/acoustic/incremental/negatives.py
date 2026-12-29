@@ -1,0 +1,89 @@
+"""An independent false-activation check on natural Korean read speech, with no ASR."""
+
+import argparse
+import io
+import json
+import tarfile
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+from common import HERE, sha
+from features import blocks
+from replay import Comparison, file_hash
+
+ARCHIVE_SHA = "3489e529f2aad18d3357b746c5f955941d258b79dc60d8a102d5bced2a223184"
+
+
+def select(path):
+    if file_hash(path) != ARCHIVE_SHA:
+        raise ValueError("Expected pinned FLEURS ko_kr test.tar.gz")
+    # No file extraction, transcripts, signal-based trim or clip selection by model response.
+    # Sampling key is a fixed digest of a public file id. Ignore the spoken content.
+    rows = []
+    with tarfile.open(path, "r|gz") as f:
+        for info in f:
+            if not info.isfile() or not info.name.endswith(".wav"):
+                continue
+            assert info.size < 10_000_000
+            y, sr = sf.read(io.BytesIO(f.extractfile(info).read()), dtype="float32")
+            assert y.ndim == 1 and sr == 16000 and np.isfinite(y).all()
+            if 2 * sr <= len(y) <= 12 * sr:
+                rank = sha(("voice-control-1/" + info.name).encode())
+                pcm = np.clip(np.rint(y * 32768), -32768, 32767).astype("<i2").tobytes()
+                rows.append((rank, pcm))
+    assert len(rows) >= 64
+    return sorted(rows)[:64]
+
+
+def run(args):
+    rows = select(args.input)
+    routes = ("staged", "direct")
+    models = Comparison(args.zipformer, args.head, routes)
+    result = []
+    try:
+        for digest, pcm in rows:
+            case = {"clip": digest, "ms": len(pcm) / 32}
+            for mode in routes:
+                turn = models.start(mode)
+                events = [e for b in blocks(pcm) if (e := turn.accept(b))]
+                last = turn.finish()
+                assert turn.audio.decode_ms == 0 and last["transcript"] is None
+                case[mode] = {
+                    "final": bool(last["source"]),
+                    "draft": any(x["source"] for x in events),
+                    "partial": any(x.get("partial") for x in events),
+                    "input": any(
+                        x.get("partial", {}).get("field")
+                        or x.get("partial", {}).get("team")
+                        for x in events
+                    ),
+                }
+            result.append(case)
+    finally:
+        models.close()
+    summary = {
+        mode: {k: sum(row[mode][k] for row in result) for k in result[0][mode]}
+        for mode in routes
+    }
+    print(summary)
+    args.out.write_text(
+        json.dumps(
+            {
+                "n": len(rows),
+                "sourceSHA256": ARCHIVE_SHA,
+                "counts": summary,
+                "rows": result,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    for name in ("zipformer", "input", "out"):
+        p.add_argument(name, type=Path)
+    p.add_argument("--head", type=Path, default=HERE / "model")
+    run(p.parse_args())

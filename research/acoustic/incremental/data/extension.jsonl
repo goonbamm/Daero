@@ -1,0 +1,1088 @@
+{"id":"extend0945","split":"negative","seed":879945,"voice":"M3","text":"팀별로 점수를 십 넘은 기록만 모을래. 거기서 가장 작은 값을 보여 줘.","target":null}
+{"id":"extend0098","split":"train","seed":879098,"voice":"M2","text":"각 팀의 무게 평균값 좀 보여 줘. 한 건도 빠뜨리지 말고?","target":["무게",true,"mean","none",0]}
+{"id":"extend0922","split":"negative","seed":879922,"voice":"M1","text":"지금 팀별로 무게 최댓값가 얼마인지 보고 싶어. 스물보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0060","split":"train","seed":879060,"voice":"M1","text":"무게를 잊지 않게 입력해서 확인하려고. 각 팀별로 열보다 낮으면 제외하고 총 얼마였는지 알고 싶어.","target":["무게",true,"sum","ge",10]}
+{"id":"extend0704","split":"train","seed":879704,"voice":"F3","text":"시간을 이십 이하는 제외하고 합계를 알고 싶어. 시간을 한 번에 하나씩 적을 수 있게 해 줘.","target":["시간",false,"sum","gt",20]}
+{"id":"extend0527","split":"train","seed":879527,"voice":"F2","text":"점수 중 십 이상인 것만 쓰면 평균 궁금한데. 점수를 필요할 때마다 기록해 놓을래?","target":["점수",false,"mean","ge",10]}
+{"id":"extend0786","split":"negative","seed":879786,"voice":"F3","text":"여태 점수를 계속 적고 팀 이름도 받아서 삭제해 줘.","target":null}
+{"id":"extend0422","split":"train","seed":879422,"voice":"F2","text":"무게가 여러 개 있어. 십 미만은 건너뛰고 모두 통틀어 합계를 알고 싶어.","target":["무게",false,"sum","ge",10]}
+{"id":"extend0018","split":"train","seed":879018,"voice":"M2","text":"금액을 생길 때마다 적을 수 있게 해 줘. 모두 통틀어 열보다 많은 것들만 골라 모조리 합치면 얼마야.","target":["금액",false,"sum","gt",10]}
+{"id":"extend0739","split":"train","seed":879739,"voice":"M2","text":"무게를 열이거나 그 이상인 것만 평균이 어떻게 되는지 볼래. 무게를 잊지 않게 저장할 수 있을까.","target":["무게",false,"mean","ge",10]}
+{"id":"extend0958","split":"negative","seed":879958,"voice":"M2","text":"저기 팀마다 시간을 사십부터 합계를 알려 줘.","target":null}
+{"id":"extend0231","split":"train","seed":879231,"voice":"M2","text":"각 팀별로 무게 기록해 둘게. 십 이상 아니지 이십 이상만 평균치 알려 줘?","target":["무게",true,"mean","ge",20]}
+{"id":"extend0307","split":"train","seed":879307,"voice":"F1","text":"각 팀 안에서 점수를 기록할 거야. 열 이상 말고 초과만 쓸게. 평균이 얼마였는지 궁금해?","target":["점수",true,"mean","gt",10]}
+{"id":"extend0752","split":"train","seed":879752,"voice":"F1","text":"팀 단위로 점수를 남김없이 모조리 합치면 얼마야. 점수를 잊지 않게 입력해서 확인하려고?","target":["점수",true,"sum","none",0]}
+{"id":"extend0963","split":"negative","seed":879963,"voice":"M2","text":"지금 시간을 평균 낸 다음에 이십 넘는지 알고 싶어.","target":null}
+{"id":"extend0708","split":"train","seed":879708,"voice":"M2","text":"각 팀 안에서 점수를 전부 최고 얼마였지. 점수를 필요할 때마다 저장할 수 있을까?","target":["점수",true,"high","none",0]}
+{"id":"extend0400","split":"train","seed":879400,"voice":"M1","text":"점수가 여러 개 있어. 열 초과에 한해서 제일 큰 건 얼마야?","target":["점수",false,"high","gt",10]}
+{"id":"extend1068","split":"negative","seed":880068,"voice":"F2","text":"내가 무게를 기록해서 동아리별로 최댓값 계산해 줄래.","target":null}
+{"id":"extend0209","split":"train","seed":879209,"voice":"M2","text":"팀끼리 따로 시간 기록해 둘게. 최솟값 아니 잠깐 평균 수치 부탁해요.","target":["시간",true,"mean","none",0]}
+{"id":"extend0354","split":"train","seed":879354,"voice":"F2","text":"팀별로 시간을 기록할 거야. 이십 초과 말고 이상만 쓸게. 더했을 때 얼마나 되는지 궁금해.","target":["시간",true,"sum","ge",20]}
+{"id":"extend0321","split":"train","seed":879321,"voice":"F1","text":"점수를 기록할 거야. 이십 이상 말고 초과만 쓸게. 전부 합산할래.","target":["점수",false,"sum","gt",20]}
+{"id":"extend0193","split":"train","seed":879193,"voice":"F3","text":"다 같이 시간 기록해 둘게. 십 초과 아니 잠깐 스물 초과만 제일 오래 걸렸던 것 구할 수 있을까?","target":["시간",false,"high","gt",20]}
+{"id":"extend0724","split":"train","seed":879724,"voice":"F2","text":"팀마다 금액을 십 초과인 값들로만 다 합해 보면 얼마쯤 돼. 금액을 한 번에 하나씩 적을 수 있게 해 줘.","target":["금액",true,"sum","gt",10]}
+{"id":"extend0030","split":"train","seed":879030,"voice":"F2","text":"무게를 처음부터 계속 저장할 수 있을까. 모두 통틀어 이십 미만은 건너뛰고 가장 큰 결과를 알고 싶어.","target":["무게",false,"high","ge",20]}
+{"id":"extend0642","split":"train","seed":879642,"voice":"M2","text":"합산 결과 좀 보여 줘. 팀끼리 따로 시간 얘기야. 이십보다 적은 건 넣지 마.","target":["시간",true,"sum","ge",20]}
+{"id":"extend0660","split":"train","seed":879660,"voice":"F1","text":"총합 좀 보여 줘. 다 같이 금액 얘기야. 그냥 전부 쓰자.","target":["금액",false,"sum","none",0]}
+{"id":"extend1030","split":"negative","seed":880030,"voice":"M3","text":"팀별로 시간 중에서 열보다 작은 기록만 수정해 줘.","target":null}
+{"id":"extend0468","split":"train","seed":879468,"voice":"M3","text":"금액이 여러 개 있어. 몽땅 총 얼마였는지 알고 싶어.","target":["금액",false,"sum","none",0]}
+{"id":"extend0266","split":"train","seed":879266,"voice":"F2","text":"다 같이 무게 기록해 둘게. 십 초과 말고 말이야 이십 초과만 가장 큰 기록 얼마야?","target":["무게",false,"high","gt",20]}
+{"id":"extend0862","split":"negative","seed":879862,"voice":"F3","text":"이번에는 팀별로 점수 누계가 얼마인지 보고 싶어. 이십보다 낮은 것만 쓸게.","target":null}
+{"id":"extend1004","split":"negative","seed":880004,"voice":"F1","text":"팀마다 무게 최대값 말고 개수 보여 줘.","target":null}
+{"id":"extend0258","split":"train","seed":879258,"voice":"F2","text":"각 팀별로 시간 기록해 둘게. 십 이상 아니 이십 이상만 몽땅 더한 결과 얼마야.","target":["시간",true,"sum","ge",20]}
+{"id":"extend0421","split":"train","seed":879421,"voice":"M3","text":"점수가 여러 개 있어. 이십보다 높은 것들만 골라 한 팀씩 총 얼마였는지 알고 싶어?","target":["점수",true,"sum","gt",20]}
+{"id":"extend0695","split":"train","seed":879695,"voice":"M2","text":"각 팀 안에서 시간을 십보다 작으면 빼고 모조리 합치면 얼마야. 시간을 바로바로 저장할 수 있을까.","target":["시간",true,"sum","ge",10]}
+{"id":"extend0884","split":"negative","seed":879884,"voice":"F2","text":"저기 시간 누계 말고 개수 보여 줘.","target":null}
+{"id":"extend1059","split":"negative","seed":880059,"voice":"F2","text":"여태 각 팀의 금액 합계 알려 주고 나서 달력에 올려 줘.","target":null}
+{"id":"extend0995","split":"negative","seed":879995,"voice":"F2","text":"저기 팀별로 무게 말고 점수도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0267","split":"train","seed":879267,"voice":"M2","text":"각 팀별로 금액 기록해 둘게. 최솟값 말고 말이야 평균값 어떻게 되지.","target":["금액",true,"mean","none",0]}
+{"id":"extend0315","split":"train","seed":879315,"voice":"M3","text":"금액을 기록할 거야. 십 초과 말고 이상만 쓸게. 합계를 알고 싶어.","target":["금액",false,"sum","ge",10]}
+{"id":"extend0226","split":"train","seed":879226,"voice":"F1","text":"각 팀별로 점수 기록해 둘게. 십 이상 말고 말이야 이십 이상만 평균 부탁해요.","target":["점수",true,"mean","ge",20]}
+{"id":"extend1008","split":"negative","seed":880008,"voice":"F2","text":"이번에는 점수를 기록해서 제품별로 누계 계산해 줄래.","target":null}
+{"id":"extend0762","split":"train","seed":879762,"voice":"F1","text":"금액을 십 미만은 건너뛰고 가장 큰 결과를 알고 싶어. 금액을 처음부터 계속 입력해서 확인하려고?","target":["금액",false,"high","ge",10]}
+{"id":"extend0205","split":"train","seed":879205,"voice":"M3","text":"점수 기록해 둘게. 개수 아니지 가장 높은 것 바로 보고 싶어.","target":["점수",false,"high","none",0]}
+{"id":"extend0308","split":"train","seed":879308,"voice":"M1","text":"팀 단위로 점수를 기록할 거야. 십 초과 말고 이상만 쓸게. 평균 좀 부탁할게?","target":["점수",true,"mean","ge",10]}
+{"id":"extend0747","split":"train","seed":879747,"voice":"F3","text":"팀 단위로 금액을 남김없이 평균 내면 어느 정도야. 금액을 한 번에 하나씩 등록할게?","target":["금액",true,"mean","none",0]}
+{"id":"extend0419","split":"train","seed":879419,"voice":"M1","text":"금액이 여러 개 있어. 이십도 포함해서 그 위로만 최댓값을 찾아 줘.","target":["금액",false,"high","ge",20]}
+{"id":"extend0528","split":"train","seed":879528,"voice":"M2","text":"시간을 전부 쓰면 산술 평균 궁금한데. 시간을 생길 때마다 적을 수 있게 해 줘?","target":["시간",false,"mean","none",0]}
+{"id":"extend0503","split":"train","seed":879503,"voice":"F1","text":"팀을 나눠서 시간 중 십 이상인 것만 쓰면 합 어떻게 되지. 시간을 생길 때마다 등록할게?","target":["시간",true,"sum","ge",10]}
+{"id":"extend0104","split":"train","seed":879104,"voice":"F3","text":"팀별로 시간 평균치 얼마야. 이십 이하인 건 넣으면 안 돼?","target":["시간",true,"mean","gt",20]}
+{"id":"extend0446","split":"train","seed":879446,"voice":"M2","text":"시간이 여러 개 있어. 여태 기록한 걸 다 각 팀별로 다 합쳐 봐?","target":["시간",true,"sum","none",0]}
+{"id":"extend0643","split":"train","seed":879643,"voice":"M3","text":"평균치 어떻게 되지. 전체 무게 얘기야. 십 이상인 것들에 한해서.","target":["무게",false,"mean","ge",10]}
+{"id":"extend0139","split":"train","seed":879139,"voice":"F3","text":"모두 통틀어 금액 합 알려 줘. 이십은 넣지 말고 그보다 큰 것만.","target":["금액",false,"sum","gt",20]}
+{"id":"extend0407","split":"train","seed":879407,"voice":"F3","text":"시간이 여러 개 있어. 열도 포함해서 그 위로만 한 팀씩 다 합해 보면 얼마쯤 돼?","target":["시간",true,"sum","ge",10]}
+{"id":"extend0330","split":"train","seed":879330,"voice":"M3","text":"팀을 나눠서 무게를 기록할 거야. 십 이상 말고 초과만 쓸게. 평균이 얼마였는지 궁금해.","target":["무게",true,"mean","gt",10]}
+{"id":"extend0651","split":"train","seed":879651,"voice":"M1","text":"평균 수치 어떻게 되지. 팀별로 금액 얘기야. 기록을 계속 보탤 수 있게 해 줘?","target":["금액",true,"mean","none",0]}
+{"id":"extend0831","split":"negative","seed":879831,"voice":"F3","text":"여태 무게 최대값도 보고 최솟값도 보고 싶어.","target":null}
+{"id":"extend0081","split":"train","seed":879081,"voice":"M3","text":"시간을 필요할 때마다 기록해 놓을래. 팀마다 십 넘는 경우에만 다 합해 보면 얼마쯤 돼.","target":["시간",true,"sum","gt",10]}
+{"id":"extend0979","split":"negative","seed":879979,"voice":"M2","text":"앞으로 팀마다 금액 합계 알려 주고 나서 표시해 둬.","target":null}
+{"id":"extend0106","split":"train","seed":879106,"voice":"F2","text":"각 팀의 금액 합산 결과 좀 보여 줘. 스물보다 적은 건 넣지 마?","target":["금액",true,"sum","ge",20]}
+{"id":"extend1071","split":"negative","seed":880071,"voice":"F2","text":"이번에는 무게 최댓값도 보고 편차도 보고 싶어.","target":null}
+{"id":"extend0663","split":"train","seed":879663,"voice":"M2","text":"평균값 볼 수 있으면 좋겠어. 무게 얘기야. 적어도 스물은 돼야 해?","target":["무게",false,"mean","ge",20]}
+{"id":"extend0848","split":"negative","seed":879848,"voice":"M1","text":"여태 점수를 기록해서 학생별로 평균 계산해 줄래.","target":null}
+{"id":"extend1076","split":"negative","seed":880076,"voice":"M2","text":"앞으로 팀별로 무게 중에 열하고 같은 것만 골라서 합계를 알려 줘.","target":null}
+{"id":"extend0689","split":"train","seed":879689,"voice":"M1","text":"팀마다 시간을 남김없이 평균적으로 얼마나 되는지 보여 줘. 시간을 처음부터 계속 등록할게?","target":["시간",true,"mean","none",0]}
+{"id":"extend0432","split":"train","seed":879432,"voice":"M1","text":"시간이 여러 개 있어. 전부 전체 평균적으로 얼마나 되는지 보여 줘?","target":["시간",false,"mean","none",0]}
+{"id":"extend0129","split":"train","seed":879129,"voice":"F1","text":"전체 점수 합 구할 수 있을까. 스물보다 높은 기록에 한해서.","target":["점수",false,"sum","gt",20]}
+{"id":"extend0033","split":"train","seed":879033,"voice":"M1","text":"점수를 바로바로 추가할 수 있어야 돼. 전체 스물을 넘어야 하고 다 합쳐 봐?","target":["점수",false,"sum","gt",20]}
+{"id":"extend0109","split":"train","seed":879109,"voice":"F2","text":"다 같이 점수 최고치 얼마야. 한 건도 빠뜨리지 말고.","target":["점수",false,"high","none",0]}
+{"id":"extend0118","split":"train","seed":879118,"voice":"M2","text":"시간 제일 큰 거 좀 보여 줘. 기록 추가도 가능하게.","target":["시간",false,"high","none",0]}
+{"id":"extend0153","split":"train","seed":879153,"voice":"F1","text":"점수 평균값 궁금한데. 기록을 계속 보탤 수 있게 해 줘.","target":["점수",false,"mean","none",0]}
+{"id":"extend0961","split":"negative","seed":879961,"voice":"F3","text":"한번 각 팀의 시간을 모아 뒀다가 이번 달 평균 수정해 줘.","target":null}
+{"id":"extend0349","split":"train","seed":879349,"voice":"F2","text":"팀 단위로 무게를 기록할 거야. 십 이상 말고 초과만 쓸게. 모조리 합치면 얼마야.","target":["무게",true,"sum","gt",10]}
+{"id":"extend0625","split":"train","seed":879625,"voice":"M2","text":"최고 바로 보고 싶어. 모두 통틀어 점수 얘기야. 이십보다 작은 건 제외해 줘?","target":["점수",false,"high","ge",20]}
+{"id":"extend0757","split":"train","seed":879757,"voice":"M3","text":"팀별로 무게를 빠짐없이 전부 합산할래. 무게를 바로바로 입력해서 확인하려고?","target":["무게",true,"sum","none",0]}
+{"id":"extend0498","split":"train","seed":879498,"voice":"M1","text":"금액 중 십 초과인 것만 쓰면 총금액 부탁해요. 금액을 처음부터 계속 저장할 수 있을까.","target":["금액",false,"sum","gt",10]}
+{"id":"extend0433","split":"train","seed":879433,"voice":"F3","text":"점수가 여러 개 있어. 이십하고 같거나 더 큰 것만 가장 큰 결과를 알고 싶어?","target":["점수",false,"high","ge",20]}
+{"id":"extend0059","split":"train","seed":879059,"voice":"M1","text":"금액을 필요할 때마다 적을 수 있게 해 줘. 전부 평균이 어떻게 되는지 볼래.","target":["금액",false,"mean","none",0]}
+{"id":"extend1055","split":"negative","seed":880055,"voice":"M1","text":"한번 금액 말고 시간도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0442","split":"train","seed":879442,"voice":"M2","text":"시간이 여러 개 있어. 남김없이 같은 팀끼리 최고 얼마였지?","target":["시간",true,"high","none",0]}
+{"id":"extend0073","split":"train","seed":879073,"voice":"M3","text":"시간을 몇 개든 추가할 수 있어야 돼. 다 같이 열도 포함해서 그 위로만 평균이 얼마였는지 궁금해.","target":["시간",false,"mean","ge",10]}
+{"id":"extend0154","split":"train","seed":879154,"voice":"M1","text":"팀별 시간 제일 오래 걸렸던 것 얼마야. 그냥 전부 쓰자?","target":["시간",true,"high","none",0]}
+{"id":"extend0003","split":"train","seed":879003,"voice":"F1","text":"금액을 한 번에 하나씩 추가할 수 있어야 돼. 십보다 낮으면 제외하고 평균 내면 어느 정도야?","target":["금액",false,"mean","ge",10]}
+{"id":"extend0594","split":"train","seed":879594,"voice":"F1","text":"총합 어떻게 되지. 금액 얘기야. 십 이하인 건 넣으면 안 돼?","target":["금액",false,"sum","gt",10]}
+{"id":"extend0350","split":"train","seed":879350,"voice":"M2","text":"팀별로 시간을 기록할 거야. 시간을 몇 개든 추가할 수 있어야 돼. 총 얼마였는지 알고 싶어?","target":["시간",true,"sum","none",0]}
+{"id":"extend0151","split":"train","seed":879151,"voice":"M1","text":"팀마다 따로 점수 총점수 바로 보고 싶어. 십을 초과한 값만 넣을게.","target":["점수",true,"sum","gt",10]}
+{"id":"extend0826","split":"negative","seed":879826,"voice":"F3","text":"저기 금액을 계속 적고 설명도 넣고 읽어 줘.","target":null}
+{"id":"extend0343","split":"train","seed":879343,"voice":"F1","text":"팀을 나눠서 점수를 기록할 거야. 십 이상 말고 초과만 쓸게. 각각 더해 볼래?","target":["점수",true,"sum","gt",10]}
+{"id":"extend0388","split":"train","seed":879388,"voice":"M1","text":"시간이 여러 개 있어. 십하고 같거나 더 큰 것만 제일 큰 건 얼마야.","target":["시간",false,"high","ge",10]}
+{"id":"extend0775","split":"negative","seed":879775,"voice":"M1","text":"내가 점수 말고 무게도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0912","split":"negative","seed":879912,"voice":"F2","text":"팀별로 무게를 매번 두 배로 계산해서 합계를 알려 줘.","target":null}
+{"id":"extend0404","split":"train","seed":879404,"voice":"M1","text":"점수가 여러 개 있어. 십하고 같거나 더 큰 것만 팀마다 따로 평균적으로 얼마나 되는지 보여 줘?","target":["점수",true,"mean","ge",10]}
+{"id":"extend0558","split":"train","seed":879558,"voice":"F3","text":"팀 단위로 점수 중 이십 초과인 것만 쓰면 산술 평균 궁금한데. 점수를 한 번에 하나씩 저장할 수 있을까.","target":["점수",true,"mean","gt",20]}
+{"id":"extend0011","split":"train","seed":879011,"voice":"F2","text":"금액을 잊지 않게 저장할 수 있을까. 이십보다 작으면 빼고 각각 더해 볼래.","target":["금액",false,"sum","ge",20]}
+{"id":"extend0721","split":"train","seed":879721,"voice":"M2","text":"점수를 이십부터 넣어서 최고치가 궁금해. 점수를 잊지 않게 입력해서 확인하려고?","target":["점수",false,"high","ge",20]}
+{"id":"extend0317","split":"train","seed":879317,"voice":"M2","text":"무게를 기록할 거야. 십 이상 말고 초과만 쓸게. 모조리 합치면 얼마야?","target":["무게",false,"sum","gt",10]}
+{"id":"extend1080","split":"negative","seed":880080,"voice":"F3","text":"앞으로 무게를 한 번씩 입력하면서 최소만 알고 싶어.","target":null}
+{"id":"extend0264","split":"train","seed":879264,"voice":"F1","text":"같은 팀끼리 금액 기록해 둘게. 이십 이상 아니다 열 이상만 총합 궁금한데?","target":["금액",true,"sum","ge",10]}
+{"id":"extend0767","split":"train","seed":879767,"voice":"F1","text":"점수를 전부 다 합쳐 봐. 점수를 생길 때마다 기록해 놓을래?","target":["점수",false,"sum","none",0]}
+{"id":"extend0100","split":"train","seed":879100,"voice":"M3","text":"전체 시간 최대 구할 수 있을까. 열 이상인 것들에 한해서?","target":["시간",false,"high","ge",10]}
+{"id":"extend0777","split":"negative","seed":879777,"voice":"M1","text":"이번에는 팀별 점수 평균를 구하고 가장 큰 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0504","split":"train","seed":879504,"voice":"F2","text":"팀별로 금액 중 십 초과인 것만 쓰면 평균 볼 수 있으면 좋겠어. 금액을 필요할 때마다 기록해 놓을래.","target":["금액",true,"mean","gt",10]}
+{"id":"extend0122","split":"train","seed":879122,"voice":"M1","text":"팀 단위로 금액 합 바로 보고 싶어. 하나씩 적어 놓을 거야?","target":["금액",true,"sum","none",0]}
+{"id":"extend0652","split":"train","seed":879652,"voice":"F1","text":"모두 더한 값 바로 보고 싶어. 전체 시간 얘기야. 이십도 포함하고 그보다 큰 기록만 쓸게.","target":["시간",false,"sum","ge",20]}
+{"id":"extend0094","split":"train","seed":879094,"voice":"F1","text":"시간을 생길 때마다 적을 수 있게 해 줘. 딱 십인 건 제외하고 그 위만 딱 제일 큰 값 하나만 골라 줘.","target":["시간",false,"high","gt",10]}
+{"id":"extend0886","split":"negative","seed":879886,"voice":"M2","text":"여태 시간을 계속 적고 설명도 넣고 비교해 줘.","target":null}
+{"id":"extend0160","split":"train","seed":879160,"voice":"F3","text":"팀별 무게 산술 평균 바로 보고 싶어. 십도 포함하고 그보다 큰 기록만 쓸게.","target":["무게",true,"mean","ge",10]}
+{"id":"extend0677","split":"train","seed":879677,"voice":"F3","text":"팀을 나눠서 점수를 십보다 크거나 같을 때만 각각 더해 볼래. 점수를 생길 때마다 적어 둘 거야.","target":["점수",true,"sum","ge",10]}
+{"id":"extend0593","split":"train","seed":879593,"voice":"M3","text":"평균 어떻게 되지. 같은 팀끼리 시간 얘기야. 한 건도 빠뜨리지 말고.","target":["시간",true,"mean","none",0]}
+{"id":"extend0817","split":"negative","seed":879817,"voice":"M1","text":"내가 팀별 금액 최댓값를 구하고 가장 낮은 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0940","split":"negative","seed":879940,"voice":"M1","text":"이번에는 팀마다 점수를 한 번씩 입력하면서 순위만 알고 싶어.","target":null}
+{"id":"extend0039","split":"train","seed":879039,"voice":"F1","text":"무게를 생길 때마다 입력해서 확인하려고. 팀마다 이십 이상을 골라 평균 내면 어느 정도야.","target":["무게",true,"mean","ge",20]}
+{"id":"extend0839","split":"negative","seed":879839,"voice":"F1","text":"내가 무게 합계 알려 주고 나서 비교해 줘.","target":null}
+{"id":"extend0867","split":"negative","seed":879867,"voice":"M3","text":"여태 팀마다 점수 평균 첫 기록은 무시하고 계산해 줘.","target":null}
+{"id":"extend0259","split":"train","seed":879259,"voice":"F1","text":"무게 기록해 둘게. 이십 이상 말고 십 이상만 평균 수치 부탁해요.","target":["무게",false,"mean","ge",10]}
+{"id":"extend0269","split":"train","seed":879269,"voice":"M2","text":"점수 기록해 둘게. 이십 초과 아니 잠깐 십 초과만 모두 더한 값 구할 수 있을까?","target":["점수",false,"sum","gt",10]}
+{"id":"extend0311","split":"train","seed":879311,"voice":"M3","text":"팀을 나눠서 시간을 기록할 거야. 열 초과 말고 이상만 쓸게. 전부 더해서 보여 줘.","target":["시간",true,"sum","ge",10]}
+{"id":"extend0132","split":"train","seed":879132,"voice":"M1","text":"각 팀별로 점수 최고치 바로 보고 싶어. 하나씩 적어 놓을 거야.","target":["점수",true,"high","none",0]}
+{"id":"extend0621","split":"train","seed":879621,"voice":"F2","text":"총합 궁금한데. 각 팀의 점수 얘기야. 스물부터 계산에 넣을 거야?","target":["점수",true,"sum","ge",20]}
+{"id":"extend0040","split":"train","seed":879040,"voice":"F1","text":"시간을 몇 개든 입력해서 확인하려고. 모두 통틀어 십 초과인 값들로만 더했을 때 얼마나 되는지 궁금해.","target":["시간",false,"sum","gt",10]}
+{"id":"extend0971","split":"negative","seed":879971,"voice":"M3","text":"내가 각 팀의 금액 최대값도 보고 편차도 보고 싶어.","target":null}
+{"id":"extend0810","split":"negative","seed":879810,"voice":"F3","text":"팀별로 금액 중에서 이십 초과한 기록만 비교해 줘.","target":null}
+{"id":"extend0791","split":"negative","seed":879791,"voice":"F2","text":"여태 팀마다 시간 최대값도 보고 편차도 보고 싶어.","target":null}
+{"id":"extend0124","split":"train","seed":879124,"voice":"M1","text":"팀 단위로 시간 평균 얼마야. 십보다 클 때만 셀게.","target":["시간",true,"mean","gt",10]}
+{"id":"extend0095","split":"train","seed":879095,"voice":"F2","text":"점수를 몇 개든 추가할 수 있어야 돼. 전체 남김없이 전부 더해서 보여 줘?","target":["점수",false,"sum","none",0]}
+{"id":"extend0217","split":"train","seed":879217,"voice":"F2","text":"시간 기록해 둘게. 이십 이상 아니 십 이상만 합계 궁금한데.","target":["시간",false,"sum","ge",10]}
+{"id":"extend0345","split":"train","seed":879345,"voice":"F2","text":"점수를 기록할 거야. 점수를 바로바로 적어 둘 거야. 평균적으로 얼마나 되는지 보여 줘.","target":["점수",false,"mean","none",0]}
+{"id":"extend0788","split":"negative","seed":879788,"voice":"F3","text":"내가 시간을 기록해서 과목별로 합계 계산해 줄래.","target":null}
+{"id":"extend0487","split":"train","seed":879487,"voice":"M2","text":"팀마다 금액 중 십 이상인 것만 쓰면 평균값 궁금한데. 금액을 처음부터 계속 등록할게?","target":["금액",true,"mean","ge",10]}
+{"id":"extend0883","split":"negative","seed":879883,"voice":"F2","text":"여태 시간을 다 합친 다음에 열 넘는지 알고 싶어.","target":null}
+{"id":"extend0048","split":"train","seed":879048,"voice":"M2","text":"시간을 처음부터 계속 입력해서 확인하려고. 모두 통틀어 몽땅 평균적으로 얼마나 되는지 보여 줘.","target":["시간",false,"mean","none",0]}
+{"id":"extend0972","split":"negative","seed":879972,"voice":"M2","text":"지금 각 팀의 금액을 매번 두 배로 계산해서 합계를 알려 줘.","target":null}
+{"id":"extend0464","split":"train","seed":879464,"voice":"M3","text":"점수가 여러 개 있어. 전부 팀마다 따로 다 합해 보면 얼마쯤 돼.","target":["점수",true,"sum","none",0]}
+{"id":"extend0294","split":"train","seed":879294,"voice":"M3","text":"금액을 기록할 거야. 금액을 한 번에 하나씩 기록해 놓을래. 최고치가 궁금해.","target":["금액",false,"high","none",0]}
+{"id":"extend0023","split":"train","seed":879023,"voice":"F3","text":"시간을 잊지 않게 저장할 수 있을까. 같은 팀끼리 열보다 크거나 같을 때만 각각 더해 볼래.","target":["시간",true,"sum","ge",10]}
+{"id":"extend0847","split":"negative","seed":879847,"voice":"M2","text":"저기 무게 최댓값 첫 기록은 무시하고 계산해 줘.","target":null}
+{"id":"extend0637","split":"train","seed":879637,"voice":"F2","text":"합한 결과 얼마야. 팀별로 무게 얘기야. 십보다 무거운 기록에 한해서.","target":["무게",true,"sum","gt",10]}
+{"id":"extend0289","split":"train","seed":879289,"voice":"M2","text":"시간을 기록할 거야. 스물 이상 말고 초과만 쓸게. 최고치가 궁금해?","target":["시간",false,"high","gt",20]}
+{"id":"extend0441","split":"train","seed":879441,"voice":"M3","text":"점수가 여러 개 있어. 전부 모두 통틀어 평균이 어떻게 되는지 볼래.","target":["점수",false,"mean","none",0]}
+{"id":"extend0531","split":"train","seed":879531,"voice":"M1","text":"시간 중 이십 이상인 것만 쓰면 최고치 궁금한데. 시간을 몇 개든 등록할게?","target":["시간",false,"high","ge",20]}
+{"id":"extend1075","split":"negative","seed":880075,"voice":"M1","text":"이번에는 무게 말고 금액도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0667","split":"train","seed":879667,"voice":"F3","text":"합산 결과 볼 수 있으면 좋겠어. 전체 무게 얘기야. 스물보다 클 때만 셀게.","target":["무게",false,"sum","gt",20]}
+{"id":"extend0169","split":"train","seed":879169,"voice":"F3","text":"시간 평균값 알려 줘. 열보다 적은 건 넣지 마.","target":["시간",false,"mean","ge",10]}
+{"id":"extend0331","split":"train","seed":879331,"voice":"M2","text":"금액을 기록할 거야. 스물 이상 말고 초과만 쓸게. 합계를 알고 싶어.","target":["금액",false,"sum","gt",20]}
+{"id":"extend0394","split":"train","seed":879394,"voice":"F2","text":"금액이 여러 개 있어. 이십 미만은 건너뛰고 같은 팀끼리 전부 더해서 보여 줘.","target":["금액",true,"sum","ge",20]}
+{"id":"extend0696","split":"train","seed":879696,"voice":"F1","text":"팀을 나눠서 금액을 십 넘는 경우에만 평균이 어떻게 되는지 볼래. 금액을 생길 때마다 추가할 수 있어야 돼.","target":["금액",true,"mean","gt",10]}
+{"id":"extend0994","split":"negative","seed":879994,"voice":"M3","text":"각 팀의 무게를 적을 때마다 최근 세 건만 모아서 다 더해 줘.","target":null}
+{"id":"extend0188","split":"train","seed":879188,"voice":"F2","text":"모두 통틀어 금액 가장 큰 값 얼마야. 십 이하인 건 건너뛰어.","target":["금액",false,"high","gt",10]}
+{"id":"extend0375","split":"train","seed":879375,"voice":"M3","text":"무게를 기록할 거야. 이십 초과 말고 이상만 쓸게. 평균값만 뽑아 줘?","target":["무게",false,"mean","ge",20]}
+{"id":"extend0507","split":"train","seed":879507,"voice":"M1","text":"금액 중 십 이상인 것만 쓰면 합 구할 수 있을까. 금액을 생길 때마다 기록해 놓을래.","target":["금액",false,"sum","ge",10]}
+{"id":"extend0363","split":"train","seed":879363,"voice":"M1","text":"팀별로 금액을 기록할 거야. 금액을 처음부터 계속 등록할게. 평균값만 뽑아 줘?","target":["금액",true,"mean","none",0]}
+{"id":"extend0072","split":"train","seed":879072,"voice":"F1","text":"금액을 한 번에 하나씩 기록해 놓을래. 팀별 십보다 작으면 빼고 전부 합산할래.","target":["금액",true,"sum","ge",10]}
+{"id":"extend0032","split":"train","seed":879032,"voice":"F1","text":"시간을 필요할 때마다 입력해서 확인하려고. 다 같이 이십보다 클 때만 다 합해 보면 얼마쯤 돼?","target":["시간",false,"sum","gt",20]}
+{"id":"extend0347","split":"train","seed":879347,"voice":"F1","text":"금액을 기록할 거야. 금액을 몇 개든 입력해서 확인하려고. 평균이 얼마였는지 궁금해.","target":["금액",false,"mean","none",0]}
+{"id":"extend0099","split":"train","seed":879099,"voice":"M2","text":"모두 통틀어 금액 평균값 알려 줘. 십 아래는 뺄게.","target":["금액",false,"mean","ge",10]}
+{"id":"extend0320","split":"train","seed":879320,"voice":"F2","text":"시간을 기록할 거야. 이십 이상 말고 초과만 쓸게. 더했을 때 얼마나 되는지 궁금해.","target":["시간",false,"sum","gt",20]}
+{"id":"extend0152","split":"train","seed":879152,"voice":"F1","text":"같은 팀끼리 무게 합산 결과 어떻게 되지. 스물도 포함하고 그보다 큰 기록만 쓸게.","target":["무게",true,"sum","ge",20]}
+{"id":"extend0147","split":"train","seed":879147,"voice":"F1","text":"모두 통틀어 시간 최댓값 볼 수 있으면 좋겠어. 이십이거나 그보다 긴 것만 쓸게?","target":["시간",false,"high","ge",20]}
+{"id":"extend0579","split":"train","seed":879579,"voice":"F2","text":"평균 알려 줘. 모두 통틀어 금액 얘기야. 십부터 계산에 넣을 거야?","target":["금액",false,"mean","ge",10]}
+{"id":"extend0429","split":"train","seed":879429,"voice":"F3","text":"점수가 여러 개 있어. 이십도 포함해서 그 위로만 팀마다 따로 합계를 알고 싶어.","target":["점수",true,"sum","ge",20]}
+{"id":"extend0368","split":"train","seed":879368,"voice":"F3","text":"팀마다 점수를 기록할 거야. 점수를 몇 개든 입력해서 확인하려고. 전부 더해서 보여 줘?","target":["점수",true,"sum","none",0]}
+{"id":"extend0845","split":"negative","seed":879845,"voice":"M3","text":"내가 무게를 십 넘은 기록만 모을래. 그 개수를 알고 싶어.","target":null}
+{"id":"extend0204","split":"train","seed":879204,"voice":"F2","text":"금액 기록해 둘게. 십 초과 아니 스물 초과만 최고치 궁금한데.","target":["금액",false,"high","gt",20]}
+{"id":"extend0925","split":"negative","seed":879925,"voice":"F2","text":"앞으로 팀마다 무게를 스물 넘은 기록만 모을래. 그 개수를 알고 싶어.","target":null}
+{"id":"extend0450","split":"train","seed":879450,"voice":"F2","text":"시간이 여러 개 있어. 이십보다 크거나 같을 때만 팀마다 다 합쳐 봐.","target":["시간",true,"sum","ge",20]}
+{"id":"extend0630","split":"train","seed":879630,"voice":"M3","text":"산술 평균 부탁해요. 모두 통틀어 무게 얘기야. 다 넣어 줘?","target":["무게",false,"mean","none",0]}
+{"id":"extend0832","split":"negative","seed":879832,"voice":"M3","text":"이번에는 무게를 매번 반올림해서 계산해서 다 더해 줘.","target":null}
+{"id":"extend0842","split":"negative","seed":879842,"voice":"F2","text":"이번에는 무게 평균가 얼마인지 보고 싶어. 이십보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0454","split":"train","seed":879454,"voice":"M3","text":"무게가 여러 개 있어. 최고 얼마였지?","target":["무게",false,"high","none",0]}
+{"id":"extend0501","split":"train","seed":879501,"voice":"M2","text":"팀마다 시간 중 십 이상인 것만 쓰면 평균 볼 수 있으면 좋겠어. 시간을 처음부터 계속 기록해 놓을래?","target":["시간",true,"mean","ge",10]}
+{"id":"extend0574","split":"train","seed":879574,"voice":"M2","text":"시간 중 열 초과인 것만 쓰면 가장 높은 것 궁금한데. 시간을 잊지 않게 등록할게?","target":["시간",false,"high","gt",10]}
+{"id":"extend0482","split":"train","seed":879482,"voice":"M2","text":"팀을 나눠서 무게를 전부 쓰면 평균 궁금한데. 무게를 필요할 때마다 입력해서 확인하려고?","target":["무게",true,"mean","none",0]}
+{"id":"extend0195","split":"train","seed":879195,"voice":"F3","text":"금액 기록해 둘게. 이십 이상 말고 말이야 십 이상만 산술 평균 볼 수 있으면 좋겠어?","target":["금액",false,"mean","ge",10]}
+{"id":"extend0825","split":"negative","seed":879825,"voice":"F2","text":"지금 각 팀의 금액을 이십 넘은 기록만 모을래. 거기서 가장 작은 값을 보여 줘.","target":null}
+{"id":"extend0314","split":"train","seed":879314,"voice":"M1","text":"팀별로 금액을 기록할 거야. 금액을 생길 때마다 적어 둘 거야. 다 합해 보면 얼마쯤 돼.","target":["금액",true,"sum","none",0]}
+{"id":"extend0353","split":"train","seed":879353,"voice":"M3","text":"팀별로 금액을 기록할 거야. 이십 이상 말고 초과만 쓸게. 평균 좀 부탁할게?","target":["금액",true,"mean","gt",20]}
+{"id":"extend0602","split":"train","seed":879602,"voice":"M2","text":"합계 궁금한데. 팀별 금액 얘기야. 그냥 전부 쓰자.","target":["금액",true,"sum","none",0]}
+{"id":"extend0740","split":"train","seed":879740,"voice":"F2","text":"점수를 이십보다 클 때만 최댓값을 찾아 줘. 점수를 처음부터 계속 기록해 놓을래.","target":["점수",false,"high","gt",20]}
+{"id":"extend0133","split":"train","seed":879133,"voice":"M2","text":"팀별 점수 총점수 궁금한데. 스물보다 클 때만 셀게?","target":["점수",true,"sum","gt",20]}
+{"id":"extend0087","split":"train","seed":879087,"voice":"M2","text":"무게를 몇 개든 입력해서 확인하려고. 이십하고 같거나 더 큰 것만 평균 내면 어느 정도야.","target":["무게",false,"mean","ge",20]}
+{"id":"extend1051","split":"negative","seed":880051,"voice":"F2","text":"저기 금액 합계도 보고 최솟값도 보고 싶어.","target":null}
+{"id":"extend0604","split":"train","seed":879604,"voice":"F2","text":"평균치 좀 보여 줘. 팀끼리 따로 시간 얘기야. 열을 넘어야 해?","target":["시간",true,"mean","gt",10]}
+{"id":"extend0880","split":"negative","seed":879880,"voice":"M1","text":"여태 시간을 한 번씩 입력하면서 변화량만 알고 싶어.","target":null}
+{"id":"extend0420","split":"train","seed":879420,"voice":"F2","text":"점수가 여러 개 있어. 여태 기록한 걸 다 팀끼리 따로 제일 큰 건 얼마야.","target":["점수",true,"high","none",0]}
+{"id":"extend0075","split":"train","seed":879075,"voice":"F1","text":"금액을 바로바로 추가할 수 있어야 돼. 팀별 몽땅 평균으로 치면 얼마야.","target":["금액",true,"mean","none",0]}
+{"id":"extend0034","split":"train","seed":879034,"voice":"F1","text":"점수를 처음부터 계속 추가할 수 있어야 돼. 한 팀씩 스물 미만은 제외해 평균이 어떻게 되는지 볼래.","target":["점수",true,"mean","ge",20]}
+{"id":"extend0344","split":"train","seed":879344,"voice":"F3","text":"팀별로 무게를 기록할 거야. 스물 초과 말고 이상만 쓸게. 다 합쳐 봐?","target":["무게",true,"sum","ge",20]}
+{"id":"extend0904","split":"negative","seed":879904,"voice":"M1","text":"여태 팀별로 금액 누계 말고 개수 보여 줘.","target":null}
+{"id":"extend0430","split":"train","seed":879430,"voice":"F3","text":"점수가 여러 개 있어. 스물이거나 그 이상인 것만 합계를 알고 싶어?","target":["점수",false,"sum","ge",20]}
+{"id":"extend0434","split":"train","seed":879434,"voice":"F3","text":"시간이 여러 개 있어. 여태 기록한 걸 다 총 얼마였는지 알고 싶어.","target":["시간",false,"sum","none",0]}
+{"id":"extend0729","split":"train","seed":879729,"voice":"M2","text":"점수를 빠짐없이 평균 내면 어느 정도야. 점수를 몇 개든 적을 수 있게 해 줘.","target":["점수",false,"mean","none",0]}
+{"id":"extend1074","split":"negative","seed":880074,"voice":"F2","text":"앞으로 각 팀의 무게를 적을 때마다 최근 세 건만 모아서 가장 큰 걸 보여 줘.","target":null}
+{"id":"extend0950","split":"negative","seed":879950,"voice":"F1","text":"지금 팀별로 시간 중에서 스물넘는 기록만 삭제해 줘.","target":null}
+{"id":"extend0254","split":"train","seed":879254,"voice":"F2","text":"같은 팀끼리 시간 기록해 둘게. 최솟값 아니 잠깐 총합 얼마야?","target":["시간",true,"sum","none",0]}
+{"id":"extend0214","split":"train","seed":879214,"voice":"M3","text":"시간 기록해 둘게. 중간값 아니 잠깐 최고 어떻게 되지?","target":["시간",false,"high","none",0]}
+{"id":"extend0987","split":"negative","seed":879987,"voice":"M1","text":"금액 누계 중복을 빼고 계산해 줘.","target":null}
+{"id":"extend0216","split":"train","seed":879216,"voice":"M1","text":"각 팀별로 금액 기록해 둘게. 이십 초과 아니 열 초과만 평균 수치 부탁해요.","target":["금액",true,"mean","gt",10]}
+{"id":"extend0084","split":"train","seed":879084,"voice":"M1","text":"금액을 생길 때마다 추가할 수 있어야 돼. 빠짐없이 다 합쳐 봐.","target":["금액",false,"sum","none",0]}
+{"id":"extend0893","split":"negative","seed":879893,"voice":"M1","text":"앞으로 각 팀의 금액 네 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0687","split":"train","seed":879687,"voice":"F1","text":"팀마다 무게를 스물 넘는 경우에만 모조리 합치면 얼마야. 무게를 필요할 때마다 입력해서 확인하려고.","target":["무게",true,"sum","gt",20]}
+{"id":"extend0080","split":"train","seed":879080,"voice":"M3","text":"점수를 처음부터 계속 적을 수 있게 해 줘. 각 팀별로 모조리 합치면 얼마야.","target":["점수",true,"sum","none",0]}
+{"id":"extend0526","split":"train","seed":879526,"voice":"F3","text":"점수 중 스물 이상인 것만 쓰면 총점수 구할 수 있을까. 점수를 몇 개든 저장할 수 있을까.","target":["점수",false,"sum","ge",20]}
+{"id":"extend0392","split":"train","seed":879392,"voice":"M3","text":"시간이 여러 개 있어. 이십 초과에 한해서 각 팀별로 평균이 어떻게 되는지 볼래.","target":["시간",true,"mean","gt",20]}
+{"id":"extend0410","split":"train","seed":879410,"voice":"M1","text":"금액이 여러 개 있어. 빠짐없이 팀마다 더했을 때 얼마나 되는지 궁금해.","target":["금액",true,"sum","none",0]}
+{"id":"extend0675","split":"train","seed":879675,"voice":"M1","text":"금액을 열부터 넣어서 평균으로 치면 얼마야. 금액을 필요할 때마다 적어 둘 거야.","target":["금액",false,"mean","ge",10]}
+{"id":"extend0668","split":"train","seed":879668,"voice":"M2","text":"최고치 부탁해요. 모두 통틀어 금액 얘기야. 십을 초과한 값만 넣을게?","target":["금액",false,"high","gt",10]}
+{"id":"extend0494","split":"train","seed":879494,"voice":"M3","text":"무게 중 십 초과인 것만 쓰면 최대 얼마야. 무게를 한 번에 하나씩 입력해서 확인하려고?","target":["무게",false,"high","gt",10]}
+{"id":"extend0975","split":"negative","seed":879975,"voice":"F2","text":"팀마다 금액 말고 점수도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0399","split":"train","seed":879399,"voice":"M2","text":"무게가 여러 개 있어. 이십 이하를 빼고 팀 단위로 더했을 때 얼마나 되는지 궁금해.","target":["무게",true,"sum","gt",20]}
+{"id":"extend0478","split":"train","seed":879478,"voice":"M1","text":"시간이 여러 개 있어. 열 넘는 경우에만 딱 제일 큰 값 하나만 골라 줘.","target":["시간",false,"high","gt",10]}
+{"id":"extend0246","split":"train","seed":879246,"voice":"F3","text":"전체 무게 기록해 둘게. 중간값 말고 말이야 평균치 부탁해요?","target":["무게",false,"mean","none",0]}
+{"id":"extend0255","split":"train","seed":879255,"voice":"F2","text":"각 팀의 무게 기록해 둘게. 십 초과 말고 스물 초과만 평균 얼마야.","target":["무게",true,"mean","gt",20]}
+{"id":"extend0373","split":"train","seed":879373,"voice":"M1","text":"팀별로 무게를 기록할 거야. 무게를 잊지 않게 적을 수 있게 해 줘. 전부 합산할래.","target":["무게",true,"sum","none",0]}
+{"id":"extend0185","split":"train","seed":879185,"voice":"M3","text":"전체 무게 모두 더한 값 궁금한데. 이십도 포함하고 그보다 큰 기록만 쓸게.","target":["무게",false,"sum","ge",20]}
+{"id":"extend0809","split":"negative","seed":879809,"voice":"M2","text":"이번에는 팀별 금액 최대값가 이십보다 작은 경우에만 오름차순으로 보여 줘.","target":null}
+{"id":"extend0776","split":"negative","seed":879776,"voice":"F3","text":"점수 중에 스물하고 같은 것만 골라서 합계를 알려 줘.","target":null}
+{"id":"extend0658","split":"train","seed":879658,"voice":"M1","text":"최고 볼 수 있으면 좋겠어. 전체 점수 얘기야. 열이거나 그보다 높은 것만 쓸게?","target":["점수",false,"high","ge",10]}
+{"id":"extend0093","split":"train","seed":879093,"voice":"F1","text":"금액을 잊지 않게 적어 둘 거야. 팀끼리 따로 이십 이하는 제외하고 더했을 때 얼마나 되는지 궁금해?","target":["금액",true,"sum","gt",20]}
+{"id":"extend0326","split":"train","seed":879326,"voice":"M3","text":"무게를 기록할 거야. 십 초과 말고 이상만 쓸게. 각각 더해 볼래?","target":["무게",false,"sum","ge",10]}
+{"id":"extend0079","split":"train","seed":879079,"voice":"M1","text":"점수를 생길 때마다 적을 수 있게 해 줘. 전체 십보다 낮으면 제외하고 다 합해 보면 얼마쯤 돼.","target":["점수",false,"sum","ge",10]}
+{"id":"extend0035","split":"train","seed":879035,"voice":"F3","text":"금액을 한 번에 하나씩 추가할 수 있어야 돼. 다 같이 스물부터 다 모아 제일 많았던 액수만 보고 싶어?","target":["금액",false,"high","ge",20]}
+{"id":"extend0761","split":"train","seed":879761,"voice":"F1","text":"무게를 스물보다 크거나 같을 때만 전부 더해서 보여 줘. 무게를 몇 개든 기록해 놓을래.","target":["무게",false,"sum","ge",20]}
+{"id":"extend1014","split":"negative","seed":880014,"voice":"M2","text":"여태 점수를 적을 때마다 최근 열 건만 모아서 합계를 알려 줘.","target":null}
+{"id":"extend0719","split":"train","seed":879719,"voice":"M1","text":"점수를 열이거나 그 이상인 것만 평균값만 뽑아 줘. 점수를 필요할 때마다 저장할 수 있을까?","target":["점수",false,"mean","ge",10]}
+{"id":"extend0639","split":"train","seed":879639,"voice":"F3","text":"평균 수치 바로 보고 싶어. 팀별로 무게 얘기야. 이십 이하인 건 넣으면 안 돼.","target":["무게",true,"mean","gt",20]}
+{"id":"extend0500","split":"train","seed":879500,"voice":"F2","text":"팀을 나눠서 점수 중 열 이상인 것만 쓰면 평균치 부탁해요. 점수를 몇 개든 적을 수 있게 해 줘?","target":["점수",true,"mean","ge",10]}
+{"id":"extend0333","split":"train","seed":879333,"voice":"F1","text":"각 팀 안에서 점수를 기록할 거야. 이십 초과 말고 이상만 쓸게. 합계를 알고 싶어.","target":["점수",true,"sum","ge",20]}
+{"id":"extend0438","split":"train","seed":879438,"voice":"M2","text":"무게가 여러 개 있어. 몽땅 모두 통틀어 평균값만 뽑아 줘.","target":["무게",false,"mean","none",0]}
+{"id":"extend0962","split":"negative","seed":879962,"voice":"M2","text":"앞으로 각 팀의 시간 최댓값가 얼마인지 보고 싶어. 열보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0227","split":"train","seed":879227,"voice":"M1","text":"전체 금액 기록해 둘게. 십 이상 아니다 이십 이상만 제일 큰 거 부탁해요.","target":["금액",false,"high","ge",20]}
+{"id":"extend0585","split":"train","seed":879585,"voice":"F1","text":"평균 바로 보고 싶어. 시간 얘기야. 스물 이상인 것들에 한해서?","target":["시간",false,"mean","ge",20]}
+{"id":"extend0355","split":"train","seed":879355,"voice":"M2","text":"무게를 기록할 거야. 십 초과 말고 이상만 쓸게. 평균적으로 얼마나 되는지 보여 줘?","target":["무게",false,"mean","ge",10]}
+{"id":"extend0162","split":"train","seed":879162,"voice":"M1","text":"팀별로 시간 총시간 궁금한데. 스물도 포함하고 그보다 큰 기록만 쓸게.","target":["시간",true,"sum","ge",20]}
+{"id":"extend0741","split":"train","seed":879741,"voice":"M1","text":"팀을 나눠서 금액을 최댓값을 찾아 줘. 금액을 처음부터 계속 적을 수 있게 해 줘.","target":["금액",true,"high","none",0]}
+{"id":"extend0953","split":"negative","seed":879953,"voice":"M3","text":"내가 팀마다 시간 네 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0451","split":"train","seed":879451,"voice":"M3","text":"무게가 여러 개 있어. 열 이상을 골라 평균 내면 어느 정도야?","target":["무게",false,"mean","ge",10]}
+{"id":"extend0964","split":"negative","seed":879964,"voice":"M2","text":"팀마다 시간 누계 말고 개수 보여 줘.","target":null}
+{"id":"extend0814","split":"negative","seed":879814,"voice":"M1","text":"이번에는 금액을 적을 때마다 최근 세 건만 모아서 합계를 알려 줘.","target":null}
+{"id":"extend0019","split":"train","seed":879019,"voice":"M1","text":"점수를 처음부터 계속 추가할 수 있어야 돼. 각 팀의 열 이하를 빼고 평균이 얼마였는지 궁금해?","target":["점수",true,"mean","gt",10]}
+{"id":"extend0519","split":"train","seed":879519,"voice":"M3","text":"각 팀 안에서 무게 중 이십 이상인 것만 쓰면 평균치 좀 보여 줘. 무게를 필요할 때마다 입력해서 확인하려고?","target":["무게",true,"mean","ge",20]}
+{"id":"extend0189","split":"train","seed":879189,"voice":"M2","text":"각 팀의 금액 합 구할 수 있을까. 이십보다 많은 기록에 한해서?","target":["금액",true,"sum","gt",20]}
+{"id":"extend0965","split":"negative","seed":879965,"voice":"F2","text":"여태 팀마다 시간을 열 넘은 기록만 모을래. 그 개수를 알고 싶어.","target":null}
+{"id":"extend0191","split":"train","seed":879191,"voice":"F3","text":"점수 몽땅 더한 결과 볼 수 있으면 좋겠어. 기록을 계속 보탤 수 있게 해 줘?","target":["점수",false,"sum","none",0]}
+{"id":"extend0870","split":"negative","seed":879870,"voice":"M3","text":"팀마다 시간 중에서 열 초과한 기록만 삭제해 줘.","target":null}
+{"id":"extend0674","split":"train","seed":879674,"voice":"F3","text":"팀마다 무게를 전부 평균적으로 얼마나 되는지 보여 줘. 무게를 생길 때마다 입력해서 확인하려고?","target":["무게",true,"mean","none",0]}
+{"id":"extend0334","split":"train","seed":879334,"voice":"F2","text":"점수를 기록할 거야. 스물 초과 말고 이상만 쓸게. 총 얼마였는지 알고 싶어.","target":["점수",false,"sum","ge",20]}
+{"id":"extend0180","split":"train","seed":879180,"voice":"F2","text":"금액 총합 알려 줘. 하나씩 적어 놓을 거야?","target":["금액",false,"sum","none",0]}
+{"id":"extend0645","split":"train","seed":879645,"voice":"M1","text":"최대 좀 보여 줘. 팀별로 금액 얘기야. 하나씩 적어 놓을 거야?","target":["금액",true,"high","none",0]}
+{"id":"extend0706","split":"train","seed":879706,"voice":"M3","text":"팀별로 점수를 이십보다 작으면 빼고 평균값만 뽑아 줘. 점수를 몇 개든 추가할 수 있어야 돼?","target":["점수",true,"mean","ge",20]}
+{"id":"extend0240","split":"train","seed":879240,"voice":"F1","text":"다 같이 시간 기록해 둘게. 최솟값 아니다 평균치 바로 보고 싶어?","target":["시간",false,"mean","none",0]}
+{"id":"extend0720","split":"train","seed":879720,"voice":"M2","text":"시간을 몽땅 평균이 얼마였는지 궁금해. 시간을 잊지 않게 추가할 수 있어야 돼?","target":["시간",false,"mean","none",0]}
+{"id":"extend0322","split":"train","seed":879322,"voice":"F1","text":"팀 단위로 점수를 기록할 거야. 이십 초과 말고 이상만 쓸게. 평균으로 치면 얼마야.","target":["점수",true,"mean","ge",20]}
+{"id":"extend0243","split":"train","seed":879243,"voice":"F2","text":"다 같이 시간 기록해 둘게. 십 이상 아니 잠깐 이십 이상만 최대 구할 수 있을까.","target":["시간",false,"high","ge",20]}
+{"id":"extend0376","split":"train","seed":879376,"voice":"F2","text":"팀별로 무게를 기록할 거야. 무게를 한 번에 하나씩 기록해 놓을래. 최대가 어느 정도였는지 알려 줘.","target":["무게",true,"high","none",0]}
+{"id":"extend0367","split":"train","seed":879367,"voice":"M1","text":"점수를 기록할 거야. 십 초과 말고 이상만 쓸게. 각각 더해 볼래.","target":["점수",false,"sum","ge",10]}
+{"id":"extend0248","split":"train","seed":879248,"voice":"F1","text":"팀별로 무게 기록해 둘게. 십 이상 아니 잠깐 스물 이상만 합산 결과 볼 수 있으면 좋겠어.","target":["무게",true,"sum","ge",20]}
+{"id":"extend0389","split":"train","seed":879389,"voice":"M1","text":"점수가 여러 개 있어. 십이거나 그 이상인 것만 팀별 모조리 합치면 얼마야.","target":["점수",true,"sum","ge",10]}
+{"id":"extend1019","split":"negative","seed":880019,"voice":"M3","text":"한번 점수 누계 알려 주고 나서 오름차순으로 보여 줘.","target":null}
+{"id":"extend0485","split":"train","seed":879485,"voice":"F2","text":"각 팀 안에서 점수 중 십 이상인 것만 쓰면 합 부탁해요. 점수를 한 번에 하나씩 등록할게?","target":["점수",true,"sum","ge",10]}
+{"id":"extend0390","split":"train","seed":879390,"voice":"M2","text":"금액이 여러 개 있어. 남김없이 다 같이 제일 많았던 액수만 보고 싶어?","target":["금액",false,"high","none",0]}
+{"id":"extend0514","split":"train","seed":879514,"voice":"F3","text":"팀별로 점수 중 이십 이상인 것만 쓰면 평균 구할 수 있을까. 점수를 생길 때마다 입력해서 확인하려고?","target":["점수",true,"mean","ge",20]}
+{"id":"extend0638","split":"train","seed":879638,"voice":"M1","text":"합한 결과 어떻게 되지. 팀끼리 따로 시간 얘기야. 기록을 계속 보탤 수 있게 해 줘?","target":["시간",true,"sum","none",0]}
+{"id":"extend1057","split":"negative","seed":880057,"voice":"F1","text":"내가 팀별 금액 합계를 구하고 가장 높은 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0001","split":"train","seed":879001,"voice":"F1","text":"시간을 바로바로 입력해서 확인하려고. 전체 이십 이상 말고 초과로 가장 큰 결과를 알고 싶어.","target":["시간",false,"high","gt",20]}
+{"id":"extend0918","split":"negative","seed":879918,"voice":"F2","text":"저기 무게를 백부터 합계를 알려 줘.","target":null}
+{"id":"extend0304","split":"train","seed":879304,"voice":"M1","text":"점수를 기록할 거야. 열 이상 말고 초과만 쓸게. 최고 얼마였지.","target":["점수",false,"high","gt",10]}
+{"id":"extend0387","split":"train","seed":879387,"voice":"F2","text":"금액이 여러 개 있어. 열 미만은 건너뛰고 모두 통틀어 평균으로 치면 얼마야?","target":["금액",false,"mean","ge",10]}
+{"id":"extend0932","split":"negative","seed":879932,"voice":"M2","text":"앞으로 팀마다 점수를 매번 반올림해서 계산해서 합계를 알려 줘.","target":null}
+{"id":"extend0753","split":"train","seed":879753,"voice":"F2","text":"각 팀 안에서 시간을 열 초과에 한해서 각각 더해 볼래. 시간을 잊지 않게 적을 수 있게 해 줘?","target":["시간",true,"sum","gt",10]}
+{"id":"extend0236","split":"train","seed":879236,"voice":"M2","text":"팀 단위로 시간 기록해 둘게. 십 이상 아니 이십 이상만 평균치 부탁해요.","target":["시간",true,"mean","ge",20]}
+{"id":"extend0273","split":"train","seed":879273,"voice":"F3","text":"각 팀의 시간 기록해 둘게. 이십 초과 아니다 십 초과만 총시간 부탁해요.","target":["시간",true,"sum","gt",10]}
+{"id":"extend1011","split":"negative","seed":880011,"voice":"F1","text":"한번 각 팀의 점수 평균도 보고 최솟값도 보고 싶어.","target":null}
+{"id":"extend0650","split":"train","seed":879650,"voice":"F3","text":"최대 궁금한데. 전체 무게 얘기야. 이십보다 무거운 기록에 한해서.","target":["무게",false,"high","gt",20]}
+{"id":"extend0224","split":"train","seed":879224,"voice":"F2","text":"시간 기록해 둘게. 십 초과 말고 이십 초과만 모두 더한 값 궁금한데.","target":["시간",false,"sum","gt",20]}
+{"id":"extend0006","split":"train","seed":879006,"voice":"M3","text":"금액을 필요할 때마다 기록해 놓을래. 다 같이 빠짐없이 최고치가 궁금해?","target":["금액",false,"high","none",0]}
+{"id":"extend0418","split":"train","seed":879418,"voice":"F1","text":"점수가 여러 개 있어. 스물보다 작으면 빼고 팀별로 평균이 얼마였는지 궁금해?","target":["점수",true,"mean","ge",20]}
+{"id":"extend0794","split":"negative","seed":879794,"voice":"M2","text":"지금 팀마다 시간을 적을 때마다 최근 다섯 건만 모아서 평균을 내 줘.","target":null}
+{"id":"extend0679","split":"train","seed":879679,"voice":"F2","text":"팀마다 금액을 십 안 되는 건 빼고 평균값만 뽑아 줘. 금액을 필요할 때마다 저장할 수 있을까?","target":["금액",true,"mean","ge",10]}
+{"id":"extend0513","split":"train","seed":879513,"voice":"M2","text":"점수 중 이십 초과인 것만 쓰면 몽땅 더한 결과 부탁해요. 점수를 생길 때마다 추가할 수 있어야 돼?","target":["점수",false,"sum","gt",20]}
+{"id":"extend0452","split":"train","seed":879452,"voice":"M3","text":"점수가 여러 개 있어. 이십보다 클 때만 모두 통틀어 딱 제일 큰 값 하나만 골라 줘.","target":["점수",false,"high","gt",20]}
+{"id":"extend0335","split":"train","seed":879335,"voice":"M1","text":"점수를 기록할 거야. 십 초과 말고 이상만 쓸게. 평균으로 치면 얼마야?","target":["점수",false,"mean","ge",10]}
+{"id":"extend0014","split":"train","seed":879014,"voice":"M3","text":"무게를 생길 때마다 등록할게. 십 넘는 경우에만 최고치가 궁금해.","target":["무게",false,"high","gt",10]}
+{"id":"extend0481","split":"train","seed":879481,"voice":"M1","text":"시간 중 이십 초과인 것만 쓰면 최고치 구할 수 있을까. 시간을 한 번에 하나씩 기록해 놓을래.","target":["시간",false,"high","gt",20]}
+{"id":"extend0955","split":"negative","seed":879955,"voice":"F1","text":"앞으로 각 팀의 시간 말고 금액도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0986","split":"negative","seed":879986,"voice":"F1","text":"저기 금액을 계속 적고 거기에 날짜도 쓰고 달력에 올려 줘.","target":null}
+{"id":"extend0977","split":"negative","seed":879977,"voice":"F2","text":"팀별 금액 평균를 구하고 가장 낮은 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0640","split":"train","seed":879640,"voice":"F3","text":"산술 평균 어떻게 되지. 팀마다 무게 얘기야. 열부터 계산에 넣을 거야?","target":["무게",true,"mean","ge",10]}
+{"id":"extend0552","split":"train","seed":879552,"voice":"F2","text":"팀별로 금액 중 십 이상인 것만 쓰면 총합 어떻게 되지. 금액을 바로바로 저장할 수 있을까.","target":["금액",true,"sum","ge",10]}
+{"id":"extend0520","split":"train","seed":879520,"voice":"M2","text":"시간 중 열 초과인 것만 쓰면 모두 더한 값 어떻게 되지. 시간을 바로바로 적을 수 있게 해 줘.","target":["시간",false,"sum","gt",10]}
+{"id":"extend0797","split":"negative","seed":879797,"voice":"F3","text":"지금 팀별 시간 최댓값를 구하고 가장 낮은 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0192","split":"train","seed":879192,"voice":"F1","text":"팀마다 시간 기록해 둘게. 십 초과 말고 말이야 이십 초과만 총시간 바로 보고 싶어.","target":["시간",true,"sum","gt",20]}
+{"id":"extend0371","split":"train","seed":879371,"voice":"M3","text":"무게를 기록할 거야. 십 초과 말고 이상만 쓸게. 제일 큰 건 얼마야?","target":["무게",false,"high","ge",10]}
+{"id":"extend0384","split":"train","seed":879384,"voice":"F3","text":"시간이 여러 개 있어. 이십보다 긴 것들만 골라 팀마다 따로 다 합해 보면 얼마쯤 돼?","target":["시간",true,"sum","gt",20]}
+{"id":"extend0623","split":"train","seed":879623,"voice":"F1","text":"평균 볼 수 있으면 좋겠어. 다 같이 점수 얘기야. 적어도 십은 돼야 해?","target":["점수",false,"mean","ge",10]}
+{"id":"extend0395","split":"train","seed":879395,"voice":"F1","text":"금액이 여러 개 있어. 이십도 포함해서 그 위로만 합계를 알고 싶어?","target":["금액",false,"sum","ge",20]}
+{"id":"extend0619","split":"train","seed":879619,"voice":"F3","text":"몽땅 더한 결과 좀 보여 줘. 다 같이 금액 얘기야. 이십 이하인 건 건너뛰어?","target":["금액",false,"sum","gt",20]}
+{"id":"extend0773","split":"negative","seed":879773,"voice":"F2","text":"지금 팀별로 점수 세 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0849","split":"negative","seed":879849,"voice":"M1","text":"한번 팀별 점수 누계가 열 이하인 경우에만 엑셀에 저장해 줘.","target":null}
+{"id":"extend0647","split":"train","seed":879647,"voice":"F3","text":"평균값 볼 수 있으면 좋겠어. 팀마다 따로 금액 얘기야. 스물부터 계산에 넣을 거야?","target":["금액",true,"mean","ge",20]}
+{"id":"extend0116","split":"train","seed":879116,"voice":"F1","text":"같은 팀끼리 점수 산술 평균 구할 수 있을까. 열보다 적은 건 넣지 마?","target":["점수",true,"mean","ge",10]}
+{"id":"extend0562","split":"train","seed":879562,"voice":"F2","text":"점수 중 십 이상인 것만 쓰면 제일 큰 거 알려 줘. 점수를 잊지 않게 적어 둘 거야?","target":["점수",false,"high","ge",10]}
+{"id":"extend0589","split":"train","seed":879589,"voice":"M2","text":"최고점 구할 수 있을까. 점수 얘기야. 적는 대로 바로 갱신해 줘?","target":["점수",false,"high","none",0]}
+{"id":"extend0608","split":"train","seed":879608,"voice":"F1","text":"모두 더한 값 얼마야. 전체 시간 얘기야. 이십 이하인 건 건너뛰어?","target":["시간",false,"sum","gt",20]}
+{"id":"extend0486","split":"train","seed":879486,"voice":"F3","text":"금액을 전부 쓰면 최댓값 어떻게 되지. 금액을 필요할 때마다 적을 수 있게 해 줘.","target":["금액",false,"high","none",0]}
+{"id":"extend0238","split":"train","seed":879238,"voice":"M3","text":"점수 기록해 둘게. 십 이상 아니지 이십 이상만 합계 부탁해요?","target":["점수",false,"sum","ge",20]}
+{"id":"extend0801","split":"negative","seed":879801,"voice":"F3","text":"이번에는 팀마다 시간을 모아 뒀다가 지난 주 평균 엑셀에 저장해 줘.","target":null}
+{"id":"extend0923","split":"negative","seed":879923,"voice":"M1","text":"팀별로 무게를 평균 낸 다음에 열 넘는지 알고 싶어.","target":null}
+{"id":"extend0366","split":"train","seed":879366,"voice":"F1","text":"팀 단위로 점수를 기록할 거야. 이십 이상 말고 초과만 쓸게. 평균값만 뽑아 줘.","target":["점수",true,"mean","gt",20]}
+{"id":"extend0573","split":"train","seed":879573,"voice":"F1","text":"각 팀 안에서 금액 중 이십 초과인 것만 쓰면 합산 결과 어떻게 되지. 금액을 바로바로 적을 수 있게 해 줘?","target":["금액",true,"sum","gt",20]}
+{"id":"extend0541","split":"train","seed":879541,"voice":"F2","text":"팀 단위로 무게 중 십 초과인 것만 쓰면 총무게 부탁해요. 무게를 몇 개든 기록해 놓을래.","target":["무게",true,"sum","gt",10]}
+{"id":"extend0659","split":"train","seed":879659,"voice":"F3","text":"가장 무거웠던 값 구할 수 있을까. 전체 무게 얘기야. 열보다 작은 건 제외해 줘.","target":["무게",false,"high","ge",10]}
+{"id":"extend0738","split":"train","seed":879738,"voice":"M3","text":"팀 단위로 시간을 스물이거나 그 이상인 것만 더했을 때 얼마나 되는지 궁금해. 시간을 바로바로 등록할게.","target":["시간",true,"sum","ge",20]}
+{"id":"extend0894","split":"negative","seed":879894,"voice":"F1","text":"금액을 적을 때마다 최근 열 건만 모아서 평균을 내 줘.","target":null}
+{"id":"extend0631","split":"train","seed":879631,"voice":"M3","text":"모두 더한 값 구할 수 있을까. 팀마다 점수 얘기야. 십 이하인 건 넣으면 안 돼?","target":["점수",true,"sum","gt",10]}
+{"id":"extend0921","split":"negative","seed":879921,"voice":"M3","text":"한번 각 팀의 무게를 모아 뒀다가 월별 최대값 오름차순으로 보여 줘.","target":null}
+{"id":"extend0115","split":"train","seed":879115,"voice":"M1","text":"각 팀의 점수 평균치 볼 수 있으면 좋겠어. 단 열 넘는 경우만.","target":["점수",true,"mean","gt",10]}
+{"id":"extend0879","split":"negative","seed":879879,"voice":"M3","text":"앞으로 팀마다 시간 합계 알려 주고 나서 다른 사람한테 보내 줘.","target":null}
+{"id":"extend0897","split":"negative","seed":879897,"voice":"M2","text":"이번에는 팀별 금액 최댓값를 구하고 가장 큰 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0125","split":"train","seed":879125,"voice":"F2","text":"전체 무게 총합 얼마야. 십 이하인 건 건너뛰어?","target":["무게",false,"sum","gt",10]}
+{"id":"extend0920","split":"negative","seed":879920,"voice":"F3","text":"무게를 한 번씩 입력하면서 분포만 알고 싶어.","target":null}
+{"id":"extend0734","split":"train","seed":879734,"voice":"M3","text":"팀 단위로 시간을 여태 기록한 걸 다 전부 합산할래. 시간을 한 번에 하나씩 입력해서 확인하려고.","target":["시간",true,"sum","none",0]}
+{"id":"extend0444","split":"train","seed":879444,"voice":"F1","text":"무게가 여러 개 있어. 십부터 다 모아 각 팀의 전부 더해서 보여 줘?","target":["무게",true,"sum","ge",10]}
+{"id":"extend0983","split":"negative","seed":879983,"voice":"F3","text":"저기 팀마다 금액을 평균 낸 다음에 이십 넘는지 알고 싶어.","target":null}
+{"id":"extend0535","split":"train","seed":879535,"voice":"M3","text":"팀별로 점수 중 십 초과인 것만 쓰면 몽땅 더한 결과 바로 보고 싶어. 점수를 필요할 때마다 등록할게?","target":["점수",true,"sum","gt",10]}
+{"id":"extend0686","split":"train","seed":879686,"voice":"F3","text":"무게를 십 넘는 경우에만 최댓값을 찾아 줘. 무게를 처음부터 계속 입력해서 확인하려고?","target":["무게",false,"high","gt",10]}
+{"id":"extend1032","split":"negative","seed":880032,"voice":"F2","text":"앞으로 팀마다 시간을 매번 세 배로 계산해서 합계를 알려 줘.","target":null}
+{"id":"extend0616","split":"train","seed":879616,"voice":"F2","text":"모두 더한 값 부탁해요. 전체 시간 얘기야. 단 열 넘는 경우만?","target":["시간",false,"sum","gt",10]}
+{"id":"extend0177","split":"train","seed":879177,"voice":"F1","text":"팀끼리 따로 시간 몽땅 더한 결과 궁금한데. 열을 넘어야 해?","target":["시간",true,"sum","gt",10]}
+{"id":"extend0717","split":"train","seed":879717,"voice":"M3","text":"팀을 나눠서 점수를 이십부터 넣어서 총 얼마였는지 알고 싶어. 점수를 생길 때마다 입력해서 확인하려고.","target":["점수",true,"sum","ge",20]}
+{"id":"extend0082","split":"train","seed":879082,"voice":"M2","text":"점수를 한 번에 하나씩 기록해 놓을래. 열 미만은 제외해 최댓값을 찾아 줘?","target":["점수",false,"high","ge",10]}
+{"id":"extend0298","split":"train","seed":879298,"voice":"M1","text":"팀을 나눠서 금액을 기록할 거야. 이십 초과 말고 이상만 쓸게. 합계를 알고 싶어?","target":["금액",true,"sum","ge",20]}
+{"id":"extend1038","split":"negative","seed":880038,"voice":"F2","text":"이번에는 팀마다 시간을 십오부터 가장 큰 걸 보여 줘.","target":null}
+{"id":"extend0194","split":"train","seed":879194,"voice":"M2","text":"팀별 무게 기록해 둘게. 중간값 아니지 평균치 얼마야.","target":["무게",true,"mean","none",0]}
+{"id":"extend1086","split":"negative","seed":880086,"voice":"F2","text":"내가 무게를 계속 적고 팀 이름도 받아서 수정해 줘.","target":null}
+{"id":"extend0212","split":"train","seed":879212,"voice":"M1","text":"각 팀의 점수 기록해 둘게. 이십 이상 아니다 열 이상만 평균 수치 부탁해요?","target":["점수",true,"mean","ge",10]}
+{"id":"extend0949","split":"negative","seed":879949,"voice":"M3","text":"이번에는 팀별 시간 최대값가 십 미만인 경우에만 오름차순으로 보여 줘.","target":null}
+{"id":"extend0328","split":"train","seed":879328,"voice":"F3","text":"시간을 기록할 거야. 십 이상 말고 초과만 쓸게. 다 합해 보면 얼마쯤 돼?","target":["시간",false,"sum","gt",10]}
+{"id":"extend0130","split":"train","seed":879130,"voice":"M3","text":"팀별로 점수 평균치 구할 수 있을까. 이십보다 작은 건 제외해 줘?","target":["점수",true,"mean","ge",20]}
+{"id":"extend0381","split":"train","seed":879381,"voice":"F3","text":"팀마다 금액을 기록할 거야. 이십 이상 말고 초과만 쓸게. 합계를 알고 싶어?","target":["금액",true,"sum","gt",20]}
+{"id":"extend0166","split":"train","seed":879166,"voice":"F3","text":"무게 가장 큰 값 구할 수 있을까. 기록 추가도 가능하게?","target":["무게",false,"high","none",0]}
+{"id":"extend0292","split":"train","seed":879292,"voice":"M1","text":"시간을 기록할 거야. 십 초과 말고 이상만 쓸게. 최댓값을 찾아 줘.","target":["시간",false,"high","ge",10]}
+{"id":"extend0749","split":"train","seed":879749,"voice":"M1","text":"점수를 열보다 높은 것들만 골라 전부 더해서 보여 줘. 점수를 필요할 때마다 기록해 놓을래.","target":["점수",false,"sum","gt",10]}
+{"id":"extend0068","split":"train","seed":879068,"voice":"M1","text":"점수를 처음부터 계속 등록할게. 전체 스물 이하는 제외하고 최고치가 궁금해.","target":["점수",false,"high","gt",20]}
+{"id":"extend0852","split":"negative","seed":879852,"voice":"M3","text":"저기 팀마다 점수를 매번 절반으로 계산해서 가장 큰 걸 보여 줘.","target":null}
+{"id":"extend0942","split":"negative","seed":879942,"voice":"F2","text":"여태 각 팀의 점수 평균가 얼마인지 보고 싶어. 열보다 낮은 것만 쓸게.","target":null}
+{"id":"extend1016","split":"negative","seed":880016,"voice":"F3","text":"여태 점수 중에 열하고 같은 것만 골라서 평균을 내 줘.","target":null}
+{"id":"extend0933","split":"negative","seed":879933,"voice":"F1","text":"내가 점수 네 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0944","split":"negative","seed":879944,"voice":"M3","text":"내가 점수 누계 말고 중간값 보여 줘.","target":null}
+{"id":"extend0861","split":"negative","seed":879861,"voice":"F3","text":"한번 팀마다 점수를 모아 뒀다가 이번 달 합계 다른 사람한테 보내 줘.","target":null}
+{"id":"extend0506","split":"train","seed":879506,"voice":"F2","text":"팀을 나눠서 금액을 전부 쓰면 모두 더한 값 부탁해요. 금액을 필요할 때마다 저장할 수 있을까.","target":["금액",true,"sum","none",0]}
+{"id":"extend0211","split":"train","seed":879211,"voice":"F3","text":"각 팀별로 점수 기록해 둘게. 이십 초과 아니지 십 초과만 평균치 볼 수 있으면 좋겠어?","target":["점수",true,"mean","gt",10]}
+{"id":"extend0342","split":"train","seed":879342,"voice":"M3","text":"무게를 기록할 거야. 무게를 잊지 않게 적을 수 있게 해 줘. 평균이 얼마였는지 궁금해.","target":["무게",false,"mean","none",0]}
+{"id":"extend0682","split":"train","seed":879682,"voice":"M3","text":"팀별로 금액을 이십보다 낮으면 제외하고 모조리 합치면 얼마야. 금액을 처음부터 계속 기록해 놓을래.","target":["금액",true,"sum","ge",20]}
+{"id":"extend0954","split":"negative","seed":879954,"voice":"M3","text":"저기 각 팀의 시간을 적을 때마다 최근 열 건만 모아서 평균을 내 줘.","target":null}
+{"id":"extend0901","split":"negative","seed":879901,"voice":"F2","text":"여태 금액을 모아 뒀다가 이번 달 평균 달력에 올려 줘.","target":null}
+{"id":"extend0673","split":"train","seed":879673,"voice":"M2","text":"시간을 이십보다 긴 것들만 골라 제일 큰 건 얼마야. 시간을 바로바로 적어 둘 거야.","target":["시간",false,"high","gt",20]}
+{"id":"extend0838","split":"negative","seed":879838,"voice":"M2","text":"저기 팀별로 무게를 십이부터 다 더해 줘.","target":null}
+{"id":"extend1036","split":"negative","seed":880036,"voice":"F2","text":"여태 시간 중에 이십하고 같은 것만 골라서 가장 큰 걸 보여 줘.","target":null}
+{"id":"extend0744","split":"train","seed":879744,"voice":"F3","text":"팀별로 금액을 열보다 작으면 빼고 다 합해 보면 얼마쯤 돼. 금액을 필요할 때마다 입력해서 확인하려고?","target":["금액",true,"sum","ge",10]}
+{"id":"extend0698","split":"train","seed":879698,"voice":"M1","text":"팀마다 금액을 여태 기록한 걸 다 전부 더해서 보여 줘. 금액을 처음부터 계속 기록해 놓을래?","target":["금액",true,"sum","none",0]}
+{"id":"extend0207","split":"train","seed":879207,"voice":"F2","text":"팀마다 따로 무게 기록해 둘게. 십 초과 아니 잠깐 스물 초과만 합한 결과 볼 수 있으면 좋겠어?","target":["무게",true,"sum","gt",20]}
+{"id":"extend0887","split":"negative","seed":879887,"voice":"F3","text":"앞으로 시간 최댓값 비어 있는 날은 영으로 채워 계산해 줘.","target":null}
+{"id":"extend0771","split":"negative","seed":879771,"voice":"M2","text":"여태 팀마다 점수 평균도 보고 중간값도 보고 싶어.","target":null}
+{"id":"extend0785","split":"negative","seed":879785,"voice":"M2","text":"각 팀의 점수를 열 넘은 기록만 모을래. 그 개수를 알고 싶어.","target":null}
+{"id":"extend1050","split":"negative","seed":880050,"voice":"M2","text":"여태 팀마다 금액 중에서 스물 이상인 기록만 비교해 줘.","target":null}
+{"id":"extend0340","split":"train","seed":879340,"voice":"M3","text":"팀 단위로 금액을 기록할 거야. 십 이상 말고 초과만 쓸게. 전부 합산할래.","target":["금액",true,"sum","gt",10]}
+{"id":"extend0252","split":"train","seed":879252,"voice":"M3","text":"팀별로 무게 기록해 둘게. 이십 이상 말고 말이야 열 이상만 합 어떻게 되지?","target":["무게",true,"sum","ge",10]}
+{"id":"extend0620","split":"train","seed":879620,"voice":"F2","text":"평균 구할 수 있을까. 팀마다 따로 시간 얘기야. 스물이거나 그보다 긴 것만 쓸게?","target":["시간",true,"mean","ge",20]}
+{"id":"extend0937","split":"negative","seed":879937,"voice":"M3","text":"이번에는 팀별 점수 평균를 구하고 가장 높은 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0397","split":"train","seed":879397,"voice":"F2","text":"점수가 여러 개 있어. 최고 얼마였지.","target":["점수",false,"high","none",0]}
+{"id":"extend0543","split":"train","seed":879543,"voice":"F3","text":"팀 단위로 무게 중 이십 초과인 것만 쓰면 평균 어떻게 되지. 무게를 바로바로 저장할 수 있을까?","target":["무게",true,"mean","gt",20]}
+{"id":"extend0313","split":"train","seed":879313,"voice":"M3","text":"시간을 기록할 거야. 십 초과 말고 이상만 쓸게. 각각 더해 볼래?","target":["시간",false,"sum","ge",10]}
+{"id":"extend1003","split":"negative","seed":880003,"voice":"F1","text":"내가 각 팀의 무게를 평균 낸 다음에 이십 넘는지 알고 싶어.","target":null}
+{"id":"extend0332","split":"train","seed":879332,"voice":"F2","text":"팀 단위로 시간을 기록할 거야. 스물 초과 말고 이상만 쓸게. 평균값만 뽑아 줘?","target":["시간",true,"mean","ge",20]}
+{"id":"extend0905","split":"negative","seed":879905,"voice":"F1","text":"지금 금액을 스물 넘은 기록만 모을래. 그 개수를 알고 싶어.","target":null}
+{"id":"extend0646","split":"train","seed":879646,"voice":"M3","text":"최고치 볼 수 있으면 좋겠어. 모두 통틀어 무게 얘기야. 그냥 전부 쓰자?","target":["무게",false,"high","none",0]}
+{"id":"extend0854","split":"negative","seed":879854,"voice":"M1","text":"저기 점수를 적을 때마다 최근 열 건만 모아서 합계를 알려 줘.","target":null}
+{"id":"extend0069","split":"train","seed":879069,"voice":"M1","text":"금액을 바로바로 저장할 수 있을까. 같은 팀끼리 전부 최댓값을 찾아 줘?","target":["금액",true,"high","none",0]}
+{"id":"extend0327","split":"train","seed":879327,"voice":"F1","text":"팀마다 무게를 기록할 거야. 이십 초과 말고 이상만 쓸게. 평균이 얼마였는지 궁금해.","target":["무게",true,"mean","ge",20]}
+{"id":"extend0158","split":"train","seed":879158,"voice":"F3","text":"팀마다 따로 시간 총시간 부탁해요. 하나씩 적어 놓을 거야.","target":["시간",true,"sum","none",0]}
+{"id":"extend0492","split":"train","seed":879492,"voice":"F3","text":"금액 중 스물 초과인 것만 쓰면 가장 높은 것 궁금한데. 금액을 한 번에 하나씩 등록할게.","target":["금액",false,"high","gt",20]}
+{"id":"extend0908","split":"negative","seed":879908,"voice":"F1","text":"이번에는 무게를 기록해서 제품별로 최대값 계산해 줄래.","target":null}
+{"id":"extend0245","split":"train","seed":879245,"voice":"F3","text":"무게 기록해 둘게. 최솟값 아니 합산 결과 알려 줘?","target":["무게",false,"sum","none",0]}
+{"id":"extend0546","split":"train","seed":879546,"voice":"M3","text":"팀을 나눠서 시간 중 스물 이상인 것만 쓰면 합 바로 보고 싶어. 시간을 한 번에 하나씩 적을 수 있게 해 줘?","target":["시간",true,"sum","ge",20]}
+{"id":"extend0475","split":"train","seed":879475,"voice":"F2","text":"무게가 여러 개 있어. 이십을 넘어야 하고 다 합해 보면 얼마쯤 돼.","target":["무게",false,"sum","gt",20]}
+{"id":"extend0385","split":"train","seed":879385,"voice":"M1","text":"시간이 여러 개 있어. 이십을 넘어야 하고 모두 통틀어 가장 큰 결과를 알고 싶어?","target":["시간",false,"high","gt",20]}
+{"id":"extend0295","split":"train","seed":879295,"voice":"F2","text":"팀 단위로 금액을 기록할 거야. 십 초과 말고 이상만 쓸게. 평균으로 치면 얼마야?","target":["금액",true,"mean","ge",10]}
+{"id":"extend0599","split":"train","seed":879599,"voice":"M3","text":"몽땅 더한 결과 좀 보여 줘. 팀별로 시간 얘기야. 열보다 작은 건 제외해 줘?","target":["시간",true,"sum","ge",10]}
+{"id":"extend0447","split":"train","seed":879447,"voice":"M2","text":"무게가 여러 개 있어. 스물 초과인 값들로만 팀끼리 따로 평균 내면 어느 정도야?","target":["무게",true,"mean","gt",20]}
+{"id":"extend0938","split":"negative","seed":879938,"voice":"F1","text":"한번 팀별로 점수를 스물다섯부터 다 더해 줘.","target":null}
+{"id":"extend0603","split":"train","seed":879603,"voice":"F2","text":"합한 결과 부탁해요. 전체 금액 얘기야. 열 미만인 값은 건너뛰어.","target":["금액",false,"sum","ge",10]}
+{"id":"extend0615","split":"train","seed":879615,"voice":"F3","text":"평균값 볼 수 있으면 좋겠어. 각 팀의 무게 얘기야. 스물보다 적은 건 넣지 마?","target":["무게",true,"mean","ge",20]}
+{"id":"extend0837","split":"negative","seed":879837,"voice":"F3","text":"앞으로 팀별 무게 최대값를 구하고 가장 큰 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0703","split":"train","seed":879703,"voice":"M3","text":"팀별로 점수를 몽땅 평균이 어떻게 되는지 볼래. 점수를 처음부터 계속 적을 수 있게 해 줘?","target":["점수",true,"mean","none",0]}
+{"id":"extend0803","split":"negative","seed":879803,"voice":"F2","text":"한번 팀별로 시간을 다 합친 다음에 이십 넘는지 알고 싶어.","target":null}
+{"id":"extend0213","split":"train","seed":879213,"voice":"F2","text":"한 팀씩 시간 기록해 둘게. 이십 이상 아니 열 이상만 산술 평균 어떻게 되지?","target":["시간",true,"mean","ge",10]}
+{"id":"extend0553","split":"train","seed":879553,"voice":"M3","text":"시간 중 열 이상인 것만 쓰면 산술 평균 어떻게 되지. 시간을 처음부터 계속 기록해 놓을래?","target":["시간",false,"mean","ge",10]}
+{"id":"extend0859","split":"negative","seed":879859,"voice":"F3","text":"지금 팀마다 점수 합계 알려 주고 나서 엑셀에 저장해 줘.","target":null}
+{"id":"extend0865","split":"negative","seed":879865,"voice":"M3","text":"내가 팀별로 점수를 열 넘은 기록만 모을래. 거기서 가장 작은 값을 보여 줘.","target":null}
+{"id":"extend0713","split":"train","seed":879713,"voice":"M2","text":"금액을 스물보다 낮으면 제외하고 평균이 얼마였는지 궁금해. 금액을 바로바로 추가할 수 있어야 돼?","target":["금액",false,"mean","ge",20]}
+{"id":"extend0617","split":"train","seed":879617,"voice":"F1","text":"평균값 알려 줘. 금액 얘기야. 이십부터 계산에 넣을 거야.","target":["금액",false,"mean","ge",20]}
+{"id":"extend0978","split":"negative","seed":879978,"voice":"F1","text":"이번에는 금액을 스물다섯부터 합계를 알려 줘.","target":null}
+{"id":"extend0941","split":"negative","seed":879941,"voice":"F2","text":"저기 팀마다 점수를 모아 뒀다가 이번 달 최대값 수정해 줘.","target":null}
+{"id":"extend0047","split":"train","seed":879047,"voice":"M1","text":"점수를 잊지 않게 입력해서 확인하려고. 십부터 다 모아 평균 내면 어느 정도야.","target":["점수",false,"mean","ge",10]}
+{"id":"extend0055","split":"train","seed":879055,"voice":"F1","text":"점수를 바로바로 저장할 수 있을까. 팀끼리 따로 십은 넘겨야 하고 각각 더해 볼래.","target":["점수",true,"sum","gt",10]}
+{"id":"extend0915","split":"negative","seed":879915,"voice":"F1","text":"무게 말고 시간도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0235","split":"train","seed":879235,"voice":"F2","text":"모두 통틀어 금액 기록해 둘게. 십 초과 말고 말이야 이십 초과만 모두 더한 값 구할 수 있을까?","target":["금액",false,"sum","gt",20]}
+{"id":"extend0416","split":"train","seed":879416,"voice":"M3","text":"시간이 여러 개 있어. 스물은 넘겨야 하고 다 같이 총 얼마였는지 알고 싶어.","target":["시간",false,"sum","gt",20]}
+{"id":"extend0765","split":"train","seed":879765,"voice":"F3","text":"각 팀 안에서 금액을 이십보다 많은 것들만 골라 총 얼마였는지 알고 싶어. 금액을 생길 때마다 추가할 수 있어야 돼?","target":["금액",true,"sum","gt",20]}
+{"id":"extend0578","split":"train","seed":879578,"voice":"F3","text":"산술 평균 어떻게 되지. 각 팀별로 무게 얘기야. 그냥 전부 쓰자.","target":["무게",true,"mean","none",0]}
+{"id":"extend0382","split":"train","seed":879382,"voice":"M1","text":"시간을 기록할 거야. 십 이상 말고 초과만 쓸게. 제일 오래 걸렸던 것만 보고 싶어.","target":["시간",false,"high","gt",10]}
+{"id":"extend0895","split":"negative","seed":879895,"voice":"F3","text":"내가 금액 말고 무게도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0750","split":"train","seed":879750,"voice":"F2","text":"팀별로 점수를 이십보다 클 때만 평균으로 치면 얼마야. 점수를 생길 때마다 추가할 수 있어야 돼.","target":["점수",true,"mean","gt",20]}
+{"id":"extend0174","split":"train","seed":879174,"voice":"M2","text":"팀별 점수 평균 수치 좀 보여 줘. 스물 이하인 건 건너뛰어?","target":["점수",true,"mean","gt",20]}
+{"id":"extend0896","split":"negative","seed":879896,"voice":"M1","text":"한번 팀별로 금액 중에 십하고 같은 것만 골라서 가장 큰 걸 보여 줘.","target":null}
+{"id":"extend0405","split":"train","seed":879405,"voice":"M2","text":"시간이 여러 개 있어. 십 미만은 제외해 한 팀씩 평균 내면 어느 정도야.","target":["시간",true,"mean","ge",10]}
+{"id":"extend0253","split":"train","seed":879253,"voice":"M3","text":"팀마다 무게 기록해 둘게. 이십 초과 아니 십 초과만 합계 궁금한데.","target":["무게",true,"sum","gt",10]}
+{"id":"extend0144","split":"train","seed":879144,"voice":"M2","text":"모두 통틀어 시간 평균값 부탁해요. 기록을 계속 보탤 수 있게 해 줘.","target":["시간",false,"mean","none",0]}
+{"id":"extend0135","split":"train","seed":879135,"voice":"M3","text":"각 팀의 무게 평균 구할 수 있을까. 이십이거나 그보다 무거운 것만 쓸게?","target":["무게",true,"mean","ge",20]}
+{"id":"extend1042","split":"negative","seed":880042,"voice":"F3","text":"지금 시간 누계가 얼마인지 보고 싶어. 십보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0182","split":"train","seed":879182,"voice":"M1","text":"모두 통틀어 점수 산술 평균 좀 보여 줘. 스물 미만인 값은 건너뛰어.","target":["점수",false,"mean","ge",20]}
+{"id":"extend0010","split":"train","seed":879010,"voice":"F3","text":"금액을 몇 개든 추가할 수 있어야 돼. 팀끼리 따로 이십부터 다 모아 각각 더해 볼래.","target":["금액",true,"sum","ge",20]}
+{"id":"extend0305","split":"train","seed":879305,"voice":"M1","text":"각 팀 안에서 시간을 기록할 거야. 시간을 잊지 않게 추가할 수 있어야 돼. 평균적으로 얼마나 되는지 보여 줘.","target":["시간",true,"mean","none",0]}
+{"id":"extend0458","split":"train","seed":879458,"voice":"F1","text":"무게가 여러 개 있어. 이십 넘는 경우에만 제일 무거운 것만 보고 싶어.","target":["무게",false,"high","gt",20]}
+{"id":"extend0522","split":"train","seed":879522,"voice":"M3","text":"팀마다 무게 중 열 초과인 것만 쓰면 평균 바로 보고 싶어. 무게를 생길 때마다 적을 수 있게 해 줘.","target":["무게",true,"mean","gt",10]}
+{"id":"extend0120","split":"train","seed":879120,"voice":"F2","text":"팀별 금액 평균값 어떻게 되지. 십 이하인 건 넣으면 안 돼.","target":["금액",true,"mean","gt",10]}
+{"id":"extend0982","split":"negative","seed":879982,"voice":"M1","text":"앞으로 팀마다 금액 평균가 얼마인지 보고 싶어. 열보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0157","split":"train","seed":879157,"voice":"F3","text":"팀마다 따로 무게 합산 결과 구할 수 있을까. 열보다 클 때만 셀게.","target":["무게",true,"sum","gt",10]}
+{"id":"extend0902","split":"negative","seed":879902,"voice":"F1","text":"지금 팀마다 금액 누계가 얼마인지 보고 싶어. 열보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0524","split":"train","seed":879524,"voice":"M2","text":"팀마다 시간 중 이십 이상인 것만 쓰면 평균 수치 좀 보여 줘. 시간을 생길 때마다 적어 둘 거야?","target":["시간",true,"mean","ge",20]}
+{"id":"extend0878","split":"negative","seed":879878,"voice":"F1","text":"한번 각 팀의 시간을 스물다섯부터 다 더해 줘.","target":null}
+{"id":"extend0537","split":"train","seed":879537,"voice":"F1","text":"점수를 전부 쓰면 산술 평균 좀 보여 줘. 점수를 잊지 않게 등록할게?","target":["점수",false,"mean","none",0]}
+{"id":"extend0554","split":"train","seed":879554,"voice":"M2","text":"무게 중 스물 초과인 것만 쓰면 가장 높은 것 알려 줘. 무게를 몇 개든 입력해서 확인하려고?","target":["무게",false,"high","gt",20]}
+{"id":"extend0496","split":"train","seed":879496,"voice":"F1","text":"점수 중 열 초과인 것만 쓰면 최대 볼 수 있으면 좋겠어. 점수를 바로바로 기록해 놓을래?","target":["점수",false,"high","gt",10]}
+{"id":"extend0107","split":"train","seed":879107,"voice":"M3","text":"금액 총합 바로 보고 싶어. 이십도 포함하고 그보다 큰 기록만 쓸게?","target":["금액",false,"sum","ge",20]}
+{"id":"extend1043","split":"negative","seed":880043,"voice":"M2","text":"여태 팀별로 시간을 다 합친 다음에 열 넘는지 알고 싶어.","target":null}
+{"id":"extend0733","split":"train","seed":879733,"voice":"M3","text":"각 팀 안에서 무게를 십보다 클 때만 각각 더해 볼래. 무게를 잊지 않게 적을 수 있게 해 줘?","target":["무게",true,"sum","gt",10]}
+{"id":"extend0274","split":"train","seed":879274,"voice":"F3","text":"점수 기록해 둘게. 이십 이상 말고 십 이상만 최고치 좀 보여 줘.","target":["점수",false,"high","ge",10]}
+{"id":"extend0415","split":"train","seed":879415,"voice":"M2","text":"점수가 여러 개 있어. 남김없이 한 팀씩 평균적으로 얼마나 되는지 보여 줘?","target":["점수",true,"mean","none",0]}
+{"id":"extend0653","split":"train","seed":879653,"voice":"F3","text":"합한 결과 좀 보여 줘. 전체 점수 얘기야. 십 이하인 건 건너뛰어?","target":["점수",false,"sum","gt",10]}
+{"id":"extend0190","split":"train","seed":879190,"voice":"F3","text":"다 같이 시간 가장 큰 기록 부탁해요. 십을 초과한 값만 넣을게?","target":["시간",false,"high","gt",10]}
+{"id":"extend0561","split":"train","seed":879561,"voice":"M1","text":"팀을 나눠서 시간 중 열 초과인 것만 쓰면 합한 결과 구할 수 있을까. 시간을 처음부터 계속 기록해 놓을래?","target":["시간",true,"sum","gt",10]}
+{"id":"extend0926","split":"negative","seed":879926,"voice":"M2","text":"앞으로 무게를 계속 적고 사진도 찍고 삭제해 줘.","target":null}
+{"id":"extend0462","split":"train","seed":879462,"voice":"F3","text":"점수가 여러 개 있어. 이십 이상 말고 초과로 각 팀별로 평균값만 뽑아 줘?","target":["점수",true,"mean","gt",20]}
+{"id":"extend0866","split":"negative","seed":879866,"voice":"M2","text":"이번에는 점수를 계속 적고 팀 이름도 받아서 비교해 줘.","target":null}
+{"id":"extend0076","split":"train","seed":879076,"voice":"M2","text":"시간을 몇 개든 기록해 놓을래. 이십 미만은 건너뛰고 전부 합산할래.","target":["시간",false,"sum","ge",20]}
+{"id":"extend0196","split":"train","seed":879196,"voice":"M3","text":"시간 기록해 둘게. 이십 이상 아니다 십 이상만 가장 긴 것 어떻게 되지?","target":["시간",false,"high","ge",10]}
+{"id":"extend0201","split":"train","seed":879201,"voice":"F2","text":"시간 기록해 둘게. 십 이상 아니다 이십 이상만 산술 평균 좀 보여 줘?","target":["시간",false,"mean","ge",20]}
+{"id":"extend0229","split":"train","seed":879229,"voice":"F1","text":"팀 단위로 점수 기록해 둘게. 십 초과 아니 이십 초과만 합 궁금한데?","target":["점수",true,"sum","gt",20]}
+{"id":"extend0556","split":"train","seed":879556,"voice":"M2","text":"시간 중 스물 이상인 것만 쓰면 몽땅 더한 결과 얼마야. 시간을 필요할 때마다 적어 둘 거야?","target":["시간",false,"sum","ge",20]}
+{"id":"extend0263","split":"train","seed":879263,"voice":"M2","text":"각 팀별로 금액 기록해 둘게. 십 이상 아니다 이십 이상만 평균 궁금한데.","target":["금액",true,"mean","ge",20]}
+{"id":"extend0463","split":"train","seed":879463,"voice":"M2","text":"점수가 여러 개 있어. 열보다 낮으면 제외하고 다 같이 모조리 합치면 얼마야?","target":["점수",false,"sum","ge",10]}
+{"id":"extend0058","split":"train","seed":879058,"voice":"F2","text":"시간을 처음부터 계속 적을 수 있게 해 줘. 팀 단위로 전부 가장 긴 것만 보고 싶어?","target":["시간",true,"high","none",0]}
+{"id":"extend0202","split":"train","seed":879202,"voice":"M3","text":"팀마다 따로 금액 기록해 둘게. 십 이상 말고 말이야 이십 이상만 합한 결과 어떻게 되지?","target":["금액",true,"sum","ge",20]}
+{"id":"extend0215","split":"train","seed":879215,"voice":"F1","text":"한 팀씩 시간 기록해 둘게. 이십 이상 말고 십 이상만 합계 볼 수 있으면 좋겠어?","target":["시간",true,"sum","ge",10]}
+{"id":"extend0150","split":"train","seed":879150,"voice":"F2","text":"무게 평균치 알려 줘. 다 넣어 줘?","target":["무게",false,"mean","none",0]}
+{"id":"extend0712","split":"train","seed":879712,"voice":"F2","text":"시간을 열 초과인 값들로만 다 합쳐 봐. 시간을 잊지 않게 입력해서 확인하려고?","target":["시간",false,"sum","gt",10]}
+{"id":"extend0956","split":"negative","seed":879956,"voice":"M2","text":"내가 각 팀의 시간 중에 이십하고 같은 것만 골라서 합계를 알려 줘.","target":null}
+{"id":"extend0024","split":"train","seed":879024,"voice":"F1","text":"금액을 잊지 않게 적을 수 있게 해 줘. 각 팀의 십 이상 말고 초과로 평균이 어떻게 되는지 볼래.","target":["금액",true,"mean","gt",10]}
+{"id":"extend0726","split":"train","seed":879726,"voice":"M3","text":"무게를 빠짐없이 평균이 어떻게 되는지 볼래. 무게를 필요할 때마다 적을 수 있게 해 줘?","target":["무게",false,"mean","none",0]}
+{"id":"extend0632","split":"train","seed":879632,"voice":"F2","text":"합계 볼 수 있으면 좋겠어. 팀 단위로 무게 얘기야. 이십 이상인 것들에 한해서?","target":["무게",true,"sum","ge",20]}
+{"id":"extend0199","split":"train","seed":879199,"voice":"F2","text":"팀마다 따로 금액 기록해 둘게. 이십 이상 아니지 열 이상만 평균값 좀 보여 줘.","target":["금액",true,"mean","ge",10]}
+{"id":"extend0489","split":"train","seed":879489,"voice":"F2","text":"시간 중 이십 이상인 것만 쓰면 평균 구할 수 있을까. 시간을 필요할 때마다 등록할게.","target":["시간",false,"mean","ge",20]}
+{"id":"extend0731","split":"train","seed":879731,"voice":"M2","text":"금액을 몽땅 평균이 어떻게 되는지 볼래. 금액을 잊지 않게 입력해서 확인하려고?","target":["금액",false,"mean","none",0]}
+{"id":"extend0783","split":"negative","seed":879783,"voice":"M1","text":"여태 각 팀의 점수를 다 합친 다음에 열 넘는지 알고 싶어.","target":null}
+{"id":"extend0247","split":"train","seed":879247,"voice":"F1","text":"팀마다 따로 점수 기록해 둘게. 이십 초과 아니 열 초과만 합한 결과 궁금한데?","target":["점수",true,"sum","gt",10]}
+{"id":"extend0702","split":"train","seed":879702,"voice":"F2","text":"무게를 이십 이상을 골라 최댓값을 찾아 줘. 무게를 바로바로 적을 수 있게 해 줘?","target":["무게",false,"high","ge",20]}
+{"id":"extend0973","split":"negative","seed":879973,"voice":"M3","text":"내가 금액 두 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0149","split":"train","seed":879149,"voice":"M3","text":"다 같이 무게 총무게 어떻게 되지. 하나씩 적어 놓을 거야.","target":["무게",false,"sum","none",0]}
+{"id":"extend0919","split":"negative","seed":879919,"voice":"M2","text":"저기 무게 누계 알려 주고 나서 달력에 올려 줘.","target":null}
+{"id":"extend0633","split":"train","seed":879633,"voice":"F1","text":"산술 평균 좀 보여 줘. 점수 얘기야. 하나씩 적어 놓을 거야?","target":["점수",false,"mean","none",0]}
+{"id":"extend0256","split":"train","seed":879256,"voice":"F1","text":"각 팀의 무게 기록해 둘게. 이십 이상 말고 십 이상만 산술 평균 좀 보여 줘.","target":["무게",true,"mean","ge",10]}
+{"id":"extend0477","split":"train","seed":879477,"voice":"F3","text":"금액이 여러 개 있어. 이십은 넘겨야 하고 한 팀씩 다 합쳐 봐.","target":["금액",true,"sum","gt",20]}
+{"id":"extend0372","split":"train","seed":879372,"voice":"F2","text":"금액을 기록할 거야. 금액을 한 번에 하나씩 입력해서 확인하려고. 전부 더해서 보여 줘?","target":["금액",false,"sum","none",0]}
+{"id":"extend0112","split":"train","seed":879112,"voice":"F1","text":"모두 통틀어 점수 최고치 부탁해요. 열보다 클 때만 셀게.","target":["점수",false,"high","gt",10]}
+{"id":"extend0145","split":"train","seed":879145,"voice":"M1","text":"점수 가장 높은 것 어떻게 되지. 스물부터 계산에 넣을 거야?","target":["점수",false,"high","ge",20]}
+{"id":"extend0877","split":"negative","seed":879877,"voice":"F1","text":"내가 팀별 시간 최댓값를 구하고 가장 낮은 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0591","split":"train","seed":879591,"voice":"F1","text":"합산 결과 알려 줘. 각 팀별로 무게 얘기야. 이십 이하인 건 넣으면 안 돼.","target":["무게",true,"sum","gt",20]}
+{"id":"extend0369","split":"train","seed":879369,"voice":"M3","text":"팀마다 시간을 기록할 거야. 십 이상 말고 초과만 쓸게. 다 합해 보면 얼마쯤 돼.","target":["시간",true,"sum","gt",10]}
+{"id":"extend0947","split":"negative","seed":879947,"voice":"F3","text":"점수 최댓값 비어 있는 날은 영으로 채워 계산해 줘.","target":null}
+{"id":"extend0090","split":"train","seed":879090,"voice":"F1","text":"금액을 몇 개든 등록할게. 열하고 같거나 더 큰 것만 최고치가 궁금해.","target":["금액",false,"high","ge",10]}
+{"id":"extend0665","split":"train","seed":879665,"voice":"F3","text":"합 궁금한데. 전체 무게 얘기야. 스물보다 적은 건 넣지 마.","target":["무게",false,"sum","ge",20]}
+{"id":"extend1005","split":"negative","seed":880005,"voice":"M2","text":"팀마다 무게를 열 넘은 기록만 모을래. 거기서 가장 작은 값을 보여 줘.","target":null}
+{"id":"extend0598","split":"train","seed":879598,"voice":"M1","text":"가장 큰 값 좀 보여 줘. 시간 얘기야. 그냥 전부 쓰자.","target":["시간",false,"high","none",0]}
+{"id":"extend0435","split":"train","seed":879435,"voice":"F2","text":"시간이 여러 개 있어. 스물도 포함해서 그 위로만 가장 긴 것만 보고 싶어.","target":["시간",false,"high","ge",20]}
+{"id":"extend0722","split":"train","seed":879722,"voice":"M3","text":"시간을 여태 기록한 걸 다 모조리 합치면 얼마야. 시간을 잊지 않게 등록할게?","target":["시간",false,"sum","none",0]}
+{"id":"extend0641","split":"train","seed":879641,"voice":"F3","text":"평균치 부탁해요. 한 팀씩 금액 얘기야. 이십은 넣지 말고 그보다 큰 것만?","target":["금액",true,"mean","gt",20]}
+{"id":"extend0037","split":"train","seed":879037,"voice":"M2","text":"점수를 몇 개든 기록해 놓을래. 같은 팀끼리 스물 넘는 경우에만 합계를 알고 싶어.","target":["점수",true,"sum","gt",20]}
+{"id":"extend1023","split":"negative","seed":880023,"voice":"M3","text":"팀별로 점수를 평균 낸 다음에 이십 넘는지 알고 싶어.","target":null}
+{"id":"extend0178","split":"train","seed":879178,"voice":"M2","text":"다 같이 점수 최대치 바로 보고 싶어. 열 이상인 것들에 한해서?","target":["점수",false,"high","ge",10]}
+{"id":"extend0091","split":"train","seed":879091,"voice":"F1","text":"무게를 몇 개든 적을 수 있게 해 줘. 이십을 넘어야 하고 더했을 때 얼마나 되는지 궁금해?","target":["무게",false,"sum","gt",20]}
+{"id":"extend0155","split":"train","seed":879155,"voice":"F3","text":"전체 금액 평균치 얼마야. 기록 추가도 가능하게?","target":["금액",false,"mean","none",0]}
+{"id":"extend0565","split":"train","seed":879565,"voice":"F3","text":"팀별로 무게를 전부 쓰면 몽땅 더한 결과 바로 보고 싶어. 무게를 한 번에 하나씩 적어 둘 거야?","target":["무게",true,"sum","none",0]}
+{"id":"extend0413","split":"train","seed":879413,"voice":"F2","text":"무게가 여러 개 있어. 열보다 클 때만 전체 전부 합산할래.","target":["무게",false,"sum","gt",10]}
+{"id":"extend0910","split":"negative","seed":879910,"voice":"M1","text":"여태 무게 중에서 열넘는 기록만 수정해 줘.","target":null}
+{"id":"extend0476","split":"train","seed":879476,"voice":"F3","text":"금액이 여러 개 있어. 십 이하는 제외하고 최댓값을 찾아 줘.","target":["금액",false,"high","gt",10]}
+{"id":"extend1047","split":"negative","seed":880047,"voice":"F2","text":"앞으로 시간 합계 비어 있는 날은 영으로 채워 계산해 줘.","target":null}
+{"id":"extend0823","split":"negative","seed":879823,"voice":"F3","text":"저기 팀마다 금액을 평균 낸 다음에 십 넘는지 알고 싶어.","target":null}
+{"id":"extend0042","split":"train","seed":879042,"voice":"M1","text":"무게를 바로바로 기록해 놓을래. 팀마다 십보다 무거운 것들만 골라 평균으로 치면 얼마야?","target":["무게",true,"mean","gt",10]}
+{"id":"extend0816","split":"negative","seed":879816,"voice":"M1","text":"저기 팀별로 금액 중에 이십하고 같은 것만 골라서 합계를 알려 줘.","target":null}
+{"id":"extend0064","split":"train","seed":879064,"voice":"F2","text":"무게를 처음부터 계속 저장할 수 있을까. 팀마다 따로 열 미만은 건너뛰고 평균 좀 부탁할게?","target":["무게",true,"mean","ge",10]}
+{"id":"extend0869","split":"negative","seed":879869,"voice":"M1","text":"한번 팀별 시간 최댓값가 열넘는 경우에만 비교해 줘.","target":null}
+{"id":"extend0472","split":"train","seed":879472,"voice":"F1","text":"무게가 여러 개 있어. 팀마다 딱 제일 큰 값 하나만 골라 줘.","target":["무게",true,"high","none",0]}
+{"id":"extend0577","split":"train","seed":879577,"voice":"M3","text":"최대치 부탁해요. 다 같이 시간 얘기야. 이십 이하인 건 건너뛰어?","target":["시간",false,"high","gt",20]}
+{"id":"extend0411","split":"train","seed":879411,"voice":"F2","text":"금액이 여러 개 있어. 십 미만은 건너뛰고 전체 총 얼마였는지 알고 싶어.","target":["금액",false,"sum","ge",10]}
+{"id":"extend0285","split":"train","seed":879285,"voice":"M1","text":"한 팀씩 금액 기록해 둘게. 십 초과 아니지 이십 초과만 합 좀 보여 줘?","target":["금액",true,"sum","gt",20]}
+{"id":"extend0357","split":"train","seed":879357,"voice":"F1","text":"팀마다 금액을 기록할 거야. 금액을 처음부터 계속 저장할 수 있을까. 딱 제일 큰 값 하나만 골라 줘?","target":["금액",true,"high","none",0]}
+{"id":"extend0644","split":"train","seed":879644,"voice":"M1","text":"최댓값 얼마야. 점수 얘기야. 스물 이하인 건 넣으면 안 돼?","target":["점수",false,"high","gt",20]}
+{"id":"extend0338","split":"train","seed":879338,"voice":"M1","text":"시간을 기록할 거야. 시간을 잊지 않게 저장할 수 있을까. 다 합해 보면 얼마쯤 돼?","target":["시간",false,"sum","none",0]}
+{"id":"extend0715","split":"train","seed":879715,"voice":"F3","text":"금액을 스물 이상 말고 초과로 전부 합산할래. 금액을 몇 개든 추가할 수 있어야 돼?","target":["금액",false,"sum","gt",20]}
+{"id":"extend0576","split":"train","seed":879576,"voice":"M3","text":"모두 더한 값 얼마야. 팀끼리 따로 시간 얘기야. 이십은 넣지 말고 그보다 큰 것만?","target":["시간",true,"sum","gt",20]}
+{"id":"extend0885","split":"negative","seed":879885,"voice":"M3","text":"팀마다 시간을 이십 넘은 기록만 모을래. 거기서 가장 작은 값을 보여 줘.","target":null}
+{"id":"extend0808","split":"negative","seed":879808,"voice":"M1","text":"여태 금액을 기록해서 사람별로 합계 계산해 줄래.","target":null}
+{"id":"extend0588","split":"train","seed":879588,"voice":"M2","text":"가장 큰 값 얼마야. 금액 얘기야. 이십보다 클 때만 셀게?","target":["금액",false,"high","gt",20]}
+{"id":"extend1025","split":"negative","seed":880025,"voice":"M3","text":"저기 각 팀의 점수를 스물 넘은 기록만 모을래. 그때마다 진동을 울려 줘.","target":null}
+{"id":"extend0198","split":"train","seed":879198,"voice":"M2","text":"전체 금액 기록해 둘게. 중간값 아니 잠깐 가장 높은 것 볼 수 있으면 좋겠어.","target":["금액",false,"high","none",0]}
+{"id":"extend0545","split":"train","seed":879545,"voice":"M1","text":"각 팀 안에서 금액 중 스물 초과인 것만 쓰면 평균치 볼 수 있으면 좋겠어. 금액을 생길 때마다 기록해 놓을래.","target":["금액",true,"mean","gt",20]}
+{"id":"extend0286","split":"train","seed":879286,"voice":"F2","text":"다 같이 시간 기록해 둘게. 이십 초과 아니지 열 초과만 가장 큰 값 바로 보고 싶어.","target":["시간",false,"high","gt",10]}
+{"id":"extend0319","split":"train","seed":879319,"voice":"F1","text":"각 팀 안에서 점수를 기록할 거야. 점수를 처음부터 계속 입력해서 확인하려고. 평균 좀 부탁할게?","target":["점수",true,"mean","none",0]}
+{"id":"extend0635","split":"train","seed":879635,"voice":"M1","text":"평균 수치 바로 보고 싶어. 다 같이 금액 얘기야. 적는 대로 바로 갱신해 줘.","target":["금액",false,"mean","none",0]}
+{"id":"extend0063","split":"train","seed":879063,"voice":"F3","text":"무게를 한 번에 하나씩 기록해 놓을래. 팀별로 이십 이하는 제외하고 평균 내면 어느 정도야.","target":["무게",true,"mean","gt",20]}
+{"id":"extend0818","split":"negative","seed":879818,"voice":"M2","text":"저기 팀마다 금액을 백부터 합계를 알려 줘.","target":null}
+{"id":"extend0127","split":"train","seed":879127,"voice":"F1","text":"각 팀의 점수 평균치 부탁해요. 다 넣어 줘.","target":["점수",true,"mean","none",0]}
+{"id":"extend0045","split":"train","seed":879045,"voice":"F2","text":"점수를 몇 개든 적을 수 있게 해 줘. 팀끼리 따로 이십보다 낮으면 제외하고 다 합쳐 봐.","target":["점수",true,"sum","ge",20]}
+{"id":"extend0590","split":"train","seed":879590,"voice":"F1","text":"최고치 어떻게 되지. 전체 무게 얘기야. 단 십 넘는 경우만.","target":["무게",false,"high","gt",10]}
+{"id":"extend0746","split":"train","seed":879746,"voice":"M2","text":"무게를 이십 넘는 경우에만 최댓값을 찾아 줘. 무게를 필요할 때마다 기록해 놓을래?","target":["무게",false,"high","gt",20]}
+{"id":"extend0083","split":"train","seed":879083,"voice":"M1","text":"무게를 한 번에 하나씩 적어 둘 거야. 십 이상을 골라 제일 큰 건 얼마야.","target":["무게",false,"high","ge",10]}
+{"id":"extend0159","split":"train","seed":879159,"voice":"M2","text":"팀마다 따로 무게 평균값 궁금한데. 스물 이하인 건 건너뛰어.","target":["무게",true,"mean","gt",20]}
+{"id":"extend0813","split":"negative","seed":879813,"voice":"M1","text":"지금 금액 두 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0495","split":"train","seed":879495,"voice":"F3","text":"팀 단위로 무게 중 스물 초과인 것만 쓰면 총무게 볼 수 있으면 좋겠어. 무게를 생길 때마다 입력해서 확인하려고?","target":["무게",true,"sum","gt",20]}
+{"id":"extend0242","split":"train","seed":879242,"voice":"F1","text":"전체 시간 기록해 둘게. 최솟값 말고 합한 결과 부탁해요?","target":["시간",false,"sum","none",0]}
+{"id":"extend0544","split":"train","seed":879544,"voice":"M2","text":"각 팀 안에서 무게 중 열 이상인 것만 쓰면 평균 수치 볼 수 있으면 좋겠어. 무게를 처음부터 계속 저장할 수 있을까?","target":["무게",true,"mean","ge",10]}
+{"id":"extend0874","split":"negative","seed":879874,"voice":"F2","text":"앞으로 시간을 적을 때마다 최근 열 건만 모아서 평균을 내 줘.","target":null}
+{"id":"extend0036","split":"train","seed":879036,"voice":"M2","text":"점수를 처음부터 계속 적어 둘 거야. 팀마다 빠짐없이 최대가 어느 정도였는지 알려 줘?","target":["점수",true,"high","none",0]}
+{"id":"extend0041","split":"train","seed":879041,"voice":"F2","text":"금액을 바로바로 적어 둘 거야. 이십부터 넣어서 평균값만 뽑아 줘.","target":["금액",false,"mean","ge",20]}
+{"id":"extend0398","split":"train","seed":879398,"voice":"F3","text":"무게가 여러 개 있어. 십을 넘어야 하고 제일 큰 건 얼마야?","target":["무게",false,"high","gt",10]}
+{"id":"extend0312","split":"train","seed":879312,"voice":"F1","text":"팀마다 금액을 기록할 거야. 십 이상 말고 초과만 쓸게. 평균값만 뽑아 줘?","target":["금액",true,"mean","gt",10]}
+{"id":"extend0951","split":"negative","seed":879951,"voice":"M3","text":"한번 시간 평균도 보고 중간값도 보고 싶어.","target":null}
+{"id":"extend0605","split":"train","seed":879605,"voice":"M2","text":"모두 더한 값 궁금한데. 무게 얘기야. 십은 넣지 말고 그보다 큰 것만?","target":["무게",false,"sum","gt",10]}
+{"id":"extend0529","split":"train","seed":879529,"voice":"F2","text":"점수 중 스물 이상인 것만 쓰면 최고 궁금한데. 점수를 바로바로 적어 둘 거야.","target":["점수",false,"high","ge",20]}
+{"id":"extend0555","split":"train","seed":879555,"voice":"F3","text":"팀을 나눠서 금액을 전부 쓰면 평균 궁금한데. 금액을 한 번에 하나씩 저장할 수 있을까.","target":["금액",true,"mean","none",0]}
+{"id":"extend0233","split":"train","seed":879233,"voice":"F1","text":"전체 금액 기록해 둘게. 십 이상 아니지 이십 이상만 평균 어떻게 되지?","target":["금액",false,"mean","ge",20]}
+{"id":"extend0325","split":"train","seed":879325,"voice":"M2","text":"팀마다 점수를 기록할 거야. 스물 이상 말고 초과만 쓸게. 다 합쳐 봐?","target":["점수",true,"sum","gt",20]}
+{"id":"extend0840","split":"negative","seed":879840,"voice":"M2","text":"지금 각 팀의 무게를 한 번씩 입력하면서 최소만 알고 싶어.","target":null}
+{"id":"extend0815","split":"negative","seed":879815,"voice":"F1","text":"앞으로 각 팀의 금액 말고 무게도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0829","split":"negative","seed":879829,"voice":"M1","text":"여태 팀별 무게 평균가 열 이상인 경우에만 비교해 줘.","target":null}
+{"id":"extend0493","split":"train","seed":879493,"voice":"M3","text":"점수를 전부 쓰면 최고치 궁금한데. 점수를 몇 개든 적을 수 있게 해 줘?","target":["점수",false,"high","none",0]}
+{"id":"extend1028","split":"negative","seed":880028,"voice":"M3","text":"앞으로 시간을 기록해서 종목별로 평균 계산해 줄래.","target":null}
+{"id":"extend0299","split":"train","seed":879299,"voice":"F3","text":"금액을 기록할 거야. 이십 초과 말고 이상만 쓸게. 모조리 합치면 얼마야.","target":["금액",false,"sum","ge",20]}
+{"id":"extend0043","split":"train","seed":879043,"voice":"F1","text":"금액을 바로바로 기록해 놓을래. 전체 스물 이하는 제외하고 다 합쳐 봐.","target":["금액",false,"sum","gt",20]}
+{"id":"extend1087","split":"negative","seed":880087,"voice":"M1","text":"지금 각 팀의 무게 합계 최근 일주일 것만 계산해 줘.","target":null}
+{"id":"extend0655","split":"train","seed":879655,"voice":"M1","text":"총합 부탁해요. 모두 통틀어 점수 얘기야. 십이거나 그보다 높은 것만 쓸게.","target":["점수",false,"sum","ge",10]}
+{"id":"extend0491","split":"train","seed":879491,"voice":"M2","text":"금액 중 스물 이상인 것만 쓰면 총금액 부탁해요. 금액을 몇 개든 추가할 수 있어야 돼.","target":["금액",false,"sum","ge",20]}
+{"id":"extend0857","split":"negative","seed":879857,"voice":"M3","text":"앞으로 팀별 점수 최댓값를 구하고 가장 낮은 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0618","split":"train","seed":879618,"voice":"F3","text":"산술 평균 궁금한데. 팀마다 따로 무게 얘기야. 단 십 넘는 경우만.","target":["무게",true,"mean","gt",10]}
+{"id":"extend0784","split":"negative","seed":879784,"voice":"F3","text":"팀별로 점수 합계 말고 최솟값 보여 줘.","target":null}
+{"id":"extend0581","split":"train","seed":879581,"voice":"F2","text":"합계 얼마야. 팀끼리 따로 점수 얘기야. 십보다 적은 건 넣지 마?","target":["점수",true,"sum","ge",10]}
+{"id":"extend0303","split":"train","seed":879303,"voice":"F3","text":"각 팀 안에서 무게를 기록할 거야. 이십 이상 말고 초과만 쓸게. 다 합쳐 봐.","target":["무게",true,"sum","gt",20]}
+{"id":"extend0836","split":"negative","seed":879836,"voice":"F3","text":"여태 무게 중에 이십하고 같은 것만 골라서 가장 큰 걸 보여 줘.","target":null}
+{"id":"extend0470","split":"train","seed":879470,"voice":"F3","text":"점수가 여러 개 있어. 이십 미만은 제외해 평균값만 뽑아 줘.","target":["점수",false,"mean","ge",20]}
+{"id":"extend0250","split":"train","seed":879250,"voice":"F3","text":"각 팀의 시간 기록해 둘게. 개수 아니 잠깐 가장 큰 값 얼마야.","target":["시간",true,"high","none",0]}
+{"id":"extend0473","split":"train","seed":879473,"voice":"M2","text":"무게가 여러 개 있어. 이십 미만은 건너뛰고 전체 전부 더해서 보여 줘.","target":["무게",false,"sum","ge",20]}
+{"id":"extend0580","split":"train","seed":879580,"voice":"M2","text":"제일 오래 걸렸던 것 바로 보고 싶어. 전체 시간 얘기야. 십 이상인 것들에 한해서?","target":["시간",false,"high","ge",10]}
+{"id":"extend0610","split":"train","seed":879610,"voice":"M3","text":"평균값 궁금한데. 팀마다 따로 점수 얘기야. 스물이거나 그보다 높은 것만 쓸게?","target":["점수",true,"mean","ge",20]}
+{"id":"extend0378","split":"train","seed":879378,"voice":"M1","text":"금액을 기록할 거야. 십 초과 말고 이상만 쓸게. 최댓값을 찾아 줘?","target":["금액",false,"high","ge",10]}
+{"id":"extend1026","split":"negative","seed":880026,"voice":"F2","text":"이번에는 점수를 계속 적고 사진도 찍고 읽어 줘.","target":null}
+{"id":"extend0234","split":"train","seed":879234,"voice":"F3","text":"같은 팀끼리 무게 기록해 둘게. 이십 초과 아니 십 초과만 평균치 궁금한데.","target":["무게",true,"mean","gt",10]}
+{"id":"extend0996","split":"negative","seed":879996,"voice":"F2","text":"내가 무게 중에 스물하고 같은 것만 골라서 평균을 내 줘.","target":null}
+{"id":"extend0614","split":"train","seed":879614,"voice":"F3","text":"몽땅 더한 결과 부탁해요. 다 같이 무게 얘기야. 십 미만인 값은 건너뛰어.","target":["무게",false,"sum","ge",10]}
+{"id":"extend0710","split":"train","seed":879710,"voice":"F3","text":"무게를 열 미만은 건너뛰고 더했을 때 얼마나 되는지 궁금해. 무게를 바로바로 입력해서 확인하려고?","target":["무게",false,"sum","ge",10]}
+{"id":"extend0074","split":"train","seed":879074,"voice":"F1","text":"무게를 한 번에 하나씩 적어 둘 거야. 다 같이 이십을 넘어야 하고 가장 무거웠던 값만 보고 싶어?","target":["무게",false,"high","gt",20]}
+{"id":"extend0730","split":"train","seed":879730,"voice":"F1","text":"팀을 나눠서 시간을 빠짐없이 가장 긴 것만 보고 싶어. 시간을 처음부터 계속 저장할 수 있을까.","target":["시간",true,"high","none",0]}
+{"id":"extend0583","split":"train","seed":879583,"voice":"F3","text":"평균 수치 부탁해요. 각 팀의 금액 얘기야. 열도 포함하고 그보다 큰 기록만 쓸게.","target":["금액",true,"mean","ge",10]}
+{"id":"extend0436","split":"train","seed":879436,"voice":"F1","text":"금액이 여러 개 있어. 십 초과인 값들로만 팀별 더했을 때 얼마나 되는지 궁금해?","target":["금액",true,"sum","gt",10]}
+{"id":"extend0038","split":"train","seed":879038,"voice":"M2","text":"무게를 필요할 때마다 추가할 수 있어야 돼. 십 미만은 제외해 다 합해 보면 얼마쯤 돼.","target":["무게",false,"sum","ge",10]}
+{"id":"extend1022","split":"negative","seed":880022,"voice":"F1","text":"저기 점수 합계가 얼마인지 보고 싶어. 이십보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0383","split":"train","seed":879383,"voice":"F3","text":"점수를 기록할 거야. 점수를 몇 개든 적어 둘 거야. 합계를 알고 싶어?","target":["점수",false,"sum","none",0]}
+{"id":"extend1062","split":"negative","seed":880062,"voice":"M1","text":"여태 금액 최댓값가 얼마인지 보고 싶어. 십보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0143","split":"train","seed":879143,"voice":"F1","text":"전체 점수 평균값 부탁해요. 십부터 계산에 넣을 거야.","target":["점수",false,"mean","ge",10]}
+{"id":"extend0206","split":"train","seed":879206,"voice":"M1","text":"무게 기록해 둘게. 이십 초과 아니 잠깐 십 초과만 최댓값 바로 보고 싶어?","target":["무게",false,"high","gt",10]}
+{"id":"extend0028","split":"train","seed":879028,"voice":"M3","text":"시간을 필요할 때마다 입력해서 확인하려고. 팀끼리 따로 열보다 클 때만 평균이 어떻게 되는지 볼래?","target":["시간",true,"mean","gt",10]}
+{"id":"extend0684","split":"train","seed":879684,"voice":"M1","text":"금액을 이십 초과인 값들로만 딱 제일 큰 값 하나만 골라 줘. 금액을 한 번에 하나씩 입력해서 확인하려고?","target":["금액",false,"high","gt",20]}
+{"id":"extend1065","split":"negative","seed":880065,"voice":"F1","text":"지금 각 팀의 금액을 이십 넘은 기록만 모을래. 그 개수를 알고 싶어.","target":null}
+{"id":"extend0474","split":"train","seed":879474,"voice":"F3","text":"금액이 여러 개 있어. 열 미만은 건너뛰고 모두 통틀어 최대가 어느 정도였는지 알려 줘.","target":["금액",false,"high","ge",10]}
+{"id":"extend0718","split":"train","seed":879718,"voice":"M3","text":"점수를 스물부터 넣어서 모조리 합치면 얼마야. 점수를 한 번에 하나씩 등록할게.","target":["점수",false,"sum","ge",20]}
+{"id":"extend0711","split":"train","seed":879711,"voice":"M2","text":"팀마다 무게를 스물보다 작으면 빼고 평균으로 치면 얼마야. 무게를 필요할 때마다 입력해서 확인하려고.","target":["무게",true,"mean","ge",20]}
+{"id":"extend0636","split":"train","seed":879636,"voice":"M3","text":"합계 부탁해요. 같은 팀끼리 무게 얘기야. 십 미만인 값은 건너뛰어?","target":["무게",true,"sum","ge",10]}
+{"id":"extend0402","split":"train","seed":879402,"voice":"M2","text":"금액이 여러 개 있어. 십 초과인 값들로만 전체 총 얼마였는지 알고 싶어?","target":["금액",false,"sum","gt",10]}
+{"id":"extend0628","split":"train","seed":879628,"voice":"M3","text":"합계 어떻게 되지. 팀마다 따로 금액 얘기야. 열을 초과한 값만 넣을게?","target":["금액",true,"sum","gt",10]}
+{"id":"extend1012","split":"negative","seed":880012,"voice":"F3","text":"내가 팀마다 점수를 매번 두 배로 계산해서 다 더해 줘.","target":null}
+{"id":"extend0225","split":"train","seed":879225,"voice":"F2","text":"점수 기록해 둘게. 십 초과 아니지 스물 초과만 합 구할 수 있을까?","target":["점수",false,"sum","gt",20]}
+{"id":"extend0219","split":"train","seed":879219,"voice":"M1","text":"금액 기록해 둘게. 이십 이상 말고 말이야 십 이상만 합 구할 수 있을까?","target":["금액",false,"sum","ge",10]}
+{"id":"extend0208","split":"train","seed":879208,"voice":"M3","text":"점수 기록해 둘게. 이십 초과 아니다 십 초과만 제일 큰 거 바로 보고 싶어?","target":["점수",false,"high","gt",10]}
+{"id":"extend0549","split":"train","seed":879549,"voice":"F1","text":"팀 단위로 금액을 전부 쓰면 가장 큰 기록 얼마야. 금액을 잊지 않게 저장할 수 있을까.","target":["금액",true,"high","none",0]}
+{"id":"extend1070","split":"negative","seed":880070,"voice":"M2","text":"이번에는 팀마다 무게 중에서 십 미만인 기록만 다른 사람한테 보내 줘.","target":null}
+{"id":"extend0824","split":"negative","seed":879824,"voice":"M2","text":"내가 각 팀의 금액 최대값 말고 중간값 보여 줘.","target":null}
+{"id":"extend0828","split":"negative","seed":879828,"voice":"F1","text":"내가 무게를 기록해서 종목별로 평균 계산해 줄래.","target":null}
+{"id":"extend0244","split":"train","seed":879244,"voice":"M3","text":"팀마다 금액 기록해 둘게. 이십 초과 말고 십 초과만 합 볼 수 있으면 좋겠어.","target":["금액",true,"sum","gt",10]}
+{"id":"extend0096","split":"train","seed":879096,"voice":"M1","text":"팀끼리 따로 시간 합 얼마야. 이십을 넘어야 해?","target":["시간",true,"sum","gt",20]}
+{"id":"extend1015","split":"negative","seed":880015,"voice":"M3","text":"팀마다 점수 말고 금액도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0203","split":"train","seed":879203,"voice":"F1","text":"금액 기록해 둘게. 십 이상 아니지 이십 이상만 합한 결과 구할 수 있을까?","target":["금액",false,"sum","ge",20]}
+{"id":"extend0751","split":"train","seed":879751,"voice":"F1","text":"점수를 십 이상을 골라 더했을 때 얼마나 되는지 궁금해. 점수를 생길 때마다 저장할 수 있을까.","target":["점수",false,"sum","ge",10]}
+{"id":"extend0725","split":"train","seed":879725,"voice":"F2","text":"무게를 전부 합산할래. 무게를 몇 개든 등록할게.","target":["무게",false,"sum","none",0]}
+{"id":"extend0563","split":"train","seed":879563,"voice":"M3","text":"무게 중 십 이상인 것만 쓰면 최고치 알려 줘. 무게를 한 번에 하나씩 기록해 놓을래?","target":["무게",false,"high","ge",10]}
+{"id":"extend0027","split":"train","seed":879027,"voice":"F2","text":"금액을 처음부터 계속 등록할게. 모두 통틀어 십이거나 그 이상인 것만 더했을 때 얼마나 되는지 궁금해.","target":["금액",false,"sum","ge",10]}
+{"id":"extend0270","split":"train","seed":879270,"voice":"M3","text":"팀별로 점수 기록해 둘게. 십 초과 아니다 이십 초과만 산술 평균 좀 보여 줘.","target":["점수",true,"mean","gt",20]}
+{"id":"extend0530","split":"train","seed":879530,"voice":"M2","text":"시간을 전부 쓰면 총시간 알려 줘. 시간을 잊지 않게 적을 수 있게 해 줘.","target":["시간",false,"sum","none",0]}
+{"id":"extend1013","split":"negative","seed":880013,"voice":"M1","text":"내가 각 팀의 점수 두 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0374","split":"train","seed":879374,"voice":"M3","text":"점수를 기록할 거야. 이십 초과 말고 이상만 쓸게. 평균값만 뽑아 줘.","target":["점수",false,"mean","ge",20]}
+{"id":"extend0560","split":"train","seed":879560,"voice":"M2","text":"팀마다 점수를 전부 쓰면 몽땅 더한 결과 부탁해요. 점수를 생길 때마다 입력해서 확인하려고.","target":["점수",true,"sum","none",0]}
+{"id":"extend0793","split":"negative","seed":879793,"voice":"F2","text":"내가 팀마다 시간 두 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0676","split":"train","seed":879676,"voice":"M2","text":"시간을 십 미만은 건너뛰고 제일 큰 건 얼마야. 시간을 잊지 않게 저장할 수 있을까?","target":["시간",false,"high","ge",10]}
+{"id":"extend0864","split":"negative","seed":879864,"voice":"M2","text":"팀마다 점수 합계 말고 개수 보여 줘.","target":null}
+{"id":"extend0223","split":"train","seed":879223,"voice":"M2","text":"팀별로 점수 기록해 둘게. 최솟값 아니 잠깐 산술 평균 구할 수 있을까?","target":["점수",true,"mean","none",0]}
+{"id":"extend0103","split":"train","seed":879103,"voice":"M3","text":"팀마다 따로 금액 평균치 좀 보여 줘. 십 이상인 것들에 한해서?","target":["금액",true,"mean","ge",10]}
+{"id":"extend1069","split":"negative","seed":880069,"voice":"F3","text":"지금 팀별 무게 최대값가 스물 초과한 경우에만 읽어 줘.","target":null}
+{"id":"extend0412","split":"train","seed":879412,"voice":"F3","text":"시간이 여러 개 있어. 십은 넘겨야 하고 팀끼리 따로 평균값만 뽑아 줘?","target":["시간",true,"mean","gt",10]}
+{"id":"extend0257","split":"train","seed":879257,"voice":"F1","text":"팀끼리 따로 금액 기록해 둘게. 십 초과 말고 이십 초과만 산술 평균 궁금한데.","target":["금액",true,"mean","gt",20]}
+{"id":"extend0607","split":"train","seed":879607,"voice":"F3","text":"산술 평균 구할 수 있을까. 각 팀의 점수 얘기야. 적는 대로 바로 갱신해 줘?","target":["점수",true,"mean","none",0]}
+{"id":"extend1037","split":"negative","seed":880037,"voice":"M3","text":"한번 팀별 시간 누계를 구하고 가장 큰 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0952","split":"negative","seed":879952,"voice":"M1","text":"한번 팀마다 시간을 매번 오를 빼고 계산해서 합계를 알려 줘.","target":null}
+{"id":"extend0745","split":"train","seed":879745,"voice":"F1","text":"시간을 십하고 같거나 더 큰 것만 평균적으로 얼마나 되는지 보여 줘. 시간을 생길 때마다 입력해서 확인하려고.","target":["시간",false,"mean","ge",10]}
+{"id":"extend0278","split":"train","seed":879278,"voice":"M2","text":"다 같이 점수 기록해 둘게. 십 이상 아니 이십 이상만 평균 부탁해요.","target":["점수",false,"mean","ge",20]}
+{"id":"extend0186","split":"train","seed":879186,"voice":"F1","text":"모두 통틀어 금액 가장 비쌌던 금액 얼마야. 십부터 계산에 넣을 거야.","target":["금액",false,"high","ge",10]}
+{"id":"extend0754","split":"train","seed":879754,"voice":"F2","text":"점수를 십 이상을 골라 최고치가 궁금해. 점수를 한 번에 하나씩 추가할 수 있어야 돼?","target":["점수",false,"high","ge",10]}
+{"id":"extend0396","split":"train","seed":879396,"voice":"M1","text":"금액이 여러 개 있어. 이십보다 클 때만 전체 최고치가 궁금해?","target":["금액",false,"high","gt",20]}
+{"id":"extend0787","split":"negative","seed":879787,"voice":"M3","text":"한번 점수 누계 가장 최근 기록만 계산해 줘.","target":null}
+{"id":"extend0521","split":"train","seed":879521,"voice":"M1","text":"금액 중 이십 이상인 것만 쓰면 평균 궁금한데. 금액을 필요할 때마다 적을 수 있게 해 줘.","target":["금액",false,"mean","ge",20]}
+{"id":"extend0230","split":"train","seed":879230,"voice":"M2","text":"무게 기록해 둘게. 이십 이상 말고 말이야 열 이상만 합산 결과 얼마야?","target":["무게",false,"sum","ge",10]}
+{"id":"extend0542","split":"train","seed":879542,"voice":"M1","text":"팀마다 시간을 전부 쓰면 모두 더한 값 얼마야. 시간을 잊지 않게 입력해서 확인하려고?","target":["시간",true,"sum","none",0]}
+{"id":"extend0391","split":"train","seed":879391,"voice":"F1","text":"금액이 여러 개 있어. 열보다 작으면 빼고 각 팀별로 평균 좀 부탁할게.","target":["금액",true,"mean","ge",10]}
+{"id":"extend0534","split":"train","seed":879534,"voice":"M3","text":"무게를 전부 쓰면 평균 수치 구할 수 있을까. 무게를 처음부터 계속 입력해서 확인하려고?","target":["무게",false,"mean","none",0]}
+{"id":"extend0572","split":"train","seed":879572,"voice":"M2","text":"금액 중 십 초과인 것만 쓰면 제일 큰 거 부탁해요. 금액을 생길 때마다 추가할 수 있어야 돼.","target":["금액",false,"high","gt",10]}
+{"id":"extend0812","split":"negative","seed":879812,"voice":"F2","text":"지금 팀별로 금액을 매번 반올림해서 계산해서 가장 큰 걸 보여 줘.","target":null}
+{"id":"extend0140","split":"train","seed":879140,"voice":"M3","text":"각 팀의 시간 평균 볼 수 있으면 좋겠어. 이십이거나 그보다 긴 것만 쓸게.","target":["시간",true,"mean","ge",20]}
+{"id":"extend0021","split":"train","seed":879021,"voice":"M1","text":"시간을 처음부터 계속 적을 수 있게 해 줘. 팀마다 십도 포함해서 그 위로만 평균으로 치면 얼마야.","target":["시간",true,"mean","ge",10]}
+{"id":"extend0131","split":"train","seed":879131,"voice":"M3","text":"전체 금액 최댓값 부탁해요. 이십부터 계산에 넣을 거야?","target":["금액",false,"high","ge",20]}
+{"id":"extend0846","split":"negative","seed":879846,"voice":"M2","text":"무게를 계속 적고 사진도 찍고 수정해 줘.","target":null}
+{"id":"extend0113","split":"train","seed":879113,"voice":"F2","text":"팀 단위로 시간 평균값 알려 줘. 하나씩 적어 놓을 거야.","target":["시간",true,"mean","none",0]}
+{"id":"extend0161","split":"train","seed":879161,"voice":"M1","text":"팀별 금액 평균 수치 어떻게 되지. 이십을 초과한 값만 넣을게.","target":["금액",true,"mean","gt",20]}
+{"id":"extend0181","split":"train","seed":879181,"voice":"M3","text":"각 팀의 무게 합 알려 줘. 한 건도 빠뜨리지 말고.","target":["무게",true,"sum","none",0]}
+{"id":"extend0239","split":"train","seed":879239,"voice":"M2","text":"점수 기록해 둘게. 이십 이상 아니 잠깐 십 이상만 평균 부탁해요.","target":["점수",false,"mean","ge",10]}
+{"id":"extend0778","split":"negative","seed":879778,"voice":"F2","text":"지금 각 팀의 점수를 십이부터 다 더해 줘.","target":null}
+{"id":"extend0046","split":"train","seed":879046,"voice":"M3","text":"점수를 처음부터 계속 기록해 놓을래. 모두 통틀어 이십 이상을 골라 합계를 알고 싶어.","target":["점수",false,"sum","ge",20]}
+{"id":"extend0806","split":"negative","seed":879806,"voice":"M1","text":"한번 시간을 계속 적고 설명도 넣고 표시해 둬.","target":null}
+{"id":"extend0974","split":"negative","seed":879974,"voice":"M1","text":"이번에는 금액을 적을 때마다 최근 열 건만 모아서 평균을 내 줘.","target":null}
+{"id":"extend1045","split":"negative","seed":880045,"voice":"M3","text":"지금 시간을 십 넘은 기록만 모을래. 그 개수를 알고 싶어.","target":null}
+{"id":"extend0066","split":"train","seed":879066,"voice":"F1","text":"시간을 바로바로 기록해 놓을래. 팀끼리 따로 스물보다 크거나 같을 때만 다 합쳐 봐.","target":["시간",true,"sum","ge",20]}
+{"id":"extend0596","split":"train","seed":879596,"voice":"F2","text":"산술 평균 구할 수 있을까. 각 팀별로 점수 얘기야. 십 이상인 것들에 한해서.","target":["점수",true,"mean","ge",10]}
+{"id":"extend0993","split":"negative","seed":879993,"voice":"M1","text":"저기 각 팀의 무게 세 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0505","split":"train","seed":879505,"voice":"F3","text":"시간 중 열 이상인 것만 쓰면 합한 결과 궁금한데. 시간을 생길 때마다 저장할 수 있을까.","target":["시간",false,"sum","ge",10]}
+{"id":"extend0597","split":"train","seed":879597,"voice":"M2","text":"산술 평균 부탁해요. 팀별 시간 얘기야. 열보다 적은 건 넣지 마?","target":["시간",true,"mean","ge",10]}
+{"id":"extend0110","split":"train","seed":879110,"voice":"M1","text":"무게 최대치 바로 보고 싶어. 십은 넣지 말고 그보다 큰 것만?","target":["무게",false,"high","gt",10]}
+{"id":"extend0935","split":"negative","seed":879935,"voice":"M1","text":"저기 점수 말고 시간도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0379","split":"train","seed":879379,"voice":"M2","text":"무게를 기록할 거야. 이십 이상 말고 초과만 쓸게. 모조리 합치면 얼마야?","target":["무게",false,"sum","gt",20]}
+{"id":"extend0261","split":"train","seed":879261,"voice":"M2","text":"팀별 금액 기록해 둘게. 개수 말고 말이야 최대치 볼 수 있으면 좋겠어.","target":["금액",true,"high","none",0]}
+{"id":"extend0876","split":"negative","seed":879876,"voice":"F2","text":"이번에는 팀별로 시간 중에 십하고 같은 것만 골라서 가장 큰 걸 보여 줘.","target":null}
+{"id":"extend0296","split":"train","seed":879296,"voice":"F1","text":"팀을 나눠서 시간을 기록할 거야. 이십 이상 말고 초과만 쓸게. 평균이 어떻게 되는지 볼래.","target":["시간",true,"mean","gt",20]}
+{"id":"extend0970","split":"negative","seed":879970,"voice":"M2","text":"앞으로 팀마다 금액 중에서 스물 이하인 기록만 삭제해 줘.","target":null}
+{"id":"extend0029","split":"train","seed":879029,"voice":"F3","text":"무게를 몇 개든 저장할 수 있을까. 다 같이 십보다 무거운 것들만 골라 모조리 합치면 얼마야.","target":["무게",false,"sum","gt",10]}
+{"id":"extend1031","split":"negative","seed":880031,"voice":"F1","text":"여태 시간 합계도 보고 편차도 보고 싶어.","target":null}
+{"id":"extend0654","split":"train","seed":879654,"voice":"F2","text":"평균 알려 줘. 한 팀씩 점수 얘기야. 이십 이하인 건 넣으면 안 돼?","target":["점수",true,"mean","gt",20]}
+{"id":"extend0097","split":"train","seed":879097,"voice":"M1","text":"전체 시간 제일 오래 걸렸던 것 어떻게 되지. 이십보다 긴 기록에 한해서?","target":["시간",false,"high","gt",20]}
+{"id":"extend0627","split":"train","seed":879627,"voice":"M2","text":"가장 큰 기록 좀 보여 줘. 전체 시간 얘기야. 스물이거나 그보다 긴 것만 쓸게.","target":["시간",false,"high","ge",20]}
+{"id":"extend0050","split":"train","seed":879050,"voice":"M2","text":"시간을 한 번에 하나씩 추가할 수 있어야 돼. 남김없이 더했을 때 얼마나 되는지 궁금해?","target":["시간",false,"sum","none",0]}
+{"id":"extend0903","split":"negative","seed":879903,"voice":"F1","text":"내가 금액을 평균 낸 다음에 이십 넘는지 알고 싶어.","target":null}
+{"id":"extend1029","split":"negative","seed":880029,"voice":"M2","text":"여태 팀별 시간 최대값가 스물 이하인 경우에만 엑셀에 저장해 줘.","target":null}
+{"id":"extend0002","split":"train","seed":879002,"voice":"F3","text":"무게를 처음부터 계속 입력해서 확인하려고. 팀마다 빠짐없이 평균이 어떻게 되는지 볼래.","target":["무게",true,"mean","none",0]}
+{"id":"extend0092","split":"train","seed":879092,"voice":"F1","text":"금액을 바로바로 적어 둘 거야. 딱 십인 건 제외하고 그 위만 딱 제일 큰 값 하나만 골라 줘.","target":["금액",false,"high","gt",10]}
+{"id":"extend0566","split":"train","seed":879566,"voice":"F1","text":"점수 중 스물 이상인 것만 쓰면 산술 평균 바로 보고 싶어. 점수를 한 번에 하나씩 등록할게?","target":["점수",false,"mean","ge",20]}
+{"id":"extend0550","split":"train","seed":879550,"voice":"M2","text":"무게를 전부 쓰면 제일 무거운 것 알려 줘. 무게를 잊지 않게 기록해 놓을래.","target":["무게",false,"high","none",0]}
+{"id":"extend0595","split":"train","seed":879595,"voice":"F1","text":"평균값 바로 보고 싶어. 각 팀별로 점수 얘기야. 열을 초과한 값만 넣을게.","target":["점수",true,"mean","gt",10]}
+{"id":"extend0875","split":"negative","seed":879875,"voice":"F2","text":"저기 시간 말고 점수도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0221","split":"train","seed":879221,"voice":"M3","text":"무게 기록해 둘게. 이십 초과 아니다 열 초과만 합한 결과 알려 줘.","target":["무게",false,"sum","gt",10]}
+{"id":"extend0306","split":"train","seed":879306,"voice":"F3","text":"금액을 기록할 거야. 십 이상 말고 초과만 쓸게. 전부 더해서 보여 줘?","target":["금액",false,"sum","gt",10]}
+{"id":"extend0052","split":"train","seed":879052,"voice":"F1","text":"금액을 몇 개든 등록할게. 팀마다 십보다 많은 것들만 골라 전부 합산할래.","target":["금액",true,"sum","gt",10]}
+{"id":"extend0694","split":"train","seed":879694,"voice":"M3","text":"시간을 최댓값을 찾아 줘. 시간을 필요할 때마다 적을 수 있게 해 줘?","target":["시간",false,"high","none",0]}
+{"id":"extend0881","split":"negative","seed":879881,"voice":"M3","text":"내가 팀마다 시간을 모아 뒀다가 이번 달 평균 삭제해 줘.","target":null}
+{"id":"extend0232","split":"train","seed":879232,"voice":"F3","text":"전체 시간 기록해 둘게. 이십 초과 아니 십 초과만 합산 결과 부탁해요.","target":["시간",false,"sum","gt",10]}
+{"id":"extend0981","split":"negative","seed":879981,"voice":"M1","text":"앞으로 팀마다 금액을 모아 뒀다가 하루 누계 오름차순으로 보여 줘.","target":null}
+{"id":"extend0799","split":"negative","seed":879799,"voice":"M3","text":"한번 각 팀의 시간 최대값 알려 주고 나서 표시해 둬.","target":null}
+{"id":"extend0456","split":"train","seed":879456,"voice":"M2","text":"금액이 여러 개 있어. 십하고 같거나 더 큰 것만 팀마다 따로 전부 더해서 보여 줘.","target":["금액",true,"sum","ge",10]}
+{"id":"extend0743","split":"train","seed":879743,"voice":"M1","text":"팀을 나눠서 금액을 이십보다 작으면 빼고 평균이 어떻게 되는지 볼래. 금액을 처음부터 계속 추가할 수 있어야 돼?","target":["금액",true,"mean","ge",20]}
+{"id":"extend0323","split":"train","seed":879323,"voice":"F1","text":"금액을 기록할 거야. 스물 초과 말고 이상만 쓸게. 최대가 어느 정도였는지 알려 줘.","target":["금액",false,"high","ge",20]}
+{"id":"extend0352","split":"train","seed":879352,"voice":"F3","text":"팀 단위로 무게를 기록할 거야. 십 초과 말고 이상만 쓸게. 평균 좀 부탁할게?","target":["무게",true,"mean","ge",10]}
+{"id":"extend0009","split":"train","seed":879009,"voice":"F2","text":"시간을 처음부터 계속 적어 둘 거야. 모두 통틀어 스물 미만은 건너뛰고 평균이 어떻게 되는지 볼래.","target":["시간",false,"mean","ge",20]}
+{"id":"extend0564","split":"train","seed":879564,"voice":"F3","text":"금액을 전부 쓰면 총합 부탁해요. 금액을 한 번에 하나씩 기록해 놓을래.","target":["금액",false,"sum","none",0]}
+{"id":"extend0736","split":"train","seed":879736,"voice":"F2","text":"팀을 나눠서 무게를 십부터 다 모아 평균이 얼마였는지 궁금해. 무게를 몇 개든 입력해서 확인하려고.","target":["무게",true,"mean","ge",10]}
+{"id":"extend0570","split":"train","seed":879570,"voice":"M2","text":"금액 중 십 이상인 것만 쓰면 가장 큰 값 궁금한데. 금액을 필요할 때마다 적을 수 있게 해 줘?","target":["금액",false,"high","ge",10]}
+{"id":"extend0282","split":"train","seed":879282,"voice":"F3","text":"모두 통틀어 금액 기록해 둘게. 이십 이상 아니 열 이상만 가장 높은 것 얼마야.","target":["금액",false,"high","ge",10]}
+{"id":"extend1007","split":"negative","seed":880007,"voice":"F2","text":"앞으로 무게 평균 최근 일주일 것만 계산해 줘.","target":null}
+{"id":"extend0062","split":"train","seed":879062,"voice":"F2","text":"시간을 처음부터 계속 적을 수 있게 해 줘. 팀별 남김없이 각각 더해 볼래?","target":["시간",true,"sum","none",0]}
+{"id":"extend0061","split":"train","seed":879061,"voice":"M2","text":"무게를 몇 개든 적어 둘 거야. 각 팀별로 딱 십인 건 제외하고 그 위만 총 얼마였는지 알고 싶어.","target":["무게",true,"sum","gt",10]}
+{"id":"extend0408","split":"train","seed":879408,"voice":"M1","text":"금액이 여러 개 있어. 십 넘는 경우에만 같은 팀끼리 평균이 얼마였는지 궁금해?","target":["금액",true,"mean","gt",10]}
+{"id":"extend0533","split":"train","seed":879533,"voice":"F2","text":"무게를 전부 쓰면 합계 좀 보여 줘. 무게를 바로바로 저장할 수 있을까?","target":["무게",false,"sum","none",0]}
+{"id":"extend0807","split":"negative","seed":879807,"voice":"M3","text":"내가 팀마다 시간 평균 중복을 빼고 계산해 줘.","target":null}
+{"id":"extend0821","split":"negative","seed":879821,"voice":"M1","text":"한번 팀마다 금액을 모아 뒀다가 주간 평균 다른 사람한테 보내 줘.","target":null}
+{"id":"extend0268","split":"train","seed":879268,"voice":"F3","text":"모두 통틀어 시간 기록해 둘게. 십 이상 아니지 이십 이상만 몽땅 더한 결과 알려 줘.","target":["시간",false,"sum","ge",20]}
+{"id":"extend0683","split":"train","seed":879683,"voice":"M3","text":"금액을 이십이거나 그 이상인 것만 모조리 합치면 얼마야. 금액을 바로바로 추가할 수 있어야 돼?","target":["금액",false,"sum","ge",20]}
+{"id":"extend0763","split":"train","seed":879763,"voice":"M1","text":"무게를 이십은 넘겨야 하고 전부 합산할래. 무게를 한 번에 하나씩 추가할 수 있어야 돼?","target":["무게",false,"sum","gt",20]}
+{"id":"extend1085","split":"negative","seed":880085,"voice":"M1","text":"앞으로 팀별로 무게를 이십 넘은 기록만 모을래. 그때마다 진동을 울려 줘.","target":null}
+{"id":"extend0142","split":"train","seed":879142,"voice":"M2","text":"전체 점수 모두 더한 값 어떻게 되지. 이십 이상인 것들에 한해서.","target":["점수",false,"sum","ge",20]}
+{"id":"extend0755","split":"train","seed":879755,"voice":"M3","text":"무게를 십부터 넣어서 제일 무거운 것만 보고 싶어. 무게를 몇 개든 등록할게.","target":["무게",false,"high","ge",10]}
+{"id":"extend1064","split":"negative","seed":880064,"voice":"F1","text":"내가 금액 합계 말고 개수 보여 줘.","target":null}
+{"id":"extend0856","split":"negative","seed":879856,"voice":"M1","text":"앞으로 팀마다 점수 중에 스물하고 같은 것만 골라서 가장 큰 걸 보여 줘.","target":null}
+{"id":"extend0424","split":"train","seed":879424,"voice":"M2","text":"시간이 여러 개 있어. 십보다 클 때만 전부 더해서 보여 줘?","target":["시간",false,"sum","gt",10]}
+{"id":"extend1033","split":"negative","seed":880033,"voice":"M3","text":"한번 시간 세 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend1035","split":"negative","seed":880035,"voice":"F3","text":"내가 시간 말고 무게도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0443","split":"train","seed":879443,"voice":"M2","text":"금액이 여러 개 있어. 몽땅 다 같이 평균 좀 부탁할게.","target":["금액",false,"mean","none",0]}
+{"id":"extend0148","split":"train","seed":879148,"voice":"M2","text":"팀마다 금액 합한 결과 구할 수 있을까. 십 이하인 건 넣으면 안 돼?","target":["금액",true,"sum","gt",10]}
+{"id":"extend0401","split":"train","seed":879401,"voice":"F3","text":"시간이 여러 개 있어. 전부 팀끼리 따로 평균값만 뽑아 줘.","target":["시간",true,"mean","none",0]}
+{"id":"extend0587","split":"train","seed":879587,"voice":"M2","text":"합계 부탁해요. 금액 얘기야. 이십부터 계산에 넣을 거야.","target":["금액",false,"sum","ge",20]}
+{"id":"extend0136","split":"train","seed":879136,"voice":"F2","text":"시간 총합 바로 보고 싶어. 십보다 클 때만 셀게?","target":["시간",false,"sum","gt",10]}
+{"id":"extend0358","split":"train","seed":879358,"voice":"M1","text":"무게를 기록할 거야. 무게를 잊지 않게 적을 수 있게 해 줘. 딱 제일 큰 값 하나만 골라 줘?","target":["무게",false,"high","none",0]}
+{"id":"extend0649","split":"train","seed":879649,"voice":"F1","text":"평균 부탁해요. 시간 얘기야. 십부터 계산에 넣을 거야?","target":["시간",false,"mean","ge",10]}
+{"id":"extend0105","split":"train","seed":879105,"voice":"F1","text":"다 같이 시간 평균 바로 보고 싶어. 이십보다 작은 건 제외해 줘?","target":["시간",false,"mean","ge",20]}
+{"id":"extend0900","split":"negative","seed":879900,"voice":"M3","text":"저기 금액을 한 번씩 입력하면서 순위만 알고 싶어.","target":null}
+{"id":"extend0716","split":"train","seed":879716,"voice":"M2","text":"팀 단위로 시간을 이십 미만은 제외해 평균적으로 얼마나 되는지 보여 줘. 시간을 필요할 때마다 추가할 수 있어야 돼?","target":["시간",true,"mean","ge",20]}
+{"id":"extend0613","split":"train","seed":879613,"voice":"F2","text":"총점수 부탁해요. 팀끼리 따로 점수 얘기야. 이십은 넣지 말고 그보다 큰 것만?","target":["점수",true,"sum","gt",20]}
+{"id":"extend0891","split":"negative","seed":879891,"voice":"F2","text":"앞으로 각 팀의 금액 평균도 보고 편차도 보고 싶어.","target":null}
+{"id":"extend0280","split":"train","seed":879280,"voice":"F2","text":"각 팀의 무게 기록해 둘게. 중간값 말고 가장 큰 값 볼 수 있으면 좋겠어.","target":["무게",true,"high","none",0]}
+{"id":"extend0872","split":"negative","seed":879872,"voice":"M3","text":"각 팀의 시간을 매번 반올림해서 계산해서 가장 큰 걸 보여 줘.","target":null}
+{"id":"extend0822","split":"negative","seed":879822,"voice":"M2","text":"여태 각 팀의 금액 합계가 얼마인지 보고 싶어. 이십보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0051","split":"train","seed":879051,"voice":"F1","text":"시간을 바로바로 적을 수 있게 해 줘. 다 같이 이십부터 다 모아 가장 긴 것만 보고 싶어.","target":["시간",false,"high","ge",20]}
+{"id":"extend1058","split":"negative","seed":880058,"voice":"M3","text":"한번 팀별로 금액을 십이부터 평균을 내 줘.","target":null}
+{"id":"extend1079","split":"negative","seed":880079,"voice":"M1","text":"저기 무게 누계 알려 주고 나서 비교해 줘.","target":null}
+{"id":"extend0324","split":"train","seed":879324,"voice":"F1","text":"팀별로 점수를 기록할 거야. 점수를 처음부터 계속 적어 둘 거야. 가장 큰 결과를 알고 싶어.","target":["점수",true,"high","none",0]}
+{"id":"extend0431","split":"train","seed":879431,"voice":"F3","text":"점수가 여러 개 있어. 십하고 같거나 더 큰 것만 다 같이 평균이 얼마였는지 궁금해?","target":["점수",false,"mean","ge",10]}
+{"id":"extend0329","split":"train","seed":879329,"voice":"M2","text":"금액을 기록할 거야. 이십 초과 말고 이상만 쓸게. 평균값만 뽑아 줘?","target":["금액",false,"mean","ge",20]}
+{"id":"extend0277","split":"train","seed":879277,"voice":"M3","text":"팀마다 무게 기록해 둘게. 개수 말고 총무게 볼 수 있으면 좋겠어?","target":["무게",true,"sum","none",0]}
+{"id":"extend0989","split":"negative","seed":879989,"voice":"M2","text":"팀별 무게 합계가 십 이상인 경우에만 표시해 둬.","target":null}
+{"id":"extend0656","split":"train","seed":879656,"voice":"M1","text":"합한 결과 어떻게 되지. 각 팀의 점수 얘기야. 기록 추가도 가능하게.","target":["점수",true,"sum","none",0]}
+{"id":"extend0164","split":"train","seed":879164,"voice":"M2","text":"전체 점수 가장 큰 기록 어떻게 되지. 이십보다 클 때만 셀게?","target":["점수",false,"high","gt",20]}
+{"id":"extend0934","split":"negative","seed":879934,"voice":"F3","text":"저기 점수를 적을 때마다 최근 열 건만 모아서 가장 큰 걸 보여 줘.","target":null}
+{"id":"extend0844","split":"negative","seed":879844,"voice":"M3","text":"지금 팀별로 무게 누계 말고 개수 보여 줘.","target":null}
+{"id":"extend0811","split":"negative","seed":879811,"voice":"M1","text":"여태 금액 합계도 보고 중간값도 보고 싶어.","target":null}
+{"id":"extend0998","split":"negative","seed":879998,"voice":"M3","text":"여태 무게를 이십오부터 평균을 내 줘.","target":null}
+{"id":"extend0025","split":"train","seed":879025,"voice":"F3","text":"시간을 생길 때마다 등록할게. 전체 열보다 작으면 빼고 전부 합산할래.","target":["시간",false,"sum","ge",10]}
+{"id":"extend0850","split":"negative","seed":879850,"voice":"F3","text":"여태 각 팀의 점수 중에서 십넘는 기록만 오름차순으로 보여 줘.","target":null}
+{"id":"extend0056","split":"train","seed":879056,"voice":"F1","text":"무게를 생길 때마다 입력해서 확인하려고. 같은 팀끼리 스물부터 다 모아 총 얼마였는지 알고 싶어.","target":["무게",true,"sum","ge",20]}
+{"id":"extend0284","split":"train","seed":879284,"voice":"M2","text":"금액 기록해 둘게. 이십 초과 말고 말이야 열 초과만 최고 구할 수 있을까?","target":["금액",false,"high","gt",10]}
+{"id":"extend0624","split":"train","seed":879624,"voice":"M3","text":"평균 수치 부탁해요. 시간 얘기야. 그냥 전부 쓰자?","target":["시간",false,"mean","none",0]}
+{"id":"extend0197","split":"train","seed":879197,"voice":"F1","text":"팀마다 점수 기록해 둘게. 이십 이상 아니 십 이상만 합한 결과 구할 수 있을까.","target":["점수",true,"sum","ge",10]}
+{"id":"extend1049","split":"negative","seed":880049,"voice":"M1","text":"앞으로 팀별 금액 합계가 스물 이상인 경우에만 표시해 둬.","target":null}
+{"id":"extend0465","split":"train","seed":879465,"voice":"M1","text":"시간이 여러 개 있어. 십 초과에 한해서 팀끼리 따로 다 합해 보면 얼마쯤 돼?","target":["시간",true,"sum","gt",10]}
+{"id":"extend0265","split":"train","seed":879265,"voice":"F3","text":"시간 기록해 둘게. 이십 이상 아니지 십 이상만 평균치 좀 보여 줘.","target":["시간",false,"mean","ge",10]}
+{"id":"extend1081","split":"negative","seed":880081,"voice":"M2","text":"지금 각 팀의 무게를 모아 뒀다가 이번 달 합계 삭제해 줘.","target":null}
+{"id":"extend1067","split":"negative","seed":880067,"voice":"F2","text":"여태 금액 최댓값 최근 일주일 것만 계산해 줘.","target":null}
+{"id":"extend0460","split":"train","seed":879460,"voice":"F2","text":"시간이 여러 개 있어. 이십보다 낮으면 제외하고 더했을 때 얼마나 되는지 궁금해.","target":["시간",false,"sum","ge",20]}
+{"id":"extend0380","split":"train","seed":879380,"voice":"M2","text":"금액을 기록할 거야. 열 이상 말고 초과만 쓸게. 최고치가 궁금해.","target":["금액",false,"high","gt",10]}
+{"id":"extend0889","split":"negative","seed":879889,"voice":"F2","text":"팀별 금액 최대값가 열넘는 경우에만 읽어 줘.","target":null}
+{"id":"extend0426","split":"train","seed":879426,"voice":"M2","text":"무게가 여러 개 있어. 십은 넘겨야 하고 팀끼리 따로 평균으로 치면 얼마야?","target":["무게",true,"mean","gt",10]}
+{"id":"extend0661","split":"train","seed":879661,"voice":"F1","text":"몽땅 더한 결과 어떻게 되지. 한 팀씩 무게 얘기야. 한 건도 빠뜨리지 말고?","target":["무게",true,"sum","none",0]}
+{"id":"extend0841","split":"negative","seed":879841,"voice":"M2","text":"앞으로 팀마다 무게를 모아 뒀다가 이번 달 최대값 수정해 줘.","target":null}
+{"id":"extend0888","split":"negative","seed":879888,"voice":"F3","text":"한번 금액을 기록해서 동아리별로 최댓값 계산해 줄래.","target":null}
+{"id":"extend0302","split":"train","seed":879302,"voice":"F2","text":"무게를 기록할 거야. 열 이상 말고 초과만 쓸게. 최고치가 궁금해?","target":["무게",false,"high","gt",10]}
+{"id":"extend0088","split":"train","seed":879088,"voice":"F3","text":"무게를 잊지 않게 적을 수 있게 해 줘. 팀마다 따로 전부 최대가 어느 정도였는지 알려 줘?","target":["무게",true,"high","none",0]}
+{"id":"extend1040","split":"negative","seed":880040,"voice":"M2","text":"여태 팀마다 시간을 한 번씩 입력하면서 순위만 알고 싶어.","target":null}
+{"id":"extend0508","split":"train","seed":879508,"voice":"F2","text":"팀을 나눠서 시간 중 십 초과인 것만 쓰면 평균 수치 부탁해요. 시간을 잊지 않게 기록해 놓을래?","target":["시간",true,"mean","gt",10]}
+{"id":"extend0290","split":"train","seed":879290,"voice":"M1","text":"팀 단위로 무게를 기록할 거야. 무게를 한 번에 하나씩 저장할 수 있을까. 평균값만 뽑아 줘.","target":["무게",true,"mean","none",0]}
+{"id":"extend0758","split":"train","seed":879758,"voice":"F3","text":"점수를 이십 이상을 골라 평균이 얼마였는지 궁금해. 점수를 몇 개든 등록할게?","target":["점수",false,"mean","ge",20]}
+{"id":"extend0766","split":"train","seed":879766,"voice":"F2","text":"시간을 십을 넘어야 하고 최대가 어느 정도였는지 알려 줘. 시간을 처음부터 계속 추가할 수 있어야 돼?","target":["시간",false,"high","gt",10]}
+{"id":"extend0287","split":"train","seed":879287,"voice":"M1","text":"점수 기록해 둘게. 개수 아니지 모두 더한 값 볼 수 있으면 좋겠어?","target":["점수",false,"sum","none",0]}
+{"id":"extend0453","split":"train","seed":879453,"voice":"M2","text":"금액이 여러 개 있어. 각 팀별로 가장 큰 결과를 알고 싶어.","target":["금액",true,"high","none",0]}
+{"id":"extend0362","split":"train","seed":879362,"voice":"F2","text":"무게를 기록할 거야. 이십 이상 말고 초과만 쓸게. 딱 제일 큰 값 하나만 골라 줘?","target":["무게",false,"high","gt",20]}
+{"id":"extend0283","split":"train","seed":879283,"voice":"F1","text":"무게 기록해 둘게. 십 초과 아니지 이십 초과만 모두 더한 값 알려 줘.","target":["무게",false,"sum","gt",20]}
+{"id":"extend0518","split":"train","seed":879518,"voice":"M1","text":"무게 중 열 이상인 것만 쓰면 합계 바로 보고 싶어. 무게를 처음부터 계속 저장할 수 있을까.","target":["무게",false,"sum","ge",10]}
+{"id":"extend0735","split":"train","seed":879735,"voice":"F3","text":"팀별로 무게를 스물보다 무거운 것들만 골라 평균이 얼마였는지 궁금해. 무게를 처음부터 계속 입력해서 확인하려고?","target":["무게",true,"mean","gt",20]}
+{"id":"extend0693","split":"train","seed":879693,"voice":"F2","text":"팀을 나눠서 시간을 십부터 넣어서 평균이 어떻게 되는지 볼래. 시간을 잊지 않게 저장할 수 있을까.","target":["시간",true,"mean","ge",10]}
+{"id":"extend0559","split":"train","seed":879559,"voice":"F3","text":"점수 중 십 이상인 것만 쓰면 합한 결과 구할 수 있을까. 점수를 몇 개든 추가할 수 있어야 돼?","target":["점수",false,"sum","ge",10]}
+{"id":"extend0134","split":"train","seed":879134,"voice":"F1","text":"다 같이 무게 합계 부탁해요. 십부터 계산에 넣을 거야.","target":["무게",false,"sum","ge",10]}
+{"id":"extend0662","split":"train","seed":879662,"voice":"M3","text":"평균 볼 수 있으면 좋겠어. 점수 얘기야. 이십 이상인 것들에 한해서.","target":["점수",false,"mean","ge",20]}
+{"id":"extend0871","split":"negative","seed":879871,"voice":"M1","text":"여태 시간 평균도 보고 중간값도 보고 싶어.","target":null}
+{"id":"extend0723","split":"train","seed":879723,"voice":"M3","text":"시간을 이십보다 작으면 빼고 최고 얼마였지. 시간을 한 번에 하나씩 입력해서 확인하려고.","target":["시간",false,"high","ge",20]}
+{"id":"extend0930","split":"negative","seed":879930,"voice":"F1","text":"이번에는 팀마다 점수 중에서 열보다 큰 기록만 삭제해 줘.","target":null}
+{"id":"extend0176","split":"train","seed":879176,"voice":"F3","text":"한 팀씩 점수 총합 부탁해요. 적는 대로 바로 갱신해 줘.","target":["점수",true,"sum","none",0]}
+{"id":"extend0707","split":"train","seed":879707,"voice":"F3","text":"금액을 이십부터 다 모아 최고치가 궁금해. 금액을 한 번에 하나씩 적을 수 있게 해 줘?","target":["금액",false,"high","ge",20]}
+{"id":"extend0540","split":"train","seed":879540,"voice":"M2","text":"팀을 나눠서 무게 중 십 이상인 것만 쓰면 합산 결과 어떻게 되지. 무게를 생길 때마다 적을 수 있게 해 줘.","target":["무게",true,"sum","ge",10]}
+{"id":"extend0873","split":"negative","seed":879873,"voice":"M2","text":"팀별로 시간 두 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0782","split":"negative","seed":879782,"voice":"M1","text":"내가 각 팀의 점수 최댓값가 얼마인지 보고 싶어. 스물보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0764","split":"train","seed":879764,"voice":"M2","text":"금액을 십 초과인 값들로만 딱 제일 큰 값 하나만 골라 줘. 금액을 처음부터 계속 등록할게?","target":["금액",false,"high","gt",10]}
+{"id":"extend0351","split":"train","seed":879351,"voice":"M3","text":"팀마다 무게를 기록할 거야. 이십 이상 말고 초과만 쓸게. 평균이 어떻게 되는지 볼래.","target":["무게",true,"mean","gt",20]}
+{"id":"extend0361","split":"train","seed":879361,"voice":"M1","text":"시간을 기록할 거야. 열 초과 말고 이상만 쓸게. 평균으로 치면 얼마야?","target":["시간",false,"mean","ge",10]}
+{"id":"extend1024","split":"negative","seed":880024,"voice":"M2","text":"저기 점수 최댓값 말고 중간값 보여 줘.","target":null}
+{"id":"extend0437","split":"train","seed":879437,"voice":"M3","text":"무게가 여러 개 있어. 여태 기록한 걸 다 각각 더해 볼래.","target":["무게",false,"sum","none",0]}
+{"id":"extend0780","split":"negative","seed":879780,"voice":"F2","text":"저기 팀마다 점수를 한 번씩 입력하면서 변화량만 알고 싶어.","target":null}
+{"id":"extend1073","split":"negative","seed":880073,"voice":"M2","text":"앞으로 무게 네 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0732","split":"train","seed":879732,"voice":"F2","text":"팀 단위로 무게를 십 이상을 골라 전부 합산할래. 무게를 잊지 않게 적을 수 있게 해 줘?","target":["무게",true,"sum","ge",10]}
+{"id":"extend0855","split":"negative","seed":879855,"voice":"M3","text":"지금 점수 말고 무게도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0882","split":"negative","seed":879882,"voice":"M3","text":"앞으로 팀마다 시간 최댓값가 얼마인지 보고 싶어. 십보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0291","split":"train","seed":879291,"voice":"F2","text":"금액을 기록할 거야. 십 초과 말고 이상만 쓸게. 평균이 어떻게 되는지 볼래.","target":["금액",false,"mean","ge",10]}
+{"id":"extend0960","split":"negative","seed":879960,"voice":"M2","text":"한번 팀별로 시간을 한 번씩 입력하면서 분포만 알고 싶어.","target":null}
+{"id":"extend0567","split":"train","seed":879567,"voice":"M3","text":"무게 중 스물 이상인 것만 쓰면 평균 수치 궁금한데. 무게를 한 번에 하나씩 저장할 수 있을까?","target":["무게",false,"mean","ge",20]}
+{"id":"extend1077","split":"negative","seed":880077,"voice":"M2","text":"지금 팀별 무게 합계를 구하고 가장 높은 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0015","split":"train","seed":879015,"voice":"M1","text":"무게를 처음부터 계속 적어 둘 거야. 팀마다 스물보다 클 때만 다 합해 보면 얼마쯤 돼?","target":["무게",true,"sum","gt",20]}
+{"id":"extend0851","split":"negative","seed":879851,"voice":"M1","text":"이번에는 점수 최댓값도 보고 최솟값도 보고 싶어.","target":null}
+{"id":"extend1053","split":"negative","seed":880053,"voice":"M3","text":"여태 팀별로 금액 세 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0020","split":"train","seed":879020,"voice":"F3","text":"점수를 처음부터 계속 등록할게. 각 팀별로 십 이상을 골라 평균적으로 얼마나 되는지 보여 줘?","target":["점수",true,"mean","ge",10]}
+{"id":"extend0168","split":"train","seed":879168,"voice":"F1","text":"팀끼리 따로 금액 총합 얼마야. 십보다 작은 건 제외해 줘?","target":["금액",true,"sum","ge",10]}
+{"id":"extend0657","split":"train","seed":879657,"voice":"F1","text":"총합 부탁해요. 팀 단위로 시간 얘기야. 십을 넘어야 해.","target":["시간",true,"sum","gt",10]}
+{"id":"extend0111","split":"train","seed":879111,"voice":"M2","text":"팀별로 무게 합산 결과 어떻게 되지. 이십 이하인 건 넣으면 안 돼.","target":["무게",true,"sum","gt",20]}
+{"id":"extend0218","split":"train","seed":879218,"voice":"F3","text":"팀마다 따로 금액 기록해 둘게. 최솟값 아니 잠깐 모두 더한 값 어떻게 되지?","target":["금액",true,"sum","none",0]}
+{"id":"extend1020","split":"negative","seed":880020,"voice":"M3","text":"이번에는 팀별로 점수를 한 번씩 입력하면서 변화량만 알고 싶어.","target":null}
+{"id":"extend0163","split":"train","seed":879163,"voice":"F1","text":"무게 평균값 바로 보고 싶어. 적어도 십은 돼야 해.","target":["무게",false,"mean","ge",10]}
+{"id":"extend0293","split":"train","seed":879293,"voice":"F1","text":"각 팀 안에서 점수를 기록할 거야. 십 초과 말고 이상만 쓸게. 더했을 때 얼마나 되는지 궁금해?","target":["점수",true,"sum","ge",10]}
+{"id":"extend0336","split":"train","seed":879336,"voice":"F2","text":"시간을 기록할 거야. 시간을 한 번에 하나씩 입력해서 확인하려고. 평균이 어떻게 되는지 볼래?","target":["시간",false,"mean","none",0]}
+{"id":"extend0471","split":"train","seed":879471,"voice":"F2","text":"무게가 여러 개 있어. 이십보다 작으면 빼고 평균으로 치면 얼마야.","target":["무게",false,"mean","ge",20]}
+{"id":"extend0445","split":"train","seed":879445,"voice":"F1","text":"무게가 여러 개 있어. 십보다 클 때만 팀마다 따로 총 얼마였는지 알고 싶어?","target":["무게",true,"sum","gt",10]}
+{"id":"extend0360","split":"train","seed":879360,"voice":"M1","text":"각 팀 안에서 금액을 기록할 거야. 십 초과 말고 이상만 쓸게. 합계를 알고 싶어.","target":["금액",true,"sum","ge",10]}
+{"id":"extend0701","split":"train","seed":879701,"voice":"M1","text":"무게를 십 이하를 빼고 전부 합산할래. 무게를 잊지 않게 적어 둘 거야.","target":["무게",false,"sum","gt",10]}
+{"id":"extend1066","split":"negative","seed":880066,"voice":"M3","text":"이번에는 금액을 계속 적고 팀 이름도 받아서 엑셀에 저장해 줘.","target":null}
+{"id":"extend0575","split":"train","seed":879575,"voice":"F1","text":"점수를 전부 쓰면 몽땅 더한 결과 바로 보고 싶어. 점수를 몇 개든 추가할 수 있어야 돼.","target":["점수",false,"sum","none",0]}
+{"id":"extend0863","split":"negative","seed":879863,"voice":"F2","text":"저기 각 팀의 점수를 평균 낸 다음에 이십 넘는지 알고 싶어.","target":null}
+{"id":"extend0557","split":"train","seed":879557,"voice":"M2","text":"점수 중 십 초과인 것만 쓰면 합계 부탁해요. 점수를 한 번에 하나씩 적을 수 있게 해 줘?","target":["점수",false,"sum","gt",10]}
+{"id":"extend0511","split":"train","seed":879511,"voice":"F2","text":"팀을 나눠서 점수를 전부 쓰면 평균 수치 부탁해요. 점수를 잊지 않게 저장할 수 있을까.","target":["점수",true,"mean","none",0]}
+{"id":"extend0427","split":"train","seed":879427,"voice":"M3","text":"금액이 여러 개 있어. 이십보다 클 때만 다 같이 각각 더해 볼래.","target":["금액",false,"sum","gt",20]}
+{"id":"extend1039","split":"negative","seed":880039,"voice":"F1","text":"팀별로 시간 최대값 알려 주고 나서 읽어 줘.","target":null}
+{"id":"extend0102","split":"train","seed":879102,"voice":"F2","text":"금액 가장 높은 것 어떻게 되지. 기록을 계속 보탤 수 있게 해 줘.","target":["금액",false,"high","none",0]}
+{"id":"extend0510","split":"train","seed":879510,"voice":"M3","text":"무게 중 스물 이상인 것만 쓰면 최고치 어떻게 되지. 무게를 필요할 때마다 등록할게.","target":["무게",false,"high","ge",20]}
+{"id":"extend1027","split":"negative","seed":880027,"voice":"M1","text":"여태 각 팀의 점수 누계 최근 일주일 것만 계산해 줘.","target":null}
+{"id":"extend0571","split":"train","seed":879571,"voice":"F2","text":"무게 중 스물 초과인 것만 쓰면 모두 더한 값 좀 보여 줘. 무게를 처음부터 계속 등록할게?","target":["무게",false,"sum","gt",20]}
+{"id":"extend0057","split":"train","seed":879057,"voice":"F2","text":"점수를 바로바로 등록할게. 빠짐없이 평균이 어떻게 되는지 볼래.","target":["점수",false,"mean","none",0]}
+{"id":"extend1000","split":"negative","seed":880000,"voice":"F1","text":"한번 팀마다 무게를 한 번씩 입력하면서 최소만 알고 싶어.","target":null}
+{"id":"extend0756","split":"train","seed":879756,"voice":"F1","text":"금액을 몽땅 다 합쳐 봐. 금액을 필요할 때마다 추가할 수 있어야 돼?","target":["금액",false,"sum","none",0]}
+{"id":"extend0547","split":"train","seed":879547,"voice":"M3","text":"무게 중 열 이상인 것만 쓰면 산술 평균 좀 보여 줘. 무게를 필요할 때마다 적을 수 있게 해 줘?","target":["무게",false,"mean","ge",10]}
+{"id":"extend1056","split":"negative","seed":880056,"voice":"F2","text":"앞으로 팀별로 금액 중에 스물하고 같은 것만 골라서 다 더해 줘.","target":null}
+{"id":"extend0170","split":"train","seed":879170,"voice":"F3","text":"무게 가장 큰 값 바로 보고 싶어. 스물보다 무거운 기록에 한해서?","target":["무게",false,"high","gt",20]}
+{"id":"extend0393","split":"train","seed":879393,"voice":"M1","text":"시간이 여러 개 있어. 스물이거나 그 이상인 것만 다 같이 평균으로 치면 얼마야?","target":["시간",false,"mean","ge",20]}
+{"id":"extend0488","split":"train","seed":879488,"voice":"F3","text":"팀별로 시간 중 스물 초과인 것만 쓰면 평균치 바로 보고 싶어. 시간을 생길 때마다 입력해서 확인하려고?","target":["시간",true,"mean","gt",20]}
+{"id":"extend0318","split":"train","seed":879318,"voice":"F3","text":"무게를 기록할 거야. 이십 초과 말고 이상만 쓸게. 제일 큰 건 얼마야?","target":["무게",false,"high","ge",20]}
+{"id":"extend0976","split":"negative","seed":879976,"voice":"F3","text":"금액 중에 이십하고 같은 것만 골라서 평균을 내 줘.","target":null}
+{"id":"extend0479","split":"train","seed":879479,"voice":"M2","text":"점수가 여러 개 있어. 남김없이 모두 통틀어 총 얼마였는지 알고 싶어?","target":["점수",false,"sum","none",0]}
+{"id":"extend1060","split":"negative","seed":880060,"voice":"F1","text":"지금 팀별로 금액을 한 번씩 입력하면서 중앙값만 알고 싶어.","target":null}
+{"id":"extend0370","split":"train","seed":879370,"voice":"M1","text":"점수를 기록할 거야. 십 초과 말고 이상만 쓸게. 최댓값을 찾아 줘?","target":["점수",false,"high","ge",10]}
+{"id":"extend1034","split":"negative","seed":880034,"voice":"M1","text":"각 팀의 시간을 적을 때마다 최근 두 건만 모아서 다 더해 줘.","target":null}
+{"id":"extend0939","split":"negative","seed":879939,"voice":"F3","text":"각 팀의 점수 누계 알려 주고 나서 달력에 올려 줘.","target":null}
+{"id":"extend0592","split":"train","seed":879592,"voice":"M2","text":"최대 구할 수 있을까. 점수 얘기야. 단 십 넘는 경우만.","target":["점수",false,"high","gt",10]}
+{"id":"extend0490","split":"train","seed":879490,"voice":"F1","text":"팀 단위로 금액 중 스물 이상인 것만 쓰면 몽땅 더한 결과 알려 줘. 금액을 필요할 때마다 적을 수 있게 해 줘?","target":["금액",true,"sum","ge",20]}
+{"id":"extend0271","split":"train","seed":879271,"voice":"F2","text":"다 같이 점수 기록해 둘게. 이십 이상 아니지 열 이상만 합 얼마야.","target":["점수",false,"sum","ge",10]}
+{"id":"extend0991","split":"negative","seed":879991,"voice":"M1","text":"각 팀의 무게 평균도 보고 횟수도 보고 싶어.","target":null}
+{"id":"extend0172","split":"train","seed":879172,"voice":"M3","text":"시간 합한 결과 알려 줘. 이십 아래는 뺄게?","target":["시간",false,"sum","ge",20]}
+{"id":"extend0249","split":"train","seed":879249,"voice":"M2","text":"모두 통틀어 점수 기록해 둘게. 개수 아니지 산술 평균 알려 줘.","target":["점수",false,"mean","none",0]}
+{"id":"extend0466","split":"train","seed":879466,"voice":"M1","text":"점수가 여러 개 있어. 열하고 같거나 더 큰 것만 모두 통틀어 최댓값을 찾아 줘.","target":["점수",false,"high","ge",10]}
+{"id":"extend0626","split":"train","seed":879626,"voice":"F3","text":"몽땅 더한 결과 좀 보여 줘. 시간 얘기야. 기록을 계속 보탤 수 있게 해 줘?","target":["시간",false,"sum","none",0]}
+{"id":"extend0022","split":"train","seed":879022,"voice":"M1","text":"시간을 필요할 때마다 저장할 수 있을까. 남김없이 최고 얼마였지?","target":["시간",false,"high","none",0]}
+{"id":"extend0425","split":"train","seed":879425,"voice":"F1","text":"금액이 여러 개 있어. 이십 미만은 건너뛰고 평균으로 치면 얼마야?","target":["금액",false,"mean","ge",20]}
+{"id":"extend0907","split":"negative","seed":879907,"voice":"M1","text":"각 팀의 금액 최댓값 첫 기록은 무시하고 계산해 줘.","target":null}
+{"id":"extend0789","split":"negative","seed":879789,"voice":"F3","text":"지금 팀별 시간 합계가 스물 이상인 경우에만 엑셀에 저장해 줘.","target":null}
+{"id":"extend0860","split":"negative","seed":879860,"voice":"F2","text":"내가 각 팀의 점수를 한 번씩 입력하면서 분포만 알고 싶어.","target":null}
+{"id":"extend0054","split":"train","seed":879054,"voice":"M3","text":"무게를 몇 개든 기록해 놓을래. 몽땅 평균이 어떻게 되는지 볼래.","target":["무게",false,"mean","none",0]}
+{"id":"extend0968","split":"negative","seed":879968,"voice":"F3","text":"한번 금액을 기록해서 과목별로 합계 계산해 줄래.","target":null}
+{"id":"extend0117","split":"train","seed":879117,"voice":"M2","text":"팀별로 시간 평균값 부탁해요. 십 미만인 값은 건너뛰어.","target":["시간",true,"mean","ge",10]}
+{"id":"extend0779","split":"negative","seed":879779,"voice":"F1","text":"점수 합계 알려 주고 나서 오름차순으로 보여 줘.","target":null}
+{"id":"extend0634","split":"train","seed":879634,"voice":"F3","text":"최고 어떻게 되지. 팀별로 시간 얘기야. 한 건도 빠뜨리지 말고.","target":["시간",true,"high","none",0]}
+{"id":"extend0013","split":"train","seed":879013,"voice":"F2","text":"점수를 처음부터 계속 적어 둘 거야. 모두 통틀어 몽땅 최댓값을 찾아 줘?","target":["점수",false,"high","none",0]}
+{"id":"extend0457","split":"train","seed":879457,"voice":"F1","text":"시간이 여러 개 있어. 열보다 크거나 같을 때만 평균으로 치면 얼마야?","target":["시간",false,"mean","ge",10]}
+{"id":"extend0691","split":"train","seed":879691,"voice":"F1","text":"팀별로 점수를 열 초과에 한해서 평균 좀 부탁할게. 점수를 생길 때마다 기록해 놓을래.","target":["점수",true,"mean","gt",10]}
+{"id":"extend0697","split":"train","seed":879697,"voice":"F2","text":"시간을 십이거나 그 이상인 것만 전부 합산할래. 시간을 생길 때마다 등록할게.","target":["시간",false,"sum","ge",10]}
+{"id":"extend0171","split":"train","seed":879171,"voice":"M2","text":"팀 단위로 금액 평균값 궁금한데. 다 넣어 줘?","target":["금액",true,"mean","none",0]}
+{"id":"extend0403","split":"train","seed":879403,"voice":"F1","text":"점수가 여러 개 있어. 열 이상 말고 초과로 팀별로 평균적으로 얼마나 되는지 보여 줘?","target":["점수",true,"mean","gt",10]}
+{"id":"extend0089","split":"train","seed":879089,"voice":"F3","text":"무게를 잊지 않게 기록해 놓을래. 이십보다 크거나 같을 때만 합계를 알고 싶어.","target":["무게",false,"sum","ge",20]}
+{"id":"extend0260","split":"train","seed":879260,"voice":"F2","text":"모두 통틀어 점수 기록해 둘게. 십 초과 아니지 스물 초과만 제일 높았던 것 부탁해요?","target":["점수",false,"high","gt",20]}
+{"id":"extend0310","split":"train","seed":879310,"voice":"M2","text":"시간을 기록할 거야. 시간을 한 번에 하나씩 기록해 놓을래. 가장 긴 것만 보고 싶어.","target":["시간",false,"high","none",0]}
+{"id":"extend0183","split":"train","seed":879183,"voice":"M1","text":"전체 무게 산술 평균 알려 줘. 이십부터 계산에 넣을 거야?","target":["무게",false,"mean","ge",20]}
+{"id":"extend1063","split":"negative","seed":880063,"voice":"M1","text":"팀마다 금액을 평균 낸 다음에 열 넘는지 알고 싶어.","target":null}
+{"id":"extend0067","split":"train","seed":879067,"voice":"F3","text":"무게를 처음부터 계속 기록해 놓을래. 다 같이 열부터 다 모아 평균으로 치면 얼마야.","target":["무게",false,"mean","ge",10]}
+{"id":"extend0600","split":"train","seed":879600,"voice":"F2","text":"평균치 알려 줘. 팀마다 금액 얘기야. 십보다 많은 기록에 한해서.","target":["금액",true,"mean","gt",10]}
+{"id":"extend0348","split":"train","seed":879348,"voice":"M1","text":"팀을 나눠서 무게를 기록할 거야. 십 초과 말고 이상만 쓸게. 합계를 알고 싶어?","target":["무게",true,"sum","ge",10]}
+{"id":"extend0077","split":"train","seed":879077,"voice":"F1","text":"점수를 필요할 때마다 적을 수 있게 해 줘. 전체 십 이상 말고 초과로 합계를 알고 싶어?","target":["점수",false,"sum","gt",10]}
+{"id":"extend0906","split":"negative","seed":879906,"voice":"F1","text":"이번에는 금액을 계속 적고 팀 이름도 받아서 오름차순으로 보여 줘.","target":null}
+{"id":"extend0692","split":"train","seed":879692,"voice":"F3","text":"각 팀 안에서 점수를 열 이상을 골라 평균이 얼마였는지 궁금해. 점수를 처음부터 계속 적어 둘 거야?","target":["점수",true,"mean","ge",10]}
+{"id":"extend1010","split":"negative","seed":880010,"voice":"M2","text":"저기 점수 중에서 스물 이상인 기록만 읽어 줘.","target":null}
+{"id":"extend0914","split":"negative","seed":879914,"voice":"F1","text":"한번 팀별로 무게를 적을 때마다 최근 세 건만 모아서 다 더해 줘.","target":null}
+{"id":"extend0004","split":"train","seed":879004,"voice":"M1","text":"시간을 잊지 않게 입력해서 확인하려고. 열보다 낮으면 제외하고 제일 오래 걸렸던 것만 보고 싶어.","target":["시간",false,"high","ge",10]}
+{"id":"extend0798","split":"negative","seed":879798,"voice":"F1","text":"한번 시간을 이십오부터 합계를 알려 줘.","target":null}
+{"id":"extend1078","split":"negative","seed":880078,"voice":"F3","text":"저기 팀별로 무게를 사십부터 평균을 내 줘.","target":null}
+{"id":"extend0210","split":"train","seed":879210,"voice":"F1","text":"모두 통틀어 금액 기록해 둘게. 이십 초과 아니 잠깐 열 초과만 합계 어떻게 되지?","target":["금액",false,"sum","gt",10]}
+{"id":"extend0008","split":"train","seed":879008,"voice":"M1","text":"시간을 바로바로 적을 수 있게 해 줘. 팀별 이십보다 클 때만 평균적으로 얼마나 되는지 보여 줘?","target":["시간",true,"mean","gt",20]}
+{"id":"extend0279","split":"train","seed":879279,"voice":"M1","text":"무게 기록해 둘게. 십 이상 아니다 이십 이상만 평균치 구할 수 있을까?","target":["무게",false,"mean","ge",20]}
+{"id":"extend0128","split":"train","seed":879128,"voice":"M1","text":"전체 시간 모두 더한 값 알려 줘. 스물을 초과한 값만 넣을게.","target":["시간",false,"sum","gt",20]}
+{"id":"extend0943","split":"negative","seed":879943,"voice":"F2","text":"지금 점수를 평균 낸 다음에 이십 넘는지 알고 싶어.","target":null}
+{"id":"extend0439","split":"train","seed":879439,"voice":"M3","text":"점수가 여러 개 있어. 십 초과에 한해서 한 팀씩 더했을 때 얼마나 되는지 궁금해?","target":["점수",true,"sum","gt",10]}
+{"id":"extend1082","split":"negative","seed":880082,"voice":"M1","text":"저기 팀별로 무게 누계가 얼마인지 보고 싶어. 십보다 낮은 것만 쓸게.","target":null}
+{"id":"extend1048","split":"negative","seed":880048,"voice":"F2","text":"저기 금액을 기록해서 사람별로 누계 계산해 줄래.","target":null}
+{"id":"extend0070","split":"train","seed":879070,"voice":"F3","text":"무게를 한 번에 하나씩 추가할 수 있어야 돼. 몽땅 가장 큰 결과를 알고 싶어.","target":["무게",false,"high","none",0]}
+{"id":"extend0666","split":"train","seed":879666,"voice":"M1","text":"가장 비쌌던 금액 알려 줘. 금액 얘기야. 열이거나 그보다 많은 것만 쓸게.","target":["금액",false,"high","ge",10]}
+{"id":"extend0868","split":"negative","seed":879868,"voice":"M1","text":"한번 시간을 기록해서 과목별로 평균 계산해 줄래.","target":null}
+{"id":"extend0685","split":"train","seed":879685,"voice":"F1","text":"점수를 여태 기록한 걸 다 최고 얼마였지. 점수를 잊지 않게 입력해서 확인하려고?","target":["점수",false,"high","none",0]}
+{"id":"extend0709","split":"train","seed":879709,"voice":"F1","text":"팀마다 점수를 스물 초과에 한해서 총 얼마였는지 알고 싶어. 점수를 몇 개든 입력해서 확인하려고?","target":["점수",true,"sum","gt",20]}
+{"id":"extend0156","split":"train","seed":879156,"voice":"M3","text":"같은 팀끼리 무게 몽땅 더한 결과 궁금한데. 십 이상인 것들에 한해서.","target":["무게",true,"sum","ge",10]}
+{"id":"extend0377","split":"train","seed":879377,"voice":"M1","text":"무게를 기록할 거야. 이십 초과 말고 이상만 쓸게. 전부 합산할래.","target":["무게",false,"sum","ge",20]}
+{"id":"extend0005","split":"train","seed":879005,"voice":"M2","text":"점수를 몇 개든 등록할게. 팀마다 열 안 되는 건 빼고 각각 더해 볼래?","target":["점수",true,"sum","ge",10]}
+{"id":"extend0737","split":"train","seed":879737,"voice":"M2","text":"팀마다 금액을 이십을 넘어야 하고 평균 내면 어느 정도야. 금액을 한 번에 하나씩 적을 수 있게 해 줘?","target":["금액",true,"mean","gt",20]}
+{"id":"extend0795","split":"negative","seed":879795,"voice":"F3","text":"지금 시간 말고 금액도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0819","split":"negative","seed":879819,"voice":"F1","text":"팀별로 금액 평균 알려 주고 나서 수정해 줘.","target":null}
+{"id":"extend0228","split":"train","seed":879228,"voice":"F2","text":"팀끼리 따로 점수 기록해 둘게. 최솟값 아니 잠깐 가장 큰 기록 구할 수 있을까?","target":["점수",true,"high","none",0]}
+{"id":"extend1061","split":"negative","seed":880061,"voice":"M2","text":"앞으로 금액을 모아 뒀다가 주간 최대값 삭제해 줘.","target":null}
+{"id":"extend0459","split":"train","seed":879459,"voice":"M1","text":"금액이 여러 개 있어. 남김없이 팀 단위로 평균이 얼마였는지 궁금해.","target":["금액",true,"mean","none",0]}
+{"id":"extend0997","split":"negative","seed":879997,"voice":"F3","text":"한번 팀별 무게 최댓값를 구하고 가장 큰 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0980","split":"negative","seed":879980,"voice":"F1","text":"앞으로 금액을 한 번씩 입력하면서 최소만 알고 싶어.","target":null}
+{"id":"extend0772","split":"negative","seed":879772,"voice":"F3","text":"한번 점수를 매번 절반으로 계산해서 다 더해 줘.","target":null}
+{"id":"extend0967","split":"negative","seed":879967,"voice":"M2","text":"앞으로 시간 누계 첫 기록은 무시하고 계산해 줘.","target":null}
+{"id":"extend0085","split":"train","seed":879085,"voice":"M2","text":"무게를 처음부터 계속 등록할게. 팀마다 따로 전부 모조리 합치면 얼마야?","target":["무게",true,"sum","none",0]}
+{"id":"extend0892","split":"negative","seed":879892,"voice":"F1","text":"한번 팀별로 금액을 매번 절반으로 계산해서 가장 큰 걸 보여 줘.","target":null}
+{"id":"extend0523","split":"train","seed":879523,"voice":"M1","text":"금액 중 이십 초과인 것만 쓰면 총합 궁금한데. 금액을 필요할 때마다 추가할 수 있어야 돼.","target":["금액",false,"sum","gt",20]}
+{"id":"extend0146","split":"train","seed":879146,"voice":"F3","text":"시간 총합 좀 보여 줘. 기록을 계속 보탤 수 있게 해 줘?","target":["시간",false,"sum","none",0]}
+{"id":"extend0672","split":"train","seed":879672,"voice":"M3","text":"팀마다 시간을 이십보다 클 때만 총 얼마였는지 알고 싶어. 시간을 잊지 않게 입력해서 확인하려고?","target":["시간",true,"sum","gt",20]}
+{"id":"extend0999","split":"negative","seed":879999,"voice":"M1","text":"한번 팀별로 무게 누계 알려 주고 나서 엑셀에 저장해 줘.","target":null}
+{"id":"extend0984","split":"negative","seed":879984,"voice":"M3","text":"금액 평균 말고 중간값 보여 줘.","target":null}
+{"id":"extend0409","split":"train","seed":879409,"voice":"M3","text":"시간이 여러 개 있어. 열 이상을 골라 다 같이 합계를 알고 싶어?","target":["시간",false,"sum","ge",10]}
+{"id":"extend0568","split":"train","seed":879568,"voice":"F1","text":"각 팀 안에서 무게를 전부 쓰면 최댓값 알려 줘. 무게를 처음부터 계속 적어 둘 거야?","target":["무게",true,"high","none",0]}
+{"id":"extend0017","split":"train","seed":879017,"voice":"M1","text":"시간을 잊지 않게 등록할게. 팀별 남김없이 평균이 얼마였는지 궁금해.","target":["시간",true,"mean","none",0]}
+{"id":"extend1006","split":"negative","seed":880006,"voice":"F2","text":"무게를 계속 적고 거기에 날짜도 쓰고 달력에 올려 줘.","target":null}
+{"id":"extend0714","split":"train","seed":879714,"voice":"F3","text":"각 팀 안에서 무게를 열보다 무거운 것들만 골라 평균이 얼마였는지 궁금해. 무게를 처음부터 계속 기록해 놓을래?","target":["무게",true,"mean","gt",10]}
+{"id":"extend0916","split":"negative","seed":879916,"voice":"F3","text":"지금 각 팀의 무게 중에 열하고 같은 것만 골라서 평균을 내 줘.","target":null}
+{"id":"extend0417","split":"train","seed":879417,"voice":"M2","text":"점수가 여러 개 있어. 스물을 넘어야 하고 전부 합산할래?","target":["점수",false,"sum","gt",20]}
+{"id":"extend0359","split":"train","seed":879359,"voice":"F1","text":"팀 단위로 금액을 기록할 거야. 스물 초과 말고 이상만 쓸게. 평균 좀 부탁할게?","target":["금액",true,"mean","ge",20]}
+{"id":"extend0341","split":"train","seed":879341,"voice":"F3","text":"무게를 기록할 거야. 무게를 한 번에 하나씩 적을 수 있게 해 줘. 합계를 알고 싶어?","target":["무게",false,"sum","none",0]}
+{"id":"extend0539","split":"train","seed":879539,"voice":"M1","text":"금액을 전부 쓰면 평균치 얼마야. 금액을 생길 때마다 입력해서 확인하려고.","target":["금액",false,"mean","none",0]}
+{"id":"extend0664","split":"train","seed":879664,"voice":"M3","text":"최대 바로 보고 싶어. 각 팀별로 무게 얘기야. 다 넣어 줘?","target":["무게",true,"high","none",0]}
+{"id":"extend0339","split":"train","seed":879339,"voice":"F3","text":"시간을 기록할 거야. 이십 초과 말고 이상만 쓸게. 최대가 어느 정도였는지 알려 줘.","target":["시간",false,"high","ge",20]}
+{"id":"extend0281","split":"train","seed":879281,"voice":"M2","text":"전체 무게 기록해 둘게. 십 이상 아니지 스물 이상만 합계 볼 수 있으면 좋겠어.","target":["무게",false,"sum","ge",20]}
+{"id":"extend0805","split":"negative","seed":879805,"voice":"M3","text":"저기 팀별로 시간을 이십 넘은 기록만 모을래. 거기서 가장 작은 값을 보여 줘.","target":null}
+{"id":"extend0769","split":"negative","seed":879769,"voice":"F2","text":"내가 팀별 점수 평균가 스물 이상인 경우에만 표시해 둬.","target":null}
+{"id":"extend1046","split":"negative","seed":880046,"voice":"M1","text":"저기 시간을 계속 적고 거기에 날짜도 쓰고 읽어 줘.","target":null}
+{"id":"extend0681","split":"train","seed":879681,"voice":"F3","text":"시간을 스물 이상을 골라 평균이 얼마였는지 궁금해. 시간을 처음부터 계속 추가할 수 있어야 돼.","target":["시간",false,"mean","ge",20]}
+{"id":"extend1018","split":"negative","seed":880018,"voice":"M3","text":"이번에는 팀마다 점수를 오십부터 합계를 알려 줘.","target":null}
+{"id":"extend0612","split":"train","seed":879612,"voice":"M2","text":"최고 볼 수 있으면 좋겠어. 각 팀의 점수 얘기야. 다 넣어 줘?","target":["점수",true,"high","none",0]}
+{"id":"extend0309","split":"train","seed":879309,"voice":"M1","text":"각 팀 안에서 시간을 기록할 거야. 열 초과 말고 이상만 쓸게. 평균 내면 어느 정도야.","target":["시간",true,"mean","ge",10]}
+{"id":"extend0469","split":"train","seed":879469,"voice":"M2","text":"무게가 여러 개 있어. 팀별로 모조리 합치면 얼마야.","target":["무게",true,"sum","none",0]}
+{"id":"extend0049","split":"train","seed":879049,"voice":"F1","text":"점수를 잊지 않게 입력해서 확인하려고. 이십이거나 그 이상인 것만 최대가 어느 정도였는지 알려 줘.","target":["점수",false,"high","ge",20]}
+{"id":"extend0929","split":"negative","seed":879929,"voice":"M2","text":"팀별 점수 합계가 이십 초과한 경우에만 달력에 올려 줘.","target":null}
+{"id":"extend0990","split":"negative","seed":879990,"voice":"M2","text":"저기 각 팀의 무게 중에서 십 미만인 기록만 엑셀에 저장해 줘.","target":null}
+{"id":"extend0774","split":"negative","seed":879774,"voice":"M2","text":"내가 각 팀의 점수를 적을 때마다 최근 두 건만 모아서 다 더해 줘.","target":null}
+{"id":"extend0119","split":"train","seed":879119,"voice":"F3","text":"팀마다 따로 시간 합한 결과 어떻게 되지. 십부터 계산에 넣을 거야.","target":["시간",true,"sum","ge",10]}
+{"id":"extend0016","split":"train","seed":879016,"voice":"M1","text":"점수를 한 번에 하나씩 적어 둘 거야. 딱 십인 건 제외하고 그 위만 제일 큰 건 얼마야.","target":["점수",false,"high","gt",10]}
+{"id":"extend0184","split":"train","seed":879184,"voice":"F2","text":"팀끼리 따로 무게 최댓값 좀 보여 줘. 다 넣어 줘.","target":["무게",true,"high","none",0]}
+{"id":"extend0909","split":"negative","seed":879909,"voice":"M1","text":"팀별 무게 평균가 열 이상인 경우에만 달력에 올려 줘.","target":null}
+{"id":"extend0586","split":"train","seed":879586,"voice":"M3","text":"합 알려 줘. 각 팀의 금액 얘기야. 이십도 포함하고 그보다 큰 기록만 쓸게?","target":["금액",true,"sum","ge",20]}
+{"id":"extend0071","split":"train","seed":879071,"voice":"M2","text":"금액을 바로바로 저장할 수 있을까. 팀 단위로 이십이거나 그 이상인 것만 평균 내면 어느 정도야?","target":["금액",true,"mean","ge",20]}
+{"id":"extend0606","split":"train","seed":879606,"voice":"F1","text":"최고 부탁해요. 모두 통틀어 무게 얘기야. 스물보다 적은 건 넣지 마.","target":["무게",false,"high","ge",20]}
+{"id":"extend0834","split":"negative","seed":879834,"voice":"F2","text":"지금 팀별로 무게를 적을 때마다 최근 두 건만 모아서 합계를 알려 줘.","target":null}
+{"id":"extend1009","split":"negative","seed":880009,"voice":"M3","text":"지금 팀별 점수 합계가 스물 미만인 경우에만 달력에 올려 줘.","target":null}
+{"id":"extend0053","split":"train","seed":879053,"voice":"F1","text":"무게를 바로바로 적을 수 있게 해 줘. 전체 여태 기록한 걸 다 총 얼마였는지 알고 싶어?","target":["무게",false,"sum","none",0]}
+{"id":"extend0173","split":"train","seed":879173,"voice":"M2","text":"모두 통틀어 점수 합 바로 보고 싶어. 열 이하인 건 넣으면 안 돼?","target":["점수",false,"sum","gt",10]}
+{"id":"extend0086","split":"train","seed":879086,"voice":"F3","text":"점수를 잊지 않게 등록할게. 모두 통틀어 이십부터 다 모아 평균 좀 부탁할게.","target":["점수",false,"mean","ge",20]}
+{"id":"extend0449","split":"train","seed":879449,"voice":"F1","text":"금액이 여러 개 있어. 스물 초과인 값들로만 각 팀의 평균적으로 얼마나 되는지 보여 줘?","target":["금액",true,"mean","gt",20]}
+{"id":"extend0946","split":"negative","seed":879946,"voice":"M2","text":"여태 점수를 계속 적고 사진도 찍고 달력에 올려 줘.","target":null}
+{"id":"extend0802","split":"negative","seed":879802,"voice":"F3","text":"앞으로 각 팀의 시간 평균가 얼마인지 보고 싶어. 스물보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0484","split":"train","seed":879484,"voice":"M3","text":"시간 중 십 이상인 것만 쓰면 가장 긴 것 바로 보고 싶어. 시간을 잊지 않게 입력해서 확인하려고.","target":["시간",false,"high","ge",10]}
+{"id":"extend1072","split":"negative","seed":880072,"voice":"F1","text":"지금 각 팀의 무게를 매번 오를 빼고 계산해서 다 더해 줘.","target":null}
+{"id":"extend0525","split":"train","seed":879525,"voice":"F1","text":"각 팀 안에서 점수 중 이십 이상인 것만 쓰면 총합 부탁해요. 점수를 생길 때마다 추가할 수 있어야 돼?","target":["점수",true,"sum","ge",20]}
+{"id":"extend0346","split":"train","seed":879346,"voice":"F3","text":"팀마다 시간을 기록할 거야. 시간을 몇 개든 등록할게. 최댓값을 찾아 줘?","target":["시간",true,"high","none",0]}
+{"id":"extend0461","split":"train","seed":879461,"voice":"F3","text":"점수가 여러 개 있어. 십보다 클 때만 모조리 합치면 얼마야?","target":["점수",false,"sum","gt",10]}
+{"id":"extend0898","split":"negative","seed":879898,"voice":"M1","text":"한번 팀마다 금액을 이십오부터 다 더해 줘.","target":null}
+{"id":"extend0669","split":"train","seed":879669,"voice":"M3","text":"합한 결과 구할 수 있을까. 팀별로 금액 얘기야. 단 이십 넘는 경우만?","target":["금액",true,"sum","gt",20]}
+{"id":"extend0966","split":"negative","seed":879966,"voice":"F1","text":"여태 시간을 계속 적고 설명도 넣고 삭제해 줘.","target":null}
+{"id":"extend0820","split":"negative","seed":879820,"voice":"M2","text":"여태 금액을 한 번씩 입력하면서 중앙값만 알고 싶어.","target":null}
+{"id":"extend0948","split":"negative","seed":879948,"voice":"F3","text":"저기 시간을 기록해서 제품별로 누계 계산해 줄래.","target":null}
+{"id":"extend0121","split":"train","seed":879121,"voice":"M2","text":"모두 통틀어 시간 총합 좀 보여 줘. 십도 포함하고 그보다 큰 기록만 쓸게?","target":["시간",false,"sum","ge",10]}
+{"id":"extend0671","split":"train","seed":879671,"voice":"M2","text":"총합 어떻게 되지. 점수 얘기야. 기록을 계속 보탤 수 있게 해 줘?","target":["점수",false,"sum","none",0]}
+{"id":"extend0480","split":"train","seed":879480,"voice":"M3","text":"각 팀 안에서 시간 중 스물 초과인 것만 쓰면 합한 결과 좀 보여 줘. 시간을 필요할 때마다 저장할 수 있을까?","target":["시간",true,"sum","gt",20]}
+{"id":"extend0688","split":"train","seed":879688,"voice":"M1","text":"점수를 열 이하를 빼고 최고치가 궁금해. 점수를 몇 개든 추가할 수 있어야 돼.","target":["점수",false,"high","gt",10]}
+{"id":"extend0622","split":"train","seed":879622,"voice":"F3","text":"합한 결과 궁금한데. 점수 얘기야. 스물보다 적은 건 넣지 마.","target":["점수",false,"sum","ge",20]}
+{"id":"extend0108","split":"train","seed":879108,"voice":"M2","text":"다 같이 금액 최대치 어떻게 되지. 스물보다 클 때만 셀게.","target":["금액",false,"high","gt",20]}
+{"id":"extend0123","split":"train","seed":879123,"voice":"F1","text":"모두 통틀어 금액 합한 결과 얼마야. 십부터 계산에 넣을 거야.","target":["금액",false,"sum","ge",10]}
+{"id":"extend0448","split":"train","seed":879448,"voice":"M3","text":"무게가 여러 개 있어. 십보다 낮으면 제외하고 팀별로 평균 내면 어느 정도야?","target":["무게",true,"mean","ge",10]}
+{"id":"extend0611","split":"train","seed":879611,"voice":"M3","text":"가장 큰 값 볼 수 있으면 좋겠어. 금액 얘기야. 이십 이상인 것들에 한해서.","target":["금액",false,"high","ge",20]}
+{"id":"extend1084","split":"negative","seed":880084,"voice":"F3","text":"저기 팀마다 무게 최댓값 말고 중간값 보여 줘.","target":null}
+{"id":"extend0969","split":"negative","seed":879969,"voice":"M1","text":"팀별 금액 최댓값가 스물 초과한 경우에만 수정해 줘.","target":null}
+{"id":"extend0497","split":"train","seed":879497,"voice":"F1","text":"팀을 나눠서 시간을 전부 쓰면 산술 평균 어떻게 되지. 시간을 한 번에 하나씩 추가할 수 있어야 돼.","target":["시간",true,"mean","none",0]}
+{"id":"extend1052","split":"negative","seed":880052,"voice":"M1","text":"여태 팀별로 금액을 매번 두 배로 계산해서 다 더해 줘.","target":null}
+{"id":"extend0796","split":"negative","seed":879796,"voice":"M1","text":"지금 시간 중에 열하고 같은 것만 골라서 합계를 알려 줘.","target":null}
+{"id":"extend0165","split":"train","seed":879165,"voice":"M2","text":"각 팀별로 금액 가장 높은 것 부탁해요. 적는 대로 바로 갱신해 줘.","target":["금액",true,"high","none",0]}
+{"id":"extend0917","split":"negative","seed":879917,"voice":"M3","text":"이번에는 팀별 무게 합계를 구하고 가장 큰 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0569","split":"train","seed":879569,"voice":"M3","text":"무게 중 이십 이상인 것만 쓰면 합한 결과 볼 수 있으면 좋겠어. 무게를 필요할 때마다 입력해서 확인하려고.","target":["무게",false,"sum","ge",20]}
+{"id":"extend0927","split":"negative","seed":879927,"voice":"F1","text":"앞으로 팀마다 무게 최댓값 비어 있는 날은 영으로 채워 계산해 줘.","target":null}
+{"id":"extend0536","split":"train","seed":879536,"voice":"M3","text":"팀별로 무게 중 이십 이상인 것만 쓰면 몽땅 더한 결과 얼마야. 무게를 한 번에 하나씩 추가할 수 있어야 돼.","target":["무게",true,"sum","ge",20]}
+{"id":"extend0406","split":"train","seed":879406,"voice":"F2","text":"시간이 여러 개 있어. 최고치가 궁금해?","target":["시간",false,"high","none",0]}
+{"id":"extend0012","split":"train","seed":879012,"voice":"M3","text":"금액을 처음부터 계속 기록해 놓을래. 모두 통틀어 이십보다 클 때만 가장 비쌌던 금액만 보고 싶어.","target":["금액",false,"high","gt",20]}
+{"id":"extend0365","split":"train","seed":879365,"voice":"F2","text":"점수를 기록할 거야. 열 이상 말고 초과만 쓸게. 전부 합산할래?","target":["점수",false,"sum","gt",10]}
+{"id":"extend0078","split":"train","seed":879078,"voice":"F2","text":"점수를 바로바로 기록해 놓을래. 팀마다 따로 이십보다 클 때만 평균값만 뽑아 줘?","target":["점수",true,"mean","gt",20]}
+{"id":"extend0931","split":"negative","seed":879931,"voice":"M3","text":"한번 팀마다 점수 최대값도 보고 최솟값도 보고 싶어.","target":null}
+{"id":"extend0936","split":"negative","seed":879936,"voice":"F1","text":"한번 팀별로 점수 중에 열하고 같은 것만 골라서 합계를 알려 줘.","target":null}
+{"id":"extend0957","split":"negative","seed":879957,"voice":"M1","text":"지금 팀별 시간 합계를 구하고 가장 낮은 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0179","split":"train","seed":879179,"voice":"M1","text":"모두 통틀어 무게 최대 얼마야. 십부터 계산에 넣을 거야.","target":["무게",false,"high","ge",10]}
+{"id":"extend0609","split":"train","seed":879609,"voice":"M3","text":"합 궁금한데. 모두 통틀어 점수 얘기야. 이십을 넘어야 해.","target":["점수",false,"sum","gt",20]}
+{"id":"extend0804","split":"negative","seed":879804,"voice":"M3","text":"내가 시간 최댓값 말고 중간값 보여 줘.","target":null}
+{"id":"extend0026","split":"train","seed":879026,"voice":"F2","text":"금액을 필요할 때마다 저장할 수 있을까. 팀끼리 따로 빠짐없이 합계를 알고 싶어?","target":["금액",true,"sum","none",0]}
+{"id":"extend0582","split":"train","seed":879582,"voice":"M2","text":"최대치 알려 줘. 금액 얘기야. 기록 추가도 가능하게.","target":["금액",false,"high","none",0]}
+{"id":"extend0988","split":"negative","seed":879988,"voice":"F2","text":"여태 무게를 기록해서 제품별로 합계 계산해 줄래.","target":null}
+{"id":"extend0781","split":"negative","seed":879781,"voice":"M3","text":"점수를 모아 뒀다가 월별 합계 비교해 줘.","target":null}
+{"id":"extend0833","split":"negative","seed":879833,"voice":"F1","text":"무게 네 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0414","split":"train","seed":879414,"voice":"M3","text":"무게가 여러 개 있어. 이십부터 다 모아 제일 무거운 것만 보고 싶어.","target":["무게",false,"high","ge",20]}
+{"id":"extend1021","split":"negative","seed":880021,"voice":"M1","text":"저기 각 팀의 점수를 모아 뒀다가 하루 누계 표시해 둬.","target":null}
+{"id":"extend1002","split":"negative","seed":880002,"voice":"M2","text":"저기 팀별로 무게 합계가 얼마인지 보고 싶어. 이십보다 낮은 것만 쓸게.","target":null}
+{"id":"extend0742","split":"train","seed":879742,"voice":"F3","text":"무게를 빠짐없이 가장 큰 결과를 알고 싶어. 무게를 처음부터 계속 저장할 수 있을까.","target":["무게",false,"high","none",0]}
+{"id":"extend0300","split":"train","seed":879300,"voice":"F1","text":"금액을 기록할 거야. 스물 이상 말고 초과만 쓸게. 제일 큰 건 얼마야.","target":["금액",false,"high","gt",20]}
+{"id":"extend0515","split":"train","seed":879515,"voice":"M2","text":"금액 중 이십 이상인 것만 쓰면 최대 얼마야. 금액을 처음부터 계속 저장할 수 있을까.","target":["금액",false,"high","ge",20]}
+{"id":"extend0167","split":"train","seed":879167,"voice":"F1","text":"팀별 금액 산술 평균 알려 줘. 이십보다 적은 건 넣지 마?","target":["금액",true,"mean","ge",20]}
+{"id":"extend0220","split":"train","seed":879220,"voice":"M2","text":"팀별로 시간 기록해 둘게. 이십 초과 아니다 십 초과만 평균 부탁해요?","target":["시간",true,"mean","gt",10]}
+{"id":"extend0985","split":"negative","seed":879985,"voice":"F1","text":"팀별로 금액을 이십 넘은 기록만 모을래. 그 개수를 알고 싶어.","target":null}
+{"id":"extend0913","split":"negative","seed":879913,"voice":"F3","text":"여태 무게 네 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0364","split":"train","seed":879364,"voice":"M1","text":"시간을 기록할 거야. 스물 초과 말고 이상만 쓸게. 더했을 때 얼마나 되는지 궁금해?","target":["시간",false,"sum","ge",20]}
+{"id":"extend0502","split":"train","seed":879502,"voice":"F3","text":"시간을 전부 쓰면 최고치 좀 보여 줘. 시간을 한 번에 하나씩 기록해 놓을래?","target":["시간",false,"high","none",0]}
+{"id":"extend0705","split":"train","seed":879705,"voice":"M1","text":"점수를 이십을 넘어야 하고 총 얼마였는지 알고 싶어. 점수를 바로바로 입력해서 확인하려고?","target":["점수",false,"sum","gt",20]}
+{"id":"extend0499","split":"train","seed":879499,"voice":"M3","text":"각 팀 안에서 점수 중 열 초과인 것만 쓰면 산술 평균 알려 줘. 점수를 필요할 때마다 입력해서 확인하려고.","target":["점수",true,"mean","gt",10]}
+{"id":"extend0827","split":"negative","seed":879827,"voice":"F3","text":"내가 각 팀의 금액 최댓값 최근 일주일 것만 계산해 줘.","target":null}
+{"id":"extend0768","split":"negative","seed":879768,"voice":"M2","text":"지금 점수를 기록해서 장소별로 누계 계산해 줄래.","target":null}
+{"id":"extend0241","split":"train","seed":879241,"voice":"M2","text":"점수 기록해 둘게. 십 이상 아니다 이십 이상만 최댓값 볼 수 있으면 좋겠어.","target":["점수",false,"high","ge",20]}
+{"id":"extend0455","split":"train","seed":879455,"voice":"F3","text":"금액이 여러 개 있어. 스물부터 넣어서 각 팀의 평균 내면 어느 정도야.","target":["금액",true,"mean","ge",20]}
+{"id":"extend0114","split":"train","seed":879114,"voice":"M2","text":"전체 금액 합한 결과 어떻게 되지. 단 십 넘는 경우만.","target":["금액",false,"sum","gt",10]}
+{"id":"extend0792","split":"negative","seed":879792,"voice":"M1","text":"이번에는 팀별로 시간을 매번 두 배로 계산해서 평균을 내 줘.","target":null}
+{"id":"extend0337","split":"train","seed":879337,"voice":"F3","text":"점수를 기록할 거야. 스물 초과 말고 이상만 쓸게. 최고치가 궁금해.","target":["점수",false,"high","ge",20]}
+{"id":"extend0141","split":"train","seed":879141,"voice":"M3","text":"같은 팀끼리 점수 합계 궁금한데. 스물부터 계산에 넣을 거야.","target":["점수",true,"sum","ge",20]}
+{"id":"extend0911","split":"negative","seed":879911,"voice":"M3","text":"이번에는 무게 누계도 보고 편차도 보고 싶어.","target":null}
+{"id":"extend0428","split":"train","seed":879428,"voice":"F3","text":"시간이 여러 개 있어. 스물보다 낮으면 제외하고 각 팀의 평균으로 치면 얼마야.","target":["시간",true,"mean","ge",20]}
+{"id":"extend0760","split":"train","seed":879760,"voice":"F3","text":"팀별로 무게를 여태 기록한 걸 다 최댓값을 찾아 줘. 무게를 바로바로 기록해 놓을래.","target":["무게",true,"high","none",0]}
+{"id":"extend1083","split":"negative","seed":880083,"voice":"F1","text":"무게를 평균 낸 다음에 십 넘는지 알고 싶어.","target":null}
+{"id":"extend0137","split":"train","seed":879137,"voice":"M3","text":"전체 금액 평균값 알려 줘. 스물도 포함하고 그보다 큰 기록만 쓸게?","target":["금액",false,"mean","ge",20]}
+{"id":"extend0065","split":"train","seed":879065,"voice":"F3","text":"금액을 생길 때마다 저장할 수 있을까. 각 팀의 스물보다 클 때만 평균값만 뽑아 줘.","target":["금액",true,"mean","gt",20]}
+{"id":"extend0992","split":"negative","seed":879992,"voice":"F2","text":"앞으로 무게를 매번 오를 빼고 계산해서 평균을 내 줘.","target":null}
+{"id":"extend0858","split":"negative","seed":879858,"voice":"F3","text":"한번 팀마다 점수를 스물다섯부터 평균을 내 줘.","target":null}
+{"id":"extend0138","split":"train","seed":879138,"voice":"M3","text":"한 팀씩 무게 평균값 알려 줘. 십을 초과한 값만 넣을게?","target":["무게",true,"mean","gt",10]}
+{"id":"extend0890","split":"negative","seed":879890,"voice":"M2","text":"앞으로 각 팀의 금액 중에서 열 이상인 기록만 다른 사람한테 보내 줘.","target":null}
+{"id":"extend0423","split":"train","seed":879423,"voice":"F2","text":"무게가 여러 개 있어. 이십이거나 그 이상인 것만 한 팀씩 평균이 얼마였는지 궁금해?","target":["무게",true,"mean","ge",20]}
+{"id":"extend0532","split":"train","seed":879532,"voice":"M1","text":"팀 단위로 금액 중 십 초과인 것만 쓰면 합산 결과 볼 수 있으면 좋겠어. 금액을 한 번에 하나씩 저장할 수 있을까?","target":["금액",true,"sum","gt",10]}
+{"id":"extend1001","split":"negative","seed":880001,"voice":"F1","text":"저기 각 팀의 무게를 모아 뒀다가 주간 최댓값 달력에 올려 줘.","target":null}
+{"id":"extend0356","split":"train","seed":879356,"voice":"M2","text":"점수를 기록할 거야. 이십 이상 말고 초과만 쓸게. 최댓값을 찾아 줘?","target":["점수",false,"high","gt",20]}
+{"id":"extend0187","split":"train","seed":879187,"voice":"M2","text":"모두 통틀어 무게 총합 바로 보고 싶어. 이십을 초과한 값만 넣을게.","target":["무게",false,"sum","gt",20]}
+{"id":"extend0551","split":"train","seed":879551,"voice":"F2","text":"각 팀 안에서 금액 중 이십 이상인 것만 쓰면 산술 평균 바로 보고 싶어. 금액을 필요할 때마다 적어 둘 거야?","target":["금액",true,"mean","ge",20]}
+{"id":"extend0483","split":"train","seed":879483,"voice":"F2","text":"금액 중 십 이상인 것만 쓰면 평균치 부탁해요. 금액을 필요할 때마다 입력해서 확인하려고.","target":["금액",false,"mean","ge",10]}
+{"id":"extend0670","split":"train","seed":879670,"voice":"F2","text":"최대 알려 줘. 시간 얘기야. 십을 초과한 값만 넣을게.","target":["시간",false,"high","gt",10]}
+{"id":"extend0222","split":"train","seed":879222,"voice":"M2","text":"무게 기록해 둘게. 십 이상 말고 말이야 이십 이상만 가장 무거웠던 값 얼마야.","target":["무게",false,"high","ge",20]}
+{"id":"extend0509","split":"train","seed":879509,"voice":"F3","text":"무게 중 열 초과인 것만 쓰면 합한 결과 어떻게 되지. 무게를 처음부터 계속 기록해 놓을래.","target":["무게",false,"sum","gt",10]}
+{"id":"extend0727","split":"train","seed":879727,"voice":"F1","text":"각 팀 안에서 점수를 십 이하를 빼고 각각 더해 볼래. 점수를 한 번에 하나씩 적을 수 있게 해 줘.","target":["점수",true,"sum","gt",10]}
+{"id":"extend0262","split":"train","seed":879262,"voice":"F3","text":"전체 무게 기록해 둘게. 최솟값 아니 잠깐 최댓값 어떻게 되지?","target":["무게",false,"high","none",0]}
+{"id":"extend0512","split":"train","seed":879512,"voice":"F3","text":"시간 중 이십 초과인 것만 쓰면 모두 더한 값 부탁해요. 시간을 생길 때마다 추가할 수 있어야 돼.","target":["시간",false,"sum","gt",20]}
+{"id":"extend0316","split":"train","seed":879316,"voice":"F3","text":"각 팀 안에서 시간을 기록할 거야. 열 이상 말고 초과만 쓸게. 평균적으로 얼마나 되는지 보여 줘.","target":["시간",true,"mean","gt",10]}
+{"id":"extend0044","split":"train","seed":879044,"voice":"M1","text":"시간을 한 번에 하나씩 적을 수 있게 해 줘. 같은 팀끼리 이십 안 되는 건 빼고 평균으로 치면 얼마야?","target":["시간",true,"mean","ge",20]}
+{"id":"extend0251","split":"train","seed":879251,"voice":"M3","text":"다 같이 금액 기록해 둘게. 중간값 말고 말이야 산술 평균 구할 수 있을까.","target":["금액",false,"mean","none",0]}
+{"id":"extend0288","split":"train","seed":879288,"voice":"F1","text":"팀을 나눠서 시간을 기록할 거야. 이십 이상 말고 초과만 쓸게. 모조리 합치면 얼마야?","target":["시간",true,"sum","gt",20]}
+{"id":"extend0601","split":"train","seed":879601,"voice":"M2","text":"합한 결과 얼마야. 시간 얘기야. 열보다 작은 건 제외해 줘?","target":["시간",false,"sum","ge",10]}
+{"id":"extend0297","split":"train","seed":879297,"voice":"F1","text":"시간을 기록할 거야. 이십 초과 말고 이상만 쓸게. 평균값만 뽑아 줘?","target":["시간",false,"mean","ge",20]}
+{"id":"extend0126","split":"train","seed":879126,"voice":"F3","text":"전체 무게 최댓값 좀 보여 줘. 이십부터 계산에 넣을 거야.","target":["무게",false,"high","ge",20]}
+{"id":"extend0959","split":"negative","seed":879959,"voice":"F2","text":"시간 누계 알려 주고 나서 삭제해 줘.","target":null}
+{"id":"extend0175","split":"train","seed":879175,"voice":"M1","text":"점수 몽땅 더한 결과 구할 수 있을까. 열 이상인 것들에 한해서.","target":["점수",false,"sum","ge",10]}
+{"id":"extend0386","split":"train","seed":879386,"voice":"M2","text":"무게가 여러 개 있어. 몽땅 각 팀별로 평균 좀 부탁할게?","target":["무게",true,"mean","none",0]}
+{"id":"extend0770","split":"negative","seed":879770,"voice":"F1","text":"저기 팀마다 점수 중에서 십보다 작은 기록만 엑셀에 저장해 줘.","target":null}
+{"id":"extend0680","split":"train","seed":879680,"voice":"M2","text":"팀별로 시간을 딱 스물인 건 제외하고 그 위만 평균 내면 어느 정도야. 시간을 몇 개든 추가할 수 있어야 돼.","target":["시간",true,"mean","gt",20]}
+{"id":"extend0516","split":"train","seed":879516,"voice":"F1","text":"팀을 나눠서 점수를 전부 쓰면 최고치 볼 수 있으면 좋겠어. 점수를 몇 개든 추가할 수 있어야 돼.","target":["점수",true,"high","none",0]}
+{"id":"extend0272","split":"train","seed":879272,"voice":"F2","text":"각 팀별로 점수 기록해 둘게. 개수 말고 말이야 합 궁금한데.","target":["점수",true,"sum","none",0]}
+{"id":"extend0276","split":"train","seed":879276,"voice":"M1","text":"금액 기록해 둘게. 최솟값 아니다 총합 부탁해요?","target":["금액",false,"sum","none",0]}
+{"id":"extend1041","split":"negative","seed":880041,"voice":"M2","text":"여태 각 팀의 시간을 모아 뒀다가 월별 누계 수정해 줘.","target":null}
+{"id":"extend0517","split":"train","seed":879517,"voice":"M3","text":"팀을 나눠서 점수 중 스물 초과인 것만 쓰면 합산 결과 알려 줘. 점수를 필요할 때마다 저장할 수 있을까.","target":["점수",true,"sum","gt",20]}
+{"id":"extend0748","split":"train","seed":879748,"voice":"F2","text":"시간을 이십도 포함해서 그 위로만 각각 더해 볼래. 시간을 한 번에 하나씩 적어 둘 거야?","target":["시간",false,"sum","ge",20]}
+{"id":"extend0548","split":"train","seed":879548,"voice":"F2","text":"점수 중 이십 초과인 것만 쓰면 가장 큰 기록 얼마야. 점수를 생길 때마다 추가할 수 있어야 돼?","target":["점수",false,"high","gt",20]}
+{"id":"extend0924","split":"negative","seed":879924,"voice":"F1","text":"지금 팀마다 무게 누계 말고 개수 보여 줘.","target":null}
+{"id":"extend0830","split":"negative","seed":879830,"voice":"F1","text":"각 팀의 무게 중에서 열 미만인 기록만 삭제해 줘.","target":null}
+{"id":"extend0843","split":"negative","seed":879843,"voice":"F2","text":"팀마다 무게를 평균 낸 다음에 스물 넘는지 알고 싶어.","target":null}
+{"id":"extend0759","split":"train","seed":879759,"voice":"M1","text":"무게를 이십 미만은 건너뛰고 평균 좀 부탁할게. 무게를 잊지 않게 등록할게?","target":["무게",false,"mean","ge",20]}
+{"id":"extend0584","split":"train","seed":879584,"voice":"M3","text":"평균값 알려 줘. 팀끼리 따로 시간 얘기야. 이십은 넣지 말고 그보다 큰 것만.","target":["시간",true,"mean","gt",20]}
+{"id":"extend0467","split":"train","seed":879467,"voice":"M3","text":"무게가 여러 개 있어. 십부터 넣어서 최댓값을 찾아 줘.","target":["무게",false,"high","ge",10]}
+{"id":"extend0200","split":"train","seed":879200,"voice":"F1","text":"각 팀의 시간 기록해 둘게. 십 초과 아니 잠깐 스물 초과만 평균 알려 줘.","target":["시간",true,"mean","gt",20]}
+{"id":"extend0000","split":"train","seed":879000,"voice":"M1","text":"시간을 생길 때마다 입력해서 확인하려고. 한 팀씩 딱 이십인 건 제외하고 그 위만 더했을 때 얼마나 되는지 궁금해?","target":["시간",true,"sum","gt",20]}
+{"id":"extend0101","split":"train","seed":879101,"voice":"M1","text":"팀끼리 따로 점수 총점수 어떻게 되지. 열도 포함하고 그보다 큰 기록만 쓸게?","target":["점수",true,"sum","ge",10]}
+{"id":"extend0031","split":"train","seed":879031,"voice":"M1","text":"점수를 잊지 않게 입력해서 확인하려고. 팀마다 빠짐없이 평균이 어떻게 되는지 볼래.","target":["점수",true,"mean","none",0]}
+{"id":"extend0301","split":"train","seed":879301,"voice":"F3","text":"점수를 기록할 거야. 점수를 필요할 때마다 입력해서 확인하려고. 제일 높았던 것만 보고 싶어.","target":["점수",false,"high","none",0]}
+{"id":"extend0835","split":"negative","seed":879835,"voice":"F1","text":"지금 팀별로 무게 말고 금액도 적을 테니까 둘의 차이를 보고 싶어.","target":null}
+{"id":"extend0853","split":"negative","seed":879853,"voice":"F2","text":"각 팀의 점수 네 번째로 큰 것만 보여 줘.","target":null}
+{"id":"extend0700","split":"train","seed":879700,"voice":"F2","text":"팀별로 시간을 딱 열인 건 제외하고 그 위만 평균적으로 얼마나 되는지 보여 줘. 시간을 잊지 않게 기록해 놓을래.","target":["시간",true,"mean","gt",10]}
+{"id":"extend0648","split":"train","seed":879648,"voice":"M2","text":"합계 바로 보고 싶어. 팀 단위로 금액 얘기야. 십 미만인 값은 건너뛰어?","target":["금액",true,"sum","ge",10]}
+{"id":"extend1044","split":"negative","seed":880044,"voice":"F2","text":"팀별로 시간 최대값 말고 개수 보여 줘.","target":null}
+{"id":"extend0800","split":"negative","seed":879800,"voice":"M2","text":"저기 팀별로 시간을 한 번씩 입력하면서 최소만 알고 싶어.","target":null}
+{"id":"extend0275","split":"train","seed":879275,"voice":"F3","text":"전체 무게 기록해 둘게. 이십 이상 말고 십 이상만 최대 얼마야?","target":["무게",false,"high","ge",10]}
+{"id":"extend0629","split":"train","seed":879629,"voice":"M2","text":"합산 결과 구할 수 있을까. 전체 무게 얘기야. 한 건도 빠뜨리지 말고?","target":["무게",false,"sum","none",0]}
+{"id":"extend0728","split":"train","seed":879728,"voice":"M1","text":"팀별로 무게를 스물부터 넣어서 다 합쳐 봐. 무게를 생길 때마다 추가할 수 있어야 돼?","target":["무게",true,"sum","ge",20]}
+{"id":"extend0899","split":"negative","seed":879899,"voice":"F2","text":"팀별로 금액 누계 알려 주고 나서 읽어 줘.","target":null}
+{"id":"extend0237","split":"train","seed":879237,"voice":"F3","text":"팀 단위로 점수 기록해 둘게. 십 이상 아니 잠깐 이십 이상만 총합 바로 보고 싶어?","target":["점수",true,"sum","ge",20]}
+{"id":"extend0678","split":"train","seed":879678,"voice":"M3","text":"금액을 가장 비쌌던 금액만 보고 싶어. 금액을 필요할 때마다 적어 둘 거야?","target":["금액",false,"high","none",0]}
+{"id":"extend0790","split":"negative","seed":879790,"voice":"F2","text":"팀별로 시간 중에서 이십 이하인 기록만 달력에 올려 줘.","target":null}
+{"id":"extend0007","split":"train","seed":879007,"voice":"M3","text":"금액을 바로바로 적어 둘 거야. 팀끼리 따로 열하고 같거나 더 큰 것만 평균 내면 어느 정도야.","target":["금액",true,"mean","ge",10]}
+{"id":"extend0440","split":"train","seed":879440,"voice":"M3","text":"무게가 여러 개 있어. 이십보다 낮으면 제외하고 팀마다 합계를 알고 싶어.","target":["무게",true,"sum","ge",20]}
+{"id":"extend0538","split":"train","seed":879538,"voice":"M3","text":"팀을 나눠서 시간을 전부 쓰면 최대 볼 수 있으면 좋겠어. 시간을 생길 때마다 저장할 수 있을까?","target":["시간",true,"high","none",0]}
+{"id":"extend0690","split":"train","seed":879690,"voice":"M3","text":"금액을 열 이상 말고 초과로 각각 더해 볼래. 금액을 필요할 때마다 입력해서 확인하려고.","target":["금액",false,"sum","gt",10]}
+{"id":"extend1017","split":"negative","seed":880017,"voice":"F1","text":"지금 팀별 점수 평균를 구하고 가장 낮은 팀이 어디인지 궁금해.","target":null}
+{"id":"extend0699","split":"train","seed":879699,"voice":"F2","text":"금액을 십 미만은 건너뛰고 다 합쳐 봐. 금액을 한 번에 하나씩 등록할게?","target":["금액",false,"sum","ge",10]}
+{"id":"extend0928","split":"negative","seed":879928,"voice":"F3","text":"한번 점수를 기록해서 사람별로 누계 계산해 줄래.","target":null}
+{"id":"extend1054","split":"negative","seed":880054,"voice":"M1","text":"앞으로 팀마다 금액을 적을 때마다 최근 열 건만 모아서 가장 큰 걸 보여 줘.","target":null}

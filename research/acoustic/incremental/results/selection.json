@@ -1,0 +1,2039 @@
+[
+  {
+    "name": "old/pool",
+    "fixed": {
+      "n": 80,
+      "final": 46,
+      "beforeFlush": 27,
+      "clean": 18,
+      "wrong": 18,
+      "declined": 20,
+      "outside": 40,
+      "false": 21,
+      "outsideDraft": 14,
+      "slots": [
+        79,
+        77,
+        59,
+        65,
+        79
+      ],
+      "early40": 25,
+      "clean40": 16
+    },
+    "policy": {
+      "end": 0.2,
+      "draft": 0.35,
+      "evidence": 0.6,
+      "dwell": 1,
+      "minimum": 0.33,
+      "neutral": 0.997,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 46,
+      "beforeFlush": 28,
+      "clean": 24,
+      "wrong": 12,
+      "declined": 20,
+      "outside": 40,
+      "false": 21,
+      "outsideDraft": 13,
+      "slots": [
+        79,
+        77,
+        59,
+        65,
+        79
+      ],
+      "early40": 26,
+      "clean40": 22
+    },
+    "jitter": null,
+    "rank": -2.83875,
+    "legacyExample": null
+  },
+  {
+    "name": "small/pool",
+    "fixed": {
+      "n": 80,
+      "final": 71,
+      "beforeFlush": 59,
+      "clean": 44,
+      "wrong": 20,
+      "declined": 5,
+      "outside": 40,
+      "false": 22,
+      "outsideDraft": 19,
+      "slots": [
+        80,
+        79,
+        79,
+        73,
+        80
+      ],
+      "early40": 57,
+      "clean40": 42
+    },
+    "policy": {
+      "end": 0.95,
+      "draft": 0.93,
+      "evidence": 0.9,
+      "dwell": 1,
+      "minimum": 0.9,
+      "neutral": 0.0,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 59,
+      "beforeFlush": 56,
+      "clean": 44,
+      "wrong": 16,
+      "declined": 20,
+      "outside": 40,
+      "false": 12,
+      "outsideDraft": 17,
+      "slots": [
+        80,
+        79,
+        79,
+        73,
+        80
+      ],
+      "early40": 54,
+      "clean40": 42
+    },
+    "jitter": null,
+    "rank": 0.1325,
+    "legacyExample": null
+  },
+  {
+    "name": "wait/pool",
+    "fixed": {
+      "n": 80,
+      "final": 70,
+      "beforeFlush": 56,
+      "clean": 41,
+      "wrong": 18,
+      "declined": 6,
+      "outside": 40,
+      "false": 20,
+      "outsideDraft": 17,
+      "slots": [
+        80,
+        79,
+        79,
+        71,
+        80
+      ],
+      "early40": 53,
+      "clean40": 38
+    },
+    "policy": {
+      "end": 0.5,
+      "draft": 0.6,
+      "evidence": 0.72,
+      "dwell": 1,
+      "minimum": 0.8,
+      "neutral": 0.0,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 59,
+      "beforeFlush": 56,
+      "clean": 41,
+      "wrong": 19,
+      "declined": 20,
+      "outside": 40,
+      "false": 14,
+      "outsideDraft": 19,
+      "slots": [
+        80,
+        79,
+        79,
+        71,
+        80
+      ],
+      "early40": 53,
+      "clean40": 38
+    },
+    "jitter": null,
+    "rank": -0.29937,
+    "legacyExample": null
+  },
+  {
+    "name": "full/pool",
+    "fixed": {
+      "n": 80,
+      "final": 69,
+      "beforeFlush": 56,
+      "clean": 44,
+      "wrong": 14,
+      "declined": 7,
+      "outside": 40,
+      "false": 16,
+      "outsideDraft": 16,
+      "slots": [
+        80,
+        79,
+        78,
+        73,
+        77
+      ],
+      "early40": 54,
+      "clean40": 42
+    },
+    "policy": {
+      "end": 0.5,
+      "draft": 0.82,
+      "evidence": 0.8,
+      "dwell": 1,
+      "minimum": 0.8,
+      "neutral": 0.0,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 59,
+      "beforeFlush": 56,
+      "clean": 44,
+      "wrong": 14,
+      "declined": 19,
+      "outside": 40,
+      "false": 12,
+      "outsideDraft": 16,
+      "slots": [
+        80,
+        79,
+        78,
+        73,
+        77
+      ],
+      "early40": 54,
+      "clean40": 42
+    },
+    "jitter": {
+      "n": 80,
+      "final": 57,
+      "beforeFlush": 56,
+      "clean": 46,
+      "wrong": 11,
+      "declined": 22,
+      "outside": 40,
+      "false": 10,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        78,
+        78,
+        70,
+        75
+      ],
+      "early40": 51,
+      "clean40": 41
+    },
+    "rank": 0.261875,
+    "legacyExample": true,
+    "base": "full/pool",
+    "add": null,
+    "guard": null,
+    "parameters": 113595
+  },
+  {
+    "name": "full/gru",
+    "fixed": {
+      "n": 80,
+      "final": 69,
+      "beforeFlush": 61,
+      "clean": 52,
+      "wrong": 14,
+      "declined": 6,
+      "outside": 40,
+      "false": 17,
+      "outsideDraft": 15,
+      "slots": [
+        80,
+        79,
+        79,
+        72,
+        75
+      ],
+      "early40": 59,
+      "clean40": 50
+    },
+    "policy": {
+      "end": 0.995,
+      "draft": 0.6,
+      "evidence": 0.72,
+      "dwell": 1,
+      "minimum": 0.33,
+      "neutral": 0.0,
+      "keep": true
+    },
+    "metrics": {
+      "n": 80,
+      "final": 68,
+      "beforeFlush": 67,
+      "clean": 52,
+      "wrong": 18,
+      "declined": 8,
+      "outside": 40,
+      "false": 15,
+      "outsideDraft": 16,
+      "slots": [
+        80,
+        79,
+        79,
+        72,
+        75
+      ],
+      "early40": 65,
+      "clean40": 50
+    },
+    "jitter": {
+      "n": 80,
+      "final": 68,
+      "beforeFlush": 66,
+      "clean": 52,
+      "wrong": 17,
+      "declined": 8,
+      "outside": 40,
+      "false": 16,
+      "outsideDraft": 18,
+      "slots": [
+        80,
+        78,
+        80,
+        74,
+        76
+      ],
+      "early40": 62,
+      "clean40": 48
+    },
+    "rank": 0.02656,
+    "legacyExample": true,
+    "base": "full/gru",
+    "add": null,
+    "guard": null,
+    "parameters": 169467
+  },
+  {
+    "name": "full/causal",
+    "fixed": {
+      "n": 80,
+      "final": 68,
+      "beforeFlush": 57,
+      "clean": 51,
+      "wrong": 9,
+      "declined": 8,
+      "outside": 40,
+      "false": 16,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        77,
+        79,
+        71,
+        78
+      ],
+      "early40": 53,
+      "clean40": 48
+    },
+    "policy": {
+      "end": 0.95,
+      "draft": 0.6,
+      "evidence": 0.72,
+      "dwell": 1,
+      "minimum": 0.9,
+      "neutral": 0.0,
+      "keep": true
+    },
+    "metrics": {
+      "n": 80,
+      "final": 57,
+      "beforeFlush": 55,
+      "clean": 47,
+      "wrong": 14,
+      "declined": 22,
+      "outside": 40,
+      "false": 8,
+      "outsideDraft": 16,
+      "slots": [
+        80,
+        77,
+        79,
+        71,
+        78
+      ],
+      "early40": 52,
+      "clean40": 44
+    },
+    "jitter": {
+      "n": 80,
+      "final": 58,
+      "beforeFlush": 58,
+      "clean": 49,
+      "wrong": 13,
+      "declined": 21,
+      "outside": 40,
+      "false": 12,
+      "outsideDraft": 18,
+      "slots": [
+        79,
+        79,
+        80,
+        74,
+        78
+      ],
+      "early40": 52,
+      "clean40": 45
+    },
+    "rank": 0.305625,
+    "legacyExample": true,
+    "base": "full/causal",
+    "add": null,
+    "guard": null,
+    "parameters": 188379
+  },
+  {
+    "name": "full/slots",
+    "fixed": {
+      "n": 80,
+      "final": 65,
+      "beforeFlush": 59,
+      "clean": 48,
+      "wrong": 14,
+      "declined": 12,
+      "outside": 40,
+      "false": 13,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        77,
+        68,
+        72
+      ],
+      "early40": 57,
+      "clean40": 46
+    },
+    "policy": {
+      "end": 0.95,
+      "draft": 0.93,
+      "evidence": 0.9,
+      "dwell": 1,
+      "minimum": 0.9,
+      "neutral": 0.0,
+      "keep": true
+    },
+    "metrics": {
+      "n": 80,
+      "final": 56,
+      "beforeFlush": 54,
+      "clean": 47,
+      "wrong": 10,
+      "declined": 21,
+      "outside": 40,
+      "false": 6,
+      "outsideDraft": 11,
+      "slots": [
+        80,
+        79,
+        77,
+        68,
+        72
+      ],
+      "early40": 53,
+      "clean40": 46
+    },
+    "jitter": {
+      "n": 80,
+      "final": 55,
+      "beforeFlush": 54,
+      "clean": 48,
+      "wrong": 9,
+      "declined": 23,
+      "outside": 40,
+      "false": 7,
+      "outsideDraft": 10,
+      "slots": [
+        80,
+        79,
+        79,
+        68,
+        74
+      ],
+      "early40": 50,
+      "clean40": 44
+    },
+    "rank": 0.69219,
+    "legacyExample": true,
+    "base": "full/slots",
+    "add": null,
+    "guard": null,
+    "parameters": 117957
+  },
+  {
+    "name": "plain/pool",
+    "fixed": {
+      "n": 80,
+      "final": 70,
+      "beforeFlush": 57,
+      "clean": 44,
+      "wrong": 16,
+      "declined": 6,
+      "outside": 40,
+      "false": 18,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        78,
+        76,
+        79
+      ],
+      "early40": 54,
+      "clean40": 41
+    },
+    "policy": {
+      "end": 0.5,
+      "draft": 0.35,
+      "evidence": 0.6,
+      "dwell": 1,
+      "minimum": 0.8,
+      "neutral": 0.96,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 64,
+      "beforeFlush": 58,
+      "clean": 48,
+      "wrong": 13,
+      "declined": 13,
+      "outside": 40,
+      "false": 12,
+      "outsideDraft": 13,
+      "slots": [
+        80,
+        79,
+        78,
+        76,
+        79
+      ],
+      "early40": 56,
+      "clean40": 46
+    },
+    "jitter": {
+      "n": 80,
+      "final": 61,
+      "beforeFlush": 56,
+      "clean": 42,
+      "wrong": 18,
+      "declined": 17,
+      "outside": 40,
+      "false": 13,
+      "outsideDraft": 15,
+      "slots": [
+        80,
+        79,
+        80,
+        73,
+        77
+      ],
+      "early40": 52,
+      "clean40": 38
+    },
+    "rank": 0.188435,
+    "legacyExample": true,
+    "base": "plain/pool",
+    "add": null,
+    "guard": null,
+    "parameters": 113595
+  },
+  {
+    "name": "parts/slots",
+    "fixed": {
+      "n": 80,
+      "final": 64,
+      "beforeFlush": 47,
+      "clean": 38,
+      "wrong": 13,
+      "declined": 13,
+      "outside": 40,
+      "false": 10,
+      "outsideDraft": 10,
+      "slots": [
+        80,
+        79,
+        79,
+        67,
+        73
+      ],
+      "early40": 45,
+      "clean40": 36
+    },
+    "policy": {
+      "end": 0.995,
+      "draft": 0.35,
+      "evidence": 0.6,
+      "dwell": 1,
+      "minimum": 0.33,
+      "neutral": 0.0,
+      "keep": true
+    },
+    "metrics": {
+      "n": 80,
+      "final": 63,
+      "beforeFlush": 59,
+      "clean": 45,
+      "wrong": 19,
+      "declined": 14,
+      "outside": 40,
+      "false": 7,
+      "outsideDraft": 11,
+      "slots": [
+        80,
+        79,
+        79,
+        67,
+        73
+      ],
+      "early40": 57,
+      "clean40": 43
+    },
+    "jitter": {
+      "n": 80,
+      "final": 57,
+      "beforeFlush": 57,
+      "clean": 46,
+      "wrong": 16,
+      "declined": 18,
+      "outside": 40,
+      "false": 8,
+      "outsideDraft": 11,
+      "slots": [
+        80,
+        79,
+        76,
+        68,
+        73
+      ],
+      "early40": 52,
+      "clean40": 41
+    },
+    "rank": 0.60719,
+    "legacyExample": true,
+    "base": "parts/slots",
+    "add": null,
+    "guard": null,
+    "parameters": 117957
+  },
+  {
+    "name": "balanced/slots",
+    "fixed": {
+      "n": 80,
+      "final": 65,
+      "beforeFlush": 55,
+      "clean": 46,
+      "wrong": 12,
+      "declined": 12,
+      "outside": 40,
+      "false": 12,
+      "outsideDraft": 12,
+      "slots": [
+        80,
+        79,
+        78,
+        70,
+        72
+      ],
+      "early40": 53,
+      "clean40": 44
+    },
+    "policy": {
+      "end": 0.995,
+      "draft": 0.82,
+      "evidence": 0.8,
+      "dwell": 1,
+      "minimum": 0.33,
+      "neutral": 0.0,
+      "keep": true
+    },
+    "metrics": {
+      "n": 80,
+      "final": 63,
+      "beforeFlush": 55,
+      "clean": 46,
+      "wrong": 12,
+      "declined": 14,
+      "outside": 40,
+      "false": 9,
+      "outsideDraft": 12,
+      "slots": [
+        80,
+        79,
+        78,
+        70,
+        72
+      ],
+      "early40": 53,
+      "clean40": 44
+    },
+    "jitter": {
+      "n": 80,
+      "final": 60,
+      "beforeFlush": 56,
+      "clean": 47,
+      "wrong": 12,
+      "declined": 16,
+      "outside": 40,
+      "false": 9,
+      "outsideDraft": 11,
+      "slots": [
+        80,
+        79,
+        78,
+        68,
+        74
+      ],
+      "early40": 52,
+      "clean40": 43
+    },
+    "rank": 0.672815,
+    "legacyExample": true,
+    "base": "balanced/slots",
+    "add": null,
+    "guard": null,
+    "parameters": 117957
+  },
+  {
+    "name": "targeted/pool",
+    "fixed": {
+      "n": 80,
+      "final": 62,
+      "beforeFlush": 55,
+      "clean": 46,
+      "wrong": 14,
+      "declined": 14,
+      "outside": 40,
+      "false": 11,
+      "outsideDraft": 14,
+      "slots": [
+        79,
+        79,
+        76,
+        69,
+        77
+      ],
+      "early40": 53,
+      "clean40": 44
+    },
+    "policy": {
+      "end": 0.995,
+      "draft": 0.35,
+      "evidence": 0.6,
+      "dwell": 1,
+      "minimum": 0.33,
+      "neutral": 0.0,
+      "keep": true
+    },
+    "metrics": {
+      "n": 80,
+      "final": 62,
+      "beforeFlush": 60,
+      "clean": 45,
+      "wrong": 19,
+      "declined": 14,
+      "outside": 40,
+      "false": 8,
+      "outsideDraft": 15,
+      "slots": [
+        79,
+        79,
+        76,
+        69,
+        77
+      ],
+      "early40": 58,
+      "clean40": 43
+    },
+    "jitter": {
+      "n": 80,
+      "final": 62,
+      "beforeFlush": 62,
+      "clean": 49,
+      "wrong": 17,
+      "declined": 15,
+      "outside": 40,
+      "false": 10,
+      "outsideDraft": 14,
+      "slots": [
+        78,
+        79,
+        76,
+        68,
+        77
+      ],
+      "early40": 59,
+      "clean40": 46
+    },
+    "rank": 0.61844,
+    "legacyExample": true,
+    "base": "targeted/pool",
+    "add": null,
+    "guard": null,
+    "parameters": 113595
+  },
+  {
+    "name": "full/pool+full/gru",
+    "fixed": {
+      "n": 80,
+      "final": 72,
+      "beforeFlush": 62,
+      "clean": 49,
+      "wrong": 17,
+      "declined": 5,
+      "outside": 40,
+      "false": 16,
+      "outsideDraft": 16,
+      "slots": [
+        80,
+        79,
+        79,
+        74,
+        75
+      ],
+      "early40": 60,
+      "clean40": 47
+    },
+    "policy": {
+      "end": 0.5,
+      "draft": 0.35,
+      "evidence": 0.6,
+      "dwell": 1,
+      "minimum": 0.8,
+      "neutral": 0.96,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 66,
+      "beforeFlush": 56,
+      "clean": 50,
+      "wrong": 9,
+      "declined": 12,
+      "outside": 40,
+      "false": 12,
+      "outsideDraft": 18,
+      "slots": [
+        80,
+        79,
+        79,
+        74,
+        75
+      ],
+      "early40": 54,
+      "clean40": 48
+    },
+    "jitter": {
+      "n": 80,
+      "final": 63,
+      "beforeFlush": 56,
+      "clean": 50,
+      "wrong": 9,
+      "declined": 15,
+      "outside": 40,
+      "false": 13,
+      "outsideDraft": 15,
+      "slots": [
+        80,
+        79,
+        80,
+        73,
+        75
+      ],
+      "early40": 53,
+      "clean40": 47
+    },
+    "rank": 0.364065,
+    "legacyExample": true,
+    "base": "full/pool",
+    "add": "full/gru",
+    "guard": null,
+    "parameters": 283062
+  },
+  {
+    "name": "full/pool+full/slots",
+    "fixed": {
+      "n": 80,
+      "final": 66,
+      "beforeFlush": 60,
+      "clean": 48,
+      "wrong": 15,
+      "declined": 10,
+      "outside": 40,
+      "false": 16,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        78,
+        69,
+        74
+      ],
+      "early40": 58,
+      "clean40": 46
+    },
+    "policy": {
+      "end": 0.5,
+      "draft": 0.6,
+      "evidence": 0.72,
+      "dwell": 1,
+      "minimum": 0.8,
+      "neutral": 0.96,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 61,
+      "beforeFlush": 56,
+      "clean": 50,
+      "wrong": 8,
+      "declined": 17,
+      "outside": 40,
+      "false": 10,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        78,
+        69,
+        74
+      ],
+      "early40": 54,
+      "clean40": 48
+    },
+    "jitter": {
+      "n": 80,
+      "final": 62,
+      "beforeFlush": 56,
+      "clean": 52,
+      "wrong": 6,
+      "declined": 16,
+      "outside": 40,
+      "false": 12,
+      "outsideDraft": 12,
+      "slots": [
+        80,
+        79,
+        79,
+        69,
+        76
+      ],
+      "early40": 52,
+      "clean40": 48
+    },
+    "rank": 0.501875,
+    "legacyExample": true,
+    "base": "full/pool",
+    "add": "full/slots",
+    "guard": null,
+    "parameters": 231552
+  },
+  {
+    "name": "full/gru+full/slots",
+    "fixed": {
+      "n": 80,
+      "final": 66,
+      "beforeFlush": 59,
+      "clean": 48,
+      "wrong": 14,
+      "declined": 11,
+      "outside": 40,
+      "false": 16,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        78,
+        69,
+        75
+      ],
+      "early40": 56,
+      "clean40": 45
+    },
+    "policy": {
+      "end": 0.5,
+      "draft": 0.6,
+      "evidence": 0.72,
+      "dwell": 1,
+      "minimum": 0.8,
+      "neutral": 0.96,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 62,
+      "beforeFlush": 56,
+      "clean": 51,
+      "wrong": 7,
+      "declined": 15,
+      "outside": 40,
+      "false": 11,
+      "outsideDraft": 16,
+      "slots": [
+        80,
+        79,
+        78,
+        69,
+        75
+      ],
+      "early40": 54,
+      "clean40": 49
+    },
+    "jitter": {
+      "n": 80,
+      "final": 63,
+      "beforeFlush": 59,
+      "clean": 54,
+      "wrong": 8,
+      "declined": 14,
+      "outside": 40,
+      "false": 11,
+      "outsideDraft": 13,
+      "slots": [
+        80,
+        79,
+        80,
+        72,
+        75
+      ],
+      "early40": 55,
+      "clean40": 50
+    },
+    "rank": 0.585625,
+    "legacyExample": true,
+    "base": "full/gru",
+    "add": "full/slots",
+    "guard": null,
+    "parameters": 287424
+  },
+  {
+    "name": "full/pool+guard",
+    "fixed": {
+      "n": 80,
+      "final": 70,
+      "beforeFlush": 50,
+      "clean": 41,
+      "wrong": 12,
+      "declined": 6,
+      "outside": 40,
+      "false": 15,
+      "outsideDraft": 15,
+      "slots": [
+        80,
+        79,
+        78,
+        73,
+        77
+      ],
+      "early40": 48,
+      "clean40": 39
+    },
+    "policy": {
+      "end": 0.5,
+      "draft": 0.35,
+      "evidence": 0.6,
+      "dwell": 1,
+      "minimum": 0.8,
+      "neutral": 0.96,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 59,
+      "beforeFlush": 56,
+      "clean": 49,
+      "wrong": 8,
+      "declined": 19,
+      "outside": 40,
+      "false": 11,
+      "outsideDraft": 17,
+      "slots": [
+        80,
+        79,
+        78,
+        73,
+        77
+      ],
+      "early40": 54,
+      "clean40": 47
+    },
+    "jitter": {
+      "n": 80,
+      "final": 57,
+      "beforeFlush": 52,
+      "clean": 44,
+      "wrong": 9,
+      "declined": 22,
+      "outside": 40,
+      "false": 8,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        78,
+        78,
+        70,
+        75
+      ],
+      "early40": 49,
+      "clean40": 41
+    },
+    "rank": 0.45219,
+    "legacyExample": true,
+    "base": "full/pool",
+    "add": null,
+    "guard": "guard",
+    "parameters": 185464
+  },
+  {
+    "name": "full/gru+guard",
+    "fixed": {
+      "n": 80,
+      "final": 67,
+      "beforeFlush": 55,
+      "clean": 49,
+      "wrong": 10,
+      "declined": 8,
+      "outside": 40,
+      "false": 19,
+      "outsideDraft": 13,
+      "slots": [
+        80,
+        79,
+        79,
+        72,
+        75
+      ],
+      "early40": 53,
+      "clean40": 47
+    },
+    "policy": {
+      "end": 0.995,
+      "draft": 0.6,
+      "evidence": 0.72,
+      "dwell": 1,
+      "minimum": 0.33,
+      "neutral": 0.0,
+      "keep": true
+    },
+    "metrics": {
+      "n": 80,
+      "final": 65,
+      "beforeFlush": 64,
+      "clean": 52,
+      "wrong": 15,
+      "declined": 12,
+      "outside": 40,
+      "false": 14,
+      "outsideDraft": 17,
+      "slots": [
+        80,
+        79,
+        79,
+        72,
+        75
+      ],
+      "early40": 62,
+      "clean40": 50
+    },
+    "jitter": {
+      "n": 80,
+      "final": 62,
+      "beforeFlush": 62,
+      "clean": 52,
+      "wrong": 13,
+      "declined": 14,
+      "outside": 40,
+      "false": 13,
+      "outsideDraft": 17,
+      "slots": [
+        80,
+        78,
+        80,
+        74,
+        76
+      ],
+      "early40": 57,
+      "clean40": 47
+    },
+    "rank": 0.302185,
+    "legacyExample": true,
+    "base": "full/gru",
+    "add": null,
+    "guard": "guard",
+    "parameters": 241336
+  },
+  {
+    "name": "full/causal+guard",
+    "fixed": {
+      "n": 80,
+      "final": 64,
+      "beforeFlush": 52,
+      "clean": 46,
+      "wrong": 9,
+      "declined": 12,
+      "outside": 40,
+      "false": 17,
+      "outsideDraft": 15,
+      "slots": [
+        80,
+        77,
+        79,
+        71,
+        78
+      ],
+      "early40": 49,
+      "clean40": 44
+    },
+    "policy": {
+      "end": 0.5,
+      "draft": 0.35,
+      "evidence": 0.6,
+      "dwell": 1,
+      "minimum": 0.8,
+      "neutral": 0.96,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 60,
+      "beforeFlush": 56,
+      "clean": 48,
+      "wrong": 13,
+      "declined": 19,
+      "outside": 40,
+      "false": 12,
+      "outsideDraft": 15,
+      "slots": [
+        80,
+        77,
+        79,
+        71,
+        78
+      ],
+      "early40": 53,
+      "clean40": 46
+    },
+    "jitter": {
+      "n": 80,
+      "final": 59,
+      "beforeFlush": 58,
+      "clean": 50,
+      "wrong": 12,
+      "declined": 18,
+      "outside": 40,
+      "false": 15,
+      "outsideDraft": 18,
+      "slots": [
+        79,
+        79,
+        80,
+        74,
+        78
+      ],
+      "early40": 52,
+      "clean40": 46
+    },
+    "rank": 0.07344,
+    "legacyExample": true,
+    "base": "full/causal",
+    "add": null,
+    "guard": "guard",
+    "parameters": 260248
+  },
+  {
+    "name": "full/slots+guard",
+    "fixed": {
+      "n": 80,
+      "final": 65,
+      "beforeFlush": 58,
+      "clean": 49,
+      "wrong": 12,
+      "declined": 12,
+      "outside": 40,
+      "false": 14,
+      "outsideDraft": 12,
+      "slots": [
+        80,
+        79,
+        77,
+        68,
+        72
+      ],
+      "early40": 56,
+      "clean40": 47
+    },
+    "policy": {
+      "end": 0.995,
+      "draft": 0.82,
+      "evidence": 0.8,
+      "dwell": 1,
+      "minimum": 0.33,
+      "neutral": 0.0,
+      "keep": true
+    },
+    "metrics": {
+      "n": 80,
+      "final": 61,
+      "beforeFlush": 58,
+      "clean": 49,
+      "wrong": 12,
+      "declined": 16,
+      "outside": 40,
+      "false": 8,
+      "outsideDraft": 12,
+      "slots": [
+        80,
+        79,
+        77,
+        68,
+        72
+      ],
+      "early40": 56,
+      "clean40": 47
+    },
+    "jitter": {
+      "n": 80,
+      "final": 59,
+      "beforeFlush": 58,
+      "clean": 52,
+      "wrong": 9,
+      "declined": 18,
+      "outside": 40,
+      "false": 10,
+      "outsideDraft": 12,
+      "slots": [
+        80,
+        79,
+        79,
+        68,
+        74
+      ],
+      "early40": 52,
+      "clean40": 46
+    },
+    "rank": 0.726255,
+    "legacyExample": true,
+    "base": "full/slots",
+    "add": null,
+    "guard": "guard",
+    "parameters": 189826
+  },
+  {
+    "name": "full/pool+context",
+    "fixed": {
+      "n": 80,
+      "final": 70,
+      "beforeFlush": 57,
+      "clean": 45,
+      "wrong": 15,
+      "declined": 6,
+      "outside": 40,
+      "false": 16,
+      "outsideDraft": 16,
+      "slots": [
+        80,
+        79,
+        78,
+        73,
+        77
+      ],
+      "early40": 55,
+      "clean40": 43
+    },
+    "policy": {
+      "end": 0.5,
+      "draft": 0.35,
+      "evidence": 0.6,
+      "dwell": 1,
+      "minimum": 0.8,
+      "neutral": 0.96,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 59,
+      "beforeFlush": 56,
+      "clean": 49,
+      "wrong": 9,
+      "declined": 19,
+      "outside": 40,
+      "false": 12,
+      "outsideDraft": 17,
+      "slots": [
+        80,
+        79,
+        78,
+        73,
+        77
+      ],
+      "early40": 54,
+      "clean40": 47
+    },
+    "jitter": {
+      "n": 80,
+      "final": 57,
+      "beforeFlush": 52,
+      "clean": 44,
+      "wrong": 9,
+      "declined": 22,
+      "outside": 40,
+      "false": 10,
+      "outsideDraft": 15,
+      "slots": [
+        80,
+        78,
+        78,
+        70,
+        75
+      ],
+      "early40": 49,
+      "clean40": 41
+    },
+    "rank": 0.273125,
+    "legacyExample": true,
+    "base": "full/pool",
+    "add": null,
+    "guard": "context",
+    "parameters": 185464
+  },
+  {
+    "name": "full/gru+context",
+    "fixed": {
+      "n": 80,
+      "final": 70,
+      "beforeFlush": 62,
+      "clean": 52,
+      "wrong": 14,
+      "declined": 5,
+      "outside": 40,
+      "false": 18,
+      "outsideDraft": 16,
+      "slots": [
+        80,
+        79,
+        79,
+        72,
+        75
+      ],
+      "early40": 60,
+      "clean40": 50
+    },
+    "policy": {
+      "end": 0.995,
+      "draft": 0.6,
+      "evidence": 0.72,
+      "dwell": 1,
+      "minimum": 0.33,
+      "neutral": 0.0,
+      "keep": true
+    },
+    "metrics": {
+      "n": 80,
+      "final": 69,
+      "beforeFlush": 68,
+      "clean": 54,
+      "wrong": 17,
+      "declined": 7,
+      "outside": 40,
+      "false": 14,
+      "outsideDraft": 17,
+      "slots": [
+        80,
+        79,
+        79,
+        72,
+        75
+      ],
+      "early40": 66,
+      "clean40": 52
+    },
+    "jitter": {
+      "n": 80,
+      "final": 67,
+      "beforeFlush": 66,
+      "clean": 53,
+      "wrong": 16,
+      "declined": 9,
+      "outside": 40,
+      "false": 15,
+      "outsideDraft": 18,
+      "slots": [
+        80,
+        78,
+        80,
+        74,
+        76
+      ],
+      "early40": 62,
+      "clean40": 49
+    },
+    "rank": 0.195,
+    "legacyExample": true,
+    "base": "full/gru",
+    "add": null,
+    "guard": "context",
+    "parameters": 241336
+  },
+  {
+    "name": "full/causal+context",
+    "fixed": {
+      "n": 80,
+      "final": 67,
+      "beforeFlush": 61,
+      "clean": 51,
+      "wrong": 13,
+      "declined": 9,
+      "outside": 40,
+      "false": 17,
+      "outsideDraft": 15,
+      "slots": [
+        80,
+        77,
+        79,
+        71,
+        78
+      ],
+      "early40": 56,
+      "clean40": 47
+    },
+    "policy": {
+      "end": 0.95,
+      "draft": 0.6,
+      "evidence": 0.72,
+      "dwell": 1,
+      "minimum": 0.9,
+      "neutral": 0.96,
+      "keep": true
+    },
+    "metrics": {
+      "n": 80,
+      "final": 55,
+      "beforeFlush": 52,
+      "clean": 45,
+      "wrong": 12,
+      "declined": 24,
+      "outside": 40,
+      "false": 8,
+      "outsideDraft": 15,
+      "slots": [
+        80,
+        77,
+        79,
+        71,
+        78
+      ],
+      "early40": 50,
+      "clean40": 43
+    },
+    "jitter": {
+      "n": 80,
+      "final": 57,
+      "beforeFlush": 57,
+      "clean": 48,
+      "wrong": 12,
+      "declined": 22,
+      "outside": 40,
+      "false": 13,
+      "outsideDraft": 16,
+      "slots": [
+        79,
+        79,
+        80,
+        74,
+        78
+      ],
+      "early40": 51,
+      "clean40": 44
+    },
+    "rank": 0.16469,
+    "legacyExample": true,
+    "base": "full/causal",
+    "add": null,
+    "guard": "context",
+    "parameters": 260248
+  },
+  {
+    "name": "full/slots+context",
+    "fixed": {
+      "n": 80,
+      "final": 66,
+      "beforeFlush": 58,
+      "clean": 47,
+      "wrong": 14,
+      "declined": 11,
+      "outside": 40,
+      "false": 13,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        77,
+        68,
+        72
+      ],
+      "early40": 56,
+      "clean40": 45
+    },
+    "policy": {
+      "end": 0.995,
+      "draft": 0.82,
+      "evidence": 0.8,
+      "dwell": 1,
+      "minimum": 0.33,
+      "neutral": 0.0,
+      "keep": true
+    },
+    "metrics": {
+      "n": 80,
+      "final": 62,
+      "beforeFlush": 58,
+      "clean": 47,
+      "wrong": 14,
+      "declined": 15,
+      "outside": 40,
+      "false": 10,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        77,
+        68,
+        72
+      ],
+      "early40": 56,
+      "clean40": 45
+    },
+    "jitter": {
+      "n": 80,
+      "final": 63,
+      "beforeFlush": 61,
+      "clean": 52,
+      "wrong": 12,
+      "declined": 14,
+      "outside": 40,
+      "false": 9,
+      "outsideDraft": 12,
+      "slots": [
+        80,
+        79,
+        79,
+        68,
+        74
+      ],
+      "early40": 56,
+      "clean40": 47
+    },
+    "rank": 0.76125,
+    "legacyExample": true,
+    "base": "full/slots",
+    "add": null,
+    "guard": "context",
+    "parameters": 189826
+  },
+  {
+    "name": "lexical",
+    "fixed": {
+      "n": 80,
+      "final": 45,
+      "beforeFlush": 27,
+      "clean": 23,
+      "wrong": 10,
+      "declined": 23,
+      "outside": 40,
+      "false": 10,
+      "outsideDraft": 6,
+      "slots": [
+        77,
+        71,
+        72,
+        73,
+        71
+      ],
+      "early40": 24,
+      "clean40": 20
+    },
+    "policy": {
+      "end": 0.2,
+      "draft": 0.35,
+      "evidence": 0.6,
+      "dwell": 1,
+      "minimum": 0.33,
+      "neutral": 0.96,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 53,
+      "beforeFlush": 32,
+      "clean": 27,
+      "wrong": 12,
+      "declined": 14,
+      "outside": 40,
+      "false": 14,
+      "outsideDraft": 11,
+      "slots": [
+        77,
+        71,
+        72,
+        73,
+        71
+      ],
+      "early40": 30,
+      "clean40": 25
+    },
+    "jitter": {
+      "n": 80,
+      "final": 56,
+      "beforeFlush": 42,
+      "clean": 37,
+      "wrong": 12,
+      "declined": 12,
+      "outside": 40,
+      "false": 16,
+      "outsideDraft": 13,
+      "slots": [
+        80,
+        74,
+        74,
+        74,
+        73
+      ],
+      "early40": 33,
+      "clean40": 28
+    },
+    "rank": -1.460935,
+    "legacyExample": null
+  },
+  {
+    "name": "joint0",
+    "fixed": {
+      "n": 80,
+      "final": 66,
+      "beforeFlush": 55,
+      "clean": 45,
+      "wrong": 13,
+      "declined": 11,
+      "outside": 40,
+      "false": 14,
+      "outsideDraft": 13,
+      "slots": [
+        80,
+        79,
+        77,
+        68,
+        72
+      ],
+      "early40": 53,
+      "clean40": 43
+    },
+    "policy": {
+      "end": 0.5,
+      "draft": 0.6,
+      "evidence": 0.72,
+      "dwell": 1,
+      "minimum": 0.8,
+      "neutral": 0.96,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 61,
+      "beforeFlush": 57,
+      "clean": 53,
+      "wrong": 6,
+      "declined": 16,
+      "outside": 40,
+      "false": 11,
+      "outsideDraft": 13,
+      "slots": [
+        80,
+        79,
+        77,
+        68,
+        72
+      ],
+      "early40": 55,
+      "clean40": 51
+    },
+    "jitter": {
+      "n": 80,
+      "final": 58,
+      "beforeFlush": 55,
+      "clean": 52,
+      "wrong": 5,
+      "declined": 19,
+      "outside": 40,
+      "false": 10,
+      "outsideDraft": 12,
+      "slots": [
+        80,
+        79,
+        79,
+        68,
+        74
+      ],
+      "early40": 51,
+      "clean40": 48
+    },
+    "rank": 0.5125,
+    "legacyExample": null,
+    "acoustic": "full/slots+context",
+    "blend": {
+      "weight": 0,
+      "support": 0.4
+    }
+  },
+  {
+    "name": "joint1",
+    "fixed": {
+      "n": 80,
+      "final": 66,
+      "beforeFlush": 57,
+      "clean": 46,
+      "wrong": 14,
+      "declined": 10,
+      "outside": 40,
+      "false": 14,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        77,
+        68,
+        74
+      ],
+      "early40": 55,
+      "clean40": 44
+    },
+    "policy": {
+      "end": 0.995,
+      "draft": 0.82,
+      "evidence": 0.8,
+      "dwell": 1,
+      "minimum": 0.33,
+      "neutral": 0.0,
+      "keep": true
+    },
+    "metrics": {
+      "n": 80,
+      "final": 62,
+      "beforeFlush": 57,
+      "clean": 46,
+      "wrong": 14,
+      "declined": 15,
+      "outside": 40,
+      "false": 11,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        77,
+        68,
+        74
+      ],
+      "early40": 55,
+      "clean40": 44
+    },
+    "jitter": {
+      "n": 80,
+      "final": 64,
+      "beforeFlush": 62,
+      "clean": 54,
+      "wrong": 11,
+      "declined": 13,
+      "outside": 40,
+      "false": 12,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        79,
+        71,
+        76
+      ],
+      "early40": 56,
+      "clean40": 48
+    },
+    "rank": 0.509065,
+    "legacyExample": null,
+    "acoustic": "full/slots+context",
+    "blend": {
+      "weight": 0.15,
+      "support": 0.3
+    }
+  },
+  {
+    "name": "joint2",
+    "fixed": {
+      "n": 80,
+      "final": 64,
+      "beforeFlush": 51,
+      "clean": 42,
+      "wrong": 12,
+      "declined": 12,
+      "outside": 40,
+      "false": 14,
+      "outsideDraft": 13,
+      "slots": [
+        80,
+        79,
+        77,
+        69,
+        76
+      ],
+      "early40": 48,
+      "clean40": 39
+    },
+    "policy": {
+      "end": 0.5,
+      "draft": 0.35,
+      "evidence": 0.6,
+      "dwell": 1,
+      "minimum": 0.8,
+      "neutral": 0.96,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 61,
+      "beforeFlush": 55,
+      "clean": 50,
+      "wrong": 7,
+      "declined": 16,
+      "outside": 40,
+      "false": 11,
+      "outsideDraft": 12,
+      "slots": [
+        80,
+        79,
+        77,
+        69,
+        76
+      ],
+      "early40": 53,
+      "clean40": 48
+    },
+    "jitter": {
+      "n": 80,
+      "final": 63,
+      "beforeFlush": 58,
+      "clean": 55,
+      "wrong": 5,
+      "declined": 14,
+      "outside": 40,
+      "false": 13,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        79,
+        73,
+        77
+      ],
+      "early40": 54,
+      "clean40": 51
+    },
+    "rank": 0.427185,
+    "legacyExample": null,
+    "acoustic": "full/slots+context",
+    "blend": {
+      "weight": 0.25,
+      "support": 0.5
+    }
+  },
+  {
+    "name": "joint3",
+    "fixed": {
+      "n": 80,
+      "final": 67,
+      "beforeFlush": 48,
+      "clean": 41,
+      "wrong": 10,
+      "declined": 8,
+      "outside": 40,
+      "false": 14,
+      "outsideDraft": 10,
+      "slots": [
+        80,
+        78,
+        77,
+        72,
+        78
+      ],
+      "early40": 44,
+      "clean40": 37
+    },
+    "policy": {
+      "end": 0.5,
+      "draft": 0.35,
+      "evidence": 0.6,
+      "dwell": 1,
+      "minimum": 0.8,
+      "neutral": 0.96,
+      "keep": false
+    },
+    "metrics": {
+      "n": 80,
+      "final": 63,
+      "beforeFlush": 53,
+      "clean": 47,
+      "wrong": 9,
+      "declined": 14,
+      "outside": 40,
+      "false": 11,
+      "outsideDraft": 11,
+      "slots": [
+        80,
+        78,
+        77,
+        72,
+        78
+      ],
+      "early40": 51,
+      "clean40": 45
+    },
+    "jitter": {
+      "n": 80,
+      "final": 62,
+      "beforeFlush": 58,
+      "clean": 55,
+      "wrong": 5,
+      "declined": 15,
+      "outside": 40,
+      "false": 12,
+      "outsideDraft": 14,
+      "slots": [
+        80,
+        79,
+        79,
+        74,
+        79
+      ],
+      "early40": 52,
+      "clean40": 49
+    },
+    "rank": 0.38,
+    "legacyExample": null,
+    "acoustic": "full/slots+context",
+    "blend": {
+      "weight": 0.4,
+      "support": 0.6
+    }
+  }
+]

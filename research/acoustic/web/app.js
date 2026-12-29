@@ -1,6 +1,7 @@
 import { createRenderer } from '/public/widgets.js'
 import { writeKey } from '/public/program.js'
 import { icon } from '/public/icons.js'
+import { cues, stage, migrate } from './stage.js'
 
 const $ = (id) => document.getElementById(id)
 const modes = document.querySelectorAll('input[name=mode]')
@@ -31,9 +32,12 @@ function message(id, value = '') {
 
 function modeChanged() {
   const text = mode() === 'text'
-  $('route').textContent = text
-    ? 'Zipformer가 음성을 문장으로 바꾼 뒤 기존 텍스트 설계기가 앱을 만듭니다.'
-    : 'Zipformer의 음성 특징에서 입력 항목과 계산 방식을 예측합니다.'
+  $('route').textContent =
+    mode() === 'staged'
+      ? '인코더가 파악한 입력란을 먼저 열고, 계산 방식이 정해지면 앱으로 연결합니다.'
+      : text
+        ? 'Zipformer가 음성을 문장으로 바꾼 뒤 기존 텍스트 설계기가 앱을 만듭니다.'
+        : 'Zipformer의 음성 특징에서 입력 항목과 계산 방식을 예측합니다.'
   $('transcription').hidden = !text
   $('transcript').textContent = text ? shown?.transcript || '입력을 기다립니다.' : ''
   message(
@@ -114,14 +118,21 @@ function revise(old, packet) {
 function show() {
   $('empty').hidden = !!shown
   $('surface').hidden = !shown
-  $('inspect').hidden = !shown
+  $('inspect').hidden = !shown || !!shown.staging
   if (shown) {
     if ($('surface').firstChild !== shown.node) $('surface').replaceChildren(shown.node)
-    $('source').textContent = shown.source
+    if (shown.refocus) {
+      shown.refocus.focus({ preventScroll: true })
+      delete shown.refocus
+    }
+    $('source').textContent = shown.source ?? ''
     const slots = shown.slots ?? []
     $('slots').hidden = $('slot-heading').hidden = !slots.length
     $('slots').textContent = slots.map((row, i) => i + '  ' + JSON.stringify(row)).join('\n')
-    message('phase', shown.final ? '확정' : other ? '입력한 초안' : '초안')
+    message(
+      'phase',
+      shown.final ? '확정' : other ? '입력한 초안' : shown.staging ? '입력 준비' : '초안'
+    )
   } else {
     $('surface').replaceChildren()
     $('source').textContent = $('slots').textContent = ''
@@ -131,9 +142,51 @@ function show() {
 }
 
 function proposal(run, packet) {
-  const { source, final } = packet
+  const { source, final, partial } = packet
   if (source && typeof source !== 'string') throw Error('Invalid program')
-  if (source && (!shown || writeKey(shown.source, true) === writeKey(source, true))) {
+  if (run.mode === 'staged') {
+    const chips = cues(partial)
+    $('cues').hidden = !chips.length
+    $('cues').replaceChildren(
+      ...chips.map((t) => {
+        const s = document.createElement('span')
+        s.textContent = t
+        return s
+      })
+    )
+    if (
+      !final &&
+      !source &&
+      (partial?.team || partial?.field) &&
+      (!shown || shown.staging || !shown.edited)
+    ) {
+      if (shown && !shown.staging) {
+        shown.renderer.destroy()
+        shown = null
+      }
+      shown = stage(shown, partial)
+      run.lastSource = null
+      show()
+      return
+    }
+  }
+  if (source && shown?.staging) {
+    const next = revise(null, packet)
+    if (migrate(shown, next)) {
+      shown.renderer.destroy()
+      shown = next
+      message('notice')
+    } else {
+      next.renderer.destroy()
+      if (final) other = revise(null, packet)
+      message(
+        'notice',
+        final
+          ? '입력한 값은 이 초안에 보관했습니다. 최종 앱은 따로 열어 보세요.'
+          : '편집 중인 초안을 유지하고 있습니다.'
+      )
+    }
+  } else if (source && (!shown || writeKey(shown.source, true) === writeKey(source, true))) {
     shown = revise(shown, packet)
     message('notice')
   } else if (shown?.edited) {
@@ -158,6 +211,11 @@ function proposal(run, packet) {
   }
   if (source && source !== run.lastSource) $('changes').textContent = ++run.changes + '회'
   run.lastSource = source
+  if (final && shown?.staging) {
+    shown.hint.textContent = other
+      ? '입력값을 확인한 뒤 최종 앱에 옮겨 주세요. 자동으로 기록되지 않습니다.'
+      : '설계를 확정하지 못했습니다. 입력한 값은 이 화면에만 남아 있습니다.'
+  }
   show()
   if (final && !source) $('phase').textContent = '보류'
 }
@@ -176,6 +234,7 @@ function stopAudio(run) {
 function settle(run, state, error = '') {
   if (active !== run) return
   active = null
+  $('cues').hidden = true
   clearTimeout(run.timeout)
   stopAudio(run)
   run.socket?.close()
@@ -341,6 +400,7 @@ function canDiscard() {
   )
 }
 function clearReadings() {
+  $('cues').hidden = true
   draw()
   $('sent').textContent = $('elapsed').textContent = $('processed').textContent = seconds(0)
   $('changes').textContent = '0회'
@@ -422,8 +482,10 @@ window.addEventListener('pagehide', () => {
   if (active) cancel(active)
 })
 window.addEventListener('keydown', (event) => {
-  if (active && event.key === 'Escape') cancel(active)
+  if (active && event.key === 'Escape' && !event.isComposing && !shown?.composing) cancel(active)
 })
+if (new URLSearchParams(location.search).get('mode') === 'staged')
+  document.querySelector('input[value=staged]').checked = true
 reset()
 if (!hasMic)
   $('tip').textContent = local

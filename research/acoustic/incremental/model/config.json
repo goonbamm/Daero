@@ -1,0 +1,41 @@
+{
+  "seed": 17021,
+  "acoustic": "full/slots+context",
+  "parameters": 189826,
+  "add": null,
+  "guard": "b5807243e1527c8097298832198557357c64f4046b5c1cde243b1c7577a1bfbd",
+  "lexicalSHA256": "1d9fd64d6b60b7f4c1d18d174a9adfec562a29334605cb786a793c6a07632eaf",
+  "text": "lexical",
+  "combination": "joint0",
+  "staged": {
+    "end": 0.995,
+    "draft": 0.82,
+    "evidence": 0.8,
+    "dwell": 1,
+    "minimum": 0.33,
+    "neutral": 0.0,
+    "keep": true
+  },
+  "lexical": {
+    "end": 0.2,
+    "draft": 0.35,
+    "evidence": 0.6,
+    "dwell": 1,
+    "minimum": 0.33,
+    "neutral": 0.96,
+    "keep": false
+  },
+  "joint": {
+    "end": 0.5,
+    "draft": 0.6,
+    "evidence": 0.72,
+    "dwell": 1,
+    "minimum": 0.8,
+    "neutral": 0.96,
+    "keep": false
+  },
+  "blend": {
+    "weight": 0,
+    "support": 0.4
+  }
+}

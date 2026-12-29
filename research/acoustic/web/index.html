@@ -28,9 +28,10 @@
         <fieldset>
           <legend>설계 방식</legend>
           <div class="switch">
+            <label><input name="mode" type="radio" value="staged" /><span>단계별 직접</span></label>
             <label
               ><input name="mode" type="radio" value="direct" checked /><span
-                >음성으로 직접</span
+                >기존 직접</span
               ></label
             >
             <label><input name="mode" type="radio" value="text" /><span>텍스트 경유</span></label>
@@ -80,6 +81,7 @@
           <button type="button" id="reset" hidden><span data-icon="reset"></span>새 실험</button>
         </div>
         <p id="prior" hidden></p>
+        <div id="cues" aria-label="현재 파악한 단서" hidden></div>
         <div id="empty">
           <svg viewBox="0 0 206 136" aria-hidden="true">
             <rect
@@ -110,7 +112,7 @@
             </g>
           </svg>
           <h3 id="empty-title">음성이 들어오면 여기에 앱이 열립니다</h3>
-          <p id="empty-copy">예시 듣기로 시작하면 마이크 없이도 두 설계 방식을 비교할 수 있어요.</p>
+          <p id="empty-copy">예시 듣기로 시작하면 마이크 없이도 세 설계 방식을 비교할 수 있어요.</p>
         </div>
         <div id="surface" hidden></div>
         <p id="notice" role="status" hidden></p>

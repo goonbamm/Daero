@@ -1,0 +1,144 @@
+{"text":"이십 아래는 빼고 금액이 최고 얼마까지 찍혔어","target":["금액",false,"high","ge",20]}
+{"text":"이십보다 짧게 걸린 건 빼자 나머지 시간은 같은 팀끼리 더해","target":["시간",true,"sum","ge",20]}
+{"text":"열 이상 걸린 것만 추려서 팀별 평균 시간 알려 줘","target":["시간",true,"mean","ge",10]}
+{"text":"무게 십은 제외하고 그보다 무거운 것만 팀별로 평균 내 줘","target":["무게",true,"mean","gt",10]}
+{"text":"평균 얼마인지 볼까 무게 십부터 포함해서","target":["무게",false,"mean","ge",10]}
+{"text":"무게가 가장 많이 나간 기록 찾아 줘","target":["무게",false,"high","none",0]}
+{"text":"금액을 팀별로 묶고 제일 높은 값 하나씩 남겨 줘","target":["금액",true,"high","none",0]}
+{"text":"십 초과한 시간들만 더해 줄래 아 팀마다 따로 해 줘","target":["시간",true,"sum","gt",10]}
+{"text":"십이거나 그보다 큰 금액은 전부 합산해 주세요","target":["금액",false,"sum","ge",10]}
+{"text":"팀 상관없이 일등 한 점수가 몇이었지","target":["점수",false,"high","none",0]}
+{"text":"제일 무거운 거 하나만 아 팀마다 하나씩 무게를 알려 줘","target":["무게",true,"high","none",0]}
+{"text":"적어도 스물은 나가는 것들 무게 다 더해 봐","target":["무게",false,"sum","ge",20]}
+{"text":"이십보다 큰 금액만 더하면 팀마다 얼마야","target":["금액",true,"sum","gt",20]}
+{"text":"팀별로 제일 무거운 건 무게가 얼마나 돼","target":["무게",true,"high","none",0]}
+{"text":"같은 팀 안에서 점수를 다 더하면 각각 몇이야","target":["점수",true,"sum","none",0]}
+{"text":"무게가 십도 안 되는 건 빼고 제일 무거운 건 얼마야","target":["무게",false,"high","ge",10]}
+{"text":"팀 따로 보지 말고 전체 점수 평균 하나만","target":["점수",false,"mean","none",0]}
+{"text":"평균 시간 좀 보자 스물보다 짧은 건 건너뛰고","target":["시간",false,"mean","ge",20]}
+{"text":"어 금액을 전부 더해서 전체 건수로 나눠 봐","target":["금액",false,"mean","none",0]}
+{"text":"이십보다 오래 걸린 시간들로 각 팀 평균을 보고 싶어","target":["시간",true,"mean","gt",20]}
+{"text":"팀별로 시간을 다 합치면 얼마나 되나","target":["시간",true,"sum","none",0]}
+{"text":"점수가 십은 돼야 해 그중에 최고점만 보여 줘","target":["점수",false,"high","ge",10]}
+{"text":"스물 넘게 걸린 것 중에 제일 오래 걸린 시간은","target":["시간",false,"high","gt",20]}
+{"text":"팀마다 금액을 한 봉투에 모으면 얼마씩 나와","target":["금액",true,"sum","none",0]}
+{"text":"팀별로 평균을 내 주세요 금액이 십보다 클 때만요","target":["금액",true,"mean","gt",10]}
+{"text":"열에 못 미치는 점수는 빼고 팀별로 합계 내 줘","target":["점수",true,"sum","ge",10]}
+{"text":"이십 이상인 점수들 다 더해서 그 개수로 나눠 줘","target":["점수",false,"mean","ge",20]}
+{"text":"팀마다 평균 시간 좀 구해 봐 십 아니 이십 이상인 것만","target":["시간",true,"mean","ge",20]}
+{"text":"이십 이상인 금액만 놓고 보면 각 팀 평균이 얼마씩이야","target":["금액",true,"mean","ge",20]}
+{"text":"이 무게들 빠짐없이 더해 줄 수 있어","target":["무게",false,"sum","none",0]}
+{"text":"각 팀 총점이 궁금해 점수 이십 이상만 쳐서","target":["점수",true,"sum","ge",20]}
+{"text":"열보다 무거운 것들만 팀마다 무게를 합쳐 봐","target":["무게",true,"sum","gt",10]}
+{"text":"최대 금액만 보고 싶은데 팀별로 가능해","target":["금액",true,"high","none",0]}
+{"text":"스물 넘는 무게만 가지고 같은 팀끼리 평균 좀 내 봐","target":["무게",true,"mean","gt",20]}
+{"text":"점수가 이십을 넘어야 돼 그런 점수만 팀마다 더해 봐","target":["점수",true,"sum","gt",20]}
+{"text":"이십보다 짧게 걸린 건 빼 줘 그럼 최장 시간이 얼마지","target":["시간",false,"high","ge",20]}
+{"text":"금액이 이십이면 제외야 그보다 큰 것만 더해 줘","target":["금액",false,"sum","gt",20]}
+{"text":"팀별로 평균 시간이 어떻게 돼 스물보다 길게 걸린 경우만","target":["시간",true,"mean","gt",20]}
+{"text":"시간이 열을 넘긴 것만 보면 최장 기록이 얼마야","target":["시간",false,"high","gt",10]}
+{"text":"한 팀씩 짚어 가면서 가장 높은 점수를 보여 줄래","target":["점수",true,"high","none",0]}
+{"text":"금액은 이십 초과만 남기고 팀별 평균 한번 보자","target":["금액",true,"mean","gt",20]}
+{"text":"십 이상 나가는 것들로 팀마다 평균 무게 좀 구해 줄래","target":["무게",true,"mean","ge",10]}
+{"text":"십보다 길게 걸린 시간들만 합하면 얼마나 돼","target":["시간",false,"sum","gt",10]}
+{"text":"십 넘는 금액만 볼게 팀별 총액 좀 불러 줘","target":["금액",true,"sum","gt",10]}
+{"text":"팀별로 가장 비쌌던 건 금액이 얼마씩이죠","target":["금액",true,"high","none",0]}
+{"text":"팀마다 평균이 궁금해 무게는 이십 이상만 볼 거야","target":["무게",true,"mean","ge",20]}
+{"text":"십보다는 무거워야 돼 그중 최대 무게 알려 주세요","target":["무게",false,"high","gt",10]}
+{"text":"점수가 십 이상인 것들로만 평균 내 봐","target":["점수",false,"mean","ge",10]}
+{"text":"금액 십부터 넣어서 팀마다 평균 계산해 줘","target":["금액",true,"mean","ge",10]}
+{"text":"스물보다 높은 점수들만 같은 팀끼리 평균 내 줘","target":["점수",true,"mean","gt",20]}
+{"text":"전체 무게를 골고루 나누면 하나당 얼마야","target":["무게",false,"mean","none",0]}
+{"text":"팀별로 총시간 좀 알려 줘 열 넘게 걸린 것만 넣어서","target":["시간",true,"sum","gt",10]}
+{"text":"통틀어 제일 무거운 건 무게가 얼마 나가","target":["무게",false,"high","none",0]}
+{"text":"팀마다 제일 오래 걸린 게 시간이 얼마나 돼","target":["시간",true,"high","none",0]}
+{"text":"시간이 적어도 십은 되는 것들 평균 내 주세요","target":["시간",false,"mean","ge",10]}
+{"text":"열은 빼고 그보다 높은 점수를 싹 더해 봐","target":["점수",false,"sum","gt",10]}
+{"text":"금액이 십을 넘긴 것들 중에서 제일 큰 값만 주세요","target":["금액",false,"high","gt",10]}
+{"text":"십 초과한 점수만 팀별로 따로 합산해 줄래","target":["점수",true,"sum","gt",10]}
+{"text":"한꺼번에 저울에 달면 총무게가 얼마나 돼","target":["무게",false,"sum","none",0]}
+{"text":"이십 이상인 금액만 따지면 평균 얼마지","target":["금액",false,"mean","ge",20]}
+{"text":"시간 말이야 이십 이상으로만 잡으면 평균이 어떻게 돼","target":["시간",false,"mean","ge",20]}
+{"text":"이십 밑으로 나온 점수는 빼고 평균 알려 주세요","target":["점수",false,"mean","ge",20]}
+{"text":"이십 넘는 금액 다 합쳐서 얼마인지 보고 싶어","target":["금액",false,"sum","gt",20]}
+{"text":"시간이 이십 넘은 경우만 잡아서 팀별로 합계 부탁해","target":["시간",true,"sum","gt",20]}
+{"text":"최고 점수를 알고 싶어 이십 초과한 것 중에서","target":["점수",false,"high","gt",20]}
+{"text":"어 이십부터야 이십 포함해서 시간 합계 내 줘","target":["시간",false,"sum","ge",20]}
+{"text":"다 같이 놓고 보면 평균 점수가 어떻게 돼","target":["점수",false,"mean","none",0]}
+{"text":"제일 오래 걸린 건 시간이 얼마나 나왔어","target":["시간",false,"high","none",0]}
+{"text":"무게는 최댓값으로 해 줘 각 팀에서 하나씩","target":["무게",true,"high","none",0]}
+{"text":"이십 초과인 무게만 같은 팀끼리 더해 줄래","target":["무게",true,"sum","gt",20]}
+{"text":"각 팀은 평균적으로 시간이 얼마나 걸려","target":["시간",true,"mean","none",0]}
+{"text":"시간이 십 이상인 것만 팀마다 쭉 더해 봐","target":["시간",true,"sum","ge",10]}
+{"text":"팀을 따로 보면 무게가 최고 얼마까지 나와","target":["무게",true,"high","none",0]}
+{"text":"무게를 같은 팀 안에서 고르게 나누면 팀별로 하나당 얼마야","target":["무게",true,"mean","none",0]}
+{"text":"이십 이상인 것만 놓고 보면 무게가 최고 얼마야","target":["무게",false,"high","ge",20]}
+{"text":"금액이 이십 넘은 것들 있지 같은 팀 것끼리 합쳐 줘","target":["금액",true,"sum","gt",20]}
+{"text":"같은 팀끼리 한 저울에 다 올리면 팀별 무게가 얼마야","target":["무게",true,"sum","none",0]}
+{"text":"점수 십 넘은 것만 골라서 더해 볼래","target":["점수",false,"sum","gt",10]}
+{"text":"여기 적힌 시간 몽땅 더한 값 좀 불러 줘","target":["시간",false,"sum","none",0]}
+{"text":"전체 금액 중에 가장 큰 게 얼마였지","target":["금액",false,"high","none",0]}
+{"text":"금액 중에 십 초과한 거 있지 그거만 합쳐 봐","target":["금액",false,"sum","gt",10]}
+{"text":"시간 다 합쳐서 건수로 나누면 얼마 나와","target":["시간",false,"mean","none",0]}
+{"text":"팀별 평균 무게를 알고 싶어요 열보다 무거운 것만요","target":["무게",true,"mean","gt",10]}
+{"text":"각 팀에서 제일 크게 찍힌 금액이 얼마였더라","target":["금액",true,"high","none",0]}
+{"text":"이십 이상으로 나온 점수만 모아서 팀마다 평균 알려 주세요","target":["점수",true,"mean","ge",20]}
+{"text":"여기서 제일 높은 점수가 몇이야","target":["점수",false,"high","none",0]}
+{"text":"각 팀에서 제일 높게 나온 점수 알려 줘","target":["점수",true,"high","none",0]}
+{"text":"십에 못 미치는 점수 빼고 각 팀 평균 좀 내 봐","target":["점수",true,"mean","ge",10]}
+{"text":"각 팀 안에서 가장 오래 걸린 시간 하나씩 읽어 주세요","target":["시간",true,"high","none",0]}
+{"text":"한 팀씩 보면서 그 안에서 최대 무게 뽑아 주세요","target":["무게",true,"high","none",0]}
+{"text":"팀별로 무게 다 더해 줘 아 십 이상인 것만","target":["무게",true,"sum","ge",10]}
+{"text":"팀마다 무게 합이 얼마 나와 스물 넘는 것만 모았을 때","target":["무게",true,"sum","gt",20]}
+{"text":"평균 점수 볼래 열도 넣고 열보다 높은 것도 넣어서","target":["점수",false,"mean","ge",10]}
+{"text":"하나로 합치면 금액이 얼마 나오지","target":["금액",false,"sum","none",0]}
+{"text":"이십을 넘긴 무게들 중 제일 큰 숫자가 뭐지","target":["무게",false,"high","gt",20]}
+{"text":"십 이상인 무게들 평균값이 필요해","target":["무게",false,"mean","ge",10]}
+{"text":"열보다 짧은 시간은 빼고 나머지로 평균 내 줄래","target":["시간",false,"mean","ge",10]}
+{"text":"십 넘는 금액만 평균 내면 어 팀마다 얼마야","target":["금액",true,"mean","gt",10]}
+{"text":"가장 길게 걸린 시간이 궁금한데 아 팀마다 따로 봐 줘","target":["시간",true,"high","none",0]}
+{"text":"모든 팀을 통틀어 평균 무게가 얼마죠","target":["무게",false,"mean","none",0]}
+{"text":"이십은 안 쳐 그보다 큰 금액 중에서 최고액은 얼마야","target":["금액",false,"high","gt",20]}
+{"text":"금액이 이십보다 작으면 빼고 나머지 총액 알려 줄래","target":["금액",false,"sum","ge",20]}
+{"text":"팀 구분 없이 시간 전부 합쳐 봐","target":["시간",false,"sum","none",0]}
+{"text":"점수는 십부터 쳐서 총합 좀 내 주세요","target":["점수",false,"sum","ge",10]}
+{"text":"각 팀에서 한 건당 금액이 평균 얼마나 돼","target":["금액",true,"mean","none",0]}
+{"text":"금액 말인데 팀 안에서 가장 큰 것만 하나씩 보여 줘","target":["금액",true,"high","none",0]}
+{"text":"여기 적힌 금액이 평균 얼마꼴이에요","target":["금액",false,"mean","none",0]}
+{"text":"팀마다 무게가 제일 많이 나간 기록 좀","target":["무게",true,"high","none",0]}
+{"text":"각 팀의 최장 시간을 알고 싶어","target":["시간",true,"high","none",0]}
+{"text":"같은 팀 점수끼리 모아 합쳐 봐 십은 안 되고 십보다 큰 것만","target":["점수",true,"sum","gt",10]}
+{"text":"금액이 십보다 작은 건 건너뛰고 각 팀 합을 구해 줘","target":["금액",true,"sum","ge",10]}
+{"text":"무게 이십 미만은 제외하고 각 팀 총무게 계산해 줘","target":["무게",true,"sum","ge",20]}
+{"text":"무게 십 이상만 남겨서 합을 구해 줘","target":["무게",false,"sum","ge",10]}
+{"text":"팀마다 점수를 다 더해서 그 팀의 점수 개수로 나눠 줘","target":["점수",true,"mean","none",0]}
+{"text":"팀마다 제일 큰 금액이 얼마야","target":["금액",true,"high","none",0]}
+{"text":"시간이 십을 넘어간 것들 말이야 팀마다 평균 내 줘","target":["시간",true,"mean","gt",10]}
+{"text":"전체로 봤을 때 시간은 평균 얼마나 걸렸어","target":["시간",false,"mean","none",0]}
+{"text":"금액은 십 이상으로 보고 그중 최고액이 궁금해","target":["금액",false,"high","ge",10]}
+{"text":"시간을 쭉 더해 줘 열 이상인 것만 말이야","target":["시간",false,"sum","ge",10]}
+{"text":"평균을 구하는데 금액은 십부터 포함해 줘","target":["금액",false,"mean","ge",10]}
+{"text":"점수 이거 다 더하면 얼마야","target":["점수",false,"sum","none",0]}
+{"text":"금액 중에 십 안 되는 건 빼자 나머지 평균은","target":["금액",false,"mean","ge",10]}
+{"text":"점수 제일 잘 받은 게 얼마야 팀은 따로따로 봐 줘","target":["점수",true,"high","none",0]}
+{"text":"열 넘은 점수들 중에 제일 잘 나온 게 몇이었어","target":["점수",false,"high","gt",10]}
+{"text":"십보다 비싼 것들 있잖아 그중에 제일 높은 금액은","target":["금액",false,"high","gt",10]}
+{"text":"전부 합친 무게 좀 알려 줘 이십 초과한 것만","target":["무게",false,"sum","gt",20]}
+{"text":"십 이상인 시간 중에 가장 긴 거 하나 알려 줘","target":["시간",false,"high","ge",10]}
+{"text":"각 팀 평균 점수가 몇인지 봐 줘 이십 초과한 점수만 가지고","target":["점수",true,"mean","gt",20]}
+{"text":"합계가 궁금해 스물 넘긴 점수들만","target":["점수",false,"sum","gt",20]}
+{"text":"무게가 이십인 것도 그보다 무거운 것도 같이 평균 내 줘","target":["무게",false,"mean","ge",20]}
+{"text":"팀별로 더해 주세요 금액은 이십부터 포함이요","target":["금액",true,"sum","ge",20]}
+{"text":"팀별로 일등 점수만 쭉 불러 주세요","target":["점수",true,"high","none",0]}
+{"text":"팀별 평균 점수 구해 줄래 십 넘긴 점수만 써서","target":["점수",true,"mean","gt",10]}
+{"text":"시간 이십 초과로 걸러서 제일 길었던 거 보여 줘","target":["시간",false,"high","gt",20]}
+{"text":"무게가 이십에 못 미치는 건 빼고 평균 구해 봐","target":["무게",false,"mean","ge",20]}
+{"text":"이십 미만 빼고 남은 점수 중에 가장 높은 거요","target":["점수",false,"high","ge",20]}
+{"text":"금액이 이십이거나 그보다 큰 경우만 모아서 평균 좀","target":["금액",false,"mean","ge",20]}
+{"text":"전체에서 이십 이상인 점수만 모아 합쳐 줘","target":["점수",false,"sum","ge",20]}
+{"text":"점수는 최고 기록만 볼게 팀 단위로 나눠서","target":["점수",true,"high","none",0]}
+{"text":"팀마다 최고 점수 하나씩 뽑아 봐","target":["점수",true,"high","none",0]}
+{"text":"팀별로 나눠 보자 시간은 제일 긴 걸로 하나씩","target":["시간",true,"high","none",0]}
+{"text":"십이 넘는 무게끼리 합산 부탁해","target":["무게",false,"sum","gt",10]}
+{"text":"시간 최댓값을 팀 단위로 볼 수 있을까","target":["시간",true,"high","none",0]}
+{"text":"시간이 이십 넘어간 경우만 골라 다 더해","target":["시간",false,"sum","gt",20]}

@@ -147,7 +147,7 @@ legend {
   border-radius: 13px;
   background: #e9edf6;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
 }
 .switch label {
   position: relative;
@@ -168,7 +168,75 @@ legend {
   color: #53617a;
   text-align: center;
   font-weight: 600;
-  font-size: 15px;
+  font-size: clamp(12px, 3.6vw, 15px);
+}
+#cues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+#cues span {
+  background: #e7edff;
+  color: #2849bf;
+  border-radius: 9px;
+  font-size: 14px;
+  padding: 4px 12px;
+  font-weight: 600;
+}
+.staging {
+  background: white;
+  box-shadow: 0 4px 20px #24397505;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+}
+.staging h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+.staging h3 svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #edf3ff;
+  color: var(--blue);
+}
+.staging p {
+  color: var(--gray);
+  font-size: 14px;
+  margin-top: 18px;
+}
+.staging .pg-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 12px;
+}
+.staging .pg-input {
+  min-width: 0;
+  font-weight: 600;
+  color: #485e81;
+  font-size: 14px;
+}
+.staging input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #d4dcec;
 }
 .switch input:focus-visible + span {
   outline: 3px solid #819efb;

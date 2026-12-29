@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import os
+import sys
 import wave
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
@@ -22,6 +23,9 @@ HOST = "127.0.0.1"
 MAX_BLOCKS = 15 * RATE // BLOCK
 HERE = Path(__file__).resolve().parent
 PUBLIC = HERE.parents[1] / "public"
+sys.path.insert(0, str(HERE / "incremental"))
+from live import Staged
+
 # Only the renderer dependency graph is available. Never mount the repo.
 ASSETS = (
     "expr.js",
@@ -41,7 +45,7 @@ ASSETS = (
 
 def files(example):
     paths = {"/": HERE / "web/index.html"}
-    for name in ("app.js", "style.css", "pcm.js"):
+    for name in ("app.js", "stage.js", "style.css", "pcm.js"):
         paths["/" + name] = HERE / "web" / name
     for name in ASSETS:
         paths["/public/" + name] = PUBLIC / name
@@ -75,15 +79,16 @@ async def local(request, handler):
     return await handler(request)
 
 
-def create_app(model_dir, example=None, *, idle=10):
+def create_app(model_dir, example=None, *, idle=10, head=None):
     app = web.Application(middlewares=[local], client_max_size=4096)
     paths = files(example)
-    engine = run = active = None
+    engine = run = active = staged = None
 
     async def resources(app):
-        nonlocal engine, run
+        nonlocal engine, run, staged
         with ThreadPoolExecutor(max_workers=1) as worker:
             run = partial(asyncio.get_running_loop().run_in_executor, worker)
+            staged = await run(Staged, head) if head else await run(Staged)
             engine = await run(Engine, model_dir)
             try:
                 yield
@@ -113,7 +118,7 @@ def create_app(model_dir, example=None, *, idle=10):
         if "Origin" not in request.headers:
             raise web.HTTPForbidden()
         mode = request.query.get("mode")
-        if len(request.query) != 1 or mode not in ("direct", "text"):
+        if len(request.query) != 1 or mode not in ("staged", "direct", "text"):
             raise web.HTTPBadRequest()
         if active is not None:
             raise web.HTTPConflict()
@@ -126,7 +131,11 @@ def create_app(model_dir, example=None, *, idle=10):
         active = ws
         try:
             await ws.prepare(request)
-            turn = await run(engine.start, mode)
+            turn = (
+                await run(staged.start, engine)
+                if mode == "staged"
+                else await run(engine.start, mode)
+            )
             await ws.send_json({"ready": True})
             count = 0
             while not ws.closed:
@@ -179,9 +188,12 @@ if __name__ == "__main__":
         "--example", type=Path, help="Optional local mono 16 kHz PCM16 WAV (up to 14 s)"
     )
     parser.add_argument("--port", type=int, default=8787)
+    parser.add_argument(
+        "--head", type=Path, help="Optional local incremental checkpoint directory"
+    )
     args = parser.parse_args()
     web.run_app(
-        create_app(args.model_dir, args.example),
+        create_app(args.model_dir, args.example, head=args.head),
         host=HOST,
         port=args.port,
         access_log=None,
