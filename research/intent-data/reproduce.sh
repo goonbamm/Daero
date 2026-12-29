@@ -63,11 +63,19 @@ for key in limits energy timed plan-times; do restore_stream "$key"; done
 cp "$gold/timed-env.json" "$dev/"
 node "$base/speech/latency.mjs" "$dev" > /dev/null
 check_file "$dev/latency-report.json" latency-report.json
+restore_stream surface
+cp "$gold/surface-env.json" "$dev/"
+node "$base/speech/surface-report.mjs" "$dev" > /dev/null
+check_file "$dev/surface-report.json" surface-report.json
 stage '6/7   Run consistency tests'
 DAERO_INTENT_DATA="$out" node --test --test-isolation=none "$base"/*.test.mjs
 stage '7/7   Build an offline review copy'
 node "$base/viewer/build.mjs" "$out" "$out/Daero-Intent-Lab.ko.html"
 if [[ "${DAERO_BROWSER_TEST:-0}" == 1 ]]; then
   node "$base/viewer/check.mjs" "$out" "$out/Daero-Intent-Lab.ko.html" "$out/screens"
+fi
+if [[ "${DAERO_SCREEN_REPLAY:-0}" == 1 ]]; then
+  node "$base/speech/surface-capture.mjs" "$dev" "$out/surface-repeat"
+  node "$base/speech/surface-report.mjs" "$dev" "$out/surface-repeat" > /dev/null
 fi
 stage "Verified · $out"
