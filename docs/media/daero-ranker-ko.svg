@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="965" viewBox="0 0 1120 965" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <title id="title">관계 선택기는 어떻게 설계를 고를까?</title>
+  <desc id="desc">팀별 점수 요청에서 규칙이 후보 4개를 만든다. 99,496개 계수의 선택기가 문장과 구절을 읽고 후보별 점수를 조정한다. 이 예시에서는 팀별 합계가 규칙만 썼을 때도 1위다.</desc>
+  <rect x="1" y="1" width="1118" height="963" rx="26" fill="white" stroke="#cfdbee" stroke-width="2"/>
+<g transform="translate(40 33) scale(1.06)" fill="#3157e5"><path d="M3 6a3 3 0 0 1 3-3h12a17 17 0 0 1 0 34H6a3 3 0 0 1-3-3v-4.5h14.5a9.5 9.5 0 0 0 0-19H3z"/><path d="M3 15h14a5 5 0 0 1 0 10H3l6-5z"/></g>
+  <text x="94" y="66" font-size="34" font-weight="700" fill="#152644" text-anchor="start">Daero</text>
+  <path d="M211 37v33" fill="none" stroke="#cfdbee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="236" y="65" font-size="31" font-weight="700" fill="#152644" text-anchor="start">관계 선택기는 어떻게 설계를 고를까?</text>
+  <text x="1076" y="63" font-size="22" font-weight="700" fill="#007565" text-anchor="end">99,496개 계수</text>
+  <rect x="40" y="103" width="1040" height="84" rx="16" fill="#152644" stroke="none" stroke-width="2"/>
+  <g transform="translate(66 131) scale(1.14)">
+  <path d="M1 3h22v15H9l-6 5v-5H1z M6 8h12M6 13h7" fill="none" stroke="#a6c8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="112" y="154" font-size="28" font-weight="700" fill="#ffffff" text-anchor="start">팀별 점수 합계를 보여 줘</text>
+  <text x="1046" y="155" font-size="20" font-weight="400" fill="#d3e5ff" text-anchor="end">한 문장에서 저장 방식 · 묶는 기준 · 집계 방식 추출</text>
+  <path d="M254 195v29m-7 -7 7 7 7 -7" fill="none" stroke="#657fa9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M785 195v29m-7 -7 7 7 7 -7" fill="none" stroke="#657fa9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="232" width="427" height="247" rx="16" fill="#f4f7fc" stroke="#cfdbee" stroke-width="2"/>
+  <rect x="490" y="232" width="590" height="247" rx="16" fill="#e9f8f4" stroke="#baeadf" stroke-width="2"/>
+  <text x="65" y="278" font-size="27" font-weight="700" fill="#2854d6" text-anchor="start">규칙으로 후보 구성</text>
+  <text x="65" y="324" font-size="21" font-weight="700" fill="#475c79" text-anchor="start">저장</text>
+  <text x="168" y="324" font-size="23" font-weight="400" fill="#152644" text-anchor="start">추가 또는 교체</text>
+  <text x="65" y="369" font-size="21" font-weight="700" fill="#475c79" text-anchor="start">묶기</text>
+  <text x="168" y="369" font-size="23" font-weight="400" fill="#152644" text-anchor="start">팀별 또는 전체</text>
+  <text x="65" y="414" font-size="21" font-weight="700" fill="#475c79" text-anchor="start">집계</text>
+  <text x="168" y="414" font-size="23" font-weight="400" fill="#152644" text-anchor="start">합계 · 평균 등</text>
+  <text x="65" y="453" font-size="20" font-weight="400" fill="#475c79" text-anchor="start">타입과 규칙으로 최대 4개까지 선택</text>
+  <text x="516" y="278" font-size="27" font-weight="700" fill="#007565" text-anchor="start">학습한 모델로 선택지 채점</text>
+  <text x="516" y="323" font-size="22" font-weight="700" fill="#152644" text-anchor="start">1~4글자 조각</text>
+  <path d="M682 315h48m-8 -7 8 7 -8 7" fill="none" stroke="#007565" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="751" y="323" font-size="22" font-weight="400" fill="#152644" text-anchor="start">3,072 × 32 임베딩</text>
+  <text x="516" y="368" font-size="22" font-weight="700" fill="#152644" text-anchor="start">문장과 구절</text>
+  <path d="M682 360h48m-8 -7 8 7 -8 7" fill="none" stroke="#007565" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="751" y="368" font-size="22" font-weight="400" fill="#152644" text-anchor="start">각각 32차원으로 요약</text>
+  <text x="516" y="413" font-size="22" font-weight="700" fill="#152644" text-anchor="start">관계 점수</text>
+  <path d="M682 405h48m-8 -7 8 7 -8 7" fill="none" stroke="#007565" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="751" y="413" font-size="22" font-weight="400" fill="#152644" text-anchor="start">랭크 8로 역할과 선택지 비교</text>
+  <text x="516" y="453" font-size="20" font-weight="400" fill="#475c79" text-anchor="start">8가지 역할 중 이 문장에 필요한 3가지만 평가</text>
+  <path d="M254 487v28m-7 -7 7 7 7 -7" fill="none" stroke="#657fa9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M785 487v28m-7 -7 7 7 7 -7" fill="none" stroke="#657fa9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="523" width="1040" height="68" rx="13" fill="#eef4ff" stroke="none" stroke-width="2"/>
+  <text x="560" y="568" font-size="26" font-weight="700" fill="#2854d6" text-anchor="middle">후보 점수  =  규칙 점수  +  0.125 × 선택지 점수의 합</text>
+  <text x="68" y="633" font-size="21" font-weight="700" fill="#475c79" text-anchor="start">설계 후보</text>
+  <text x="491" y="633" font-size="21" font-weight="700" fill="#475c79" text-anchor="end">규칙 점수</text>
+  <text x="695" y="633" font-size="21" font-weight="700" fill="#475c79" text-anchor="end">최종 점수</text>
+  <text x="732" y="633" font-size="21" font-weight="700" fill="#475c79" text-anchor="start">점수 분포</text>
+  <rect x="40" y="649" width="1040" height="52" rx="10" fill="#e9f8f4" stroke="none" stroke-width="2"/>
+  <text x="68" y="683" font-size="23" font-weight="700" fill="#007565" text-anchor="start">추가 · 팀별 합계</text>
+  <text x="491" y="683" font-size="22" font-weight="400" fill="#007565" text-anchor="end">0</text>
+  <text x="695" y="683" font-size="23" font-weight="700" fill="#007565" text-anchor="end">1.466</text>
+  <rect x="932" y="665" width="109.95" height="19" rx="4" fill="#007565" stroke="none" stroke-width="2"/>
+  <rect x="245" y="658" width="67" height="33" rx="8" fill="#007565" stroke="none" stroke-width="2"/>
+  <text x="278.5" y="683" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">선택</text>
+  <text x="68" y="734" font-size="23" font-weight="400" fill="#152644" text-anchor="start">교체 · 팀별 합계</text>
+  <text x="491" y="734" font-size="22" font-weight="400" fill="#152644" text-anchor="end">−1.0</text>
+  <text x="695" y="734" font-size="23" font-weight="700" fill="#152644" text-anchor="end">0.313</text>
+  <rect x="932" y="716" width="23.475" height="19" rx="4" fill="#6585d1" stroke="none" stroke-width="2"/>
+  <text x="68" y="785" font-size="23" font-weight="400" fill="#152644" text-anchor="start">추가 · 전체 합계</text>
+  <text x="491" y="785" font-size="22" font-weight="400" fill="#152644" text-anchor="end">−1.6</text>
+  <text x="695" y="785" font-size="23" font-weight="700" fill="#152644" text-anchor="end">−0.141</text>
+  <rect x="921.425" y="767" width="10.575" height="19" rx="4" fill="#9caec9" stroke="none" stroke-width="2"/>
+  <text x="68" y="836" font-size="23" font-weight="400" fill="#152644" text-anchor="start">추가 · 팀별 평균</text>
+  <text x="491" y="836" font-size="22" font-weight="400" fill="#152644" text-anchor="end">−2.5</text>
+  <text x="695" y="836" font-size="23" font-weight="700" fill="#152644" text-anchor="end">−2.524</text>
+  <rect x="742.7" y="818" width="189.3" height="19" rx="4" fill="#9caec9" stroke="none" stroke-width="2"/>
+  <path d="M932 653v193" fill="none" stroke="#607495" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 860H1080" fill="none" stroke="#cfdbee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(65 890) scale(1.14)">
+  <path d="M3 12l6 6L21 5" fill="none" stroke="#007565" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="111" y="913" font-size="23" font-weight="700" fill="#007565" text-anchor="start">최종 설계</text>
+  <text x="267" y="913" font-size="23" font-weight="400" fill="#152644" text-anchor="start">이름과 점수 입력</text>
+  <path d="M473 905h38m-8 -7 8 7 -8 7" fill="none" stroke="#475c79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="535" y="913" font-size="23" font-weight="400" fill="#152644" text-anchor="start">행 추가</text>
+  <path d="M639 905h38m-8 -7 8 7 -8 7" fill="none" stroke="#475c79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="700" y="913" font-size="23" font-weight="400" fill="#152644" text-anchor="start">이름별 합산</text>
+  <path d="M855 905h38m-8 -7 8 7 -8 7" fill="none" stroke="#475c79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="918" y="913" font-size="23" font-weight="400" fill="#152644" text-anchor="start">표로 표시</text>
+</svg>

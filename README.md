@@ -16,7 +16,18 @@ The [playground](https://goonbamm.github.io/Daero/) opens with the Korean equiva
 2. Open **생성 과정** (how it was built) to inspect the fields and formulas. Switch back to **실행 화면** (live app). Your deposit is still there.
 3. Choose **명세 → HTML 저장** to keep a standalone copy. The file contains the program and its defaults. Entries stay in the current tab and disappear on reload.
 
-Daero takes its name from the Korean phrase *말하는 대로*, “as you say it.” The interface is in Korean and the planner also understands some English requests. Text works without an account or API key, including in the [offline build](demo/README.md). Live dictation may send audio to your browser’s speech provider. [Privacy and security](SECURITY.md)
+Daero takes its name from the Korean phrase *말하는 대로*, “as you say it.” The interface is in Korean and the planner also understands some English requests. Text works without an account or API key, including in the [offline build](demo/README.md).
+
+## How does Daero hear a request?
+
+**The app planner receives text.** The speech recognizer handles the audio waveform. The [microphone handler](public/app.js) reads interim and final transcripts from the browser’s Web Speech API. A recognizer can revise earlier words, so the [session](public/session.js) receives the entire current transcript on each update. Typing skips recognition.
+
+[![Browser or optional local speech recognition produces text. The release and lab planners each turn the Korean request for team totals into an interactive table.](docs/media/daero-voice-en.svg)](docs/media/daero-voice-en.svg)
+
+- **Default microphone.** The browser provides `SpeechRecognition` or `webkitSpeechRecognition`. It chooses the engine and may send audio to an external service. Daero has no access to that engine’s internal encoder or weights. [Privacy and security](SECURITY.md)
+- **[Optional local server](examples/voice/README.md).** A separate installation runs Vosk or [Zipformer](examples/voice/zipformer.py) on 80 ms blocks of 16 kHz mono PCM audio. In Zipformer, a joiner combines the audio encoder’s output with the decoder’s representation of previous tokens to predict the next token.
+
+The two planners in the diagram belong to different builds. The **public demo** uses the default planner below. The [research build](research/relations/README.md#english) uses 32-dimensional character-fragment embeddings to rank rule-generated plans. Its 99,496 parameters belong to the ranker alone. The example translates the Korean prompt `팀별 점수 합계를 보여 줘`.
 
 ## What runs in the browser?
 

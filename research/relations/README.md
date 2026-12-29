@@ -22,9 +22,25 @@ Daero는 이 문장을 읽고 두 입력란, 저장 동작, 득표 집계와 공
 | 나 | 들판 | 바다와 들판 각 1표 |
 | 가 | 들판 | 들판 2표 |
 
-**실행 취소**를 누르면 다시 한 표씩이다. **생성 과정**에서 해석한 조건과 선택 방식을, **규칙**에서 만들어진 프로그램을 확인할 수 있다. [모바일 화면](demo/saving.png)에서는 입력 아래에 결과가 놓인다. 마이크를 사용하면 브라우저에 따라 음성 인식 서비스가 필요할 수 있다. 주요 계산은 직접 확인하고 민감한 정보는 입력하지 않는 편이 좋다.
+**실행 취소**를 누르면 다시 한 표씩이다. **생성 과정**에서 해석한 조건과 선택 방식을, **규칙**에서 만들어진 프로그램을 확인할 수 있다. [모바일 화면](demo/saving.png)에서는 입력 아래에 결과가 놓인다. 주요 계산은 직접 확인하고 민감한 정보는 입력하지 않는 편이 좋다.
 
 사진 투표 등 여섯 예시는 개발에 사용했다. 자동 설계가 어려운 문장은 이전 Daero 경로로 넘기거나 생성을 보류한다. 앱 아래의 경로 표시로 구분할 수 있다. [기존 배포판](../../demo/Daero.zip?raw=true)은 그대로 유지한다.
+
+## 마이크에서 설계기까지
+
+**이 실험판은 인식된 문장을 읽는다.** [마이크](../../public/app.js)를 켜면 브라우저의 Web Speech API가 중간·최종 인식문을 준다. 브라우저에 따라 음성이 외부로 전송될 수 있다. [로컬 음성 인식](../../examples/voice/README.md#한국어-설정)은 별도 서버 구성이다. Zipformer를 선택하면 그 인식기 안에서 음성 인코더가 동작한다.
+
+[![음성 또는 키보드에서 온 텍스트가 공개판과 연구판에서 각각 팀별 점수 집계 앱이 되는 과정](../../docs/media/daero-voice-ko.svg)](../../docs/media/daero-voice-ko.svg)
+
+[세션](../../public/session.js)에 아래 세 문장을 차례로 넘긴 예다. 중간 문장을 교체하므로 인식기가 앞부분을 고쳐도 따라갈 수 있다. 이 예시는 텍스트를 주입해 확인했다.
+
+| 인식 상태 | 현재까지 들은 문장 | 연구판에서 일어난 일 |
+| --- | --- | --- |
+| 중간 | 팀별 점수 | 필요한 계산을 기다린다. |
+| 중간 | 팀별 점수 합계 | 합계표를 미리 보여 준다. |
+| 최종 | 팀별 점수 합계를 보여 줘 | 설계를 확정한다. 파랑 팀에 12점과 8점을 추가하면 20점이 된다. |
+
+이 문장에서는 [관계 선택기](model/README.md#네-후보의-점수)가 네 후보를 비교한다. 후보가 하나면 모델 채점을 건너뛴다. [합성 음성 8건](speech/README.md)은 Vosk가 만든 인식 이력을 재생한 별도 시험이다. 기본 브라우저 인식기의 정확도나 실제 마이크 입력의 지연을 측정한 수치는 없다.
 
 ## 한 문장이 실행 화면이 되기까지
 
@@ -107,6 +123,10 @@ python3 -B research/relations/verify.py
 [회귀 검사](diagnosis/REPLAY.ko.md)로 저장한 후보나 직접 만든 코드를 같은 입력에서 비교할 수 있다. [재현 절차](REPRODUCE.md)에는 빌드, 보관한 결과 재채점, 학습 자료와 반대 동작 검증, 선택적 CPU 재학습 명령이 있다. [MIT 라이선스](../../LICENSE)를 따른다. [이전 연구](../scale/README.md)의 모델과 기록은 보존한다.
 
 ## English
+
+[Speech and planner diagram](../../docs/media/daero-voice-en.svg) · [Ranker internals and scores](../../docs/media/daero-ranker-ko.svg)
+
+The microphone uses the browser’s Web Speech API. The lab receives full interim and final text. Its 99,496-parameter ranker embeds text fragments and scores candidate plans. The optional local Zipformer recognizer has its own audio encoder. The eight synthetic speech cases replayed saved Vosk transcripts.
 
 Open the [offline comparison](demo/Daero-first-answers.zip?raw=true) for 36 interactive examples. Switch H5a from the original output to candidate 3 to see why two scores were overwritten. The right pane shows a separately written reference app. These examples do not change the evaluation.
 
