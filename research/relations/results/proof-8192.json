@@ -1,0 +1,41 @@
+{
+  "cohorts": {
+    "synthetic-validation": {
+      "examples": 256,
+      "pairedActionChecks": 4180,
+      "roles": {
+        "measure": 32,
+        "identity": 32,
+        "partition": 32,
+        "comparison": 32,
+        "attach": 32,
+        "effect": 32,
+        "reducer": 32,
+        "extreme": 32
+      },
+      "sha256": "32702bcb4b0125f248be6e17ad0763076e51a5be18dd5709e2ebe971c7cbe0dd"
+    },
+    "train": {
+      "examples": 8192,
+      "pairedActionChecks": 134192,
+      "roles": {
+        "measure": 1024,
+        "identity": 1024,
+        "partition": 1024,
+        "comparison": 1024,
+        "attach": 1024,
+        "effect": 1024,
+        "reducer": 1024,
+        "extreme": 1024
+      },
+      "sha256": "eea8fb2084226e89af9a23005c3bed8285572950d1a827e43de135c4dd7f9c28"
+    }
+  },
+  "sha256": "299e2ce0c80b463eaebf59d8d20f214ba31bc56c9a8d9192511dfce4f4b7c8bc",
+  "normalizedDuplicates": 0,
+  "indistinguishableNegatives": 0,
+  "prohibitedTargets": 0,
+  "prohibitedAlternatives": 0,
+  "trainingShapes": 52,
+  "verificationCpuSec": 20.941425
+}
