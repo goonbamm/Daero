@@ -4,7 +4,9 @@ import { createMachine } from '../../../public/program.js'
 import { validateReview } from './review.js'
 const $ = (id) => document.getElementById(id)
 const all = (s) => [...document.querySelectorAll(s)]
-const { pairs, review, choices, experiments, report } = JSON.parse($('corpus').textContent)
+const { pairs, review, choices, experiments, report, originals } = JSON.parse(
+  $('corpus').textContent
+)
 const find = (id) => pairs.find((x) => x.id === id)
 const labels = ['A', 'B']
 const number = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 8 })
@@ -734,8 +736,111 @@ window.addEventListener('beforeunload', (e) => {
     e.returnValue = true
   }
 })
+function initialGoals() {
+  const picker = $('raw-pick')
+  // Use a topic, never the hidden answer or the completed program title.
+  const topics = [
+    '남은 배달 음식',
+    '마트 주차장',
+    '옆집 공사',
+    '소매 뜨개질',
+    '캠핑 장비',
+    '가게 유리창',
+    '하천 정화',
+    '샤워기',
+    '카페 교대',
+    '보강 수업',
+    '마트 행사',
+    '헌책방',
+    '수선집',
+    '야간 근무',
+    '집과 텃밭',
+    '동아리 합주',
+  ]
+  for (const [i, x] of originals.entries()) {
+    const o = el('option', '', topics[i])
+    o.value = x.id
+    picker.append(o)
+  }
+  function reveal(show) {
+    $('raw-toggle').setAttribute('aria-expanded', show)
+    $('raw-toggle').textContent = show ? '후속 기대와 앱 접기' : '후속 기대와 앱 보기'
+    $('raw-toggle').classList.toggle('primary', !show)
+    $('raw-info').hidden = show
+    $('raw-follow').hidden = $('raw-work').hidden = !show
+  }
+  function load(i) {
+    const app = originals[(i + originals.length) % originals.length]
+    picker.value = app.id
+    const n = picker.selectedIndex
+    $('raw-index').textContent =
+      '생활 목표  /  ' + String(n + 1).padStart(2, '0') + ' · ' + originals.length
+    $('raw-back').onclick = () => load(n - 1)
+    $('raw-next').onclick = () => load(n + 1)
+    $('raw-toggle').onclick = () => reveal($('raw-work').hidden)
+    $('raw-text').textContent = app.text
+    $('raw-purpose').textContent = app.purpose
+    $('raw-question').textContent = app.question
+      ? '확인 질문  ·  ' + app.question
+      : '추가 질문 없이 설계하겠다고 판단했습니다.'
+    $('raw-wish').textContent = app.wish
+    $('raw-after').textContent = app.after
+    $('raw-kind').textContent = app.manual ? '수동 대안' : '참고 구현'
+    $('raw-boundary').textContent = app.boundary
+    $('raw-contract').textContent = app.contract
+    $('raw-source').textContent = app.source
+    for (const node of all('#original details')) node.open = false
+    const rel = app.related
+    $('raw-lineage').hidden = !rel
+    if (rel) {
+      const why = {
+        changed: '동작이 달라졌습니다.',
+        specified: '조건을 더 정했습니다.',
+        aligned: '핵심 동작이 같습니다.',
+      }
+      $('raw-link-note').textContent = why[rel.relation] + ' ' + rel.note
+      $('raw-link').textContent = rel.id + ' 동작 비교로 이동'
+      $('raw-link').onclick = () => {
+        log = 0
+        navigation('compare')
+        choose(find(rel.id))
+      }
+    }
+    const m = createMachine(app.source)
+    for (const row of app.events.slice(0, app.example)) {
+      app.names.forEach((k, j) => m.set(k, row[j]))
+      if (!m.press(app.submit)) throw Error(app.id)
+    }
+    const live = $('raw-live')
+    live.replaceChildren()
+    programView(live, { source: app.source }, true, m)
+    // A filter can have no matches even with plenty of saved records.
+    const emptyMessage = {
+      b16: '돌려받을 장비가 없습니다.',
+      b17: '현재 설정에서는 글자가 모두 들어가지 않습니다.',
+      d01: '미완료 작업이 없습니다.',
+      d02: '이번 주에 남는 시간이 없습니다.',
+      d03: '다른 곳에서 챙길 도구가 없습니다.',
+    }[app.id]
+    live.onclick = () => {
+      const blank = live.querySelector('.pg-blank')
+      if (blank && emptyMessage && m.read('기록').length) blank.textContent = emptyMessage
+    }
+    live.onclick()
+    if (app.headers.length === 1) {
+      for (const caption of live.querySelectorAll('.pg-value span,.pg-caption')) {
+        if (caption.textContent !== '결과') continue
+        caption.textContent = app.headers[0]
+        caption.nextElementSibling?.setAttribute('aria-label', app.headers[0])
+      }
+    }
+    reveal(false)
+  }
+  picker.onchange = () => load(picker.selectedIndex)
+  load(originals.findIndex((x) => x.id === 'd03'))
+}
 function publishResults() {
-  const { train, dev, clean, audio, turns, extra } = report
+  const { train, dev, clean, audio, turns, extra, lineage, original, latency } = report
   const pane = $('results')
   const block = (heading, table, note) => {
     const container = el('article', 'panel report')
@@ -815,6 +920,38 @@ function publishResults() {
       '같은 개발 목표 64개에 맞게 별도로 쓴 말투입니다. 종결 후 통과한 건수이며 합성 음성의 원문과 다릅니다.'
     )
   )
+  grid.append(
+    block(
+      '처음 한 말과 파생 자료',
+      summaryTable(
+        ['분류', '건수'],
+        [
+          ['핵심 동작 일치', lineage.aligned],
+          ['조건 구체화', lineage.specified],
+          ['동작 변경', lineage.changed],
+          ['첫마디만 읽고 추가 질문', original.initial.ask + ' / ' + original.goals],
+          ['별도 예제의 독립 계산 대조', number.format(original.checks)],
+        ]
+      ),
+      '생활 목표에서 파생한 80건을 후속 기대와 대조한 AI 검토입니다. 원래 첫마디에는 파생 앱을 정답으로 붙이지 않습니다. 첫마디 예제 16개 중 1개는 수동 대안입니다.'
+    ),
+    block(
+      '종료부터 코드 준비까지',
+      summaryTable(
+        ['p95', '수동 종료', '자동 종료'],
+        [
+          ['공개판', 'release'],
+          ['연구판', 'research'],
+          ['음향 직접', 'direct'],
+        ].map(([name, key]) => [
+          name,
+          Math.round(latency.full[key].latencyMs.p95) + ' ms',
+          number.format(Math.round(latency.auto[key].endAfterFileMsIfComplete.p95)) + ' ms',
+        ])
+      ),
+      '수동은 전체 128건에서 종료 신호 이후, 자동은 끝까지 받은 115건에서 파일 끝부터 무음 대기를 포함한 추정치입니다. 13건은 중간에 끊겼습니다. 실제 기기 화면 표시는 제외했습니다.'
+    )
+  )
   pane.append(
     top,
     grid,
@@ -826,6 +963,7 @@ function publishResults() {
   )
 }
 decorate()
+initialGoals()
 publishResults()
 for (const b of all('nav button')) b.onclick = () => navigation(b.dataset.view)
 navigation('compare')

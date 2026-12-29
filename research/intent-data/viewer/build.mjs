@@ -18,6 +18,15 @@ const checked = (dir, digests, suffix = '') => {
   for (const [k, hash] of Object.entries(digests)) assert.equal(sha(read(dir, k + suffix)), hash, k)
 }
 const dev = resolve(root, 'dev')
+const original = expected('original-report')
+const folder = resolve(root, 'original')
+checked(folder, original.sha256)
+const lineage = records('./discovery/lineage.jsonl')
+const originals = jsonl(folder, 'apps.jsonl').map((app) => ({
+  ...app,
+  related: lineage.find((row) => row.origin === app.id),
+}))
+assert.equal(originals.length, original.examples)
 const tv = expected('turn-report'),
   audio = expected('speech-report'),
   clean = expected('dev-report'),
@@ -99,13 +108,21 @@ assert.equal(pairs.length, 160)
 assert.equal(choices.length, 60)
 const report = {
   clean,
+  original,
+  lineage: Object.fromEntries(
+    ['aligned', 'specified', 'changed'].map((k) => [
+      k,
+      lineage.filter((r) => r.relation === k).length,
+    ])
+  ),
+  latency: expected('latency-report'),
   audio,
   turns: tv,
   extra,
   train: expected('train-manifest'),
   dev: expected('dev-manifest'),
 }
-const model = JSON.stringify({ pairs, choices, review, experiments, report }).replaceAll(
+const model = JSON.stringify({ pairs, choices, review, experiments, report, originals }).replaceAll(
   '<',
   '\\u003c'
 )

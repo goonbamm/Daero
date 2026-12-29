@@ -10,6 +10,12 @@ const [root, file, dest] = process.argv.slice(2)
 if (!dest) throw Error('Usage: node viewer/check.mjs DATA READER.html OUTPUT')
 mkdirSync(dest, { recursive: true })
 const html = readFileSync(file, 'utf8')
+const firstStates = Object.fromEntries(
+  jsonl(join(root, 'original'), 'evidence.jsonl').map(({ id, runs }) => [
+    id,
+    runs[0].actions.filter((a) => a.op === 'submit').map((a) => a.expected),
+  ])
+)
 const fixtures = Object.fromEntries(
   ['dev', 'train']
     .flatMap((p) => jsonl(join(root, p), 'cases.jsonl'))
@@ -210,6 +216,90 @@ try {
         return tally
       }, fixtures)
     }
+    await nav('original')
+    await audit('original')
+    assert(await page.locator('#raw-follow').isHidden())
+    await page.locator('#raw-toggle').press('Enter')
+    await audit('example')
+    await snap('example')
+    assert.match(await page.textContent('#raw-live'), /호미/)
+    await page.locator('#raw-live input[data-variable=갈_곳]').fill('집')
+    await click('#raw-live .pg-actions button:nth-child(2)')
+    assert.doesNotMatch(await page.textContent('#raw-live tbody'), /물뿌리개/)
+    await click('#raw-live .pg-back')
+    assert.match(await page.textContent('#raw-live tbody'), /물뿌리개/)
+    await click('#raw-lineage summary')
+    await click('#raw-link')
+    assert.match(await page.textContent('#split'), /T\d+/)
+    await nav('original')
+    screen.originals = await page.evaluate((states) => {
+      const get = (s) => document.querySelector(s)
+      const live = (s) => get('#raw-live ' + s)
+      const { originals } = JSON.parse(get('#corpus').textContent)
+      const fmt = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 8 })
+      const display = (v) =>
+        Array.isArray(v) ? v.map(display) : typeof v === 'number' ? fmt.format(v) : String(v)
+      const rows = () =>
+        [...document.querySelectorAll('#raw-live tbody tr')]
+          .filter((r) => !r.querySelector('.pg-blank'))
+          .map((r) => [...r.cells].map((c) => c.textContent))
+      const capture = (app) => {
+        if (app.id === 'c07')
+          return [...document.querySelectorAll('#raw-live .pg-list div.pg-cell')].map(
+            (n) => n.textContent
+          )
+        if (app.headers.length === 1)
+          return [...document.querySelectorAll('#raw-live .pg-value output')].at(-1).value
+        return rows()
+      }
+      const tally = { apps: 0, submissions: 0, undo: 0 }
+      for (const app of originals) {
+        const check = (ok, msg) => {
+          if (!ok) throw Error(app.id + ' ' + msg)
+        }
+        const equal = (x, y) => JSON.stringify(x) === JSON.stringify(y)
+        const picker = get('#raw-pick')
+        picker.value = app.id
+        picker.dispatchEvent(new Event('change', { bubbles: true }))
+        check(get('#raw-follow').hidden && get('#raw-work').hidden, 'premature reveal')
+        check(get('#raw-text').textContent === app.text, 'first turn')
+        get('#raw-toggle').click()
+        check(!get('#raw-work').hidden && get('#raw-wish').textContent === app.wish, 'wish')
+        check((get('#raw-kind').textContent === '수동 대안') === !!app.manual, 'manual status')
+        check(equal(capture(app), display(states[app.id][app.example - 1].value)), 'initial value')
+        get('#raw-code summary').click()
+        check(document.documentElement.scrollWidth <= innerWidth + 1, 'overflow')
+        live('.pg-back:nth-of-type(2)').click()
+        const controls = [...document.querySelectorAll('#raw-live input')]
+        check(controls.length === app.names.length, 'inputs')
+        for (const [i, row] of app.events.entries()) {
+          const expected = states[app.id][i]
+          controls.forEach((c, j) => {
+            if (c.type === 'checkbox') c.checked = row[j]
+            else c.value = String(row[j])
+            c.dispatchEvent(new Event('input', { bubbles: true }))
+          })
+          const before = capture(app)
+          const submit = live('.pg-actions button')
+          check(!submit.disabled, 'disabled')
+          submit.click()
+          check(live('.pg-error').hidden, 'error')
+          check(equal(capture(app), display(expected.value)), 'value ' + i)
+          if ('warning' in expected)
+            check(!live('.pg-alert').hidden === expected.warning, 'warning')
+          if (expected.links) check(equal(rows(), display(expected.links)), 'links')
+          live('.pg-back').click()
+          check(equal(capture(app), before), 'undo')
+          submit.click()
+          check(equal(capture(app), display(expected.value)), 'resubmit')
+          tally.submissions++
+          tally.undo++
+        }
+        tally.apps++
+      }
+      return tally
+    }, firstStates)
+    assert.deepEqual(screen.originals, { apps: 16, submissions: 77, undo: 77 })
     await nav('listen')
     await click('#choose')
     await page.locator('#query').fill('D05')
@@ -247,13 +337,11 @@ try {
     await click('[data-judgement=revise]')
     const [download] = await Promise.all([page.waitForEvent('download'), click('#download')])
     const data = readFileSync(await download.path())
-    await page
-      .locator('#load-file')
-      .setInputFiles({
-        name: 'wrong.json',
-        mimeType: 'application/json',
-        buffer: Buffer.from('{"version":"wrong"}'),
-      })
+    await page.locator('#load-file').setInputFiles({
+      name: 'wrong.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from('{"version":"wrong"}'),
+    })
     await page.getByText('현재 검수본은 유지됩니다.', { exact: false }).waitFor()
     assert.match(await page.textContent('#progress'), /^2 /)
     await page.setContent(html)
