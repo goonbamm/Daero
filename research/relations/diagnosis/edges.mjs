@@ -57,7 +57,9 @@ function probe({ id, slots }, catalog) {
               calls,
             })
           } else counts.rejected++
-          if (!census) {
+          if (census) {
+            rejected[candidate] = err.name
+          } else {
             const now = runLower(corrected, packet)
             assert(now.error instanceof SyntaxError)
             if (!(err instanceof SyntaxError)) assert.equal(now.error.message, 'table required')

@@ -1,6 +1,6 @@
 # Daero · 말로 만드는 기록 앱
 
-[실험판 ZIP 다운로드](demo/Daero-relations-lab.zip?raw=true) · [모델 카드](model/README.md) · [검증 방법](REPRODUCE.md) · [평가 원칙](field/PROTOCOL.ko.md) · [English](#english)
+[실험판 ZIP 다운로드](demo/Daero-relations-lab.zip?raw=true) · [다음 설계와 중단 기준](NEXT.ko.md) · [모델 카드](model/README.md) · [검증 방법](REPRODUCE.md) · [평가 원칙](field/PROTOCOL.ko.md) · [English](#english)
 
 **[처음 본 자유 요청은 2/32](field/RESULTS.ko.md)였다.** 야간 근무와 새 관찰 기록을 맞혔고, 두 계산 모두 학습에 있었다. [64개 원문과 실행 결과](field/TABLES.md)에서 성공과 실패를 비교할 수 있다. 이 실험판은 범용 앱 생성 기준에 미달했다.
 
@@ -81,6 +81,8 @@ Daero는 이 문장을 읽고 두 입력란, 저장 동작, 득표 집계와 공
 
 말끝과 화면 표시도 구분했다. [합성 음성 8건](results/speech/README.md)을 재생해 말끝 250ms 안에 첫 입력과 클릭을 확인하고 최종 인식 뒤에도 그 값이 남는지 봤다. 정답은 공개판과 Flow 수정판이 각각 1건, 실험판은 두 측정에서 각각 5건이었다. 공개판이 빠르게 맞힌 금액 합산에는 실험판이 약 1.4초 걸렸다. 이 과제는 한 가지 숫자를 기록하는 개발용 요청이며 실제 마이크 환경은 측정하지 않았다.
 
+[첫 호출을 앞당긴 대조](diagnosis/FIRST-USE.ko.md)와 [작업 스레드 660회 대조](diagnosis/WORKER.ko.md)는 기존 개발·공개 문장만 사용했다. 화면 스레드에서 미리 준비하면 132회 중 82회가 준비에만 50ms 넘게 걸렸다. 작업 스레드는 500ms 먼저 시작해도 제출 후 p95가 87.8ms에서 89.8ms로 바뀌었고 파일이 53.6% 커졌다. 두 방식 모두 실험판에 반영하지 않았다.
+
 ## 다른 오픈소스와의 관계
 
 아래는 같은 **Qwen3-4B-Instruct-2507 Q4_K_M**에 48개 한국어 계산기 요청을 주고 출력 형식을 바꾼 [이전 실험](../comparison/six/README.md)이다. 위 관계 선택기를 사용하지 않았다. 같은 조건의 이전 결과를 독립된 표로 인용한다.
@@ -102,7 +104,7 @@ npm ci
 python3 -B research/relations/verify.py
 ```
 
-[재현 절차](REPRODUCE.md)에는 빌드, 보관한 결과 재채점, 학습 자료와 반대 동작 검증, 선택적 CPU 재학습 명령이 있다. [MIT 라이선스](../../LICENSE)를 따른다. [이전 연구](../scale/README.md)의 모델과 기록은 보존한다.
+[회귀 검사](diagnosis/REPLAY.ko.md)로 저장한 후보나 직접 만든 코드를 같은 입력에서 비교할 수 있다. [재현 절차](REPRODUCE.md)에는 빌드, 보관한 결과 재채점, 학습 자료와 반대 동작 검증, 선택적 CPU 재학습 명령이 있다. [MIT 라이선스](../../LICENSE)를 따른다. [이전 연구](../scale/README.md)의 모델과 기록은 보존한다.
 
 ## English
 
@@ -112,4 +114,4 @@ Daero turns a Korean goal into a small editable app. The [offline lab](demo/Daer
 
 The [sealed evaluation](field/RESULTS.ko.md) failed the promotion criteria. The lab solved **2 of 32 open-ended requests**, both using previously trained computations. It solved 4 of 16 targeted compositions. Their three training-excluded dependency graphs had all appeared during development. Of 32 open requests, 23 had no direct candidate and seven had only incorrect candidates. A rule matched the learned ranker. A linear control solved one more targeted case. Median time to a second screen frame on open requests was 73.90 ms versus 60.75 ms for the release and 36.55 ms for guarded Flow. No new GPU jobs were used.
 
-See the [task table](field/TABLES.md), [post-score diagnostic programs](diagnosis/README.md), [reproduction guide](REPRODUCE.md) and [model card](model/README.md). Keep the earlier open-source format comparison separate from the current end-to-end study.
+The [next study](NEXT.ko.md) targets value extraction and data dependencies. See the [task table](field/TABLES.md), [post-score diagnostic programs](diagnosis/README.md), [reproduction guide](REPRODUCE.md) and [model card](model/README.md). Keep the earlier open-source format comparison separate from the current end-to-end study.
