@@ -35,6 +35,7 @@ python research/acoustic/serve.py ../daero-voice-data/zip-stream --checkup
 A=research/acoustic
 K="$A/incremental/scope"
 python "$A/selfcheck/verify.py" "$M" "$T/wav" "$K/results"
+python "$A/selfcheck/verify_http.py" "$M"
 node "$A/selfcheck/browser.mjs" http://127.0.0.1:8787 "$T/wav/example.wav"
 ```
 

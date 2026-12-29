@@ -161,3 +161,45 @@ Use the [pinned FLEURS Korean archive](../REPRODUCE.md#natural-read-speech-contr
 python "$K/control.py" "$M" "$W/fleurs-ko-test.tar.gz" "$T/longer.json"
 cmp "$T/longer.json" "$K/results/longer.json"
 ```
+
+## Regrade the browser capture
+
+The fixed [sample](MIC.ko.md) and [measurement notes](CAPTURE.ko.md) cover 24 synthetic WAVs and three independent browser sessions per WAV. Run this offline check with the published source revision. No browser, microphone, Python environment or model download is needed. It checks the recorded source hashes, compares the reference PCM digests against both CPU archives, and executes the programs from each visible state.
+
+```sh
+node --test "$K/align.test.mjs" "$K/last_active.test.mjs"
+node "$K/mic_report.mjs" "$K/results/capture.jsonl.gz" "$K/results" > "$B/capture.json"
+cmp "$B/capture.json" "$K/results/capture.json"
+node "$K/last_active.mjs" "$K/results" > "$B/active.json"
+cmp "$B/active.json" "$K/results/active.json"
+```
+
+## Measure Chromium again
+
+Use the WAV files in `T/wav` and both CPU archives in `T/run` from the audio replay section. Install repository dependencies with `npm ci`. Use a local Chromium via `CHROMIUM_PATH` or install the Playwright Chromium build. First start the local servers in two separate terminals using the same one-thread settings as above.
+
+```sh
+python "$A/serve.py" "$M" --scope --example "$T/wav/example.wav" --port 18644
+```
+
+```sh
+python "$A/serve.py" "$M" --agreement --example "$T/wav/example.wav" --port 18645
+```
+
+Now run the device check in a third terminal. Chromium reads only generated WAV files as a fake capture device. No real microphone input is requested. Wait for any other timing or synthesis processes to exit before capture. The two commands create fresh output paths and will refuse to overwrite existing captures.
+
+```sh
+NEW=http://127.0.0.1:18644
+OLD_SERVER=http://127.0.0.1:18645
+node "$K/microphone.mjs" "$NEW" "$OLD_SERVER" "$T/wav" "$T/demo.jsonl" --smoke
+node "$K/mic_report.mjs" "$T/demo.jsonl" "$T/run" --smoke
+node "$K/microphone.mjs" "$NEW" "$OLD_SERVER" "$T/wav" "$T/capture.jsonl"
+node "$K/mic_report.mjs" "$T/capture.jsonl" "$T/run" > "$T/capture.json"
+```
+
+Only a technical interruption warrants `--resume` with the same code, completed lines and identical input WAVs. The command appends after the last completed session. Use Ctrl+C in each server terminal when finished. Resampling, system load, endpoint time and observed frames can vary. For an additional virtual microphone and an in-progress edit, run the following against the same first server.
+
+```sh
+node "$A/endpoint/browser.mjs" "$NEW" "$T/wav/example.wav"
+node "$U/test_stage.mjs" "$NEW" "$T/wav/example.wav" "$T/example.png" --denoise-off
+```

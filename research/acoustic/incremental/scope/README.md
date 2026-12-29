@@ -2,13 +2,13 @@
 
 말하는 중에 팀 이름과 숫자를 입력하고, 조건이나 계산이 정해지면 그 값을 이어서 쓴다. 한국어 음성을 직접 듣는 로컬 CPU 실험이다. “10점부터 팀별 평균을 보고 싶어” 같은 요청을 처리한다.
 
-[실행 결과](RESULTS.ko.md) · [전체 판정 180건](results/CASES.ko.md) · [자유 목표 36건](results/FREE.ko.md) · [내 목소리로 비교](../../selfcheck/README.md) · [재현](REPRODUCE.md) · [English](#english)
+[실행 결과](RESULTS.ko.md) · [가상 마이크 72회](SCREEN.ko.md) · [전체 판정 180건](results/CASES.ko.md) · [자유 목표 36건](results/FREE.ko.md) · [내 목소리로 비교](../../selfcheck/README.md) · [재현](REPRODUCE.md) · [English](#english)
 
 **말끝 전 정답 89/120건, 미지원 오답 9/60건, 자유 목표 해결 0/36건.** 네 번째 합성 음성 시험에서 지원 요청 95건을 최종 처리했다. 같은 음성을 전사한 뒤 기존 설계기로 처리하면 36건이었다. 지원하지 않는 조건을 놓쳐 여섯 기준 중 다섯 개만 통과했다. 기존 기본 모델을 유지한다.
 
 ![한 번의 합성 음성으로 세 방법을 비교하는 개인 점검 화면](../../selfcheck/preview.png)
 
-사진과 같은 [개인 점검](../../selfcheck/README.md)에서는 한 번 말하면 세 방법의 결과를 함께 볼 수 있다. 아래 일반 실험과 달리 `--checkup`으로 실행하고 `http://127.0.0.1:8787/check`에서 시작한다.
+위 [개인 점검](../../selfcheck/README.md)에서는 한 번 말하면 세 방법의 결과를 함께 볼 수 있다. `--checkup`으로 실행하고 `http://127.0.0.1:8787/check`에서 시작한다.
 
 ## 직접 써 보기
 
