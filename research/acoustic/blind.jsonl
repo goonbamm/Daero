@@ -1,0 +1,36 @@
+{"id":"blind000","split":"blind","voice":"F5","seed":234000,"text":"지금까지 받은 점수를 죄다 더하면 얼마야?","target":["점수",false,"sum","none",0]}
+{"id":"blind001","split":"blind","voice":"M5","seed":234001,"text":"팀마다 평균 시간을 알고 싶은데 십 이상 걸린 것만 넣어 줘.","target":["시간",true,"mean","ge",10]}
+{"id":"blind002","split":"blind","voice":"M5","seed":234002,"text":"이십 이상인 금액만 추려서 각 팀의 최댓값을 보여 줘.","target":["금액",true,"high","ge",20]}
+{"id":"blind003","split":"blind","voice":"F5","seed":234003,"text":"각 팀의 평균 무게를 한눈에 보고 싶어.","target":["무게",true,"mean","none",0]}
+{"id":"blind004","split":"blind","voice":"F5","seed":234004,"text":"시간이 십을 넘긴 기록 중에 제일 오래 걸린 건 얼마나 걸렸어?","target":["시간",false,"high","gt",10]}
+{"id":"blind005","split":"blind","voice":"M5","seed":234005,"text":"금액이 십을 넘는 것끼리 다 더하면 얼마 나와?","target":["금액",false,"sum","gt",10]}
+{"id":"blind006","split":"blind","voice":"M5","seed":234006,"text":"팀별로 최고 점수를 뽑되 십을 초과한 기록만 써 줘.","target":["점수",true,"high","gt",10]}
+{"id":"blind007","split":"blind","voice":"F5","seed":234007,"text":"팀별로 무게를 더해 줘, 이십부터 포함해서.","target":["무게",true,"sum","ge",20]}
+{"id":"blind008","split":"blind","voice":"M5","seed":234008,"text":"그동안 기록한 시간을 평균 내 볼래?","target":["시간",false,"mean","none",0]}
+{"id":"blind009","split":"blind","voice":"F5","seed":234009,"text":"금액이 십 미만인 건 빼고 평균을 구해 줘.","target":["금액",false,"mean","ge",10]}
+{"id":"blind010","split":"blind","voice":"F5","seed":234010,"text":"십 이상 받은 점수만 팀별로 합산해 줘.","target":["점수",true,"sum","ge",10]}
+{"id":"blind011","split":"blind","voice":"M5","seed":234011,"text":"내가 적어 둔 무게 중에 제일 무거운 게 얼마였더라?","target":["무게",false,"high","none",0]}
+{"id":"blind012","split":"blind","voice":"F5","seed":234012,"text":"팀마다 가장 오래 걸린 시간이 얼마인지 알려 줘.","target":["시간",true,"high","none",0]}
+{"id":"blind013","split":"blind","voice":"F5","seed":234013,"text":"평균 점수가 궁금한데 이십을 넘긴 것만 갖고 계산해 줘.","target":["점수",false,"mean","gt",20]}
+{"id":"blind014","split":"blind","voice":"M5","seed":234014,"text":"팀마다 적어 둔 금액이 총 얼마인지 보여 줘.","target":["금액",true,"sum","none",0]}
+{"id":"blind015","split":"blind","voice":"M5","seed":234015,"text":"무게가 이십을 넘어가는 것들만 다 합치면 얼마나 무거워?","target":["무게",false,"sum","gt",20]}
+{"id":"blind016","split":"blind","voice":"M5","seed":234016,"text":"점수가 이십 이상인 기록 중에 최고점이 얼마야?","target":["점수",false,"high","ge",20]}
+{"id":"blind017","split":"blind","voice":"F5","seed":234017,"text":"팀별 평균 금액 좀 알려 줘, 이십 이하는 빼고.","target":["금액",true,"mean","gt",20]}
+{"id":"blind018","split":"blind","voice":"F5","seed":234018,"text":"시간이 이십 이상 걸린 것들만 모아서 전부 합쳐 줘.","target":["시간",false,"sum","ge",20]}
+{"id":"blind019","split":"blind","voice":"F5","seed":234019,"text":"십보다 무거운 것들 중에서 팀별로 가장 큰 무게를 찾아 줘.","target":["무게",true,"high","gt",10]}
+{"id":"blind020","split":"blind","voice":"M5","seed":234020,"text":"각 팀이 평균적으로 점수를 얼마나 받았는지 보고 싶어.","target":["점수",true,"mean","none",0]}
+{"id":"blind021","split":"blind","voice":"M5","seed":234021,"text":"이십보다 오래 걸린 것만 따져서 팀별 총시간을 내 줘.","target":["시간",true,"sum","gt",20]}
+{"id":"blind022","split":"blind","voice":"F5","seed":234022,"text":"여태 입력한 금액 중에 제일 큰 게 얼마였지?","target":["금액",false,"high","none",0]}
+{"id":"blind023","split":"blind","voice":"M5","seed":234023,"text":"무게가 십이거나 그보다 무거운 것들만 평균을 내 줘.","target":["무게",false,"mean","ge",10]}
+{"id":"outside000","split":"outside","voice":"F5","seed":234024,"text":"점수를 팀별로 다 더한 다음에 합계가 이십을 넘는 팀만 보여 줘.","target":null}
+{"id":"outside001","split":"outside","voice":"M5","seed":234025,"text":"무게가 십 이하인 것들의 평균이 궁금해.","target":null}
+{"id":"outside002","split":"outside","voice":"M5","seed":234026,"text":"가장 최근에 적어 놓은 금액이 얼마였지?","target":null}
+{"id":"outside003","split":"outside","voice":"F5","seed":234027,"text":"팀별로 시간이 제일 적게 걸린 기록을 찾아 줘.","target":null}
+{"id":"outside004","split":"outside","voice":"F5","seed":234028,"text":"오늘부터 물 마실 때마다 한 잔씩 체크하고 싶어.","target":null}
+{"id":"outside005","split":"outside","voice":"M5","seed":234029,"text":"십 이상 받은 점수가 팀마다 몇 개씩 있어?","target":null}
+{"id":"outside006","split":"outside","voice":"F5","seed":234030,"text":"금액이 딱 이십인 것만 전부 더해 볼래?","target":null}
+{"id":"outside007","split":"outside","voice":"M5","seed":234031,"text":"무게가 십을 넘으면 저장하기 전에 한 번만 물어봐 줘.","target":null}
+{"id":"outside008","split":"outside","voice":"M5","seed":234032,"text":"팀별 평균 점수 중에서 가장 높은 값이 얼마야?","target":null}
+{"id":"outside009","split":"outside","voice":"F5","seed":234033,"text":"지난주에 쓴 금액만 합쳐서 알려 줘.","target":null}
+{"id":"outside010","split":"outside","voice":"M5","seed":234034,"text":"시간이 이십 이상 걸린 날의 점수를 평균 내 줘.","target":null}
+{"id":"outside011","split":"outside","voice":"F5","seed":234035,"text":"내가 키우는 화분마다 사진이랑 물 준 날짜를 남기고 싶어.","target":null}
