@@ -18,6 +18,15 @@ const seen = new Set(
 )
 for (const { goal } of jsonl(root, 'ideas.jsonl')) seen.add(mask(goal))
 const edits = records('./routing/boundary.jsonl')
+const revised = records('./reviews/boundary-edits.jsonl')
+const firstDraft = process.argv[3] === '--initial'
+assert.equal(new Set(revised.map((r) => r.root)).size, revised.length)
+for (const r of revised) {
+  const row = edits.find((x) => x.root === r.root)
+  assert.equal(row.manual, r.manual)
+  assert.notEqual(r.manual, r.before)
+  if (firstDraft) row.manual = r.before
+}
 assert.deepEqual(
   edits.map((r) => r.root),
   [...assignment.keys()].sort()
@@ -108,6 +117,12 @@ for (const [name, f] of Object.entries({
     if (!s) ties++
   }
   scores[name] = { correct, ties, rate: (correct + ties / 2) / rows.length }
+  if (!firstDraft) {
+    // A fixed direction is useful when small differences flip across folds.
+    const greater = rows.filter((r) => r.diff > 0).length
+    const equal = rows.filter((r) => r.diff === 0).length
+    scores[name].fixedExternalLarger = { greater, equal, rate: (greater + equal / 2) / rows.length }
+  }
 }
 const manifest = {
   pairs: pairs.length,
@@ -115,9 +130,11 @@ const manifest = {
   primaryGroups: sha(read(dir, 'groups.jsonl')),
   files: { 'boundary.jsonl': sha(rows), 'groups.jsonl': sha(groups) },
 }
-save(output, 'boundary.jsonl', rows)
-save(output, 'groups.jsonl', groups)
-save(output, 'manifest.json', JSON.stringify(manifest, null, 2) + '\n')
+if (!firstDraft) {
+  save(output, 'boundary.jsonl', rows)
+  save(output, 'groups.jsonl', groups)
+  save(output, 'manifest.json', JSON.stringify(manifest, null, 2) + '\n')
+}
 const evidence = lines(pairs)
 const report = {
   ...manifest,
@@ -129,6 +146,10 @@ const report = {
   scores,
   sha256: sha(evidence),
 }
-save(join(root, 'routing'), 'boundary-pairs.jsonl', evidence)
-save(join(root, 'routing'), 'boundary-report.json', JSON.stringify(report, null, 2) + '\n')
+if (!firstDraft) save(join(root, 'routing'), 'boundary-pairs.jsonl', evidence)
+save(
+  join(root, 'routing'),
+  firstDraft ? 'boundary-first.json' : 'boundary-report.json',
+  JSON.stringify(report, null, 2) + '\n'
+)
 console.log(report)

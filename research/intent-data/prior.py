@@ -35,8 +35,14 @@ def main():
         ):
             bank[normalize(row["text"])] = row["id"]
     assert len(bank) == 1120
+    appendix = root / "conservative" / "boundary" / "boundary.jsonl"
+    for row in map(json.loads, appendix.read_bytes().splitlines()):
+        if not row["target"]["requires"]:
+            text = row["input"]
+            bank[normalize(text)] = hashlib.sha256(text.encode()).hexdigest()[:20]
+    assert len(bank) == 1200
     blurred = {mask(k): h for k, h in bank.items()}
-    result = {}
+    result = {"compared": {"primary": 1120, "manualVariants": 80}}
     for split in ("train", "valid"):
         name = f"{split}.jsonl"
         digest = hashlib.sha256()

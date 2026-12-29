@@ -5,6 +5,7 @@ import { make } from '../relations/training/generator.mjs'
 import { trainingDigest, trainingShapes, compare } from '../relations/novelty/index.mjs'
 import { encode } from '../relations/codec.js'
 import { norm, read, save, sha, byID } from './catalog.mjs'
+import { records } from './build.mjs'
 
 const folder = process.argv[2]
 const load = (dataset, k) =>
@@ -58,6 +59,18 @@ prior.relations8192 = training.map((x) => x.text)
 const digits = (s) => norm(s).replace(/\p{N}+/gu, '0')
 const historical = new Set(Object.values(prior).flat().map(norm))
 const historicalMasked = new Set([...historical].map(digits))
+// The optional local variants were authored after the main split. They must
+// not inflate its size or enter its surface statistics.
+function compareManual() {
+  const locals = records('./routing/boundary.jsonl').map(({ root, cue, manual }) => {
+    const item = bank.train.find((x) => x.root === root && x.action === 'limit')
+    assert(item.text.includes(cue))
+    return digits(item.text.replace(cue, manual))
+  })
+  assert.equal(new Set(locals).size, 80)
+  assert(locals.every((x) => !historicalMasked.has(x)))
+  return { manual: locals.length, priorHitsAfterNumberRemoval: 0 }
+}
 function grams(s) {
   const x = digits(s)
   return new Set(Array.from({ length: Math.max(0, x.length - 2) }, (_, i) => x.slice(i, i + 3)))
@@ -244,6 +257,7 @@ const report = {
   text: compareText(),
   graphs: graphs(),
   surface: { dev: probe(bank.dev), train: probe(bank.train) },
+  appendix: compareManual(),
 }
 save(folder, 'audit.json', JSON.stringify(report, null, 2) + '\n')
 console.log(

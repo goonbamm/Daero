@@ -385,3 +385,48 @@ test(
     }
   }
 )
+test(
+  'optional examples retain an external noun on both sides and never split related requests',
+  { skip: !root },
+  () => {
+    const primary = join(root, 'conservative')
+    const dir = join(primary, 'boundary')
+    const folds = new Map(jsonl(primary, 'groups.jsonl').map((x) => [x.root, x.fold]))
+    const pairList = jsonl(join(root, 'routing'), 'boundary-pairs.jsonl')
+    const pairs = new Map(pairList.map((r) => [r.root, r]))
+    assert.deepEqual(new Set(pairs.keys()), new Set(folds.keys()))
+    const rows = jsonl(dir, 'boundary.jsonl')
+    const index = jsonl(dir, 'groups.jsonl')
+    const primaryLimits = new Set(
+      jsonl(primary, 'examples.jsonl')
+        .filter((r) => r.target.action === 'limit')
+        .map((r) => r.input)
+    )
+    assert.equal(rows.length, 160)
+    assert.equal(rows.length, index.length)
+    const inputs = new Set()
+    for (const [i, info] of index.entries()) {
+      assert.equal(info.fold, folds.get(info.root))
+      assert.equal(i + 1, info.line)
+      assert.equal(sha(JSON.stringify(rows[i])), info.sha256)
+      const pair = pairs.get(info.root)
+      const { input, target, ...rest } = rows[i]
+      assert.deepEqual(rest, {})
+      assert.deepEqual(Object.keys(target), ['requires', 'span'])
+      const asks = Boolean(target.requires.length)
+      const text = asks ? pair.cue : pair.manual
+      assert.equal(input.slice(...target.span), text)
+      assert(text.includes(pair.anchor))
+      assert.equal(sha(input).slice(0, 20), asks ? pair.id : pair.localID)
+      assert.equal(primaryLimits.has(input), asks)
+      assert(primaryLimits.has(input.replace(text, pair.cue)))
+      inputs.add(input)
+    }
+    assert.equal(inputs.size, 160)
+    assert.equal([...primaryLimits].filter((x) => inputs.has(x)).length, 80)
+    assert.deepEqual(pairs.get('T010').requires, ['external'])
+    assert.deepEqual(pairs.get('T021').requires, ['write'])
+    assert.deepEqual(pairs.get('T060').requires, ['device', 'extract'])
+    assert(!pairs.get('T110').requires.includes('write'))
+  }
+)

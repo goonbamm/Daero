@@ -13,13 +13,15 @@ def fingerprint(buf):
     return hashlib.sha256(buf).hexdigest()
 
 
-def verify(folder):
+def verify(folder, *, boundary=False):
     folder = Path(folder)
     report = json.loads((folder / "manifest.json").read_bytes())
     required = {
         key + ".jsonl"
         for key in ("examples", "followups", "comparisons", "updates", "groups")
     }
+    if boundary:
+        required = {"boundary.jsonl", "groups.jsonl"}
     if set(report["files"]) != required:
         raise ValueError("Unexpected file set")
     for name, want in report["files"].items():
@@ -30,10 +32,16 @@ def verify(folder):
 
 def load(folder, dataset="examples", holdout=0):
     """Return two lists (fit, development) for one task, omitting all fold metadata."""
-    if not isinstance(holdout, int) or holdout not in range(5):
+    if type(holdout) is not int or holdout not in range(5):
         raise ValueError("holdout must be 0, 1, 2, 3 or 4")
     folder = Path(folder)
     report = verify(folder)
+    if dataset == "boundary":
+        folder = folder / "boundary"
+        appendix = verify(folder, boundary=True)
+        if appendix["primaryGroups"] != report["files"]["groups.jsonl"]:
+            raise ValueError("Boundary task belongs to another split")
+        report = appendix
     name = dataset + ".jsonl"
     if name not in report["files"] or dataset == "groups":
         raise ValueError("Unknown task")
@@ -58,6 +66,9 @@ if __name__ == "__main__":
     cli.add_argument("--holdout", type=int, default=0)
     args = cli.parse_args()
     print("Development fold", args.holdout)
-    for name in ("examples", "followups", "updates", "comparisons"):
+    tasks = ["examples", "followups", "updates", "comparisons"]
+    if (args.folder / "boundary").exists():
+        tasks.append("boundary")
+    for name in tasks:
         a, b = load(args.folder, name, args.holdout)
         print(name, len(a), "fit /", len(b), "development")
