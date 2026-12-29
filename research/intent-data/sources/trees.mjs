@@ -14,5 +14,3 @@ export const minus = (a, b) => ['sub', a, b]
 export const times = (a, b) => ['mul', a, b]
 export const over = (a, b) => ['div', a, b]
 export const choose = (when, yes, no) => ['if', when, yes, no]
-export const grouped = (op, value, rows = '$', key = 0) => [op, rows, key, value]
-export const both = (exprs, fn) => exprs.map(fn)

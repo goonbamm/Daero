@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <title>Daero · 의도 연구실</title>
+  <link rel="icon" href="data:image/svg+xml;base64,{{logo}}">
+  <style>{{widgets}}</style>
+  <style>{{css}}</style>
+</head>
+<body>
+  <header class="mast">
+    <div class="frame bar">
+      <div class="brand"><img src="data:image/svg+xml;base64,{{logo}}" width="30" height="30" alt=""><strong>Daero</strong><span>의도 연구실</span></div>
+      <nav aria-label="연구실 메뉴">
+        <button data-view="compare">동작 비교</button>
+        <button data-view="listen">음성 기록</button>
+        <button data-view="review">표본 검수</button>
+        <button data-view="results">검증 결과</button>
+      </nav>
+      <span class="local">오프라인</span>
+    </div>
+  </header>
+  <main class="frame">
+    <div id="case-strip">
+      <div class="chooser">
+        <div><span id="split"></span><h1 id="title"></h1></div>
+        <div class="tools">
+          <button class="control" id="choose" aria-haspopup="dialog">상황 찾기</button>
+          <button class="control square back" id="prev" aria-label="이전 상황"></button>
+          <button class="control square next" id="next" aria-label="다음 상황"></button>
+        </div>
+      </div>
+    </div>
+    <section id="compare" aria-label="같은 기록에서 두 목표 비교">
+      <div class="controls">
+        <div class="switch" id="series" role="group" aria-label="입력 자료">
+          <button>기본 기록</button><button>추가 기록</button>
+        </div>
+        <span class="minor" id="difference"></span>
+      </div>
+      <div class="duel">
+        <div class="ledger panel">
+          <div class="ledger-top"><h2>입력 기록</h2><span id="step-count"></span></div>
+          <div id="entries" role="group" aria-label="여기까지 기록 적용"></div>
+          <div class="steps">
+            <button class="control back" id="less">이전</button>
+            <button class="control next" id="more">다음 입력</button>
+          </div>
+        </div>
+        <div class="compare-cards" id="compare-cards"></div>
+      </div>
+      <p id="insight" role="status"></p>
+      <div id="outcomes"></div>
+      <p class="note">위에서부터 기록을 적용한 두 기준 앱의 결과입니다. 기록을 선택하면 두 계산에 같은 입력을 적용합니다. 직접 실행한 변경 사항은 창을 닫으면 사라집니다.</p>
+    </section>
+    <section id="listen" hidden aria-label="합성 음성의 전사와 정정">
+      <div class="controls">
+        <div class="switch" id="speech-mode" role="group" aria-label="음성 실험"><button>중간 전사</button><button>말 고침</button></div>
+        <span class="minor">개발 32개 상황</span>
+      </div>
+      <div id="speech-body"></div>
+    </section>
+    <section id="review" hidden aria-labelledby="review-title">
+      <div class="chooser">
+        <div><span class="kicker">학습 자료 · 무작위 60개 상황</span><h1 id="review-title">표본 검수</h1></div>
+        <div class="tools">
+          <button class="control" id="load">불러오기</button>
+          <button class="primary control" id="download">검수본 저장</button>
+          <input type="file" id="load-file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <p class="note">먼저 요청을 읽고 필요한 행동을 생각해 보세요. 기대 동작을 연 뒤 불필요한 입력, 빠진 계산, 잘못된 해석이 있는지 확인합니다.</p>
+      <div class="review-grid">
+        <div class="panel review-sheet">
+          <div class="review-top">
+            <span id="question-index"></span>
+            <div class="tools">
+              <button class="back square control" id="prior" aria-label="이전 표본"></button>
+              <button class="next square control" id="later" aria-label="다음 표본"></button>
+            </div>
+          </div>
+          <blockquote id="prompt"></blockquote>
+          <button class="control" aria-controls="answer" id="reveal">기대 동작 보기</button>
+          <div id="answer" hidden></div>
+          <div id="decision">
+            <label for="memo">검수 메모</label>
+            <textarea id="memo" maxlength="2000" rows="3" placeholder="예상한 동작과 다른 부분을 적어 주세요."></textarea>
+            <div id="ratings" role="group" aria-label="의도 판정">
+              <button class="control" data-judgement="pass">일치</button>
+              <button class="control" data-judgement="revise">수정 필요</button>
+              <button class="control" data-judgement="hold">보류</button>
+              <button class="control" data-judgement="">판정 지우기</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel review-rail">
+          <h2 id="progress"></h2>
+          <div id="grid" role="group" aria-label="표본 바로가기"></div>
+          <p class="note" id="counts"></p>
+          <button class="control" id="unseen">다음 미검수 항목</button>
+          <p class="note">이 창에서만 유지됩니다. 닫기 전 JSON으로 저장하면 이어서 검수할 수 있습니다. 외부로 전송되지 않습니다.</p>
+          <p id="save-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section id="results" hidden aria-label="자료와 실험 요약"></section>
+    <noscript>파일을 브라우저로 열고 JavaScript를 켜 주세요.</noscript>
+  </main>
+  <footer class="frame"><span>Daero 연구 자료 · AI 작성 · 사람 검수 전</span><button id="about">자료 안내</button></footer>
+  <dialog id="search" aria-labelledby="search-title">
+    <div class="dialog-top"><h2 id="search-title">상황 찾기</h2><button class="square close" aria-label="찾기 닫기"></button></div>
+    <div class="search-inner">
+      <input type="search" autofocus id="query" placeholder="상황, 요청 또는 번호로 찾기" aria-label="상황 검색" autocomplete="off">
+      <div class="tools">
+        <div class="switch" role="group" id="groups" aria-label="자료 구분"><button>전체</button><button>개발</button><button>학습</button></div>
+        <span id="matches" role="status"></span>
+      </div>
+      <div id="found"></div>
+    </div>
+  </dialog>
+  <dialog id="active" aria-labelledby="active-title">
+    <div class="dialog-top"><h2 id="active-title">직접 실행</h2><button class="square close" aria-label="앱 닫기" autofocus></button></div>
+    <div class="app-body">
+      <p id="active-goal"></p>
+      <div class="genlet" id="live"></div>
+      <details><summary>Daero 프로그램 보기</summary><pre id="source"></pre></details>
+    </div>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <div class="dialog-top"><h2 id="info-title">자료 안내</h2><button class="square close" aria-label="안내 닫기"></button></div>
+    <div class="app-body">
+      <p>기준 앱 320개의 동작과 기존 설계기의 관찰 결과를 확인하는 로컬 검수 도구입니다. AI가 작성한 요청을 두 프로그램에서 각각 계산했습니다. 측정에 쓴 개발 자료이며 사람의 판단이나 별도의 최종 시험 결과는 없습니다.</p>
+      <p>내장된 검수표는 학습 자료에서 상황 60개를 뽑아 한 건씩 골랐습니다. 표본 응답이나 원음은 포함하지 않습니다. 마이크를 사용하지 않습니다.</p>
+      <p>공개 여부와 재배포 조건은 별도 결정합니다. 아래는 Daero 실행 코드의 라이선스입니다.</p>
+      <details><summary>MIT 라이선스</summary><pre lang="en">{{license}}</pre></details>
+    </div>
+  </dialog>
+  <script id="corpus" type="application/json">{{model}}</script>
+  <script>{{js}}</script>
+</body>
+</html>

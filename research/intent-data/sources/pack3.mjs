@@ -11,8 +11,6 @@ import {
   minus,
   times,
   over,
-  choose,
-  delta,
   sum,
 } from './trees.mjs'
 const current = (x) => update(table(x))

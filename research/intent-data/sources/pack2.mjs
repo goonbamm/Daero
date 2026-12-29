@@ -1,6 +1,5 @@
 import {
   c,
-  append,
   update,
   table,
   list,
