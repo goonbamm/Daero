@@ -372,6 +372,13 @@ def diagnosis(full):
             "report",
             base / f"{case}.jsonl.gz",
         )
+    for case in ["prime-pilot", "prime"]:
+        compare(
+            "diagnosis/prime.mjs",
+            base / f"{case}.json",
+            "report",
+            base / f"{case}.jsonl.gz",
+        )
     compare("diagnosis/rescue.mjs", base / "rescue.json", "check")
     compare("diagnosis/gaps.mjs", base / "gaps.json")
     compare("diagnosis/operations.mjs", base / "operations.json")
