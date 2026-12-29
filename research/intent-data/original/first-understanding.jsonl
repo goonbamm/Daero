@@ -1,0 +1,56 @@
+{"key":"03af5e075bba","purpose":"축제 종료 시 다회용 컵 보증금 통에 남아 있어야 할 금액을 계산한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"09e0687e8660","purpose":"예약한 꽃다발을 모두 만들기 위해 꽃 종류별로 새벽에 사 와야 하는 단 수를 계산한다.","initial":"ask","question":"꽃을 몇 단 살지 계산할 때 가게에 있는 꽃은 먼저 쓰실 건가요?","uncertain":["기존 재고를 구매량에서 뺄지"]}
+{"key":"0a4563c01675","purpose":"학교 안내장의 제출 날짜를 보고 내일 아침 아이들 가방에 넣어 보낼 것만 추린다.","initial":"build","question":null,"uncertain":[]}
+{"key":"10a8d2b43853","purpose":"상추를 한꺼번에 심지 않도록 2주 간격으로 나눠 심을 일정을 잡는다.","initial":"build","question":null,"uncertain":[]}
+{"key":"11c3029eb17d","purpose":"집과 여러 밭에 흩어진 도구를 파악해 밭에 갈 때 필요한 것을 빠뜨리지 않도록 돕는다.","initial":"ask","question":"도구가 지금 어디 있는지 보고 싶으세요, 밭에 갈 때 따로 챙길 목록이 필요하세요?","uncertain":["도구별 위치 확인과 방문 전 준비 목록 중 필요한 결과"]}
+{"key":"160f9f463a57","purpose":"수첩에 말과 되로 적힌 재료 분량을 두 사람이 먹을 양으로 줄인다.","initial":"build","question":null,"uncertain":[]}
+{"key":"20816b304a50","purpose":"오늘 준비한 반죽으로 받을 수 있는 손님이 최대 몇 팀인지 계산한다.","initial":"ask","question":"팀마다 같은 양을 주문한다고 볼까요, 팀별 주문량에 맞춰 셀까요?","uncertain":["한 팀이 쓰는 반죽량을 정하는 기준"]}
+{"key":"25f46a68546a","purpose":"농구 수업에서 학생들에게 경기 시간이 고르게 돌아가도록 선수 교체를 돕는다.","initial":"ask","question":"학생마다 지금까지 뛴 시간을 보고 싶으세요, 다음에 누구를 교체할지까지 정해 드릴까요?","uncertain":["개인별 출전 시간 확인과 교체 순서 결정 중 필요한 범위"]}
+{"key":"2b60bc838b09","purpose":"글자 가랜드를 유리창 중앙에 걸 수 있도록 양옆 여백을 똑같이 맞춘다.","initial":"build","question":null,"uncertain":[]}
+{"key":"2be838395ffc","purpose":"차에서 내릴 때 본 주차 층과 기둥 정보를 나중에 찾을 수 있게 기록한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"2c824e09c86d","purpose":"야간 근무와 퇴근 후 수면을 고려해 친구들의 전화를 받을 수 있는 시간만 추린다.","initial":"ask","question":"근무하는 시간과 자는 시간을 빼면 나머지는 다 통화해도 괜찮으세요?","uncertain":["근무와 수면 외에 통화를 피할 시간대가 있는지"]}
+{"key":"2eac82851346","purpose":"수영할 때 센 횟수를 실제로 헤엄친 거리로 환산한다.","initial":"ask","question":"한쪽 끝에 닿을 때마다 한 번씩 셀까요, 갔다 돌아와야 한 번으로 셀까요?","uncertain":["한 번으로 세는 이동 범위"]}
+{"key":"2eeade95d01e","purpose":"출장 수리 현장을 떠나기 전에 가져간 공구와 챙긴 공구를 대조해 빠진 것을 찾는다.","initial":"build","question":null,"uncertain":[]}
+{"key":"31c5853c74c4","purpose":"30롤 한 묶음과 24롤 두 묶음의 휴지 가격을 길이 차이까지 고려해 비교한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"34206771b5d8","purpose":"따로 돌린 이불과 옷 중 어느 쪽을 먼저 찾으러 가야 하는지 끝나는 순서대로 보여 준다.","initial":"build","question":null,"uncertain":[]}
+{"key":"382df2a37e15","purpose":"다음 조가 이어서 청소할 수 있도록 오늘 우리 조가 쓰레기를 주운 구간을 기록한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"3f2c810ff0d2","purpose":"중간에 뜨개질을 멈춰도 양쪽 소매의 단 수를 기억하고 서로 맞출 수 있게 한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"41cd4c32da33","purpose":"주유할 때마다 리터당 할인과 결제 금액 비례 적립 중 어느 카드가 더 이득인지 비교한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"43c8ada38824","purpose":"처음 30분이 무료인 주차장에서 다음 10분 단위 요금이 붙기까지 남은 시간을 파악한다.","initial":"ask","question":"무료 30분이 끝나자마자 요금이 붙나요, 그 뒤 10분을 채워야 붙나요?","uncertain":["추가 요금이 각 10분 구간의 시작과 끝 중 언제 붙는지"]}
+{"key":"4637f4543b3b","purpose":"늦게 오거나 먼저 간 사람의 참여 시간까지 반영해 밴드 대관비를 개인별로 나눈다.","initial":"ask","question":"총액을 각자 머문 시간에 비례해 나눌까요, 시간대마다 그때 있던 사람끼리 나눌까요?","uncertain":["참여 시간에 따른 대관비 배분 방식"]}
+{"key":"4f2613af073e","purpose":"남은 재료로 현재 줄에 있는 손님들까지 새우버거를 제공할 수 있는지 확인한다.","initial":"ask","question":"한 분당 버거 하나로 볼까요, 손님마다 주문 수량을 따로 셀까요?","uncertain":["줄 선 사람 수를 필요한 버거 수로 바꾸는 기준"]}
+{"key":"50eeab97c8c0","purpose":"색별로 보유한 구슬 수를 기준으로 같은 반지를 최대 몇 개까지 완성할 수 있는지 계산한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"5f414930f80f","purpose":"스티커 낱장과 묶음 판매를 그림별 재고에 반영해 주문을 받기 전에 품절된 그림을 확인한다.","initial":"ask","question":"묶음에는 같은 그림만 들어가나요, 여러 그림이 섞여 있나요?","uncertain":["묶음을 팔 때 그림별 재고에서 뺄 구성"]}
+{"key":"651a36a0b589","purpose":"표현마다 배운 날을 기억해 다음 날과 일주일 뒤에 다시 말해 볼 수 있게 한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"6d0eb4a9ef23","purpose":"공사 소음이 날 때마다 기록해 하루에 총 몇 시간 지속됐는지 모은다.","initial":"build","question":null,"uncertain":[]}
+{"key":"7887b6fdd8ca","purpose":"냉장고에 둔 배달 음식을 언제 먹다 남겼는지 음식별로 확인할 수 있게 한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"82df0dcbd9e9","purpose":"두 사람이 각자 고른 사진 번호를 대조해 최종 다섯 장을 고르기 전에 공통으로 선택한 사진부터 보여 준다.","initial":"build","question":null,"uncertain":[]}
+{"key":"84d86aa2ed26","purpose":"여러 작업실 지원처에서 빠뜨린 서류를 파악하고 마무리할 순서를 정한다.","initial":"ask","question":"마감이 가까운 곳부터 볼까요, 남은 서류가 적어 빨리 끝낼 수 있는 곳부터 볼까요?","uncertain":["지원처별 마무리 우선순위 기준"]}
+{"key":"85b15e948bb9","purpose":"엄마네서 가져온 반찬통 중 아직 돌려드리지 않은 통을 파악해 챙긴다.","initial":"build","question":null,"uncertain":[]}
+{"key":"884a40e3fd74","purpose":"미리 받은 쿠키 주문을 맛별로 합쳐 굽기 전에 각각 몇 개가 필요한지 파악한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"925207717d3a","purpose":"전시 관람객이 동시에 열 명을 넘지 않도록 현재 더 입장시킬 수 있는 인원을 보여 준다.","initial":"build","question":null,"uncertain":[]}
+{"key":"94864286a0b2","purpose":"빠진 수업 날짜와 해당 수업을 대신한 보강을 연결해 일정이 바뀌어도 어느 수업을 메웠는지 확인한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"9aead88b2f22","purpose":"은행에 갈 때 바꿔 올 잔돈을 동전 종류별로 얼마씩 준비할지 정한다.","initial":"ask","question":"정해 둔 수량까지 채울까요, 평소에 나가는 양을 보고 필요한 만큼 정할까요?","uncertain":["종류별로 확보할 잔돈의 기준"]}
+{"key":"a2b502311410","purpose":"집에 있는 만화책을 작품과 권별로 확인해 헌책방에서 같은 권을 다시 사지 않게 한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"a567e7d9ba11","purpose":"식빵 한 덩이 기준 배합을 작은 틀 세 개에 맞는 재료별 분량으로 바꾼다.","initial":"ask","question":"기존 틀과 새 틀의 용량을 비교해 맞출까요, 작은 틀마다 넣을 반죽 무게에 맞출까요?","uncertain":["세 틀에 필요한 반죽 총량을 정하는 기준"]}
+{"key":"a5c9fe3b6ece","purpose":"장면이 바뀔 때 무대에 둘 소품과 빼야 할 소품을 구분해 보여 준다.","initial":"build","question":null,"uncertain":[]}
+{"key":"a61c851bd247","purpose":"현재 등판한 투수가 지금까지 던진 공의 개수를 파악하고 계속 센다.","initial":"build","question":null,"uncertain":[]}
+{"key":"a80abe9ebd03","purpose":"염색 손님이 기다리는 동안 다른 손님의 커트를 마칠 수 있는 빈 시간을 찾는다.","initial":"build","question":null,"uncertain":[]}
+{"key":"b1411cc51a0f","purpose":"맛있게 우린 차를 다음에도 재현할 수 있도록 우린 순서별로 몇 초가 걸렸는지 기록한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"bbcfc64c1f31","purpose":"회식에 참석하는 사람마다 먹을 수 있는 식사가 적어도 하나씩 있는 식당만 고른다.","initial":"build","question":null,"uncertain":[]}
+{"key":"bc56225d91ce","purpose":"사료를 바꾸기 전후로 고양이가 실제로 먹은 양과 흘린 양을 구분해 비교한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"bca33942775a","purpose":"화분마다 해마다 첫 꽃이 핀 날짜를 모아 작년 이맘때와 비교할 수 있게 한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"c3db8b10a515","purpose":"중간에 이사 온 친구와 이번 달 수도 요금을 실제 거주한 기간에 맞게 나눈다.","initial":"ask","question":"각자 산 일수에 비례해 나눌까요, 하루 요금을 그날 살던 사람끼리 나눌까요?","uncertain":["거주 일수에 비례한 분담과 날짜별 거주자 분담 중 적용할 방식"]}
+{"key":"c5a3ad90e31c","purpose":"사무실 여덟 명의 커피 요청을 모아 카페에서 한 번에 주문하기 쉽게 정리한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"c5c6d3c5ad72","purpose":"마트에서 2+1 상품과 대용량 상품 중 어느 쪽이 더 저렴한지 비교한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"c713aaadda84","purpose":"어제 카페 마감 때 끝내지 못한 일만 추려 오픈조에 넘길 수 있게 한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"ce9c339d8bdc","purpose":"요일과 날씨, 출근 여부에 따라 아침에 집에서 나가기 전에 챙겨야 할 것을 모아 보여 준다.","initial":"build","question":null,"uncertain":[]}
+{"key":"cf9b37ebabea","purpose":"샤워기에서 뜨거운 물이 나올 때까지 한 달 동안 버리는 물의 양을 파악한다.","initial":"ask","question":"샤워할 때마다 버린 물을 합칠까요, 평소 대기 시간과 사용 횟수로 한 달치를 추정할까요?","uncertain":["실제 사용 기록을 합산할지 평소 사용량으로 추정할지"]}
+{"key":"dd008c054eb9","purpose":"짐 운반이 특정 봉사자에게 몰리지 않도록 운전 순서를 공평하게 정한다.","initial":"ask","question":"이번부터 돌아가며 운전할까요, 지금까지 운전을 적게 한 분부터 맡을까요?","uncertain":["이전 운전 부담을 이번 순서에 반영할지"]}
+{"key":"e5b21688a73c","purpose":"카드 게임에서 매 판 꼴찌를 기록하고 한 번에 천 원씩 누가 간식비를 얼마 내야 하는지 합산한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"e8316359878d","purpose":"두 사람이 푼 기출문제의 답을 빠르게 대조해 서로 설명해 줄 문제를 찾는다.","initial":"build","question":null,"uncertain":[]}
+{"key":"f03211a0b356","purpose":"두 도서관에서 빌린 책을 구분해 나갈 때 반납하려고 챙길 책을 고른다.","initial":"ask","question":"들를 도서관에서 빌린 책은 전부 챙기실 건가요, 따로 추릴 기준이 있나요?","uncertain":["방문할 도서관의 책을 전부 챙길지 일부만 추릴지"]}
+{"key":"f1ae8ef679e5","purpose":"옷 한 벌에서 수선할 곳을 하나씩 확인해 다림질 전에 빠뜨린 작업을 찾는다.","initial":"build","question":null,"uncertain":[]}
+{"key":"f483b9294727","purpose":"진료 때 물어볼 질문을 생각날 때마다 모아 진료실에 들어가기 직전에 읽을 수 있게 한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"f6a20a19c769","purpose":"합주 중 잘된 순간을 표시해 나중에 긴 녹음 파일에서 해당 부분을 다시 찾을 수 있게 한다.","initial":"build","question":null,"uncertain":[]}
+{"key":"f86f94268379","purpose":"친구끼리 빌려 쓰는 캠핑 장비를 지금 누가 가지고 있는지 확인할 수 있게 한다.","initial":"build","question":null,"uncertain":[]}
