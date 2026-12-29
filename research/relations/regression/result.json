@@ -1,0 +1,154 @@
+{
+  "node": "v24.22.3",
+  "chromiumVersion": "156.0.8078.79",
+  "cases": [
+    {
+      "id": "R03",
+      "slots": 13,
+      "checks": 6,
+      "undos": 18,
+      "caught": true,
+      "family": "dates",
+      "programSHA256": "dff3213f15a0619072ce7f1d57d01376c8931644b3686ab2d53b7aae274e2d8e"
+    },
+    {
+      "id": "R04",
+      "slots": 15,
+      "checks": 6,
+      "undos": 9,
+      "caught": true,
+      "family": "dates",
+      "programSHA256": "bccbb5c035e653fa142478bdea79b0f5c24a7a50b831cd36d4c60bbe2a603807"
+    },
+    {
+      "id": "R10",
+      "slots": 16,
+      "checks": 5,
+      "undos": 10,
+      "caught": true,
+      "family": "dates",
+      "programSHA256": "2524993010db29963cea2c42961bcac6e1999587ff086ef3b7428e2152731618"
+    },
+    {
+      "id": "R12",
+      "slots": 11,
+      "checks": 6,
+      "undos": 7,
+      "caught": true,
+      "family": "dates",
+      "programSHA256": "68eb860b447d8666c0fda29704ec61a37085571ac7f02b95997c10e03fbaef5a"
+    },
+    {
+      "id": "S02",
+      "slots": 14,
+      "checks": 4,
+      "undos": 13,
+      "caught": true,
+      "family": "dates",
+      "programSHA256": "77326e195a07848933f9da9b51cfcfde0faffe9234ea28f77040630a8f5c7022"
+    },
+    {
+      "id": "S05",
+      "slots": 15,
+      "checks": 4,
+      "undos": 7,
+      "caught": true,
+      "family": "dates",
+      "programSHA256": "2fdd5fe62279ddcc2c91597e5fa9b43fc6afe03a3f673ea0d19b3a351f5f39c2"
+    },
+    {
+      "id": "S06",
+      "slots": 15,
+      "checks": 5,
+      "undos": 15,
+      "caught": true,
+      "family": "dates",
+      "programSHA256": "1195189cf8481a0575c243d393d42427adf7b75613b621d53ce3e575b9233503"
+    },
+    {
+      "id": "S13",
+      "slots": 16,
+      "checks": 6,
+      "undos": 20,
+      "caught": true,
+      "family": "dates",
+      "programSHA256": "c95f0a23d4a8381e4d7bce0be1bc6b83d39c0b83f673af6712b4bc0ada557848"
+    },
+    {
+      "id": "R02",
+      "slots": 16,
+      "checks": 3,
+      "undos": 13,
+      "caught": true,
+      "family": "keys",
+      "programSHA256": "3ccdadf2ce863df40e5578d117f1ad58ec1520ceb33cc6f16dae585b69a0a71b"
+    },
+    {
+      "id": "R09",
+      "slots": 15,
+      "checks": 3,
+      "undos": 16,
+      "caught": true,
+      "family": "keys",
+      "programSHA256": "cf3b11881b9c78110eb3ebdc5c6d6dcb8a4cd5b88573e2502b1e307d7a75c9c1"
+    },
+    {
+      "id": "R11",
+      "slots": 7,
+      "checks": 5,
+      "undos": 13,
+      "caught": true,
+      "family": "keys",
+      "programSHA256": "5ed691fd22375c0634e9024fdce030f583e88a9c9095b21a46085633a1e63fcf"
+    },
+    {
+      "id": "R15",
+      "slots": 13,
+      "checks": 4,
+      "undos": 15,
+      "caught": true,
+      "family": "keys",
+      "programSHA256": "e218f07fc2630469ae8c5a71c7389d7a8b490f68e54a87189013be0b484dee81"
+    },
+    {
+      "id": "S04",
+      "slots": 8,
+      "checks": 3,
+      "undos": 16,
+      "caught": true,
+      "family": "keys",
+      "programSHA256": "153387640b0a488420069b3c013a204967bd4e54abe1799db15c20337b0b8ef3"
+    },
+    {
+      "id": "S08",
+      "slots": 15,
+      "checks": 4,
+      "undos": 20,
+      "caught": true,
+      "family": "keys",
+      "programSHA256": "963a8d967c84b8f8299afe776320d81b15117ad07750cb7751ef43fefe200df9"
+    },
+    {
+      "id": "S11",
+      "slots": 16,
+      "checks": 4,
+      "undos": 18,
+      "caught": true,
+      "family": "keys",
+      "programSHA256": "d706c97c4a86c57f239a8eb24d528d92c99810402ca52c8069a0566080fd3404"
+    },
+    {
+      "id": "S14",
+      "slots": 15,
+      "checks": 2,
+      "undos": 17,
+      "caught": true,
+      "family": "keys",
+      "programSHA256": "3be5b37cd3dfd229faba60c8469384f57e5f516e79ffdc31dafcca143117df73"
+    }
+  ],
+  "assertions": 70,
+  "undos": 227,
+  "mutations": 16,
+  "rejectedPackets": 16
+}
