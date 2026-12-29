@@ -1,0 +1,380 @@
+{
+  "hashes": {
+    "compose": "c7d64b2214309653dab93fc544a45f5a96032678080c3b088493e152bd66c619",
+    "scan": "e1ae3d69439c254ed3a171af910b193d0aa43a6d4f0354deed03aaf150ba9212",
+    "arguments": "cbd3fcb5d4f67f72df2f5d1057e69e377f832afb94aa0c0245dc5f13b0606e09",
+    "codec": "2cfbdb960bd610b98cfa387afad1ee12c53e0a4c2a7596052e3bc2a146fa3b53"
+  },
+  "codec": 75,
+  "computedBounds": {
+    "type": [
+      [
+        56
+      ],
+      [
+        "num",
+        "text",
+        "date",
+        "time"
+      ]
+    ],
+    "kind": [
+      [
+        76,
+        81
+      ],
+      [
+        "day",
+        "mul",
+        "div",
+        "add",
+        "sub",
+        "min",
+        "max",
+        "shift"
+      ]
+    ],
+    "write": [
+      [
+        125
+      ],
+      [
+        "append",
+        "upsert"
+      ]
+    ],
+    "test": [
+      [
+        133
+      ],
+      [
+        "gt",
+        "ge",
+        "lt",
+        "le"
+      ]
+    ],
+    "by[m]": [
+      [
+        165
+      ],
+      [
+        "gSum",
+        "gMean",
+        "gHigh",
+        "gLow",
+        "gCount"
+      ]
+    ],
+    "outer": [
+      [
+        172
+      ],
+      [
+        "sum",
+        "mean",
+        "high",
+        "low",
+        "count"
+      ]
+    ],
+    "extreme": [
+      [
+        175
+      ],
+      [
+        "top",
+        "bottom"
+      ]
+    ],
+    "op": [
+      [
+        184
+      ],
+      [
+        "sum",
+        "mean",
+        "high",
+        "low",
+        "count"
+      ]
+    ],
+    "m": [
+      [
+        192
+      ],
+      [
+        "sum",
+        "mean",
+        "high",
+        "low",
+        "count"
+      ]
+    ]
+  },
+  "upper": {
+    "n": 46,
+    "ops": [
+      "num",
+      "text",
+      "date",
+      "time",
+      "const",
+      "literal",
+      "nonnegative",
+      "day",
+      "show",
+      "edit",
+      "remove",
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "min",
+      "max",
+      "gt",
+      "ge",
+      "lt",
+      "le",
+      "elapsed",
+      "shift",
+      "where",
+      "list",
+      "sum",
+      "mean",
+      "high",
+      "low",
+      "gCount",
+      "top",
+      "bottom",
+      "guard",
+      "sign",
+      "append",
+      "upsert",
+      "appendTo",
+      "replace",
+      "count",
+      "gSum",
+      "gMean",
+      "gHigh",
+      "gLow",
+      "table",
+      "joinSum",
+      "transfer"
+    ]
+  },
+  "excluded": {
+    "n": 29,
+    "ops": [
+      "check",
+      "global",
+      "not",
+      "filled",
+      "minutes",
+      "clock",
+      "abs",
+      "ceil",
+      "floor",
+      "round",
+      "clear",
+      "acquire",
+      "release",
+      "eq",
+      "ne",
+      "and",
+      "or",
+      "weekdays",
+      "offset",
+      "if",
+      "align",
+      "series",
+      "explode",
+      "case",
+      "register",
+      "mirror",
+      "share",
+      "rank",
+      "missing"
+    ]
+  },
+  "trainTargets": {
+    "n": 34,
+    "ops": [
+      "num",
+      "text",
+      "date",
+      "time",
+      "const",
+      "nonnegative",
+      "show",
+      "edit",
+      "remove",
+      "sub",
+      "min",
+      "gt",
+      "ge",
+      "lt",
+      "le",
+      "elapsed",
+      "where",
+      "list",
+      "sum",
+      "mean",
+      "high",
+      "low",
+      "gCount",
+      "top",
+      "bottom",
+      "guard",
+      "append",
+      "upsert",
+      "count",
+      "gSum",
+      "gMean",
+      "gHigh",
+      "gLow",
+      "table"
+    ]
+  },
+  "firstCandidates": {
+    "n": 31,
+    "ops": [
+      "num",
+      "text",
+      "date",
+      "time",
+      "const",
+      "nonnegative",
+      "show",
+      "edit",
+      "remove",
+      "sub",
+      "min",
+      "ge",
+      "lt",
+      "le",
+      "elapsed",
+      "where",
+      "list",
+      "sum",
+      "mean",
+      "high",
+      "low",
+      "gCount",
+      "top",
+      "bottom",
+      "guard",
+      "append",
+      "upsert",
+      "count",
+      "gSum",
+      "gMean",
+      "table"
+    ]
+  },
+  "firstSelected": {
+    "n": 29,
+    "ops": [
+      "num",
+      "text",
+      "date",
+      "time",
+      "const",
+      "nonnegative",
+      "show",
+      "edit",
+      "remove",
+      "sub",
+      "min",
+      "ge",
+      "lt",
+      "le",
+      "elapsed",
+      "where",
+      "list",
+      "sum",
+      "mean",
+      "gCount",
+      "top",
+      "bottom",
+      "guard",
+      "append",
+      "upsert",
+      "count",
+      "gSum",
+      "gMean",
+      "table"
+    ]
+  },
+  "manualFree": [
+    {
+      "id": "A03",
+      "notEmitted": [
+        "floor",
+        "if"
+      ],
+      "hasRecordWrite": false,
+      "firstSuccess": false
+    },
+    {
+      "id": "A11",
+      "notEmitted": [
+        "ceil"
+      ],
+      "hasRecordWrite": true,
+      "firstSuccess": false
+    },
+    {
+      "id": "A13",
+      "notEmitted": [],
+      "hasRecordWrite": true,
+      "firstSuccess": false
+    },
+    {
+      "id": "B01",
+      "notEmitted": [],
+      "hasRecordWrite": false,
+      "firstSuccess": false
+    },
+    {
+      "id": "B03",
+      "notEmitted": [],
+      "hasRecordWrite": true,
+      "firstSuccess": false
+    },
+    {
+      "id": "B05",
+      "notEmitted": [],
+      "hasRecordWrite": true,
+      "firstSuccess": true
+    },
+    {
+      "id": "B10",
+      "notEmitted": [
+        "eq",
+        "explode"
+      ],
+      "hasRecordWrite": true,
+      "firstSuccess": false
+    },
+    {
+      "id": "B12",
+      "notEmitted": [
+        "clear"
+      ],
+      "hasRecordWrite": true,
+      "firstSuccess": true
+    },
+    {
+      "id": "B13",
+      "notEmitted": [
+        "not",
+        "filled",
+        "eq",
+        "or"
+      ],
+      "hasRecordWrite": true,
+      "firstSuccess": false
+    }
+  ]
+}

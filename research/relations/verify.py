@@ -374,6 +374,8 @@ def diagnosis(full):
         )
     compare("diagnosis/rescue.mjs", base / "rescue.json", "check")
     compare("diagnosis/gaps.mjs", base / "gaps.json")
+    compare("diagnosis/operations.mjs", base / "operations.json")
+    print(node("diagnosis/frames-ui.mjs", "check").decode().strip())
     compare("diagnosis/represent/check.mjs", manual / "summary.json", "check")
     reference = read(FIELD / "render.json")
     for file in [
@@ -394,6 +396,7 @@ def diagnosis(full):
             for r in item["readings"]
         )
     if full:
+        compare("diagnosis/frames.mjs", base / "frames.json")
         compare("diagnosis/represent/sweep.mjs", manual / "sweep.json")
         subprocess.run(
             [sys.executable, "-B", base / "compare/pack.py"], cwd=ROOT, check=True

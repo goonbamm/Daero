@@ -1,0 +1,1601 @@
+{
+  "train": {
+    "sha256": "eea8fb2084226e89af9a23005c3bed8285572950d1a827e43de135c4dd7f9c28",
+    "rows": 8192,
+    "roles": {
+      "measure": 1024,
+      "identity": 1024,
+      "partition": 1024,
+      "comparison": 1024,
+      "attach": 1024,
+      "effect": 1024,
+      "reducer": 1024,
+      "extreme": 1024
+    },
+    "inputs": {
+      "duration": 1024,
+      "number": 6916,
+      "date": 252
+    },
+    "factKeys": [
+      "below",
+      "kind",
+      "named",
+      "ranking",
+      "threshold",
+      "unit"
+    ],
+    "outer": 0,
+    "thresholds": {
+      "n": 2820,
+      "distinct": 80,
+      "min": 12,
+      "max": 91
+    },
+    "caps": 1042,
+    "namedCaps": 0,
+    "groupedCaps": 0
+  },
+  "combinations": 640,
+  "reproduced": 28,
+  "solvedSame": [
+    "H1a"
+  ],
+  "solvedAfterEdits": [
+    "H1b",
+    "H3a",
+    "H3b",
+    "H5b",
+    "H6a",
+    "H6b"
+  ],
+  "rows": [
+    {
+      "id": "H1a",
+      "frame": {
+        "kind": "number",
+        "unit": "수량",
+        "named": true
+      },
+      "reproduced": 4,
+      "changes": {},
+      "sameFrame": {
+        "totals": {
+          "rejected": 0,
+          "constructed": 640,
+          "unique": 20,
+          "operators": 1,
+          "bindable": 10,
+          "behavior": 1,
+          "behaviorAndOperators": 1
+        },
+        "required": [
+          [
+            "upsert"
+          ],
+          [
+            "high"
+          ]
+        ],
+        "missingInUnion": [],
+        "programsHash": "a20ef1e3cc1952992e82004acef1d8218f221e164d80427c42249b4f7506870a",
+        "matched": [
+          {
+            "slots": [
+              [
+                "text",
+                "이름"
+              ],
+              [
+                "num",
+                "수량",
+                0
+              ],
+              [
+                "upsert",
+                "저장",
+                0,
+                1
+              ],
+              [
+                "high",
+                "",
+                2,
+                1
+              ],
+              [
+                "show",
+                "최댓값",
+                3
+              ],
+              [
+                "remove",
+                "삭제",
+                2
+              ]
+            ],
+            "sha256": "b083ec6f42096a8c7c4264b252a619450e597bd31c6f8b019dd700aaa953a091",
+            "nearest": {
+              "candidate": 1,
+              "changes": [
+                "reducer"
+              ],
+              "edges": {
+                "measure": "gross",
+                "identity": "replace",
+                "partition": "global",
+                "comparison": "strict",
+                "attach": "row",
+                "effect": "test",
+                "reducer": "high",
+                "extreme": "top"
+              }
+            },
+            "outputs": [
+              27,
+              25.5,
+              25.5,
+              25.5,
+              23.5
+            ],
+            "dependencies": [
+              {
+                "kind": "operator",
+                "slot": 2,
+                "from": "upsert",
+                "to": "append"
+              },
+              {
+                "kind": "operator",
+                "slot": 3,
+                "from": "high",
+                "to": "low"
+              }
+            ]
+          }
+        ]
+      },
+      "edited": null,
+      "sensitivity": {
+        "tried": 192,
+        "compatible": [
+          {
+            "frame": {
+              "unit": "수량",
+              "kind": "number",
+              "named": true,
+              "below": true,
+              "ranking": false,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "a20ef1e3cc1952992e82004acef1d8218f221e164d80427c42249b4f7506870a",
+            "solutions": 1
+          },
+          {
+            "frame": {
+              "unit": "수량",
+              "kind": "number",
+              "named": true,
+              "below": false,
+              "ranking": false,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "a20ef1e3cc1952992e82004acef1d8218f221e164d80427c42249b4f7506870a",
+            "solutions": 1
+          }
+        ],
+        "allIdentical": true
+      },
+      "separate": []
+    },
+    {
+      "id": "H1b",
+      "frame": {
+        "kind": "tally",
+        "named": true
+      },
+      "reproduced": 4,
+      "changes": {
+        "kind": "number",
+        "unit": "수량"
+      },
+      "sameFrame": {
+        "totals": {
+          "rejected": 0,
+          "constructed": 640,
+          "unique": 4,
+          "operators": 0,
+          "bindable": 0,
+          "behavior": 0,
+          "behaviorAndOperators": 0
+        },
+        "required": [
+          [
+            "upsert"
+          ],
+          [
+            "high"
+          ]
+        ],
+        "missingInUnion": [
+          [
+            "high"
+          ]
+        ],
+        "programsHash": "2e3912fd7b0b6518d3c7b6d29778fb54c8739da8e6dee73c77c5f63a200375b0",
+        "matched": []
+      },
+      "edited": {
+        "totals": {
+          "rejected": 0,
+          "constructed": 640,
+          "unique": 20,
+          "operators": 1,
+          "bindable": 10,
+          "behavior": 1,
+          "behaviorAndOperators": 1
+        },
+        "required": [
+          [
+            "upsert"
+          ],
+          [
+            "high"
+          ]
+        ],
+        "missingInUnion": [],
+        "programsHash": "a20ef1e3cc1952992e82004acef1d8218f221e164d80427c42249b4f7506870a",
+        "matched": [
+          {
+            "slots": [
+              [
+                "text",
+                "이름"
+              ],
+              [
+                "num",
+                "수량",
+                0
+              ],
+              [
+                "upsert",
+                "저장",
+                0,
+                1
+              ],
+              [
+                "high",
+                "",
+                2,
+                1
+              ],
+              [
+                "show",
+                "최댓값",
+                3
+              ],
+              [
+                "remove",
+                "삭제",
+                2
+              ]
+            ],
+            "sha256": "b083ec6f42096a8c7c4264b252a619450e597bd31c6f8b019dd700aaa953a091",
+            "nearest": {
+              "candidate": 2,
+              "changes": [
+                "reducer"
+              ],
+              "edges": {
+                "measure": "gross",
+                "identity": "replace",
+                "partition": "global",
+                "comparison": "strict",
+                "attach": "row",
+                "effect": "test",
+                "reducer": "high",
+                "extreme": "top"
+              }
+            },
+            "outputs": [
+              12,
+              8,
+              8,
+              8,
+              3,
+              4
+            ],
+            "dependencies": [
+              {
+                "kind": "operator",
+                "slot": 2,
+                "from": "upsert",
+                "to": "append"
+              },
+              {
+                "kind": "operator",
+                "slot": 3,
+                "from": "high",
+                "to": "low"
+              }
+            ]
+          }
+        ]
+      },
+      "sensitivity": {
+        "tried": 192,
+        "compatible": [
+          {
+            "frame": {
+              "unit": "수량",
+              "kind": "tally",
+              "named": true,
+              "below": true,
+              "ranking": false,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "2e3912fd7b0b6518d3c7b6d29778fb54c8739da8e6dee73c77c5f63a200375b0",
+            "solutions": 0
+          },
+          {
+            "frame": {
+              "unit": "수량",
+              "kind": "tally",
+              "named": true,
+              "below": false,
+              "ranking": false,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "2e3912fd7b0b6518d3c7b6d29778fb54c8739da8e6dee73c77c5f63a200375b0",
+            "solutions": 0
+          },
+          {
+            "frame": {
+              "unit": "수량",
+              "kind": "tally",
+              "named": false,
+              "below": true,
+              "ranking": false,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "2e3912fd7b0b6518d3c7b6d29778fb54c8739da8e6dee73c77c5f63a200375b0",
+            "solutions": 0
+          },
+          {
+            "frame": {
+              "unit": "수량",
+              "kind": "tally",
+              "named": false,
+              "below": false,
+              "ranking": false,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "2e3912fd7b0b6518d3c7b6d29778fb54c8739da8e6dee73c77c5f63a200375b0",
+            "solutions": 0
+          }
+        ],
+        "allIdentical": true
+      },
+      "separate": []
+    },
+    {
+      "id": "H3a",
+      "frame": {
+        "kind": "number",
+        "unit": "수량",
+        "named": false
+      },
+      "reproduced": 4,
+      "changes": {
+        "threshold": 10,
+        "outer": "mean"
+      },
+      "sameFrame": {
+        "totals": {
+          "rejected": 0,
+          "constructed": 640,
+          "unique": 20,
+          "operators": 0,
+          "bindable": 5,
+          "behavior": 0,
+          "behaviorAndOperators": 0
+        },
+        "required": [
+          [
+            "gSum"
+          ],
+          [
+            "ge",
+            "le"
+          ],
+          [
+            "where"
+          ],
+          [
+            "mean"
+          ]
+        ],
+        "missingInUnion": [
+          [
+            "ge",
+            "le"
+          ],
+          [
+            "where"
+          ]
+        ],
+        "programsHash": "a322ec28aa2b94c4d218db06381e0c6551dfb889242e3c3bd5e7b80314c65cd9",
+        "matched": []
+      },
+      "edited": {
+        "totals": {
+          "rejected": 320,
+          "constructed": 320,
+          "unique": 60,
+          "operators": 4,
+          "bindable": 60,
+          "behavior": 1,
+          "behaviorAndOperators": 1
+        },
+        "required": [
+          [
+            "gSum"
+          ],
+          [
+            "ge",
+            "le"
+          ],
+          [
+            "where"
+          ],
+          [
+            "mean"
+          ]
+        ],
+        "missingInUnion": [],
+        "programsHash": "0dacabdec71ea10cf7047e36bed8dee4d18365254842264ebbacc9275df6d8a9",
+        "matched": [
+          {
+            "slots": [
+              [
+                "text",
+                "이름"
+              ],
+              [
+                "num",
+                "수량",
+                0
+              ],
+              [
+                "append",
+                "추가",
+                0,
+                1
+              ],
+              [
+                "const",
+                "",
+                10
+              ],
+              [
+                "gSum",
+                "",
+                2,
+                0,
+                1
+              ],
+              [
+                "ge",
+                "",
+                1,
+                3
+              ],
+              [
+                "where",
+                "",
+                4,
+                5
+              ],
+              [
+                "mean",
+                "",
+                6,
+                1
+              ],
+              [
+                "show",
+                "그룹 평균",
+                7
+              ],
+              [
+                "table",
+                "이름별 합계",
+                6,
+                0,
+                1
+              ],
+              [
+                "edit",
+                "수정",
+                2
+              ],
+              [
+                "remove",
+                "삭제",
+                2
+              ]
+            ],
+            "sha256": "71f3f8f32173bbb594ebb611b4cf8f319e6f27b0484ea55ffbde77b8c7f697b1",
+            "nearest": {
+              "candidate": 3,
+              "changes": [
+                "comparison",
+                "attach",
+                "reducer"
+              ],
+              "edges": {
+                "measure": "gross",
+                "identity": "event",
+                "partition": "key",
+                "comparison": "inclusive",
+                "attach": "reduced",
+                "effect": "test",
+                "reducer": "sum",
+                "extreme": "top"
+              }
+            },
+            "outputs": [
+              10,
+              12.5,
+              12,
+              13
+            ],
+            "dependencies": [
+              {
+                "kind": "operator",
+                "slot": 4,
+                "from": "gSum",
+                "to": "gMean"
+              },
+              {
+                "kind": "operator",
+                "slot": 5,
+                "from": "ge",
+                "to": "gt"
+              },
+              {
+                "kind": "bypass",
+                "slot": 6,
+                "from": "where",
+                "to": 4
+              },
+              {
+                "kind": "operator",
+                "slot": 7,
+                "from": "mean",
+                "to": "sum"
+              }
+            ]
+          }
+        ]
+      },
+      "sensitivity": {
+        "tried": 288,
+        "compatible": [
+          {
+            "frame": {
+              "unit": "수량",
+              "kind": "number",
+              "named": false,
+              "below": true,
+              "ranking": false,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "a322ec28aa2b94c4d218db06381e0c6551dfb889242e3c3bd5e7b80314c65cd9",
+            "solutions": 0
+          },
+          {
+            "frame": {
+              "unit": "수량",
+              "kind": "number",
+              "named": false,
+              "below": false,
+              "ranking": false,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "a322ec28aa2b94c4d218db06381e0c6551dfb889242e3c3bd5e7b80314c65cd9",
+            "solutions": 0
+          }
+        ],
+        "allIdentical": true
+      },
+      "separate": [
+        {
+          "only": {
+            "threshold": 10
+          },
+          "totals": {
+            "rejected": 80,
+            "constructed": 560,
+            "unique": 100,
+            "operators": 0,
+            "bindable": 20,
+            "behavior": 0,
+            "behaviorAndOperators": 0
+          },
+          "solutions": 0,
+          "hash": "44c1f92c58fcb21b4c8d0f582ff0e86c20581bc13e250ebded41ece70188682c"
+        },
+        {
+          "only": {
+            "outer": "mean"
+          },
+          "totals": {
+            "rejected": 320,
+            "constructed": 320,
+            "unique": 10,
+            "operators": 0,
+            "bindable": 10,
+            "behavior": 0,
+            "behaviorAndOperators": 0
+          },
+          "solutions": 0,
+          "hash": "869598a10ec3a6502dcd81a071e3d148f0818f1b4ed772b5f435549223ee1c54"
+        }
+      ]
+    },
+    {
+      "id": "H3b",
+      "frame": {
+        "kind": "number",
+        "unit": "시간",
+        "named": true,
+        "threshold": 60
+      },
+      "reproduced": 4,
+      "changes": {
+        "outer": "mean"
+      },
+      "sameFrame": {
+        "totals": {
+          "rejected": 80,
+          "constructed": 560,
+          "unique": 100,
+          "operators": 0,
+          "bindable": 40,
+          "behavior": 0,
+          "behaviorAndOperators": 0
+        },
+        "required": [
+          [
+            "gSum"
+          ],
+          [
+            "ge",
+            "le"
+          ],
+          [
+            "where"
+          ],
+          [
+            "mean"
+          ]
+        ],
+        "missingInUnion": [],
+        "programsHash": "d9d872ca6dd401e3ca2ad6c9b59da068ce60642b2f351e20befcbf6395cf82ba",
+        "matched": []
+      },
+      "edited": {
+        "totals": {
+          "rejected": 320,
+          "constructed": 320,
+          "unique": 60,
+          "operators": 4,
+          "bindable": 60,
+          "behavior": 1,
+          "behaviorAndOperators": 1
+        },
+        "required": [
+          [
+            "gSum"
+          ],
+          [
+            "ge",
+            "le"
+          ],
+          [
+            "where"
+          ],
+          [
+            "mean"
+          ]
+        ],
+        "missingInUnion": [],
+        "programsHash": "4c99ec9896de6fe7cbb4114731ce2d421f7c89a66773def893082f81ea214932",
+        "matched": [
+          {
+            "slots": [
+              [
+                "text",
+                "이름"
+              ],
+              [
+                "num",
+                "시간",
+                0
+              ],
+              [
+                "append",
+                "추가",
+                0,
+                1
+              ],
+              [
+                "const",
+                "",
+                60
+              ],
+              [
+                "gSum",
+                "",
+                2,
+                0,
+                1
+              ],
+              [
+                "ge",
+                "",
+                1,
+                3
+              ],
+              [
+                "where",
+                "",
+                4,
+                5
+              ],
+              [
+                "mean",
+                "",
+                6,
+                1
+              ],
+              [
+                "show",
+                "그룹 평균",
+                7
+              ],
+              [
+                "table",
+                "이름별 합계",
+                6,
+                0,
+                1
+              ],
+              [
+                "edit",
+                "수정",
+                2
+              ],
+              [
+                "remove",
+                "삭제",
+                2
+              ]
+            ],
+            "sha256": "84e7cb723d5318790d19eaed8340608b43f677886636811db356635e48e55c71",
+            "nearest": {
+              "candidate": 1,
+              "changes": [
+                "reducer"
+              ],
+              "edges": {
+                "measure": "gross",
+                "identity": "event",
+                "partition": "key",
+                "comparison": "inclusive",
+                "attach": "reduced",
+                "effect": "test",
+                "reducer": "sum",
+                "extreme": "top"
+              }
+            },
+            "outputs": [
+              75,
+              75,
+              70,
+              80
+            ],
+            "dependencies": [
+              {
+                "kind": "operator",
+                "slot": 4,
+                "from": "gSum",
+                "to": "gMean"
+              },
+              {
+                "kind": "operator",
+                "slot": 5,
+                "from": "ge",
+                "to": "gt"
+              },
+              {
+                "kind": "bypass",
+                "slot": 6,
+                "from": "where",
+                "to": 4
+              },
+              {
+                "kind": "operator",
+                "slot": 7,
+                "from": "mean",
+                "to": "sum"
+              }
+            ]
+          }
+        ]
+      },
+      "sensitivity": {
+        "tried": 288,
+        "compatible": [
+          {
+            "frame": {
+              "unit": "시간",
+              "kind": "number",
+              "named": true,
+              "below": false,
+              "ranking": false,
+              "threshold": 60,
+              "outer": null
+            },
+            "programsHash": "d9d872ca6dd401e3ca2ad6c9b59da068ce60642b2f351e20befcbf6395cf82ba",
+            "solutions": 0
+          }
+        ],
+        "allIdentical": true
+      },
+      "separate": []
+    },
+    {
+      "id": "H5b",
+      "frame": {
+        "kind": "number",
+        "unit": "금액",
+        "named": true,
+        "ranking": true
+      },
+      "reproduced": 4,
+      "changes": {
+        "ranking": false,
+        "threshold": 12000
+      },
+      "sameFrame": {
+        "totals": {
+          "rejected": 320,
+          "constructed": 320,
+          "unique": 20,
+          "operators": 0,
+          "bindable": 20,
+          "behavior": 0,
+          "behaviorAndOperators": 0
+        },
+        "required": [
+          [
+            "gSum"
+          ],
+          [
+            "min"
+          ]
+        ],
+        "missingInUnion": [
+          [
+            "min"
+          ]
+        ],
+        "programsHash": "d222e2e45d6db13e87cd1d20bc0e8334cd0cb8b526b2762fac128aead90f1dbb",
+        "matched": []
+      },
+      "edited": {
+        "totals": {
+          "rejected": 80,
+          "constructed": 560,
+          "unique": 100,
+          "operators": 4,
+          "bindable": 60,
+          "behavior": 1,
+          "behaviorAndOperators": 1
+        },
+        "required": [
+          [
+            "gSum"
+          ],
+          [
+            "min"
+          ]
+        ],
+        "missingInUnion": [],
+        "programsHash": "40d21305d7a720b5e3906891cbf3efb4d5f1c320769860a957d49b41890ebbb3",
+        "matched": [
+          {
+            "slots": [
+              [
+                "text",
+                "이름"
+              ],
+              [
+                "num",
+                "금액",
+                0
+              ],
+              [
+                "append",
+                "추가",
+                0,
+                1
+              ],
+              [
+                "const",
+                "",
+                12000
+              ],
+              [
+                "gSum",
+                "",
+                2,
+                0,
+                1
+              ],
+              [
+                "min",
+                "상한 적용",
+                1,
+                3
+              ],
+              [
+                "table",
+                "이름별 합계",
+                4,
+                0,
+                5
+              ],
+              [
+                "edit",
+                "수정",
+                2
+              ],
+              [
+                "remove",
+                "삭제",
+                2
+              ]
+            ],
+            "sha256": "778dfdd146c14a004d544116f7e0d5e2c252af034d2cd65c173c3f234a01c524",
+            "nearest": {
+              "candidate": 1,
+              "changes": [
+                "attach",
+                "effect"
+              ],
+              "edges": {
+                "measure": "gross",
+                "identity": "event",
+                "partition": "key",
+                "comparison": "strict",
+                "attach": "reduced",
+                "effect": "cap",
+                "reducer": "sum",
+                "extreme": "top"
+              }
+            },
+            "outputs": [
+              [
+                [
+                  "다온",
+                  12000
+                ],
+                [
+                  "온유",
+                  6000
+                ]
+              ],
+              [
+                [
+                  "다온",
+                  12000
+                ],
+                [
+                  "온유",
+                  11500
+                ]
+              ],
+              [
+                [
+                  "다온",
+                  12000
+                ],
+                [
+                  "온유",
+                  12000
+                ],
+                [
+                  "해솔",
+                  12000
+                ]
+              ],
+              [
+                [
+                  "다온",
+                  12000
+                ],
+                [
+                  "온유",
+                  12000
+                ],
+                [
+                  "해솔",
+                  12000
+                ]
+              ]
+            ],
+            "dependencies": [
+              {
+                "kind": "operator",
+                "slot": 4,
+                "from": "gSum",
+                "to": "gMean"
+              },
+              {
+                "kind": "operator",
+                "slot": 5,
+                "from": "min",
+                "to": "max"
+              }
+            ]
+          }
+        ]
+      },
+      "sensitivity": {
+        "tried": 288,
+        "compatible": [
+          {
+            "frame": {
+              "unit": "금액",
+              "kind": "number",
+              "named": true,
+              "below": true,
+              "ranking": true,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "d222e2e45d6db13e87cd1d20bc0e8334cd0cb8b526b2762fac128aead90f1dbb",
+            "solutions": 0
+          },
+          {
+            "frame": {
+              "unit": "금액",
+              "kind": "number",
+              "named": true,
+              "below": false,
+              "ranking": true,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "d222e2e45d6db13e87cd1d20bc0e8334cd0cb8b526b2762fac128aead90f1dbb",
+            "solutions": 0
+          },
+          {
+            "frame": {
+              "unit": "금액",
+              "kind": "number",
+              "named": false,
+              "below": true,
+              "ranking": true,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "d222e2e45d6db13e87cd1d20bc0e8334cd0cb8b526b2762fac128aead90f1dbb",
+            "solutions": 0
+          },
+          {
+            "frame": {
+              "unit": "금액",
+              "kind": "number",
+              "named": false,
+              "below": false,
+              "ranking": true,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "d222e2e45d6db13e87cd1d20bc0e8334cd0cb8b526b2762fac128aead90f1dbb",
+            "solutions": 0
+          }
+        ],
+        "allIdentical": true
+      },
+      "separate": [
+        {
+          "only": {
+            "ranking": false
+          },
+          "totals": {
+            "rejected": 0,
+            "constructed": 640,
+            "unique": 20,
+            "operators": 0,
+            "bindable": 10,
+            "behavior": 0,
+            "behaviorAndOperators": 0
+          },
+          "solutions": 0,
+          "hash": "efa3599b46f4eecad7ef5d085172016d197485ae24dce09d9ec631ce9ece433d"
+        },
+        {
+          "only": {
+            "threshold": 12000
+          },
+          "totals": {
+            "rejected": 320,
+            "constructed": 320,
+            "unique": 120,
+            "operators": 8,
+            "bindable": 120,
+            "behavior": 2,
+            "behaviorAndOperators": 2
+          },
+          "solutions": 2,
+          "hash": "d6eb4d60dd865d3d376791e3b3e91a2c0f18733b6c740c607875c87f66e4dcbe"
+        }
+      ]
+    },
+    {
+      "id": "H6a",
+      "frame": {
+        "kind": "number",
+        "unit": "금액",
+        "named": true
+      },
+      "reproduced": 4,
+      "changes": {
+        "threshold": 12000
+      },
+      "sameFrame": {
+        "totals": {
+          "rejected": 0,
+          "constructed": 640,
+          "unique": 20,
+          "operators": 0,
+          "bindable": 10,
+          "behavior": 0,
+          "behaviorAndOperators": 0
+        },
+        "required": [
+          [
+            "min"
+          ],
+          [
+            "gSum"
+          ]
+        ],
+        "missingInUnion": [
+          [
+            "min"
+          ]
+        ],
+        "programsHash": "efa3599b46f4eecad7ef5d085172016d197485ae24dce09d9ec631ce9ece433d",
+        "matched": []
+      },
+      "edited": {
+        "totals": {
+          "rejected": 80,
+          "constructed": 560,
+          "unique": 100,
+          "operators": 4,
+          "bindable": 60,
+          "behavior": 1,
+          "behaviorAndOperators": 1
+        },
+        "required": [
+          [
+            "min"
+          ],
+          [
+            "gSum"
+          ]
+        ],
+        "missingInUnion": [],
+        "programsHash": "40d21305d7a720b5e3906891cbf3efb4d5f1c320769860a957d49b41890ebbb3",
+        "matched": [
+          {
+            "slots": [
+              [
+                "text",
+                "이름"
+              ],
+              [
+                "num",
+                "금액",
+                0
+              ],
+              [
+                "append",
+                "추가",
+                0,
+                1
+              ],
+              [
+                "const",
+                "",
+                12000
+              ],
+              [
+                "min",
+                "상한 적용",
+                1,
+                3
+              ],
+              [
+                "gSum",
+                "",
+                2,
+                0,
+                4
+              ],
+              [
+                "table",
+                "이름별 합계",
+                5,
+                0,
+                4
+              ],
+              [
+                "edit",
+                "수정",
+                2
+              ],
+              [
+                "remove",
+                "삭제",
+                2
+              ]
+            ],
+            "sha256": "d5d557aa583e4f197be6960346629393d64bbfbb216931cfe1a012a6fcd40b25",
+            "nearest": {
+              "candidate": 1,
+              "changes": [
+                "effect"
+              ],
+              "edges": {
+                "measure": "gross",
+                "identity": "event",
+                "partition": "key",
+                "comparison": "strict",
+                "attach": "row",
+                "effect": "cap",
+                "reducer": "sum",
+                "extreme": "top"
+              }
+            },
+            "outputs": [
+              [
+                [
+                  "여름",
+                  12000
+                ],
+                [
+                  "겨울",
+                  9000
+                ]
+              ],
+              [
+                [
+                  "여름",
+                  18000
+                ],
+                [
+                  "겨울",
+                  9000
+                ]
+              ],
+              [
+                [
+                  "여름",
+                  18000
+                ],
+                [
+                  "겨울",
+                  21000
+                ]
+              ],
+              [
+                [
+                  "여름",
+                  30000
+                ],
+                [
+                  "겨울",
+                  33000
+                ]
+              ]
+            ],
+            "dependencies": [
+              {
+                "kind": "operator",
+                "slot": 4,
+                "from": "min",
+                "to": "max"
+              },
+              {
+                "kind": "operator",
+                "slot": 5,
+                "from": "gSum",
+                "to": "gMean"
+              }
+            ]
+          }
+        ]
+      },
+      "sensitivity": {
+        "tried": 288,
+        "compatible": [
+          {
+            "frame": {
+              "unit": "금액",
+              "kind": "number",
+              "named": true,
+              "below": true,
+              "ranking": false,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "efa3599b46f4eecad7ef5d085172016d197485ae24dce09d9ec631ce9ece433d",
+            "solutions": 0
+          },
+          {
+            "frame": {
+              "unit": "금액",
+              "kind": "number",
+              "named": true,
+              "below": false,
+              "ranking": false,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "efa3599b46f4eecad7ef5d085172016d197485ae24dce09d9ec631ce9ece433d",
+            "solutions": 0
+          }
+        ],
+        "allIdentical": true
+      },
+      "separate": []
+    },
+    {
+      "id": "H6b",
+      "frame": {
+        "kind": "number",
+        "unit": "시간",
+        "named": true
+      },
+      "reproduced": 4,
+      "changes": {
+        "threshold": 120
+      },
+      "sameFrame": {
+        "totals": {
+          "rejected": 0,
+          "constructed": 640,
+          "unique": 20,
+          "operators": 0,
+          "bindable": 10,
+          "behavior": 0,
+          "behaviorAndOperators": 0
+        },
+        "required": [
+          [
+            "min"
+          ],
+          [
+            "gSum"
+          ]
+        ],
+        "missingInUnion": [
+          [
+            "min"
+          ]
+        ],
+        "programsHash": "d872e8cda9a373625f19f677ee73636fc8dc61ee124d4ebc9fa82f873715a694",
+        "matched": []
+      },
+      "edited": {
+        "totals": {
+          "rejected": 80,
+          "constructed": 560,
+          "unique": 100,
+          "operators": 4,
+          "bindable": 60,
+          "behavior": 1,
+          "behaviorAndOperators": 1
+        },
+        "required": [
+          [
+            "min"
+          ],
+          [
+            "gSum"
+          ]
+        ],
+        "missingInUnion": [],
+        "programsHash": "a2ad439bac0e58fd71b3d5617a4c84f0e680640a28d53d010f7274ceb32726a3",
+        "matched": [
+          {
+            "slots": [
+              [
+                "text",
+                "이름"
+              ],
+              [
+                "num",
+                "시간",
+                0
+              ],
+              [
+                "append",
+                "추가",
+                0,
+                1
+              ],
+              [
+                "const",
+                "",
+                120
+              ],
+              [
+                "min",
+                "상한 적용",
+                1,
+                3
+              ],
+              [
+                "gSum",
+                "",
+                2,
+                0,
+                4
+              ],
+              [
+                "table",
+                "이름별 합계",
+                5,
+                0,
+                4
+              ],
+              [
+                "edit",
+                "수정",
+                2
+              ],
+              [
+                "remove",
+                "삭제",
+                2
+              ]
+            ],
+            "sha256": "cba0b69ced7695d29d88aedd0ad8c78eacc341909464ea5a9ba8ac51e9192214",
+            "nearest": {
+              "candidate": 2,
+              "changes": [
+                "effect"
+              ],
+              "edges": {
+                "measure": "gross",
+                "identity": "event",
+                "partition": "key",
+                "comparison": "strict",
+                "attach": "row",
+                "effect": "cap",
+                "reducer": "sum",
+                "extreme": "top"
+              }
+            },
+            "outputs": [
+              [
+                [
+                  "소리",
+                  120
+                ],
+                [
+                  "마루",
+                  70
+                ]
+              ],
+              [
+                [
+                  "소리",
+                  200
+                ],
+                [
+                  "마루",
+                  140
+                ]
+              ],
+              [
+                [
+                  "소리",
+                  320
+                ],
+                [
+                  "마루",
+                  140
+                ]
+              ],
+              [
+                [
+                  "소리",
+                  320
+                ],
+                [
+                  "마루",
+                  260
+                ]
+              ]
+            ],
+            "dependencies": [
+              {
+                "kind": "operator",
+                "slot": 4,
+                "from": "min",
+                "to": "max"
+              },
+              {
+                "kind": "operator",
+                "slot": 5,
+                "from": "gSum",
+                "to": "gMean"
+              }
+            ]
+          }
+        ]
+      },
+      "sensitivity": {
+        "tried": 288,
+        "compatible": [
+          {
+            "frame": {
+              "unit": "시간",
+              "kind": "number",
+              "named": true,
+              "below": true,
+              "ranking": false,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "d872e8cda9a373625f19f677ee73636fc8dc61ee124d4ebc9fa82f873715a694",
+            "solutions": 0
+          },
+          {
+            "frame": {
+              "unit": "시간",
+              "kind": "number",
+              "named": true,
+              "below": false,
+              "ranking": false,
+              "threshold": null,
+              "outer": null
+            },
+            "programsHash": "d872e8cda9a373625f19f677ee73636fc8dc61ee124d4ebc9fa82f873715a694",
+            "solutions": 0
+          }
+        ],
+        "allIdentical": true
+      },
+      "separate": []
+    }
+  ]
+}
