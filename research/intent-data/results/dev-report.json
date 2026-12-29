@@ -1,0 +1,69 @@
+{
+  "dataset": "dev",
+  "requests": "74d96295e51979bb9d85e547e45dbeb1d20aaa4db28e2013f15047a8c85bb6e1",
+  "observations": "19f1ae924b130a49b396f72442f40d633b25bb89a29970e65e49df47634bd387",
+  "build": {
+    "n": 64,
+    "parsed": 31,
+    "pool": 31,
+    "blocked": 0,
+    "release": {
+      "offered": 50,
+      "strict": 4,
+      "loose": 5
+    },
+    "research": {
+      "offered": 57,
+      "strict": 9,
+      "loose": 11
+    }
+  },
+  "ask": {
+    "n": 16,
+    "parsed": 10,
+    "pool": 10,
+    "blocked": 1,
+    "release": {
+      "offered": 14
+    },
+    "research": {
+      "offered": 13
+    }
+  },
+  "limit": {
+    "n": 16,
+    "parsed": 7,
+    "pool": 7,
+    "blocked": 5,
+    "release": {
+      "offered": 11
+    },
+    "research": {
+      "offered": 9
+    }
+  },
+  "stages": {
+    "empty": 33,
+    "input": 18,
+    "logic": 5,
+    "match": 7,
+    "missing-input": 1
+  },
+  "candidates": 124,
+  "gate": {
+    "denominator": 64,
+    "needed": 48,
+    "hit": {
+      "first": 7,
+      "rules": 6,
+      "any": 7
+    },
+    "loose": {
+      "first": 8,
+      "rules": 7,
+      "any": 8
+    },
+    "passed": false
+  },
+  "details": "6fc7c337d296a91d0decadb76950ef914f460274bdac001ff744c068cc1d0990"
+}
