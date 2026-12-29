@@ -1,0 +1,922 @@
+[
+  {
+    "id": "openda000",
+    "text": "냉장고에 남은 재료로 오늘 저녁에 뭘 해 먹을지 정하고 싶어",
+    "reason": "남은 재료에 맞는 저녁 식단 추천",
+    "transcript": "냉장고에 남은 재료 오늘 저녁에 뭘 해 먹을지 정하고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [
+        {
+          "type": "program",
+          "source": "app 냉장고에 남은 재료 오늘 저녁에 뭘 해 먹을지 정하고 싶어\nnum 초기값 = 0\nnum 최소보유량 = 1\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(초기값+sum(samples),8)\nbutton 추가 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nbutton 사용 if len(entries)<256 && 수량>0 && total>=수량 => entries = append(entries,-수량)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 현재 = total\nalert total <= 최소보유량 => \"보충이 필요해요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "public-final": [
+        {
+          "type": "program",
+          "source": "app 냉장고에 남은 재료 오늘 저녁에 뭘 해 먹을지 정하고 싶어\nnum 초기값 = 0\nnum 최소보유량 = 1\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(초기값+sum(samples),8)\nbutton 추가 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nbutton 사용 if len(entries)<256 && 수량>0 && total>=수량 => entries = append(entries,-수량)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 현재 = total\nalert total <= 최소보유량 => \"보충이 필요해요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "public-clean": [
+        {
+          "type": "program",
+          "source": "app 냉장고에 남은 재료로 오늘 저녁에 뭘 해 먹을지 정하고 싶어\nsection 저녁에 할 일을 직접 적어 두세요. 알림이 울리지는 않아요.\ntext 할_일 = \"\"\ndate 날짜 = \"\"\ntime 시각 = \"\"\nlet _ready = trim(할_일)!=\"\"&&날짜!=\"\"&&시각!=\"\"\nstate _rows = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(할_일),날짜,시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][2]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _keys1 = map(_sorted0,[dayNumber(_rows[it][1]),i])\nlet _sorted1 = map(orderBy(_keys1,0,false),_sorted0[it[1]])\nlet _queue = _sorted1\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ],
+      "research-stream": [
+        {
+          "type": "program",
+          "source": "app 냉장고에 남은 재료 오늘 저녁에 뭘 해 먹을지 정하고 싶어\nnum 초기값 = 0\nnum 최소보유량 = 1\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(초기값+sum(samples),8)\nbutton 추가 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nbutton 사용 if len(entries)<256 && 수량>0 && total>=수량 => entries = append(entries,-수량)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 현재 = total\nalert total <= 최소보유량 => \"보충이 필요해요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "research-final": [
+        {
+          "type": "program",
+          "source": "app 냉장고에 남은 재료 오늘 저녁에 뭘 해 먹을지 정하고 싶어\nnum 초기값 = 0\nnum 최소보유량 = 1\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(초기값+sum(samples),8)\nbutton 추가 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nbutton 사용 if len(entries)<256 && 수량>0 && total>=수량 => entries = append(entries,-수량)\nbutton 다음 기간 if len(entries)>0 => entries = []\nshow 현재 = total\nalert total <= 최소보유량 => \"보충이 필요해요\"\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 냉장고에 남은 재료로 오늘 저녁에 뭘 해 먹을지 정하고 싶어\nsection 저녁에 할 일을 직접 적어 두세요. 알림이 울리지는 않아요.\ntext 할_일 = \"\"\ndate 날짜 = \"\"\ntime 시각 = \"\"\nlet _ready = trim(할_일)!=\"\"&&날짜!=\"\"&&시각!=\"\"\nstate _rows = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(할_일),날짜,시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][2]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _keys1 = map(_sorted0,[dayNumber(_rows[it][1]),i])\nlet _sorted1 = map(orderBy(_keys1,0,false),_sorted0[it[1]])\nlet _queue = _sorted1\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "openda001",
+    "text": "강아지랑 비 안 맞고 산책할 만한 시간 좀 알려 줘",
+    "reason": "강수 예보로 산책 가능한 시간 찾기",
+    "transcript": "강아지랑 비 안 맞고 산책할만한 시간 쫌 알려주고",
+    "proposals": {
+      "scope": [],
+      "public-stream": [
+        {
+          "type": "program",
+          "source": "app 강아지랑 비 안 맞고 산책할만한 시간 쫌 알려주고\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "public-final": [
+        {
+          "type": "program",
+          "source": "app 강아지랑 비 안 맞고 산책할만한 시간 쫌 알려주고\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "public-clean": [
+        {
+          "type": "program",
+          "source": "app 강아지랑 비 안 맞고 산책할 만한 시간 좀 알려 줘\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "research-stream": [
+        {
+          "type": "program",
+          "source": "app 강아지랑 비 안 맞고 산책할만한 시간 쫌 알려주고\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "research-final": [
+        {
+          "type": "program",
+          "source": "app 강아지랑 비 안 맞고 산책할만한 시간 쫌 알려주고\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 강아지랑 비 안 맞고 산책할 만한 시간 좀 알려 줘\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "openda002",
+    "text": "요새 커피에 돈을 얼마나 쓰는지 궁금해",
+    "reason": "최근 기간과 커피 지출을 구분한 합계",
+    "transcript": "요새 커피에 돈을 얼마나 쓰는지 궁금해.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [
+        {
+          "type": "program",
+          "source": "app 금액 합계\nnum 금액 = 0\nstate _v1 = slice([\"append\",\"num 금액\"],0,0)\nstate _e1 = (len(slice([\"append\",\"num 금액\"],0,0))-1)\nbutton 추가 => _v1 = ((_e1<0)?append(_v1,[금액]):set(_v1,_e1,[금액])); _e1 = -1\nlet _v2 = sum(map(_v1,it[0]))\nshow 합계 = _v2\nlist 수정 = _v1 => _e1 = i; 금액 = it[0]\nlist 삭제 = _v1 => _v1 = remove(_v1,i); _e1 = ((_e1==i)?-1:((_e1>i)?(_e1-1):_e1))"
+        }
+      ],
+      "research-final": [
+        {
+          "type": "program",
+          "source": "app 금액 합계\nnum 금액 = 0\nstate _v1 = slice([\"append\",\"num 금액\"],0,0)\nstate _e1 = (len(slice([\"append\",\"num 금액\"],0,0))-1)\nbutton 추가 => _v1 = ((_e1<0)?append(_v1,[금액]):set(_v1,_e1,[금액])); _e1 = -1\nlet _v2 = sum(map(_v1,it[0]))\nshow 합계 = _v2\nlist 수정 = _v1 => _e1 = i; 금액 = it[0]\nlist 삭제 = _v1 => _v1 = remove(_v1,i); _e1 = ((_e1==i)?-1:((_e1>i)?(_e1-1):_e1))"
+        }
+      ],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 금액 합계\nnum 금액 = 0\nstate _v1 = slice([\"append\",\"num 금액\"],0,0)\nstate _e1 = (len(slice([\"append\",\"num 금액\"],0,0))-1)\nbutton 추가 => _v1 = ((_e1<0)?append(_v1,[금액]):set(_v1,_e1,[금액])); _e1 = -1\nlet _v2 = sum(map(_v1,it[0]))\nshow 합계 = _v2\nlist 수정 = _v1 => _e1 = i; 금액 = it[0]\nlist 삭제 = _v1 => _v1 = remove(_v1,i); _e1 = ((_e1==i)?-1:((_e1>i)?(_e1-1):_e1))"
+        }
+      ]
+    }
+  },
+  {
+    "id": "openda003",
+    "text": "책 빌려주고 나면 누구한테 줬는지 자꾸 까먹어",
+    "reason": "책과 빌려 간 사람의 관계 기록",
+    "transcript": "책 누구지 자꾸",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [
+        {
+          "type": "program",
+          "source": "app 책 빌려주고 나면 누구한테 줬는지 자꾸 까먹어\ntext 이름 = \"\"\ntext 물건 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && trim(물건)!=\"\" => entries = append(entries,[trim(이름),trim(물건)]); 이름 = \"\"; 물건 = \"\"\nshow 남은 건수 = len(entries)\nlist 누르면 완료 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 책 빌려주고 나면 누구한테 줬는지 자꾸 까먹어\ntext 이름 = \"\"\ntext 물건 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && trim(물건)!=\"\" => entries = append(entries,[trim(이름),trim(물건)]); 이름 = \"\"; 물건 = \"\"\nshow 남은 건수 = len(entries)\nlist 누르면 완료 = entries => entries = remove(entries,i)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "openda004",
+    "text": "야간 근무 끝나고도 꾸준히 할 수 있는 운동을 찾고 싶어",
+    "reason": "야간 근무 일정에 맞는 운동 추천",
+    "transcript": "야간 근무 끝나고도 꾸준히 할 수 있는 운동을 찾고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "openda005",
+    "text": "친구들이랑 다 같이 휴가 갈 수 있는 날 좀 찾아줘",
+    "reason": "여러 사람의 휴가 가능일 교집합",
+    "transcript": "친구들이랑 다 같이 휴가 갈 수 있는 날 좀 찾아줘.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "openda006",
+    "text": "우리 집 베란다에서 겨울을 날 수 있는 꽃이 뭐가 있을까",
+    "reason": "환경에 맞는 월동 식물 추천",
+    "transcript": "우리 집 베란다에서 겨울을 날 수 있는 곳이 뭐가 있을까?",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "openda007",
+    "text": "기타 칠 때 자꾸 틀리는 부분만 따로 연습하고 싶어",
+    "reason": "음악에서 어려운 구간을 골라 연습",
+    "transcript": "자꾸 틀리는 부분 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "openda008",
+    "text": "이사 갈 동네에서 첫차 타고 출근하면 몇 시에 도착할까",
+    "reason": "출발지와 첫차 시간표로 도착 시각 계산",
+    "transcript": "이사 갈 동네에서 첫차 타고 출근하면 몇 시에 도착할까",
+    "proposals": {
+      "scope": [],
+      "public-stream": [
+        {
+          "type": "program",
+          "source": "app 이사 갈 동네에서 첫차 타고 출근하면 몇 시에 도착할까\ntext 일정 = \"\"\ntime 시작_시각 = \"\"\nlet _ready = trim(일정)!=\"\"&&시작_시각!=\"\"\nstate _rows = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"시작_시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"시작_시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(일정),시작_시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][1]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _queue = _sorted0\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 시작 시각 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ],
+      "public-final": [
+        {
+          "type": "program",
+          "source": "app 이사 갈 동네에서 첫차 타고 출근하면 몇 시에 도착할까\ntext 일정 = \"\"\ntime 시작_시각 = \"\"\nlet _ready = trim(일정)!=\"\"&&시작_시각!=\"\"\nstate _rows = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"시작_시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"시작_시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(일정),시작_시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][1]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _queue = _sorted0\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 시작 시각 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ],
+      "public-clean": [
+        {
+          "type": "program",
+          "source": "app 이사 갈 동네에서 첫차 타고 출근하면 몇 시에 도착할까\ntext 일정 = \"\"\ntime 시작_시각 = \"\"\nlet _ready = trim(일정)!=\"\"&&시작_시각!=\"\"\nstate _rows = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"시작_시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"시작_시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(일정),시작_시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][1]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _queue = _sorted0\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 시작 시각 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "openda009",
+    "text": "쌍둥이 중에 누가 언제 분유를 먹었는지 헷갈려",
+    "reason": "아이별 수유 시각과 이력",
+    "transcript": "쌍둥이 중에. 누가 언제 분류를 먹었는지 헷갈려.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [
+        {
+          "type": "program",
+          "source": "app 쌍둥이 중에 누가 언제 분류를 먹었는지 헷갈려\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "public-final": [
+        {
+          "type": "program",
+          "source": "app 쌍둥이 중에 누가 언제 분류를 먹었는지 헷갈려\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "public-clean": [
+        {
+          "type": "program",
+          "source": "app 쌍둥이 중에 누가 언제 분유를 먹었는지 헷갈려\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "research-stream": [
+        {
+          "type": "program",
+          "source": "app 쌍둥이 중에 누가 언제 분류를 먹었는지 헷갈려\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "research-final": [
+        {
+          "type": "program",
+          "source": "app 쌍둥이 중에 누가 언제 분류를 먹었는지 헷갈려\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 쌍둥이 중에 누가 언제 분유를 먹었는지 헷갈려\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "openda010",
+    "text": "뜨개질하다가 며칠 쉬어도 몇 단까지 떴는지 기억하고 싶어",
+    "reason": "뜨개질 진행 단수 기억",
+    "transcript": "하다가 며칠 쉬어도 몇 달까지 떴는지 기억하고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "openda011",
+    "text": "할머니가 들려주시는 옛날 얘기를 가족끼리 오래 간직하고 싶어",
+    "reason": "가족끼리 구술 기록 보관",
+    "transcript": "할머니가 들려주시는 옛날 얘기를 오래 간직하고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendb012",
+    "text": "냉장고에 남은 걸로 오늘 저녁에 뭐 해 먹을지 정해 줘",
+    "reason": "재료를 활용할 조리법 추천",
+    "transcript": "냉장고에 남은 걸로 오늘 저녁에 뭐 해 해요. 정해져",
+    "proposals": {
+      "scope": [
+        {
+          "type": "program",
+          "source": "app 금액 합계\nnum 금액 = 0\nstate _v1 = slice([\"append\",\"num 금액\"],0,0)\nstate _e1 = (len(slice([\"append\",\"num 금액\"],0,0))-1)\nbutton 추가 => _v1 = ((_e1<0)?append(_v1,[금액]):set(_v1,_e1,[금액])); _e1 = -1\nlet _v2 = sum(map(_v1,it[0]))\nshow 합계 = _v2\nlist 수정 = _v1 => _e1 = i; 금액 = it[0]\nlist 삭제 = _v1 => _v1 = remove(_v1,i); _e1 = ((_e1==i)?-1:((_e1>i)?(_e1-1):_e1))"
+        }
+      ],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendb013",
+    "text": "친구들이랑 여행 가서 각자 쓴 돈을 정산하고 싶어",
+    "reason": "개인별 지출 대조와 정산",
+    "transcript": "친구들이랑 여행 가서 돈을 정산하고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [
+        {
+          "type": "program",
+          "source": "app 친구들이랑 여행 가서 돈을 정산하고 싶어\ntext 참여자 = \"\"\ntext 내역 = \"\"\nnum 결제_원 = 0\nlet _ready = trim(참여자)!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"내역\\\",\\\"text\\\",1],[\\\"결제_원\\\",\\\"num\\\",0]],[],[],[],[],null,\\\"참여자\\\",false]\",0)\nsection 참여자 모두 같은 몫 · 남는 1원은 등록순으로 분담\nstate _members = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"내역\\\",\\\"text\\\",1],[\\\"결제_원\\\",\\\"num\\\",0]],[],[],[],[],null,\\\"참여자\\\",false]\",0)\nlet _new = !includes(_members,trim(참여자))\nbutton 참여자 추가 if trim(참여자)!=\"\"&&_new&&len(_members)<256 => _members = append(_members,trim(참여자))\nbutton 결제 기록 if _ready&&len(_rows)<256&&(!_new||len(_members)<256)&&결제_원>0&&floor(결제_원)==결제_원 => _rows = append(_rows,[trim(참여자),trim(내역),결제_원]); _members = _new?append(_members,trim(참여자)):_members\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[0],it[2]]),1)\nlet _summary = map(_groups,[it[0][0],sum(map(it,it[1]))])\nlet _payers = map(_summary,it[0])\nlet _total = sum(map(_summary,it[1]))\nlet _n = len(_members)\nlet _paid = map(_members,includes(_payers,it)?_summary[index(_payers,it)][1]:0)\nlet _share = map(_members,floor(_total/_n)+(i<_total%_n?1:0))\nshow 결제_합계 = _total\ntable 정산 · 받으면 +, 내면 − = [\"참여자\",\"결제\",\"분담\",\"차액\"],map(_members,[it,_paid[i],_share[i],_paid[i]-_share[i]])\nlet _free = filter(_members,!includes(_payers,it))\nlist 미결제 참여자 · 누르면 명단에서 제외 = _free => _members = remove(_members,index(_members,it))\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "public-final": [
+        {
+          "type": "program",
+          "source": "app 친구들이랑 여행 가서 돈을 정산하고 싶어\ntext 참여자 = \"\"\ntext 내역 = \"\"\nnum 결제_원 = 0\nlet _ready = trim(참여자)!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"내역\\\",\\\"text\\\",1],[\\\"결제_원\\\",\\\"num\\\",0]],[],[],[],[],null,\\\"참여자\\\",false]\",0)\nsection 참여자 모두 같은 몫 · 남는 1원은 등록순으로 분담\nstate _members = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"내역\\\",\\\"text\\\",1],[\\\"결제_원\\\",\\\"num\\\",0]],[],[],[],[],null,\\\"참여자\\\",false]\",0)\nlet _new = !includes(_members,trim(참여자))\nbutton 참여자 추가 if trim(참여자)!=\"\"&&_new&&len(_members)<256 => _members = append(_members,trim(참여자))\nbutton 결제 기록 if _ready&&len(_rows)<256&&(!_new||len(_members)<256)&&결제_원>0&&floor(결제_원)==결제_원 => _rows = append(_rows,[trim(참여자),trim(내역),결제_원]); _members = _new?append(_members,trim(참여자)):_members\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[0],it[2]]),1)\nlet _summary = map(_groups,[it[0][0],sum(map(it,it[1]))])\nlet _payers = map(_summary,it[0])\nlet _total = sum(map(_summary,it[1]))\nlet _n = len(_members)\nlet _paid = map(_members,includes(_payers,it)?_summary[index(_payers,it)][1]:0)\nlet _share = map(_members,floor(_total/_n)+(i<_total%_n?1:0))\nshow 결제_합계 = _total\ntable 정산 · 받으면 +, 내면 − = [\"참여자\",\"결제\",\"분담\",\"차액\"],map(_members,[it,_paid[i],_share[i],_paid[i]-_share[i]])\nlet _free = filter(_members,!includes(_payers,it))\nlist 미결제 참여자 · 누르면 명단에서 제외 = _free => _members = remove(_members,index(_members,it))\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "public-clean": [
+        {
+          "type": "program",
+          "source": "app 친구들이랑 여행 가서 각자 쓴 돈을 정산하고 싶어\ntext 참여자 = \"\"\ntext 내역 = \"\"\nnum 결제_원 = 0\nlet _ready = trim(참여자)!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"내역\\\",\\\"text\\\",1],[\\\"결제_원\\\",\\\"num\\\",0]],[],[],[],[],null,\\\"참여자\\\",false]\",0)\nsection 참여자 모두 같은 몫 · 남는 1원은 등록순으로 분담\nstate _members = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"내역\\\",\\\"text\\\",1],[\\\"결제_원\\\",\\\"num\\\",0]],[],[],[],[],null,\\\"참여자\\\",false]\",0)\nlet _new = !includes(_members,trim(참여자))\nbutton 참여자 추가 if trim(참여자)!=\"\"&&_new&&len(_members)<256 => _members = append(_members,trim(참여자))\nbutton 결제 기록 if _ready&&len(_rows)<256&&(!_new||len(_members)<256)&&결제_원>0&&floor(결제_원)==결제_원 => _rows = append(_rows,[trim(참여자),trim(내역),결제_원]); _members = _new?append(_members,trim(참여자)):_members\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[0],it[2]]),1)\nlet _summary = map(_groups,[it[0][0],sum(map(it,it[1]))])\nlet _payers = map(_summary,it[0])\nlet _total = sum(map(_summary,it[1]))\nlet _n = len(_members)\nlet _paid = map(_members,includes(_payers,it)?_summary[index(_payers,it)][1]:0)\nlet _share = map(_members,floor(_total/_n)+(i<_total%_n?1:0))\nshow 결제_합계 = _total\ntable 정산 · 받으면 +, 내면 − = [\"참여자\",\"결제\",\"분담\",\"차액\"],map(_members,[it,_paid[i],_share[i],_paid[i]-_share[i]])\nlet _free = filter(_members,!includes(_payers,it))\nlist 미결제 참여자 · 누르면 명단에서 제외 = _free => _members = remove(_members,index(_members,it))\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "research-stream": [
+        {
+          "type": "program",
+          "source": "app 친구들이랑 여행 가서 돈을 정산하고 싶어\ntext 참여자 = \"\"\ntext 내역 = \"\"\nnum 결제_원 = 0\nlet _ready = trim(참여자)!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"내역\\\",\\\"text\\\",1],[\\\"결제_원\\\",\\\"num\\\",0]],[],[],[],[],null,\\\"참여자\\\",false]\",0)\nsection 참여자 모두 같은 몫 · 남는 1원은 등록순으로 분담\nstate _members = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"내역\\\",\\\"text\\\",1],[\\\"결제_원\\\",\\\"num\\\",0]],[],[],[],[],null,\\\"참여자\\\",false]\",0)\nlet _new = !includes(_members,trim(참여자))\nbutton 참여자 추가 if trim(참여자)!=\"\"&&_new&&len(_members)<256 => _members = append(_members,trim(참여자))\nbutton 결제 기록 if _ready&&len(_rows)<256&&(!_new||len(_members)<256)&&결제_원>0&&floor(결제_원)==결제_원 => _rows = append(_rows,[trim(참여자),trim(내역),결제_원]); _members = _new?append(_members,trim(참여자)):_members\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[0],it[2]]),1)\nlet _summary = map(_groups,[it[0][0],sum(map(it,it[1]))])\nlet _payers = map(_summary,it[0])\nlet _total = sum(map(_summary,it[1]))\nlet _n = len(_members)\nlet _paid = map(_members,includes(_payers,it)?_summary[index(_payers,it)][1]:0)\nlet _share = map(_members,floor(_total/_n)+(i<_total%_n?1:0))\nshow 결제_합계 = _total\ntable 정산 · 받으면 +, 내면 − = [\"참여자\",\"결제\",\"분담\",\"차액\"],map(_members,[it,_paid[i],_share[i],_paid[i]-_share[i]])\nlet _free = filter(_members,!includes(_payers,it))\nlist 미결제 참여자 · 누르면 명단에서 제외 = _free => _members = remove(_members,index(_members,it))\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "research-final": [
+        {
+          "type": "program",
+          "source": "app 친구들이랑 여행 가서 돈을 정산하고 싶어\ntext 참여자 = \"\"\ntext 내역 = \"\"\nnum 결제_원 = 0\nlet _ready = trim(참여자)!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"내역\\\",\\\"text\\\",1],[\\\"결제_원\\\",\\\"num\\\",0]],[],[],[],[],null,\\\"참여자\\\",false]\",0)\nsection 참여자 모두 같은 몫 · 남는 1원은 등록순으로 분담\nstate _members = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"내역\\\",\\\"text\\\",1],[\\\"결제_원\\\",\\\"num\\\",0]],[],[],[],[],null,\\\"참여자\\\",false]\",0)\nlet _new = !includes(_members,trim(참여자))\nbutton 참여자 추가 if trim(참여자)!=\"\"&&_new&&len(_members)<256 => _members = append(_members,trim(참여자))\nbutton 결제 기록 if _ready&&len(_rows)<256&&(!_new||len(_members)<256)&&결제_원>0&&floor(결제_원)==결제_원 => _rows = append(_rows,[trim(참여자),trim(내역),결제_원]); _members = _new?append(_members,trim(참여자)):_members\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[0],it[2]]),1)\nlet _summary = map(_groups,[it[0][0],sum(map(it,it[1]))])\nlet _payers = map(_summary,it[0])\nlet _total = sum(map(_summary,it[1]))\nlet _n = len(_members)\nlet _paid = map(_members,includes(_payers,it)?_summary[index(_payers,it)][1]:0)\nlet _share = map(_members,floor(_total/_n)+(i<_total%_n?1:0))\nshow 결제_합계 = _total\ntable 정산 · 받으면 +, 내면 − = [\"참여자\",\"결제\",\"분담\",\"차액\"],map(_members,[it,_paid[i],_share[i],_paid[i]-_share[i]])\nlet _free = filter(_members,!includes(_payers,it))\nlist 미결제 참여자 · 누르면 명단에서 제외 = _free => _members = remove(_members,index(_members,it))\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 친구들이랑 여행 가서 각자 쓴 돈을 정산하고 싶어\ntext 참여자 = \"\"\ntext 내역 = \"\"\nnum 결제_원 = 0\nlet _ready = trim(참여자)!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"내역\\\",\\\"text\\\",1],[\\\"결제_원\\\",\\\"num\\\",0]],[],[],[],[],null,\\\"참여자\\\",false]\",0)\nsection 참여자 모두 같은 몫 · 남는 1원은 등록순으로 분담\nstate _members = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"내역\\\",\\\"text\\\",1],[\\\"결제_원\\\",\\\"num\\\",0]],[],[],[],[],null,\\\"참여자\\\",false]\",0)\nlet _new = !includes(_members,trim(참여자))\nbutton 참여자 추가 if trim(참여자)!=\"\"&&_new&&len(_members)<256 => _members = append(_members,trim(참여자))\nbutton 결제 기록 if _ready&&len(_rows)<256&&(!_new||len(_members)<256)&&결제_원>0&&floor(결제_원)==결제_원 => _rows = append(_rows,[trim(참여자),trim(내역),결제_원]); _members = _new?append(_members,trim(참여자)):_members\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[0],it[2]]),1)\nlet _summary = map(_groups,[it[0][0],sum(map(it,it[1]))])\nlet _payers = map(_summary,it[0])\nlet _total = sum(map(_summary,it[1]))\nlet _n = len(_members)\nlet _paid = map(_members,includes(_payers,it)?_summary[index(_payers,it)][1]:0)\nlet _share = map(_members,floor(_total/_n)+(i<_total%_n?1:0))\nshow 결제_합계 = _total\ntable 정산 · 받으면 +, 내면 − = [\"참여자\",\"결제\",\"분담\",\"차액\"],map(_members,[it,_paid[i],_share[i],_paid[i]-_share[i]])\nlet _free = filter(_members,!includes(_payers,it))\nlist 미결제 참여자 · 누르면 명단에서 제외 = _free => _members = remove(_members,index(_members,it))\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "opendb014",
+    "text": "베란다에 키우는 화분마다 물 줄 때를 알려 줘",
+    "reason": "화분별 물 주기 일정과 알림",
+    "transcript": "베란다에 키우는 화분마다를 알려줘.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendb015",
+    "text": "뜨개질하다 며칠 쉬어도 몇 단까지 떴는지 기억하고 싶어",
+    "reason": "진행 중인 뜨개질의 단수 기억",
+    "transcript": "땄는지 기억하고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendb016",
+    "text": "우리 동네에서 유모차 끌고 산책하기 좋은 길을 찾고 싶어",
+    "reason": "유모차로 갈 수 있는 길 검색",
+    "transcript": "우리 동네에서 우리 차 끌고 산책하기 좋은 길을 찾고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendb017",
+    "text": "내가 쓴 글을 소리 내서 읽으면 얼마나 걸릴까",
+    "reason": "글 길이와 낭독 속도로 소요 시간 예측",
+    "transcript": "내가 쓴 글을 써서 읽으면",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 수량 합계\nnum 수량 = 0\nstate _v1 = slice([\"append\",\"num 수량\"],0,0)\nstate _e1 = (len(slice([\"append\",\"num 수량\"],0,0))-1)\nbutton 추가 => _v1 = ((_e1<0)?append(_v1,[수량]):set(_v1,_e1,[수량])); _e1 = -1\nlet _v2 = sum(map(_v1,it[0]))\nshow 합계 = _v2\nlist 수정 = _v1 => _e1 = i; 수량 = it[0]\nlist 삭제 = _v1 => _v1 = remove(_v1,i); _e1 = ((_e1==i)?-1:((_e1>i)?(_e1-1):_e1))"
+        }
+      ]
+    }
+  },
+  {
+    "id": "opendb018",
+    "text": "강아지가 어떤 간식을 먹었을 때 배탈이 나는지 알아보고 싶어",
+    "reason": "간식 종류와 증상 사이의 연관성",
+    "transcript": "강아지가 어떤 간식을 먹었을 때 배탈이 나는지 알아보고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [
+        {
+          "type": "program",
+          "source": "app 강아지가 어떤 간식을 먹었을 때 배탈이 나는지 알아보고 싶어\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "public-final": [
+        {
+          "type": "program",
+          "source": "app 강아지가 어떤 간식을 먹었을 때 배탈이 나는지 알아보고 싶어\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "public-clean": [
+        {
+          "type": "program",
+          "source": "app 강아지가 어떤 간식을 먹었을 때 배탈이 나는지 알아보고 싶어\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "research-stream": [
+        {
+          "type": "program",
+          "source": "app 강아지가 어떤 간식을 먹었을 때 배탈이 나는지 알아보고 싶어\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "research-final": [
+        {
+          "type": "program",
+          "source": "app 강아지가 어떤 간식을 먹었을 때 배탈이 나는지 알아보고 싶어\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 강아지가 어떤 간식을 먹었을 때 배탈이 나는지 알아보고 싶어\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "opendb019",
+    "text": "이사 갈 집에 지금 쓰는 가구가 다 들어갈지 봐 줘",
+    "reason": "가구 치수와 방 배치 검토",
+    "transcript": "집에",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendb020",
+    "text": "퇴근하고 잠들기 전까지 휴대폰 보는 시간을 좀 줄이고 싶어",
+    "reason": "취침 전 사용량 제한 또는 감축",
+    "transcript": "퇴근하고 잠들기 전까지 오는 시간을 쫌 줄이고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [
+        {
+          "type": "program",
+          "source": "app 퇴근하고 잠들기 전까지 오는 시간을 쫌 줄이고 싶어\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "public-final": [
+        {
+          "type": "program",
+          "source": "app 퇴근하고 잠들기 전까지 오는 시간을 쫌 줄이고 싶어\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "public-clean": [
+        {
+          "type": "program",
+          "source": "app 퇴근하고 잠들기 전까지 휴대폰 보는 시간을 좀 줄이고 싶어\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "research-stream": [
+        {
+          "type": "program",
+          "source": "app 퇴근하고 잠들기 전까지 오는 시간을 쫌 줄이고 싶어\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "research-final": [
+        {
+          "type": "program",
+          "source": "app 퇴근하고 잠들기 전까지 오는 시간을 쫌 줄이고 싶어\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 퇴근하고 잠들기 전까지 휴대폰 보는 시간을 좀 줄이고 싶어\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "opendb021",
+    "text": "명절에 친척들 만나면 누굴 뭐라고 불러야 할지 알려 줘",
+    "reason": "친족 관계에 따른 호칭 찾기",
+    "transcript": "명절에 친척들만 내는 누굴 뭐라고 불러야 할지 알려줘.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendb022",
+    "text": "이번 달에 야근한 만큼 수당을 제대로 받았는지 확인하고 싶어",
+    "reason": "해당 월의 근무와 수당 규정 대조",
+    "transcript": "이번 달에 야근한 만큼 수당을 제대로 받았는지 확인하고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [
+        {
+          "type": "counter",
+          "goal": 2
+        }
+      ],
+      "public-final": [
+        {
+          "type": "counter",
+          "goal": 2
+        }
+      ],
+      "public-clean": [
+        {
+          "type": "counter",
+          "goal": 2
+        }
+      ],
+      "research-stream": [
+        {
+          "type": "counter",
+          "goal": 2
+        }
+      ],
+      "research-final": [
+        {
+          "type": "counter",
+          "goal": 2
+        }
+      ],
+      "research-clean": [
+        {
+          "type": "counter",
+          "goal": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "opendb023",
+    "text": "밤하늘에 지금 보이는 저 밝은 별 이름이 궁금해",
+    "reason": "관측 위치와 시각에 따른 천체 식별",
+    "transcript": "밤하늘에 지금 보이는 젊은 궁금해.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendc024",
+    "text": "냉장고에 있는 재료로 오늘 저녁에 뭘 해 먹을지 정하고 싶어",
+    "reason": "보유 재료 기반 저녁 메뉴 결정",
+    "transcript": "냉장고에 있는 재료로 오늘 저녁에 뭘 해 먹을지 정하고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [
+        {
+          "type": "program",
+          "source": "app 냉장고에 있는 재료로 오늘 저녁에 뭘 해 먹을지 정하고 싶어\nsection 저녁에 할 일을 직접 적어 두세요. 알림이 울리지는 않아요.\ntext 할_일 = \"\"\ndate 날짜 = \"\"\ntime 시각 = \"\"\nlet _ready = trim(할_일)!=\"\"&&날짜!=\"\"&&시각!=\"\"\nstate _rows = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(할_일),날짜,시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][2]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _keys1 = map(_sorted0,[dayNumber(_rows[it][1]),i])\nlet _sorted1 = map(orderBy(_keys1,0,false),_sorted0[it[1]])\nlet _queue = _sorted1\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ],
+      "public-final": [
+        {
+          "type": "program",
+          "source": "app 냉장고에 있는 재료로 오늘 저녁에 뭘 해 먹을지 정하고 싶어\nsection 저녁에 할 일을 직접 적어 두세요. 알림이 울리지는 않아요.\ntext 할_일 = \"\"\ndate 날짜 = \"\"\ntime 시각 = \"\"\nlet _ready = trim(할_일)!=\"\"&&날짜!=\"\"&&시각!=\"\"\nstate _rows = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(할_일),날짜,시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][2]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _keys1 = map(_sorted0,[dayNumber(_rows[it][1]),i])\nlet _sorted1 = map(orderBy(_keys1,0,false),_sorted0[it[1]])\nlet _queue = _sorted1\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ],
+      "public-clean": [
+        {
+          "type": "program",
+          "source": "app 냉장고에 있는 재료로 오늘 저녁에 뭘 해 먹을지 정하고 싶어\nsection 저녁에 할 일을 직접 적어 두세요. 알림이 울리지는 않아요.\ntext 할_일 = \"\"\ndate 날짜 = \"\"\ntime 시각 = \"\"\nlet _ready = trim(할_일)!=\"\"&&날짜!=\"\"&&시각!=\"\"\nstate _rows = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(할_일),날짜,시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][2]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _keys1 = map(_sorted0,[dayNumber(_rows[it][1]),i])\nlet _sorted1 = map(orderBy(_keys1,0,false),_sorted0[it[1]])\nlet _queue = _sorted1\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ],
+      "research-stream": [
+        {
+          "type": "program",
+          "source": "app 냉장고에 있는 재료로 오늘 저녁에 뭘 해 먹을지 정하고 싶어\nsection 저녁에 할 일을 직접 적어 두세요. 알림이 울리지는 않아요.\ntext 할_일 = \"\"\ndate 날짜 = \"\"\ntime 시각 = \"\"\nlet _ready = trim(할_일)!=\"\"&&날짜!=\"\"&&시각!=\"\"\nstate _rows = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(할_일),날짜,시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][2]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _keys1 = map(_sorted0,[dayNumber(_rows[it][1]),i])\nlet _sorted1 = map(orderBy(_keys1,0,false),_sorted0[it[1]])\nlet _queue = _sorted1\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ],
+      "research-final": [
+        {
+          "type": "program",
+          "source": "app 냉장고에 있는 재료로 오늘 저녁에 뭘 해 먹을지 정하고 싶어\nsection 저녁에 할 일을 직접 적어 두세요. 알림이 울리지는 않아요.\ntext 할_일 = \"\"\ndate 날짜 = \"\"\ntime 시각 = \"\"\nlet _ready = trim(할_일)!=\"\"&&날짜!=\"\"&&시각!=\"\"\nstate _rows = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(할_일),날짜,시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][2]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _keys1 = map(_sorted0,[dayNumber(_rows[it][1]),i])\nlet _sorted1 = map(orderBy(_keys1,0,false),_sorted0[it[1]])\nlet _queue = _sorted1\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 냉장고에 있는 재료로 오늘 저녁에 뭘 해 먹을지 정하고 싶어\nsection 저녁에 할 일을 직접 적어 두세요. 알림이 울리지는 않아요.\ntext 할_일 = \"\"\ndate 날짜 = \"\"\ntime 시각 = \"\"\nlet _ready = trim(할_일)!=\"\"&&날짜!=\"\"&&시각!=\"\"\nstate _rows = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"할_일\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시각\\\",\\\"time\\\",0]],[],[],[],[],null,null,true]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(할_일),날짜,시각]); _closed = append(_closed,false)\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][2]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _keys1 = map(_sorted0,[dayNumber(_rows[it][1]),i])\nlet _sorted1 = map(orderBy(_keys1,0,false),_sorted0[it[1]])\nlet _queue = _sorted1\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "opendc025",
+    "text": "우리 강아지가 유독 언제 발을 핥는지 알아보고 싶어요",
+    "reason": "행동 시각별 발생 패턴",
+    "transcript": "우리 강아지가 보고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendc026",
+    "text": "이사 갈 집에 지금 쓰는 가구가 다 들어갈까?",
+    "reason": "공간과 가구 치수 비교",
+    "transcript": "이사 갈 집에 지금 쓰는 가구가 다 들어갈까?",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendc027",
+    "text": "친구들이랑 다 같이 만날 수 있는 날 좀 찾아줘",
+    "reason": "여러 사람의 일정 교집합",
+    "transcript": "친구들이랑 다 같이 좀 찾아줘.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendc028",
+    "text": "베란다에 심은 바질에 마지막으로 물 준 게 언제인지 자꾸 까먹어",
+    "reason": "특정 식물의 최근 물 준 시각 저장",
+    "transcript": "베란다에 심은 바지래 마지막으로 물 준 게 언제인지 자꾸 까먹어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [
+        {
+          "type": "program",
+          "source": "app 베란다에 심은 바지래 마지막으로 물 준 게 언제인지 자꾸 까먹어\ndate 기록일 = \"\"\ntext 내용 = \"\"\nlet _ready = 기록일!=\"\"&&trim(내용)!=\"\"\nstate _rows = repeat(\"[[[\\\"기록일\\\",\\\"date\\\",0],[\\\"내용\\\",\\\"text\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[기록일,trim(내용)])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _keys0 = map(_rows,[dayNumber(it[0]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_rows[it[1]])\ntable 비교 순위 · 기록일 오름차순 = [\"기록일\",\"내용\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "public-final": [
+        {
+          "type": "program",
+          "source": "app 베란다에 심은 바지래 마지막으로 물 준 게 언제인지 자꾸 까먹어\ndate 기록일 = \"\"\ntext 내용 = \"\"\nlet _ready = 기록일!=\"\"&&trim(내용)!=\"\"\nstate _rows = repeat(\"[[[\\\"기록일\\\",\\\"date\\\",0],[\\\"내용\\\",\\\"text\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[기록일,trim(내용)])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _keys0 = map(_rows,[dayNumber(it[0]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_rows[it[1]])\ntable 비교 순위 · 기록일 오름차순 = [\"기록일\",\"내용\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "public-clean": [
+        {
+          "type": "program",
+          "source": "app 베란다에 심은 바질에 마지막으로 물 준 게 언제인지 자꾸 까먹어\ndate 기록일 = \"\"\ntext 내용 = \"\"\nlet _ready = 기록일!=\"\"&&trim(내용)!=\"\"\nstate _rows = repeat(\"[[[\\\"기록일\\\",\\\"date\\\",0],[\\\"내용\\\",\\\"text\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[기록일,trim(내용)])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _keys0 = map(_rows,[dayNumber(it[0]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_rows[it[1]])\ntable 비교 순위 · 기록일 오름차순 = [\"기록일\",\"내용\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "research-stream": [
+        {
+          "type": "program",
+          "source": "app 베란다에 심은 바지래 마지막으로 물 준 게 언제인지 자꾸 까먹어\ndate 기록일 = \"\"\ntext 내용 = \"\"\nlet _ready = 기록일!=\"\"&&trim(내용)!=\"\"\nstate _rows = repeat(\"[[[\\\"기록일\\\",\\\"date\\\",0],[\\\"내용\\\",\\\"text\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[기록일,trim(내용)])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _keys0 = map(_rows,[dayNumber(it[0]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_rows[it[1]])\ntable 비교 순위 · 기록일 오름차순 = [\"기록일\",\"내용\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "research-final": [
+        {
+          "type": "program",
+          "source": "app 베란다에 심은 바지래 마지막으로 물 준 게 언제인지 자꾸 까먹어\ndate 기록일 = \"\"\ntext 내용 = \"\"\nlet _ready = 기록일!=\"\"&&trim(내용)!=\"\"\nstate _rows = repeat(\"[[[\\\"기록일\\\",\\\"date\\\",0],[\\\"내용\\\",\\\"text\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[기록일,trim(내용)])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _keys0 = map(_rows,[dayNumber(it[0]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_rows[it[1]])\ntable 비교 순위 · 기록일 오름차순 = [\"기록일\",\"내용\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 베란다에 심은 바질에 마지막으로 물 준 게 언제인지 자꾸 까먹어\ndate 기록일 = \"\"\ntext 내용 = \"\"\nlet _ready = 기록일!=\"\"&&trim(내용)!=\"\"\nstate _rows = repeat(\"[[[\\\"기록일\\\",\\\"date\\\",0],[\\\"내용\\\",\\\"text\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[기록일,trim(내용)])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _keys0 = map(_rows,[dayNumber(it[0]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_rows[it[1]])\ntable 비교 순위 · 기록일 오름차순 = [\"기록일\",\"내용\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "opendc029",
+    "text": "출근길에 서서 가는 시간을 좀 줄이고 싶어요",
+    "reason": "출퇴근 이동 중 입석 시간 단축",
+    "transcript": "출근길에 있어서 가는 시간을 쫌 줄이고 싶어요.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [
+        {
+          "type": "program",
+          "source": "app 출근길에 있어서 가는 시간을 쫌 줄이고 싶어요\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "public-final": [
+        {
+          "type": "program",
+          "source": "app 출근길에 있어서 가는 시간을 쫌 줄이고 싶어요\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "public-clean": [
+        {
+          "type": "program",
+          "source": "app 출근길에 서서 가는 시간을 좀 줄이고 싶어요\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "research-stream": [
+        {
+          "type": "program",
+          "source": "app 출근길에 있어서 가는 시간을 쫌 줄이고 싶어요\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "research-final": [
+        {
+          "type": "program",
+          "source": "app 출근길에 있어서 가는 시간을 쫌 줄이고 싶어요\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 출근길에 서서 가는 시간을 좀 줄이고 싶어요\nnum 수량_분 = 1\ntext 작업 = \"\"\nstate entries = []\nlet samples = map(entries,it[0])\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량_분>0 => entries = append(entries,[수량_분,trim(작업)]); 작업 = \"\"\nshow 합계 · 분 = total\nchart 변화 = samples\nlist 항목별 합계 · 분 = sumBy(samples,map(entries,it[1]==\"\"?\"기타\":it[1]))\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "opendc030",
+    "text": "혼자서도 면접 때 덜 떨게 말하는 연습을 하고 싶어",
+    "reason": "모의 면접 연습",
+    "transcript": "혼자서도 면접 때 덜 떨게 말하는 연습을 하고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendc031",
+    "text": "이번 달에 배달 음식에 얼마 썼는지 궁금해",
+    "reason": "해당 달에 배달 음식에 쓴 내역만 집계",
+    "transcript": "이번 달에 배달 음식에 얼마씩 궁금해.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [
+        {
+          "type": "program",
+          "source": "app 이번 달에 배달 음식에 얼마씩 궁금해\nnum 가격_원 = 15000\nnum 배송비_원 = 3000\nlet _ready = (가격_원>=0&&배송비_원>=0)\nshow 총_결제_금액 = _ready?(가격_원+배송비_원):\"—\""
+        }
+      ],
+      "public-final": [
+        {
+          "type": "program",
+          "source": "app 이번 달에 배달 음식에 얼마씩 궁금해\nnum 가격_원 = 15000\nnum 배송비_원 = 3000\nlet _ready = (가격_원>=0&&배송비_원>=0)\nshow 총_결제_금액 = _ready?(가격_원+배송비_원):\"—\""
+        }
+      ],
+      "public-clean": [
+        {
+          "type": "program",
+          "source": "app 이번 달에 배달 음식에 얼마 썼는지 궁금해\nnum 가격_원 = 15000\nnum 배송비_원 = 3000\nlet _ready = (가격_원>=0&&배송비_원>=0)\nshow 총_결제_금액 = _ready?(가격_원+배송비_원):\"—\""
+        }
+      ],
+      "research-stream": [
+        {
+          "type": "program",
+          "source": "app 이번 달에 배달 음식에 얼마씩 궁금해\nnum 가격_원 = 15000\nnum 배송비_원 = 3000\nlet _ready = (가격_원>=0&&배송비_원>=0)\nshow 총_결제_금액 = _ready?(가격_원+배송비_원):\"—\""
+        }
+      ],
+      "research-final": [
+        {
+          "type": "program",
+          "source": "app 이번 달에 배달 음식에 얼마씩 궁금해\nnum 가격_원 = 15000\nnum 배송비_원 = 3000\nlet _ready = (가격_원>=0&&배송비_원>=0)\nshow 총_결제_금액 = _ready?(가격_원+배송비_원):\"—\""
+        }
+      ],
+      "research-clean": [
+        {
+          "type": "program",
+          "source": "app 이번 달에 배달 음식에 얼마 썼는지 궁금해\nnum 가격_원 = 15000\nnum 배송비_원 = 3000\nlet _ready = (가격_원>=0&&배송비_원>=0)\nshow 총_결제_금액 = _ready?(가격_원+배송비_원):\"—\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "opendc032",
+    "text": "읽다가 만 소설에 누가 누군지 다시 떠올리고 싶어",
+    "reason": "등장인물과 관계 다시 보기",
+    "transcript": "있다가 만 소설에 누가 누군지 다시 올리고 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendc033",
+    "text": "주말에 아이랑 비 와도 놀러 갈 만한 곳을 찾고 있어요",
+    "reason": "날씨와 자녀에 맞는 주말 방문지 탐색",
+    "transcript": "주말에 찾고 있어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendc034",
+    "text": "뜨개질하다가 몇 단까지 떴는지 자꾸 헷갈려",
+    "reason": "현재 뜨개질 단수 기록",
+    "transcript": "뜨개질하다가 몇 단까지 떴는지 자꾸 헷갈려.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  },
+  {
+    "id": "opendc035",
+    "text": "밤에 이를 가는지 확인하고 싶어요",
+    "reason": "수면 중 이갈이 여부 감지",
+    "transcript": "하긴 싶어.",
+    "proposals": {
+      "scope": [],
+      "public-stream": [],
+      "public-final": [],
+      "public-clean": [],
+      "research-stream": [],
+      "research-final": [],
+      "research-clean": []
+    }
+  }
+]

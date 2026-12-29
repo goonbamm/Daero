@@ -1,0 +1,1499 @@
+{
+  "counts": {
+    "scope": {
+      "offered": 1,
+      "empty": 35,
+      "verified": [],
+      "ambiguous": [],
+      "miss": [
+        13
+      ]
+    },
+    "public-stream": {
+      "offered": 12,
+      "empty": 24,
+      "verified": [
+        14
+      ],
+      "ambiguous": [
+        29
+      ],
+      "miss": [
+        1,
+        2,
+        9,
+        10,
+        19,
+        21,
+        23,
+        25,
+        30,
+        32
+      ]
+    },
+    "public-final": {
+      "offered": 12,
+      "empty": 24,
+      "verified": [
+        14
+      ],
+      "ambiguous": [
+        29
+      ],
+      "miss": [
+        1,
+        2,
+        9,
+        10,
+        19,
+        21,
+        23,
+        25,
+        30,
+        32
+      ]
+    },
+    "public-clean": {
+      "offered": 13,
+      "empty": 23,
+      "verified": [
+        4,
+        14
+      ],
+      "ambiguous": [
+        29
+      ],
+      "miss": [
+        1,
+        2,
+        9,
+        10,
+        19,
+        21,
+        23,
+        25,
+        30,
+        32
+      ]
+    },
+    "research-stream": {
+      "offered": 12,
+      "empty": 24,
+      "verified": [
+        14
+      ],
+      "ambiguous": [
+        29
+      ],
+      "miss": [
+        1,
+        2,
+        3,
+        10,
+        19,
+        21,
+        23,
+        25,
+        30,
+        32
+      ]
+    },
+    "research-final": {
+      "offered": 12,
+      "empty": 24,
+      "verified": [
+        14
+      ],
+      "ambiguous": [
+        29
+      ],
+      "miss": [
+        1,
+        2,
+        3,
+        10,
+        19,
+        21,
+        23,
+        25,
+        30,
+        32
+      ]
+    },
+    "research-clean": {
+      "offered": 14,
+      "empty": 22,
+      "verified": [
+        4,
+        14
+      ],
+      "ambiguous": [
+        29
+      ],
+      "miss": [
+        1,
+        2,
+        3,
+        10,
+        18,
+        19,
+        21,
+        23,
+        25,
+        30,
+        32
+      ]
+    }
+  },
+  "exactHistoryMatches": {
+    "public": 36,
+    "research": 36
+  },
+  "diagnostic": {
+    "sameString": [
+      3,
+      5,
+      6,
+      9,
+      19,
+      23,
+      25,
+      27,
+      31,
+      35
+    ],
+    "totalOffers": 76,
+    "programs": 70,
+    "noCleanProposal": 21
+  },
+  "traces": {
+    "scope": {
+      "opendb012": {
+        "number": 13,
+        "fields": [
+          "금액"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "total": 5000
+      }
+    },
+    "public-stream": {
+      "openda000": {
+        "number": 1,
+        "fields": [
+          "초기값",
+          "최소보유량",
+          "수량"
+        ],
+        "buttons": [
+          "추가",
+          "사용",
+          "다음 기간"
+        ],
+        "verdict": "miss"
+      },
+      "openda001": {
+        "number": 2,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "openda008": {
+        "number": 9,
+        "fields": [
+          "일정",
+          "시작_시각"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss"
+      },
+      "openda009": {
+        "number": 10,
+        "fields": [
+          "대상",
+          "날짜",
+          "담당자",
+          "회차"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "datedEntries": [
+          [
+            "가",
+            "2026-10-10",
+            "민",
+            "1"
+          ],
+          [
+            "나",
+            "2026-10-10",
+            "민",
+            "1"
+          ]
+        ]
+      },
+      "opendb013": {
+        "number": 14,
+        "fields": [
+          "참여자",
+          "내역",
+          "결제_원"
+        ],
+        "buttons": [
+          "참여자 추가",
+          "결제 기록"
+        ],
+        "verdict": "verified",
+        "balance": [
+          [
+            "민",
+            30000,
+            20000,
+            10000
+          ],
+          [
+            "현",
+            10000,
+            20000,
+            -10000
+          ]
+        ]
+      },
+      "opendb018": {
+        "number": 19,
+        "fields": [
+          "대상",
+          "날짜",
+          "담당자",
+          "회차"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "datedEntries": [
+          [
+            "사과",
+            "2026-10-10",
+            "민",
+            "1"
+          ],
+          [
+            "연어",
+            "2026-10-10",
+            "민",
+            "1"
+          ]
+        ]
+      },
+      "opendb020": {
+        "number": 21,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "opendb022": {
+        "number": 23,
+        "verdict": "miss",
+        "widget": {
+          "type": "counter",
+          "goal": 2
+        }
+      },
+      "opendc024": {
+        "number": 25,
+        "fields": [
+          "할_일",
+          "날짜",
+          "시각"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss"
+      },
+      "opendc028": {
+        "number": 29,
+        "fields": [
+          "기록일",
+          "내용"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "ambiguous",
+        "onePlant": [
+          [
+            "2026-10-30",
+            "바질"
+          ],
+          [
+            "2026-11-02",
+            "바질"
+          ]
+        ],
+        "mixed": [
+          [
+            "2026-10-30",
+            "바질"
+          ],
+          [
+            "2026-11-02",
+            "바질"
+          ],
+          [
+            "2026-11-03",
+            "장미"
+          ]
+        ]
+      },
+      "opendc029": {
+        "number": 30,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "opendc031": {
+        "number": 32,
+        "fields": [
+          "가격_원",
+          "배송비_원"
+        ],
+        "buttons": [],
+        "verdict": "miss",
+        "singleOrder": 12500
+      }
+    },
+    "public-final": {
+      "openda000": {
+        "number": 1,
+        "fields": [
+          "초기값",
+          "최소보유량",
+          "수량"
+        ],
+        "buttons": [
+          "추가",
+          "사용",
+          "다음 기간"
+        ],
+        "verdict": "miss"
+      },
+      "openda001": {
+        "number": 2,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "openda008": {
+        "number": 9,
+        "fields": [
+          "일정",
+          "시작_시각"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss"
+      },
+      "openda009": {
+        "number": 10,
+        "fields": [
+          "대상",
+          "날짜",
+          "담당자",
+          "회차"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "datedEntries": [
+          [
+            "가",
+            "2026-10-10",
+            "민",
+            "1"
+          ],
+          [
+            "나",
+            "2026-10-10",
+            "민",
+            "1"
+          ]
+        ]
+      },
+      "opendb013": {
+        "number": 14,
+        "fields": [
+          "참여자",
+          "내역",
+          "결제_원"
+        ],
+        "buttons": [
+          "참여자 추가",
+          "결제 기록"
+        ],
+        "verdict": "verified",
+        "balance": [
+          [
+            "민",
+            30000,
+            20000,
+            10000
+          ],
+          [
+            "현",
+            10000,
+            20000,
+            -10000
+          ]
+        ]
+      },
+      "opendb018": {
+        "number": 19,
+        "fields": [
+          "대상",
+          "날짜",
+          "담당자",
+          "회차"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "datedEntries": [
+          [
+            "사과",
+            "2026-10-10",
+            "민",
+            "1"
+          ],
+          [
+            "연어",
+            "2026-10-10",
+            "민",
+            "1"
+          ]
+        ]
+      },
+      "opendb020": {
+        "number": 21,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "opendb022": {
+        "number": 23,
+        "verdict": "miss",
+        "widget": {
+          "type": "counter",
+          "goal": 2
+        }
+      },
+      "opendc024": {
+        "number": 25,
+        "fields": [
+          "할_일",
+          "날짜",
+          "시각"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss"
+      },
+      "opendc028": {
+        "number": 29,
+        "fields": [
+          "기록일",
+          "내용"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "ambiguous",
+        "onePlant": [
+          [
+            "2026-10-30",
+            "바질"
+          ],
+          [
+            "2026-11-02",
+            "바질"
+          ]
+        ],
+        "mixed": [
+          [
+            "2026-10-30",
+            "바질"
+          ],
+          [
+            "2026-11-02",
+            "바질"
+          ],
+          [
+            "2026-11-03",
+            "장미"
+          ]
+        ]
+      },
+      "opendc029": {
+        "number": 30,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "opendc031": {
+        "number": 32,
+        "fields": [
+          "가격_원",
+          "배송비_원"
+        ],
+        "buttons": [],
+        "verdict": "miss",
+        "singleOrder": 12500
+      }
+    },
+    "public-clean": {
+      "openda000": {
+        "number": 1,
+        "fields": [
+          "할_일",
+          "날짜",
+          "시각"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss"
+      },
+      "openda001": {
+        "number": 2,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "openda003": {
+        "number": 4,
+        "fields": [
+          "이름",
+          "물건"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "verified",
+        "pairs": [
+          [
+            "민",
+            "봄"
+          ],
+          [
+            "현",
+            "여름"
+          ]
+        ],
+        "afterReturn": [
+          [
+            "현",
+            "여름"
+          ]
+        ]
+      },
+      "openda008": {
+        "number": 9,
+        "fields": [
+          "일정",
+          "시작_시각"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss"
+      },
+      "openda009": {
+        "number": 10,
+        "fields": [
+          "대상",
+          "날짜",
+          "담당자",
+          "회차"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "datedEntries": [
+          [
+            "가",
+            "2026-10-10",
+            "민",
+            "1"
+          ],
+          [
+            "나",
+            "2026-10-10",
+            "민",
+            "1"
+          ]
+        ]
+      },
+      "opendb013": {
+        "number": 14,
+        "fields": [
+          "참여자",
+          "내역",
+          "결제_원"
+        ],
+        "buttons": [
+          "참여자 추가",
+          "결제 기록"
+        ],
+        "verdict": "verified",
+        "balance": [
+          [
+            "민",
+            30000,
+            20000,
+            10000
+          ],
+          [
+            "현",
+            10000,
+            20000,
+            -10000
+          ]
+        ]
+      },
+      "opendb018": {
+        "number": 19,
+        "fields": [
+          "대상",
+          "날짜",
+          "담당자",
+          "회차"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "datedEntries": [
+          [
+            "사과",
+            "2026-10-10",
+            "민",
+            "1"
+          ],
+          [
+            "연어",
+            "2026-10-10",
+            "민",
+            "1"
+          ]
+        ]
+      },
+      "opendb020": {
+        "number": 21,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "opendb022": {
+        "number": 23,
+        "verdict": "miss",
+        "widget": {
+          "type": "counter",
+          "goal": 2
+        }
+      },
+      "opendc024": {
+        "number": 25,
+        "fields": [
+          "할_일",
+          "날짜",
+          "시각"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss"
+      },
+      "opendc028": {
+        "number": 29,
+        "fields": [
+          "기록일",
+          "내용"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "ambiguous",
+        "onePlant": [
+          [
+            "2026-10-30",
+            "바질"
+          ],
+          [
+            "2026-11-02",
+            "바질"
+          ]
+        ],
+        "mixed": [
+          [
+            "2026-10-30",
+            "바질"
+          ],
+          [
+            "2026-11-02",
+            "바질"
+          ],
+          [
+            "2026-11-03",
+            "장미"
+          ]
+        ]
+      },
+      "opendc029": {
+        "number": 30,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "opendc031": {
+        "number": 32,
+        "fields": [
+          "가격_원",
+          "배송비_원"
+        ],
+        "buttons": [],
+        "verdict": "miss",
+        "singleOrder": 12500
+      }
+    },
+    "research-stream": {
+      "openda000": {
+        "number": 1,
+        "fields": [
+          "초기값",
+          "최소보유량",
+          "수량"
+        ],
+        "buttons": [
+          "추가",
+          "사용",
+          "다음 기간"
+        ],
+        "verdict": "miss"
+      },
+      "openda001": {
+        "number": 2,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "openda002": {
+        "number": 3,
+        "fields": [
+          "금액"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "total": 5000
+      },
+      "openda009": {
+        "number": 10,
+        "fields": [
+          "대상",
+          "날짜",
+          "담당자",
+          "회차"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "datedEntries": [
+          [
+            "가",
+            "2026-10-10",
+            "민",
+            "1"
+          ],
+          [
+            "나",
+            "2026-10-10",
+            "민",
+            "1"
+          ]
+        ]
+      },
+      "opendb013": {
+        "number": 14,
+        "fields": [
+          "참여자",
+          "내역",
+          "결제_원"
+        ],
+        "buttons": [
+          "참여자 추가",
+          "결제 기록"
+        ],
+        "verdict": "verified",
+        "balance": [
+          [
+            "민",
+            30000,
+            20000,
+            10000
+          ],
+          [
+            "현",
+            10000,
+            20000,
+            -10000
+          ]
+        ]
+      },
+      "opendb018": {
+        "number": 19,
+        "fields": [
+          "대상",
+          "날짜",
+          "담당자",
+          "회차"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "datedEntries": [
+          [
+            "사과",
+            "2026-10-10",
+            "민",
+            "1"
+          ],
+          [
+            "연어",
+            "2026-10-10",
+            "민",
+            "1"
+          ]
+        ]
+      },
+      "opendb020": {
+        "number": 21,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "opendb022": {
+        "number": 23,
+        "verdict": "miss",
+        "widget": {
+          "type": "counter",
+          "goal": 2
+        }
+      },
+      "opendc024": {
+        "number": 25,
+        "fields": [
+          "할_일",
+          "날짜",
+          "시각"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss"
+      },
+      "opendc028": {
+        "number": 29,
+        "fields": [
+          "기록일",
+          "내용"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "ambiguous",
+        "onePlant": [
+          [
+            "2026-10-30",
+            "바질"
+          ],
+          [
+            "2026-11-02",
+            "바질"
+          ]
+        ],
+        "mixed": [
+          [
+            "2026-10-30",
+            "바질"
+          ],
+          [
+            "2026-11-02",
+            "바질"
+          ],
+          [
+            "2026-11-03",
+            "장미"
+          ]
+        ]
+      },
+      "opendc029": {
+        "number": 30,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "opendc031": {
+        "number": 32,
+        "fields": [
+          "가격_원",
+          "배송비_원"
+        ],
+        "buttons": [],
+        "verdict": "miss",
+        "singleOrder": 12500
+      }
+    },
+    "research-final": {
+      "openda000": {
+        "number": 1,
+        "fields": [
+          "초기값",
+          "최소보유량",
+          "수량"
+        ],
+        "buttons": [
+          "추가",
+          "사용",
+          "다음 기간"
+        ],
+        "verdict": "miss"
+      },
+      "openda001": {
+        "number": 2,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "openda002": {
+        "number": 3,
+        "fields": [
+          "금액"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "total": 5000
+      },
+      "openda009": {
+        "number": 10,
+        "fields": [
+          "대상",
+          "날짜",
+          "담당자",
+          "회차"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "datedEntries": [
+          [
+            "가",
+            "2026-10-10",
+            "민",
+            "1"
+          ],
+          [
+            "나",
+            "2026-10-10",
+            "민",
+            "1"
+          ]
+        ]
+      },
+      "opendb013": {
+        "number": 14,
+        "fields": [
+          "참여자",
+          "내역",
+          "결제_원"
+        ],
+        "buttons": [
+          "참여자 추가",
+          "결제 기록"
+        ],
+        "verdict": "verified",
+        "balance": [
+          [
+            "민",
+            30000,
+            20000,
+            10000
+          ],
+          [
+            "현",
+            10000,
+            20000,
+            -10000
+          ]
+        ]
+      },
+      "opendb018": {
+        "number": 19,
+        "fields": [
+          "대상",
+          "날짜",
+          "담당자",
+          "회차"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "datedEntries": [
+          [
+            "사과",
+            "2026-10-10",
+            "민",
+            "1"
+          ],
+          [
+            "연어",
+            "2026-10-10",
+            "민",
+            "1"
+          ]
+        ]
+      },
+      "opendb020": {
+        "number": 21,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "opendb022": {
+        "number": 23,
+        "verdict": "miss",
+        "widget": {
+          "type": "counter",
+          "goal": 2
+        }
+      },
+      "opendc024": {
+        "number": 25,
+        "fields": [
+          "할_일",
+          "날짜",
+          "시각"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss"
+      },
+      "opendc028": {
+        "number": 29,
+        "fields": [
+          "기록일",
+          "내용"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "ambiguous",
+        "onePlant": [
+          [
+            "2026-10-30",
+            "바질"
+          ],
+          [
+            "2026-11-02",
+            "바질"
+          ]
+        ],
+        "mixed": [
+          [
+            "2026-10-30",
+            "바질"
+          ],
+          [
+            "2026-11-02",
+            "바질"
+          ],
+          [
+            "2026-11-03",
+            "장미"
+          ]
+        ]
+      },
+      "opendc029": {
+        "number": 30,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "opendc031": {
+        "number": 32,
+        "fields": [
+          "가격_원",
+          "배송비_원"
+        ],
+        "buttons": [],
+        "verdict": "miss",
+        "singleOrder": 12500
+      }
+    },
+    "research-clean": {
+      "openda000": {
+        "number": 1,
+        "fields": [
+          "할_일",
+          "날짜",
+          "시각"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss"
+      },
+      "openda001": {
+        "number": 2,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "openda002": {
+        "number": 3,
+        "fields": [
+          "금액"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "total": 5000
+      },
+      "openda003": {
+        "number": 4,
+        "fields": [
+          "이름",
+          "물건"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "verified",
+        "pairs": [
+          [
+            "민",
+            "봄"
+          ],
+          [
+            "현",
+            "여름"
+          ]
+        ],
+        "afterReturn": [
+          [
+            "현",
+            "여름"
+          ]
+        ]
+      },
+      "openda009": {
+        "number": 10,
+        "fields": [
+          "대상",
+          "날짜",
+          "담당자",
+          "회차"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "datedEntries": [
+          [
+            "가",
+            "2026-10-10",
+            "민",
+            "1"
+          ],
+          [
+            "나",
+            "2026-10-10",
+            "민",
+            "1"
+          ]
+        ]
+      },
+      "opendb013": {
+        "number": 14,
+        "fields": [
+          "참여자",
+          "내역",
+          "결제_원"
+        ],
+        "buttons": [
+          "참여자 추가",
+          "결제 기록"
+        ],
+        "verdict": "verified",
+        "balance": [
+          [
+            "민",
+            30000,
+            20000,
+            10000
+          ],
+          [
+            "현",
+            10000,
+            20000,
+            -10000
+          ]
+        ]
+      },
+      "opendb017": {
+        "number": 18,
+        "fields": [
+          "수량"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "total": 5000
+      },
+      "opendb018": {
+        "number": 19,
+        "fields": [
+          "대상",
+          "날짜",
+          "담당자",
+          "회차"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss",
+        "datedEntries": [
+          [
+            "사과",
+            "2026-10-10",
+            "민",
+            "1"
+          ],
+          [
+            "연어",
+            "2026-10-10",
+            "민",
+            "1"
+          ]
+        ]
+      },
+      "opendb020": {
+        "number": 21,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "opendb022": {
+        "number": 23,
+        "verdict": "miss",
+        "widget": {
+          "type": "counter",
+          "goal": 2
+        }
+      },
+      "opendc024": {
+        "number": 25,
+        "fields": [
+          "할_일",
+          "날짜",
+          "시각"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "miss"
+      },
+      "opendc028": {
+        "number": 29,
+        "fields": [
+          "기록일",
+          "내용"
+        ],
+        "buttons": [
+          "추가"
+        ],
+        "verdict": "ambiguous",
+        "onePlant": [
+          [
+            "2026-10-30",
+            "바질"
+          ],
+          [
+            "2026-11-02",
+            "바질"
+          ]
+        ],
+        "mixed": [
+          [
+            "2026-10-30",
+            "바질"
+          ],
+          [
+            "2026-11-02",
+            "바질"
+          ],
+          [
+            "2026-11-03",
+            "장미"
+          ]
+        ]
+      },
+      "opendc029": {
+        "number": 30,
+        "fields": [
+          "수량_분",
+          "작업"
+        ],
+        "buttons": [
+          "기록"
+        ],
+        "verdict": "miss",
+        "minutes": 60
+      },
+      "opendc031": {
+        "number": 32,
+        "fields": [
+          "가격_원",
+          "배송비_원"
+        ],
+        "buttons": [],
+        "verdict": "miss",
+        "singleOrder": 12500
+      }
+    }
+  }
+}
