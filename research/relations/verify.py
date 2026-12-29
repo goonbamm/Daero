@@ -301,6 +301,34 @@ def browser(directory):
 
 
 def field(directory, files):
+    # Check the pre-inference, pre-review and first-score manifests.
+    # These checks re-read the evidence and do not run a planner on the goals.
+    manifests = {
+        "register": "d6c085643af8b98fbff437ade7d3338b3f166ae20ccf0bb8c9a157febeb0e327",
+        "first": "2e76d070256b5030cce40e937510d7a4a5b5b06918f4689285537ace1573dc0b",
+        "verdict": "45a1566968a8623fd7db6a271ddf540279f999d1c5d1d51368cecb82e5df02f9",
+    }
+    for name, expected in manifests.items():
+        raw = (FIELD / (name + ".sha256")).read_bytes()
+        check_equal(name, sha(raw), expected)
+        for line in raw.decode().splitlines():
+            digest, filename = line.split("  ")
+            check_equal(filename, sha((FIELD / filename).read_bytes()), digest)
+    regenerated = directory / "authors"
+    regenerated.mkdir()
+    node("field/seal.mjs", FIELD, regenerated)
+    for filename in (
+        "authors.sha256.json",
+        "goals.json",
+        "requests.json",
+        "overlap.json",
+    ):
+        check_equal(
+            filename,
+            (regenerated / filename).read_bytes(),
+            (FIELD / filename).read_bytes(),
+        )
+
     def receipt(name):
         return (FIELD / (name + ".sha256")).read_text().strip()
 
