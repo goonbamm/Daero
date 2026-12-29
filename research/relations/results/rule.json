@@ -1,0 +1,4757 @@
+{
+  "summary": {
+    "requests": 64,
+    "pairs": 14,
+    "success": 39,
+    "wrong": 21,
+    "abstain": 4,
+    "recall4": 51,
+    "pairCeiling": 23,
+    "outOfScope": 12,
+    "falseApps": 0,
+    "goldSpans": 43,
+    "goldLinks": 54,
+    "both": 64
+  },
+  "rows": [
+    {
+      "id": "write-1-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "수량",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "write-1-b",
+      "selected": null,
+      "success": false,
+      "hit": false,
+      "n": 0,
+      "facts": null,
+      "candidates": [],
+      "goldSpans": false,
+      "goldLinks": false,
+      "both": true
+    },
+    {
+      "id": "scope-1-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "시간",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "scope-1-b",
+      "selected": 0,
+      "success": false,
+      "hit": true,
+      "n": 4,
+      "reason": "expected one table",
+      "facts": {
+        "kind": "number",
+        "unit": "시간",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "expected one table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "expected one table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "expected one table"
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "bound-1-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "무게",
+        "named": true,
+        "threshold": 30,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1.25,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "bound-1-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "무게",
+        "named": true,
+        "threshold": 30,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1.25,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "cap-1-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "점수",
+        "named": false,
+        "threshold": 60,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.55,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "cap-1-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "점수",
+        "named": false,
+        "threshold": 60,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.55,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": true,
+          "checks": 8
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "order-1-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "무게",
+        "named": true,
+        "threshold": 20,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.35,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.4,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "table"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "order-1-b",
+      "selected": 0,
+      "success": false,
+      "hit": true,
+      "n": 4,
+      "reason": "expected one table",
+      "facts": {
+        "kind": "number",
+        "unit": "무게",
+        "named": true,
+        "threshold": 20,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.4,
+          "pass": false,
+          "reason": "expected one table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.55,
+          "pass": false,
+          "reason": "expected one table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -2.95,
+          "pass": false,
+          "reason": "expected one table"
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "clock-1-a",
+      "selected": 0,
+      "success": false,
+      "hit": true,
+      "n": 4,
+      "reason": "scalar",
+      "facts": {
+        "kind": "duration",
+        "unit": "시간",
+        "named": false,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": true,
+          "checks": 4
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "clock-1-b",
+      "selected": 0,
+      "success": false,
+      "hit": true,
+      "n": 4,
+      "reason": "scalar",
+      "facts": {
+        "kind": "duration",
+        "unit": "시간",
+        "named": false,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": true,
+          "checks": 4
+        },
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "due-1-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 2,
+      "facts": {
+        "kind": "date",
+        "unit": null,
+        "named": true,
+        "threshold": null,
+        "below": true,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 7
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.45,
+          "pass": false,
+          "reason": "list"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "due-1-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 2,
+      "facts": {
+        "kind": "date",
+        "unit": null,
+        "named": true,
+        "threshold": null,
+        "below": true,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 7
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "list"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "rank-1-a",
+      "selected": null,
+      "success": false,
+      "hit": false,
+      "n": 0,
+      "facts": null,
+      "candidates": [],
+      "goldSpans": false,
+      "goldLinks": false,
+      "both": true
+    },
+    {
+      "id": "rank-1-b",
+      "selected": null,
+      "success": false,
+      "hit": false,
+      "n": 0,
+      "facts": null,
+      "candidates": [],
+      "goldSpans": false,
+      "goldLinks": false,
+      "both": true
+    },
+    {
+      "id": "write-2-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "거리",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "write-2-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "거리",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "write-3-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "무게",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "write-3-b",
+      "selected": 0,
+      "success": false,
+      "hit": true,
+      "n": 4,
+      "reason": "scalar",
+      "facts": {
+        "kind": "number",
+        "unit": "무게",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.7,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "write-4-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "금액",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.7,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "write-4-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "금액",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "scope-2-a",
+      "selected": 0,
+      "success": false,
+      "hit": false,
+      "n": 4,
+      "reason": "quantity",
+      "facts": {
+        "kind": "tally",
+        "unit": null,
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "quantity"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "quantity"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": false,
+          "reason": "quantity"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.7,
+          "pass": false,
+          "reason": "quantity"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": false,
+      "both": true
+    },
+    {
+      "id": "scope-2-b",
+      "selected": 0,
+      "success": false,
+      "hit": false,
+      "n": 4,
+      "reason": "quantity",
+      "facts": {
+        "kind": "tally",
+        "unit": null,
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "quantity"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": false,
+          "reason": "quantity"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "quantity"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -2.6,
+          "pass": false,
+          "reason": "quantity"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": false,
+      "both": true
+    },
+    {
+      "id": "scope-3-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "금액",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "scope-3-b",
+      "selected": 0,
+      "success": false,
+      "hit": true,
+      "n": 4,
+      "reason": "expected one table",
+      "facts": {
+        "kind": "number",
+        "unit": "금액",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "expected one table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "expected one table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "expected one table"
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "scope-4-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "점수",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "scope-4-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "점수",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 6
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "expected one table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "table"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "bound-2-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "시간",
+        "named": false,
+        "threshold": 25,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "bound-2-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "시간",
+        "named": false,
+        "threshold": 25,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "bound-3-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "거리",
+        "named": false,
+        "threshold": 12,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "bound-3-b",
+      "selected": null,
+      "success": false,
+      "hit": false,
+      "n": 0,
+      "facts": null,
+      "candidates": [],
+      "goldSpans": false,
+      "goldLinks": false,
+      "both": true
+    },
+    {
+      "id": "bound-4-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "점수",
+        "named": true,
+        "threshold": 85,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1.25,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "bound-4-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "점수",
+        "named": true,
+        "threshold": 85,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -0.7,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1.25,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "cap-2-a",
+      "selected": 0,
+      "success": false,
+      "hit": true,
+      "n": 4,
+      "reason": "scalar",
+      "facts": {
+        "kind": "number",
+        "unit": "수량",
+        "named": false,
+        "threshold": 40,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -0.55,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "cap-2-b",
+      "selected": 0,
+      "success": false,
+      "hit": true,
+      "n": 4,
+      "reason": "scalar",
+      "facts": {
+        "kind": "number",
+        "unit": "수량",
+        "named": false,
+        "threshold": 40,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": true,
+          "checks": 8
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "cap-3-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "시간",
+        "named": false,
+        "threshold": 90,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.55,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "cap-3-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "시간",
+        "named": false,
+        "threshold": 90,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.55,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": true,
+          "checks": 8
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "cap-4-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "거리",
+        "named": false,
+        "threshold": 15,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.35,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "cap-4-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "거리",
+        "named": false,
+        "threshold": 15,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.55,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": true,
+          "checks": 8
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "order-2-a",
+      "selected": 0,
+      "success": false,
+      "hit": true,
+      "n": 4,
+      "reason": "table",
+      "facts": {
+        "kind": "number",
+        "unit": "점수",
+        "named": true,
+        "threshold": 15,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -0.55,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": true,
+          "checks": 8
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "order-2-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "점수",
+        "named": true,
+        "threshold": 15,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.4,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.55,
+          "pass": false,
+          "reason": "table"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "order-3-a",
+      "selected": 0,
+      "success": false,
+      "hit": true,
+      "n": 4,
+      "reason": "table",
+      "facts": {
+        "kind": "number",
+        "unit": "수량",
+        "named": true,
+        "threshold": 50,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1.35,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": true,
+          "checks": 8
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "order-3-b",
+      "selected": 0,
+      "success": false,
+      "hit": false,
+      "n": 4,
+      "reason": "table",
+      "facts": {
+        "kind": "number",
+        "unit": "수량",
+        "named": true,
+        "threshold": 50,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1.4,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "count",
+            "extreme": "top"
+          },
+          "score": -1.55,
+          "pass": false,
+          "reason": "table"
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "order-4-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "시간",
+        "named": true,
+        "threshold": 45,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.55,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.4,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "table"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "order-4-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "시간",
+        "named": true,
+        "threshold": 45,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 8
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "cap",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.4,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "reduced",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.55,
+          "pass": false,
+          "reason": "table"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "clock-2-a",
+      "selected": 0,
+      "success": false,
+      "hit": false,
+      "n": 4,
+      "reason": "time inputs",
+      "facts": {
+        "kind": "duration",
+        "unit": "시간",
+        "named": false,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "time inputs"
+        },
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "time inputs"
+        },
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "time inputs"
+        },
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "low",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "time inputs"
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "clock-2-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "duration",
+        "unit": "시간",
+        "named": false,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 4
+        },
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "low",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "clock-3-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "duration",
+        "unit": "시간",
+        "named": false,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 4
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "low",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "clock-3-b",
+      "selected": 0,
+      "success": false,
+      "hit": false,
+      "n": 4,
+      "reason": "time inputs",
+      "facts": {
+        "kind": "duration",
+        "unit": "시간",
+        "named": false,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "time inputs"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "time inputs"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "time inputs"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "low",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "time inputs"
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "clock-4-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "duration",
+        "unit": "시간",
+        "named": false,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 4
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "low",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "clock-4-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "duration",
+        "unit": "시간",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 4
+        },
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "replace",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "scalar"
+        },
+        {
+          "edges": {
+            "measure": "net",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "scalar"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "due-2-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 2,
+      "facts": {
+        "kind": "date",
+        "unit": null,
+        "named": true,
+        "threshold": null,
+        "below": true,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 7
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -0.45,
+          "pass": false,
+          "reason": "list"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "due-2-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 2,
+      "facts": {
+        "kind": "date",
+        "unit": null,
+        "named": true,
+        "threshold": null,
+        "below": true,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 7
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "list"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "due-3-a",
+      "selected": 0,
+      "success": false,
+      "hit": true,
+      "n": 2,
+      "reason": "list",
+      "facts": {
+        "kind": "date",
+        "unit": null,
+        "named": true,
+        "threshold": null,
+        "below": true,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": true,
+          "checks": 7
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "due-3-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 2,
+      "facts": {
+        "kind": "date",
+        "unit": null,
+        "named": true,
+        "threshold": null,
+        "below": true,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 7
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "list"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "due-4-a",
+      "selected": 0,
+      "success": false,
+      "hit": true,
+      "n": 2,
+      "reason": "list",
+      "facts": {
+        "kind": "date",
+        "unit": null,
+        "named": true,
+        "threshold": null,
+        "below": true,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": true,
+          "checks": 7
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "due-4-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 2,
+      "facts": {
+        "kind": "date",
+        "unit": null,
+        "named": true,
+        "threshold": null,
+        "below": true,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "inclusive",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 7
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "list"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "rank-2-a",
+      "selected": 0,
+      "success": false,
+      "hit": false,
+      "n": 4,
+      "reason": "expected one list",
+      "facts": {
+        "kind": "number",
+        "unit": "거리",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "expected one list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "expected one list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "expected one list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "expected one list"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": false,
+      "both": true
+    },
+    {
+      "id": "rank-2-b",
+      "selected": 0,
+      "success": false,
+      "hit": false,
+      "n": 4,
+      "reason": "expected one list",
+      "facts": {
+        "kind": "number",
+        "unit": "거리",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "expected one list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "expected one list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "expected one list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "expected one list"
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": false,
+      "both": true
+    },
+    {
+      "id": "rank-3-a",
+      "selected": 0,
+      "success": false,
+      "hit": false,
+      "n": 4,
+      "reason": "expected one list",
+      "facts": {
+        "kind": "number",
+        "unit": "무게",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "expected one list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "expected one list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "expected one list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "expected one list"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": false,
+      "both": true
+    },
+    {
+      "id": "rank-3-b",
+      "selected": 0,
+      "success": false,
+      "hit": false,
+      "n": 4,
+      "reason": "expected one list",
+      "facts": {
+        "kind": "number",
+        "unit": "무게",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": false,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": false,
+          "reason": "expected one list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "expected one list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "global",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.6,
+          "pass": false,
+          "reason": "expected one list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "expected one list"
+        }
+      ],
+      "goldSpans": false,
+      "goldLinks": false,
+      "both": true
+    },
+    {
+      "id": "rank-4-a",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "수량",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": true,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 7
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "top"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "top"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "list"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    },
+    {
+      "id": "rank-4-b",
+      "selected": 0,
+      "success": true,
+      "hit": true,
+      "n": 4,
+      "facts": {
+        "kind": "number",
+        "unit": "수량",
+        "named": true,
+        "threshold": null,
+        "below": false,
+        "ranking": true,
+        "outer": null
+      },
+      "candidates": [
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "bottom"
+          },
+          "score": 0,
+          "pass": true,
+          "checks": 7
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "replace",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "sum",
+            "extreme": "bottom"
+          },
+          "score": -1.5,
+          "pass": false,
+          "reason": "list"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "mean",
+            "extreme": "bottom"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "table"
+        },
+        {
+          "edges": {
+            "measure": "gross",
+            "identity": "event",
+            "partition": "key",
+            "comparison": "strict",
+            "attach": "row",
+            "effect": "test",
+            "reducer": "high",
+            "extreme": "bottom"
+          },
+          "score": -1.75,
+          "pass": false,
+          "reason": "table"
+        }
+      ],
+      "goldSpans": true,
+      "goldLinks": true,
+      "both": true
+    }
+  ],
+  "outside": [
+    {
+      "index": 0,
+      "emitted": false
+    },
+    {
+      "index": 1,
+      "emitted": false
+    },
+    {
+      "index": 2,
+      "emitted": false
+    },
+    {
+      "index": 3,
+      "emitted": false
+    },
+    {
+      "index": 4,
+      "emitted": false
+    },
+    {
+      "index": 5,
+      "emitted": false
+    },
+    {
+      "index": 6,
+      "emitted": false
+    },
+    {
+      "index": 7,
+      "emitted": false
+    },
+    {
+      "index": 8,
+      "emitted": false
+    },
+    {
+      "index": 9,
+      "emitted": false
+    },
+    {
+      "index": 10,
+      "emitted": false
+    },
+    {
+      "index": 11,
+      "emitted": false
+    }
+  ]
+}

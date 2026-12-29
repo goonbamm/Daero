@@ -10,7 +10,7 @@ export function read(name) {
   const raw = readFileSync(new URL('../dev/' + name + '.json', import.meta.url))
   const hash = createHash('sha256').update(raw).digest('hex')
   const protocol = readFileSync(new URL('../PROTOCOL.ko.md', import.meta.url), 'utf8')
-  assert(protocol.includes(hash), 'changed development data: ' + name)
+  assert(protocol.includes('| ' + hash + ' |'), 'changed development data: ' + name)
   return JSON.parse(raw)
 }
 export function questions(pairs) {

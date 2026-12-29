@@ -14,9 +14,11 @@
 | public/program.js | 8beb03500edda73421d0c1dff8781879e47595a0a14e53dea134ee8f41986434 |
 | ../scale/decision/check.mjs | 465303c4fea7363613bfde4a03e0e561116213391e5bb3637bb961eeaaaece31 |
 | ../scale/decision/probes.mjs | 81dbdccf323893571f5b7cce1f228ec2d5063e03c5baceafd7dcea81b42a96e9 |
-| 독립 작성 개발용 first.json 8쌍 | cf78f5db4b29bb76014588488b602de19906884e8fb25a74316d37bdedc910fe8 |
+| 독립 작성 개발용 first.json 8쌍 | f78f5db4b29bb76014588488b602de19906884e8fb25a74316d37bdedc910fe8 |
 | 개발용 more.json 24쌍 | ad2f85218297e4691077cc7e80867912d7e962e0ee8ca0cef04e6e957d7e5bdd |
 | 개발용 out.json 지원 밖 12건 | 7cac16d1df789e66df57ba55084d7edbbcb4d6d0270f6c9f1c4133fbf5a5f098 |
+
+2026-12-29 01시 10분 UTC 정정. 최초 커밋에서 first.json 해시 앞에 문자 c가 하나 더 붙어 65자리였다. 원본의 마지막 64자리와 파일의 재계산 결과가 일치한다. 64자리 전체가 표의 한 칸을 이루는지 확인하도록 검사를 강화했다. 파일, 문항, 판정 기준은 그대로다.
 
 위 해시는 개발 문장을 열기 전에 계산했다. 기존 공개 시험과 그 재서술은 회귀용이다. 개발 대조 자료는 에이전트가 별도로 작성했다. 개발에 써도 되는 자료이며 처음 보는 요청으로 세지 않는다. 추론 함수는 문장 한 개만 받는다. 앱 ID, 예시 문장, 문항별 예외, 시험의 고유명사, 정답 수치·채점 로그를 넣지 않는다.
 
