@@ -324,8 +324,9 @@ export function scan(text, contract = false) {
   return { facts, choices, normalized: s }
 }
 
-export function readContract(text) {
-  if (typeof text !== 'string') return null
+export function blocked(text) {
+  if (typeof text !== 'string') return false
+  if(unsupported(text)==='external')return true
   // Current capabilities end at the local interpreter. An operation that
   // needs another account, an outbound delivery or a remote change is vital.
   const s = text.replace(/\s+/g, '')
@@ -334,6 +335,7 @@ export function readContract(text) {
       s
     )
   )
-    return null
-  return scan(text, true)
+    return true
+  return false
 }
+export function readContract(text){return blocked(text)?null:scan(text,true)}

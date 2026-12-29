@@ -1,0 +1,19 @@
+/* Mobile: keep the prompt editable and the example picker reachable below
+   a result. The shared widget stylesheet and renderer are unchanged. */
+@media(max-width:900px) {
+  body:not(.big) #editor.ready:not([hidden]){
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+  }
+  #editor.ready .intro{display:contents}
+  #editor.ready .compose{padding:12px 4% 10px;border-bottom:1px solid var(--line)}
+  #editor.ready h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+  #editor.ready .samples{order:4;margin:0;padding:0 4% 24px}
+  #editor.ready .stage{padding-block:12px 20px;min-width:0}
+  #editor.ready .tools{margin-bottom:10px}
+  #editor.ready #text{max-height:72px;overflow-y:auto}
+  #editor.ready #interpretation:not([hidden]){gap:3px 12px;font-size:13px;padding:8px 11px;margin-bottom:10px}
+  #editor.ready #interpretation strong{display:none}
+  #editor.ready #early{padding-inline:4%}
+}
