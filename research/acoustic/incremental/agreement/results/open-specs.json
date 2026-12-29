@@ -1,0 +1,1353 @@
+{
+  "counts": {
+    "asrPublic": {
+      "offered": 8,
+      "empty": 28,
+      "anyPreview": 6
+    },
+    "asrResearch": {
+      "offered": 9,
+      "empty": 27,
+      "anyPreview": 6
+    },
+    "typedPublic": {
+      "offered": 14,
+      "empty": 22,
+      "anyPreview": 0
+    },
+    "typedResearch": {
+      "offered": 15,
+      "empty": 21,
+      "anyPreview": 0
+    },
+    "agreement": {
+      "offered": 0,
+      "anyPreview": 0,
+      "anyCue": 3
+    }
+  },
+  "records": [
+    {
+      "id": "freea000",
+      "text": "냉장고에 있는 걸로 오늘 저녁 뭐 해 먹을지 골라 줘",
+      "reason": "보유 재료에 맞는 식단 추천",
+      "transcript": "냉장고에 있는 걸로. 오늘 저녁 뭐 해 먹을지 골라죠",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 냉장고에 있는 걸로 오늘 저녁 뭐 해 먹을지 골라 줘\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && !includes(names,trim(이름)) => entries = append(entries,trim(이름)); 이름 = \"\"\nstate selected = \"\"\nbutton 추첨 if len(entries)>0 => selected = pick(names)\nshow 선정 = includes(names,selected) ? selected : \"—\"\nshow 항목 수 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 냉장고에 있는 걸로 오늘 저녁 뭐 해 먹을지 골라 줘\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && !includes(names,trim(이름)) => entries = append(entries,trim(이름)); 이름 = \"\"\nstate selected = \"\"\nbutton 추첨 if len(entries)>0 => selected = pick(names)\nshow 선정 = includes(names,selected) ? selected : \"—\"\nshow 항목 수 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freea001",
+      "text": "우리 동네에 밤늦게까지 하는 약국 좀 찾고 싶어",
+      "reason": "지역과 영업시간으로 약국 검색",
+      "transcript": "우리 동네에 밤늦게까지 하는 약국 좀 찾고 싶어.",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freea002",
+      "text": "뜨개질하다가 자꾸 까먹는데 몇 단 떴는지 세 주면 좋겠다",
+      "reason": "뜨개질 단수 카운터",
+      "transcript": "뜨개질하다가 자꾸 까먹는데 몇단 떴는지 세주면 좋겠다",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freea003",
+      "text": "이번 달에 커피값으로 얼마나 썼지?",
+      "reason": "커피 지출 합계에 이번 달과 지출 분류 조건이 필요",
+      "transcript": "이번 달에 커피값으로 얼마 쓰지?",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 이번 달에 커피값으로 얼마 쓰지\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 이번 달에 커피값으로 얼마 쓰지\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 이번 달에 커피값으로 얼마나 썼지\nnum 수량 = 1\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nbutton 기록 if len(entries)<256 && 수량>0 => entries = append(entries,수량)\nshow 합계 = total\nchart 변화 = samples\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 수량 합계\nnum 수량 = 0\nstate _v1 = slice([\"append\",\"num 수량\"],0,0)\nstate _e1 = (len(slice([\"append\",\"num 수량\"],0,0))-1)\nbutton 추가 => _v1 = ((_e1<0)?append(_v1,[수량]):set(_v1,_e1,[수량])); _e1 = -1\nlet _v2 = sum(map(_v1,it[0]))\nshow 합계 = _v2\nlist 수정 = _v1 => _e1 = i; 수량 = it[0]\nlist 삭제 = _v1 => _v1 = remove(_v1,i); _e1 = ((_e1==i)?-1:((_e1>i)?(_e1-1):_e1))"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freea004",
+      "text": "강아지랑 걷기 좋은 그늘진 길을 알려 주세요",
+      "reason": "그늘과 반려견을 고려한 산책 경로",
+      "transcript": "강아지랑 걷기 좋은 그늘 기를 알려주세요.",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freea005",
+      "text": "영화 보다가 떠오른 생각을 목소리로 남겨 둘래",
+      "reason": "음성 메모 저장",
+      "transcript": "그런 생각을 목소리",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 영화 보다가 떠오른 생각을 목소리로 남겨 둘래\nsection 떠올린 내용을 적으세요. 기록은 현재 탭에만 남아요.\ndate 기록일 = \"\"\nparagraph 기록 = \"\"\nlet _ready = trim(기록)!=\"\"\nstate _rows = repeat(\"[[[\\\"기록일\\\",\\\"date\\\",1],[\\\"기록\\\",\\\"paragraph\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[기록일,trim(기록)]); 기록 = \"\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 영화 보다가 떠오른 생각을 목소리로 남겨 둘래\nsection 떠올린 내용을 적으세요. 기록은 현재 탭에만 남아요.\ndate 기록일 = \"\"\nparagraph 기록 = \"\"\nlet _ready = trim(기록)!=\"\"\nstate _rows = repeat(\"[[[\\\"기록일\\\",\\\"date\\\",1],[\\\"기록\\\",\\\"paragraph\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[기록일,trim(기록)]); 기록 = \"\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freea006",
+      "text": "지금 널면 해 지기 전에 빨래가 마를까?",
+      "reason": "일몰과 날씨를 이용한 건조 예측",
+      "transcript": "지금 널면 해지기 전에 빨래가 마를까",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freea007",
+      "text": "합주할 때 다 같이 볼 수 있는 메트로놈이 필요해요",
+      "reason": "여러 사람이 공유하는 박자 재생",
+      "transcript": "합주할 때 다 같이 볼 수 있는 드로 필요하",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freea008",
+      "text": "다 읽은 책은 표지만 모아서 책장처럼 보고 싶어",
+      "reason": "독서 상태별 표지 이미지 모음",
+      "transcript": "다 읽은 책은 표지만 모아서 책장처럼 보고 싶어.",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freea009",
+      "text": "아침마다 지하철에서 두 정거장 전에 깨워 줘",
+      "reason": "노선 위치에 따른 기상 알림",
+      "transcript": "아침마다 지하철에서 두 정거장 전에 깨워줘.",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freea010",
+      "text": "우리 집 화분들 물 준 날 좀 적어 두자",
+      "reason": "화분별 급수 날짜 저장",
+      "transcript": "우리 집 아분들 지날 좀 적어두자",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 우리 집 화분들 물 준 날 좀 적어 두자\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 우리 집 화분들 물 준 날 좀 적어 두자\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freea011",
+      "text": "친구들이랑 약속 잡게 다들 비는 날을 한눈에 볼 수 있을까?",
+      "reason": "여러 사람의 빈 일정 교집합",
+      "transcript": "친구들이랑 약속 잡게 다들 비는 거를 한눈에 볼 수 있을까?",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ]
+        ],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 친구들이랑 약속 잡게 다들 비는 거를 한눈에 볼 수 있을까\nsection 같은 시각의 중복 예약을 막아요. 진행 시간은 계산하지 않아요.\ntext 일정 = \"\"\ndate 날짜 = \"\"\ntime 시작_시각 = \"\"\nlet _ready = trim(일정)!=\"\"&&날짜!=\"\"&&시작_시각!=\"\"\nstate _rows = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시작_시각\\\",\\\"time\\\",0]],[],[],[\\\"날짜\\\",\\\"시작_시각\\\"],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시작_시각\\\",\\\"time\\\",0]],[],[],[\\\"날짜\\\",\\\"시작_시각\\\"],[],null,null,true]\",0)\nlet _exists = _ready&&find(_rows,it[1]==날짜&&it[2]==시작_시각)>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(일정),날짜,시작_시각]); _closed = append(_closed,false)\nalert _exists => \"이미 기록된 날짜 · 시작 시각 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][2]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _keys1 = map(_sorted0,[dayNumber(_rows[it][1]),i])\nlet _sorted1 = map(orderBy(_keys1,0,false),_sorted0[it[1]])\nlet _queue = _sorted1\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+          }
+        ]
+      },
+      "asrResearch": {
+        "interim": [
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ]
+        ],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 친구들이랑 약속 잡게 다들 비는 거를 한눈에 볼 수 있을까\nsection 같은 시각의 중복 예약을 막아요. 진행 시간은 계산하지 않아요.\ntext 일정 = \"\"\ndate 날짜 = \"\"\ntime 시작_시각 = \"\"\nlet _ready = trim(일정)!=\"\"&&날짜!=\"\"&&시작_시각!=\"\"\nstate _rows = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시작_시각\\\",\\\"time\\\",0]],[],[],[\\\"날짜\\\",\\\"시작_시각\\\"],[],null,null,true]\",0)\nstate _closed = repeat(\"[[[\\\"일정\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"시작_시각\\\",\\\"time\\\",0]],[],[],[\\\"날짜\\\",\\\"시작_시각\\\"],[],null,null,true]\",0)\nlet _exists = _ready&&find(_rows,it[1]==날짜&&it[2]==시작_시각)>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(일정),날짜,시작_시각]); _closed = append(_closed,false)\nalert _exists => \"이미 기록된 날짜 · 시작 시각 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _active = filter(range(len(_rows)),!_closed[it])\nlet _keys0 = map(_active,[minuteNumber(_rows[it][2]),i])\nlet _sorted0 = map(orderBy(_keys0,0,false),_active[it[1]])\nlet _keys1 = map(_sorted0,[dayNumber(_rows[it][1]),i])\nlet _sorted1 = map(orderBy(_keys1,0,false),_sorted0[it[1]])\nlet _queue = _sorted1\nlet _past = filter(range(len(_rows)),_closed[it])\nsection 날짜 빠른 순\nlist 누르면 완료 = map(_queue,_rows[it]) => _closed = set(_closed,_queue[i],true)\nlist 완료 · 누르면 복원 = map(_past,concat([\"✓\"],_rows[it])) => _closed = set(_closed,_past[i],false)"
+          }
+        ]
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 친구들이랑 약속 잡게 다들 비는 날을 한눈에 볼 수 있을까\nsection 가능한 일정을 하나씩 기록하세요. 기록이 없는 사람은 비교에 포함되지 않아요.\ntext 참여자 = \"\"\ndate 가능한_날짜 = \"\"\nlet _ready = trim(참여자)!=\"\"&&가능한_날짜!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"가능한_날짜\\\",\\\"date\\\",0]],[],[],[\\\"참여자\\\",\\\"가능한_날짜\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(참여자)&&it[1]==가능한_날짜)>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(참여자),가능한_날짜])\nalert _exists => \"이미 기록된 참여자 · 가능한 날짜 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[1],it[0]]),1)\nlet _summary = map(_groups,[it[0][0],len(unique(map(it,it[1])))])\nlet _population = len(unique(map(_rows,it[0])))\nshow 등록된 참여자 수 = _population\nlet _coverage = map(_summary,concat(it,[_population<2?\"비교 대기\":it[1]==_population?\"모두 해당\":\"일부\"]))\nlet _sorted0 = orderBy(_coverage,1,true)\ntable 비교 순위 · 서로 다른 참여자 내림차순 = [\"가능한 날짜\",\"서로 다른 참여자\",\"공통 여부\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 친구들이랑 약속 잡게 다들 비는 날을 한눈에 볼 수 있을까\nsection 가능한 일정을 하나씩 기록하세요. 기록이 없는 사람은 비교에 포함되지 않아요.\ntext 참여자 = \"\"\ndate 가능한_날짜 = \"\"\nlet _ready = trim(참여자)!=\"\"&&가능한_날짜!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"가능한_날짜\\\",\\\"date\\\",0]],[],[],[\\\"참여자\\\",\\\"가능한_날짜\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(참여자)&&it[1]==가능한_날짜)>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(참여자),가능한_날짜])\nalert _exists => \"이미 기록된 참여자 · 가능한 날짜 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[1],it[0]]),1)\nlet _summary = map(_groups,[it[0][0],len(unique(map(it,it[1])))])\nlet _population = len(unique(map(_rows,it[0])))\nshow 등록된 참여자 수 = _population\nlet _coverage = map(_summary,concat(it,[_population<2?\"비교 대기\":it[1]==_population?\"모두 해당\":\"일부\"]))\nlet _sorted0 = orderBy(_coverage,1,true)\ntable 비교 순위 · 서로 다른 참여자 내림차순 = [\"가능한 날짜\",\"서로 다른 참여자\",\"공통 여부\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freeb012",
+      "text": "침대에 누워서 천장에 별이 하나씩 뜨는 걸 보고 싶어.",
+      "reason": "별이 생기는 시각 효과",
+      "transcript": "침대에 누워서 천장에 하나씩 느는 걸 보고 싶어.",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freeb013",
+      "text": "둘이서 장 본 거 각자 얼마씩 내야 돼?",
+      "reason": "구매 비용을 개인별로 정산",
+      "transcript": "둘이서 장 본 거, 각자 얼마씩 내야 돼?",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [
+          [
+            "program"
+          ],
+          [
+            "program"
+          ]
+        ],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 둘이서 장 본 거 각자 얼마씩 내야 돼\nnum 총액_원 = 24000\nnum 인원 = 3\nlet _ready = (총액_원>=0&&인원>0)\nshow 한명당_금액 = _ready?(총액_원/인원):\"—\""
+          }
+        ]
+      },
+      "asrResearch": {
+        "interim": [
+          [
+            "program"
+          ],
+          [
+            "program"
+          ]
+        ],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 둘이서 장 본 거 각자 얼마씩 내야 돼\nnum 총액_원 = 24000\nnum 인원 = 3\nlet _ready = (총액_원>=0&&인원>0)\nshow 한명당_금액 = _ready?(총액_원/인원):\"—\""
+          }
+        ]
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 둘이서 장 본 거 각자 얼마씩 내야 돼\nnum 총액_원 = 24000\nnum 인원 = 3\nlet _ready = (총액_원>=0&&인원>0)\nshow 한명당_금액 = _ready?(총액_원/인원):\"—\""
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 둘이서 장 본 거 각자 얼마씩 내야 돼\nnum 총액_원 = 24000\nnum 인원 = 3\nlet _ready = (총액_원>=0&&인원>0)\nshow 한명당_금액 = _ready?(총액_원/인원):\"—\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "freeb014",
+      "text": "우리 집 화분들 언제 물 줬는지 맨날 까먹어.",
+      "reason": "화분별 마지막 급수일 관리",
+      "transcript": "우리 집 아분들. 언제 물 줬는지 맨날 까먹어",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 우리 집 화분들 언제 물 줬는지 맨날 까먹어\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 우리 집 화분들 언제 물 줬는지 맨날 까먹어\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freeb015",
+      "text": "냉장고에 남은 걸로 오늘 뭐 해 먹지?",
+      "reason": "남은 음식 재료에 따른 식사 추천",
+      "transcript": "냉장고에 남은 걸로. 오늘 뭐 해 먹지",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freeb016",
+      "text": "뜨개질하다가 몇 단까지 떴는지 표시해 둘래.",
+      "reason": "현재 단수 기억과 갱신",
+      "transcript": "뜨개질하다가 몇 단까지 떴는지 표시에 둘레",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freeb017",
+      "text": "지하철에서 소리 없이 박자 맞추는 연습을 하고 싶어.",
+      "reason": "무음 박자 연습",
+      "transcript": "소리 없이",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freeb018",
+      "text": "이사 갈 집에 지금 쓰는 책상이 들어갈까?",
+      "reason": "가구와 공간의 치수 비교",
+      "transcript": "이사 갈 집에 지 지금 책상이 들어갈까",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freeb019",
+      "text": "산책하다 들은 새소리를 모아 보고 싶다.",
+      "reason": "새소리 녹음과 모음",
+      "transcript": "산책하다 들언세 소리를 모아 보고",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 산책하다 들언세 소리를 모아 보고\nnum 목표_원 = 100000\nnum 금액_원 = 1000\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표_원-total,8)\nbutton 저축 if len(entries)<256 && 금액_원>0 && 목표_원>0 => entries = append(entries,금액_원)\nshow 누적 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 달성률 = 목표_원>0 ? clamp(total/목표_원,0,1) : 0\nalert gap<=0 && 목표_원>0 => \"목표에 도달했어요\"\nalert 목표_원<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 산책하다 들언세 소리를 모아 보고\nnum 목표_원 = 100000\nnum 금액_원 = 1000\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표_원-total,8)\nbutton 저축 if len(entries)<256 && 금액_원>0 && 목표_원>0 => entries = append(entries,금액_원)\nshow 누적 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 달성률 = 목표_원>0 ? clamp(total/목표_원,0,1) : 0\nalert gap<=0 && 목표_원>0 => \"목표에 도달했어요\"\nalert 목표_원<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freeb020",
+      "text": "아이스커피 한 잔 값씩 아끼면 여행비가 얼마나 모일까?",
+      "reason": "커피 한 잔 값과 절약 횟수로 향후 금액 추정",
+      "transcript": "아이스 커피 한 잔씩 깎이면 여행비가 얼마나 모일까",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 금액 합계\nnum 금액 = 0\nstate _v1 = slice([\"append\",\"num 금액\"],0,0)\nstate _e1 = (len(slice([\"append\",\"num 금액\"],0,0))-1)\nbutton 추가 => _v1 = ((_e1<0)?append(_v1,[금액]):set(_v1,_e1,[금액])); _e1 = -1\nlet _v2 = sum(map(_v1,it[0]))\nshow 합계 = _v2\nlist 수정 = _v1 => _e1 = i; 금액 = it[0]\nlist 삭제 = _v1 => _v1 = remove(_v1,i); _e1 = ((_e1==i)?-1:((_e1>i)?(_e1-1):_e1))"
+          }
+        ]
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 금액 합계\nnum 금액 = 0\nstate _v1 = slice([\"append\",\"num 금액\"],0,0)\nstate _e1 = (len(slice([\"append\",\"num 금액\"],0,0))-1)\nbutton 추가 => _v1 = ((_e1<0)?append(_v1,[금액]):set(_v1,_e1,[금액])); _e1 = -1\nlet _v2 = sum(map(_v1,it[0]))\nshow 합계 = _v2\nlist 수정 = _v1 => _e1 = i; 금액 = it[0]\nlist 삭제 = _v1 => _v1 = remove(_v1,i); _e1 = ((_e1==i)?-1:((_e1>i)?(_e1-1):_e1))"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freeb021",
+      "text": "퇴근하고 나면 일 얘기는 딱 오 분만 털어놓고 끝내자.",
+      "reason": "말할 수 있는 시간 제한",
+      "transcript": "퇴근하고 나면 털어놓고 끝내자",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freeb022",
+      "text": "내가 그린 낙서로 짝 맞추기 놀이 하자.",
+      "reason": "사용자 그림으로 짝 찾기",
+      "transcript": "내가 그린 낚시로 맞추기 노리하자",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [
+          [
+            "program"
+          ]
+        ],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 그린 낚시로 맞추기 노리하자\nsection 가능한 일정을 하나씩 기록하세요. 기록이 없는 사람은 비교에 포함되지 않아요.\ntext 참여자 = \"\"\ndate 가능한_날짜 = \"\"\nlet _ready = trim(참여자)!=\"\"&&가능한_날짜!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"가능한_날짜\\\",\\\"date\\\",0]],[],[],[\\\"참여자\\\",\\\"가능한_날짜\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(참여자)&&it[1]==가능한_날짜)>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(참여자),가능한_날짜])\nalert _exists => \"이미 기록된 참여자 · 가능한 날짜 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[1],it[0]]),1)\nlet _summary = map(_groups,[it[0][0],len(unique(map(it,it[1])))])\nlet _population = len(unique(map(_rows,it[0])))\nshow 등록된 참여자 수 = _population\nlet _coverage = map(_summary,concat(it,[_population<2?\"비교 대기\":it[1]==_population?\"모두 해당\":\"일부\"]))\nlet _sorted0 = orderBy(_coverage,1,true)\ntable 비교 순위 · 서로 다른 참여자 내림차순 = [\"가능한 날짜\",\"서로 다른 참여자\",\"공통 여부\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      },
+      "asrResearch": {
+        "interim": [
+          [
+            "program"
+          ]
+        ],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 그린 낚시로 맞추기 노리하자\nsection 가능한 일정을 하나씩 기록하세요. 기록이 없는 사람은 비교에 포함되지 않아요.\ntext 참여자 = \"\"\ndate 가능한_날짜 = \"\"\nlet _ready = trim(참여자)!=\"\"&&가능한_날짜!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"가능한_날짜\\\",\\\"date\\\",0]],[],[],[\\\"참여자\\\",\\\"가능한_날짜\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(참여자)&&it[1]==가능한_날짜)>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(참여자),가능한_날짜])\nalert _exists => \"이미 기록된 참여자 · 가능한 날짜 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[1],it[0]]),1)\nlet _summary = map(_groups,[it[0][0],len(unique(map(it,it[1])))])\nlet _population = len(unique(map(_rows,it[0])))\nshow 등록된 참여자 수 = _population\nlet _coverage = map(_summary,concat(it,[_population<2?\"비교 대기\":it[1]==_population?\"모두 해당\":\"일부\"]))\nlet _sorted0 = orderBy(_coverage,1,true)\ntable 비교 순위 · 서로 다른 참여자 내림차순 = [\"가능한 날짜\",\"서로 다른 참여자\",\"공통 여부\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 그린 낙서로 짝 맞추기 놀이 하자\nsection 가능한 일정을 하나씩 기록하세요. 기록이 없는 사람은 비교에 포함되지 않아요.\ntext 참여자 = \"\"\ndate 가능한_날짜 = \"\"\nlet _ready = trim(참여자)!=\"\"&&가능한_날짜!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"가능한_날짜\\\",\\\"date\\\",0]],[],[],[\\\"참여자\\\",\\\"가능한_날짜\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(참여자)&&it[1]==가능한_날짜)>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(참여자),가능한_날짜])\nalert _exists => \"이미 기록된 참여자 · 가능한 날짜 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[1],it[0]]),1)\nlet _summary = map(_groups,[it[0][0],len(unique(map(it,it[1])))])\nlet _population = len(unique(map(_rows,it[0])))\nshow 등록된 참여자 수 = _population\nlet _coverage = map(_summary,concat(it,[_population<2?\"비교 대기\":it[1]==_population?\"모두 해당\":\"일부\"]))\nlet _sorted0 = orderBy(_coverage,1,true)\ntable 비교 순위 · 서로 다른 참여자 내림차순 = [\"가능한 날짜\",\"서로 다른 참여자\",\"공통 여부\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 그린 낙서로 짝 맞추기 놀이 하자\nsection 가능한 일정을 하나씩 기록하세요. 기록이 없는 사람은 비교에 포함되지 않아요.\ntext 참여자 = \"\"\ndate 가능한_날짜 = \"\"\nlet _ready = trim(참여자)!=\"\"&&가능한_날짜!=\"\"\nstate _rows = repeat(\"[[[\\\"참여자\\\",\\\"text\\\",0],[\\\"가능한_날짜\\\",\\\"date\\\",0]],[],[],[\\\"참여자\\\",\\\"가능한_날짜\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(참여자)&&it[1]==가능한_날짜)>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(참여자),가능한_날짜])\nalert _exists => \"이미 기록된 참여자 · 가능한 날짜 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _groups = groupBy(map(_rows,[it[1],it[0]]),1)\nlet _summary = map(_groups,[it[0][0],len(unique(map(it,it[1])))])\nlet _population = len(unique(map(_rows,it[0])))\nshow 등록된 참여자 수 = _population\nlet _coverage = map(_summary,concat(it,[_population<2?\"비교 대기\":it[1]==_population?\"모두 해당\":\"일부\"]))\nlet _sorted0 = orderBy(_coverage,1,true)\ntable 비교 순위 · 서로 다른 참여자 내림차순 = [\"가능한 날짜\",\"서로 다른 참여자\",\"공통 여부\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freeb023",
+      "text": "세탁기 다 돌 때쯤 이불 가지러 가라고 알려 줘.",
+      "reason": "세탁 종료 시각에 맞춘 알림",
+      "transcript": "세탁기 다 돌 때쯤 입을 가라고 알려주고",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 조회 · 세탁기\nstate _rows = []\nstate _edit = -1\nsection 기록할 값\ntext 입력_세탁기 = \"\"\ntext 입력_돌_때쯤_이불 = \"가지러 가\"\nlet _filled = len(trim(입력_세탁기))>0&&len(trim(입력_세탁기))<=80&&len(trim(입력_돌_때쯤_이불))>0&&len(trim(입력_돌_때쯤_이불))<=80\nlet _new = [trim(입력_세탁기),trim(입력_돌_때쯤_이불)]\nbutton 기록 if _filled&&_edit<0&&len(_rows)<100 => _rows=append(_rows,_new)\nbutton 수정 저장 if _filled&&_edit>=0 => _rows=set(_rows,_edit,_new); _edit=-1\nbutton 수정 취소 if _edit>=0 => _edit=-1\nbutton 선택한 기록 삭제 if _edit>=0 => _rows=remove(_rows,_edit); _edit=-1\nalert len(_rows)>=100 => \"최대 100건입니다.\"\nsection 검색 조건\ntext 일치_돌_때쯤_이불 = \"가지러 가\"\nlet _test0 = lower(trim(일치_돌_때쯤_이불))\nlet _found = filter(_rows,lower(it[1])==_test0)\ntable 조건에 맞는 값 = [\"세탁기\"], map(_found,[it[0]])\nsection 원본을 눌러 수정\nlist 전체 기록 = map(_rows,join(it,\" · \")) => _edit=i; 입력_세탁기=_rows[i][0]; 입력_돌_때쯤_이불=_rows[i][1]"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 조회 · 세탁기\nstate _rows = []\nstate _edit = -1\nsection 기록할 값\ntext 입력_세탁기 = \"\"\ntext 입력_돌_때쯤_이불 = \"가지러 가\"\nlet _filled = len(trim(입력_세탁기))>0&&len(trim(입력_세탁기))<=80&&len(trim(입력_돌_때쯤_이불))>0&&len(trim(입력_돌_때쯤_이불))<=80\nlet _new = [trim(입력_세탁기),trim(입력_돌_때쯤_이불)]\nbutton 기록 if _filled&&_edit<0&&len(_rows)<100 => _rows=append(_rows,_new)\nbutton 수정 저장 if _filled&&_edit>=0 => _rows=set(_rows,_edit,_new); _edit=-1\nbutton 수정 취소 if _edit>=0 => _edit=-1\nbutton 선택한 기록 삭제 if _edit>=0 => _rows=remove(_rows,_edit); _edit=-1\nalert len(_rows)>=100 => \"최대 100건입니다.\"\nsection 검색 조건\ntext 일치_돌_때쯤_이불 = \"가지러 가\"\nlet _test0 = lower(trim(일치_돌_때쯤_이불))\nlet _found = filter(_rows,lower(it[1])==_test0)\ntable 조건에 맞는 값 = [\"세탁기\"], map(_found,[it[0]])\nsection 원본을 눌러 수정\nlist 전체 기록 = map(_rows,join(it,\" · \")) => _edit=i; 입력_세탁기=_rows[i][0]; 입력_돌_때쯤_이불=_rows[i][1]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freec024",
+      "text": "버스에서 졸아도 내릴 곳 두 정거장 전에 깨워 주면 좋겠어",
+      "reason": "이동 중 남은 정거장 수에 따른 알림",
+      "transcript": "버스에서 내릴 곳 정거장 전에 깨워주면 좋겠어.",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freec025",
+      "text": "냉동실에 뭐부터 넣어 뒀는지 오래된 순서로 보고 싶어",
+      "reason": "냉동실 입고 순서 정렬",
+      "transcript": "냉동실에 뭐부터 넣어둬 놨는지 뭐래된 순서를 보고 싶어.",
+      "agreement": {
+        "partial": true,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [
+          [
+            "program"
+          ],
+          [
+            "program"
+          ]
+        ],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 냉동실에 뭐부터 넣어둬 놨는지 뭐래된 순서를 보고 싶어\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" => entries = append(entries,trim(이름)); 이름 = \"\"\nbutton 섞기 if len(entries)>1 => entries = shuffle(entries)\nshow 항목 수 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "asrResearch": {
+        "interim": [
+          [
+            "program"
+          ],
+          [
+            "program"
+          ]
+        ],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 냉동실에 뭐부터 넣어둬 놨는지 뭐래된 순서를 보고 싶어\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" => entries = append(entries,trim(이름)); 이름 = \"\"\nbutton 섞기 if len(entries)>1 => entries = shuffle(entries)\nshow 항목 수 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 냉동실에 뭐부터 넣어 뒀는지 오래된 순서로 보고 싶어\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" => entries = append(entries,trim(이름)); 이름 = \"\"\nbutton 섞기 if len(entries)>1 => entries = shuffle(entries)\nshow 항목 수 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 냉동실에 뭐부터 넣어 뒀는지 오래된 순서로 보고 싶어\ntext 이름 = \"\"\nstate entries = []\nlet names = entries\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" => entries = append(entries,trim(이름)); 이름 = \"\"\nbutton 섞기 if len(entries)>1 => entries = shuffle(entries)\nshow 항목 수 = len(entries)\nlist 목록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freec026",
+      "text": "우리 집 화분마다 물 준 날 좀 따로 기억해 줘",
+      "reason": "화분별로 물 준 날짜 기록",
+      "transcript": "우리 집 화분마다 짐 따로 기억해",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 우리 집 화분마다 물 준 날 좀 따로 기억해 줘\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 우리 집 화분마다 물 준 날 좀 따로 기억해 줘\nsection 현재 탭에서만 확인해요. 같은 날 여러 번이면 회차를 적으세요.\ntext 대상 = \"\"\ndate 날짜 = \"\"\ntext 담당자 = \"\"\ntext 회차 = \"\"\nlet _ready = trim(대상)!=\"\"&&날짜!=\"\"&&trim(담당자)!=\"\"\nstate _rows = repeat(\"[[[\\\"대상\\\",\\\"text\\\",0],[\\\"날짜\\\",\\\"date\\\",0],[\\\"담당자\\\",\\\"text\\\",0],[\\\"회차\\\",\\\"text\\\",1]],[],[],[\\\"대상\\\",\\\"날짜\\\",\\\"회차\\\"],[],null,null,false]\",0)\nlet _exists = _ready&&find(_rows,it[0]==trim(대상)&&it[1]==날짜&&it[3]==trim(회차))>=0\nbutton 추가 if _ready&&len(_rows)<256&&!_exists => _rows = append(_rows,[trim(대상),날짜,trim(담당자),trim(회차)])\nalert _exists => \"이미 기록된 대상 · 날짜 · 회차 조합이에요. 중복 추가할 수 없어요.\"\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freec027",
+      "text": "오늘 빨래 밖에 널어도 돼?",
+      "reason": "날씨에 따른 야외 건조 판단",
+      "transcript": "너도",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freec028",
+      "text": "뜨개질하다 자꾸 까먹는데 지금 몇 단째인지 세 줄래?",
+      "reason": "뜨개질 진행 단수 카운터",
+      "transcript": "뜨개질하다 자꾸 까먹는데 지금 몇 단 째 인제 해 줄래.",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freec029",
+      "text": "친구들한테 빌려준 책 좀 챙겨 받게 도와줘",
+      "reason": "대여자별 도서 목록과 반납 상태",
+      "transcript": "친구들한테 빌려준 책 좀 챙겨 받게 돈",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ]
+        ],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 친구들한테 빌려준 책 좀 챙겨 받게 돈\ntext 이름 = \"\"\ntext 물건 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && trim(물건)!=\"\" => entries = append(entries,[trim(이름),trim(물건)]); 이름 = \"\"; 물건 = \"\"\nshow 남은 건수 = len(entries)\nlist 누르면 완료 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "asrResearch": {
+        "interim": [
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ],
+          [
+            "program"
+          ]
+        ],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 친구들한테 빌려준 책 좀 챙겨 받게 돈\ntext 이름 = \"\"\ntext 물건 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && trim(물건)!=\"\" => entries = append(entries,[trim(이름),trim(물건)]); 이름 = \"\"; 물건 = \"\"\nshow 남은 건수 = len(entries)\nlist 누르면 완료 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 친구들한테 빌려준 책 좀 챙겨 받게 도와줘\ntext 이름 = \"\"\ntext 물건 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && trim(물건)!=\"\" => entries = append(entries,[trim(이름),trim(물건)]); 이름 = \"\"; 물건 = \"\"\nshow 남은 건수 = len(entries)\nlist 누르면 완료 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 친구들한테 빌려준 책 좀 챙겨 받게 도와줘\ntext 이름 = \"\"\ntext 물건 = \"\"\nstate entries = []\nlet names = map(entries,it[0])\nbutton 추가 if len(entries)<256 && trim(이름)!=\"\" && trim(물건)!=\"\" => entries = append(entries,[trim(이름),trim(물건)]); 이름 = \"\"; 물건 = \"\"\nshow 남은 건수 = len(entries)\nlist 누르면 완료 = entries => entries = remove(entries,i)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freec030",
+      "text": "강아지랑 산책할 때 그늘 많은 길로 안내해 줘",
+      "reason": "그늘을 고려한 산책 경로 안내",
+      "transcript": "강아지랑 산책할 때 많은 길로 안내해줘.",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freec031",
+      "text": "마트에서 묶음으로 파는 거 한 개에 얼마꼴인지 바로 비교하고 싶다",
+      "reason": "가격을 수량으로 나눈 단가 비교",
+      "transcript": "마트에서 묶음으로 파는 거 1개에 얼마 꼴인지 바로 비교하고 싶다.",
+      "agreement": {
+        "partial": true,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [
+          [
+            "program"
+          ]
+        ],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 마트에서 묶음으로 파는 거 1개에 얼마 꼴인지 바로 비교하고 싶다\ntext 항목 = \"\"\nnum 가격_원 = 0\nlet _ready = trim(항목)!=\"\"\nstate _rows = repeat(\"[[[\\\"항목\\\",\\\"text\\\",0],[\\\"가격_원\\\",\\\"num\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(항목),가격_원])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _sorted0 = orderBy(_rows,1,false)\ntable 비교 순위 · 가격 원 오름차순 = [\"항목\",\"가격 원\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      },
+      "asrResearch": {
+        "interim": [
+          [
+            "program"
+          ]
+        ],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 마트에서 묶음으로 파는 거 1개에 얼마 꼴인지 바로 비교하고 싶다\ntext 항목 = \"\"\nnum 가격_원 = 0\nlet _ready = trim(항목)!=\"\"\nstate _rows = repeat(\"[[[\\\"항목\\\",\\\"text\\\",0],[\\\"가격_원\\\",\\\"num\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(항목),가격_원])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _sorted0 = orderBy(_rows,1,false)\ntable 비교 순위 · 가격 원 오름차순 = [\"항목\",\"가격 원\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 마트에서 묶음으로 파는 거 한 개에 얼마꼴인지 바로 비교하고 싶다\ntext 항목 = \"\"\nnum 가격_원 = 0\nlet _ready = trim(항목)!=\"\"\nstate _rows = repeat(\"[[[\\\"항목\\\",\\\"text\\\",0],[\\\"가격_원\\\",\\\"num\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(항목),가격_원])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _sorted0 = orderBy(_rows,1,false)\ntable 비교 순위 · 가격 원 오름차순 = [\"항목\",\"가격 원\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 마트에서 묶음으로 파는 거 한 개에 얼마꼴인지 바로 비교하고 싶다\ntext 항목 = \"\"\nnum 가격_원 = 0\nlet _ready = trim(항목)!=\"\"\nstate _rows = repeat(\"[[[\\\"항목\\\",\\\"text\\\",0],[\\\"가격_원\\\",\\\"num\\\",0]],[],[],[],[],null,null,false]\",0)\nbutton 추가 if _ready&&len(_rows)<256 => _rows = append(_rows,[trim(항목),가격_원])\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _sorted0 = orderBy(_rows,1,false)\ntable 비교 순위 · 가격 원 오름차순 = [\"항목\",\"가격 원\"],_sorted0\nlist 입력 기록 · 누르면 삭제 = _rows => _rows = remove(_rows,i)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freec032",
+      "text": "노래방 가면 부르려고 찜한 곡들 한데 모아 줘",
+      "reason": "노래 제목 즐겨찾기",
+      "transcript": "노래방 가면 부를려고 찜한국들 한대 모아줘",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 노래방 가면 부르려고 찜한 곡들 한데 모아 줘\nnum 목표_원 = 100000\nnum 금액_원 = 1000\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표_원-total,8)\nbutton 저축 if len(entries)<256 && 금액_원>0 && 목표_원>0 => entries = append(entries,금액_원)\nshow 누적 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 달성률 = 목표_원>0 ? clamp(total/목표_원,0,1) : 0\nalert gap<=0 && 목표_원>0 => \"목표에 도달했어요\"\nalert 목표_원<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": [
+          {
+            "type": "program",
+            "source": "app 노래방 가면 부르려고 찜한 곡들 한데 모아 줘\nnum 목표_원 = 100000\nnum 금액_원 = 1000\nstate entries = []\nlet samples = entries\nlet total = round(sum(samples),8)\nlet gap = round(목표_원-total,8)\nbutton 저축 if len(entries)<256 && 금액_원>0 && 목표_원>0 => entries = append(entries,금액_원)\nshow 누적 · 원 = total\nshow 남은 금액 · 원 = max(0,gap)\nmeter 달성률 = 목표_원>0 ? clamp(total/목표_원,0,1) : 0\nalert gap<=0 && 목표_원>0 => \"목표에 도달했어요\"\nalert 목표_원<=0 => \"양수를 입력하세요\"\nlist 기록 · 눌러서 삭제 = entries => entries = remove(entries,i)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freec033",
+      "text": "자취방 보러 다닐 때 찍은 사진을 집별로 묶어 줄 수 있어?",
+      "reason": "집별 사진 분류",
+      "transcript": "자치방 보러 다닐 때 찍은 사진을 집 별 묶어 줬",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freec034",
+      "text": "바둑 둘 때 쓸 초시계 하나만 만들어 줘",
+      "reason": "바둑용 시간 측정",
+      "transcript": "나도 들 때 초식 하나만 만들어줘.",
+      "agreement": {
+        "partial": true,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    },
+    {
+      "id": "freec035",
+      "text": "눈 감고 스트레칭할 때 자세 바꿀 때마다 소리로 알려 줘",
+      "reason": "동작 전환 시점에 소리로 알림",
+      "transcript": "눈 감고 스트레칭할 때 자세 바꿀 때마다 소리가 들려",
+      "agreement": {
+        "partial": false,
+        "draft": false,
+        "final": null
+      },
+      "asrPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "asrResearch": {
+        "interim": [],
+        "specs": []
+      },
+      "typedPublic": {
+        "interim": [],
+        "specs": []
+      },
+      "typedResearch": {
+        "interim": [],
+        "specs": []
+      }
+    }
+  ]
+}

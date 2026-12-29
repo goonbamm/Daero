@@ -1,0 +1,39 @@
+{
+  "machine": "x86_64",
+  "python": "3.12.14",
+  "node": "v24.22.3",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "kaldi-native-fbank": "1.22.3",
+    "supertonic": "1.3.1"
+  },
+  "artifacts": {
+    "extra/weights.npz": "622735770514011b72f2aa5fbf272eff9632f6bc2d8de23183be69e6885eebde",
+    "lexical.npz": "02760de31831efaa7a194f67a05f6b59450461b25cb8e4b76cb0cb51a4f0b899",
+    "weights.npz": "53a32265924b16627553f2ea36c0ca049877a3600981318d6327637c608fd8a1",
+    "config.json": "6f5813b47e243616eaf297ef80688df7d292ec5c7caa645a5fa4f9f40950b853",
+    "holdout.jsonl": "6e39df02cc4657dd30bdae92263fd76c9b568042bff251d0d9fca1c88da59eeb",
+    "decoder-epoch-99-avg-1.int8.onnx": "68ea197936aabd249f38b53a87c775422bca64428ad4427d0e6e8092593e71fb",
+    "encoder-epoch-99-avg-1.int8.onnx": "8d0b1aa24fbedd4e3948564ab7facd151b8ce9b0c48fc987c541de2de3af5697",
+    "joiner-epoch-99-avg-1.int8.onnx": "128b80a66a1f718488af8560f9d15895109b99ff3e573f0a0130e03774ef1ced",
+    "tokens.txt": "016bdf0965029263b7ad01b742366ee542ef0bef38261510e8176ff6f2e9e668",
+    "model/direct.npz": "ccbfcff7d0b3c5732a371dc74e343c5d7a19c61fed5288a2222a43a4822d1c69",
+    "zipstream.py": "c5b429f38e98613038169c842eeabbc9e859761f3b0cdf96527fd549a5b3a6ee",
+    "incremental/agreement/policy.json": "9a40d57258617f42b8b00d228c0b55c837760cdd1acaa0c7d5ab051bea60e70d",
+    "incremental/agreement/consensus.py": "c9787fcee3406c0f45e7e2466d809474e02ae6bfc547ba4bba76a04cbff4c402",
+    "incremental/judge.mjs": "2577a1de15cba5f99af81209c95a48fec836543be526e9250616ec42d78e9656",
+    "incremental/replay.py": "73ab16be83be8dd7ff6443c01b996052fb5748e7f9571506a4af25b1e48c01ef",
+    "incremental/context/data/holdout.jsonl": "52311886f3b647b61aafe7f38513b4dd23b0289f83713c934bef10c427ff9037"
+  },
+  "routes": [
+    "staged",
+    "previous",
+    "direct",
+    "text",
+    "lexical",
+    "joint"
+  ],
+  "order": 15364,
+  "seed": 17021
+}

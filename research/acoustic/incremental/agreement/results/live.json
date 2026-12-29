@@ -1,0 +1,3810 @@
+{
+  "chromium": "156.0.8078.79",
+  "warm": [
+    {
+      "id": "example",
+      "mode": "staged",
+      "pcm": "719037bcd8d8ad30b6ee2b4f0adb66e5471911342a9ed87c7021dc2463db40cc",
+      "duration": 3012.625,
+      "packets": 38,
+      "sendStartMs": 81.3,
+      "stopMs": 3090.8,
+      "stopToDOM": 64.4,
+      "audioEndToDOM": 142.57,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 2825.4,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 6.9,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 889,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1821.9,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 2825.4,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "8be1e6aa931a130c"
+        },
+        {
+          "ms": 3155.2,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "8be1e6aa931a130c"
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "mode": "previous",
+      "pcm": "719037bcd8d8ad30b6ee2b4f0adb66e5471911342a9ed87c7021dc2463db40cc",
+      "duration": 3012.625,
+      "packets": 38,
+      "sendStartMs": 80.9,
+      "stopMs": 3091,
+      "stopToDOM": 84.9,
+      "audioEndToDOM": 163.28,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 2831.3,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 1.2,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 875.8,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1811.1,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 2831.3,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "8be1e6aa931a130c"
+        },
+        {
+          "ms": 3175.9,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "8be1e6aa931a130c"
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "mode": "text",
+      "pcm": "719037bcd8d8ad30b6ee2b4f0adb66e5471911342a9ed87c7021dc2463db40cc",
+      "duration": 3012.625,
+      "packets": 38,
+      "sendStartMs": 81.4,
+      "stopMs": 3109.8,
+      "stopToDOM": 114.8,
+      "audioEndToDOM": 211.97,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": false,
+      "wrong": false,
+      "stable": 3194.3,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 10.7,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 3194.3,
+          "fields": [
+            "이름",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "0d36cec6a021e359"
+        },
+        {
+          "ms": 3224.6,
+          "fields": [
+            "이름",
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "0d36cec6a021e359"
+        }
+      ]
+    }
+  ],
+  "scores": {
+    "staged": {
+      "positive": 12,
+      "pass": 10,
+      "early": 9,
+      "vmPass": 10,
+      "action47": 10,
+      "wrong": 0,
+      "outside": 6,
+      "wrongFinal": 1,
+      "stopToDOM": [
+        72.6,
+        106
+      ],
+      "audioEndToDOM": [
+        210.69,
+        319.35
+      ]
+    },
+    "previous": {
+      "positive": 12,
+      "pass": 10,
+      "early": 8,
+      "vmPass": 10,
+      "action47": 10,
+      "wrong": 1,
+      "outside": 6,
+      "wrongFinal": 1,
+      "stopToDOM": [
+        85.7,
+        116.4
+      ],
+      "audioEndToDOM": [
+        205.9,
+        339.46
+      ]
+    },
+    "text": {
+      "positive": 12,
+      "pass": 7,
+      "early": 5,
+      "vmPass": 7,
+      "action47": 7,
+      "wrong": 9,
+      "outside": 6,
+      "wrongFinal": 3,
+      "stopToDOM": [
+        81.8,
+        98.9
+      ],
+      "audioEndToDOM": [
+        251.11,
+        436.95
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "sealca000",
+      "mode": "staged",
+      "pcm": "0b954db5d273562a4077906cad46f3dd0557bc649be54c07a9272fdf24e93d48",
+      "duration": 4615.875,
+      "packets": 58,
+      "sendStartMs": 81.6,
+      "stopMs": 4777.6,
+      "stopToDOM": 83.1,
+      "audioEndToDOM": 244.82,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4512.5,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 12.3,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4127.3,
+          "fields": [
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4512.5,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "231fd1806f0cec80"
+        },
+        {
+          "ms": 4860.7,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "231fd1806f0cec80"
+        }
+      ]
+    },
+    {
+      "id": "sealca000",
+      "mode": "previous",
+      "pcm": "0b954db5d273562a4077906cad46f3dd0557bc649be54c07a9272fdf24e93d48",
+      "duration": 4615.875,
+      "packets": 58,
+      "sendStartMs": 81.4,
+      "stopMs": 4693.7,
+      "stopToDOM": 108.3,
+      "audioEndToDOM": 186.13,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": false,
+      "wrong": false,
+      "stable": 4802,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 17,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4405.3,
+          "fields": [
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4802,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "231fd1806f0cec80"
+        }
+      ]
+    },
+    {
+      "id": "sealca000",
+      "mode": "text",
+      "pcm": "0b954db5d273562a4077906cad46f3dd0557bc649be54c07a9272fdf24e93d48",
+      "duration": 4615.875,
+      "packets": 58,
+      "sendStartMs": 81.4,
+      "stopMs": 4688.7,
+      "stopToDOM": 90.3,
+      "audioEndToDOM": 163.13,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": true,
+      "stable": 3444.6,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 1.8,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1521.1,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "acfea2c2de08deb2"
+        },
+        {
+          "ms": 3444.6,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "231fd1806f0cec80"
+        },
+        {
+          "ms": 4779,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "231fd1806f0cec80"
+        }
+      ]
+    },
+    {
+      "id": "sealca001",
+      "mode": "previous",
+      "pcm": "952cfd1d20586ee3526bd9a4b3881427276146a965961b188aa10e20dbec4fa2",
+      "duration": 4463.0625,
+      "packets": 56,
+      "sendStartMs": 81.2,
+      "stopMs": 4522.8,
+      "stopToDOM": 80.8,
+      "audioEndToDOM": 140.54,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4102.6,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 1.8,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1820.1,
+          "fields": [
+            "시간"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4102.6,
+          "fields": [
+            "시간"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "525eac7f708b11f1"
+        },
+        {
+          "ms": 4603.6,
+          "fields": [
+            "시간"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "525eac7f708b11f1"
+        }
+      ]
+    },
+    {
+      "id": "sealca001",
+      "mode": "text",
+      "pcm": "952cfd1d20586ee3526bd9a4b3881427276146a965961b188aa10e20dbec4fa2",
+      "duration": 4463.0625,
+      "packets": 56,
+      "sendStartMs": 81.4,
+      "stopMs": 4578,
+      "stopToDOM": 73,
+      "audioEndToDOM": 187.94,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": false,
+      "wrong": true,
+      "stable": 4463.5,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 1.3,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 3161.3,
+          "fields": [
+            "시간"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "abd4574c955bf017"
+        },
+        {
+          "ms": 4463.5,
+          "fields": [
+            "시간"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "525eac7f708b11f1"
+        },
+        {
+          "ms": 4651,
+          "fields": [
+            "시간"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "525eac7f708b11f1"
+        }
+      ]
+    },
+    {
+      "id": "sealca001",
+      "mode": "staged",
+      "pcm": "952cfd1d20586ee3526bd9a4b3881427276146a965961b188aa10e20dbec4fa2",
+      "duration": 4463.0625,
+      "packets": 56,
+      "sendStartMs": 81.6,
+      "stopMs": 4567.9,
+      "stopToDOM": 69.1,
+      "audioEndToDOM": 173.94,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4138.9,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 5.5,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1820.5,
+          "fields": [
+            "시간"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4138.9,
+          "fields": [
+            "시간"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "525eac7f708b11f1"
+        },
+        {
+          "ms": 4637,
+          "fields": [
+            "시간"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "525eac7f708b11f1"
+        }
+      ]
+    },
+    {
+      "id": "sealca002",
+      "mode": "text",
+      "pcm": "7654dde566cdd86fb10c88c8dfde981524b405ba12d6756959d95a6ec5bfc202",
+      "duration": 4919.6875,
+      "packets": 62,
+      "sendStartMs": 81.7,
+      "stopMs": 5105.9,
+      "stopToDOM": 87.4,
+      "audioEndToDOM": 273.61,
+      "pass": false,
+      "vmPass": false,
+      "app": true,
+      "early": false,
+      "wrong": true,
+      "stable": null,
+      "positive": true,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 1.7,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 2174.2,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "473b539612324581"
+        },
+        {
+          "ms": 4510.8,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "6871b6c3b168c8f3"
+        },
+        {
+          "ms": 5193.3,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "6871b6c3b168c8f3"
+        }
+      ]
+    },
+    {
+      "id": "sealca002",
+      "mode": "staged",
+      "pcm": "7654dde566cdd86fb10c88c8dfde981524b405ba12d6756959d95a6ec5bfc202",
+      "duration": 4919.6875,
+      "packets": 62,
+      "sendStartMs": 81.1,
+      "stopMs": 5007.7,
+      "stopToDOM": 68,
+      "audioEndToDOM": 156.01,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4097.3,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 4.2,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1175.7,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4097.3,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "6dc590f124526edc"
+        },
+        {
+          "ms": 5075.7,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "6dc590f124526edc"
+        }
+      ]
+    },
+    {
+      "id": "sealca002",
+      "mode": "previous",
+      "pcm": "7654dde566cdd86fb10c88c8dfde981524b405ba12d6756959d95a6ec5bfc202",
+      "duration": 4919.6875,
+      "packets": 62,
+      "sendStartMs": 81.3,
+      "stopMs": 5033.9,
+      "stopToDOM": 71,
+      "audioEndToDOM": 185.21,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4116.9,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 32.8,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 854.4,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4116.9,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "6dc590f124526edc"
+        },
+        {
+          "ms": 5104.9,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "6dc590f124526edc"
+        }
+      ]
+    },
+    {
+      "id": "sealca003",
+      "mode": "staged",
+      "pcm": "8a5a1bab41a5c890d35df07214b3367aa6bf5e56573141fdec49c42def034c35",
+      "duration": 6594,
+      "packets": 83,
+      "sendStartMs": 81.6,
+      "stopMs": 6701.9,
+      "stopToDOM": 43.5,
+      "audioEndToDOM": 151.4,
+      "pass": false,
+      "vmPass": false,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": true,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 1.4,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4396,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 6662.1,
+          "fields": [
+            "팀",
+            "시간"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 6745.4,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealca003",
+      "mode": "previous",
+      "pcm": "8a5a1bab41a5c890d35df07214b3367aa6bf5e56573141fdec49c42def034c35",
+      "duration": 6594,
+      "packets": 83,
+      "sendStartMs": 81.6,
+      "stopMs": 6707.8,
+      "stopToDOM": 92.1,
+      "audioEndToDOM": 205.9,
+      "pass": false,
+      "vmPass": false,
+      "app": true,
+      "early": false,
+      "wrong": true,
+      "stable": null,
+      "positive": true,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 1.5,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4416.8,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 5403.7,
+          "fields": [
+            "팀",
+            "시간"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "3e77c4495c54dde0"
+        },
+        {
+          "ms": 6799.9,
+          "fields": [
+            "팀",
+            "시간"
+          ],
+          "add": true,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "3e77c4495c54dde0"
+        }
+      ]
+    },
+    {
+      "id": "sealca003",
+      "mode": "text",
+      "pcm": "8a5a1bab41a5c890d35df07214b3367aa6bf5e56573141fdec49c42def034c35",
+      "duration": 6594,
+      "packets": 83,
+      "sendStartMs": 81.4,
+      "stopMs": 6825.4,
+      "stopToDOM": 83.8,
+      "audioEndToDOM": 315.2,
+      "pass": false,
+      "vmPass": false,
+      "app": true,
+      "early": false,
+      "wrong": true,
+      "stable": null,
+      "positive": true,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 14.2,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1530.8,
+          "fields": [
+            "시간"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "41c92df85fee3b11"
+        },
+        {
+          "ms": 6909.2,
+          "fields": [
+            "시간"
+          ],
+          "add": true,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "41c92df85fee3b11"
+        }
+      ]
+    },
+    {
+      "id": "sealca040",
+      "mode": "previous",
+      "pcm": "fecd556e7649d0efd2973eaf642feed4b53f3608685655ba1e562217e7298d6c",
+      "duration": 4894.3125,
+      "packets": 62,
+      "sendStartMs": 82.1,
+      "stopMs": 5192.7,
+      "stopToDOM": 104.4,
+      "audioEndToDOM": 402.79,
+      "pass": false,
+      "vmPass": false,
+      "app": true,
+      "early": false,
+      "wrong": true,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 15.3,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1214.8,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 3200,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4691.7,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "be15d8c7ef0afdf2"
+        },
+        {
+          "ms": 5297.1,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "be15d8c7ef0afdf2"
+        }
+      ]
+    },
+    {
+      "id": "sealca040",
+      "mode": "text",
+      "pcm": "fecd556e7649d0efd2973eaf642feed4b53f3608685655ba1e562217e7298d6c",
+      "duration": 4894.3125,
+      "packets": 62,
+      "sendStartMs": 81.1,
+      "stopMs": 5035.4,
+      "stopToDOM": 87.1,
+      "audioEndToDOM": 228.19,
+      "pass": false,
+      "vmPass": false,
+      "app": true,
+      "early": false,
+      "wrong": true,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 20.8,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4780.2,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "18172ed27cb66be7"
+        },
+        {
+          "ms": 5122.5,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "18172ed27cb66be7"
+        }
+      ]
+    },
+    {
+      "id": "sealca040",
+      "mode": "staged",
+      "pcm": "fecd556e7649d0efd2973eaf642feed4b53f3608685655ba1e562217e7298d6c",
+      "duration": 4894.3125,
+      "packets": 62,
+      "sendStartMs": 81.3,
+      "stopMs": 5036.4,
+      "stopToDOM": 76.8,
+      "audioEndToDOM": 218.89,
+      "pass": false,
+      "vmPass": false,
+      "app": true,
+      "early": false,
+      "wrong": true,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 1.7,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1180,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 3129.1,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4765.1,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "be15d8c7ef0afdf2"
+        },
+        {
+          "ms": 5113.2,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "be15d8c7ef0afdf2"
+        }
+      ]
+    },
+    {
+      "id": "sealca052",
+      "mode": "text",
+      "pcm": "b5fd8f318c470e09331af345091632481130f60eefb7eacda5da9107e32155a8",
+      "duration": 4067.0625,
+      "packets": 51,
+      "sendStartMs": 80.9,
+      "stopMs": 4140.6,
+      "stopToDOM": 75.9,
+      "audioEndToDOM": 149.44,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 2,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4216.5,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealca052",
+      "mode": "staged",
+      "pcm": "b5fd8f318c470e09331af345091632481130f60eefb7eacda5da9107e32155a8",
+      "duration": 4067.0625,
+      "packets": 51,
+      "sendStartMs": 81,
+      "stopMs": 4148.6,
+      "stopToDOM": 50,
+      "audioEndToDOM": 131.54,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 24,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4198.6,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealca052",
+      "mode": "previous",
+      "pcm": "b5fd8f318c470e09331af345091632481130f60eefb7eacda5da9107e32155a8",
+      "duration": 4067.0625,
+      "packets": 51,
+      "sendStartMs": 81.9,
+      "stopMs": 4187.9,
+      "stopToDOM": 71.4,
+      "audioEndToDOM": 192.24,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 5.9,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4259.3,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcb060",
+      "mode": "staged",
+      "pcm": "0065dc9c2832a8844b9208a477f041af917fcaeb92f6f34661b2c6a2f30f5ed5",
+      "duration": 7394.1875,
+      "packets": 93,
+      "sendStartMs": 81.3,
+      "stopMs": 7580.4,
+      "stopToDOM": 77.1,
+      "audioEndToDOM": 263.31,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 5108.6,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 19.2,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 3789.1,
+          "fields": [
+            "팀",
+            "시간"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 5108.6,
+          "fields": [
+            "팀",
+            "시간"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "84d09ceeb02b30d0"
+        },
+        {
+          "ms": 7657.5,
+          "fields": [
+            "팀",
+            "시간"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "84d09ceeb02b30d0"
+        }
+      ]
+    },
+    {
+      "id": "sealcb060",
+      "mode": "previous",
+      "pcm": "0065dc9c2832a8844b9208a477f041af917fcaeb92f6f34661b2c6a2f30f5ed5",
+      "duration": 7394.1875,
+      "packets": 93,
+      "sendStartMs": 80.9,
+      "stopMs": 7529.6,
+      "stopToDOM": 68,
+      "audioEndToDOM": 203.41,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 5403.3,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 16.1,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 3114.4,
+          "fields": [
+            "시간"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 3781.1,
+          "fields": [
+            "팀",
+            "시간"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 5403.3,
+          "fields": [
+            "팀",
+            "시간"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "84d09ceeb02b30d0"
+        },
+        {
+          "ms": 7597.6,
+          "fields": [
+            "팀",
+            "시간"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "84d09ceeb02b30d0"
+        }
+      ]
+    },
+    {
+      "id": "sealcb060",
+      "mode": "text",
+      "pcm": "0065dc9c2832a8844b9208a477f041af917fcaeb92f6f34661b2c6a2f30f5ed5",
+      "duration": 7394.1875,
+      "packets": 93,
+      "sendStartMs": 81.9,
+      "stopMs": 7582.3,
+      "stopToDOM": 81.8,
+      "audioEndToDOM": 269.91,
+      "pass": false,
+      "vmPass": false,
+      "app": true,
+      "early": false,
+      "wrong": true,
+      "stable": null,
+      "positive": true,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 14.6,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1893.8,
+          "fields": [
+            "시간"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "abd4574c955bf017"
+        },
+        {
+          "ms": 4148.4,
+          "fields": [
+            "이름",
+            "시간"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "1fa1da43d6d666f5"
+        },
+        {
+          "ms": 5749.2,
+          "fields": [
+            "시간"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "abd4574c955bf017"
+        },
+        {
+          "ms": 7664.1,
+          "fields": [
+            "시간"
+          ],
+          "add": true,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "abd4574c955bf017"
+        }
+      ]
+    },
+    {
+      "id": "sealcb061",
+      "mode": "previous",
+      "pcm": "8c5f150350c53e1b76e06923ae0c59a651860f0bef3bec0144e8e4e0f714e607",
+      "duration": 5102.8125,
+      "packets": 64,
+      "sendStartMs": 81.2,
+      "stopMs": 5168.8,
+      "stopToDOM": 62.2,
+      "audioEndToDOM": 128.19,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4095.2,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 1.5,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4095.2,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "4669c0db36232e22"
+        },
+        {
+          "ms": 5231,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "4669c0db36232e22"
+        }
+      ]
+    },
+    {
+      "id": "sealcb061",
+      "mode": "text",
+      "pcm": "8c5f150350c53e1b76e06923ae0c59a651860f0bef3bec0144e8e4e0f714e607",
+      "duration": 5102.8125,
+      "packets": 64,
+      "sendStartMs": 81.1,
+      "stopMs": 5186.3,
+      "stopToDOM": 80.6,
+      "audioEndToDOM": 164.09,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4438.8,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 3,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4438.8,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "4669c0db36232e22"
+        },
+        {
+          "ms": 5266.9,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "4669c0db36232e22"
+        }
+      ]
+    },
+    {
+      "id": "sealcb061",
+      "mode": "staged",
+      "pcm": "8c5f150350c53e1b76e06923ae0c59a651860f0bef3bec0144e8e4e0f714e607",
+      "duration": 5102.8125,
+      "packets": 64,
+      "sendStartMs": 81.5,
+      "stopMs": 5251.9,
+      "stopToDOM": 61.6,
+      "audioEndToDOM": 210.69,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4280,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 14.7,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4280,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "4669c0db36232e22"
+        },
+        {
+          "ms": 5313.5,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "4669c0db36232e22"
+        }
+      ]
+    },
+    {
+      "id": "sealcb062",
+      "mode": "text",
+      "pcm": "b1ebf1f4e4feb6742dc2f2c26ff75df10c0c22eabe51e229329adafcb2e9b694",
+      "duration": 6770.9375,
+      "packets": 85,
+      "sendStartMs": 81.2,
+      "stopMs": 6872.8,
+      "stopToDOM": 81.7,
+      "audioEndToDOM": 183.56,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": true,
+      "stable": 6687.2,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 2.9,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4091.6,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "acfea2c2de08deb2"
+        },
+        {
+          "ms": 6687.2,
+          "fields": [
+            "이름",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "28cfb085e57ebb52"
+        },
+        {
+          "ms": 6954.5,
+          "fields": [
+            "이름",
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "28cfb085e57ebb52"
+        }
+      ]
+    },
+    {
+      "id": "sealcb062",
+      "mode": "staged",
+      "pcm": "b1ebf1f4e4feb6742dc2f2c26ff75df10c0c22eabe51e229329adafcb2e9b694",
+      "duration": 6770.9375,
+      "packets": 85,
+      "sendStartMs": 81.9,
+      "stopMs": 6873,
+      "stopToDOM": 88.7,
+      "audioEndToDOM": 190.76,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": false,
+      "wrong": false,
+      "stable": 6961.7,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 2.2,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 851.4,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1501.2,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 3451,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 6961.7,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "86a74607ab4fc283"
+        }
+      ]
+    },
+    {
+      "id": "sealcb062",
+      "mode": "previous",
+      "pcm": "b1ebf1f4e4feb6742dc2f2c26ff75df10c0c22eabe51e229329adafcb2e9b694",
+      "duration": 6770.9375,
+      "packets": 85,
+      "sendStartMs": 81.1,
+      "stopMs": 6883.5,
+      "stopToDOM": 94.9,
+      "audioEndToDOM": 207.46,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": false,
+      "wrong": false,
+      "stable": 6978.4,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 2.7,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 866.5,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1183.3,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 5049.7,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 5700,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 6978.4,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "86a74607ab4fc283"
+        }
+      ]
+    },
+    {
+      "id": "sealcb063",
+      "mode": "staged",
+      "pcm": "cc3de6a2da0f1f4c08387a20896eacd331d4fc228d02efbbdad44b0212dd2f14",
+      "duration": 5204.0625,
+      "packets": 66,
+      "sendStartMs": 81,
+      "stopMs": 5409.3,
+      "stopToDOM": 101.9,
+      "audioEndToDOM": 307.14,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4497.2,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 2.8,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1517.4,
+          "fields": [
+            "금액"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4497.2,
+          "fields": [
+            "금액"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "f9c2d547b42e76a7"
+        },
+        {
+          "ms": 5511.2,
+          "fields": [
+            "금액"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "f9c2d547b42e76a7"
+        }
+      ]
+    },
+    {
+      "id": "sealcb063",
+      "mode": "previous",
+      "pcm": "cc3de6a2da0f1f4c08387a20896eacd331d4fc228d02efbbdad44b0212dd2f14",
+      "duration": 5204.0625,
+      "packets": 66,
+      "sendStartMs": 81.1,
+      "stopMs": 5333.4,
+      "stopToDOM": 111.5,
+      "audioEndToDOM": 240.84,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4428.7,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 22.1,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1511.6,
+          "fields": [
+            "금액"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4428.7,
+          "fields": [
+            "금액"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "f9c2d547b42e76a7"
+        },
+        {
+          "ms": 5444.9,
+          "fields": [
+            "금액"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "f9c2d547b42e76a7"
+        }
+      ]
+    },
+    {
+      "id": "sealcb063",
+      "mode": "text",
+      "pcm": "cc3de6a2da0f1f4c08387a20896eacd331d4fc228d02efbbdad44b0212dd2f14",
+      "duration": 5204.0625,
+      "packets": 66,
+      "sendStartMs": 81.4,
+      "stopMs": 5362.6,
+      "stopToDOM": 81,
+      "audioEndToDOM": 239.54,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4769.8,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 26.4,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4769.8,
+          "fields": [
+            "금액"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "f9c2d547b42e76a7"
+        },
+        {
+          "ms": 5443.6,
+          "fields": [
+            "금액"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "f9c2d547b42e76a7"
+        }
+      ]
+    },
+    {
+      "id": "sealcb100",
+      "mode": "previous",
+      "pcm": "158be5dc3ff475d9375a0e406a7574e4f716d84303aecf85d13454cd478250d1",
+      "duration": 6415.0625,
+      "packets": 81,
+      "sendStartMs": 81.5,
+      "stopMs": 6543.1,
+      "stopToDOM": 85.3,
+      "audioEndToDOM": 213.34,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 15.7,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1178.5,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4745.2,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 6628.4,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcb100",
+      "mode": "text",
+      "pcm": "158be5dc3ff475d9375a0e406a7574e4f716d84303aecf85d13454cd478250d1",
+      "duration": 6415.0625,
+      "packets": 81,
+      "sendStartMs": 81.3,
+      "stopMs": 6553.6,
+      "stopToDOM": 93.8,
+      "audioEndToDOM": 232.34,
+      "pass": false,
+      "vmPass": false,
+      "app": true,
+      "early": false,
+      "wrong": true,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 1,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4436.2,
+          "fields": [
+            "후보"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "f2b1dced6e98c24b"
+        },
+        {
+          "ms": 4764,
+          "fields": [
+            "후보"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "565afbfca7cdbb01"
+        },
+        {
+          "ms": 5397.4,
+          "fields": [
+            "후보"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "11ce0c139410668e"
+        },
+        {
+          "ms": 5714,
+          "fields": [
+            "후보"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "b0aa05a9ffc48aad"
+        },
+        {
+          "ms": 6032.2,
+          "fields": [
+            "후보"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "da96a4fab5044289"
+        },
+        {
+          "ms": 6364.3,
+          "fields": [
+            "후보"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "307779bb8b60f2be"
+        },
+        {
+          "ms": 6647.4,
+          "fields": [
+            "후보"
+          ],
+          "add": true,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "33cbaf1ec1d0a100"
+        }
+      ]
+    },
+    {
+      "id": "sealcb100",
+      "mode": "staged",
+      "pcm": "158be5dc3ff475d9375a0e406a7574e4f716d84303aecf85d13454cd478250d1",
+      "duration": 6415.0625,
+      "packets": 81,
+      "sendStartMs": 81.1,
+      "stopMs": 6538.6,
+      "stopToDOM": 80.2,
+      "audioEndToDOM": 203.74,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 2.5,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1169.1,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4720.7,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 6618.8,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcb112",
+      "mode": "text",
+      "pcm": "940f5354e421ac772baa10d7ef23ca9b37b5569cff59899addcb611037a3c958",
+      "duration": 4263.75,
+      "packets": 54,
+      "sendStartMs": 81,
+      "stopMs": 4394.3,
+      "stopToDOM": 86.4,
+      "audioEndToDOM": 216.95,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 14.9,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4480.7,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcb112",
+      "mode": "staged",
+      "pcm": "940f5354e421ac772baa10d7ef23ca9b37b5569cff59899addcb611037a3c958",
+      "duration": 4263.75,
+      "packets": 54,
+      "sendStartMs": 83.4,
+      "stopMs": 4386.7,
+      "stopToDOM": 93.9,
+      "audioEndToDOM": 216.85,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 26.8,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4480.6,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcb112",
+      "mode": "previous",
+      "pcm": "940f5354e421ac772baa10d7ef23ca9b37b5569cff59899addcb611037a3c958",
+      "duration": 4263.75,
+      "packets": 54,
+      "sendStartMs": 81.1,
+      "stopMs": 4423.2,
+      "stopToDOM": 78.6,
+      "audioEndToDOM": 238.05,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 3.4,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4501.8,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcc120",
+      "mode": "staged",
+      "pcm": "b5cf5dfc08c2b34f9e5eb616743b3cec3744dc06df32c3e52f00a14827265ba5",
+      "duration": 4182.5625,
+      "packets": 53,
+      "sendStartMs": 81.3,
+      "stopMs": 4370,
+      "stopToDOM": 79.8,
+      "audioEndToDOM": 267.24,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 2566.2,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 2,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 2566.2,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "b31e33bf8a930539"
+        },
+        {
+          "ms": 4449.8,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "b31e33bf8a930539"
+        }
+      ]
+    },
+    {
+      "id": "sealcc120",
+      "mode": "previous",
+      "pcm": "b5cf5dfc08c2b34f9e5eb616743b3cec3744dc06df32c3e52f00a14827265ba5",
+      "duration": 4182.5625,
+      "packets": 53,
+      "sendStartMs": 81.3,
+      "stopMs": 4314.5,
+      "stopToDOM": 85.7,
+      "audioEndToDOM": 217.64,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 2521.3,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 1.8,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 2521.3,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "b31e33bf8a930539"
+        },
+        {
+          "ms": 4400.2,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "b31e33bf8a930539"
+        }
+      ]
+    },
+    {
+      "id": "sealcc120",
+      "mode": "text",
+      "pcm": "b5cf5dfc08c2b34f9e5eb616743b3cec3744dc06df32c3e52f00a14827265ba5",
+      "duration": 4182.5625,
+      "packets": 53,
+      "sendStartMs": 86.5,
+      "stopMs": 4373.3,
+      "stopToDOM": 77.9,
+      "audioEndToDOM": 268.64,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": true,
+      "stable": 2867.6,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 3.9,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1543.6,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "1c9c0d1d32f55dd2"
+        },
+        {
+          "ms": 2217.5,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 2535.6,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "1c9c0d1d32f55dd2"
+        },
+        {
+          "ms": 2867.6,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "b31e33bf8a930539"
+        },
+        {
+          "ms": 4451.2,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "b31e33bf8a930539"
+        }
+      ]
+    },
+    {
+      "id": "sealcc121",
+      "mode": "previous",
+      "pcm": "f640477050b6438e5ae3ab37e7a7669bfc523bcbfe6a40ee2260747b1c471ecf",
+      "duration": 4801.1875,
+      "packets": 61,
+      "sendStartMs": 81.4,
+      "stopMs": 5009.1,
+      "stopToDOM": 116.4,
+      "audioEndToDOM": 324.31,
+      "pass": false,
+      "vmPass": false,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": true,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 3.5,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 2159.2,
+          "fields": [
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 5125.5,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcc121",
+      "mode": "text",
+      "pcm": "f640477050b6438e5ae3ab37e7a7669bfc523bcbfe6a40ee2260747b1c471ecf",
+      "duration": 4801.1875,
+      "packets": 61,
+      "sendStartMs": 81.1,
+      "stopMs": 4953.4,
+      "stopToDOM": 98.9,
+      "audioEndToDOM": 251.11,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": false,
+      "wrong": false,
+      "stable": 5052.3,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 16.9,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 5052.3,
+          "fields": [
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "1445baf610edcc6f"
+        }
+      ]
+    },
+    {
+      "id": "sealcc121",
+      "mode": "staged",
+      "pcm": "f640477050b6438e5ae3ab37e7a7669bfc523bcbfe6a40ee2260747b1c471ecf",
+      "duration": 4801.1875,
+      "packets": 61,
+      "sendStartMs": 82.9,
+      "stopMs": 4937.6,
+      "stopToDOM": 106,
+      "audioEndToDOM": 242.41,
+      "pass": false,
+      "vmPass": false,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": true,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 7.2,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 2157.3,
+          "fields": [
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 5043.6,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcc122",
+      "mode": "text",
+      "pcm": "30918ba3736a08c49b483a408a822fdc0490d5a52989fbb4bd754a52845bf602",
+      "duration": 5289.9375,
+      "packets": 67,
+      "sendStartMs": 81.1,
+      "stopMs": 5521.7,
+      "stopToDOM": 82.9,
+      "audioEndToDOM": 314.66,
+      "pass": false,
+      "vmPass": false,
+      "app": true,
+      "early": false,
+      "wrong": true,
+      "stable": null,
+      "positive": true,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 2.7,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 2496.9,
+          "fields": [
+            "한도_달러",
+            "금액_달러",
+            "내용"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "b91c72797db8db41"
+        },
+        {
+          "ms": 2819.7,
+          "fields": [
+            "한도_달러",
+            "금액_달러",
+            "내용"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "3c44cdcd1c3a9559"
+        },
+        {
+          "ms": 3136.3,
+          "fields": [
+            "한도_달러",
+            "금액_달러",
+            "내용"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "cb687d3a19a9596c"
+        },
+        {
+          "ms": 3473.4,
+          "fields": [
+            "한도_달러",
+            "금액_달러",
+            "내용"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "470f2262c8070226"
+        },
+        {
+          "ms": 4486,
+          "fields": [
+            "한도_달러",
+            "금액_달러",
+            "내용"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "9e02c0c744c39ae7"
+        },
+        {
+          "ms": 5152.5,
+          "fields": [
+            "한도_달러",
+            "금액_달러",
+            "내용"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "a518badd35a74bb7"
+        },
+        {
+          "ms": 5469.8,
+          "fields": [
+            "날짜",
+            "금액_원",
+            "내용"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "1f9b54bd41e2da5d"
+        },
+        {
+          "ms": 5604.6,
+          "fields": [
+            "날짜",
+            "금액_원",
+            "내용"
+          ],
+          "add": true,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "a702297c507b1e50"
+        }
+      ]
+    },
+    {
+      "id": "sealcc122",
+      "mode": "staged",
+      "pcm": "30918ba3736a08c49b483a408a822fdc0490d5a52989fbb4bd754a52845bf602",
+      "duration": 5289.9375,
+      "packets": 67,
+      "sendStartMs": 81.4,
+      "stopMs": 5416,
+      "stopToDOM": 51.6,
+      "audioEndToDOM": 177.66,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4752,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 21.6,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4401.4,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4752,
+          "fields": [
+            "팀",
+            "금액"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "0b4cb61abd2c7083"
+        },
+        {
+          "ms": 5467.6,
+          "fields": [
+            "팀",
+            "금액"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "0b4cb61abd2c7083"
+        }
+      ]
+    },
+    {
+      "id": "sealcc122",
+      "mode": "previous",
+      "pcm": "30918ba3736a08c49b483a408a822fdc0490d5a52989fbb4bd754a52845bf602",
+      "duration": 5289.9375,
+      "packets": 67,
+      "sendStartMs": 81.6,
+      "stopMs": 5538.3,
+      "stopToDOM": 91.1,
+      "audioEndToDOM": 339.46,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4858.8,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 14.8,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4496.1,
+          "fields": [
+            "팀"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4858.8,
+          "fields": [
+            "팀",
+            "금액"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "0b4cb61abd2c7083"
+        },
+        {
+          "ms": 5629.4,
+          "fields": [
+            "팀",
+            "금액"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "0b4cb61abd2c7083"
+        }
+      ]
+    },
+    {
+      "id": "sealcc123",
+      "mode": "staged",
+      "pcm": "1083bf3f67eff0ee9b875924e6afeedc2541e0be5dceb2b05c9bdfa03c6416fa",
+      "duration": 6484.75,
+      "packets": 82,
+      "sendStartMs": 81.3,
+      "stopMs": 6731.5,
+      "stopToDOM": 72.6,
+      "audioEndToDOM": 319.35,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4188.3,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 4.3,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1236.9,
+          "fields": [
+            "무게"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4188.3,
+          "fields": [
+            "무게"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "8640cd44cb81140a"
+        },
+        {
+          "ms": 6804.1,
+          "fields": [
+            "무게"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "8640cd44cb81140a"
+        }
+      ]
+    },
+    {
+      "id": "sealcc123",
+      "mode": "previous",
+      "pcm": "1083bf3f67eff0ee9b875924e6afeedc2541e0be5dceb2b05c9bdfa03c6416fa",
+      "duration": 6484.75,
+      "packets": 82,
+      "sendStartMs": 93.3,
+      "stopMs": 6690.4,
+      "stopToDOM": 68.5,
+      "audioEndToDOM": 274.15,
+      "pass": true,
+      "vmPass": true,
+      "app": true,
+      "early": true,
+      "wrong": false,
+      "stable": 4124,
+      "positive": true,
+      "action47": true,
+      "rendered": [
+        {
+          "ms": 1.6,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1209.5,
+          "fields": [
+            "무게"
+          ],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4124,
+          "fields": [
+            "무게"
+          ],
+          "add": true,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "8640cd44cb81140a"
+        },
+        {
+          "ms": 6758.9,
+          "fields": [
+            "무게"
+          ],
+          "add": true,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": true,
+          "program": "8640cd44cb81140a"
+        }
+      ]
+    },
+    {
+      "id": "sealcc123",
+      "mode": "text",
+      "pcm": "1083bf3f67eff0ee9b875924e6afeedc2541e0be5dceb2b05c9bdfa03c6416fa",
+      "duration": 6484.75,
+      "packets": 82,
+      "sendStartMs": 81.3,
+      "stopMs": 6833.6,
+      "stopToDOM": 88.1,
+      "audioEndToDOM": 436.95,
+      "pass": false,
+      "vmPass": false,
+      "app": false,
+      "early": false,
+      "wrong": true,
+      "stable": null,
+      "positive": true,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 6.3,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 5102.2,
+          "fields": [
+            "항목",
+            "거리_km"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "f18015f75f5be268"
+        },
+        {
+          "ms": 5255.1,
+          "fields": [
+            "항목",
+            "거리_km"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "fa6fe3e9ea3dfb45"
+        },
+        {
+          "ms": 5888.4,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 6921.7,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcc160",
+      "mode": "previous",
+      "pcm": "71bbb7128009edb235604f006951f8540b36c410744dbb34ef918a6c1e781620",
+      "duration": 5199,
+      "packets": 65,
+      "sendStartMs": 81.4,
+      "stopMs": 5317.8,
+      "stopToDOM": 76.7,
+      "audioEndToDOM": 195.5,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 12.9,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1195,
+          "fields": [
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4844.6,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 5394.5,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcc160",
+      "mode": "text",
+      "pcm": "71bbb7128009edb235604f006951f8540b36c410744dbb34ef918a6c1e781620",
+      "duration": 5199,
+      "packets": 65,
+      "sendStartMs": 82,
+      "stopMs": 5259.3,
+      "stopToDOM": 117.2,
+      "audioEndToDOM": 177.5,
+      "pass": false,
+      "vmPass": false,
+      "app": true,
+      "early": false,
+      "wrong": true,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 11.8,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 3510.2,
+          "fields": [
+            "항목",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "784166876652753f"
+        },
+        {
+          "ms": 3776.7,
+          "fields": [
+            "항목",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "766f5b471875efbe"
+        },
+        {
+          "ms": 4109.9,
+          "fields": [
+            "항목",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "377e280fbbcc10ad"
+        },
+        {
+          "ms": 4426.6,
+          "fields": [
+            "항목",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "ffa636ef556b1f6a"
+        },
+        {
+          "ms": 4809.9,
+          "fields": [
+            "항목",
+            "점수"
+          ],
+          "add": true,
+          "done": false,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "9cab9b419b0844b2"
+        },
+        {
+          "ms": 5376.5,
+          "fields": [
+            "항목",
+            "점수"
+          ],
+          "add": true,
+          "done": true,
+          "pass": false,
+          "vmPass": false,
+          "app": true,
+          "program": "f4ff41e4066cb705"
+        }
+      ]
+    },
+    {
+      "id": "sealcc160",
+      "mode": "staged",
+      "pcm": "71bbb7128009edb235604f006951f8540b36c410744dbb34ef918a6c1e781620",
+      "duration": 5199,
+      "packets": 65,
+      "sendStartMs": 82.7,
+      "stopMs": 5282.8,
+      "stopToDOM": 101.9,
+      "audioEndToDOM": 185.7,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 1.9,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 1185,
+          "fields": [
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4768.2,
+          "fields": [
+            "팀",
+            "점수"
+          ],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 5384.7,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcc172",
+      "mode": "text",
+      "pcm": "d51767f2fbaec8b2fd1b03463881ecd61f9ba8c20ca7ed1dab56c42ed920522b",
+      "duration": 4758.25,
+      "packets": 60,
+      "sendStartMs": 81.4,
+      "stopMs": 4848.7,
+      "stopToDOM": 98.1,
+      "audioEndToDOM": 188.55,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 15.4,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4946.8,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcc172",
+      "mode": "staged",
+      "pcm": "d51767f2fbaec8b2fd1b03463881ecd61f9ba8c20ca7ed1dab56c42ed920522b",
+      "duration": 4758.25,
+      "packets": 60,
+      "sendStartMs": 81.3,
+      "stopMs": 4878.1,
+      "stopToDOM": 57.1,
+      "audioEndToDOM": 176.95,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 21,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4935.2,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "sealcc172",
+      "mode": "previous",
+      "pcm": "d51767f2fbaec8b2fd1b03463881ecd61f9ba8c20ca7ed1dab56c42ed920522b",
+      "duration": 4758.25,
+      "packets": 60,
+      "sendStartMs": 81.3,
+      "stopMs": 4843.2,
+      "stopToDOM": 78,
+      "audioEndToDOM": 162.95,
+      "pass": true,
+      "vmPass": true,
+      "app": false,
+      "early": false,
+      "wrong": false,
+      "stable": null,
+      "positive": false,
+      "action47": null,
+      "rendered": [
+        {
+          "ms": 8,
+          "fields": [],
+          "add": false,
+          "done": false,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        },
+        {
+          "ms": 4921.2,
+          "fields": [],
+          "add": false,
+          "done": true,
+          "pass": true,
+          "vmPass": true,
+          "app": false,
+          "program": null
+        }
+      ]
+    }
+  ]
+}

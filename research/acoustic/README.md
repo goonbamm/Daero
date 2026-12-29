@@ -1,6 +1,6 @@
 # Daero 음성 실험실
 
-> **후속 실험** · [입력란을 먼저 여는 단계별 직접 모드](incremental/README.md)와 [일상 표현을 추가 학습한 모델](incremental/context/README.md)을 같은 로컬 서버에서 실행할 수 있습니다. [세 직접 모델과 전사 경로를 비교한 결과](incremental/context/RESULTS.ko.md)와 [자유 요청 36건](incremental/context/results/FREE.ko.md)을 공개했습니다. 아래는 초기 직접 모델의 설명과 당시의 결과입니다.
+> **후속 실험** · [말하는 중에 입력란 열기](incremental/README.md), [일상 표현을 늘린 두 번째 실험](incremental/context/README.md), [두 예측기의 동의를 확인하는 세 번째 실험](incremental/agreement/README.md)을 같은 로컬 서버에서 실행할 수 있습니다. [브라우저와 CPU 결과](incremental/agreement/RESULTS.ko.md)와 [자유 요청에서 실제로 작동한 기능](incremental/agreement/OPEN.ko.md)을 공개했습니다. 아래는 초기 직접 모델의 설명과 당시의 결과입니다.
 
 **말하는 도중에 기록 앱을 열어 값을 넣을 수 있습니다.** 이 연구판은 마이크로 들어오는 한국어 음성에서 입력란과 집계 조건을 직접 예측합니다. 같은 컴퓨터에서 음성을 문자로 바꾼 뒤 기존 설계기로 보내는 경로도 선택할 수 있습니다.
 

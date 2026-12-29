@@ -1,0 +1,5866 @@
+{
+  "groups": {
+    "named": {
+      "staged": {
+        "n": 107,
+        "pass": 87,
+        "app": 90,
+        "early": 84,
+        "clean": 77,
+        "wrong": 10,
+        "wrongCue": 4,
+        "partialInput": 97
+      },
+      "previous": {
+        "n": 107,
+        "pass": 90,
+        "app": 95,
+        "early": 85,
+        "clean": 76,
+        "wrong": 14,
+        "wrongCue": 3,
+        "partialInput": 95
+      },
+      "direct": {
+        "n": 107,
+        "pass": 58,
+        "app": 91,
+        "early": 49,
+        "clean": 16,
+        "wrong": 65,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 107,
+        "pass": 46,
+        "app": 93,
+        "early": 30,
+        "clean": 14,
+        "wrong": 59,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 107,
+        "pass": 60,
+        "app": 87,
+        "early": 45,
+        "clean": 37,
+        "wrong": 40,
+        "wrongCue": 5,
+        "partialInput": 88
+      },
+      "joint": {
+        "n": 107,
+        "pass": 91,
+        "app": 96,
+        "early": 85,
+        "clean": 76,
+        "wrong": 16,
+        "wrongCue": 3,
+        "partialInput": 95
+      }
+    },
+    "implicit": {
+      "staged": {
+        "n": 13,
+        "pass": 11,
+        "app": 11,
+        "early": 10,
+        "clean": 8,
+        "wrong": 2,
+        "wrongCue": 0,
+        "partialInput": 8
+      },
+      "previous": {
+        "n": 13,
+        "pass": 11,
+        "app": 12,
+        "early": 10,
+        "clean": 8,
+        "wrong": 3,
+        "wrongCue": 1,
+        "partialInput": 9
+      },
+      "direct": {
+        "n": 13,
+        "pass": 4,
+        "app": 9,
+        "early": 4,
+        "clean": 3,
+        "wrong": 6,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 13,
+        "pass": 0,
+        "app": 10,
+        "early": 0,
+        "clean": 0,
+        "wrong": 9,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 13,
+        "pass": 8,
+        "app": 9,
+        "early": 7,
+        "clean": 5,
+        "wrong": 2,
+        "wrongCue": 0,
+        "partialInput": 9
+      },
+      "joint": {
+        "n": 13,
+        "pass": 11,
+        "app": 12,
+        "early": 10,
+        "clean": 7,
+        "wrong": 4,
+        "wrongCue": 1,
+        "partialInput": 9
+      }
+    },
+    "noCanonicalName": {
+      "staged": {
+        "n": 13,
+        "pass": 11,
+        "app": 11,
+        "early": 10,
+        "clean": 8,
+        "wrong": 2,
+        "wrongCue": 0,
+        "partialInput": 8
+      },
+      "previous": {
+        "n": 13,
+        "pass": 11,
+        "app": 12,
+        "early": 10,
+        "clean": 8,
+        "wrong": 3,
+        "wrongCue": 1,
+        "partialInput": 9
+      },
+      "direct": {
+        "n": 13,
+        "pass": 4,
+        "app": 9,
+        "early": 4,
+        "clean": 3,
+        "wrong": 6,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 13,
+        "pass": 0,
+        "app": 10,
+        "early": 0,
+        "clean": 0,
+        "wrong": 9,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 13,
+        "pass": 8,
+        "app": 9,
+        "early": 7,
+        "clean": 5,
+        "wrong": 2,
+        "wrongCue": 0,
+        "partialInput": 9
+      },
+      "joint": {
+        "n": 13,
+        "pass": 11,
+        "app": 12,
+        "early": 10,
+        "clean": 7,
+        "wrong": 4,
+        "wrongCue": 1,
+        "partialInput": 9
+      }
+    },
+    "unitClue": {
+      "staged": {
+        "n": 104,
+        "pass": 89,
+        "app": 92,
+        "early": 85,
+        "clean": 76,
+        "wrong": 12,
+        "wrongCue": 4,
+        "partialInput": 89
+      },
+      "previous": {
+        "n": 104,
+        "pass": 91,
+        "app": 97,
+        "early": 85,
+        "clean": 75,
+        "wrong": 16,
+        "wrongCue": 4,
+        "partialInput": 88
+      },
+      "direct": {
+        "n": 104,
+        "pass": 56,
+        "app": 90,
+        "early": 48,
+        "clean": 16,
+        "wrong": 66,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "text": {
+        "n": 104,
+        "pass": 41,
+        "app": 89,
+        "early": 29,
+        "clean": 14,
+        "wrong": 62,
+        "wrongCue": 0,
+        "partialInput": 0
+      },
+      "lexical": {
+        "n": 104,
+        "pass": 61,
+        "app": 88,
+        "early": 47,
+        "clean": 38,
+        "wrong": 40,
+        "wrongCue": 5,
+        "partialInput": 82
+      },
+      "joint": {
+        "n": 104,
+        "pass": 92,
+        "app": 98,
+        "early": 85,
+        "clean": 74,
+        "wrong": 18,
+        "wrongCue": 4,
+        "partialInput": 88
+      }
+    }
+  },
+  "overlap": {
+    "fit": {
+      "normalizedExact": 0,
+      "medianNearest": 0.12862,
+      "maximum": 0.52,
+      "atLeast075": 0
+    },
+    "selection": {
+      "normalizedExact": 0,
+      "medianNearest": 0.107625,
+      "maximum": 0.68421,
+      "atLeast075": 0
+    },
+    "retired": {
+      "normalizedExact": 0,
+      "medianNearest": 0.130305,
+      "maximum": 0.54167,
+      "atLeast075": 0
+    },
+    "prior-holdout": {
+      "normalizedExact": 0,
+      "medianNearest": 0.11835000000000001,
+      "maximum": 0.42857,
+      "atLeast075": 0
+    },
+    "prior-free": {
+      "normalizedExact": 0,
+      "medianNearest": 0.0,
+      "maximum": 0.12903,
+      "atLeast075": 0
+    }
+  },
+  "items": {
+    "sealca000": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0085",
+        "similarity": 0.23077
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby016",
+        "similarity": 0.23529
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab079",
+        "similarity": 0.25806
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba006",
+        "similarity": 0.22857
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca001": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0028",
+        "similarity": 0.2
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx057",
+        "similarity": 0.25
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa020",
+        "similarity": 0.19355
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb060",
+        "similarity": 0.23333
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca002": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0337",
+        "similarity": 0.125
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby030",
+        "similarity": 0.13333
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac138",
+        "similarity": 0.14286
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba007",
+        "similarity": 0.42857
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca003": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1343",
+        "similarity": 0.1
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx011",
+        "similarity": 0.11905
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac137",
+        "similarity": 0.16279
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc123",
+        "similarity": 0.325
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca004": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0534",
+        "similarity": 0.15385
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx037",
+        "similarity": 0.08108
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa005",
+        "similarity": 0.13889
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba002",
+        "similarity": 0.12821
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca005": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0719",
+        "similarity": 0.12821
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby008",
+        "similarity": 0.16667
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa008",
+        "similarity": 0.13333
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc149",
+        "similarity": 0.12245
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca006": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0014",
+        "similarity": 0.17241
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby019",
+        "similarity": 0.17241
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab082",
+        "similarity": 0.12121
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc159",
+        "similarity": 0.2
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca007": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0709",
+        "similarity": 0.10714
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby020",
+        "similarity": 0.26087
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab064",
+        "similarity": 0.15625
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb062",
+        "similarity": 0.17143
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca008": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0840",
+        "similarity": 0.11538
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby041",
+        "similarity": 0.21429
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab105",
+        "similarity": 0.12121
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc124",
+        "similarity": 0.2069
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea008",
+        "similarity": 0.05882
+      }
+    },
+    "sealca009": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0118",
+        "similarity": 0.125
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx008",
+        "similarity": 0.18421
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac129",
+        "similarity": 0.10256
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba021",
+        "similarity": 0.175
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca010": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0090",
+        "similarity": 0.16216
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx022",
+        "similarity": 0.19512
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa006",
+        "similarity": 0.15789
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb086",
+        "similarity": 0.1087
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca011": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0537",
+        "similarity": 0.11111
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby002",
+        "similarity": 0.25
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab098",
+        "similarity": 0.24138
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc158",
+        "similarity": 0.09375
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.08824
+      }
+    },
+    "sealca012": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1259",
+        "similarity": 0.14286
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby044",
+        "similarity": 0.12821
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac158",
+        "similarity": 0.06977
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc131",
+        "similarity": 0.29412
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca013": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0140",
+        "similarity": 0.1875
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby001",
+        "similarity": 0.13889
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa039",
+        "similarity": 0.22222
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba032",
+        "similarity": 0.17073
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca014": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0029",
+        "similarity": 0.14286
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby049",
+        "similarity": 0.10345
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa046",
+        "similarity": 0.09375
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc156",
+        "similarity": 0.04545
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec033",
+        "similarity": 0.05263
+      }
+    },
+    "sealca015": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0335",
+        "similarity": 0.25
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby062",
+        "similarity": 0.10526
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa019",
+        "similarity": 0.20513
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc163",
+        "similarity": 0.17647
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca016": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0798",
+        "similarity": 0.16667
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby000",
+        "similarity": 0.68421
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac137",
+        "similarity": 0.21875
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc147",
+        "similarity": 0.28
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca017": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0840",
+        "similarity": 0.20588
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx002",
+        "similarity": 0.28571
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa018",
+        "similarity": 0.16667
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc148",
+        "similarity": 0.15385
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea003",
+        "similarity": 0.03571
+      }
+    },
+    "sealca018": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0055",
+        "similarity": 0.25806
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx063",
+        "similarity": 0.16216
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab062",
+        "similarity": 0.16216
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc130",
+        "similarity": 0.16216
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca019": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0108",
+        "similarity": 0.14815
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx027",
+        "similarity": 0.125
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab071",
+        "similarity": 0.13514
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba012",
+        "similarity": 0.07143
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca020": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0137",
+        "similarity": 0.11111
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx046",
+        "similarity": 0.13158
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa006",
+        "similarity": 0.16216
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb095",
+        "similarity": 0.1087
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea003",
+        "similarity": 0.02857
+      }
+    },
+    "sealca021": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0009",
+        "similarity": 0.15152
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby001",
+        "similarity": 0.17647
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa014",
+        "similarity": 0.13158
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba026",
+        "similarity": 0.18421
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca022": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1046",
+        "similarity": 0.24242
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx060",
+        "similarity": 0.08571
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab063",
+        "similarity": 0.14706
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba023",
+        "similarity": 0.10526
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02778
+      }
+    },
+    "sealca023": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0142",
+        "similarity": 0.18519
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx045",
+        "similarity": 0.22222
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab091",
+        "similarity": 0.125
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc137",
+        "similarity": 0.25
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca024": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0082",
+        "similarity": 0.23684
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby004",
+        "similarity": 0.13636
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac152",
+        "similarity": 0.18182
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc142",
+        "similarity": 0.13636
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea008",
+        "similarity": 0.02273
+      }
+    },
+    "sealca025": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0061",
+        "similarity": 0.18605
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx005",
+        "similarity": 0.3125
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa012",
+        "similarity": 0.13158
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb066",
+        "similarity": 0.24324
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca026": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0397",
+        "similarity": 0.11765
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby002",
+        "similarity": 0.075
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa049",
+        "similarity": 0.08333
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba050",
+        "similarity": 0.12121
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec024",
+        "similarity": 0.04651
+      }
+    },
+    "sealca027": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0067",
+        "similarity": 0.23333
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby001",
+        "similarity": 0.13889
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa034",
+        "similarity": 0.41935
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba041",
+        "similarity": 0.17949
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca028": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1059",
+        "similarity": 0.14286
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx022",
+        "similarity": 0.16667
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa001",
+        "similarity": 0.11905
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba025",
+        "similarity": 0.18605
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb023",
+        "similarity": 0.025
+      }
+    },
+    "sealca029": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0076",
+        "similarity": 0.06977
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx057",
+        "similarity": 0.07895
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa020",
+        "similarity": 0.075
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc125",
+        "similarity": 0.08333
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca030": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0085",
+        "similarity": 0.21429
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby016",
+        "similarity": 0.12821
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac138",
+        "similarity": 0.19444
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb089",
+        "similarity": 0.15789
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca031": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0287",
+        "similarity": 0.10811
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby019",
+        "similarity": 0.08333
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa033",
+        "similarity": 0.10256
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc164",
+        "similarity": 0.07895
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02632
+      }
+    },
+    "sealca032": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0198",
+        "similarity": 0.06667
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby007",
+        "similarity": 0.17857
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa017",
+        "similarity": 0.125
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba005",
+        "similarity": 0.05556
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca033": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1443",
+        "similarity": 0.13636
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby040",
+        "similarity": 0.11905
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa006",
+        "similarity": 0.11905
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb095",
+        "similarity": 0.19565
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca034": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0116",
+        "similarity": 0.26087
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby028",
+        "similarity": 0.28571
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab086",
+        "similarity": 0.15152
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba019",
+        "similarity": 0.18519
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea003",
+        "similarity": 0.04
+      }
+    },
+    "sealca035": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0215",
+        "similarity": 0.24242
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx035",
+        "similarity": 0.19444
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac133",
+        "similarity": 0.23077
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc142",
+        "similarity": 0.18421
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca036": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0604",
+        "similarity": 0.13333
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx068",
+        "similarity": 0.02941
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab065",
+        "similarity": 0.16216
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc155",
+        "similarity": 0.17647
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca037": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0135",
+        "similarity": 0.21429
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby054",
+        "similarity": 0.07143
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab082",
+        "similarity": 0.15625
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba050",
+        "similarity": 0.06897
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca038": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0123",
+        "similarity": 0.1
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby005",
+        "similarity": 0.18919
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa045",
+        "similarity": 0.15789
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba027",
+        "similarity": 0.13636
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca039": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1442",
+        "similarity": 0.12195
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby025",
+        "similarity": 0.20588
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab083",
+        "similarity": 0.14634
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc154",
+        "similarity": 0.11628
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02564
+      }
+    },
+    "sealca040": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0200",
+        "similarity": 0.3
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby065",
+        "similarity": 0.05882
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa049",
+        "similarity": 0.12903
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba031",
+        "similarity": 0.1
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb012",
+        "similarity": 0.02632
+      }
+    },
+    "sealca041": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair1050",
+        "similarity": 0.10811
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby046",
+        "similarity": 0.08824
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac162",
+        "similarity": 0.48485
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb103",
+        "similarity": 0.14286
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca042": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0643",
+        "similarity": 0.1
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx048",
+        "similarity": 0.1
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa005",
+        "similarity": 0.12121
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba004",
+        "similarity": 0.07692
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca043": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0181",
+        "similarity": 0.52
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby055",
+        "similarity": 0.24242
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab104",
+        "similarity": 0.11765
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb101",
+        "similarity": 0.13514
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea003",
+        "similarity": 0.0303
+      }
+    },
+    "sealca044": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0148",
+        "similarity": 0.13793
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby062",
+        "similarity": 0.15152
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac165",
+        "similarity": 0.23529
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba018",
+        "similarity": 0.11628
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb020",
+        "similarity": 0.05263
+      }
+    },
+    "sealca045": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "extend0754",
+        "similarity": 0.1
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx032",
+        "similarity": 0.07692
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa022",
+        "similarity": 0.07143
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc157",
+        "similarity": 0.07692
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb016",
+        "similarity": 0.025
+      }
+    },
+    "sealca046": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1532",
+        "similarity": 0.04762
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby041",
+        "similarity": 0.02632
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab083",
+        "similarity": 0.04444
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb105",
+        "similarity": 0.10256
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca047": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0967",
+        "similarity": 0.10345
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx061",
+        "similarity": 0.1
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab110",
+        "similarity": 0.08824
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba045",
+        "similarity": 0.1
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca048": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0983",
+        "similarity": 0.08889
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby051",
+        "similarity": 0.02778
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab107",
+        "similarity": 0.05405
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc177",
+        "similarity": 0.02857
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02703
+      }
+    },
+    "sealca049": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0488",
+        "similarity": 0.10638
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby062",
+        "similarity": 0.08108
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa043",
+        "similarity": 0.08108
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba047",
+        "similarity": 0.10811
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca050": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0107",
+        "similarity": 0.1
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby041",
+        "similarity": 0.06061
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac134",
+        "similarity": 0.13889
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb102",
+        "similarity": 0.08571
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb020",
+        "similarity": 0.02564
+      }
+    },
+    "sealca051": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0209",
+        "similarity": 0.05714
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby061",
+        "similarity": 0.05882
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa049",
+        "similarity": 0.02941
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc170",
+        "similarity": 0.05405
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb016",
+        "similarity": 0.02857
+      }
+    },
+    "sealca052": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0220",
+        "similarity": 0.09677
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx014",
+        "similarity": 0.02857
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa048",
+        "similarity": 0.05263
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec026",
+        "similarity": 0.1
+      }
+    },
+    "sealca053": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0955",
+        "similarity": 0.06667
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby060",
+        "similarity": 0.03125
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac175",
+        "similarity": 0.02703
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba045",
+        "similarity": 0.02857
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealca054": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair1034",
+        "similarity": 0.07143
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx015",
+        "similarity": 0.05714
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac164",
+        "similarity": 0.05405
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba059",
+        "similarity": 0.08333
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea008",
+        "similarity": 0.02941
+      }
+    },
+    "sealca055": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0260",
+        "similarity": 0.08571
+      },
+      "selection": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac174",
+        "similarity": 0.04651
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec034",
+        "similarity": 0.05882
+      }
+    },
+    "sealca056": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0217",
+        "similarity": 0.28125
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby066",
+        "similarity": 0.02857
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac172",
+        "similarity": 0.4
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc179",
+        "similarity": 0.05263
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb015",
+        "similarity": 0.12903
+      }
+    },
+    "sealca057": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair1069",
+        "similarity": 0.0303
+      },
+      "selection": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac175",
+        "similarity": 0.05556
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba056",
+        "similarity": 0.2
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb019",
+        "similarity": 0.03125
+      }
+    },
+    "sealca058": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0270",
+        "similarity": 0.10345
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby057",
+        "similarity": 0.06061
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac173",
+        "similarity": 0.13889
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb113",
+        "similarity": 0.07692
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec030",
+        "similarity": 0.02857
+      }
+    },
+    "sealca059": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0266",
+        "similarity": 0.11111
+      },
+      "selection": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac175",
+        "similarity": 0.02326
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb119",
+        "similarity": 0.02128
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb060": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0484",
+        "similarity": 0.13953
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx003",
+        "similarity": 0.18605
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab095",
+        "similarity": 0.2093
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb085",
+        "similarity": 0.12195
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea003",
+        "similarity": 0.02439
+      }
+    },
+    "sealcb061": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0164",
+        "similarity": 0.23333
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby019",
+        "similarity": 0.11765
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac167",
+        "similarity": 0.10256
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb076",
+        "similarity": 0.13889
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb062": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0168",
+        "similarity": 0.20588
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx033",
+        "similarity": 0.37143
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa003",
+        "similarity": 0.28571
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba007",
+        "similarity": 0.14634
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb063": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0617",
+        "similarity": 0.11628
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx036",
+        "similarity": 0.13514
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa006",
+        "similarity": 0.13514
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba008",
+        "similarity": 0.14286
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb013",
+        "similarity": 0.02941
+      }
+    },
+    "sealcb064": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0180",
+        "similarity": 0.07895
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby003",
+        "similarity": 0.10526
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac154",
+        "similarity": 0.13953
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb065",
+        "similarity": 0.09524
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb017",
+        "similarity": 0.04545
+      }
+    },
+    "sealcb065": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1042",
+        "similarity": 0.05882
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx060",
+        "similarity": 0.04878
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab063",
+        "similarity": 0.1
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb084",
+        "similarity": 0.04444
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb066": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0056",
+        "similarity": 0.2381
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx039",
+        "similarity": 0.09756
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac149",
+        "similarity": 0.26316
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb077",
+        "similarity": 0.15909
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb067": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0676",
+        "similarity": 0.08696
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx008",
+        "similarity": 0.125
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac135",
+        "similarity": 0.14894
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc125",
+        "similarity": 0.18
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea007",
+        "similarity": 0.06522
+      }
+    },
+    "sealcb068": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0065",
+        "similarity": 0.13158
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby018",
+        "similarity": 0.15152
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa006",
+        "similarity": 0.11429
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb071",
+        "similarity": 0.11765
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb069": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0383",
+        "similarity": 0.2069
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby013",
+        "similarity": 0.10714
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab091",
+        "similarity": 0.17143
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb080",
+        "similarity": 0.07143
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb070": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1342",
+        "similarity": 0.10811
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby001",
+        "similarity": 0.17143
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa039",
+        "similarity": 0.12821
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb060",
+        "similarity": 0.2
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb071": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0635",
+        "similarity": 0.07143
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx046",
+        "similarity": 0.10811
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac147",
+        "similarity": 0.12821
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb085",
+        "similarity": 0.08571
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb072": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0108",
+        "similarity": 0.16129
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx011",
+        "similarity": 0.12195
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac161",
+        "similarity": 0.11905
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc123",
+        "similarity": 0.33333
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea008",
+        "similarity": 0.02381
+      }
+    },
+    "sealcb073": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "more118",
+        "similarity": 0.125
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx047",
+        "similarity": 0.075
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa027",
+        "similarity": 0.1
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb090",
+        "similarity": 0.08571
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02564
+      }
+    },
+    "sealcb074": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0534",
+        "similarity": 0.09375
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx000",
+        "similarity": 0.07317
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac128",
+        "similarity": 0.06383
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba002",
+        "similarity": 0.06522
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb075": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0487",
+        "similarity": 0.14286
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby005",
+        "similarity": 0.2
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac143",
+        "similarity": 0.20513
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba027",
+        "similarity": 0.22727
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb023",
+        "similarity": 0.02326
+      }
+    },
+    "sealcb076": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0055",
+        "similarity": 0.2963
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby026",
+        "similarity": 0.14706
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa031",
+        "similarity": 0.11765
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb076",
+        "similarity": 0.11111
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb077": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0128",
+        "similarity": 0.11429
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx006",
+        "similarity": 0.25
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa048",
+        "similarity": 0.19512
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba026",
+        "similarity": 0.28205
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb078": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0208",
+        "similarity": 0.13889
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx044",
+        "similarity": 0.125
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab085",
+        "similarity": 0.10204
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc163",
+        "similarity": 0.12195
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec031",
+        "similarity": 0.05769
+      }
+    },
+    "sealcb079": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0949",
+        "similarity": 0.11111
+      },
+      "selection": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac147",
+        "similarity": 0.11111
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba037",
+        "similarity": 0.09677
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb080": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0168",
+        "similarity": 0.16129
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby016",
+        "similarity": 0.16216
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab079",
+        "similarity": 0.14286
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc157",
+        "similarity": 0.21875
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb020",
+        "similarity": 0.02439
+      }
+    },
+    "sealcb081": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1442",
+        "similarity": 0.13953
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby025",
+        "similarity": 0.18919
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac156",
+        "similarity": 0.14634
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc156",
+        "similarity": 0.17778
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02381
+      }
+    },
+    "sealcb082": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0834",
+        "similarity": 0.08
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby024",
+        "similarity": 0.09524
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa019",
+        "similarity": 0.13953
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc149",
+        "similarity": 0.10204
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb083": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0036",
+        "similarity": 0.1
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby005",
+        "similarity": 0.09302
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa035",
+        "similarity": 0.07143
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb068",
+        "similarity": 0.15
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb084": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0074",
+        "similarity": 0.17391
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby061",
+        "similarity": 0.22857
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac134",
+        "similarity": 0.14286
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb062",
+        "similarity": 0.13636
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb085": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "train219",
+        "similarity": 0.16667
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby012",
+        "similarity": 0.09524
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab073",
+        "similarity": 0.09302
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc142",
+        "similarity": 0.09756
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec024",
+        "similarity": 0.04762
+      }
+    },
+    "sealcb086": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0215",
+        "similarity": 0.20513
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby010",
+        "similarity": 0.08511
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac133",
+        "similarity": 0.31707
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba011",
+        "similarity": 0.14
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb087": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0931",
+        "similarity": 0.09091
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby028",
+        "similarity": 0.09677
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa043",
+        "similarity": 0.18182
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc143",
+        "similarity": 0.075
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb088": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0094",
+        "similarity": 0.09524
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx026",
+        "similarity": 0.14706
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa017",
+        "similarity": 0.12821
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba014",
+        "similarity": 0.15909
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb089": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0537",
+        "similarity": 0.21053
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx052",
+        "similarity": 0.2
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac139",
+        "similarity": 0.20513
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb084",
+        "similarity": 0.17073
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.075
+      }
+    },
+    "sealcb090": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0114",
+        "similarity": 0.2069
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby027",
+        "similarity": 0.12195
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa021",
+        "similarity": 0.17073
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba000",
+        "similarity": 0.34286
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb091": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0126",
+        "similarity": 0.15625
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx021",
+        "similarity": 0.20588
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa011",
+        "similarity": 0.17143
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb075",
+        "similarity": 0.25714
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb092": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0516",
+        "similarity": 0.14815
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby041",
+        "similarity": 0.08824
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac150",
+        "similarity": 0.10256
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb067",
+        "similarity": 0.11429
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb093": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0106",
+        "similarity": 0.15385
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby020",
+        "similarity": 0.07692
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac166",
+        "similarity": 0.05882
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc126",
+        "similarity": 0.40909
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec034",
+        "similarity": 0.03448
+      }
+    },
+    "sealcb094": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0074",
+        "similarity": 0.13043
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx040",
+        "similarity": 0.15
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa009",
+        "similarity": 0.18421
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba031",
+        "similarity": 0.225
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb095": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1286",
+        "similarity": 0.08333
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby001",
+        "similarity": 0.11111
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa039",
+        "similarity": 0.19444
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba032",
+        "similarity": 0.14634
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb096": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0590",
+        "similarity": 0.13208
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby020",
+        "similarity": 0.13514
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac140",
+        "similarity": 0.16
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb062",
+        "similarity": 0.125
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb023",
+        "similarity": 0.02174
+      }
+    },
+    "sealcb097": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0168",
+        "similarity": 0.18919
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby058",
+        "similarity": 0.12821
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab100",
+        "similarity": 0.2
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba007",
+        "similarity": 0.16279
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb016",
+        "similarity": 0.02222
+      }
+    },
+    "sealcb098": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "extend0948",
+        "similarity": 0.09756
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby028",
+        "similarity": 0.17647
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac148",
+        "similarity": 0.09091
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc145",
+        "similarity": 0.1
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec025",
+        "similarity": 0.02174
+      }
+    },
+    "sealcb099": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0215",
+        "similarity": 0.12195
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby010",
+        "similarity": 0.13636
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac127",
+        "similarity": 0.13333
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb072",
+        "similarity": 0.18605
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02326
+      }
+    },
+    "sealcb100": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0555",
+        "similarity": 0.125
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx009",
+        "similarity": 0.10256
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac137",
+        "similarity": 0.14286
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba048",
+        "similarity": 0.09524
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea008",
+        "similarity": 0.05
+      }
+    },
+    "sealcb101": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0161",
+        "similarity": 0.09677
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby049",
+        "similarity": 0.1
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac162",
+        "similarity": 0.09756
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba056",
+        "similarity": 0.06667
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb102": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0139",
+        "similarity": 0.10345
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx049",
+        "similarity": 0.05882
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa043",
+        "similarity": 0.05405
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc129",
+        "similarity": 0.03333
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb012",
+        "similarity": 0.02564
+      }
+    },
+    "sealcb103": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1413",
+        "similarity": 0.15
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby051",
+        "similarity": 0.125
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac127",
+        "similarity": 0.15789
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb081",
+        "similarity": 0.10526
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb104": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0181",
+        "similarity": 0.16129
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx055",
+        "similarity": 0.11765
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac168",
+        "similarity": 0.10526
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba043",
+        "similarity": 0.0625
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea003",
+        "similarity": 0.03226
+      }
+    },
+    "sealcb105": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair1011",
+        "similarity": 0.1
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby015",
+        "similarity": 0.05405
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab104",
+        "similarity": 0.11429
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc164",
+        "similarity": 0.05128
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb016",
+        "similarity": 0.02632
+      }
+    },
+    "sealcb106": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0130",
+        "similarity": 0.09524
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby060",
+        "similarity": 0.05263
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa010",
+        "similarity": 0.04878
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb103",
+        "similarity": 0.04255
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb107": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0147",
+        "similarity": 0.25641
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby052",
+        "similarity": 0.15
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac165",
+        "similarity": 0.13953
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba041",
+        "similarity": 0.08696
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea003",
+        "similarity": 0.02632
+      }
+    },
+    "sealcb108": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0186",
+        "similarity": 0.125
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx061",
+        "similarity": 0.05714
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab110",
+        "similarity": 0.05128
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba045",
+        "similarity": 0.02778
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb109": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0053",
+        "similarity": 0.14286
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby062",
+        "similarity": 0.10256
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac137",
+        "similarity": 0.14286
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba041",
+        "similarity": 0.11628
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec025",
+        "similarity": 0.07143
+      }
+    },
+    "sealcb110": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "extend0476",
+        "similarity": 0.06383
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby041",
+        "similarity": 0.04762
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab105",
+        "similarity": 0.06818
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc166",
+        "similarity": 0.06977
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb111": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1354",
+        "similarity": 0.14894
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby047",
+        "similarity": 0.09524
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab103",
+        "similarity": 0.5
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb102",
+        "similarity": 0.16216
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb020",
+        "similarity": 0.04651
+      }
+    },
+    "sealcb112": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0174",
+        "similarity": 0.02857
+      },
+      "selection": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "retired": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb076",
+        "similarity": 0.02941
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcb113": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0216",
+        "similarity": 0.27273
+      },
+      "selection": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac172",
+        "similarity": 0.08333
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc179",
+        "similarity": 0.02778
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea000",
+        "similarity": 0.11765
+      }
+    },
+    "sealcb114": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0270",
+        "similarity": 0.09375
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx063",
+        "similarity": 0.05128
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac177",
+        "similarity": 0.06977
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc158",
+        "similarity": 0.02778
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea008",
+        "similarity": 0.02564
+      }
+    },
+    "sealcb115": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0232",
+        "similarity": 0.12903
+      },
+      "selection": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa046",
+        "similarity": 0.06667
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec033",
+        "similarity": 0.05714
+      }
+    },
+    "sealcb116": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0881",
+        "similarity": 0.10714
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby052",
+        "similarity": 0.08333
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab116",
+        "similarity": 0.11765
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc127",
+        "similarity": 0.05128
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb023",
+        "similarity": 0.02857
+      }
+    },
+    "sealcb117": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0446",
+        "similarity": 0.06667
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby015",
+        "similarity": 0.06061
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab063",
+        "similarity": 0.05714
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc164",
+        "similarity": 0.05714
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02941
+      }
+    },
+    "sealcb118": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0840",
+        "similarity": 0.07692
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx009",
+        "similarity": 0.05882
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac166",
+        "similarity": 0.05714
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba048",
+        "similarity": 0.08333
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb019",
+        "similarity": 0.06667
+      }
+    },
+    "sealcb119": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0253",
+        "similarity": 0.11538
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx071",
+        "similarity": 0.03846
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab118",
+        "similarity": 0.13333
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc175",
+        "similarity": 0.125
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea006",
+        "similarity": 0.03571
+      }
+    },
+    "sealcc120": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0085",
+        "similarity": 0.26087
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx038",
+        "similarity": 0.16667
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab060",
+        "similarity": 0.54167
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc130",
+        "similarity": 0.38462
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc121": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0824",
+        "similarity": 0.10714
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby019",
+        "similarity": 0.09375
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac137",
+        "similarity": 0.10526
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb092",
+        "similarity": 0.10345
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea008",
+        "similarity": 0.05882
+      }
+    },
+    "sealcc122": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0641",
+        "similarity": 0.19048
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby009",
+        "similarity": 0.17647
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac131",
+        "similarity": 0.15385
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc136",
+        "similarity": 0.18182
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea008",
+        "similarity": 0.05405
+      }
+    },
+    "sealcc123": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0074",
+        "similarity": 0.22727
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby020",
+        "similarity": 0.26667
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac140",
+        "similarity": 0.25581
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb062",
+        "similarity": 0.21951
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.075
+      }
+    },
+    "sealcc124": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0719",
+        "similarity": 0.13636
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby051",
+        "similarity": 0.17073
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab090",
+        "similarity": 0.10204
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb063",
+        "similarity": 0.29167
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02083
+      }
+    },
+    "sealcc125": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0308",
+        "similarity": 0.13889
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby015",
+        "similarity": 0.09677
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab078",
+        "similarity": 0.1875
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba030",
+        "similarity": 0.14286
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc126": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0041",
+        "similarity": 0.18421
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx035",
+        "similarity": 0.17949
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa011",
+        "similarity": 0.125
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc142",
+        "similarity": 0.41176
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb017",
+        "similarity": 0.04651
+      }
+    },
+    "sealcc127": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0360",
+        "similarity": 0.125
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby029",
+        "similarity": 0.09091
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac157",
+        "similarity": 0.11111
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba001",
+        "similarity": 0.07692
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc128": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0104",
+        "similarity": 0.11111
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby000",
+        "similarity": 0.2
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa029",
+        "similarity": 0.11628
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb102",
+        "similarity": 0.1
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc129": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0129",
+        "similarity": 0.14634
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby041",
+        "similarity": 0.10526
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac134",
+        "similarity": 0.14286
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc121",
+        "similarity": 0.16279
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb020",
+        "similarity": 0.02174
+      }
+    },
+    "sealcc130": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0170",
+        "similarity": 0.23684
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby008",
+        "similarity": 0.13636
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa025",
+        "similarity": 0.22222
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc146",
+        "similarity": 0.1875
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02326
+      }
+    },
+    "sealcc131": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "train349",
+        "similarity": 0.15152
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby045",
+        "similarity": 0.14706
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab068",
+        "similarity": 0.08108
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb084",
+        "similarity": 0.22857
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc132": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0082",
+        "similarity": 0.25714
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx035",
+        "similarity": 0.21622
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac159",
+        "similarity": 0.15385
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc121",
+        "similarity": 0.14286
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc133": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair1074",
+        "similarity": 0.10345
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby004",
+        "similarity": 0.15385
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac163",
+        "similarity": 0.09524
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb066",
+        "similarity": 0.06818
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc134": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0834",
+        "similarity": 0.15217
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby008",
+        "similarity": 0.27027
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac135",
+        "similarity": 0.14286
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba021",
+        "similarity": 0.21951
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc135": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0469",
+        "similarity": 0.27586
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby031",
+        "similarity": 0.175
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab092",
+        "similarity": 0.13158
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba015",
+        "similarity": 0.2
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02632
+      }
+    },
+    "sealcc136": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0438",
+        "similarity": 0.17647
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby027",
+        "similarity": 0.17949
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac146",
+        "similarity": 0.2439
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc120",
+        "similarity": 0.17949
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc137": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "train257",
+        "similarity": 0.22581
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby027",
+        "similarity": 0.10811
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab067",
+        "similarity": 0.125
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb070",
+        "similarity": 0.17073
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc138": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0079",
+        "similarity": 0.13043
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby029",
+        "similarity": 0.03226
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa010",
+        "similarity": 0.14815
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb083",
+        "similarity": 0.09677
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc139": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0029",
+        "similarity": 0.07692
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx019",
+        "similarity": 0.075
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac133",
+        "similarity": 0.15
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba036",
+        "similarity": 0.09091
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc140": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0813",
+        "similarity": 0.21622
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby011",
+        "similarity": 0.28125
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa027",
+        "similarity": 0.48148
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb074",
+        "similarity": 0.15625
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc141": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1442",
+        "similarity": 0.16216
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby025",
+        "similarity": 0.15152
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac156",
+        "similarity": 0.20588
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb070",
+        "similarity": 0.225
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb023",
+        "similarity": 0.02778
+      }
+    },
+    "sealcc142": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1183",
+        "similarity": 0.11111
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby048",
+        "similarity": 0.05263
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab063",
+        "similarity": 0.04651
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc153",
+        "similarity": 0.175
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02381
+      }
+    },
+    "sealcc143": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0104",
+        "similarity": 0.11765
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx053",
+        "similarity": 0.12121
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa045",
+        "similarity": 0.12821
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba028",
+        "similarity": 0.11905
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc144": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0641",
+        "similarity": 0.06383
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby023",
+        "similarity": 0.13514
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa035",
+        "similarity": 0.17647
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb068",
+        "similarity": 0.17143
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc145": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0442",
+        "similarity": 0.17857
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx054",
+        "similarity": 0.09375
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab087",
+        "similarity": 0.1875
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc127",
+        "similarity": 0.08108
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb023",
+        "similarity": 0.02941
+      }
+    },
+    "sealcc146": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0531",
+        "similarity": 0.12
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx057",
+        "similarity": 0.17949
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa020",
+        "similarity": 0.14286
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb060",
+        "similarity": 0.11628
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc147": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0498",
+        "similarity": 0.11111
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby006",
+        "similarity": 0.05128
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac142",
+        "similarity": 0.09756
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb082",
+        "similarity": 0.10256
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea003",
+        "similarity": 0.0303
+      }
+    },
+    "sealcc148": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0056",
+        "similarity": 0.14894
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx039",
+        "similarity": 0.09302
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac149",
+        "similarity": 0.13636
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb081",
+        "similarity": 0.23684
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc149": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0052",
+        "similarity": 0.10811
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby004",
+        "similarity": 0.19512
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab064",
+        "similarity": 0.15
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba031",
+        "similarity": 0.2439
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc150": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0215",
+        "similarity": 0.17949
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby031",
+        "similarity": 0.15556
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab103",
+        "similarity": 0.2439
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb102",
+        "similarity": 0.12195
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.02326
+      }
+    },
+    "sealcc151": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0206",
+        "similarity": 0.17647
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby038",
+        "similarity": 0.07143
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa046",
+        "similarity": 0.0625
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba021",
+        "similarity": 0.07317
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec033",
+        "similarity": 0.05405
+      }
+    },
+    "sealcc152": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0860",
+        "similarity": 0.17241
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx007",
+        "similarity": 0.07317
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac139",
+        "similarity": 0.10256
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc127",
+        "similarity": 0.12821
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb023",
+        "similarity": 0.02632
+      }
+    },
+    "sealcc153": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0104",
+        "similarity": 0.08333
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby047",
+        "similarity": 0.17949
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab072",
+        "similarity": 0.14286
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba017",
+        "similarity": 0.07692
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea003",
+        "similarity": 0.02778
+      }
+    },
+    "sealcc154": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1363",
+        "similarity": 0.1087
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx035",
+        "similarity": 0.07692
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac154",
+        "similarity": 0.1
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc121",
+        "similarity": 0.09756
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea008",
+        "similarity": 0.05405
+      }
+    },
+    "sealcc155": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0208",
+        "similarity": 0.10345
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby042",
+        "similarity": 0.20588
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa016",
+        "similarity": 0.23529
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc130",
+        "similarity": 0.3
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc156": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "train219",
+        "similarity": 0.08571
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby014",
+        "similarity": 0.08108
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac158",
+        "similarity": 0.1087
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc152",
+        "similarity": 0.06667
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc157": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0573",
+        "similarity": 0.14894
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby009",
+        "similarity": 0.10526
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa008",
+        "similarity": 0.09091
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb061",
+        "similarity": 0.21429
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc158": {
+      "named": false,
+      "implicit": true,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0074",
+        "similarity": 0.225
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby020",
+        "similarity": 0.26923
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac140",
+        "similarity": 0.16667
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb062",
+        "similarity": 0.25
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc159": {
+      "named": true,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0769",
+        "similarity": 0.07692
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx026",
+        "similarity": 0.13333
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa017",
+        "similarity": 0.11429
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba005",
+        "similarity": 0.07895
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc160": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "situ1393",
+        "similarity": 0.10811
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx036",
+        "similarity": 0.07692
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab073",
+        "similarity": 0.11905
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba042",
+        "similarity": 0.07143
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea008",
+        "similarity": 0.02564
+      }
+    },
+    "sealcc161": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0190",
+        "similarity": 0.08571
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx048",
+        "similarity": 0.28571
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac160",
+        "similarity": 0.19355
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba040",
+        "similarity": 0.13333
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec028",
+        "similarity": 0.02703
+      }
+    },
+    "sealcc162": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0181",
+        "similarity": 0.17143
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby055",
+        "similarity": 0.18919
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa041",
+        "similarity": 0.14286
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc165",
+        "similarity": 0.08889
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea003",
+        "similarity": 0.02778
+      }
+    },
+    "sealcc163": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0005",
+        "similarity": 0.19355
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby000",
+        "similarity": 0.05128
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab069",
+        "similarity": 0.04762
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba035",
+        "similarity": 0.13889
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc164": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0499",
+        "similarity": 0.075
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby002",
+        "similarity": 0.08824
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab098",
+        "similarity": 0.06452
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc171",
+        "similarity": 0.06061
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc165": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0209",
+        "similarity": 0.05405
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby061",
+        "similarity": 0.05556
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab105",
+        "similarity": 0.08108
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc166",
+        "similarity": 0.08333
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb016",
+        "similarity": 0.02703
+      }
+    },
+    "sealcc166": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0729",
+        "similarity": 0.08571
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx051",
+        "similarity": 0.05556
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa046",
+        "similarity": 0.09375
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc170",
+        "similarity": 0.05405
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec033",
+        "similarity": 0.05263
+      }
+    },
+    "sealcc167": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0186",
+        "similarity": 0.27586
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx061",
+        "similarity": 0.15152
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab110",
+        "similarity": 0.27273
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba045",
+        "similarity": 0.15152
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec025",
+        "similarity": 0.025
+      }
+    },
+    "sealcc168": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0189",
+        "similarity": 0.2
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby038",
+        "similarity": 0.02941
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealab111",
+        "similarity": 0.17073
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb110",
+        "similarity": 0.1
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea004",
+        "similarity": 0.05263
+      }
+    },
+    "sealcc169": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0139",
+        "similarity": 0.12121
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby048",
+        "similarity": 0.05405
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac160",
+        "similarity": 0.04762
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc160",
+        "similarity": 0.05128
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb012",
+        "similarity": 0.02273
+      }
+    },
+    "sealcc170": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "situ0729",
+        "similarity": 0.09302
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby057",
+        "similarity": 0.05263
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac141",
+        "similarity": 0.04651
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc135",
+        "similarity": 0.05128
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb017",
+        "similarity": 0.04762
+      }
+    },
+    "sealcc171": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": false,
+      "unitClue": true,
+      "fit": {
+        "exact": false,
+        "nearest": "train219",
+        "similarity": 0.14286
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx051",
+        "similarity": 0.06977
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac163",
+        "similarity": 0.08511
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb099",
+        "similarity": 0.06
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb023",
+        "similarity": 0.02326
+      }
+    },
+    "sealcc172": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0287",
+        "similarity": 0.03333
+      },
+      "selection": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac175",
+        "similarity": 0.02632
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealba056",
+        "similarity": 0.19231
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc173": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0213",
+        "similarity": 0.05714
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby010",
+        "similarity": 0.02381
+      },
+      "retired": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb118",
+        "similarity": 0.02703
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc174": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0558",
+        "similarity": 0.06897
+      },
+      "selection": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac174",
+        "similarity": 0.05
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb118",
+        "similarity": 0.02778
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec034",
+        "similarity": 0.06452
+      }
+    },
+    "sealcc175": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "more261",
+        "similarity": 0.04
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby057",
+        "similarity": 0.0303
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealaa043",
+        "similarity": 0.02778
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc158",
+        "similarity": 0.03125
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freea008",
+        "similarity": 0.02857
+      }
+    },
+    "sealcc176": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "pair0217",
+        "similarity": 0.18919
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "caliby066",
+        "similarity": 0.02632
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac172",
+        "similarity": 0.28571
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc179",
+        "similarity": 0.04878
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb015",
+        "similarity": 0.11765
+      }
+    },
+    "sealcc177": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx064",
+        "similarity": 0.04762
+      },
+      "retired": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb118",
+        "similarity": 0.05
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": null,
+        "similarity": 0
+      }
+    },
+    "sealcc178": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "train382",
+        "similarity": 0.02778
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx071",
+        "similarity": 0.0303
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac175",
+        "similarity": 0.02439
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbb119",
+        "similarity": 0.02222
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freec034",
+        "similarity": 0.02857
+      }
+    },
+    "sealcc179": {
+      "named": false,
+      "implicit": false,
+      "noCanonicalName": true,
+      "unitClue": false,
+      "fit": {
+        "exact": false,
+        "nearest": "implicit0249",
+        "similarity": 0.09677
+      },
+      "selection": {
+        "exact": false,
+        "nearest": "calibx007",
+        "similarity": 0.07692
+      },
+      "retired": {
+        "exact": false,
+        "nearest": "sealac139",
+        "similarity": 0.07895
+      },
+      "prior-holdout": {
+        "exact": false,
+        "nearest": "sealbc172",
+        "similarity": 0.11765
+      },
+      "prior-free": {
+        "exact": false,
+        "nearest": "freeb019",
+        "similarity": 0.02941
+      }
+    }
+  }
+}

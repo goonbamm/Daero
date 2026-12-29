@@ -1,0 +1,81 @@
+{
+  "train": {
+    "n": 4976,
+    "supported": 3216,
+    "outside": 1760,
+    "meanChars": [
+      25.192,
+      20.07
+    ],
+    "uniquePlans": 96,
+    "untrainedPlans": 0,
+    "voices": {
+      "F1": 810,
+      "F2": 810,
+      "F3": 832,
+      "M1": 838,
+      "M2": 832,
+      "M3": 854
+    }
+  },
+  "originalDevelopment": {
+    "n": 144,
+    "supported": 96,
+    "outside": 48,
+    "meanChars": [
+      20.865,
+      17.688
+    ],
+    "uniquePlans": 96,
+    "untrainedPlans": 0,
+    "voices": {
+      "F4": 72,
+      "M4": 72
+    }
+  },
+  "additionalDevelopment": {
+    "n": 180,
+    "supported": 120,
+    "outside": 60,
+    "meanChars": [
+      23.675,
+      19.983
+    ],
+    "uniquePlans": 120,
+    "untrainedPlans": 24,
+    "voices": {
+      "F5": 90,
+      "M5": 90
+    }
+  },
+  "readSpeechDevelopment": 64,
+  "headParameters": 267312,
+  "trainedInThisStudy": 0,
+  "policy": {
+    "mix": 0.5,
+    "draft": 0.6,
+    "final": 0.6,
+    "core": false
+  },
+  "distinctOlderPCM": 7748,
+  "priorTexts": 7865,
+  "test": {
+    "n": 180,
+    "supported": 120,
+    "outside": 60,
+    "meanChars": [
+      25.308,
+      23.717
+    ],
+    "uniquePlans": 120,
+    "untrainedPlans": 24,
+    "voices": {
+      "F5": 90,
+      "M5": 90
+    }
+  },
+  "testSHA256": "6e39df02cc4657dd30bdae92263fd76c9b568042bff251d0d9fca1c88da59eeb",
+  "omittedFromWeightTraining": 24,
+  "omittedFromPolicySelection": 0,
+  "distinctAcrossRounds": 7928
+}
