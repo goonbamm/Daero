@@ -1,0 +1,20 @@
+--- ui/action.mjs
++++ ui/action.mjs
+@@ -64,15 +64,11 @@
+     await input.fill(value)
+     row.writes.push([field, await input.inputValue()])
+   }
+-  const enabled = panel.locator('button.primary:enabled:visible')
+-  row.enabled = await enabled.allInnerTexts()
+-  const button =
+-    row.enabled.length > 1 ? enabled.filter({ hasText: /^(추가|저장|기록|등록)$/ }) : enabled
+-  if ((await button.count()) !== 1) {
++  const button = panel.locator('button.primary')
++  if ((await button.count()) !== 1 || !(await button.isEnabled())) {
+     row.stop = 'unavailable'
+     return
+   }
+-  row.selected = await button.innerText()
+   const { elapsed: when, ...before } = await page.evaluate(screen)
+   row.before = before
+   row.filledMs = when

@@ -1,4 +1,5 @@
 """Reproducible research artifacts. Export only named models and check their hashes."""
+
 import hashlib
 import json
 import sys
@@ -15,7 +16,9 @@ def archive(root, target, fits):
                 assert hashlib.sha256(raw).hexdigest() == run["modelSha256"]
                 entry = zipfile.ZipInfo(name)
                 entry.external_attr = 0o100644 << 16
-                out.writestr(entry, raw, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+                out.writestr(
+                    entry, raw, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9
+                )
 
 
 if __name__ == "__main__":

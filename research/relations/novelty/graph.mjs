@@ -30,6 +30,15 @@ export function targets(rows, required) {
   return selected
 }
 
+// For counterfactuals, never credit a side effect that is only reachable
+// through the optional write guards of the selected display.
+export function coreSlots(packet, required) {
+  const rows = unpack(packet)
+  const selected = targets(rows, required)
+  check(selected.length === 1, 'choose one result')
+  return [...slice(rows, selected[0], false).keys()].filter(Number.isInteger).sort((a, b) => a - b)
+}
+
 const writes = new Set(['append', 'upsert', 'register', 'appendTo'])
 const effects = new Set(['guard', 'replace', 'transfer', 'acquire', 'release', 'clear'])
 const groups = new Set(['gSum', 'gMean', 'gHigh', 'gLow', 'gCount'])

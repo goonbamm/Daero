@@ -1,0 +1,47 @@
+{
+  "unit": "seconds",
+  "ceiling": 1800,
+  "clock": "bash time",
+  "processes": [
+    {
+      "file": "fit-1024.json",
+      "processClock": {
+        "real": 14.472,
+        "user": 12.843,
+        "sys": 1.397
+      },
+      "timeLog": "real 14.472 user 12.843 sys 1.397\n",
+      "clockSha256": "6c4d5170deb3cee7ea23b5a96a3541c0ede1611488032b51d9824082d0fa2b4b"
+    },
+    {
+      "file": "fit-8192.json",
+      "processClock": {
+        "real": 42.377,
+        "user": 40.854,
+        "sys": 1.408
+      },
+      "timeLog": "real 42.377 user 40.854 sys 1.408\n",
+      "clockSha256": "e0ff0290c460e2b06bcc5a1a88964f888f3c605acc4a4b8987cecf8a6a42228c"
+    },
+    {
+      "file": "aligned/fit-1024.json",
+      "processClock": {
+        "real": 9.288,
+        "user": 7.951,
+        "sys": 1.079
+      },
+      "timeLog": "real 9.288 user 7.951 sys 1.079\n",
+      "clockSha256": "fbe5fc02bfd9baabce8fe914a5039840ac7eeb45fa5e69b6970545cb177ea2c1"
+    },
+    {
+      "file": "aligned/fit-8192.json",
+      "processClock": {
+        "real": 28.587,
+        "user": 27.469,
+        "sys": 1.093
+      },
+      "timeLog": "real 28.587 user 27.469 sys 1.093\n",
+      "clockSha256": "434e0c4773306380c1e162d6f6c3017b062d42a640f02152202467710c59cc34"
+    }
+  ]
+}

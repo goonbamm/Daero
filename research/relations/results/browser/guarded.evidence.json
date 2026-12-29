@@ -1,0 +1,600 @@
+{
+  "hash": "dcf07b0d41620cc45a277027f27b8d8b09b6a0e3aeafd3143260d7b958152b20",
+  "candidate": "cbd7669dfccdb882053aa0bb02c10db5f40e5159f9728da4b68e008f186bf09b",
+  "control": "d9be1fc4f50775b4e4cccb8f34bf7ee23dc41ceb692a263b61d0628f6342bcb9",
+  "timingPassed": true,
+  "errors": 0,
+  "submit": {
+    "control": {
+      "attempts": 96,
+      "correct": 0,
+      "declined": 12,
+      "wrong": 84,
+      "visibleButton": 70,
+      "correctAndVisible": 0,
+      "noOverflow": true,
+      "allMs": {
+        "n": 96,
+        "p50": 30,
+        "p95": 73
+      },
+      "whenCorrectMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "prefixMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "correct250": 0,
+      "correct1000": 0,
+      "correct2000": 0,
+      "allCorrectIds": 0,
+      "successById": {
+        "write-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "expected one button"
+          ]
+        },
+        "write-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "expected one button"
+          ]
+        },
+        "scope-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "missing key"
+          ]
+        },
+        "scope-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "missing key"
+          ]
+        },
+        "bound-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "expected one button"
+          ]
+        },
+        "bound-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "expected one button"
+          ]
+        },
+        "cap-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "stale"
+          ]
+        },
+        "cap-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "stale"
+          ]
+        },
+        "order-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "quantity"
+          ]
+        },
+        "order-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "quantity"
+          ]
+        },
+        "clock-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "time inputs"
+          ]
+        },
+        "clock-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "expected one button"
+          ]
+        },
+        "due-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "date inputs"
+          ]
+        },
+        "due-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "date inputs"
+          ]
+        },
+        "rank-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "quantity"
+          ]
+        },
+        "rank-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "quantity"
+          ]
+        }
+      },
+      "bothCorrectMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    },
+    "candidate": {
+      "attempts": 96,
+      "correct": 96,
+      "declined": 0,
+      "wrong": 0,
+      "visibleButton": 96,
+      "correctAndVisible": 96,
+      "noOverflow": true,
+      "allMs": {
+        "n": 96,
+        "p50": 28.2,
+        "p95": 33.4
+      },
+      "whenCorrectMs": {
+        "n": 96,
+        "p50": 28.2,
+        "p95": 33.4
+      },
+      "prefixMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "correct250": 96,
+      "correct1000": 96,
+      "correct2000": 96,
+      "allCorrectIds": 16,
+      "successById": {
+        "write-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "write-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "scope-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "scope-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "bound-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "bound-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "cap-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "cap-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "order-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "order-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "clock-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "clock-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "due-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "due-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "rank-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "rank-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        }
+      },
+      "bothCorrectMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    }
+  },
+  "typing": {
+    "control": {
+      "attempts": 96,
+      "correct": 0,
+      "declined": 12,
+      "wrong": 84,
+      "visibleButton": 70,
+      "correctAndVisible": 0,
+      "noOverflow": true,
+      "allMs": {
+        "n": 96,
+        "p50": 23.85,
+        "p95": 31.4
+      },
+      "whenCorrectMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "prefixMs": {
+        "n": 7398,
+        "p50": 23.1,
+        "p95": 31.6
+      },
+      "correct250": 0,
+      "correct1000": 0,
+      "correct2000": 0,
+      "allCorrectIds": 0,
+      "successById": {
+        "write-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "expected one button"
+          ]
+        },
+        "write-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "expected one button"
+          ]
+        },
+        "scope-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "missing key"
+          ]
+        },
+        "scope-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "missing key"
+          ]
+        },
+        "bound-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "expected one button"
+          ]
+        },
+        "bound-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "expected one button"
+          ]
+        },
+        "cap-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "stale"
+          ]
+        },
+        "cap-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "stale"
+          ]
+        },
+        "order-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "quantity"
+          ]
+        },
+        "order-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "quantity"
+          ]
+        },
+        "clock-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "time inputs"
+          ]
+        },
+        "clock-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "expected one button"
+          ]
+        },
+        "due-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "date inputs"
+          ]
+        },
+        "due-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "date inputs"
+          ]
+        },
+        "rank-1-a": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "quantity"
+          ]
+        },
+        "rank-1-b": {
+          "success": 0,
+          "visits": 6,
+          "reasons": [
+            "quantity"
+          ]
+        }
+      },
+      "bothCorrectMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    },
+    "candidate": {
+      "attempts": 96,
+      "correct": 96,
+      "declined": 0,
+      "wrong": 0,
+      "visibleButton": 96,
+      "correctAndVisible": 96,
+      "noOverflow": true,
+      "allMs": {
+        "n": 96,
+        "p50": 10.55,
+        "p95": 31
+      },
+      "whenCorrectMs": {
+        "n": 96,
+        "p50": 10.55,
+        "p95": 31
+      },
+      "prefixMs": {
+        "n": 7398,
+        "p50": 13.7,
+        "p95": 31.8
+      },
+      "correct250": 96,
+      "correct1000": 96,
+      "correct2000": 96,
+      "allCorrectIds": 16,
+      "successById": {
+        "write-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "write-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "scope-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "scope-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "bound-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "bound-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "cap-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "cap-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "order-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "order-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "clock-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "clock-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "due-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "due-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "rank-1-a": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        },
+        "rank-1-b": {
+          "success": 6,
+          "visits": 6,
+          "reasons": [
+            "ok"
+          ]
+        }
+      },
+      "bothCorrectMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    }
+  },
+  "layoutPassed": true
+}

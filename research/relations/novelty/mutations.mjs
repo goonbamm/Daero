@@ -15,6 +15,7 @@ const alternatives = [
   ['gHigh', 'gLow'],
   ['add', 'sub'],
   ['min', 'max'],
+  ['mul', 'div'],
   ['and', 'or'],
 ]
 const bypass = new Set([
@@ -83,6 +84,13 @@ export function mutations(packet, required) {
       attempt({ kind: 'operator', slot, from, to }, variant)
     }
     if (from === 'guard') attempt({ kind: 'drop', slot, from }, omit(slots, slot))
+    // A swapped duration keeps the same typed controls and clock inputs.
+    // Still require a changed observed value, never an invalid write.
+    if (from === 'elapsed') {
+      const variant = structuredClone(slots)
+      variant[slot].splice(2, 2, args[1], args[0])
+      attempt({ kind: 'swap', slot, from }, variant)
+    }
     if (bypass.has(from)) {
       const to =
         ['min', 'max', 'mul', 'add'].includes(from) && rows[args[0]][0] === 'const'

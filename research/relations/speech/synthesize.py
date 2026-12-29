@@ -1,15 +1,15 @@
 """One small public development cohort. Local models only, no recordings as input."""
 
 import argparse
+import json
+import sys
 from hashlib import sha256
 from importlib.metadata import version
-import json
 from pathlib import Path
-import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "flow" / "voice"))
-import capture  # noqa: E402
+import capture
 
 
 def main():

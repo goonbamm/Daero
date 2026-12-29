@@ -1,0 +1,128 @@
+{
+  "hash": "7577807f86b33aed8b82234bb59d27c74f0d01ff2b82708ad49ce76efdf027a4",
+  "smoke": true,
+  "release": {
+    "total": 4,
+    "attempted": 1,
+    "success": 1,
+    "p50": 386.8,
+    "p95": 386.8,
+    "within": [
+      0,
+      1,
+      1
+    ],
+    "ids": [
+      "write-1-a"
+    ],
+    "cases": [
+      {
+        "id": "write-1-a",
+        "result": "ok",
+        "afterMs": 386.8,
+        "undoMs": 503.8
+      },
+      {
+        "id": "clock-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "due-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "rank-1-a",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      }
+    ]
+  },
+  "guarded": {
+    "total": 4,
+    "attempted": 1,
+    "success": 0,
+    "p50": null,
+    "p95": null,
+    "within": [
+      0,
+      0,
+      0
+    ],
+    "ids": [],
+    "cases": [
+      {
+        "id": "write-1-a",
+        "result": "value",
+        "afterMs": 388.2,
+        "undoMs": 469.2
+      },
+      {
+        "id": "clock-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "due-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "rank-1-a",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      }
+    ]
+  },
+  "lab": {
+    "total": 4,
+    "attempted": 4,
+    "success": 4,
+    "p50": 267.25,
+    "p95": 442.8,
+    "within": [
+      1,
+      4,
+      4
+    ],
+    "ids": [
+      "write-1-a",
+      "clock-1-b",
+      "due-1-b",
+      "rank-1-a"
+    ],
+    "cases": [
+      {
+        "id": "write-1-a",
+        "result": "ok",
+        "afterMs": 249.5,
+        "undoMs": 332.9
+      },
+      {
+        "id": "clock-1-b",
+        "result": "ok",
+        "afterMs": 263.2,
+        "undoMs": 329.7
+      },
+      {
+        "id": "due-1-b",
+        "result": "ok",
+        "afterMs": 271.3,
+        "undoMs": 572.7
+      },
+      {
+        "id": "rank-1-a",
+        "result": "ok",
+        "afterMs": 442.8,
+        "undoMs": 508.9
+      }
+    ]
+  }
+}

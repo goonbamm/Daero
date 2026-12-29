@@ -1,0 +1,1356 @@
+{
+  "submit": {
+    "all": {
+      "pairs": 96,
+      "labFirst": 48,
+      "time": {
+        "p50": -39.6,
+        "p95": -118.6,
+        "medianRatio": 0.413
+      },
+      "loading": {
+        "p50": -6.138,
+        "p95": -15.344,
+        "medianRatio": 0.987
+      },
+      "rawPaired": {
+        "n": 96,
+        "p50": -39.15,
+        "p95": -14.6
+      },
+      "faster": 95,
+      "tied": 0,
+      "slower": 1,
+      "withinBudgets": true
+    },
+    "omit": {
+      "write-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -37.85,
+          "p95": -55.6,
+          "medianRatio": 0.425
+        },
+        "loading": {
+          "p50": -4.872,
+          "p95": 21.113,
+          "medianRatio": 0.99
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -36.8,
+          "p95": -14.6
+        },
+        "faster": 83,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "scope-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -37.9,
+          "p95": -118.6,
+          "medianRatio": 0.424
+        },
+        "loading": {
+          "p50": -6.138,
+          "p95": -21.45,
+          "medianRatio": 0.987
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -36.8,
+          "p95": -14.6
+        },
+        "faster": 83,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "bound-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -43.05,
+          "p95": -118.6,
+          "medianRatio": 0.393
+        },
+        "loading": {
+          "p50": 0.851,
+          "p95": -21.45,
+          "medianRatio": 1.002
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -43.85,
+          "p95": -14.6
+        },
+        "faster": 83,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "cap-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -41.3,
+          "p95": -118.6,
+          "medianRatio": 0.403
+        },
+        "loading": {
+          "p50": -2.657,
+          "p95": -35.594,
+          "medianRatio": 0.994
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -42.1,
+          "p95": -14.7
+        },
+        "faster": 83,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "order-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -43,
+          "p95": -119.8,
+          "medianRatio": 0.394
+        },
+        "loading": {
+          "p50": -5.522,
+          "p95": -15.344,
+          "medianRatio": 0.988
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -43.85,
+          "p95": -18.6
+        },
+        "faster": 84,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "clock-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -39.95,
+          "p95": -121.3,
+          "medianRatio": 0.41
+        },
+        "loading": {
+          "p50": -11.112,
+          "p95": -15.344,
+          "medianRatio": 0.977
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -40,
+          "p95": -14.7
+        },
+        "faster": 83,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "due-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -38.1,
+          "p95": -113.8,
+          "medianRatio": 0.423
+        },
+        "loading": {
+          "p50": -3.036,
+          "p95": 11.644,
+          "medianRatio": 0.994
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -37.3,
+          "p95": -14.6
+        },
+        "faster": 83,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "rank-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -39.85,
+          "p95": -119.8,
+          "medianRatio": 0.412
+        },
+        "loading": {
+          "p50": -8.663,
+          "p95": -15.344,
+          "medianRatio": 0.982
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -40,
+          "p95": -14.6
+        },
+        "faster": 83,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      }
+    },
+    "byGoal": {
+      "write-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -113.3,
+          "p95": -301.5,
+          "medianRatio": 0.193
+        },
+        "loading": {
+          "p50": -38.338,
+          "p95": -343.508,
+          "medianRatio": 0.921
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -116.8,
+          "p95": -64.8
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "write-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -89.65,
+          "p95": -124.3,
+          "medianRatio": 0.226
+        },
+        "loading": {
+          "p50": 13.004,
+          "p95": -190.166,
+          "medianRatio": 1.029
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -92.3,
+          "p95": -76.8
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "scope-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -57.15,
+          "p95": -66.7,
+          "medianRatio": 0.322
+        },
+        "loading": {
+          "p50": -89.075,
+          "p95": 57.776,
+          "medianRatio": 0.823
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -56.6,
+          "p95": -49.1
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "scope-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -55.15,
+          "p95": -58.2,
+          "medianRatio": 0.337
+        },
+        "loading": {
+          "p50": 13.133,
+          "p95": 56.049,
+          "medianRatio": 1.028
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -55.55,
+          "p95": -48.5
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "bound-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -23.8,
+          "p95": -24.3,
+          "medianRatio": 0.544
+        },
+        "loading": {
+          "p50": -46.645,
+          "p95": 36.63,
+          "medianRatio": 0.902
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -24.05,
+          "p95": -15.1
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "bound-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -23.2,
+          "p95": -37.9,
+          "medianRatio": 0.546
+        },
+        "loading": {
+          "p50": -35.031,
+          "p95": 208.669,
+          "medianRatio": 0.933
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -23.3,
+          "p95": -16.6
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "cap-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -25.85,
+          "p95": -42.4,
+          "medianRatio": 0.511
+        },
+        "loading": {
+          "p50": 87.888,
+          "p95": -3.96,
+          "medianRatio": 1.169
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -25,
+          "p95": -13.5
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": false
+      },
+      "cap-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -34.75,
+          "p95": -69.9,
+          "medianRatio": 0.446
+        },
+        "loading": {
+          "p50": -44.062,
+          "p95": -32.278,
+          "medianRatio": 0.917
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -36.3,
+          "p95": -25.4
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "order-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -19.95,
+          "p95": -9.6,
+          "medianRatio": 0.584
+        },
+        "loading": {
+          "p50": 4.151,
+          "p95": 96.638,
+          "medianRatio": 1.01
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -20.9,
+          "p95": 2
+        },
+        "faster": 5,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "order-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -20.65,
+          "p95": -29.8,
+          "medianRatio": 0.57
+        },
+        "loading": {
+          "p50": -34.98,
+          "p95": -13.72,
+          "medianRatio": 0.928
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -22.3,
+          "p95": -7.8
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "clock-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -47.25,
+          "p95": -53.8,
+          "medianRatio": 0.383
+        },
+        "loading": {
+          "p50": 40.567,
+          "p95": -60.328,
+          "medianRatio": 1.086
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -48.6,
+          "p95": -27.7
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "clock-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -23.15,
+          "p95": -10.4,
+          "medianRatio": 0.564
+        },
+        "loading": {
+          "p50": 65.748,
+          "p95": 41.421,
+          "medianRatio": 1.152
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -21.85,
+          "p95": -10.4
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": false
+      },
+      "due-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -48.45,
+          "p95": -141.4,
+          "medianRatio": 0.361
+        },
+        "loading": {
+          "p50": 18.621,
+          "p95": 48.282,
+          "medianRatio": 1.04
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -49.65,
+          "p95": -27.6
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "due-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -44.3,
+          "p95": -49.4,
+          "medianRatio": 0.388
+        },
+        "loading": {
+          "p50": -32.886,
+          "p95": -155.673,
+          "medianRatio": 0.931
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -45.2,
+          "p95": -37.3
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "rank-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -46.95,
+          "p95": -34.9,
+          "medianRatio": 0.363
+        },
+        "loading": {
+          "p50": 6.649,
+          "p95": -5.661,
+          "medianRatio": 1.014
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -45.6,
+          "p95": -33
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "rank-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -37.6,
+          "p95": -55.4,
+          "medianRatio": 0.432
+        },
+        "loading": {
+          "p50": -6.311,
+          "p95": -72.765,
+          "medianRatio": 0.986
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -37.35,
+          "p95": -35.6
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      }
+    },
+    "byLead": {
+      "control": {
+        "pairs": 48,
+        "labFirst": 0,
+        "time": {
+          "p50": -38.4,
+          "p95": -118.6,
+          "medianRatio": 0.421
+        },
+        "loading": {
+          "p50": -18.918,
+          "p95": -71.758,
+          "medianRatio": 0.96
+        },
+        "rawPaired": {
+          "n": 48,
+          "p50": -37.35,
+          "p95": -14.6
+        },
+        "faster": 48,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "candidate": {
+        "pairs": 48,
+        "labFirst": 48,
+        "time": {
+          "p50": -42.95,
+          "p95": -96.4,
+          "medianRatio": 0.394
+        },
+        "loading": {
+          "p50": 11.001,
+          "p95": 59.01,
+          "medianRatio": 1.024
+        },
+        "rawPaired": {
+          "n": 48,
+          "p50": -43.85,
+          "p95": -15.1
+        },
+        "faster": 47,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      }
+    },
+    "byRepeat": {
+      "1": {
+        "pairs": 48,
+        "labFirst": 24,
+        "time": {
+          "p50": -38.4,
+          "p95": -96.2,
+          "medianRatio": 0.418
+        },
+        "loading": {
+          "p50": -15.196,
+          "p95": 58.379,
+          "medianRatio": 0.969
+        },
+        "rawPaired": {
+          "n": 48,
+          "p50": -38.55,
+          "p95": -13.5
+        },
+        "faster": 47,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "2": {
+        "pairs": 48,
+        "labFirst": 24,
+        "time": {
+          "p50": -41.25,
+          "p95": -141.4,
+          "medianRatio": 0.404
+        },
+        "loading": {
+          "p50": -0.026,
+          "p95": -62.582,
+          "medianRatio": 1
+        },
+        "rawPaired": {
+          "n": 48,
+          "p50": -40,
+          "p95": -15.1
+        },
+        "faster": 48,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      }
+    }
+  },
+  "typing": {
+    "all": {
+      "pairs": 96,
+      "labFirst": 48,
+      "time": {
+        "p50": -3.95,
+        "p95": -0.2,
+        "medianRatio": 0.714
+      },
+      "loading": {
+        "p50": -14.86,
+        "p95": -26.033,
+        "medianRatio": 0.969
+      },
+      "rawPaired": {
+        "n": 96,
+        "p50": -3.55,
+        "p95": 22
+      },
+      "faster": 64,
+      "tied": 0,
+      "slower": 32,
+      "withinBudgets": true
+    },
+    "omit": {
+      "write-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -2.9,
+          "p95": -0.2,
+          "medianRatio": 0.777
+        },
+        "loading": {
+          "p50": -13.155,
+          "p95": 5.243,
+          "medianRatio": 0.972
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -3.5,
+          "p95": 22
+        },
+        "faster": 54,
+        "tied": 0,
+        "slower": 30,
+        "withinBudgets": true
+      },
+      "scope-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -4.1,
+          "p95": 0.2,
+          "medianRatio": 0.706
+        },
+        "loading": {
+          "p50": -13.289,
+          "p95": 12.098,
+          "medianRatio": 0.972
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -3.6,
+          "p95": 21.6
+        },
+        "faster": 57,
+        "tied": 0,
+        "slower": 27,
+        "withinBudgets": true
+      },
+      "bound-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -3.55,
+          "p95": 0.2,
+          "medianRatio": 0.744
+        },
+        "loading": {
+          "p50": -19.053,
+          "p95": -26.033,
+          "medianRatio": 0.96
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -3.5,
+          "p95": 21.6
+        },
+        "faster": 55,
+        "tied": 0,
+        "slower": 29,
+        "withinBudgets": true
+      },
+      "cap-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -3.45,
+          "p95": -0.2,
+          "medianRatio": 0.744
+        },
+        "loading": {
+          "p50": -11.825,
+          "p95": 9.015,
+          "medianRatio": 0.975
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -3.35,
+          "p95": 22
+        },
+        "faster": 54,
+        "tied": 0,
+        "slower": 30,
+        "withinBudgets": true
+      },
+      "order-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -3.65,
+          "p95": -0.2,
+          "medianRatio": 0.73
+        },
+        "loading": {
+          "p50": -13.013,
+          "p95": -26.033,
+          "medianRatio": 0.973
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -3.35,
+          "p95": 22
+        },
+        "faster": 55,
+        "tied": 0,
+        "slower": 29,
+        "withinBudgets": true
+      },
+      "clock-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -4.45,
+          "p95": -0.6,
+          "medianRatio": 0.687
+        },
+        "loading": {
+          "p50": -15.502,
+          "p95": -32.887,
+          "medianRatio": 0.968
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -3.7,
+          "p95": 21.6
+        },
+        "faster": 59,
+        "tied": 0,
+        "slower": 25,
+        "withinBudgets": true
+      },
+      "due-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -4.95,
+          "p95": -0.6,
+          "medianRatio": 0.657
+        },
+        "loading": {
+          "p50": -19.316,
+          "p95": -32.887,
+          "medianRatio": 0.959
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -4.25,
+          "p95": 19.9
+        },
+        "faster": 57,
+        "tied": 0,
+        "slower": 27,
+        "withinBudgets": true
+      },
+      "rank-1": {
+        "pairs": 84,
+        "labFirst": 42,
+        "time": {
+          "p50": -4.6,
+          "p95": -1,
+          "medianRatio": 0.682
+        },
+        "loading": {
+          "p50": -19.441,
+          "p95": 5.243,
+          "medianRatio": 0.959
+        },
+        "rawPaired": {
+          "n": 84,
+          "p50": -3.6,
+          "p95": 22
+        },
+        "faster": 57,
+        "tied": 0,
+        "slower": 27,
+        "withinBudgets": true
+      }
+    },
+    "byGoal": {
+      "write-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -5.1,
+          "p95": -3.4,
+          "medianRatio": 0.732
+        },
+        "loading": {
+          "p50": 22.29,
+          "p95": -142.172,
+          "medianRatio": 1.048
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -8.5,
+          "p95": 7.9
+        },
+        "faster": 5,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "write-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -9.7,
+          "p95": 1.2,
+          "medianRatio": 0.487
+        },
+        "loading": {
+          "p50": -39.128,
+          "p95": -55.89,
+          "medianRatio": 0.918
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -11.1,
+          "p95": 10.4
+        },
+        "faster": 5,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "scope-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -7.45,
+          "p95": -13.1,
+          "medianRatio": 0.42
+        },
+        "loading": {
+          "p50": -48.059,
+          "p95": -63.539,
+          "medianRatio": 0.898
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -3.65,
+          "p95": 6.7
+        },
+        "faster": 4,
+        "tied": 0,
+        "slower": 2,
+        "withinBudgets": true
+      },
+      "scope-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": 5.75,
+          "p95": 0.4,
+          "medianRatio": 1.542
+        },
+        "loading": {
+          "p50": 14.444,
+          "p95": -181.791,
+          "medianRatio": 1.03
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": 0.6,
+          "p95": 23.5
+        },
+        "faster": 3,
+        "tied": 0,
+        "slower": 3,
+        "withinBudgets": false
+      },
+      "bound-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": 1.85,
+          "p95": 2,
+          "medianRatio": 1.133
+        },
+        "loading": {
+          "p50": 2.133,
+          "p95": -17.379,
+          "medianRatio": 1.005
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": 1.85,
+          "p95": 22.2
+        },
+        "faster": 3,
+        "tied": 0,
+        "slower": 3,
+        "withinBudgets": true
+      },
+      "bound-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -6.75,
+          "p95": -24.7,
+          "medianRatio": 0.397
+        },
+        "loading": {
+          "p50": 2.164,
+          "p95": 61.717,
+          "medianRatio": 1.005
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -7.4,
+          "p95": -1.9
+        },
+        "faster": 6,
+        "tied": 0,
+        "slower": 0,
+        "withinBudgets": true
+      },
+      "cap-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -9.5,
+          "p95": -9.4,
+          "medianRatio": 0.477
+        },
+        "loading": {
+          "p50": -49.772,
+          "p95": -10.706,
+          "medianRatio": 0.908
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -8.05,
+          "p95": 0.5
+        },
+        "faster": 5,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "cap-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -7.7,
+          "p95": 4.2,
+          "medianRatio": 0.659
+        },
+        "loading": {
+          "p50": -59.668,
+          "p95": -112.003,
+          "medianRatio": 0.88
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -5.85,
+          "p95": 13.1
+        },
+        "faster": 5,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "order-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -7.75,
+          "p95": -10.5,
+          "medianRatio": 0.627
+        },
+        "loading": {
+          "p50": 12.078,
+          "p95": 93.063,
+          "medianRatio": 1.027
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -4.45,
+          "p95": 5.9
+        },
+        "faster": 4,
+        "tied": 0,
+        "slower": 2,
+        "withinBudgets": true
+      },
+      "order-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -14.65,
+          "p95": -10.8,
+          "medianRatio": 0.406
+        },
+        "loading": {
+          "p50": 3.178,
+          "p95": 20.123,
+          "medianRatio": 1.006
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -15.3,
+          "p95": 10.7
+        },
+        "faster": 5,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": true
+      },
+      "clock-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -4.9,
+          "p95": -6.2,
+          "medianRatio": 0.578
+        },
+        "loading": {
+          "p50": 33.248,
+          "p95": 194.459,
+          "medianRatio": 1.073
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -4.5,
+          "p95": 2.7
+        },
+        "faster": 4,
+        "tied": 0,
+        "slower": 2,
+        "withinBudgets": true
+      },
+      "clock-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": 6.1,
+          "p95": 0,
+          "medianRatio": 1.575
+        },
+        "loading": {
+          "p50": -50.96,
+          "p95": -55.159,
+          "medianRatio": 0.896
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": 3.35,
+          "p95": 25.1
+        },
+        "faster": 1,
+        "tied": 0,
+        "slower": 5,
+        "withinBudgets": false
+      },
+      "due-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": 14.8,
+          "p95": -1.4,
+          "medianRatio": 2.574
+        },
+        "loading": {
+          "p50": 17.022,
+          "p95": 17.79,
+          "medianRatio": 1.036
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": 14.8,
+          "p95": 22.8
+        },
+        "faster": 2,
+        "tied": 0,
+        "slower": 4,
+        "withinBudgets": false
+      },
+      "due-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -2.45,
+          "p95": 13.4,
+          "medianRatio": 0.808
+        },
+        "loading": {
+          "p50": -16.013,
+          "p95": 1,
+          "medianRatio": 0.967
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -2.45,
+          "p95": 18.5
+        },
+        "faster": 5,
+        "tied": 0,
+        "slower": 1,
+        "withinBudgets": false
+      },
+      "rank-1-a": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": -1.45,
+          "p95": -7.1,
+          "medianRatio": 0.866
+        },
+        "loading": {
+          "p50": 59.28,
+          "p95": -386.833,
+          "medianRatio": 1.125
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": -3.05,
+          "p95": 7
+        },
+        "faster": 4,
+        "tied": 0,
+        "slower": 2,
+        "withinBudgets": false
+      },
+      "rank-1-b": {
+        "pairs": 6,
+        "labFirst": 3,
+        "time": {
+          "p50": 0.8,
+          "p95": 13.3,
+          "medianRatio": 1.077
+        },
+        "loading": {
+          "p50": -36.353,
+          "p95": -22.612,
+          "medianRatio": 0.924
+        },
+        "rawPaired": {
+          "n": 6,
+          "p50": 0.85,
+          "p95": 21.6
+        },
+        "faster": 3,
+        "tied": 0,
+        "slower": 3,
+        "withinBudgets": false
+      }
+    },
+    "byLead": {
+      "candidate": {
+        "pairs": 48,
+        "labFirst": 48,
+        "time": {
+          "p50": -1,
+          "p95": -1.7,
+          "medianRatio": 0.928
+        },
+        "loading": {
+          "p50": 3.006,
+          "p95": -26.033,
+          "medianRatio": 1.006
+        },
+        "rawPaired": {
+          "n": 48,
+          "p50": -3.3,
+          "p95": 22
+        },
+        "faster": 32,
+        "tied": 0,
+        "slower": 16,
+        "withinBudgets": true
+      },
+      "control": {
+        "pairs": 48,
+        "labFirst": 0,
+        "time": {
+          "p50": -5.55,
+          "p95": 1.3,
+          "medianRatio": 0.598
+        },
+        "loading": {
+          "p50": -31.481,
+          "p95": 26.995,
+          "medianRatio": 0.935
+        },
+        "rawPaired": {
+          "n": 48,
+          "p50": -4.75,
+          "p95": 21.6
+        },
+        "faster": 32,
+        "tied": 0,
+        "slower": 16,
+        "withinBudgets": true
+      }
+    },
+    "byRepeat": {
+      "1": {
+        "pairs": 48,
+        "labFirst": 24,
+        "time": {
+          "p50": -4.3,
+          "p95": -0.3,
+          "medianRatio": 0.686
+        },
+        "loading": {
+          "p50": -3.201,
+          "p95": -32.887,
+          "medianRatio": 0.993
+        },
+        "rawPaired": {
+          "n": 48,
+          "p50": -3.6,
+          "p95": 22.2
+        },
+        "faster": 36,
+        "tied": 0,
+        "slower": 12,
+        "withinBudgets": true
+      },
+      "2": {
+        "pairs": 48,
+        "labFirst": 24,
+        "time": {
+          "p50": -3.3,
+          "p95": -0.1,
+          "medianRatio": 0.763
+        },
+        "loading": {
+          "p50": -22.935,
+          "p95": 68.718,
+          "medianRatio": 0.952
+        },
+        "rawPaired": {
+          "n": 48,
+          "p50": -3.35,
+          "p95": 19.9
+        },
+        "faster": 28,
+        "tied": 0,
+        "slower": 20,
+        "withinBudgets": true
+      }
+    }
+  }
+}

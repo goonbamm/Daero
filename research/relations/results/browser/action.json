@@ -1,0 +1,357 @@
+{
+  "hash": "545f2e5cab1ed3a640720aee215f868c4ec89f9c5e1260a72f77b9cef153bb2c",
+  "smoke": false,
+  "release": {
+    "total": 16,
+    "attempted": 4,
+    "success": 2,
+    "p50": 324,
+    "p95": 356,
+    "within": [
+      0,
+      2,
+      2
+    ],
+    "ids": [
+      "write-1-a",
+      "scope-1-a"
+    ],
+    "cases": [
+      {
+        "id": "write-1-a",
+        "result": "ok",
+        "afterMs": 356,
+        "undoMs": 422.5
+      },
+      {
+        "id": "write-1-b",
+        "result": "behavior: scalar",
+        "afterMs": 310.2,
+        "undoMs": 376.9
+      },
+      {
+        "id": "scope-1-a",
+        "result": "ok",
+        "afterMs": 292,
+        "undoMs": 358.1
+      },
+      {
+        "id": "scope-1-b",
+        "result": "value",
+        "afterMs": 275.6,
+        "undoMs": 341.8
+      },
+      {
+        "id": "bound-1-a",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "bound-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "cap-1-a",
+        "result": "declined",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "cap-1-b",
+        "result": "declined",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "order-1-a",
+        "result": "declined",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "order-1-b",
+        "result": "declined",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "clock-1-a",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "clock-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "due-1-a",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "due-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "rank-1-a",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "rank-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      }
+    ]
+  },
+  "guarded": {
+    "total": 16,
+    "attempted": 2,
+    "success": 0,
+    "p50": null,
+    "p95": null,
+    "within": [
+      0,
+      0,
+      0
+    ],
+    "ids": [],
+    "cases": [
+      {
+        "id": "write-1-a",
+        "result": "value",
+        "afterMs": 291.6,
+        "undoMs": 358.2
+      },
+      {
+        "id": "write-1-b",
+        "result": "value",
+        "afterMs": 243.2,
+        "undoMs": 309.7
+      },
+      {
+        "id": "scope-1-a",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "scope-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "bound-1-a",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "bound-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "cap-1-a",
+        "result": "declined",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "cap-1-b",
+        "result": "declined",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "order-1-a",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "order-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "clock-1-a",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "clock-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "due-1-a",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "due-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "rank-1-a",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      },
+      {
+        "id": "rank-1-b",
+        "result": "fields",
+        "afterMs": null,
+        "undoMs": null
+      }
+    ]
+  },
+  "lab": {
+    "total": 16,
+    "attempted": 16,
+    "success": 16,
+    "p50": 240.45,
+    "p95": 319.3,
+    "within": [
+      10,
+      16,
+      16
+    ],
+    "ids": [
+      "write-1-a",
+      "write-1-b",
+      "scope-1-a",
+      "scope-1-b",
+      "bound-1-a",
+      "bound-1-b",
+      "cap-1-a",
+      "cap-1-b",
+      "order-1-a",
+      "order-1-b",
+      "clock-1-a",
+      "clock-1-b",
+      "due-1-a",
+      "due-1-b",
+      "rank-1-a",
+      "rank-1-b"
+    ],
+    "cases": [
+      {
+        "id": "write-1-a",
+        "result": "ok",
+        "afterMs": 287.8,
+        "undoMs": 354.4
+      },
+      {
+        "id": "write-1-b",
+        "result": "ok",
+        "afterMs": 281.8,
+        "undoMs": 348.1
+      },
+      {
+        "id": "scope-1-a",
+        "result": "ok",
+        "afterMs": 240.6,
+        "undoMs": 306.1
+      },
+      {
+        "id": "scope-1-b",
+        "result": "ok",
+        "afterMs": 290.1,
+        "undoMs": 356.6
+      },
+      {
+        "id": "bound-1-a",
+        "result": "ok",
+        "afterMs": 258.9,
+        "undoMs": 325.6
+      },
+      {
+        "id": "bound-1-b",
+        "result": "ok",
+        "afterMs": 209.5,
+        "undoMs": 275.4
+      },
+      {
+        "id": "cap-1-a",
+        "result": "ok",
+        "afterMs": 207,
+        "undoMs": 273.4
+      },
+      {
+        "id": "cap-1-b",
+        "result": "ok",
+        "afterMs": 208.6,
+        "undoMs": 275.2
+      },
+      {
+        "id": "order-1-a",
+        "result": "ok",
+        "afterMs": 226.8,
+        "undoMs": 293.9
+      },
+      {
+        "id": "order-1-b",
+        "result": "ok",
+        "afterMs": 219.6,
+        "undoMs": 286
+      },
+      {
+        "id": "clock-1-a",
+        "result": "ok",
+        "afterMs": 319.3,
+        "undoMs": 402.7
+      },
+      {
+        "id": "clock-1-b",
+        "result": "ok",
+        "afterMs": 225.8,
+        "undoMs": 292.2
+      },
+      {
+        "id": "due-1-a",
+        "result": "ok",
+        "afterMs": 275.8,
+        "undoMs": 342.6
+      },
+      {
+        "id": "due-1-b",
+        "result": "ok",
+        "afterMs": 244.8,
+        "undoMs": 311.4
+      },
+      {
+        "id": "rank-1-a",
+        "result": "ok",
+        "afterMs": 240.3,
+        "undoMs": 306.9
+      },
+      {
+        "id": "rank-1-b",
+        "result": "ok",
+        "afterMs": 207.5,
+        "undoMs": 274
+      }
+    ]
+  }
+}

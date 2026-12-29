@@ -11,10 +11,11 @@ L은 lab이다. 첫 문장부터 RGL, GLR, LRG, RLG, LGR, GRL 순으로 반복�
 
 ```sh
 runner=research/relations/field/capture.mjs
-set -- dist/index.html dist/Daero-guarded.html "$LAB" "$REQUESTS" "$OUT/order.json"
+set -- "$RELEASE" "$GUARDED" "$LAB" "$REQUESTS" "$OUT/order.json"
 seal=$(node "$runner" --plan "$@") && printf '%s\n' "$seal" > "$OUT/order.sha256"
 ```
 
+`RELEASE`와 `GUARDED`는 [사전 기록](../PROTOCOL.ko.md)에 고정한 두 ZIP 안의 HTML이다.
 아래 실행은 한 번만 한다. 문장과 판마다 새 390×844 화면에서 요청을 한 번 제출한다.
 브라우저에는 원문만 입력한다. 결과 폴더의 `.capture-*.used`가 중복 실행을 막는다.
 

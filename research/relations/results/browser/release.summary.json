@@ -1,0 +1,1002 @@
+{
+  "control": {
+    "file": "release.html",
+    "bytes": 3693310,
+    "sha256": "0bc96d0e85b3bf6c96e2a221b461ff9c203668babdaa4c8ce9f864fdb846830a",
+    "head": "fc720db7fe1f18ec9d007b3558619972740734f6e4c9bf360d113b32ad1a270d",
+    "header": "b60b982d377a3827e7740083291488ae6c73ac214d89c6a578d532244ed49d61",
+    "widgets": "b660c80f85fed02f63005eeb3cc81c25c947a468708c7fc519b570066bfc3f14",
+    "css": "fcf670dca68a4ed60f2ffab43e83e63fa0fa625571ab513ef594e1455cc18b60"
+  },
+  "candidate": {
+    "file": "Daero-relations-lab.html",
+    "bytes": 3961003,
+    "sha256": "cbd7669dfccdb882053aa0bb02c10db5f40e5159f9728da4b68e008f186bf09b",
+    "head": "fc720db7fe1f18ec9d007b3558619972740734f6e4c9bf360d113b32ad1a270d",
+    "header": "b60b982d377a3827e7740083291488ae6c73ac214d89c6a578d532244ed49d61",
+    "widgets": "b660c80f85fed02f63005eeb3cc81c25c947a468708c7fc519b570066bfc3f14",
+    "css": "b6d1c575dcf9c935dc662be9549b069a7cf78cf80415f5f505ba7d0895f2e759"
+  },
+  "cssEqual": false,
+  "scripts": {
+    "browser.mjs": "2dce6a46184d06dd7a85da1373f34fa78d3417ffa47adbc9fe365e9052a4d9b2",
+    "paired.mjs": "6052a4b63d53c1d710f4e1c7b71d3d4ae59817e4ffe50b1dd0d54cde73d6c497",
+    "measure.mjs": "23e98473c3f8f7a9066c7b71e2128006f7ae69d800d7f22c8c5ad492b94daa0f",
+    "report.mjs": "317bec202cd10e4f0c985675664da31d3140aa75f3d7f9c6fe4390e8c0fac5ce"
+  },
+  "playwright": "1.56.1",
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "viewports": [
+    {
+      "width": 360,
+      "height": 820
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 1280,
+      "height": 880
+    }
+  ],
+  "started": "2026-12-29T02:20:31.992Z",
+  "browser": "156.0.8078.79",
+  "goals": "95b964c1e577901e1fff61c2447d92a794bf024e3e03c5e4876f5f1bf5c2f1e6",
+  "count": 16,
+  "repeats": 2,
+  "types": 40,
+  "screenshots": false,
+  "attempts": 384,
+  "timingPassed": true,
+  "errors": [],
+  "pooled": {
+    "submit": {
+      "control": {
+        "attempts": 96,
+        "leading": 48,
+        "errors": 0,
+        "ms": {
+          "n": 96,
+          "missing": 0,
+          "p50": 67.5,
+          "p95": 152.9
+        },
+        "load": {
+          "n": 96,
+          "missing": 0,
+          "p50": 472.382,
+          "p95": 627.432
+        },
+        "sync": {
+          "n": 96,
+          "missing": 0,
+          "p50": 63.6,
+          "p95": 146.9
+        },
+        "submitMs": {
+          "n": 96,
+          "missing": 0,
+          "p50": 20.3,
+          "p95": 47.3
+        },
+        "responses": {
+          "committed": 72,
+          "stale": 24
+        },
+        "declined": 24,
+        "overflow": 0,
+        "surfaceOverflow": 0,
+        "missingControl": 0,
+        "primary": {
+          "n": 72,
+          "buttons": 66,
+          "buttonsInView": 38,
+          "unobstructedButtons": 38,
+          "disabled": 12,
+          "inPanel": 72,
+          "firstPanelHeight": 72,
+          "inViewport": 44,
+          "unobstructed": 44,
+          "enabledInView": 36
+        }
+      },
+      "candidate": {
+        "attempts": 96,
+        "leading": 48,
+        "errors": 0,
+        "ms": {
+          "n": 96,
+          "missing": 0,
+          "p50": 27.9,
+          "p95": 34.3
+        },
+        "load": {
+          "n": 96,
+          "missing": 0,
+          "p50": 466.244,
+          "p95": 612.087
+        },
+        "sync": {
+          "n": 96,
+          "missing": 0,
+          "p50": 9.85,
+          "p95": 18.4
+        },
+        "submitMs": {
+          "n": 96,
+          "missing": 0,
+          "p50": 27.5,
+          "p95": 33.5
+        },
+        "responses": {
+          "committed": 96
+        },
+        "declined": 0,
+        "overflow": 0,
+        "surfaceOverflow": 0,
+        "missingControl": 0,
+        "primary": {
+          "n": 96,
+          "buttons": 96,
+          "buttonsInView": 96,
+          "unobstructedButtons": 96,
+          "disabled": 60,
+          "inPanel": 96,
+          "firstPanelHeight": 96,
+          "inViewport": 96,
+          "unobstructed": 96,
+          "enabledInView": 36
+        }
+      },
+      "paired": {
+        "n": 96,
+        "missing": 0,
+        "p50": -39.15,
+        "p95": -14.6
+      },
+      "delta": {
+        "p50Ms": -39.6,
+        "p95Ms": -118.6,
+        "loadPct": -1.299
+      },
+      "gates": {
+        "complete": true,
+        "p50": true,
+        "p95": true,
+        "load": true
+      }
+    },
+    "typing": {
+      "control": {
+        "attempts": 96,
+        "leading": 48,
+        "errors": 0,
+        "ms": {
+          "n": 96,
+          "missing": 0,
+          "p50": 13.8,
+          "p95": 32.2
+        },
+        "load": {
+          "n": 96,
+          "missing": 0,
+          "p50": 475.172,
+          "p95": 660.199
+        },
+        "sync": {
+          "n": 96,
+          "missing": 0,
+          "p50": 5.2,
+          "p95": 15.7
+        },
+        "prefixMs": {
+          "n": 7398,
+          "missing": 0,
+          "p50": 14.4,
+          "p95": 31.3
+        },
+        "interEventMs": {
+          "n": 7398,
+          "missing": 0,
+          "p50": 43.3,
+          "p95": 47.5
+        },
+        "responses": {
+          "preview": 72,
+          "stale": 24
+        },
+        "declined": 24,
+        "overflow": 0,
+        "surfaceOverflow": 0,
+        "missingControl": 0,
+        "primary": {
+          "n": 72,
+          "buttons": 66,
+          "buttonsInView": 38,
+          "unobstructedButtons": 38,
+          "disabled": 12,
+          "inPanel": 72,
+          "firstPanelHeight": 72,
+          "inViewport": 44,
+          "unobstructed": 44,
+          "enabledInView": 36
+        }
+      },
+      "candidate": {
+        "attempts": 96,
+        "leading": 48,
+        "errors": 0,
+        "ms": {
+          "n": 96,
+          "missing": 0,
+          "p50": 9.85,
+          "p95": 32
+        },
+        "load": {
+          "n": 96,
+          "missing": 0,
+          "p50": 460.312,
+          "p95": 634.166
+        },
+        "sync": {
+          "n": 96,
+          "missing": 0,
+          "p50": 1.4,
+          "p95": 2.9
+        },
+        "prefixMs": {
+          "n": 7398,
+          "missing": 0,
+          "p50": 14.2,
+          "p95": 31.8
+        },
+        "interEventMs": {
+          "n": 7398,
+          "missing": 0,
+          "p50": 43.4,
+          "p95": 47.7
+        },
+        "responses": {
+          "preview": 96
+        },
+        "declined": 0,
+        "overflow": 0,
+        "surfaceOverflow": 0,
+        "missingControl": 0,
+        "primary": {
+          "n": 96,
+          "buttons": 96,
+          "buttonsInView": 96,
+          "unobstructedButtons": 96,
+          "disabled": 60,
+          "inPanel": 96,
+          "firstPanelHeight": 96,
+          "inViewport": 96,
+          "unobstructed": 96,
+          "enabledInView": 36
+        }
+      },
+      "paired": {
+        "n": 96,
+        "missing": 0,
+        "p50": -3.55,
+        "p95": 22
+      },
+      "delta": {
+        "p50Ms": -3.95,
+        "p95Ms": -0.2,
+        "loadPct": -3.127
+      },
+      "gates": {
+        "complete": true,
+        "p50": true,
+        "p95": true,
+        "load": true
+      }
+    }
+  },
+  "byWidth": {
+    "submit": {
+      "360": {
+        "control": {
+          "attempts": 32,
+          "leading": 16,
+          "errors": 0,
+          "ms": {
+            "n": 32,
+            "missing": 0,
+            "p50": 67.75,
+            "p95": 116.3
+          },
+          "load": {
+            "n": 32,
+            "missing": 0,
+            "p50": 468.58,
+            "p95": 600.443
+          },
+          "sync": {
+            "n": 32,
+            "missing": 0,
+            "p50": 63.5,
+            "p95": 110.7
+          },
+          "submitMs": {
+            "n": 32,
+            "missing": 0,
+            "p50": 19.95,
+            "p95": 37.2
+          },
+          "responses": {
+            "committed": 24,
+            "stale": 8
+          },
+          "declined": 8,
+          "overflow": 0,
+          "surfaceOverflow": 0,
+          "missingControl": 0,
+          "primary": {
+            "n": 24,
+            "buttons": 22,
+            "buttonsInView": 6,
+            "unobstructedButtons": 6,
+            "disabled": 4,
+            "inPanel": 24,
+            "firstPanelHeight": 24,
+            "inViewport": 8,
+            "unobstructed": 8,
+            "enabledInView": 6
+          }
+        },
+        "candidate": {
+          "attempts": 32,
+          "leading": 16,
+          "errors": 0,
+          "ms": {
+            "n": 32,
+            "missing": 0,
+            "p50": 28,
+            "p95": 30.7
+          },
+          "load": {
+            "n": 32,
+            "missing": 0,
+            "p50": 467.985,
+            "p95": 658.171
+          },
+          "sync": {
+            "n": 32,
+            "missing": 0,
+            "p50": 9.25,
+            "p95": 18.4
+          },
+          "submitMs": {
+            "n": 32,
+            "missing": 0,
+            "p50": 27.6,
+            "p95": 30.6
+          },
+          "responses": {
+            "committed": 32
+          },
+          "declined": 0,
+          "overflow": 0,
+          "surfaceOverflow": 0,
+          "missingControl": 0,
+          "primary": {
+            "n": 32,
+            "buttons": 32,
+            "buttonsInView": 32,
+            "unobstructedButtons": 32,
+            "disabled": 20,
+            "inPanel": 32,
+            "firstPanelHeight": 32,
+            "inViewport": 32,
+            "unobstructed": 32,
+            "enabledInView": 12
+          }
+        },
+        "paired": {
+          "n": 32,
+          "missing": 0,
+          "p50": -39.1,
+          "p95": -18.6
+        },
+        "delta": {
+          "p50Ms": -39.75,
+          "p95Ms": -85.6,
+          "loadPct": -0.127
+        }
+      },
+      "390": {
+        "control": {
+          "attempts": 32,
+          "leading": 16,
+          "errors": 0,
+          "ms": {
+            "n": 32,
+            "missing": 0,
+            "p50": 69.2,
+            "p95": 175.7
+          },
+          "load": {
+            "n": 32,
+            "missing": 0,
+            "p50": 466.531,
+            "p95": 741.767
+          },
+          "sync": {
+            "n": 32,
+            "missing": 0,
+            "p50": 64.25,
+            "p95": 171.9
+          },
+          "submitMs": {
+            "n": 32,
+            "missing": 0,
+            "p50": 20.45,
+            "p95": 50.5
+          },
+          "responses": {
+            "committed": 24,
+            "stale": 8
+          },
+          "declined": 8,
+          "overflow": 0,
+          "surfaceOverflow": 0,
+          "missingControl": 0,
+          "primary": {
+            "n": 24,
+            "buttons": 22,
+            "buttonsInView": 10,
+            "unobstructedButtons": 10,
+            "disabled": 4,
+            "inPanel": 24,
+            "firstPanelHeight": 24,
+            "inViewport": 12,
+            "unobstructed": 12,
+            "enabledInView": 10
+          }
+        },
+        "candidate": {
+          "attempts": 32,
+          "leading": 16,
+          "errors": 0,
+          "ms": {
+            "n": 32,
+            "missing": 0,
+            "p50": 27.3,
+            "p95": 40.6
+          },
+          "load": {
+            "n": 32,
+            "missing": 0,
+            "p50": 471.12,
+            "p95": 590.373
+          },
+          "sync": {
+            "n": 32,
+            "missing": 0,
+            "p50": 9.9,
+            "p95": 23.7
+          },
+          "submitMs": {
+            "n": 32,
+            "missing": 0,
+            "p50": 26.95,
+            "p95": 40
+          },
+          "responses": {
+            "committed": 32
+          },
+          "declined": 0,
+          "overflow": 0,
+          "surfaceOverflow": 0,
+          "missingControl": 0,
+          "primary": {
+            "n": 32,
+            "buttons": 32,
+            "buttonsInView": 32,
+            "unobstructedButtons": 32,
+            "disabled": 20,
+            "inPanel": 32,
+            "firstPanelHeight": 32,
+            "inViewport": 32,
+            "unobstructed": 32,
+            "enabledInView": 12
+          }
+        },
+        "paired": {
+          "n": 32,
+          "missing": 0,
+          "p50": -43.15,
+          "p95": -10.4
+        },
+        "delta": {
+          "p50Ms": -41.9,
+          "p95Ms": -135.1,
+          "loadPct": 0.984
+        }
+      },
+      "1280": {
+        "control": {
+          "attempts": 32,
+          "leading": 16,
+          "errors": 0,
+          "ms": {
+            "n": 32,
+            "missing": 0,
+            "p50": 66,
+            "p95": 118
+          },
+          "load": {
+            "n": 32,
+            "missing": 0,
+            "p50": 485.893,
+            "p95": 578.692
+          },
+          "sync": {
+            "n": 32,
+            "missing": 0,
+            "p50": 62.3,
+            "p95": 112
+          },
+          "submitMs": {
+            "n": 32,
+            "missing": 0,
+            "p50": 20.6,
+            "p95": 42.1
+          },
+          "responses": {
+            "committed": 24,
+            "stale": 8
+          },
+          "declined": 8,
+          "overflow": 0,
+          "surfaceOverflow": 0,
+          "missingControl": 0,
+          "primary": {
+            "n": 24,
+            "buttons": 22,
+            "buttonsInView": 22,
+            "unobstructedButtons": 22,
+            "disabled": 4,
+            "inPanel": 24,
+            "firstPanelHeight": 24,
+            "inViewport": 24,
+            "unobstructed": 24,
+            "enabledInView": 20
+          }
+        },
+        "candidate": {
+          "attempts": 32,
+          "leading": 16,
+          "errors": 0,
+          "ms": {
+            "n": 32,
+            "missing": 0,
+            "p50": 28.25,
+            "p95": 34.3
+          },
+          "load": {
+            "n": 32,
+            "missing": 0,
+            "p50": 463.674,
+            "p95": 612.087
+          },
+          "sync": {
+            "n": 32,
+            "missing": 0,
+            "p50": 10.2,
+            "p95": 18.3
+          },
+          "submitMs": {
+            "n": 32,
+            "missing": 0,
+            "p50": 27.75,
+            "p95": 33.8
+          },
+          "responses": {
+            "committed": 32
+          },
+          "declined": 0,
+          "overflow": 0,
+          "surfaceOverflow": 0,
+          "missingControl": 0,
+          "primary": {
+            "n": 32,
+            "buttons": 32,
+            "buttonsInView": 32,
+            "unobstructedButtons": 32,
+            "disabled": 20,
+            "inPanel": 32,
+            "firstPanelHeight": 32,
+            "inViewport": 32,
+            "unobstructed": 32,
+            "enabledInView": 12
+          }
+        },
+        "paired": {
+          "n": 32,
+          "missing": 0,
+          "p50": -36.8,
+          "p95": -14.7
+        },
+        "delta": {
+          "p50Ms": -37.75,
+          "p95Ms": -83.7,
+          "loadPct": -4.573
+        }
+      }
+    },
+    "typing": {
+      "360": {
+        "control": {
+          "attempts": 32,
+          "leading": 16,
+          "errors": 0,
+          "ms": {
+            "n": 32,
+            "missing": 0,
+            "p50": 13,
+            "p95": 31
+          },
+          "load": {
+            "n": 32,
+            "missing": 0,
+            "p50": 471.531,
+            "p95": 616.376
+          },
+          "sync": {
+            "n": 32,
+            "missing": 0,
+            "p50": 4.8,
+            "p95": 16.3
+          },
+          "prefixMs": {
+            "n": 2466,
+            "missing": 0,
+            "p50": 14,
+            "p95": 31.4
+          },
+          "interEventMs": {
+            "n": 2466,
+            "missing": 0,
+            "p50": 43.3,
+            "p95": 47.4
+          },
+          "responses": {
+            "preview": 24,
+            "stale": 8
+          },
+          "declined": 8,
+          "overflow": 0,
+          "surfaceOverflow": 0,
+          "missingControl": 0,
+          "primary": {
+            "n": 24,
+            "buttons": 22,
+            "buttonsInView": 6,
+            "unobstructedButtons": 6,
+            "disabled": 4,
+            "inPanel": 24,
+            "firstPanelHeight": 24,
+            "inViewport": 8,
+            "unobstructed": 8,
+            "enabledInView": 6
+          }
+        },
+        "candidate": {
+          "attempts": 32,
+          "leading": 16,
+          "errors": 0,
+          "ms": {
+            "n": 32,
+            "missing": 0,
+            "p50": 11.5,
+            "p95": 32.4
+          },
+          "load": {
+            "n": 32,
+            "missing": 0,
+            "p50": 461.776,
+            "p95": 705.632
+          },
+          "sync": {
+            "n": 32,
+            "missing": 0,
+            "p50": 1.4,
+            "p95": 3.1
+          },
+          "prefixMs": {
+            "n": 2466,
+            "missing": 0,
+            "p50": 14.2,
+            "p95": 32.1
+          },
+          "interEventMs": {
+            "n": 2466,
+            "missing": 0,
+            "p50": 43.3,
+            "p95": 47.9
+          },
+          "responses": {
+            "preview": 32
+          },
+          "declined": 0,
+          "overflow": 0,
+          "surfaceOverflow": 0,
+          "missingControl": 0,
+          "primary": {
+            "n": 32,
+            "buttons": 32,
+            "buttonsInView": 32,
+            "unobstructedButtons": 32,
+            "disabled": 20,
+            "inPanel": 32,
+            "firstPanelHeight": 32,
+            "inViewport": 32,
+            "unobstructed": 32,
+            "enabledInView": 12
+          }
+        },
+        "paired": {
+          "n": 32,
+          "missing": 0,
+          "p50": -0.25,
+          "p95": 23.5
+        },
+        "delta": {
+          "p50Ms": -1.5,
+          "p95Ms": 1.4,
+          "loadPct": -2.069
+        }
+      },
+      "390": {
+        "control": {
+          "attempts": 32,
+          "leading": 16,
+          "errors": 0,
+          "ms": {
+            "n": 32,
+            "missing": 0,
+            "p50": 14.8,
+            "p95": 32.3
+          },
+          "load": {
+            "n": 32,
+            "missing": 0,
+            "p50": 475.172,
+            "p95": 698.696
+          },
+          "sync": {
+            "n": 32,
+            "missing": 0,
+            "p50": 5.25,
+            "p95": 15.1
+          },
+          "prefixMs": {
+            "n": 2466,
+            "missing": 0,
+            "p50": 14.1,
+            "p95": 31.5
+          },
+          "interEventMs": {
+            "n": 2466,
+            "missing": 0,
+            "p50": 43.3,
+            "p95": 47.6
+          },
+          "responses": {
+            "preview": 24,
+            "stale": 8
+          },
+          "declined": 8,
+          "overflow": 0,
+          "surfaceOverflow": 0,
+          "missingControl": 0,
+          "primary": {
+            "n": 24,
+            "buttons": 22,
+            "buttonsInView": 10,
+            "unobstructedButtons": 10,
+            "disabled": 4,
+            "inPanel": 24,
+            "firstPanelHeight": 24,
+            "inViewport": 12,
+            "unobstructed": 12,
+            "enabledInView": 10
+          }
+        },
+        "candidate": {
+          "attempts": 32,
+          "leading": 16,
+          "errors": 0,
+          "ms": {
+            "n": 32,
+            "missing": 0,
+            "p50": 8.65,
+            "p95": 28.9
+          },
+          "load": {
+            "n": 32,
+            "missing": 0,
+            "p50": 454.451,
+            "p95": 584.74
+          },
+          "sync": {
+            "n": 32,
+            "missing": 0,
+            "p50": 1.4,
+            "p95": 3.2
+          },
+          "prefixMs": {
+            "n": 2466,
+            "missing": 0,
+            "p50": 14.4,
+            "p95": 31.9
+          },
+          "interEventMs": {
+            "n": 2466,
+            "missing": 0,
+            "p50": 43.4,
+            "p95": 47.8
+          },
+          "responses": {
+            "preview": 32
+          },
+          "declined": 0,
+          "overflow": 0,
+          "surfaceOverflow": 0,
+          "missingControl": 0,
+          "primary": {
+            "n": 32,
+            "buttons": 32,
+            "buttonsInView": 32,
+            "unobstructedButtons": 32,
+            "disabled": 20,
+            "inPanel": 32,
+            "firstPanelHeight": 32,
+            "inViewport": 32,
+            "unobstructed": 32,
+            "enabledInView": 12
+          }
+        },
+        "paired": {
+          "n": 32,
+          "missing": 0,
+          "p50": -4,
+          "p95": 13.1
+        },
+        "delta": {
+          "p50Ms": -6.15,
+          "p95Ms": -3.4,
+          "loadPct": -4.361
+        }
+      },
+      "1280": {
+        "control": {
+          "attempts": 32,
+          "leading": 16,
+          "errors": 0,
+          "ms": {
+            "n": 32,
+            "missing": 0,
+            "p50": 16,
+            "p95": 32.2
+          },
+          "load": {
+            "n": 32,
+            "missing": 0,
+            "p50": 483.554,
+            "p95": 732.7
+          },
+          "sync": {
+            "n": 32,
+            "missing": 0,
+            "p50": 5.4,
+            "p95": 15.7
+          },
+          "prefixMs": {
+            "n": 2466,
+            "missing": 0,
+            "p50": 15.3,
+            "p95": 31.1
+          },
+          "interEventMs": {
+            "n": 2466,
+            "missing": 0,
+            "p50": 43.4,
+            "p95": 47.6
+          },
+          "responses": {
+            "preview": 24,
+            "stale": 8
+          },
+          "declined": 8,
+          "overflow": 0,
+          "surfaceOverflow": 0,
+          "missingControl": 0,
+          "primary": {
+            "n": 24,
+            "buttons": 22,
+            "buttonsInView": 22,
+            "unobstructedButtons": 22,
+            "disabled": 4,
+            "inPanel": 24,
+            "firstPanelHeight": 24,
+            "inViewport": 24,
+            "unobstructed": 24,
+            "enabledInView": 20
+          }
+        },
+        "candidate": {
+          "attempts": 32,
+          "leading": 16,
+          "errors": 0,
+          "ms": {
+            "n": 32,
+            "missing": 0,
+            "p50": 12.4,
+            "p95": 32.1
+          },
+          "load": {
+            "n": 32,
+            "missing": 0,
+            "p50": 470.752,
+            "p95": 615.182
+          },
+          "sync": {
+            "n": 32,
+            "missing": 0,
+            "p50": 1.45,
+            "p95": 2.4
+          },
+          "prefixMs": {
+            "n": 2466,
+            "missing": 0,
+            "p50": 14.1,
+            "p95": 31.5
+          },
+          "interEventMs": {
+            "n": 2466,
+            "missing": 0,
+            "p50": 43.4,
+            "p95": 47.2
+          },
+          "responses": {
+            "preview": 32
+          },
+          "declined": 0,
+          "overflow": 0,
+          "surfaceOverflow": 0,
+          "missingControl": 0,
+          "primary": {
+            "n": 32,
+            "buttons": 32,
+            "buttonsInView": 32,
+            "unobstructedButtons": 32,
+            "disabled": 20,
+            "inPanel": 32,
+            "firstPanelHeight": 32,
+            "inViewport": 32,
+            "unobstructed": 32,
+            "enabledInView": 12
+          }
+        },
+        "paired": {
+          "n": 32,
+          "missing": 0,
+          "p50": -3.55,
+          "p95": 19.4
+        },
+        "delta": {
+          "p50Ms": -3.6,
+          "p95Ms": -0.1,
+          "loadPct": -2.648
+        }
+      }
+    }
+  }
+}
