@@ -1,0 +1,536 @@
+{
+  "sha256": "6d8b534558ac41910f91a9a3e18a462df5d1a9582698b61be744bf6243a39b7f",
+  "visits": 8,
+  "smoke": true,
+  "all": {
+    "lab": {
+      "delay": {
+        "n": 4,
+        "p50": 57.1,
+        "p95": 135.7
+      },
+      "sync": {
+        "n": 4,
+        "p50": 41.3,
+        "p95": 87
+      },
+      "load": {
+        "n": 4,
+        "p50": 499.65,
+        "p95": 810.12
+      },
+      "direct": 1,
+      "oldRoute": 2,
+      "declined": 1,
+      "contrastCorrect": 1
+    },
+    "omit": {
+      "delay": {
+        "n": 4,
+        "p50": 28.3,
+        "p95": 55.1
+      },
+      "sync": {
+        "n": 4,
+        "p50": 17.9,
+        "p95": 46.1
+      },
+      "load": {
+        "n": 4,
+        "p50": 500.43,
+        "p95": 615.95
+      },
+      "direct": 1,
+      "oldRoute": 0,
+      "declined": 3,
+      "contrastCorrect": 1
+    },
+    "withinPair": {
+      "n": 4,
+      "p50": -30.45,
+      "p95": 0
+    },
+    "changed": 2,
+    "faster": 3
+  },
+  "bySet": {
+    "contrast": {
+      "lab": {
+        "delay": {
+          "n": 1,
+          "p50": 29.5,
+          "p95": 29.5
+        },
+        "sync": {
+          "n": 1,
+          "p50": 8.1,
+          "p95": 8.1
+        },
+        "load": {
+          "n": 1,
+          "p50": 810.12,
+          "p95": 810.12
+        },
+        "direct": 1,
+        "oldRoute": 0,
+        "declined": 0,
+        "contrastCorrect": 1
+      },
+      "omit": {
+        "delay": {
+          "n": 1,
+          "p50": 24.2,
+          "p95": 24.2
+        },
+        "sync": {
+          "n": 1,
+          "p50": 10.2,
+          "p95": 10.2
+        },
+        "load": {
+          "n": 1,
+          "p50": 518.58,
+          "p95": 518.58
+        },
+        "direct": 1,
+        "oldRoute": 0,
+        "declined": 0,
+        "contrastCorrect": 1
+      },
+      "withinPair": {
+        "n": 1,
+        "p50": -5.3,
+        "p95": -5.3
+      },
+      "changed": 0,
+      "faster": 1
+    },
+    "public": {
+      "lab": {
+        "delay": {
+          "n": 1,
+          "p50": 84.7,
+          "p95": 84.7
+        },
+        "sync": {
+          "n": 1,
+          "p50": 74.5,
+          "p95": 74.5
+        },
+        "load": {
+          "n": 1,
+          "p50": 495.29,
+          "p95": 495.29
+        },
+        "direct": 0,
+        "oldRoute": 1,
+        "declined": 0,
+        "contrastCorrect": 0
+      },
+      "omit": {
+        "delay": {
+          "n": 1,
+          "p50": 29.1,
+          "p95": 29.1
+        },
+        "sync": {
+          "n": 1,
+          "p50": 25.6,
+          "p95": 25.6
+        },
+        "load": {
+          "n": 1,
+          "p50": 441.87,
+          "p95": 441.87
+        },
+        "direct": 0,
+        "oldRoute": 0,
+        "declined": 1,
+        "contrastCorrect": 0
+      },
+      "withinPair": {
+        "n": 1,
+        "p50": -55.6,
+        "p95": -55.6
+      },
+      "changed": 1,
+      "faster": 1
+    },
+    "external": {
+      "lab": {
+        "delay": {
+          "n": 1,
+          "p50": 27.5,
+          "p95": 27.5
+        },
+        "sync": {
+          "n": 1,
+          "p50": 2.9,
+          "p95": 2.9
+        },
+        "load": {
+          "n": 1,
+          "p50": 347.13,
+          "p95": 347.13
+        },
+        "direct": 0,
+        "oldRoute": 0,
+        "declined": 1,
+        "contrastCorrect": 0
+      },
+      "omit": {
+        "delay": {
+          "n": 1,
+          "p50": 27.5,
+          "p95": 27.5
+        },
+        "sync": {
+          "n": 1,
+          "p50": 3,
+          "p95": 3
+        },
+        "load": {
+          "n": 1,
+          "p50": 482.28,
+          "p95": 482.28
+        },
+        "direct": 0,
+        "oldRoute": 0,
+        "declined": 1,
+        "contrastCorrect": 0
+      },
+      "withinPair": {
+        "n": 1,
+        "p50": 0,
+        "p95": 0
+      },
+      "changed": 0,
+      "faster": 0
+    },
+    "example": {
+      "lab": {
+        "delay": {
+          "n": 1,
+          "p50": 135.7,
+          "p95": 135.7
+        },
+        "sync": {
+          "n": 1,
+          "p50": 87,
+          "p95": 87
+        },
+        "load": {
+          "n": 1,
+          "p50": 504.02,
+          "p95": 504.02
+        },
+        "direct": 0,
+        "oldRoute": 1,
+        "declined": 0,
+        "contrastCorrect": 0
+      },
+      "omit": {
+        "delay": {
+          "n": 1,
+          "p50": 55.1,
+          "p95": 55.1
+        },
+        "sync": {
+          "n": 1,
+          "p50": 46.1,
+          "p95": 46.1
+        },
+        "load": {
+          "n": 1,
+          "p50": 615.95,
+          "p95": 615.95
+        },
+        "direct": 0,
+        "oldRoute": 0,
+        "declined": 1,
+        "contrastCorrect": 0
+      },
+      "withinPair": {
+        "n": 1,
+        "p50": -80.6,
+        "p95": -80.6
+      },
+      "changed": 1,
+      "faster": 1
+    }
+  },
+  "byLab": {
+    "direct": {
+      "lab": {
+        "delay": {
+          "n": 1,
+          "p50": 29.5,
+          "p95": 29.5
+        },
+        "sync": {
+          "n": 1,
+          "p50": 8.1,
+          "p95": 8.1
+        },
+        "load": {
+          "n": 1,
+          "p50": 810.12,
+          "p95": 810.12
+        },
+        "direct": 1,
+        "oldRoute": 0,
+        "declined": 0,
+        "contrastCorrect": 1
+      },
+      "omit": {
+        "delay": {
+          "n": 1,
+          "p50": 24.2,
+          "p95": 24.2
+        },
+        "sync": {
+          "n": 1,
+          "p50": 10.2,
+          "p95": 10.2
+        },
+        "load": {
+          "n": 1,
+          "p50": 518.58,
+          "p95": 518.58
+        },
+        "direct": 1,
+        "oldRoute": 0,
+        "declined": 0,
+        "contrastCorrect": 1
+      },
+      "withinPair": {
+        "n": 1,
+        "p50": -5.3,
+        "p95": -5.3
+      },
+      "changed": 0,
+      "faster": 1
+    },
+    "other": {
+      "lab": {
+        "delay": {
+          "n": 2,
+          "p50": 110.2,
+          "p95": 135.7
+        },
+        "sync": {
+          "n": 2,
+          "p50": 80.75,
+          "p95": 87
+        },
+        "load": {
+          "n": 2,
+          "p50": 499.65,
+          "p95": 504.02
+        },
+        "direct": 0,
+        "oldRoute": 2,
+        "declined": 0,
+        "contrastCorrect": 0
+      },
+      "omit": {
+        "delay": {
+          "n": 2,
+          "p50": 42.1,
+          "p95": 55.1
+        },
+        "sync": {
+          "n": 2,
+          "p50": 35.85,
+          "p95": 46.1
+        },
+        "load": {
+          "n": 2,
+          "p50": 528.91,
+          "p95": 615.95
+        },
+        "direct": 0,
+        "oldRoute": 0,
+        "declined": 2,
+        "contrastCorrect": 0
+      },
+      "withinPair": {
+        "n": 2,
+        "p50": -68.1,
+        "p95": -55.6
+      },
+      "changed": 2,
+      "faster": 2
+    },
+    "decline": {
+      "lab": {
+        "delay": {
+          "n": 1,
+          "p50": 27.5,
+          "p95": 27.5
+        },
+        "sync": {
+          "n": 1,
+          "p50": 2.9,
+          "p95": 2.9
+        },
+        "load": {
+          "n": 1,
+          "p50": 347.13,
+          "p95": 347.13
+        },
+        "direct": 0,
+        "oldRoute": 0,
+        "declined": 1,
+        "contrastCorrect": 0
+      },
+      "omit": {
+        "delay": {
+          "n": 1,
+          "p50": 27.5,
+          "p95": 27.5
+        },
+        "sync": {
+          "n": 1,
+          "p50": 3,
+          "p95": 3
+        },
+        "load": {
+          "n": 1,
+          "p50": 482.28,
+          "p95": 482.28
+        },
+        "direct": 0,
+        "oldRoute": 0,
+        "declined": 1,
+        "contrastCorrect": 0
+      },
+      "withinPair": {
+        "n": 1,
+        "p50": 0,
+        "p95": 0
+      },
+      "changed": 0,
+      "faster": 0
+    }
+  },
+  "byLead": {
+    "lab": {
+      "lab": {
+        "delay": {
+          "n": 2,
+          "p50": 28.5,
+          "p95": 29.5
+        },
+        "sync": {
+          "n": 2,
+          "p50": 5.5,
+          "p95": 8.1
+        },
+        "load": {
+          "n": 2,
+          "p50": 578.62,
+          "p95": 810.12
+        },
+        "direct": 1,
+        "oldRoute": 0,
+        "declined": 1,
+        "contrastCorrect": 1
+      },
+      "omit": {
+        "delay": {
+          "n": 2,
+          "p50": 25.85,
+          "p95": 27.5
+        },
+        "sync": {
+          "n": 2,
+          "p50": 6.6,
+          "p95": 10.2
+        },
+        "load": {
+          "n": 2,
+          "p50": 500.43,
+          "p95": 518.58
+        },
+        "direct": 1,
+        "oldRoute": 0,
+        "declined": 1,
+        "contrastCorrect": 1
+      },
+      "withinPair": {
+        "n": 2,
+        "p50": -2.65,
+        "p95": 0
+      },
+      "changed": 0,
+      "faster": 1
+    },
+    "omit": {
+      "lab": {
+        "delay": {
+          "n": 2,
+          "p50": 110.2,
+          "p95": 135.7
+        },
+        "sync": {
+          "n": 2,
+          "p50": 80.75,
+          "p95": 87
+        },
+        "load": {
+          "n": 2,
+          "p50": 499.65,
+          "p95": 504.02
+        },
+        "direct": 0,
+        "oldRoute": 2,
+        "declined": 0,
+        "contrastCorrect": 0
+      },
+      "omit": {
+        "delay": {
+          "n": 2,
+          "p50": 42.1,
+          "p95": 55.1
+        },
+        "sync": {
+          "n": 2,
+          "p50": 35.85,
+          "p95": 46.1
+        },
+        "load": {
+          "n": 2,
+          "p50": 528.91,
+          "p95": 615.95
+        },
+        "direct": 0,
+        "oldRoute": 0,
+        "declined": 2,
+        "contrastCorrect": 0
+      },
+      "withinPair": {
+        "n": 2,
+        "p50": -68.1,
+        "p95": -55.6
+      },
+      "changed": 2,
+      "faster": 2
+    }
+  },
+  "changes": [
+    {
+      "id": "R01",
+      "repeat": 1,
+      "old": "other",
+      "new": "decline"
+    },
+    {
+      "id": "example1",
+      "repeat": 1,
+      "old": "other",
+      "new": "decline"
+    }
+  ],
+  "unstable": []
+}

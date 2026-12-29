@@ -1,0 +1,1066 @@
+[
+  {
+    "id": "A01",
+    "slotCount": null,
+    "scope": "세 이름을 입력하고 건마다 결제자와 분담자를 따로 골라 10억 원 이하의 양의 정수 지출을 100건까지 정산하며, 나누어떨어지지 않는 송금액은 원 미만까지 표시한다.",
+    "sourceHash": "082c1bfbde9f7327e7515300c0b972b16ab12fcdff8fd9f0e45c0750aafdc11c",
+    "bindingHash": "a5575692a8713f0d6cfc121c120fb0e55482c07883b52be63fca827084433348",
+    "steps": 3,
+    "checks": 3,
+    "additionalChecks": 3,
+    "browserChecks": 3
+  },
+  {
+    "id": "A03",
+    "slotCount": 16,
+    "scope": "6일 주기에서 휴무 여부를 표시한다. 근무 종류를 세분하지 않는다.",
+    "sourceHash": "011413cfe11035007eaa96b1b56f545b72809fb3368fd1d2807b6a195134bf33",
+    "bindingHash": "ad578a81a96b27bfb89a6d3bfd383231fba369ddf0b396ae169a86526faa2127",
+    "steps": 3,
+    "checks": 7,
+    "additionalChecks": 2,
+    "browserChecks": 7
+  },
+  {
+    "id": "A06",
+    "slotCount": null,
+    "scope": "한 기기에서 동그라미부터 번갈아 두며 빈칸만 허용하고 가로·세로·대각선 승리나 무승부가 나면 새 판을 누를 때까지 수를 막으며, 상대는 같은 기기를 사용하는 사람이다.",
+    "sourceHash": "8c733c326825f7fb8cc6557d0661e161f5d92cc456d5b93597537c3e0d73abea",
+    "bindingHash": "ab2c0367a4e4186d51f0e5536540a18cb1e26507d289a2c1e16b745ebb81f6b7",
+    "steps": 4,
+    "checks": 14,
+    "additionalChecks": 6,
+    "browserChecks": 48
+  },
+  {
+    "id": "A07",
+    "slotCount": null,
+    "scope": "2007~2099년에 미국의 2007년 규칙과 서울 UTC+9가 유지된다고 가정한다. 법령 변경이나 다른 도시에는 적용하지 않는다.",
+    "sourceHash": "c5bc52a26efa62e658af895a330a0667ed8a702602c0808d81404ffe4db566cf",
+    "bindingHash": "c9c83b761657a5d67f837ad73ed20ea1c6f35bcfc4ba4b7410c7271ba4ebcd32",
+    "steps": 3,
+    "checks": 4,
+    "additionalChecks": 3,
+    "browserChecks": 4
+  },
+  {
+    "id": "A10",
+    "slotCount": null,
+    "scope": "같은 기기를 차례로 넘기며 한 권씩 누르면 매번 선택지가 사라지고 마지막 표가 들어와야 공동 1위까지 공개되며, 개인 인증이나 공용 실행기의 실행 취소를 통한 재투표 방지는 지원하지 않는다.",
+    "sourceHash": "4b57f05911e475aaf73712df59cfff3e9e030198450bd8c40a4fe7b8544dbb8d",
+    "bindingHash": "9d20e11d2ce345e58a36bdfcc061145439fd535a1e46e79f346486d64751ab88",
+    "steps": 3,
+    "checks": 30,
+    "additionalChecks": 38,
+    "browserChecks": 38
+  },
+  {
+    "id": "A11",
+    "slotCount": 15,
+    "scope": "뜬 단수는 양수, 푼 단수는 음수로 기록한다. 6단 완료 시 교체까지 0단이다. 정수 입력을 가정한다.",
+    "sourceHash": "0c1021faccfe877e19095fe1bf24b5030e370d8ee51ed4605a429835229cd37b",
+    "bindingHash": "700dc9867450fb52ea630d45ff22e0fc90af0ff257585856a0944a63897ed7c6",
+    "steps": 3,
+    "checks": 8,
+    "additionalChecks": 4,
+    "browserChecks": 8
+  },
+  {
+    "id": "A12",
+    "slotCount": null,
+    "scope": "서로 다른 이름 2~6개와 쉼표로 구분한 금지 쌍 15개까지 모든 짝을 탐색한다. 홀수면 한 명이 혼자 남는다.",
+    "sourceHash": "a3f4fe32d79c46cfae93a91323a079235170985df8ef0d0176ce77c3b996d3a1",
+    "bindingHash": "36203d91dcb1f716120710ca57ec2279962c36eb3f8d143a5d2ad9640df0a953",
+    "steps": 3,
+    "checks": 3,
+    "additionalChecks": 2,
+    "browserChecks": 3
+  },
+  {
+    "id": "A13",
+    "slotCount": 8,
+    "scope": "8개 배합을 재료별로 기록한 뒤 목표만 바꾼다. 무게 단위는 그램이다.",
+    "sourceHash": "2473a2525d54992532c92dc665e30fe4331bba15ba61d5dc7153885b0d450c78",
+    "bindingHash": "cc56a8ee9373bdf76b6066817d1d30b9fa6d9f721945ff680bf478749bef55ad",
+    "steps": 3,
+    "checks": 3,
+    "additionalChecks": 1,
+    "browserChecks": 3
+  },
+  {
+    "id": "A14",
+    "slotCount": null,
+    "scope": "한 줄의 행사 이름을 고칠 때마다 공백과 완성형 한글을 모두 세고 15자까지 남거나 넘친 수를 보여 주며, 실행기의 UTF-16 단위 기준이라 일부 이모지는 두 글자 이상으로 센다.",
+    "sourceHash": "317081f2e79d2099b5220755b367f7e1cdb07890009622bb9d2306f1dd7d851f",
+    "bindingHash": "bf03d3a8398af0d4eb6debd590f80c9e3687829eeb88de193b2ca9d5f9bcc41b",
+    "steps": 3,
+    "checks": 9,
+    "additionalChecks": 9,
+    "browserChecks": 9
+  },
+  {
+    "id": "A16",
+    "slotCount": null,
+    "scope": "미반납 도서 100건까지 대출자·책·반납일을 입력하면 기한순으로 정렬하고 목록에서 고른 한 건만 연장하거나 반납하며 반납한 기록은 목록에서 삭제한다.",
+    "sourceHash": "dde71f2d4e8183962b5c69c0ab6bf47301f1891f2b6cc96f2b3923b1975ff2ed",
+    "bindingHash": "49fb876f9654db2b0c19eeb7232b2f0ae375dea6040ae90fbdfc611297041a31",
+    "steps": 3,
+    "checks": 8,
+    "additionalChecks": 8,
+    "browserChecks": 13
+  },
+  {
+    "id": "B01",
+    "slotCount": 10,
+    "scope": "원래 문장에 직접 등장하는 참석자와 4인 식사·2인 택시를 고정한다. 나누어떨어지는 비용을 시험한다.",
+    "sourceHash": "cd2550bcaf0c78c02b19c7e8cc4a6d17ae1c754ff91b4605604ee6be643974a1",
+    "bindingHash": "ce3cd9d05af73db1cb83706ece2f58990763575d27f02713d294b4607902f3ec",
+    "steps": 3,
+    "checks": 9,
+    "additionalChecks": 3,
+    "browserChecks": 9
+  },
+  {
+    "id": "B03",
+    "slotCount": 11,
+    "scope": "추가는 양수, 소비는 음수로 입력한다. 일별 잔량과 가장 오래된 재고 날짜를 표시한다. 초과 소비 검사는 없다.",
+    "sourceHash": "126e38659a7ecf5d266013429cd288d43462a9c294de1a0e0ba25e1401053f98",
+    "bindingHash": "83a68051a8db7f90c7f94ec7fec51620d3281b6f78f20b009dd80bfcbf94c35a",
+    "steps": 3,
+    "checks": 6,
+    "additionalChecks": 2,
+    "browserChecks": 6
+  },
+  {
+    "id": "B04",
+    "slotCount": null,
+    "scope": "‘배역: 대사’ 형식의 짧은 대본을 한 번에 512자까지 넣고 배역을 고르면, 대화 순서를 유지하며 자기 대사 중 원하는 한 줄만 열거나 다시 가릴 수 있습니다.",
+    "sourceHash": "c1a9c02208fadcd1f5ab8e13c6a553e0360be4ab65b8f911f7c7ca3f7fd0536e",
+    "bindingHash": "2a663e051c0c6672f0318445ebac05ada8d9394d93476ef94515501509116d3a",
+    "steps": 3,
+    "checks": 7,
+    "additionalChecks": 5,
+    "browserChecks": 6
+  },
+  {
+    "id": "B05",
+    "slotCount": 9,
+    "scope": "주 단위로 기록장을 분리한다. 퇴근 시간이 이르면 자정을 통과한 것으로 처리한다.",
+    "sourceHash": "77449da756f94aae566cf4f301a088f86ae80d688978dc3112a8f53b64f55feb",
+    "bindingHash": "f1e878aa96b12b30ddd90c14073c7fcc2dea943f901321491de315c030159ba6",
+    "steps": 3,
+    "checks": 3,
+    "additionalChecks": 2,
+    "browserChecks": 3
+  },
+  {
+    "id": "B06",
+    "slotCount": null,
+    "scope": "한 세션에서 서로 다른 문구를 32개까지 저장하고, 하나를 고르면 목록과 입력칸의 다른 문구를 숨긴 채 26~34px의 굵은 글씨로 보여 줍니다.",
+    "sourceHash": "f9e59fc265900ce8cc265fda2dabfe5c3b1128a8448367986f62b350050bb3bd",
+    "bindingHash": "1858f07ec33edfd528248b3bbb17461bc6eff9ae4155f34124f647bb7bd9861c",
+    "steps": 3,
+    "checks": 9,
+    "additionalChecks": 7,
+    "browserChecks": 8
+  },
+  {
+    "id": "B08",
+    "slotCount": null,
+    "scope": "32명까지 이름과 구역을 등록·수정하고 240자 이내 안내문의 {이름}과 {구역}을 치환한 뒤, 선택한 한 건을 독립된 입력칸에서 일반 텍스트로 복사할 수 있습니다.",
+    "sourceHash": "8a7e92e0045b5c814500da7797caa50e707aaecf07add4d3f5611e91dfb8ca03",
+    "bindingHash": "9cab210cfec226d348656a064a8a73e38369dc6675a8de37156e29071839e87a",
+    "steps": 3,
+    "checks": 9,
+    "additionalChecks": 5,
+    "browserChecks": 9
+  },
+  {
+    "id": "B09",
+    "slotCount": null,
+    "scope": "갑과 을이 한 기기에서 돌 15개를 1~3개씩 번갈아 가져가며, 남은 수를 넘는 버튼은 꺼지고 마지막 돌을 가져가면 패배합니다.",
+    "sourceHash": "c7e59faece4a54575ef657300fa4ea4f23013bdc1b794210420eeb5617e5c035",
+    "bindingHash": "f5be33c699f24306026c7df0a41b32ae911bf523f6548f94362d57ded4817abb",
+    "steps": 3,
+    "checks": 17,
+    "additionalChecks": 12,
+    "browserChecks": 21
+  },
+  {
+    "id": "B10",
+    "slotCount": 9,
+    "scope": "두 사람의 희망지를 각자 쉼표로 구분해 저장한다. 장소명 내부의 쉼표는 지원하지 않는다.",
+    "sourceHash": "caf66065abd81a7df1419f1c003a20ceb3cc57972bb819b01118106d23d0947a",
+    "bindingHash": "c7e2a9fb9662bdf8c990ae0c5b5171257e15ebbc6ae3f627cd1f859f10834757",
+    "steps": 3,
+    "checks": 3,
+    "additionalChecks": 1,
+    "browserChecks": 3
+  },
+  {
+    "id": "B12",
+    "slotCount": 6,
+    "scope": "한 산책 안에서 종류별로 합산하고 다음 산책에서 초기화한다.",
+    "sourceHash": "a3951d7cdb7c717958cd8868bf68f7e4c1801ceb2f39a3e6c32c4410fe0629d6",
+    "bindingHash": "e497438f1b6d0fb8667b8bcc000402acd4e6ee5b68bc75851706f35bd67c702e",
+    "steps": 3,
+    "checks": 3,
+    "additionalChecks": 1,
+    "browserChecks": 3
+  },
+  {
+    "id": "B13",
+    "slotCount": 13,
+    "scope": "두 인물과 방향을 담은 원래 관계를 함께 보존한다. 정확한 이름으로 검색한다.",
+    "sourceHash": "92225989efc3d3d6919614d43641a5716ef1db05cbb6769347404e1160095e99",
+    "bindingHash": "7204caf38438bcd14a00c294d61b8185d61719153a3921d67b38abd7481f44b1",
+    "steps": 3,
+    "checks": 3,
+    "additionalChecks": 2,
+    "browserChecks": 3
+  },
+  {
+    "id": "H1a",
+    "slotCount": 5,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "3ccffeb496d873aadd79fe7a19a95c947b6fd5dc17c64d8466c6cc46aa1b17f1",
+    "bindingHash": "732104630521895bd22b7627edf4baae4082d255a21b85bd80d5f01aae222aad",
+    "steps": 4,
+    "checks": 5,
+    "additionalChecks": 1,
+    "browserChecks": 5,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "upsert"
+        ],
+        [
+          "high"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 2,
+            "from": "upsert",
+            "to": "append"
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 3,
+            "from": "high",
+            "to": "low"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H1b",
+    "slotCount": 5,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "a4e7ca984d37eb604c514ecc3d0b7735147daddeadb6793a58342f0b8b437240",
+    "bindingHash": "88dcbf56a684afb469c09ed4ff559a8c5de1b7f82e128edf38c1a8de21132fdd",
+    "steps": 4,
+    "checks": 6,
+    "additionalChecks": 1,
+    "browserChecks": 6,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "upsert"
+        ],
+        [
+          "high"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 2,
+            "from": "upsert",
+            "to": "append"
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 3,
+            "from": "high",
+            "to": "low"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H2a",
+    "slotCount": 9,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "8d1666349cca8ca0e71f66ba9624ee0c0540d5b626d92691f98810e51bb19646",
+    "bindingHash": "42a16ea01291dbb8fc035b0d155bd8ac9d3e7b0d8a428565a1b9c7d63e6001dd",
+    "steps": 5,
+    "checks": 5,
+    "additionalChecks": 1,
+    "browserChecks": 5,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "gSum"
+        ],
+        [
+          "gt",
+          "lt"
+        ],
+        [
+          "where"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 3,
+            "from": "gSum",
+            "to": "gMean"
+          },
+          {
+            "kind": "bypass",
+            "slot": 3,
+            "from": "gSum",
+            "to": 2
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 5,
+            "from": "gt",
+            "to": "ge"
+          }
+        ],
+        [
+          {
+            "kind": "bypass",
+            "slot": 6,
+            "from": "where",
+            "to": 3
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H2b",
+    "slotCount": 9,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "7c13ee616ac5088158b61d8fd76fbeb3e4433f675381df3435112a648aa6f2bf",
+    "bindingHash": "c1d1155e829f5ec99c77ccb611a31c2744cd485d0c2adf899cd03c6f2e9f81c3",
+    "steps": 4,
+    "checks": 4,
+    "additionalChecks": 1,
+    "browserChecks": 4,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "gSum"
+        ],
+        [
+          "gt",
+          "lt"
+        ],
+        [
+          "where"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 3,
+            "from": "gSum",
+            "to": "gMean"
+          },
+          {
+            "kind": "bypass",
+            "slot": 3,
+            "from": "gSum",
+            "to": 2
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 5,
+            "from": "gt",
+            "to": "ge"
+          }
+        ],
+        [
+          {
+            "kind": "bypass",
+            "slot": 6,
+            "from": "where",
+            "to": 3
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H3a",
+    "slotCount": 9,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "7a93780b56a67cb6fb8e31d7f857693f6877bac02ed8fa05a04542e1dbb0eaff",
+    "bindingHash": "5c0530451795f64030142577c8524d8002cba9ce7fa0f283a3b7973737d05df8",
+    "steps": 4,
+    "checks": 4,
+    "additionalChecks": 1,
+    "browserChecks": 4,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "gSum"
+        ],
+        [
+          "ge",
+          "le"
+        ],
+        [
+          "where"
+        ],
+        [
+          "mean"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 3,
+            "from": "gSum",
+            "to": "gMean"
+          },
+          {
+            "kind": "bypass",
+            "slot": 3,
+            "from": "gSum",
+            "to": 2
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 5,
+            "from": "ge",
+            "to": "gt"
+          }
+        ],
+        [
+          {
+            "kind": "bypass",
+            "slot": 6,
+            "from": "where",
+            "to": 3
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 7,
+            "from": "mean",
+            "to": "sum"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H3b",
+    "slotCount": 9,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "a1f12d161e681228b19fc5516738cd8dcc292fe0419af1ae91b89f83b0f10945",
+    "bindingHash": "190999d31876204681e96011df7dbafb0869e7482ba19278f80649c773e418f5",
+    "steps": 4,
+    "checks": 4,
+    "additionalChecks": 1,
+    "browserChecks": 4,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "gSum"
+        ],
+        [
+          "ge",
+          "le"
+        ],
+        [
+          "where"
+        ],
+        [
+          "mean"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 3,
+            "from": "gSum",
+            "to": "gMean"
+          },
+          {
+            "kind": "bypass",
+            "slot": 3,
+            "from": "gSum",
+            "to": 2
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 5,
+            "from": "ge",
+            "to": "gt"
+          }
+        ],
+        [
+          {
+            "kind": "bypass",
+            "slot": 6,
+            "from": "where",
+            "to": 3
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 7,
+            "from": "mean",
+            "to": "sum"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H4a",
+    "slotCount": 9,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "5d709113271c44dd397fe1bfc0df323410708490b6a5ab73a1f1e4a14547c683",
+    "bindingHash": "0264666ecdb34000605e2aea51803b68a76ae5a838f7d6920e7540c1dc4c72c7",
+    "steps": 4,
+    "checks": 4,
+    "additionalChecks": 1,
+    "browserChecks": 4,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "elapsed"
+        ],
+        [
+          "sub"
+        ],
+        [
+          "gSum"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "swap",
+            "slot": 5,
+            "from": "elapsed"
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 6,
+            "from": "sub",
+            "to": "add"
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 7,
+            "from": "gSum",
+            "to": "gMean"
+          },
+          {
+            "kind": "bypass",
+            "slot": 7,
+            "from": "gSum",
+            "to": 4
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H4b",
+    "slotCount": 9,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "9c8207c6a739bc4bc86659e2f27a2bb06d8c34a1ebe45a501c50c0edd0cdd726",
+    "bindingHash": "5731990b46b5a80580835e07f2ad9323303a2b42c4acfbba47ee54a777708786",
+    "steps": 4,
+    "checks": 4,
+    "additionalChecks": 1,
+    "browserChecks": 4,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "elapsed"
+        ],
+        [
+          "sub"
+        ],
+        [
+          "gSum"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "swap",
+            "slot": 5,
+            "from": "elapsed"
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 6,
+            "from": "sub",
+            "to": "add"
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 7,
+            "from": "gSum",
+            "to": "gMean"
+          },
+          {
+            "kind": "bypass",
+            "slot": 7,
+            "from": "gSum",
+            "to": 4
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H5a",
+    "slotCount": 7,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "13a8f47cf69426578b74b214d8d3fd3264dd966cfee9c99fff6716abe0ee3f97",
+    "bindingHash": "36cd261af85cf70b579093c7a637577e7c6284149f6c40e33069ed4cad744d00",
+    "steps": 4,
+    "checks": 5,
+    "additionalChecks": 1,
+    "browserChecks": 5,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "gSum"
+        ],
+        [
+          "min"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 3,
+            "from": "gSum",
+            "to": "gMean"
+          },
+          {
+            "kind": "bypass",
+            "slot": 3,
+            "from": "gSum",
+            "to": 2
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 5,
+            "from": "min",
+            "to": "max"
+          },
+          {
+            "kind": "bypass",
+            "slot": 5,
+            "from": "min",
+            "to": 1
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H5b",
+    "slotCount": 7,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "0e9a98d708cd84aba0ca9b7c430372fe0394f0323ce76cfd471fd2a9b8ce65d3",
+    "bindingHash": "6165a5c8f107a16e5f21e8bd65d5331af1b66a5ef6ff8c9d4b7bff3a51bc927f",
+    "steps": 4,
+    "checks": 4,
+    "additionalChecks": 1,
+    "browserChecks": 4,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "gSum"
+        ],
+        [
+          "min"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 3,
+            "from": "gSum",
+            "to": "gMean"
+          },
+          {
+            "kind": "bypass",
+            "slot": 3,
+            "from": "gSum",
+            "to": 2
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 5,
+            "from": "min",
+            "to": "max"
+          },
+          {
+            "kind": "bypass",
+            "slot": 5,
+            "from": "min",
+            "to": 1
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H6a",
+    "slotCount": 7,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "7f24e87d5d30dc5a194d3e7c97d2a6af7acea67baa5fb3186407756d18b792d8",
+    "bindingHash": "df03fd63fc445ad10933ad4e6b09c07c9861d3be87b087b04fa710191dea08e3",
+    "steps": 4,
+    "checks": 4,
+    "additionalChecks": 1,
+    "browserChecks": 4,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "min"
+        ],
+        [
+          "gSum"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 4,
+            "from": "min",
+            "to": "max"
+          },
+          {
+            "kind": "bypass",
+            "slot": 4,
+            "from": "min",
+            "to": 1
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 5,
+            "from": "gSum",
+            "to": "gMean"
+          },
+          {
+            "kind": "bypass",
+            "slot": 5,
+            "from": "gSum",
+            "to": 2
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H6b",
+    "slotCount": 7,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "a194a7bc6fb677caf2804392f3dd670fe3568e4717563c040abe5f7d4f78462f",
+    "bindingHash": "c8240799eca1caa587cf2038c3a11a8c5eed88a8952cf0dc8ffdb378772a8731",
+    "steps": 4,
+    "checks": 4,
+    "additionalChecks": 1,
+    "browserChecks": 4,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "min"
+        ],
+        [
+          "gSum"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 4,
+            "from": "min",
+            "to": "max"
+          },
+          {
+            "kind": "bypass",
+            "slot": 4,
+            "from": "min",
+            "to": 1
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 5,
+            "from": "gSum",
+            "to": "gMean"
+          },
+          {
+            "kind": "bypass",
+            "slot": 5,
+            "from": "gSum",
+            "to": 2
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H7a",
+    "slotCount": 8,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "a51a7111ac613f0f718a6594741b995cbbd005a31af362d779648e74e584af7c",
+    "bindingHash": "078258997f55a15def971655f22191b0c4c4cde97fef34c4edd9b2de91239369",
+    "steps": 5,
+    "checks": 5,
+    "additionalChecks": 1,
+    "browserChecks": 5,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "lt",
+          "gt",
+          "le",
+          "ge"
+        ],
+        [
+          "where"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 4,
+            "from": "lt",
+            "to": "le"
+          }
+        ],
+        [
+          {
+            "kind": "bypass",
+            "slot": 5,
+            "from": "where",
+            "to": 3
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H7b",
+    "slotCount": 8,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "8c40069091ecb549bad7955ee3e321bb32b91596ff87c1d1db428e9200c40b17",
+    "bindingHash": "1d0b504820a231c2fcad3c17bb41230f3afb8703fcf1c4c2793127acd1d1b9da",
+    "steps": 4,
+    "checks": 5,
+    "additionalChecks": 1,
+    "browserChecks": 5,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "lt",
+          "gt",
+          "le",
+          "ge"
+        ],
+        [
+          "where"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 4,
+            "from": "le",
+            "to": "lt"
+          }
+        ],
+        [
+          {
+            "kind": "bypass",
+            "slot": 5,
+            "from": "where",
+            "to": 3
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H8a",
+    "slotCount": 6,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "a413794f1ceddc6e9d5f537290a5f8feed9ac6a213ecf25c994a0b54cc0de894",
+    "bindingHash": "ecb4da9bcd83ae51201ad9f6775efff6858be881ec86f14f0c1ad220ef73b0f4",
+    "steps": 4,
+    "checks": 4,
+    "additionalChecks": 1,
+    "browserChecks": 4,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "gMean"
+        ],
+        [
+          "bottom"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 3,
+            "from": "gMean",
+            "to": "gSum"
+          },
+          {
+            "kind": "bypass",
+            "slot": 3,
+            "from": "gMean",
+            "to": 2
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 4,
+            "from": "bottom",
+            "to": "top"
+          },
+          {
+            "kind": "bypass",
+            "slot": 4,
+            "from": "bottom",
+            "to": 3
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "H8b",
+    "slotCount": 6,
+    "scope": "지정한 연산에 필요한 입력을 직접 연결했다. 하루·주·방학은 한 기록장의 범위로 다룬다.",
+    "sourceHash": "0eb597dcd439d7736facae02924888004db6300a90ddf373009a49000d840b48",
+    "bindingHash": "11918b751778a4f32e1333a19f3f0aceb877b1763c34cdaee7fc8eb4f3bf07cc",
+    "steps": 5,
+    "checks": 5,
+    "additionalChecks": 1,
+    "browserChecks": 5,
+    "evidence": {
+      "proven": true,
+      "requirements": [
+        [
+          "gMean"
+        ],
+        [
+          "bottom"
+        ]
+      ],
+      "changes": [
+        [
+          {
+            "kind": "operator",
+            "slot": 3,
+            "from": "gMean",
+            "to": "gSum"
+          },
+          {
+            "kind": "bypass",
+            "slot": 3,
+            "from": "gMean",
+            "to": 2
+          }
+        ],
+        [
+          {
+            "kind": "operator",
+            "slot": 4,
+            "from": "bottom",
+            "to": "top"
+          },
+          {
+            "kind": "bypass",
+            "slot": 4,
+            "from": "bottom",
+            "to": 3
+          }
+        ]
+      ]
+    }
+  }
+]

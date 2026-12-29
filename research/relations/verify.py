@@ -356,6 +356,43 @@ def field(directory, files):
     )
 
 
+def diagnosis(full):
+    """Check post hoc controls separately. No new inference on the 64 prompts."""
+    base = HERE / "diagnosis"
+    manual = base / "represent"
+    for case in ["pilot", "paired"]:
+        compare(
+            "diagnosis/paired.mjs",
+            base / f"{case}.json",
+            "report",
+            base / f"{case}.jsonl.gz",
+        )
+    compare("diagnosis/rescue.mjs", base / "rescue.json", "check")
+    compare("diagnosis/gaps.mjs", base / "gaps.json")
+    compare("diagnosis/represent/check.mjs", manual / "summary.json", "check")
+    reference = read(FIELD / "render.json")
+    for file in [
+        base / "restored.json",
+        manual / "render.json.gz",
+        manual / "details.json",
+    ]:
+        output = read(file)
+        for key in ["js", "css", "browser"]:
+            check_equal(f"{file.name} {key}", output[key], reference[key])
+    details = read(manual / "details.json")
+    assert details["A10"]["choices"] == 3 and details["B08"]["copiedOne"]
+    assert [r["width"] for r in details["B06"]] == [360, 390, 1280]
+    for item in details["B06"]:
+        assert len(item["readings"]) == 2
+        assert all(
+            r["within"] and r["px"] >= 26 and r["px"] > r["labelPx"]
+            for r in item["readings"]
+        )
+    if full:
+        compare("diagnosis/represent/sweep.mjs", manual / "sweep.json")
+    print("Verified separate post-score diagnostics and 36 manual programs.")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run with Python assertions enabled")
@@ -387,6 +424,7 @@ def main():
         browser(directory)
         if (FIELD / "score.json").is_file():
             field(directory, files)
+            diagnosis(args.full)
         elif FIELD.exists():
             print("Field evaluation pending. No score to verify yet.")
 

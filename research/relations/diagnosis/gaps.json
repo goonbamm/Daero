@@ -1,0 +1,2285 @@
+{
+  "examined": 64,
+  "packets": 96,
+  "free": {
+    "hit": [
+      "B05",
+      "B12"
+    ],
+    "ranking": [],
+    "incorrect": [
+      "A10",
+      "A13",
+      "A15",
+      "B01",
+      "B06",
+      "B09",
+      "B16"
+    ],
+    "empty": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A11",
+      "A12",
+      "A14",
+      "A16",
+      "B02",
+      "B03",
+      "B04",
+      "B07",
+      "B08",
+      "B10",
+      "B11",
+      "B13",
+      "B14",
+      "B15"
+    ]
+  },
+  "targeted": {
+    "hit": [
+      "H7a",
+      "H7b",
+      "H8a",
+      "H8b"
+    ],
+    "ranking": [
+      "H4a",
+      "H4b",
+      "H5a"
+    ],
+    "incorrect": [
+      "H1a",
+      "H1b",
+      "H3a",
+      "H3b",
+      "H5b",
+      "H6a",
+      "H6b"
+    ],
+    "empty": [
+      "H2a",
+      "H2b"
+    ]
+  },
+  "freePacket": {
+    "hit": [
+      "B05",
+      "B12"
+    ],
+    "ranking": [],
+    "incorrect": [
+      "A13",
+      "B01"
+    ],
+    "empty": [
+      "A03",
+      "A11",
+      "B03",
+      "B10",
+      "B13"
+    ]
+  },
+  "freeOther": {
+    "hit": [],
+    "ranking": [],
+    "incorrect": [
+      "A10",
+      "B06",
+      "B09"
+    ],
+    "empty": [
+      "A01",
+      "A06",
+      "A07",
+      "A12",
+      "A14",
+      "A16",
+      "B04",
+      "B08"
+    ]
+  },
+  "targetedMissingRequired": [
+    "H1a",
+    "H1b",
+    "H2a",
+    "H2b",
+    "H3a",
+    "H3b",
+    "H5b",
+    "H6a",
+    "H6b"
+  ],
+  "targetedAllButWrong": [
+    "H5a"
+  ],
+  "entries": [
+    {
+      "id": "A01",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "program",
+      "missingFromWitness": null
+    },
+    {
+      "id": "A02",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "A03",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "packet",
+      "missingFromWitness": [
+        "date",
+        "day",
+        "sub",
+        "const",
+        "div",
+        "floor",
+        "mul",
+        "ge",
+        "literal",
+        "if",
+        "show"
+      ]
+    },
+    {
+      "id": "A04",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "A05",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "A06",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "program",
+      "missingFromWitness": null
+    },
+    {
+      "id": "A07",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "program",
+      "missingFromWitness": null
+    },
+    {
+      "id": "A08",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "A09",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "A10",
+      "group": "free",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "text",
+          "text",
+          "append",
+          "gCount",
+          "top",
+          "list",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "text",
+          "upsert",
+          "gCount",
+          "top",
+          "list",
+          "table",
+          "remove"
+        ],
+        [
+          "text",
+          "text",
+          "append",
+          "gCount",
+          "bottom",
+          "list",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "text",
+          "upsert",
+          "gCount",
+          "bottom",
+          "list",
+          "table",
+          "remove"
+        ]
+      ],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "program",
+      "missingFromWitness": null
+    },
+    {
+      "id": "A11",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "packet",
+      "missingFromWitness": [
+        "num",
+        "append",
+        "sum",
+        "show",
+        "const",
+        "div",
+        "ceil",
+        "max",
+        "mul",
+        "sub",
+        "add",
+        "nonnegative",
+        "guard"
+      ]
+    },
+    {
+      "id": "A12",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "program",
+      "missingFromWitness": null
+    },
+    {
+      "id": "A13",
+      "group": "free",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "num",
+          "append",
+          "count",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "mean",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "high",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "packet",
+      "missingFromWitness": [
+        "text",
+        "const",
+        "div",
+        "mul",
+        "table"
+      ]
+    },
+    {
+      "id": "A14",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "program",
+      "missingFromWitness": null
+    },
+    {
+      "id": "A15",
+      "group": "free",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "num",
+          "append",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "mean",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "high",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "low",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "A16",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "program",
+      "missingFromWitness": null
+    },
+    {
+      "id": "B01",
+      "group": "free",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "text",
+          "num",
+          "append",
+          "gSum",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "gMean",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "gSum",
+          "table",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "packet",
+      "missingFromWitness": [
+        "const",
+        "div",
+        "add"
+      ]
+    },
+    {
+      "id": "B02",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "B03",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "packet",
+      "missingFromWitness": [
+        "date",
+        "num",
+        "append",
+        "gSum",
+        "const",
+        "gt",
+        "where",
+        "day",
+        "bottom",
+        "list",
+        "table"
+      ]
+    },
+    {
+      "id": "B04",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "program",
+      "missingFromWitness": null
+    },
+    {
+      "id": "B05",
+      "group": "free",
+      "outcome": "hit",
+      "selection": 0,
+      "right": [
+        0
+      ],
+      "ops": [
+        [
+          "time",
+          "time",
+          "elapsed",
+          "num",
+          "sub",
+          "min",
+          "nonnegative",
+          "append",
+          "guard",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "time",
+          "time",
+          "elapsed",
+          "num",
+          "sub",
+          "min",
+          "nonnegative",
+          "append",
+          "guard",
+          "mean",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "time",
+          "time",
+          "elapsed",
+          "append",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "time",
+          "time",
+          "elapsed",
+          "append",
+          "mean",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "packet",
+      "missingFromWitness": []
+    },
+    {
+      "id": "B06",
+      "group": "free",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "text",
+          "num",
+          "upsert",
+          "count",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "gCount",
+          "table",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "sum",
+          "show",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "count",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "program",
+      "missingFromWitness": null
+    },
+    {
+      "id": "B07",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "B08",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "program",
+      "missingFromWitness": null
+    },
+    {
+      "id": "B09",
+      "group": "free",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "text",
+          "num",
+          "upsert",
+          "const",
+          "le",
+          "where",
+          "sum",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "const",
+          "le",
+          "where",
+          "mean",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "const",
+          "min",
+          "sum",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "const",
+          "le",
+          "where",
+          "gSum",
+          "table",
+          "remove"
+        ]
+      ],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "program",
+      "missingFromWitness": null
+    },
+    {
+      "id": "B10",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "packet",
+      "missingFromWitness": [
+        "text",
+        "upsert",
+        "explode",
+        "gCount",
+        "const",
+        "eq",
+        "where",
+        "list"
+      ]
+    },
+    {
+      "id": "B11",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "B12",
+      "group": "free",
+      "outcome": "hit",
+      "selection": 0,
+      "right": [
+        0
+      ],
+      "ops": [
+        [
+          "text",
+          "num",
+          "append",
+          "gSum",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "gMean",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "gSum",
+          "table",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "packet",
+      "missingFromWitness": [
+        "clear"
+      ]
+    },
+    {
+      "id": "B13",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": "packet",
+      "missingFromWitness": [
+        "text",
+        "append",
+        "eq",
+        "or",
+        "filled",
+        "not",
+        "where",
+        "table"
+      ]
+    },
+    {
+      "id": "B14",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "B15",
+      "group": "free",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "B16",
+      "group": "free",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "text",
+          "num",
+          "append",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "gSum",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "mean",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "sum",
+          "show",
+          "remove"
+        ]
+      ],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "H1a",
+      "group": "targeted",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "text",
+          "num",
+          "upsert",
+          "count",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "gCount",
+          "table",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "sum",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "count",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "upsert"
+        ],
+        [
+          "high"
+        ]
+      ],
+      "missingRequired": [
+        [
+          "high"
+        ]
+      ],
+      "containsAll": [],
+      "witness": "packet",
+      "missingFromWitness": [
+        "high"
+      ]
+    },
+    {
+      "id": "H1b",
+      "group": "targeted",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "text",
+          "upsert",
+          "gCount",
+          "table",
+          "remove"
+        ],
+        [
+          "text",
+          "upsert",
+          "count",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "append",
+          "gCount",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "append",
+          "count",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "upsert"
+        ],
+        [
+          "high"
+        ]
+      ],
+      "missingRequired": [
+        [
+          "high"
+        ]
+      ],
+      "containsAll": [],
+      "witness": "packet",
+      "missingFromWitness": [
+        "num",
+        "high"
+      ]
+    },
+    {
+      "id": "H2a",
+      "group": "targeted",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": [
+        [
+          "gSum"
+        ],
+        [
+          "gt",
+          "lt"
+        ],
+        [
+          "where"
+        ]
+      ],
+      "missingRequired": [
+        [
+          "gSum"
+        ],
+        [
+          "gt",
+          "lt"
+        ],
+        [
+          "where"
+        ]
+      ],
+      "containsAll": [],
+      "witness": "packet",
+      "missingFromWitness": [
+        "text",
+        "num",
+        "append",
+        "gSum",
+        "const",
+        "gt",
+        "where",
+        "count",
+        "show"
+      ]
+    },
+    {
+      "id": "H2b",
+      "group": "targeted",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": [
+        [
+          "gSum"
+        ],
+        [
+          "gt",
+          "lt"
+        ],
+        [
+          "where"
+        ]
+      ],
+      "missingRequired": [
+        [
+          "gSum"
+        ],
+        [
+          "gt",
+          "lt"
+        ],
+        [
+          "where"
+        ]
+      ],
+      "containsAll": [],
+      "witness": "packet",
+      "missingFromWitness": [
+        "text",
+        "num",
+        "append",
+        "gSum",
+        "const",
+        "gt",
+        "where",
+        "count",
+        "show"
+      ]
+    },
+    {
+      "id": "H3a",
+      "group": "targeted",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "num",
+          "append",
+          "mean",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "mean",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "gMean",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "gSum"
+        ],
+        [
+          "ge",
+          "le"
+        ],
+        [
+          "where"
+        ],
+        [
+          "mean"
+        ]
+      ],
+      "missingRequired": [
+        [
+          "gSum"
+        ],
+        [
+          "ge",
+          "le"
+        ],
+        [
+          "where"
+        ]
+      ],
+      "containsAll": [],
+      "witness": "packet",
+      "missingFromWitness": [
+        "gSum",
+        "const",
+        "ge",
+        "where"
+      ]
+    },
+    {
+      "id": "H3b",
+      "group": "targeted",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "text",
+          "num",
+          "append",
+          "const",
+          "gMean",
+          "ge",
+          "where",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "const",
+          "mean",
+          "min",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "const",
+          "ge",
+          "where",
+          "mean",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "const",
+          "ge",
+          "where",
+          "gMean",
+          "table",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "gSum"
+        ],
+        [
+          "ge",
+          "le"
+        ],
+        [
+          "where"
+        ],
+        [
+          "mean"
+        ]
+      ],
+      "missingRequired": [
+        [
+          "gSum"
+        ]
+      ],
+      "containsAll": [],
+      "witness": "packet",
+      "missingFromWitness": [
+        "gSum"
+      ]
+    },
+    {
+      "id": "H4a",
+      "group": "targeted",
+      "outcome": "ranking",
+      "selection": 0,
+      "right": [
+        2
+      ],
+      "ops": [
+        [
+          "text",
+          "time",
+          "time",
+          "elapsed",
+          "num",
+          "sub",
+          "min",
+          "nonnegative",
+          "append",
+          "guard",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "time",
+          "time",
+          "elapsed",
+          "num",
+          "sub",
+          "min",
+          "nonnegative",
+          "upsert",
+          "guard",
+          "sum",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "time",
+          "time",
+          "elapsed",
+          "num",
+          "sub",
+          "min",
+          "nonnegative",
+          "append",
+          "guard",
+          "gSum",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "time",
+          "time",
+          "elapsed",
+          "num",
+          "sub",
+          "min",
+          "nonnegative",
+          "append",
+          "guard",
+          "mean",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "elapsed"
+        ],
+        [
+          "sub"
+        ],
+        [
+          "gSum"
+        ]
+      ],
+      "missingRequired": [],
+      "containsAll": [
+        2
+      ],
+      "witness": "packet",
+      "missingFromWitness": []
+    },
+    {
+      "id": "H4b",
+      "group": "targeted",
+      "outcome": "ranking",
+      "selection": 0,
+      "right": [
+        1
+      ],
+      "ops": [
+        [
+          "text",
+          "time",
+          "time",
+          "elapsed",
+          "num",
+          "sub",
+          "min",
+          "nonnegative",
+          "append",
+          "guard",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "time",
+          "time",
+          "elapsed",
+          "num",
+          "sub",
+          "min",
+          "nonnegative",
+          "append",
+          "guard",
+          "gSum",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "time",
+          "time",
+          "elapsed",
+          "num",
+          "sub",
+          "min",
+          "nonnegative",
+          "upsert",
+          "guard",
+          "sum",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "time",
+          "time",
+          "elapsed",
+          "num",
+          "sub",
+          "min",
+          "nonnegative",
+          "upsert",
+          "guard",
+          "gSum",
+          "table",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "elapsed"
+        ],
+        [
+          "sub"
+        ],
+        [
+          "gSum"
+        ]
+      ],
+      "missingRequired": [],
+      "containsAll": [
+        1,
+        3
+      ],
+      "witness": "packet",
+      "missingFromWitness": []
+    },
+    {
+      "id": "H5a",
+      "group": "targeted",
+      "outcome": "ranking",
+      "selection": 0,
+      "right": [
+        2
+      ],
+      "ops": [
+        [
+          "text",
+          "num",
+          "upsert",
+          "const",
+          "gSum",
+          "min",
+          "table",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "const",
+          "sum",
+          "min",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "const",
+          "gSum",
+          "min",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "const",
+          "gMean",
+          "min",
+          "table",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "gSum"
+        ],
+        [
+          "min"
+        ]
+      ],
+      "missingRequired": [],
+      "containsAll": [
+        0,
+        2
+      ],
+      "witness": "packet",
+      "missingFromWitness": []
+    },
+    {
+      "id": "H5b",
+      "group": "targeted",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "text",
+          "num",
+          "append",
+          "gSum",
+          "top",
+          "list",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "gSum",
+          "top",
+          "list",
+          "table",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "gMean",
+          "top",
+          "list",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "gSum",
+          "bottom",
+          "list",
+          "table",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "gSum"
+        ],
+        [
+          "min"
+        ]
+      ],
+      "missingRequired": [
+        [
+          "min"
+        ]
+      ],
+      "containsAll": [],
+      "witness": "packet",
+      "missingFromWitness": [
+        "const",
+        "min"
+      ]
+    },
+    {
+      "id": "H6a",
+      "group": "targeted",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "text",
+          "num",
+          "append",
+          "gSum",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "gSum",
+          "table",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "gMean",
+          "table",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "min"
+        ],
+        [
+          "gSum"
+        ]
+      ],
+      "missingRequired": [
+        [
+          "min"
+        ]
+      ],
+      "containsAll": [],
+      "witness": "packet",
+      "missingFromWitness": [
+        "const",
+        "min"
+      ]
+    },
+    {
+      "id": "H6b",
+      "group": "targeted",
+      "outcome": "incorrect",
+      "selection": 1,
+      "right": [],
+      "ops": [
+        [
+          "text",
+          "num",
+          "append",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "gSum",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "sum",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "mean",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "min"
+        ],
+        [
+          "gSum"
+        ]
+      ],
+      "missingRequired": [
+        [
+          "min"
+        ]
+      ],
+      "containsAll": [],
+      "witness": "packet",
+      "missingFromWitness": [
+        "const",
+        "min"
+      ]
+    },
+    {
+      "id": "H7a",
+      "group": "targeted",
+      "outcome": "hit",
+      "selection": 0,
+      "right": [
+        0
+      ],
+      "ops": [
+        [
+          "date",
+          "date",
+          "append",
+          "lt",
+          "where",
+          "count",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "date",
+          "date",
+          "append",
+          "le",
+          "where",
+          "count",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "lt",
+          "gt",
+          "le",
+          "ge"
+        ],
+        [
+          "where"
+        ]
+      ],
+      "missingRequired": [],
+      "containsAll": [
+        0,
+        1
+      ],
+      "witness": "packet",
+      "missingFromWitness": [
+        "text"
+      ]
+    },
+    {
+      "id": "H7b",
+      "group": "targeted",
+      "outcome": "hit",
+      "selection": 0,
+      "right": [
+        0
+      ],
+      "ops": [
+        [
+          "date",
+          "date",
+          "append",
+          "le",
+          "where",
+          "count",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "date",
+          "date",
+          "append",
+          "lt",
+          "where",
+          "count",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "lt",
+          "gt",
+          "le",
+          "ge"
+        ],
+        [
+          "where"
+        ]
+      ],
+      "missingRequired": [],
+      "containsAll": [
+        0,
+        1
+      ],
+      "witness": "packet",
+      "missingFromWitness": [
+        "text"
+      ]
+    },
+    {
+      "id": "H8a",
+      "group": "targeted",
+      "outcome": "hit",
+      "selection": 0,
+      "right": [
+        0
+      ],
+      "ops": [
+        [
+          "text",
+          "num",
+          "append",
+          "gMean",
+          "bottom",
+          "list",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "gMean",
+          "bottom",
+          "list",
+          "table",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "gMean",
+          "top",
+          "list",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "gSum",
+          "bottom",
+          "list",
+          "table",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "gMean"
+        ],
+        [
+          "bottom"
+        ]
+      ],
+      "missingRequired": [],
+      "containsAll": [
+        0,
+        1
+      ],
+      "witness": "packet",
+      "missingFromWitness": []
+    },
+    {
+      "id": "H8b",
+      "group": "targeted",
+      "outcome": "hit",
+      "selection": 0,
+      "right": [
+        0
+      ],
+      "ops": [
+        [
+          "text",
+          "num",
+          "append",
+          "gMean",
+          "bottom",
+          "list",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "gMean",
+          "bottom",
+          "list",
+          "table",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "gMean",
+          "top",
+          "list",
+          "table",
+          "edit",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "append",
+          "gSum",
+          "bottom",
+          "list",
+          "table",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": [
+        [
+          "gMean"
+        ],
+        [
+          "bottom"
+        ]
+      ],
+      "missingRequired": [],
+      "containsAll": [
+        0,
+        1
+      ],
+      "witness": "packet",
+      "missingFromWitness": []
+    },
+    {
+      "id": "X01",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X02",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X03",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X04",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X05",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X06",
+      "group": "outside",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "num",
+          "append",
+          "count",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "sum",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "mean",
+          "show",
+          "edit",
+          "remove"
+        ],
+        [
+          "num",
+          "append",
+          "high",
+          "show",
+          "edit",
+          "remove"
+        ]
+      ],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X07",
+      "group": "outside",
+      "outcome": "incorrect",
+      "selection": 0,
+      "right": [],
+      "ops": [
+        [
+          "text",
+          "num",
+          "upsert",
+          "sum",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "gSum",
+          "table",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "mean",
+          "show",
+          "remove"
+        ],
+        [
+          "text",
+          "num",
+          "upsert",
+          "gMean",
+          "table",
+          "remove"
+        ]
+      ],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X08",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X09",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X10",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X11",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X12",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X13",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X14",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X15",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    },
+    {
+      "id": "X16",
+      "group": "outside",
+      "outcome": "empty",
+      "selection": null,
+      "right": [],
+      "ops": [],
+      "requirements": null,
+      "missingRequired": null,
+      "containsAll": null,
+      "witness": null,
+      "missingFromWitness": null
+    }
+  ]
+}
