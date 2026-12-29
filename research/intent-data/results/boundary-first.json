@@ -1,0 +1,53 @@
+{
+  "pairs": 80,
+  "rows": 160,
+  "primaryGroups": "95a2fda3202c30ef56eda85e236af50d3f54196c356d7ae683b3c38ba2152af8",
+  "files": {
+    "boundary.jsonl": "4687b97532760fd64b8e2616ae46b2965e20ff3843a59b1243a648a336582f9f",
+    "groups.jsonl": "031ca2fdb77f63e4c6295e0968378d8ce481459014a1fc146bae15ed279f237e"
+  },
+  "folds": [
+    16,
+    16,
+    16,
+    16,
+    16
+  ],
+  "counts": {
+    "device": 16,
+    "external": 56,
+    "extract": 7,
+    "write": 2
+  },
+  "multi": [
+    "T060"
+  ],
+  "scores": {
+    "length": {
+      "correct": 49,
+      "ties": 10,
+      "rate": 0.675
+    },
+    "firstPerson": {
+      "correct": 4,
+      "ties": 75,
+      "rate": 0.51875
+    },
+    "honorific": {
+      "correct": 0,
+      "ties": 80,
+      "rate": 0.5
+    },
+    "punctuation": {
+      "correct": 11,
+      "ties": 67,
+      "rate": 0.55625
+    },
+    "spaces": {
+      "correct": 46,
+      "ties": 16,
+      "rate": 0.675
+    }
+  },
+  "sha256": "22ce45f31793a2515be7273269d898370ed959a7e94a3879b4f801591496130a"
+}
