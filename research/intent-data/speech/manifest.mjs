@@ -23,3 +23,9 @@ const fixtures = targets.flatMap(({ id }, i) =>
 assert.equal(new Set(fixtures.map((f) => f.id)).size, 128)
 save(dir, 'voice.jsonl', lines(fixtures))
 console.log(sha(lines(fixtures)))
+// Supertonic 2 rejects U+00B7. Preserve the byte-exact requests above and
+// keep the deterministic TTS-only compatibility change in a separate file.
+const spoken = fixtures.map((r) => ({ ...r, text: r.text.replaceAll('·', ', ') }))
+assert.equal(spoken.filter((r, i) => r.text !== fixtures[i].text).length, 4)
+save(dir, 'pronunciation.jsonl', lines(spoken))
+console.log(sha(lines(spoken)))

@@ -35,8 +35,9 @@ export function compile(scene, instruction) {
     return index
   }
   const output = emit(tree)
-  if (write === 'append' && slots.length < 15) slots.push(['edit', '수정', root])
-  if (slots.length < 16) slots.push(['remove', '삭제', root])
+  // Count the editing controls in the same 16-slot budget as the computation.
+  if (write === 'append') slots.push(['edit', '수정', root])
+  slots.push(['remove', '삭제', root])
   const packet = encode(scene.title, slots)
   assert.deepEqual(decode(packet), slots)
   const source = lower(packet).source
@@ -86,6 +87,16 @@ export function alternatives(instruction, sibling) {
       if (op !== other) replace(op + '→' + other, [other, ...args])
     }
     if (op === 'where') replace('조건 누락', args[0])
+    if (op === 'explode') {
+      // Treat the entire comma-separated field as a single entity. Replace
+      // its relation and value uses together, preserving all other decisions.
+      function removeSplit(x, asTable = false) {
+        if (!Array.isArray(x)) return x
+        if (JSON.stringify(x) === key) return asTable ? args[0] : args[2]
+        return x.map((child, i) => removeSplit(child, i === 1))
+      }
+      add('쉼표 분리 누락', [write, removeSplit(tree)])
+    }
     if (op === 'top' || op === 'bottom') replace('순위 누락', args[0])
     if (['min', 'max', 'abs', 'ceil', 'floor', 'round'].includes(op)) replace(op + ' 생략', args[0])
     if (op === 'if') replace('조건 반전', [op, args[0], args[2], args[1]])
