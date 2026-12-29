@@ -1,0 +1,230 @@
+{
+  "n": 128,
+  "lengths": {
+    "n": 128,
+    "min": 5758.063,
+    "p50": 10417.375,
+    "p95": 14533.625,
+    "max": 15856.063
+  },
+  "limit": {
+    "cap": 24,
+    "early": 13,
+    "earlyQuiet": 5,
+    "tailAboveMinus40ms": {
+      "n": 13,
+      "min": 380,
+      "p50": 1280,
+      "p95": 4560,
+      "max": 4560
+    },
+    "lagMsIfComplete": {
+      "n": 115,
+      "min": 287.5,
+      "p50": 1626.5,
+      "p95": 1667.063,
+      "max": 1672.688
+    },
+    "shortfallMsIfClipped": {
+      "n": 13,
+      "min": 505.625,
+      "p50": 1793.875,
+      "p95": 6964.125,
+      "max": 6964.125
+    },
+    "transcriptChanged": 14,
+    "changedIfClipped": 13,
+    "changedIfComplete": 1
+  },
+  "voices": {
+    "F5": {
+      "n": 64,
+      "early": 2,
+      "cap": 9,
+      "earlyQuiet": 0,
+      "exactFull": 10,
+      "exactAuto": 10
+    },
+    "M5": {
+      "n": 64,
+      "early": 11,
+      "cap": 15,
+      "earlyQuiet": 5,
+      "exactFull": 0,
+      "exactAuto": 0
+    }
+  },
+  "full": {
+    "exact": 10,
+    "direct": {
+      "offered": 18,
+      "hit": 0,
+      "early": 0,
+      "wrongPreview": 24,
+      "latencyMs": {
+        "n": 128,
+        "min": 26.135,
+        "p50": 39.698,
+        "p95": 71.341,
+        "max": 93.544
+      },
+      "lastPacketLagMs": {
+        "n": 128,
+        "min": 0.127,
+        "p50": 0.187,
+        "p95": 31.864,
+        "max": 51.775
+      },
+      "processingPercent": 10.43,
+      "relativeToWavPercent": 10.47
+    },
+    "release": {
+      "offered": 95,
+      "hit": 4,
+      "early": 4,
+      "wrongPreview": 104,
+      "latencyMs": {
+        "n": 128,
+        "min": 52.991,
+        "p50": 66.921,
+        "p95": 94.585,
+        "max": 217.946
+      },
+      "lastPacketLagMs": {
+        "n": 128,
+        "min": 0.126,
+        "p50": 0.259,
+        "p95": 36.861,
+        "max": 48.795
+      },
+      "processingPercent": 11.13,
+      "relativeToWavPercent": 11.17
+    },
+    "research": {
+      "offered": 107,
+      "hit": 8,
+      "early": 5,
+      "wrongPreview": 101,
+      "latencyMs": {
+        "n": 128,
+        "min": 52.826,
+        "p50": 65.038,
+        "p95": 94.329,
+        "max": 219.017
+      },
+      "lastPacketLagMs": {
+        "n": 128,
+        "min": 0.126,
+        "p50": 0.259,
+        "p95": 36.656,
+        "max": 51.409
+      },
+      "processingPercent": 11.03,
+      "relativeToWavPercent": 11.07
+    }
+  },
+  "auto": {
+    "exact": 10,
+    "direct": {
+      "offered": 17,
+      "hit": 0,
+      "early": 0,
+      "wrongPreview": 24,
+      "latencyMs": {
+        "n": 128,
+        "min": 25.852,
+        "p50": 36.557,
+        "p95": 74.76,
+        "max": 111.089
+      },
+      "lastPacketLagMs": {
+        "n": 128,
+        "min": 0.128,
+        "p50": 0.188,
+        "p95": 32.216,
+        "max": 38.363
+      },
+      "processingPercent": 10.52,
+      "relativeToWavPercent": 11.67,
+      "lost": 0,
+      "gained": 0,
+      "endAfterFileMsIfComplete": {
+        "n": 115,
+        "min": 318.145,
+        "p50": 1675.174,
+        "p95": 1729.252,
+        "max": 1744.586
+      }
+    },
+    "release": {
+      "offered": 96,
+      "hit": 4,
+      "early": 4,
+      "wrongPreview": 102,
+      "latencyMs": {
+        "n": 128,
+        "min": 54.001,
+        "p50": 64.63,
+        "p95": 102.669,
+        "max": 142.607
+      },
+      "lastPacketLagMs": {
+        "n": 128,
+        "min": 0.123,
+        "p50": 0.261,
+        "p95": 32.044,
+        "max": 98.907
+      },
+      "processingPercent": 11.13,
+      "relativeToWavPercent": 12.35,
+      "lost": 0,
+      "gained": 0,
+      "endAfterFileMsIfComplete": {
+        "n": 115,
+        "min": 366.766,
+        "p50": 1693.893,
+        "p95": 1745.386,
+        "max": 1778.471
+      }
+    },
+    "research": {
+      "offered": 107,
+      "hit": 8,
+      "early": 5,
+      "wrongPreview": 99,
+      "latencyMs": {
+        "n": 128,
+        "min": 52.632,
+        "p50": 63.92,
+        "p95": 100.248,
+        "max": 141.24
+      },
+      "lastPacketLagMs": {
+        "n": 128,
+        "min": 0.123,
+        "p50": 0.261,
+        "p95": 32.044,
+        "max": 98.907
+      },
+      "processingPercent": 11.02,
+      "relativeToWavPercent": 12.22,
+      "lost": 0,
+      "gained": 0,
+      "endAfterFileMsIfComplete": {
+        "n": 115,
+        "min": 364.798,
+        "p50": 1693.568,
+        "p95": 1746.859,
+        "max": 1776.87
+      }
+    }
+  },
+  "sha256": {
+    "limits.jsonl": "f993b6d37b4cdbfa2848f101cd0074165a0797222de304bc46864bfa8bc41316",
+    "energy.jsonl": "f9874a4fcabfd9f111d2ac0d578bd58875efa9b6dcd1a1c6c9af4e2833cffd42",
+    "timed-env.json": "32832db4676644f48ae29389621cddc229dafac7da3a201ee469d79abe743f96",
+    "timed.jsonl": "a4464f6271c579c8d37d87214179ee3383f1f58b63c9c7139e184b46f1efb0b3",
+    "plan-times.jsonl": "0a8b57e9ccfff85920a02c9312e6bbe2d9278ec8ebb2d876f26de42c3735e35c",
+    "latency.jsonl": "394d090384df188e2fb695e3cdfbf8ec67e97daf8a16320ae9782b7c7055fcaf"
+  }
+}
