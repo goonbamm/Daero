@@ -1,0 +1,58 @@
+{
+  "dataset": "dev",
+  "counts": {
+    "build": 64,
+    "ask": 16,
+    "limit": 16
+  },
+  "pairs": 32,
+  "programs": 64,
+  "checks": 3368,
+  "wrong": 128,
+  "core": 59,
+  "ambiguous": 8,
+  "discovery": {
+    "keep": 56,
+    "revise": 28,
+    "clarify": 36,
+    "extend": 73,
+    "duplicate": 7
+  },
+  "batches": {
+    "pilot": {
+      "pairs": 8,
+      "programs": 16,
+      "checks": 864,
+      "wrong": 32,
+      "core": 13,
+      "ambiguous": 2,
+      "flagged": 3,
+      "changed": 6
+    },
+    "middle": {
+      "pairs": 16,
+      "programs": 32,
+      "checks": 1656,
+      "wrong": 64,
+      "core": 31,
+      "ambiguous": 6,
+      "flagged": 12,
+      "changed": 12
+    },
+    "last": {
+      "pairs": 8,
+      "programs": 16,
+      "checks": 848,
+      "wrong": 32,
+      "core": 16,
+      "ambiguous": 0,
+      "flagged": 1,
+      "changed": 1
+    }
+  },
+  "sha256": {
+    "requests.jsonl": "74d96295e51979bb9d85e547e45dbeb1d20aaa4db28e2013f15047a8c85bb6e1",
+    "targets.jsonl": "0da84b8e493a82371806a7290a4bc274ff6799ac97dbe4bae8223c57d4a7922c",
+    "cases.jsonl": "79db87cb5bd7785574739491c6b8fd19748836196e0e96ebcaae1322b066d3ab"
+  }
+}
