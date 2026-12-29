@@ -40,6 +40,12 @@ node "$base/routing/audit.mjs" "$out" >/dev/null
 check_file "$out/routing/report.json" routing-report.json
 node "$base/routing/drafts.mjs" "$out" >/dev/null
 check_file "$out/routing/draft-report.json" draft-report.json
+"$PYTHON" "$base/routing/folds.py" "$out" > /dev/null
+check_file "$out/conservative/manifest.json" conservative.json
+cp "$base/routing/load_data.py" "$out/conservative/"
+for split in 0 1 2 3 4; do
+  "$PYTHON" "$out/conservative/load_data.py" --holdout "$split" >/dev/null
+done
 for key in audit export-report profile-report evidence-report; do
   check_file "$out/$key.json" "$key.json"
 done
@@ -73,8 +79,12 @@ node "$base/speech/surface-report.mjs" "$dev" > /dev/null
 check_file "$dev/surface-report.json" surface-report.json
 stage '6/7   Run consistency tests'
 DAERO_INTENT_DATA="$out" node --test --test-isolation=none "$base"/*.test.mjs
-stage '7/7   Build an offline review copy'
-node "$base/viewer/build.mjs" "$out" "$out/Daero-Intent-Lab.ko.html"
+if [[ "${DAERO_NO_HTML:-0}" == 1 && "${DAERO_BROWSER_TEST:-0}" != 1 ]]; then
+  stage '7/7   Skipped the browser copy (DAERO_NO_HTML=1)'
+else
+  stage '7/7   Build an offline review copy'
+  node "$base/viewer/build.mjs" "$out" "$out/Daero-Intent-Lab.ko.html"
+fi
 if [[ "${DAERO_BROWSER_TEST:-0}" == 1 ]]; then
   node "$base/viewer/check.mjs" "$out" "$out/Daero-Intent-Lab.ko.html" "$out/screens"
 fi
