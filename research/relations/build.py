@@ -33,10 +33,29 @@ def stage(s):
         "export {withTransformer} from '../research/relations/bridge.js'\n"
     )
     app = public / "app.js"
-    change(app,"import { createMachine, programLimit }","import { createMachine, programLimit, writeKey }")
+    change(app, "let lastGoal", """import {createScope,continuation} from '../research/relations/continuity.js'
+const scopeTurn=createScope()
+let lastGoal""")
+    change(app,"""  const sameTurn = !!inferred && lastGoal === session.state.id
+  render(specs, session.state.committed, { sameTurn, turn: session.state })
+  lastGoal = inferred && session.state.phase === 'preview' ? session.state.id : null""",
+           """  const turn = scopeTurn(session.state, design)
+  const sameTurn = !!inferred && lastGoal === turn.id
+  render(specs, session.state.committed, { sameTurn, turn })
+  lastGoal = inferred && turn.phase === 'preview' ? turn.id : null""")
+    # A microtask coalesces same-task revisions and immediate submit while
+    # preserving the editor flush. A stale task cannot cancel a newer one.
+    change(app,"  cancelAnimationFrame(pendingPreview)\n","")
+    change(app,"  if (pendingPreview !== null) cancelAnimationFrame(pendingPreview)\n","")
+    change(app,"  // Paint only the latest typed revision in a frame.", "  // Paint only the latest typed revision in this task.")
+    change(app,"  pendingPreview = requestAnimationFrame(() => {",
+           """  const token = pendingPreview = {}
+  queueMicrotask(() => {
+    if (pendingPreview !== token) return""")
     change(app,"const goals = [","const goals = " + (HERE / "examples.json").read_text()
            + "\nconst previousGoals = [")
     change(app,"const ideas = [","const ideas = [...previousGoals,")
+    change(app,"  const next = specs ?? ordinaryBook.planner(text, [])","  const next = specs ?? book.planner(text, [])")
     change(app,"'Flow Transformer · 결과 확인'","'Flow Transformer · 결과 확인'\n"
            "  $('#editor').classList.toggle('ready', !!design?.relation)\n"
            "  if (design?.relation) $('#route').textContent = design.relation.learned ? 'Daero · 관계 모델' : 'Daero · 타입 규칙'")
@@ -47,9 +66,9 @@ def stage(s):
     # An incompatible final reading cannot overwrite edits. A changed
     # read-only result on exactly the same inputs/writes can reuse the VM.
     change(app,"    if (next?.length === 1 && next[0].source === session.state.design.source) return false",
-           """    if (next?.length === 1 && next[0].source === session.state.design.source) return false
-    if (session.state.design?.relation && proposalFor(next)?.relation &&
-        writeKey(next[0].source,true) === writeKey(session.state.design.source,true)) return false""")
+           """    if (session.state.design?.relation) {
+      if (continuation(session.state.design, proposalFor(next))) return false
+    } else if (next?.length === 1 && next[0].source === session.state.design.source) return false""")
     change(app,"'현재 모델이 연결되지 않았습니다. 지원하는 문장과 직접 쓴 규칙은 브라우저 안에서 실행합니다.'",
            "'작은 관계 모델과 규칙이 브라우저 안에서 동작합니다. 외부 언어 모델은 연결하지 않았습니다.'")
     process = public / "process-view.js"

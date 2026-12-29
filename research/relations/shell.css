@@ -6,7 +6,7 @@
     flex-direction:column;
     min-width:0;
   }
-  #editor.ready .intro{display:contents}
+  body:not(.big) #editor.ready .intro{display:contents}
   #editor.ready .compose{padding:12px 4% 10px;border-bottom:1px solid var(--line)}
   #editor.ready h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
   #editor.ready .samples{order:4;margin:0;padding:0 4% 24px}

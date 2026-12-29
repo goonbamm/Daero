@@ -37,15 +37,17 @@ function fingerprint(file, bytes) {
 
 // As in flow/browser.mjs, serve only the active document on loopback. This
 // avoids copying several MB through the automation protocol inside load time.
-export async function withBrowser(files, scripts, run) {
+export async function withBrowser(files, scripts, run, labels = arms) {
+  assert(labels.length >= 2 && labels.length === files.length)
+  assert.equal(new Set(labels).size, labels.length)
   const bytes = files.map((file) => readFileSync(file))
-  const [control, candidate] = files.map((file, i) => fingerprint(file, bytes[i]))
-  for (const key of ['head', 'header', 'widgets'])
-    assert.equal(candidate[key], control[key], 'Standalone builds differ in ' + key)
+  const prints = files.map((file, i) => fingerprint(file, bytes[i]))
+  for (const other of prints.slice(1))
+    for (const key of ['head', 'header', 'widgets'])
+      assert.equal(other[key], prints[0][key], 'Standalone builds differ in ' + key)
   const meta = {
-    control,
-    candidate,
-    cssEqual: control.css === candidate.css,
+    ...Object.fromEntries(labels.map((label, i) => [label, prints[i]])),
+    cssEqual: prints.every((p) => p.css === prints[0].css),
     scripts: Object.fromEntries(
       ['browser.mjs', ...scripts].map((s) => [s, sha(readFileSync(new URL(s, import.meta.url)))])
     ),
@@ -72,7 +74,8 @@ export async function withBrowser(files, scripts, run) {
     browser = await chromium.launch({ executablePath, args: ['--disable-gpu'] })
     meta.browser = browser.version()
     await run(meta, async (row, action, timeout) => {
-      active = { path: '/visit-' + ++serial, html: bytes[arms.indexOf(row.arm)] }
+      assert(labels.includes(row.arm), 'Unknown arm')
+      active = { path: '/visit-' + ++serial, html: bytes[labels.indexOf(row.arm)] }
       await visit(browser, origin + active.path, row, action, timeout)
     })
   } finally {
