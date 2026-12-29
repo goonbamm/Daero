@@ -3,21 +3,26 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { loadSelector } from '../score.js'
-import { capture, questions, read, report } from './evaluate.mjs'
+import { capture, questions, read, report, typed } from './evaluate.mjs'
+import { calibrate, examples } from './calibrate.mjs'
 import { make } from '../training/generator.mjs'
 import { normalize, scan } from '../scan.js'
 const [dir, n] = process.argv.slice(2)
+const contract = process.argv.includes('--typed')
+const options = contract ? typed : {}
+if (contract) assert(process.argv.includes('--minimal'))
+const calibration = contract ? examples() : null
 const file = (p) => readFileSync(join(dir, p))
 const fit = JSON.parse(file('fit-' + n + '.json'))
 const samples = make(256, true)
 const val = samples.map(({ text, role }) => {
-  const a = scan(text) ?? { normalized: normalize(text).s, choices: [] }
+  const a = (options.parse ?? scan)(text) ?? { normalized: normalize(text).s, choices: [] }
   const edge = a.choices.find((e) => e.role === role) ?? { role, anchor: 0 }
   return { ...a, choices: [edge] }
 })
-const cases = questions([...read('first'), ...read('more')]).map(capture)
+const cases = questions([...read('first'), ...read('more')]).map((q) => capture(q, options))
 const negative = read('out')
-const fixed = report(cases, negative)
+const fixed = report(cases, negative, null, 1, false, options)
 const results = []
 for (const run of fit.runs) {
   const { kind, seed, modelSha256 } = run
@@ -25,8 +30,9 @@ for (const run of fit.runs) {
   const raw = file(stem + '.json')
   assert.equal(createHash('sha256').update(raw).digest('hex'), modelSha256)
   const model = JSON.parse(raw)
-  const weight = model.weight
   const scorer = loadSelector(model)
+  const calibrated = contract ? calibrate(calibration, scorer) : null
+  const weight = calibrated?.weight ?? model.weight
   const python = JSON.parse(file(stem + '.test.json'))
   const clean = loadSelector(model, { reuse: false })
   let maxError = 0,
@@ -42,11 +48,14 @@ for (const run of fit.runs) {
   }
   assert(maxError < 0.0002)
   for (const { analysis: a } of cases) if (a) assert.deepEqual(scorer(a), clean(a))
-  const scored = report(cases, negative, scorer, weight)
+  const scored = report(cases, negative, scorer, weight, false, options)
   const unassisted = report(
     cases.map((c) => ({ ...c, pool: c.pool.map((p) => ({ ...p, prior: 0 })) })),
     negative,
-    scorer
+    scorer,
+    1,
+    false,
+    options
   )
   const changed = scored.rows.filter((r, i) => r.success !== fixed.rows[i].success)
   const gain = changed.filter((r) => r.success).map((r) => r.id),
@@ -58,6 +67,7 @@ for (const run of fit.runs) {
     modelSha256,
     parity,
     maxError,
+    ...(calibrated ? { calibration: calibrated.stats } : {}),
     unassisted: unassisted.summary,
     ...scored,
     gain,

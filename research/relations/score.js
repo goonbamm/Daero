@@ -33,11 +33,14 @@ export function loadSelector(model, { reuse = true } = {}) {
   const role = cp ? tensor(t.relation, [relations.length, K]) : null
   const bias = cp ? tensor(t.bias, [relations.length]) : null
   // Allocate prefix states per invocation stream. No cross-session store.
-  const sums = new Int32Array(361 * D),
-    norm = new Int32Array(361)
+  const mask = model.mask
+  if (mask)
+    check(mask.length === vocab.size && mask.every((x) => Number.isInteger(x) && x >= 1 && x < 256))
+  const lanes = mask ? relations.length : 1
+  const sums = new Int32Array(361 * lanes * D),
+    norm = new Int32Array(361 * lanes)
   let prev = ''
-  const x = new Float64Array(D),
-    local = new Float64Array(D),
+  const local = new Float64Array(D),
     p = new Float64Array(K)
   const context = new Float64Array(D)
   function project(s) {
@@ -47,31 +50,38 @@ export function loadSelector(model, { reuse = true } = {}) {
     let end = prefix
     visit(s, prefix, (word, i, w) => {
       if (end === i) {
-        sums.copyWithin((i + 1) * D, i * D, (i + 1) * D)
-        norm[i + 1] = norm[i]
+        sums.copyWithin((i + 1) * D * lanes, i * D * lanes, (i + 1) * D * lanes)
+        norm.copyWithin((i + 1) * lanes, i * lanes, (i + 1) * lanes)
         end++
       }
       const token = vocab.get(word)
       if (token === undefined) return
-      const ix = token * D,
-        off = (i + 1) * D
-      norm[i + 1] += w * w
-      for (let j = 0; j < D; j++) sums[off + j] += lex[ix + j] * w
+      const ix = token * D
+      let bits = mask ? mask[token] : 1
+      while (bits) {
+        const lane = 31 - Math.clz32(bits & -bits)
+        const at = (i + 1) * lanes + lane
+        norm[at] += w * w
+        for (let j = 0; j < D; j++) sums[at * D + j] += lex[ix + j] * w
+        bits &= bits - 1
+      }
     })
     prev = reuse ? s : ''
-    const scale = t.lexicon.scale / Math.sqrt(norm[s.length] || 1)
-    for (let j = 0; j < D; j++) x[j] = sums[s.length * D + j] * scale
   }
   function scoreEdge(a, edge, n) {
     const r = relations.indexOf(edge.role)
     check(r >= 0)
-    const [lo, rawHi] = interval(a, edge)
-    const hi = Math.min(n, rawHi)
+    const [rawLo, rawHi] = interval(a, edge)
+    const lane = mask ? r : 0
+    const lo = rawLo * lanes + lane
+    const hi = Math.min(n, rawHi) * lanes + lane
+    const whole = n * lanes + lane
+    const globalScale = t.lexicon.scale / Math.sqrt(norm[whole] || 1)
     const scale = t.lexicon.scale / Math.sqrt(norm[hi] - norm[lo] || 1)
     if (cp) p.fill(0)
     for (let j = 0; j < D; j++) {
       const z = (sums[hi * D + j] - sums[lo * D + j]) * scale
-      local[j] = x[j] + 0.5 * z
+      local[j] = sums[whole * D + j] * globalScale + 0.5 * z
       if (cp) {
         context[j] = 1 + Math.tanh(z)
         for (let k = 0; k < K; k++) p[k] += left[j * K + k] * local[j]

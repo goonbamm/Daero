@@ -19,14 +19,16 @@ export function visit(s, start, callback) {
       callback(s.slice(i + 1 - len, i + 1), i, weights[len])
   }
 }
-export function bags(analysis, edge, vocab) {
+export function bags(analysis, edge, vocab, mask = null) {
   const s = letters(analysis.normalized)
   const [lo, hi] = interval(analysis, edge)
   const all = [],
     local = []
+  const bit = 1 << relations.indexOf(edge.role)
   visit(s, 0, (word, i, w) => {
     const id = vocab.get(word)
     if (id === undefined) return
+    if (mask && !(mask[id] & bit)) return
     all.push(id * 4 + w)
     if (i >= lo && i < hi) local.push(id * 4 + w)
   })

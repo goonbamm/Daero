@@ -376,11 +376,16 @@ export function prohibited(f, e) {
   return null
 }
 
-export function make(n = 1024, dev = false) {
+export function make(n = 1024, dev = false, annotate = false) {
   const pickIndex = rng(dev ? 97013 : 69103),
     split = Number(dev)
   const pick = (xs) => xs[pickIndex(xs.length)]
-  const words = (k) => pick(bank[k][split])
+  let chosen
+  const words = (k) => {
+    const phrase = pick(bank[k][split])
+    if (annotate) chosen[k] = phrase
+    return phrase
+  }
   const out = [],
     seen = new Set()
   for (let i = 0; i < n; i++) {
@@ -388,6 +393,7 @@ export function make(n = 1024, dev = false) {
     const options = roles[role]
     const label = options[Math.floor(i / axes.length) % options.length]
     for (let retries = 0; retries < 5000; retries++) {
+      if (annotate) chosen = {}
       const unit = pick(units)
       const threshold = (dev ? 101 : 12) + pickIndex(dev ? 80 : 80)
       const domain = pick(domains[split])
@@ -517,7 +523,20 @@ export function make(n = 1024, dev = false) {
       const key = text.replace(/\s/g, '').replace(/\d+/g, '#')
       if (seen.has(key)) continue
       seen.add(key)
-      out.push({ text, role, facts, edges, alt })
+      const example = { text, role, facts, edges, alt }
+      if (annotate) {
+        // Use provenance only in training. Keep the raw data and RNG stream
+        // identical, including words sampled but unused in the final text.
+        const spans = {}
+        for (const [source, fragment] of Object.entries(chosen)) {
+          const phrase = fragment
+            .replaceAll('{cmp}', chosen[edges.comparison])
+            .replaceAll('{n}', String(threshold))
+          if (text.includes(phrase)) spans[source] = phrase
+        }
+        example.spans = spans
+      }
+      out.push(example)
       break
     }
     if (out.length !== i + 1) throw Error('training phrase bank exhausted ' + i)

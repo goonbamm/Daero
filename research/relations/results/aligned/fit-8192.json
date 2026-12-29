@@ -1,0 +1,508 @@
+{
+  "features": "f1551662ce14660fd4a303f6c1ec5d6bd2c825d277e1fa05c287c88859e7776e",
+  "torch": "2.8.0+cpu",
+  "threads": 1,
+  "batch": 64,
+  "epochs": 10,
+  "runs": [
+    {
+      "kind": "cp",
+      "seed": 403,
+      "n": 8192,
+      "passesPilot": true,
+      "parameters": 99496,
+      "tensorBytes": 99496,
+      "modelSha256": "941d0cb9317f18ccc248e5cc8088e86c45446d7e25251ac6eb2e23bfea79e06b",
+      "jsonBytes": 177431,
+      "losses": [
+        0.0803087624687584,
+        0.0016303753640770635,
+        9.30817084956459e-05,
+        0.00025052231326583296,
+        7.421749216796059e-05,
+        8.950584526701277e-05,
+        8.619717060298626e-05,
+        9.739216654480742e-05,
+        8.118074463681069e-05,
+        7.819995103375277e-05
+      ],
+      "updates": 1280,
+      "validation": {
+        "roleCorrect": 207,
+        "total": 256,
+        "uniformExpected": 118.4000015258789,
+        "correctByRole": {
+          "measure": 32,
+          "identity": 30,
+          "partition": 17,
+          "comparison": 17,
+          "attach": 22,
+          "effect": 32,
+          "reducer": 25,
+          "extreme": 32
+        },
+        "mixing": [
+          {
+            "weight": 0,
+            "correct": 199,
+            "nll": 0.5246556401252747
+          },
+          {
+            "weight": 0.125,
+            "correct": 209,
+            "nll": 0.44970664381980896
+          },
+          {
+            "weight": 0.25,
+            "correct": 212,
+            "nll": 0.4601738750934601
+          },
+          {
+            "weight": 0.5,
+            "correct": 211,
+            "nll": 0.569281816482544
+          },
+          {
+            "weight": 0.75,
+            "correct": 210,
+            "nll": 0.7211145758628845
+          },
+          {
+            "weight": 1,
+            "correct": 213,
+            "nll": 0.8900249004364014
+          },
+          {
+            "weight": 1.5,
+            "correct": 214,
+            "nll": 1.2518551349639893
+          },
+          {
+            "weight": 2,
+            "correct": 211,
+            "nll": 1.6276960372924805
+          }
+        ],
+        "weight": 0.125
+      },
+      "quantizedChoiceChanges": 0,
+      "cpuSeconds": 5.6022043759999995
+    },
+    {
+      "kind": "linear",
+      "seed": 403,
+      "n": 8192,
+      "passesPilot": true,
+      "parameters": 98912,
+      "tensorBytes": 98912,
+      "modelSha256": "ba5b43b30423cbccc48dc04d5cd92ad8b65cc7ee5d802de869a446a94a1356bb",
+      "jsonBytes": 176391,
+      "losses": [
+        0.07350574770958929,
+        0.0004551676880168998,
+        0.000327765165764049,
+        0.00028608801255813887,
+        0.00023023610901873326,
+        0.0002023395778678605,
+        0.00019456756899671745,
+        0.00017313893795289914,
+        0.0001544789319609663,
+        0.00014157068869735667
+      ],
+      "updates": 1280,
+      "validation": {
+        "roleCorrect": 206,
+        "total": 256,
+        "uniformExpected": 118.4000015258789,
+        "correctByRole": {
+          "measure": 29,
+          "identity": 31,
+          "partition": 17,
+          "comparison": 20,
+          "attach": 20,
+          "effect": 29,
+          "reducer": 28,
+          "extreme": 32
+        },
+        "mixing": [
+          {
+            "weight": 0,
+            "correct": 199,
+            "nll": 0.5246556401252747
+          },
+          {
+            "weight": 0.125,
+            "correct": 204,
+            "nll": 0.4641280770301819
+          },
+          {
+            "weight": 0.25,
+            "correct": 209,
+            "nll": 0.4533545970916748
+          },
+          {
+            "weight": 0.5,
+            "correct": 210,
+            "nll": 0.5024144053459167
+          },
+          {
+            "weight": 0.75,
+            "correct": 208,
+            "nll": 0.5925562381744385
+          },
+          {
+            "weight": 1,
+            "correct": 211,
+            "nll": 0.7003697156906128
+          },
+          {
+            "weight": 1.5,
+            "correct": 214,
+            "nll": 0.9402298927307129
+          },
+          {
+            "weight": 2,
+            "correct": 214,
+            "nll": 1.1960361003875732
+          }
+        ],
+        "weight": 0.25
+      },
+      "quantizedChoiceChanges": 0,
+      "cpuSeconds": 3.6553656629999995
+    },
+    {
+      "kind": "cp",
+      "seed": 404,
+      "n": 8192,
+      "passesPilot": true,
+      "parameters": 99496,
+      "tensorBytes": 99496,
+      "modelSha256": "2de30fd88e656bc9a62c7a2813e2f27b162a40c63eab57a9587bad175ba5d964",
+      "jsonBytes": 177431,
+      "losses": [
+        0.0832502439526242,
+        5.8874319679380616e-05,
+        4.774408191554613e-05,
+        7.059811233300906e-05,
+        5.7844080663116415e-05,
+        5.810731342492659e-05,
+        5.3892974936076143e-05,
+        4.816086091352645e-05,
+        4.66524906386212e-05,
+        5.566479856611295e-05
+      ],
+      "updates": 1280,
+      "validation": {
+        "roleCorrect": 194,
+        "total": 256,
+        "uniformExpected": 118.4000015258789,
+        "correctByRole": {
+          "measure": 21,
+          "identity": 31,
+          "partition": 17,
+          "comparison": 19,
+          "attach": 25,
+          "effect": 24,
+          "reducer": 25,
+          "extreme": 32
+        },
+        "mixing": [
+          {
+            "weight": 0,
+            "correct": 199,
+            "nll": 0.5246556401252747
+          },
+          {
+            "weight": 0.125,
+            "correct": 205,
+            "nll": 0.45686668157577515
+          },
+          {
+            "weight": 0.25,
+            "correct": 207,
+            "nll": 0.46871787309646606
+          },
+          {
+            "weight": 0.5,
+            "correct": 213,
+            "nll": 0.5841279029846191
+          },
+          {
+            "weight": 0.75,
+            "correct": 210,
+            "nll": 0.7489763498306274
+          },
+          {
+            "weight": 1,
+            "correct": 205,
+            "nll": 0.9349074959754944
+          },
+          {
+            "weight": 1.5,
+            "correct": 207,
+            "nll": 1.332999587059021
+          },
+          {
+            "weight": 2,
+            "correct": 206,
+            "nll": 1.7437151670455933
+          }
+        ],
+        "weight": 0.125
+      },
+      "quantizedChoiceChanges": 0,
+      "cpuSeconds": 4.372301123
+    },
+    {
+      "kind": "linear",
+      "seed": 404,
+      "n": 8192,
+      "passesPilot": true,
+      "parameters": 98912,
+      "tensorBytes": 98912,
+      "modelSha256": "2e899684886cdecef80221a6cf108a292186da3dae1f79942dde1d9bfa93a2c0",
+      "jsonBytes": 176392,
+      "losses": [
+        0.07139919397417316,
+        0.0004323708283493488,
+        0.0003238911268681477,
+        0.0002902090508314359,
+        0.0002342567290156694,
+        0.00018386910937806533,
+        0.0001760095370855197,
+        0.00016758103177494377,
+        0.00014836246623417537,
+        0.00014979724750219248
+      ],
+      "updates": 1280,
+      "validation": {
+        "roleCorrect": 213,
+        "total": 256,
+        "uniformExpected": 118.4000015258789,
+        "correctByRole": {
+          "measure": 28,
+          "identity": 31,
+          "partition": 17,
+          "comparison": 22,
+          "attach": 25,
+          "effect": 30,
+          "reducer": 28,
+          "extreme": 32
+        },
+        "mixing": [
+          {
+            "weight": 0,
+            "correct": 199,
+            "nll": 0.5246556401252747
+          },
+          {
+            "weight": 0.125,
+            "correct": 205,
+            "nll": 0.45723849534988403
+          },
+          {
+            "weight": 0.25,
+            "correct": 209,
+            "nll": 0.4396088123321533
+          },
+          {
+            "weight": 0.5,
+            "correct": 210,
+            "nll": 0.4726676642894745
+          },
+          {
+            "weight": 0.75,
+            "correct": 207,
+            "nll": 0.5431264638900757
+          },
+          {
+            "weight": 1,
+            "correct": 210,
+            "nll": 0.6292458176612854
+          },
+          {
+            "weight": 1.5,
+            "correct": 214,
+            "nll": 0.8238780498504639
+          },
+          {
+            "weight": 2,
+            "correct": 214,
+            "nll": 1.0345098972320557
+          }
+        ],
+        "weight": 0.25
+      },
+      "quantizedChoiceChanges": 0,
+      "cpuSeconds": 4.140501330000001
+    },
+    {
+      "kind": "cp",
+      "seed": 405,
+      "n": 8192,
+      "passesPilot": true,
+      "parameters": 99496,
+      "tensorBytes": 99496,
+      "modelSha256": "8f90a9ca766b3480bc37d915e96e89fb7ebd63c4169f6e03d461f8635aadc118",
+      "jsonBytes": 177431,
+      "losses": [
+        0.07755349090629965,
+        5.8761708313134764e-05,
+        7.617061911346923e-05,
+        5.6650776279809634e-05,
+        5.5671515504229774e-05,
+        4.550841883244061e-05,
+        5.6137717841409085e-05,
+        6.09165688381097e-05,
+        4.4563307294964716e-05,
+        3.498273109059369e-05
+      ],
+      "updates": 1280,
+      "validation": {
+        "roleCorrect": 193,
+        "total": 256,
+        "uniformExpected": 118.4000015258789,
+        "correctByRole": {
+          "measure": 22,
+          "identity": 31,
+          "partition": 17,
+          "comparison": 22,
+          "attach": 25,
+          "effect": 19,
+          "reducer": 25,
+          "extreme": 32
+        },
+        "mixing": [
+          {
+            "weight": 0,
+            "correct": 199,
+            "nll": 0.5246556401252747
+          },
+          {
+            "weight": 0.125,
+            "correct": 209,
+            "nll": 0.44383546710014343
+          },
+          {
+            "weight": 0.25,
+            "correct": 213,
+            "nll": 0.4466767907142639
+          },
+          {
+            "weight": 0.5,
+            "correct": 213,
+            "nll": 0.5492976903915405
+          },
+          {
+            "weight": 0.75,
+            "correct": 208,
+            "nll": 0.7014949321746826
+          },
+          {
+            "weight": 1,
+            "correct": 206,
+            "nll": 0.8748739361763
+          },
+          {
+            "weight": 1.5,
+            "correct": 201,
+            "nll": 1.2488574981689453
+          },
+          {
+            "weight": 2,
+            "correct": 200,
+            "nll": 1.637569785118103
+          }
+        ],
+        "weight": 0.125
+      },
+      "quantizedChoiceChanges": 1,
+      "cpuSeconds": 4.469271838000001
+    },
+    {
+      "kind": "linear",
+      "seed": 405,
+      "n": 8192,
+      "passesPilot": true,
+      "parameters": 98912,
+      "tensorBytes": 98912,
+      "modelSha256": "d34dc9d83a2fb21264ac5adb7fb65039d4505dd11bef14ae0aead6e7b4188486",
+      "jsonBytes": 176393,
+      "losses": [
+        0.07225097771038236,
+        0.0004560006302654074,
+        0.0003829225260574276,
+        0.0002659417639279127,
+        0.0002521491738320947,
+        0.0001878633701153376,
+        0.00018455253700722096,
+        0.00016901292119086975,
+        0.00015369720475177928,
+        0.00014748222500315933
+      ],
+      "updates": 1280,
+      "validation": {
+        "roleCorrect": 191,
+        "total": 256,
+        "uniformExpected": 118.4000015258789,
+        "correctByRole": {
+          "measure": 22,
+          "identity": 28,
+          "partition": 17,
+          "comparison": 20,
+          "attach": 23,
+          "effect": 24,
+          "reducer": 25,
+          "extreme": 32
+        },
+        "mixing": [
+          {
+            "weight": 0,
+            "correct": 199,
+            "nll": 0.5246556401252747
+          },
+          {
+            "weight": 0.125,
+            "correct": 204,
+            "nll": 0.46680232882499695
+          },
+          {
+            "weight": 0.25,
+            "correct": 209,
+            "nll": 0.45977964997291565
+          },
+          {
+            "weight": 0.5,
+            "correct": 209,
+            "nll": 0.5169795751571655
+          },
+          {
+            "weight": 0.75,
+            "correct": 213,
+            "nll": 0.6142894625663757
+          },
+          {
+            "weight": 1,
+            "correct": 210,
+            "nll": 0.7282387018203735
+          },
+          {
+            "weight": 1.5,
+            "correct": 207,
+            "nll": 0.9781427979469299
+          },
+          {
+            "weight": 2,
+            "correct": 203,
+            "nll": 1.2424298524856567
+          }
+        ],
+        "weight": 0.25
+      },
+      "quantizedChoiceChanges": 0,
+      "cpuSeconds": 3.657420650999999
+    }
+  ],
+  "cpuSeconds": 26.029151200999998
+}

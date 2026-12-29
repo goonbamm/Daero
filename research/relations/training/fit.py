@@ -175,6 +175,8 @@ def fit(data, kind, seed, features_sha, epochs, root, deadline):
         "weight": metrics["weight"],
         "tensors": weights,
     }
+    if "mask" in data:
+        artifact["mask"] = data["mask"]
     stamp = root / f"{kind}-{n}-{seed}"
     raw = (
         json.dumps(artifact, ensure_ascii=False, separators=(",", ":")) + "\n"

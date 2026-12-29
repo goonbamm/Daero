@@ -1,0 +1,3842 @@
+{
+  "n": 1024,
+  "rules": {
+    "requests": 64,
+    "pairs": 18,
+    "success": 46,
+    "wrong": 18,
+    "abstain": 0,
+    "recall4": 62,
+    "pairCeiling": 30,
+    "outOfScope": 12,
+    "falseApps": 0
+  },
+  "gate": {
+    "cp": {
+      "scores": [
+        16,
+        17,
+        18
+      ],
+      "median": 17,
+      "improvement": -1,
+      "chosenSeed": 403,
+      "wins": 0,
+      "harms": 2,
+      "passed": false
+    },
+    "linear": {
+      "scores": [
+        16,
+        17,
+        19
+      ],
+      "median": 17,
+      "improvement": -1,
+      "chosenSeed": 405,
+      "wins": 1,
+      "harms": 2,
+      "passed": false
+    }
+  },
+  "results": [
+    {
+      "kind": "cp",
+      "seed": 403,
+      "weight": 0.125,
+      "modelSha256": "680e735a39e185231eabf53b6b73d413b628e94105be879ecd512006c4ad4cde",
+      "parity": 256,
+      "maxError": 0.0000034892017133358877,
+      "calibration": [
+        {
+          "weight": 0,
+          "total": 256,
+          "correct": 137,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8484399974232097
+        },
+        {
+          "weight": 0.0625,
+          "total": 256,
+          "correct": 144,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8054387361708863
+        },
+        {
+          "weight": 0.125,
+          "total": 256,
+          "correct": 148,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.9110567520422164
+        },
+        {
+          "weight": 0.25,
+          "total": 256,
+          "correct": 133,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 1.2877057714294917
+        },
+        {
+          "weight": 0.5,
+          "total": 256,
+          "correct": 133,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 2.2530037050652387
+        },
+        {
+          "weight": 0.75,
+          "total": 256,
+          "correct": 128,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 3.299166013451147
+        },
+        {
+          "weight": 1,
+          "total": 256,
+          "correct": 126,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 4.367787242521409
+        },
+        {
+          "weight": 1.5,
+          "total": 256,
+          "correct": 126,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 6.526551040834139
+        },
+        {
+          "weight": 2,
+          "total": 256,
+          "correct": 124,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 8.69630224426483
+        }
+      ],
+      "unassisted": {
+        "requests": 64,
+        "pairs": 11,
+        "success": 37,
+        "wrong": 27,
+        "abstain": 0,
+        "recall4": 62,
+        "pairCeiling": 30,
+        "outOfScope": 12,
+        "falseApps": 0
+      },
+      "summary": {
+        "requests": 64,
+        "pairs": 17,
+        "success": 44,
+        "wrong": 20,
+        "abstain": 0,
+        "recall4": 62,
+        "pairCeiling": 30,
+        "outOfScope": 12,
+        "falseApps": 0
+      },
+      "rows": [
+        {
+          "id": "write-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-1-b",
+          "selected": 1,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "expected one table"
+        },
+        {
+          "id": "clock-1-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "clock-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "due-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "rank-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "write-4-a",
+          "selected": 3,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "write-4-b",
+          "selected": 1,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": false,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-2-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "scope-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-3-b",
+          "selected": 1,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-4-b",
+          "selected": 2,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "expected one table"
+        },
+        {
+          "id": "bound-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-2-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-3-b",
+          "selected": 1,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-3-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": false,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "time inputs"
+        },
+        {
+          "id": "clock-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "time inputs"
+        },
+        {
+          "id": "clock-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "due-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-3-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 2,
+          "reason": "list"
+        },
+        {
+          "id": "due-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-4-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 2,
+          "reason": "list"
+        },
+        {
+          "id": "due-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "rank-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        }
+      ],
+      "outside": [
+        {
+          "index": 0,
+          "emitted": false
+        },
+        {
+          "index": 1,
+          "emitted": false
+        },
+        {
+          "index": 2,
+          "emitted": false
+        },
+        {
+          "index": 3,
+          "emitted": false
+        },
+        {
+          "index": 4,
+          "emitted": false
+        },
+        {
+          "index": 5,
+          "emitted": false
+        },
+        {
+          "index": 6,
+          "emitted": false
+        },
+        {
+          "index": 7,
+          "emitted": false
+        },
+        {
+          "index": 8,
+          "emitted": false
+        },
+        {
+          "index": 9,
+          "emitted": false
+        },
+        {
+          "index": 10,
+          "emitted": false
+        },
+        {
+          "index": 11,
+          "emitted": false
+        }
+      ],
+      "gain": [
+        "scope-1-b",
+        "scope-3-b"
+      ],
+      "loss": [
+        "write-4-a",
+        "write-4-b",
+        "scope-4-b",
+        "cap-3-b"
+      ]
+    },
+    {
+      "kind": "linear",
+      "seed": 403,
+      "weight": 0.25,
+      "modelSha256": "d83c8a5d23717e6c3c37c44b50e932afe8d73ab42c7d1e659529edaebb486305",
+      "parity": 256,
+      "maxError": 7.982515324300721e-7,
+      "calibration": [
+        {
+          "weight": 0,
+          "total": 256,
+          "correct": 137,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8484399974232097
+        },
+        {
+          "weight": 0.0625,
+          "total": 256,
+          "correct": 137,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.7990850911861996
+        },
+        {
+          "weight": 0.125,
+          "total": 256,
+          "correct": 144,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.7848931103850504
+        },
+        {
+          "weight": 0.25,
+          "total": 256,
+          "correct": 149,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8260510994297492
+        },
+        {
+          "weight": 0.5,
+          "total": 256,
+          "correct": 143,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 1.047944084356799
+        },
+        {
+          "weight": 0.75,
+          "total": 256,
+          "correct": 139,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 1.3448810907121103
+        },
+        {
+          "weight": 1,
+          "total": 256,
+          "correct": 135,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 1.6721336610709794
+        },
+        {
+          "weight": 1.5,
+          "total": 256,
+          "correct": 132,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 2.3673315232651575
+        },
+        {
+          "weight": 2,
+          "total": 256,
+          "correct": 130,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 3.0884549507067867
+        }
+      ],
+      "unassisted": {
+        "requests": 64,
+        "pairs": 13,
+        "success": 40,
+        "wrong": 24,
+        "abstain": 0,
+        "recall4": 62,
+        "pairCeiling": 30,
+        "outOfScope": 12,
+        "falseApps": 0
+      },
+      "summary": {
+        "requests": 64,
+        "pairs": 19,
+        "success": 47,
+        "wrong": 17,
+        "abstain": 0,
+        "recall4": 62,
+        "pairCeiling": 30,
+        "outOfScope": 12,
+        "falseApps": 0
+      },
+      "rows": [
+        {
+          "id": "write-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-1-b",
+          "selected": 1,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-1-b",
+          "selected": 2,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-1-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "clock-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "due-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "rank-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "write-4-a",
+          "selected": 3,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "write-4-b",
+          "selected": 1,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": false,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-2-b",
+          "selected": 3,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-3-b",
+          "selected": 1,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-2-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-3-b",
+          "selected": 1,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-3-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": false,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "time inputs"
+        },
+        {
+          "id": "clock-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "time inputs"
+        },
+        {
+          "id": "clock-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "due-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-3-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 2,
+          "reason": "list"
+        },
+        {
+          "id": "due-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-4-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 2,
+          "reason": "list"
+        },
+        {
+          "id": "due-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "rank-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        }
+      ],
+      "outside": [
+        {
+          "index": 0,
+          "emitted": false
+        },
+        {
+          "index": 1,
+          "emitted": false
+        },
+        {
+          "index": 2,
+          "emitted": false
+        },
+        {
+          "index": 3,
+          "emitted": false
+        },
+        {
+          "index": 4,
+          "emitted": false
+        },
+        {
+          "index": 5,
+          "emitted": false
+        },
+        {
+          "index": 6,
+          "emitted": false
+        },
+        {
+          "index": 7,
+          "emitted": false
+        },
+        {
+          "index": 8,
+          "emitted": false
+        },
+        {
+          "index": 9,
+          "emitted": false
+        },
+        {
+          "index": 10,
+          "emitted": false
+        },
+        {
+          "index": 11,
+          "emitted": false
+        }
+      ],
+      "gain": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-2-b",
+        "scope-3-b"
+      ],
+      "loss": [
+        "write-4-a",
+        "write-4-b",
+        "cap-3-b"
+      ]
+    },
+    {
+      "kind": "cp",
+      "seed": 404,
+      "weight": 0.0625,
+      "modelSha256": "40f132aea2170eff22f164ed20906c765ebf32e0f65d6d467b92fc20be164330",
+      "parity": 256,
+      "maxError": 0.000004811176538055406,
+      "calibration": [
+        {
+          "weight": 0,
+          "total": 256,
+          "correct": 137,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8484399974232097
+        },
+        {
+          "weight": 0.0625,
+          "total": 256,
+          "correct": 142,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8236841591438688
+        },
+        {
+          "weight": 0.125,
+          "total": 256,
+          "correct": 139,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.9362229002885677
+        },
+        {
+          "weight": 0.25,
+          "total": 256,
+          "correct": 124,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 1.3553409050265826
+        },
+        {
+          "weight": 0.5,
+          "total": 256,
+          "correct": 121,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 2.4327196696376348
+        },
+        {
+          "weight": 0.75,
+          "total": 256,
+          "correct": 122,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 3.5827835440204288
+        },
+        {
+          "weight": 1,
+          "total": 256,
+          "correct": 121,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 4.750606597065439
+        },
+        {
+          "weight": 1.5,
+          "total": 256,
+          "correct": 118,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 7.103103916386102
+        },
+        {
+          "weight": 2,
+          "total": 256,
+          "correct": 115,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 9.464068009619483
+        }
+      ],
+      "unassisted": {
+        "requests": 64,
+        "pairs": 8,
+        "success": 34,
+        "wrong": 30,
+        "abstain": 0,
+        "recall4": 62,
+        "pairCeiling": 30,
+        "outOfScope": 12,
+        "falseApps": 0
+      },
+      "summary": {
+        "requests": 64,
+        "pairs": 18,
+        "success": 46,
+        "wrong": 18,
+        "abstain": 0,
+        "recall4": 62,
+        "pairCeiling": 30,
+        "outOfScope": 12,
+        "falseApps": 0
+      },
+      "rows": [
+        {
+          "id": "write-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-1-b",
+          "selected": 1,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "expected one table"
+        },
+        {
+          "id": "clock-1-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "clock-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "due-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "rank-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "write-4-a",
+          "selected": 2,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "write-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": false,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-2-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "scope-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "expected one table"
+        },
+        {
+          "id": "scope-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-2-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-3-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": false,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "time inputs"
+        },
+        {
+          "id": "clock-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "time inputs"
+        },
+        {
+          "id": "clock-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "due-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-3-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 2,
+          "reason": "list"
+        },
+        {
+          "id": "due-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-4-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 2,
+          "reason": "list"
+        },
+        {
+          "id": "due-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "rank-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        }
+      ],
+      "outside": [
+        {
+          "index": 0,
+          "emitted": false
+        },
+        {
+          "index": 1,
+          "emitted": false
+        },
+        {
+          "index": 2,
+          "emitted": false
+        },
+        {
+          "index": 3,
+          "emitted": false
+        },
+        {
+          "index": 4,
+          "emitted": false
+        },
+        {
+          "index": 5,
+          "emitted": false
+        },
+        {
+          "index": 6,
+          "emitted": false
+        },
+        {
+          "index": 7,
+          "emitted": false
+        },
+        {
+          "index": 8,
+          "emitted": false
+        },
+        {
+          "index": 9,
+          "emitted": false
+        },
+        {
+          "index": 10,
+          "emitted": false
+        },
+        {
+          "index": 11,
+          "emitted": false
+        }
+      ],
+      "gain": [
+        "scope-1-b"
+      ],
+      "loss": [
+        "write-4-a"
+      ]
+    },
+    {
+      "kind": "linear",
+      "seed": 404,
+      "weight": 0.25,
+      "modelSha256": "de941bdc70cfa73b565f7ed0b2f3773b824c628c81c3dfa2406ed0a159cd720f",
+      "parity": 256,
+      "maxError": 9.0657026508012e-7,
+      "calibration": [
+        {
+          "weight": 0,
+          "total": 256,
+          "correct": 137,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8484399974232097
+        },
+        {
+          "weight": 0.0625,
+          "total": 256,
+          "correct": 137,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8099167603557162
+        },
+        {
+          "weight": 0.125,
+          "total": 256,
+          "correct": 144,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.804807540120254
+        },
+        {
+          "weight": 0.25,
+          "total": 256,
+          "correct": 149,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8639022567515592
+        },
+        {
+          "weight": 0.5,
+          "total": 256,
+          "correct": 140,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 1.132139445916086
+        },
+        {
+          "weight": 0.75,
+          "total": 256,
+          "correct": 133,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 1.489324492890977
+        },
+        {
+          "weight": 1,
+          "total": 256,
+          "correct": 129,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 1.8841206123926562
+        },
+        {
+          "weight": 1.5,
+          "total": 256,
+          "correct": 130,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 2.7201060190177233
+        },
+        {
+          "weight": 2,
+          "total": 256,
+          "correct": 124,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 3.581875325927336
+        }
+      ],
+      "unassisted": {
+        "requests": 64,
+        "pairs": 12,
+        "success": 38,
+        "wrong": 26,
+        "abstain": 0,
+        "recall4": 62,
+        "pairCeiling": 30,
+        "outOfScope": 12,
+        "falseApps": 0
+      },
+      "summary": {
+        "requests": 64,
+        "pairs": 16,
+        "success": 44,
+        "wrong": 20,
+        "abstain": 0,
+        "recall4": 62,
+        "pairCeiling": 30,
+        "outOfScope": 12,
+        "falseApps": 0
+      },
+      "rows": [
+        {
+          "id": "write-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-1-b",
+          "selected": 1,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "expected one table"
+        },
+        {
+          "id": "clock-1-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "clock-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "due-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "rank-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "write-4-a",
+          "selected": 3,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "write-4-b",
+          "selected": 1,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": false,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-2-b",
+          "selected": 3,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "expected one table"
+        },
+        {
+          "id": "scope-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-4-b",
+          "selected": 1,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-2-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-3-b",
+          "selected": 1,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-3-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": false,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "time inputs"
+        },
+        {
+          "id": "clock-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "time inputs"
+        },
+        {
+          "id": "clock-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "due-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-3-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 2,
+          "reason": "list"
+        },
+        {
+          "id": "due-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-4-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 2,
+          "reason": "list"
+        },
+        {
+          "id": "due-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "rank-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        }
+      ],
+      "outside": [
+        {
+          "index": 0,
+          "emitted": false
+        },
+        {
+          "index": 1,
+          "emitted": false
+        },
+        {
+          "index": 2,
+          "emitted": false
+        },
+        {
+          "index": 3,
+          "emitted": false
+        },
+        {
+          "index": 4,
+          "emitted": false
+        },
+        {
+          "index": 5,
+          "emitted": false
+        },
+        {
+          "index": 6,
+          "emitted": false
+        },
+        {
+          "index": 7,
+          "emitted": false
+        },
+        {
+          "index": 8,
+          "emitted": false
+        },
+        {
+          "index": 9,
+          "emitted": false
+        },
+        {
+          "index": 10,
+          "emitted": false
+        },
+        {
+          "index": 11,
+          "emitted": false
+        }
+      ],
+      "gain": [
+        "scope-1-b",
+        "scope-2-b"
+      ],
+      "loss": [
+        "write-4-a",
+        "write-4-b",
+        "bound-4-b",
+        "cap-3-b"
+      ]
+    },
+    {
+      "kind": "cp",
+      "seed": 405,
+      "weight": 0.125,
+      "modelSha256": "0a296b9c55a1010f4b42b2b568a024716bba12e91ab110e5d007647a9d5facda",
+      "parity": 256,
+      "maxError": 0.0000045043027689928294,
+      "calibration": [
+        {
+          "weight": 0,
+          "total": 256,
+          "correct": 137,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8484399974232097
+        },
+        {
+          "weight": 0.0625,
+          "total": 256,
+          "correct": 145,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.7835977644044184
+        },
+        {
+          "weight": 0.125,
+          "total": 256,
+          "correct": 149,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8613070812083616
+        },
+        {
+          "weight": 0.25,
+          "total": 256,
+          "correct": 138,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 1.1886852157291374
+        },
+        {
+          "weight": 0.5,
+          "total": 256,
+          "correct": 137,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 2.0473068388720086
+        },
+        {
+          "weight": 0.75,
+          "total": 256,
+          "correct": 136,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 2.9697786005554625
+        },
+        {
+          "weight": 1,
+          "total": 256,
+          "correct": 135,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 3.9088831605301166
+        },
+        {
+          "weight": 1.5,
+          "total": 256,
+          "correct": 132,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 5.803338938387053
+        },
+        {
+          "weight": 2,
+          "total": 256,
+          "correct": 130,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 7.70643555161805
+        }
+      ],
+      "unassisted": {
+        "requests": 64,
+        "pairs": 11,
+        "success": 41,
+        "wrong": 23,
+        "abstain": 0,
+        "recall4": 62,
+        "pairCeiling": 30,
+        "outOfScope": 12,
+        "falseApps": 0
+      },
+      "summary": {
+        "requests": 64,
+        "pairs": 16,
+        "success": 44,
+        "wrong": 20,
+        "abstain": 0,
+        "recall4": 62,
+        "pairCeiling": 30,
+        "outOfScope": 12,
+        "falseApps": 0
+      },
+      "rows": [
+        {
+          "id": "write-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-1-b",
+          "selected": 1,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-1-b",
+          "selected": 1,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "order-1-a",
+          "selected": 2,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-1-b",
+          "selected": 2,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-1-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "clock-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "due-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "rank-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "write-4-a",
+          "selected": 2,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "write-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": false,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-2-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "scope-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-3-b",
+          "selected": 1,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-2-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-3-b",
+          "selected": 1,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-3-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": false,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-4-a",
+          "selected": 2,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "time inputs"
+        },
+        {
+          "id": "clock-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "time inputs"
+        },
+        {
+          "id": "clock-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "due-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-3-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 2,
+          "reason": "list"
+        },
+        {
+          "id": "due-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-4-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 2,
+          "reason": "list"
+        },
+        {
+          "id": "due-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "rank-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        }
+      ],
+      "outside": [
+        {
+          "index": 0,
+          "emitted": false
+        },
+        {
+          "index": 1,
+          "emitted": false
+        },
+        {
+          "index": 2,
+          "emitted": false
+        },
+        {
+          "index": 3,
+          "emitted": false
+        },
+        {
+          "index": 4,
+          "emitted": false
+        },
+        {
+          "index": 5,
+          "emitted": false
+        },
+        {
+          "index": 6,
+          "emitted": false
+        },
+        {
+          "index": 7,
+          "emitted": false
+        },
+        {
+          "index": 8,
+          "emitted": false
+        },
+        {
+          "index": 9,
+          "emitted": false
+        },
+        {
+          "index": 10,
+          "emitted": false
+        },
+        {
+          "index": 11,
+          "emitted": false
+        }
+      ],
+      "gain": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-3-b"
+      ],
+      "loss": [
+        "cap-1-b",
+        "order-1-a",
+        "write-4-a",
+        "cap-3-b",
+        "order-4-a"
+      ]
+    },
+    {
+      "kind": "linear",
+      "seed": 405,
+      "weight": 0.25,
+      "modelSha256": "008f8e14800389ffcee5a0469688733cc891c0fa7dd1b0b1980a6c7f5589521d",
+      "parity": 256,
+      "maxError": 7.117433646897098e-7,
+      "calibration": [
+        {
+          "weight": 0,
+          "total": 256,
+          "correct": 137,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8484399974232097
+        },
+        {
+          "weight": 0.0625,
+          "total": 256,
+          "correct": 137,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.801813663582801
+        },
+        {
+          "weight": 0.125,
+          "total": 256,
+          "correct": 144,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.7864860264822653
+        },
+        {
+          "weight": 0.25,
+          "total": 256,
+          "correct": 149,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 0.8220453924522763
+        },
+        {
+          "weight": 0.5,
+          "total": 256,
+          "correct": 143,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 1.0365508714210083
+        },
+        {
+          "weight": 0.75,
+          "total": 256,
+          "correct": 141,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 1.3325802625673375
+        },
+        {
+          "weight": 1,
+          "total": 256,
+          "correct": 141,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 1.660945099575887
+        },
+        {
+          "weight": 1.5,
+          "total": 256,
+          "correct": 136,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 2.3565401495300065
+        },
+        {
+          "weight": 2,
+          "total": 256,
+          "correct": 136,
+          "emitted": 240,
+          "reachable": 206,
+          "nll": 3.0731128641750654
+        }
+      ],
+      "unassisted": {
+        "requests": 64,
+        "pairs": 13,
+        "success": 39,
+        "wrong": 25,
+        "abstain": 0,
+        "recall4": 62,
+        "pairCeiling": 30,
+        "outOfScope": 12,
+        "falseApps": 0
+      },
+      "summary": {
+        "requests": 64,
+        "pairs": 17,
+        "success": 45,
+        "wrong": 19,
+        "abstain": 0,
+        "recall4": 62,
+        "pairCeiling": 30,
+        "outOfScope": 12,
+        "falseApps": 0
+      },
+      "rows": [
+        {
+          "id": "write-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-1-b",
+          "selected": 1,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-1-b",
+          "selected": 2,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-1-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "clock-1-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "due-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "rank-1-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-1-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "write-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "write-4-a",
+          "selected": 3,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "write-4-b",
+          "selected": 1,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": false,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "scope-2-b",
+          "selected": 3,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "expected one table"
+        },
+        {
+          "id": "scope-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "scope-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "bound-4-b",
+          "selected": 1,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-2-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-3-b",
+          "selected": 1,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "scalar"
+        },
+        {
+          "id": "cap-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "cap-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-3-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": false,
+          "n": 4,
+          "reason": "table"
+        },
+        {
+          "id": "order-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "order-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-2-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "time inputs"
+        },
+        {
+          "id": "clock-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-3-b",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 4,
+          "reason": "time inputs"
+        },
+        {
+          "id": "clock-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "clock-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "due-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-3-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 2,
+          "reason": "list"
+        },
+        {
+          "id": "due-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "due-4-a",
+          "selected": 0,
+          "success": false,
+          "hit": true,
+          "n": 2,
+          "reason": "list"
+        },
+        {
+          "id": "due-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 2
+        },
+        {
+          "id": "rank-2-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-2-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-3-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-3-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-4-a",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        },
+        {
+          "id": "rank-4-b",
+          "selected": 0,
+          "success": true,
+          "hit": true,
+          "n": 4
+        }
+      ],
+      "outside": [
+        {
+          "index": 0,
+          "emitted": false
+        },
+        {
+          "index": 1,
+          "emitted": false
+        },
+        {
+          "index": 2,
+          "emitted": false
+        },
+        {
+          "index": 3,
+          "emitted": false
+        },
+        {
+          "index": 4,
+          "emitted": false
+        },
+        {
+          "index": 5,
+          "emitted": false
+        },
+        {
+          "index": 6,
+          "emitted": false
+        },
+        {
+          "index": 7,
+          "emitted": false
+        },
+        {
+          "index": 8,
+          "emitted": false
+        },
+        {
+          "index": 9,
+          "emitted": false
+        },
+        {
+          "index": 10,
+          "emitted": false
+        },
+        {
+          "index": 11,
+          "emitted": false
+        }
+      ],
+      "gain": [
+        "scope-1-b",
+        "order-1-b",
+        "scope-2-b"
+      ],
+      "loss": [
+        "write-4-a",
+        "write-4-b",
+        "bound-4-b",
+        "cap-3-b"
+      ]
+    }
+  ]
+}
