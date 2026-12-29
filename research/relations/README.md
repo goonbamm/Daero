@@ -12,6 +12,8 @@ Daero는 이 문장을 읽고 두 입력란, 저장 동작, 득표 집계와 공
 
 ## 직접 써 보기
 
+**[첫 답 비교 ZIP](demo/Daero-first-answers.zip?raw=true)**은 별도의 오프라인 도구다. [36개 사례](diagnosis/compare/README.md)에서 실험판이 낸 답과 채점 뒤 정답표를 보고 작성한 앱을 나란히 조작할 수 있다. H5a의 노랑 팀은 65점과 35점을 받는다. 첫 답은 35점, 선택하지 않은 세 번째 후보는 100점이다. 사례 재생은 새 추론이나 추가 성적에 포함하지 않는다.
+
 ZIP을 풀어 `Daero-relations-lab.html` 하나를 브라우저에서 연다. 텍스트 입력과 계산은 오프라인에서 돌아간다. **사진 투표**를 누르고 다음 순서대로 입력하면 동점 처리와 표 이동을 확인할 수 있다.
 
 | 이름 | 대상 | 저장 후 최고 항목 |
@@ -101,6 +103,8 @@ python3 -B research/relations/verify.py
 [재현 절차](REPRODUCE.md)에는 빌드, 보관한 결과 재채점, 학습 자료와 반대 동작 검증, 선택적 CPU 재학습 명령이 있다. [MIT 라이선스](../../LICENSE)를 따른다. [이전 연구](../scale/README.md)의 모델과 기록은 보존한다.
 
 ## English
+
+Open the [offline comparison](demo/Daero-first-answers.zip?raw=true) for 36 interactive examples. Switch H5a from the original output to candidate 3 to see why two scores were overwritten. The right pane shows a separately written reference app. These examples do not change the evaluation.
 
 Daero turns a Korean goal into a small editable app. The [offline lab](demo/Daero-relations-lab.zip?raw=true) uses a handwritten parser, up to four typed plans, a 99,496-parameter low-rank ranker and a checked interpreter. Only the relation scores are learned. The new path has a 16-slot limit and can defer to earlier Daero functionality. The six examples were used during development.
 

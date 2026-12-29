@@ -395,6 +395,9 @@ def diagnosis(full):
         )
     if full:
         compare("diagnosis/represent/sweep.mjs", manual / "sweep.json")
+        subprocess.run(
+            [sys.executable, "-B", base / "compare/pack.py"], cwd=ROOT, check=True
+        )
     print("Verified separate post-score diagnostics and 36 manual programs.")
 
 

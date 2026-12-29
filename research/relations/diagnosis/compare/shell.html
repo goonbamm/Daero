@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-{{hash}}'; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <title>Daero · 첫 답 비교</title>
+    <style>
+      {{style}}
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="frame toolbar">
+        <div class="identity">{{logo}}<strong>Daero</strong><span>첫 답 비교</span></div>
+        <nav aria-label="사례 이동">
+          <button class="control arrow" id="back" aria-label="이전 사례" title="이전 사례">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5" /></svg>
+          </button>
+          <select class="control" id="cases" aria-label="사례 선택"></select>
+          <button class="control arrow" id="forward" aria-label="다음 사례" title="다음 사례">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="frame">
+      <section class="intro" aria-label="요청과 실행 예시">
+        <div class="info">
+          <span id="category"></span><span id="note">저장된 답을 오프라인에서 재생합니다</span>
+        </div>
+        <h1 id="goal" aria-live="polite"></h1>
+        <div class="guide">
+          <div class="steps" role="group" aria-label="조작 단계"></div>
+          <div class="instruction" aria-live="polite">
+            <p id="action"></p>
+            <p id="expected"></p>
+          </div>
+        </div>
+      </section>
+      <div class="mobile-nav" role="group" aria-label="비교 위치로 이동">
+        <button type="button" data-jump="cases">사례 선택</button>
+        <button type="button" data-jump="action">입력 단계</button>
+        <button type="button" data-jump="automatic">실험판</button>
+        <button type="button" data-jump="hand">수동 예시</button>
+      </div>
+      <div class="columns">
+        <section class="column" aria-labelledby="automatic">
+          <div class="meta">
+            <div class="sectionTitle">
+              <h2 id="automatic">실험판 첫 답</h2>
+              <span id="verdict" class="status"></span>
+            </div>
+            <div class="pick">
+              <select id="pool" class="control" aria-label="저장된 후보 선택"></select
+              ><span id="delay"></span>
+            </div>
+            <p class="description" id="why"></p>
+          </div>
+          <div class="live">
+            <div id="answer"></div>
+            <p id="missing" hidden>앱을 제시하지 않았습니다.</p>
+          </div>
+          <div class="footnote">
+            <p id="observation" class="detail" role="status"></p>
+            <details id="original">
+              <summary>실험판 코드 보기</summary>
+              <pre></pre>
+            </details>
+          </div>
+        </section>
+        <section class="column" aria-labelledby="hand">
+          <div class="meta">
+            <div class="sectionTitle">
+              <h2 id="hand">직접 작성한 예시</h2>
+              <span class="status ref">채점 후 작성</span>
+            </div>
+            <div class="pick"><strong id="method"></strong><span id="count"></span></div>
+            <p class="description" id="limits"></p>
+          </div>
+          <div class="live"><div id="reference"></div></div>
+          <div class="footnote">
+            <p id="check" class="detail" role="status"></p>
+            <details>
+              <summary>수동 예시 코드 보기</summary>
+              <pre id="manual"></pre>
+            </details>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <strong>이 화면을 읽는 법</strong>
+        <p>
+          요청 64개 중 수동으로 동작을 확인한 36개만 담았습니다. 첫 답은 평가 당시 저장한
+          프로그램입니다. 추가 후보와 직접 작성한 예시는 자동 생성 점수에 합산하지 않습니다. ms는
+          당시 제출부터 두 번째 화면 프레임까지 걸린 시간입니다.
+        </p>
+        <p>
+          단계 번호를 누르면 양쪽 앱에 처음부터 해당 단계까지 입력합니다. 첫 답과 조작을 대응할 수
+          없는 경우에는 수동 예시만 실행합니다. 후보를 바꾸면 실험판을 새로 열고, 사례를 바꾸면 양쪽
+          입력을 비웁니다. 앱은 입력값을 저장하거나 전송하지 않습니다.
+        </p>
+        <details>
+          <summary>MIT License</summary>
+          <pre lang="en">{{license}}</pre>
+        </details>
+      </footer>
+      <noscript>실행 예시를 보려면 자바스크립트가 필요합니다.</noscript>
+    </main>
+    <!-- bundled-script -->
+  </body>
+</html>
