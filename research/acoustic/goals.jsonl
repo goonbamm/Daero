@@ -1,0 +1,464 @@
+{"id":"train000","split":"train","seed":911000,"voice":"F1","text":"팀별로 시간을 기록하고 이십 초과인 기록의 합계를 보여 줘.","target":["시간",true,"sum","gt",20]}
+{"id":"train001","split":"train","seed":911001,"voice":"M2","text":"시간을 적을 때마다 이십 초과만 팀별로 더해 줘.","target":["시간",true,"sum","gt",20]}
+{"id":"train002","split":"train","seed":911002,"voice":"F3","text":"팀별로 시간 기록장을 만들어 줘. 이십을 넘는 값만 골라서 합계를 구해 줘.","target":["시간",true,"sum","gt",20]}
+{"id":"train003","split":"train","seed":911003,"voice":"M1","text":"시간을 입력하면 이십 초과만 팀별 합계를 계산해 줘.","target":["시간",true,"sum","gt",20]}
+{"id":"train004","split":"train","seed":911004,"voice":"F3","text":"시간을 기록하고 이십 초과인 기록의 최댓값을 보여 줘.","target":["시간",false,"high","gt",20]}
+{"id":"train005","split":"train","seed":911005,"voice":"M2","text":"시간을 적을 때마다 이십 초과만 가장 큰 값을 찾아 줘.","target":["시간",false,"high","gt",20]}
+{"id":"train006","split":"train","seed":911006,"voice":"M1","text":"시간 기록장을 만들어 줘. 이십을 넘는 값만 골라서 최댓값을 구해 줘.","target":["시간",false,"high","gt",20]}
+{"id":"train007","split":"train","seed":911007,"voice":"F1","text":"시간을 입력하면 이십 초과만 최댓값을 계산해 줘.","target":["시간",false,"high","gt",20]}
+{"id":"train008","split":"train","seed":911008,"voice":"F3","text":"팀별로 무게를 기록하고 기록의 평균을 보여 줘.","target":["무게",true,"mean","none",0]}
+{"id":"train009","split":"train","seed":911009,"voice":"M3","text":"무게를 적을 때마다 팀별로 평균을 내 줘.","target":["무게",true,"mean","none",0]}
+{"id":"train010","split":"train","seed":911010,"voice":"M1","text":"팀별로 무게 기록장을 만들어 줘. 평균을 구해 줘.","target":["무게",true,"mean","none",0]}
+{"id":"train011","split":"train","seed":911011,"voice":"F1","text":"무게를 입력하면 팀별 평균을 계산해 줘.","target":["무게",true,"mean","none",0]}
+{"id":"train012","split":"train","seed":911012,"voice":"F2","text":"금액을 기록하고 십 이상인 기록의 평균을 보여 줘.","target":["금액",false,"mean","ge",10]}
+{"id":"train013","split":"train","seed":911013,"voice":"F1","text":"금액을 적을 때마다 십 이상만 평균을 내 줘.","target":["금액",false,"mean","ge",10]}
+{"id":"train014","split":"train","seed":911014,"voice":"M2","text":"금액 기록장을 만들어 줘. 십 이상인 값만 골라서 평균을 구해 줘.","target":["금액",false,"mean","ge",10]}
+{"id":"train015","split":"train","seed":911015,"voice":"M3","text":"금액을 입력하면 십 이상만 평균을 계산해 줘.","target":["금액",false,"mean","ge",10]}
+{"id":"train016","split":"train","seed":911016,"voice":"M2","text":"시간을 기록하고 십 이상인 기록의 최댓값을 보여 줘.","target":["시간",false,"high","ge",10]}
+{"id":"train017","split":"train","seed":911017,"voice":"F3","text":"시간을 적을 때마다 십 이상만 가장 큰 값을 찾아 줘.","target":["시간",false,"high","ge",10]}
+{"id":"train018","split":"train","seed":911018,"voice":"F2","text":"시간 기록장을 만들어 줘. 십 이상인 값만 골라서 최댓값을 구해 줘.","target":["시간",false,"high","ge",10]}
+{"id":"train019","split":"train","seed":911019,"voice":"M3","text":"시간을 입력하면 십 이상만 최댓값을 계산해 줘.","target":["시간",false,"high","ge",10]}
+{"id":"train020","split":"train","seed":911020,"voice":"M2","text":"팀별로 점수를 기록하고 십 이상인 기록의 합계를 보여 줘.","target":["점수",true,"sum","ge",10]}
+{"id":"train021","split":"train","seed":911021,"voice":"F2","text":"점수를 적을 때마다 십 이상만 팀별로 더해 줘.","target":["점수",true,"sum","ge",10]}
+{"id":"train022","split":"train","seed":911022,"voice":"M3","text":"팀별로 점수 기록장을 만들어 줘. 십 이상인 값만 골라서 합계를 구해 줘.","target":["점수",true,"sum","ge",10]}
+{"id":"train023","split":"train","seed":911023,"voice":"M1","text":"점수를 입력하면 십 이상만 팀별 합계를 계산해 줘.","target":["점수",true,"sum","ge",10]}
+{"id":"train024","split":"train","seed":911024,"voice":"M3","text":"금액을 기록하고 기록의 최댓값을 보여 줘.","target":["금액",false,"high","none",0]}
+{"id":"train025","split":"train","seed":911025,"voice":"F1","text":"금액을 적을 때마다 가장 큰 값을 찾아 줘.","target":["금액",false,"high","none",0]}
+{"id":"train026","split":"train","seed":911026,"voice":"F2","text":"금액 기록장을 만들어 줘. 최댓값을 구해 줘.","target":["금액",false,"high","none",0]}
+{"id":"train027","split":"train","seed":911027,"voice":"F3","text":"금액을 입력하면 최댓값을 계산해 줘.","target":["금액",false,"high","none",0]}
+{"id":"train028","split":"train","seed":911028,"voice":"M2","text":"팀별로 금액을 기록하고 십 이상인 기록의 평균을 보여 줘.","target":["금액",true,"mean","ge",10]}
+{"id":"train029","split":"train","seed":911029,"voice":"M1","text":"금액을 적을 때마다 십 이상만 팀별로 평균을 내 줘.","target":["금액",true,"mean","ge",10]}
+{"id":"train030","split":"train","seed":911030,"voice":"M3","text":"팀별로 금액 기록장을 만들어 줘. 십 이상인 값만 골라서 평균을 구해 줘.","target":["금액",true,"mean","ge",10]}
+{"id":"train031","split":"train","seed":911031,"voice":"F1","text":"금액을 입력하면 십 이상만 팀별 평균을 계산해 줘.","target":["금액",true,"mean","ge",10]}
+{"id":"train032","split":"train","seed":911032,"voice":"F3","text":"팀별로 시간을 기록하고 이십 초과인 기록의 평균을 보여 줘.","target":["시간",true,"mean","gt",20]}
+{"id":"train033","split":"train","seed":911033,"voice":"M3","text":"시간을 적을 때마다 이십 초과만 팀별로 평균을 내 줘.","target":["시간",true,"mean","gt",20]}
+{"id":"train034","split":"train","seed":911034,"voice":"F2","text":"팀별로 시간 기록장을 만들어 줘. 이십을 넘는 값만 골라서 평균을 구해 줘.","target":["시간",true,"mean","gt",20]}
+{"id":"train035","split":"train","seed":911035,"voice":"M2","text":"시간을 입력하면 이십 초과만 팀별 평균을 계산해 줘.","target":["시간",true,"mean","gt",20]}
+{"id":"train036","split":"train","seed":911036,"voice":"F2","text":"시간을 기록하고 이십 이상인 기록의 평균을 보여 줘.","target":["시간",false,"mean","ge",20]}
+{"id":"train037","split":"train","seed":911037,"voice":"M3","text":"시간을 적을 때마다 이십 이상만 평균을 내 줘.","target":["시간",false,"mean","ge",20]}
+{"id":"train038","split":"train","seed":911038,"voice":"M1","text":"시간 기록장을 만들어 줘. 이십 이상인 값만 골라서 평균을 구해 줘.","target":["시간",false,"mean","ge",20]}
+{"id":"train039","split":"train","seed":911039,"voice":"M2","text":"시간을 입력하면 이십 이상만 평균을 계산해 줘.","target":["시간",false,"mean","ge",20]}
+{"id":"train040","split":"train","seed":911040,"voice":"M1","text":"팀별로 금액을 기록하고 이십 이상인 기록의 합계를 보여 줘.","target":["금액",true,"sum","ge",20]}
+{"id":"train041","split":"train","seed":911041,"voice":"M2","text":"금액을 적을 때마다 이십 이상만 팀별로 더해 줘.","target":["금액",true,"sum","ge",20]}
+{"id":"train042","split":"train","seed":911042,"voice":"F3","text":"팀별로 금액 기록장을 만들어 줘. 이십 이상인 값만 골라서 합계를 구해 줘.","target":["금액",true,"sum","ge",20]}
+{"id":"train043","split":"train","seed":911043,"voice":"M3","text":"금액을 입력하면 이십 이상만 팀별 합계를 계산해 줘.","target":["금액",true,"sum","ge",20]}
+{"id":"train044","split":"train","seed":911044,"voice":"F1","text":"금액을 기록하고 이십 이상인 기록의 합계를 보여 줘.","target":["금액",false,"sum","ge",20]}
+{"id":"train045","split":"train","seed":911045,"voice":"F2","text":"금액을 적을 때마다 이십 이상만 더해 줘.","target":["금액",false,"sum","ge",20]}
+{"id":"train046","split":"train","seed":911046,"voice":"M2","text":"금액 기록장을 만들어 줘. 이십 이상인 값만 골라서 합계를 구해 줘.","target":["금액",false,"sum","ge",20]}
+{"id":"train047","split":"train","seed":911047,"voice":"F3","text":"금액을 입력하면 이십 이상만 합계를 계산해 줘.","target":["금액",false,"sum","ge",20]}
+{"id":"train048","split":"train","seed":911048,"voice":"F2","text":"금액을 기록하고 이십 초과인 기록의 최댓값을 보여 줘.","target":["금액",false,"high","gt",20]}
+{"id":"train049","split":"train","seed":911049,"voice":"F3","text":"금액을 적을 때마다 이십 초과만 가장 큰 값을 찾아 줘.","target":["금액",false,"high","gt",20]}
+{"id":"train050","split":"train","seed":911050,"voice":"M1","text":"금액 기록장을 만들어 줘. 이십을 넘는 값만 골라서 최댓값을 구해 줘.","target":["금액",false,"high","gt",20]}
+{"id":"train051","split":"train","seed":911051,"voice":"M2","text":"금액을 입력하면 이십 초과만 최댓값을 계산해 줘.","target":["금액",false,"high","gt",20]}
+{"id":"train052","split":"train","seed":911052,"voice":"M2","text":"점수를 기록하고 기록의 최댓값을 보여 줘.","target":["점수",false,"high","none",0]}
+{"id":"train053","split":"train","seed":911053,"voice":"F1","text":"점수를 적을 때마다 가장 큰 값을 찾아 줘.","target":["점수",false,"high","none",0]}
+{"id":"train054","split":"train","seed":911054,"voice":"M1","text":"점수 기록장을 만들어 줘. 최댓값을 구해 줘.","target":["점수",false,"high","none",0]}
+{"id":"train055","split":"train","seed":911055,"voice":"F3","text":"점수를 입력하면 최댓값을 계산해 줘.","target":["점수",false,"high","none",0]}
+{"id":"train056","split":"train","seed":911056,"voice":"M2","text":"무게를 기록하고 십 초과인 기록의 최댓값을 보여 줘.","target":["무게",false,"high","gt",10]}
+{"id":"train057","split":"train","seed":911057,"voice":"F2","text":"무게를 적을 때마다 십 초과만 가장 큰 값을 찾아 줘.","target":["무게",false,"high","gt",10]}
+{"id":"train058","split":"train","seed":911058,"voice":"M3","text":"무게 기록장을 만들어 줘. 십을 넘는 값만 골라서 최댓값을 구해 줘.","target":["무게",false,"high","gt",10]}
+{"id":"train059","split":"train","seed":911059,"voice":"F3","text":"무게를 입력하면 십 초과만 최댓값을 계산해 줘.","target":["무게",false,"high","gt",10]}
+{"id":"train060","split":"train","seed":911060,"voice":"M1","text":"팀별로 무게를 기록하고 이십 초과인 기록의 합계를 보여 줘.","target":["무게",true,"sum","gt",20]}
+{"id":"train061","split":"train","seed":911061,"voice":"F3","text":"무게를 적을 때마다 이십 초과만 팀별로 더해 줘.","target":["무게",true,"sum","gt",20]}
+{"id":"train062","split":"train","seed":911062,"voice":"M3","text":"팀별로 무게 기록장을 만들어 줘. 이십을 넘는 값만 골라서 합계를 구해 줘.","target":["무게",true,"sum","gt",20]}
+{"id":"train063","split":"train","seed":911063,"voice":"M2","text":"무게를 입력하면 이십 초과만 팀별 합계를 계산해 줘.","target":["무게",true,"sum","gt",20]}
+{"id":"train064","split":"train","seed":911064,"voice":"F1","text":"점수를 기록하고 십 초과인 기록의 최댓값을 보여 줘.","target":["점수",false,"high","gt",10]}
+{"id":"train065","split":"train","seed":911065,"voice":"M3","text":"점수를 적을 때마다 십 초과만 가장 큰 값을 찾아 줘.","target":["점수",false,"high","gt",10]}
+{"id":"train066","split":"train","seed":911066,"voice":"F3","text":"점수 기록장을 만들어 줘. 십을 넘는 값만 골라서 최댓값을 구해 줘.","target":["점수",false,"high","gt",10]}
+{"id":"train067","split":"train","seed":911067,"voice":"M1","text":"점수를 입력하면 십 초과만 최댓값을 계산해 줘.","target":["점수",false,"high","gt",10]}
+{"id":"train068","split":"train","seed":911068,"voice":"M3","text":"팀별로 시간을 기록하고 기록의 평균을 보여 줘.","target":["시간",true,"mean","none",0]}
+{"id":"train069","split":"train","seed":911069,"voice":"F2","text":"시간을 적을 때마다 팀별로 평균을 내 줘.","target":["시간",true,"mean","none",0]}
+{"id":"train070","split":"train","seed":911070,"voice":"F3","text":"팀별로 시간 기록장을 만들어 줘. 평균을 구해 줘.","target":["시간",true,"mean","none",0]}
+{"id":"train071","split":"train","seed":911071,"voice":"M1","text":"시간을 입력하면 팀별 평균을 계산해 줘.","target":["시간",true,"mean","none",0]}
+{"id":"train072","split":"train","seed":911072,"voice":"F1","text":"금액을 기록하고 십 초과인 기록의 합계를 보여 줘.","target":["금액",false,"sum","gt",10]}
+{"id":"train073","split":"train","seed":911073,"voice":"M3","text":"금액을 적을 때마다 십 초과만 더해 줘.","target":["금액",false,"sum","gt",10]}
+{"id":"train074","split":"train","seed":911074,"voice":"M2","text":"금액 기록장을 만들어 줘. 십을 넘는 값만 골라서 합계를 구해 줘.","target":["금액",false,"sum","gt",10]}
+{"id":"train075","split":"train","seed":911075,"voice":"M1","text":"금액을 입력하면 십 초과만 합계를 계산해 줘.","target":["금액",false,"sum","gt",10]}
+{"id":"train076","split":"train","seed":911076,"voice":"M1","text":"팀별로 점수를 기록하고 십 초과인 기록의 평균을 보여 줘.","target":["점수",true,"mean","gt",10]}
+{"id":"train077","split":"train","seed":911077,"voice":"F2","text":"점수를 적을 때마다 십 초과만 팀별로 평균을 내 줘.","target":["점수",true,"mean","gt",10]}
+{"id":"train078","split":"train","seed":911078,"voice":"M3","text":"팀별로 점수 기록장을 만들어 줘. 십을 넘는 값만 골라서 평균을 구해 줘.","target":["점수",true,"mean","gt",10]}
+{"id":"train079","split":"train","seed":911079,"voice":"F1","text":"점수를 입력하면 십 초과만 팀별 평균을 계산해 줘.","target":["점수",true,"mean","gt",10]}
+{"id":"train080","split":"train","seed":911080,"voice":"F2","text":"팀별로 점수를 기록하고 십 이상인 기록의 평균을 보여 줘.","target":["점수",true,"mean","ge",10]}
+{"id":"train081","split":"train","seed":911081,"voice":"M2","text":"점수를 적을 때마다 십 이상만 팀별로 평균을 내 줘.","target":["점수",true,"mean","ge",10]}
+{"id":"train082","split":"train","seed":911082,"voice":"M3","text":"팀별로 점수 기록장을 만들어 줘. 십 이상인 값만 골라서 평균을 구해 줘.","target":["점수",true,"mean","ge",10]}
+{"id":"train083","split":"train","seed":911083,"voice":"F3","text":"점수를 입력하면 십 이상만 팀별 평균을 계산해 줘.","target":["점수",true,"mean","ge",10]}
+{"id":"train084","split":"train","seed":911084,"voice":"M1","text":"팀별로 시간을 기록하고 십 이상인 기록의 평균을 보여 줘.","target":["시간",true,"mean","ge",10]}
+{"id":"train085","split":"train","seed":911085,"voice":"F2","text":"시간을 적을 때마다 십 이상만 팀별로 평균을 내 줘.","target":["시간",true,"mean","ge",10]}
+{"id":"train086","split":"train","seed":911086,"voice":"F3","text":"팀별로 시간 기록장을 만들어 줘. 십 이상인 값만 골라서 평균을 구해 줘.","target":["시간",true,"mean","ge",10]}
+{"id":"train087","split":"train","seed":911087,"voice":"M3","text":"시간을 입력하면 십 이상만 팀별 평균을 계산해 줘.","target":["시간",true,"mean","ge",10]}
+{"id":"train088","split":"train","seed":911088,"voice":"F1","text":"시간을 기록하고 기록의 최댓값을 보여 줘.","target":["시간",false,"high","none",0]}
+{"id":"train089","split":"train","seed":911089,"voice":"F3","text":"시간을 적을 때마다 가장 큰 값을 찾아 줘.","target":["시간",false,"high","none",0]}
+{"id":"train090","split":"train","seed":911090,"voice":"F2","text":"시간 기록장을 만들어 줘. 최댓값을 구해 줘.","target":["시간",false,"high","none",0]}
+{"id":"train091","split":"train","seed":911091,"voice":"M1","text":"시간을 입력하면 최댓값을 계산해 줘.","target":["시간",false,"high","none",0]}
+{"id":"train092","split":"train","seed":911092,"voice":"F3","text":"팀별로 시간을 기록하고 십 이상인 기록의 합계를 보여 줘.","target":["시간",true,"sum","ge",10]}
+{"id":"train093","split":"train","seed":911093,"voice":"F1","text":"시간을 적을 때마다 십 이상만 팀별로 더해 줘.","target":["시간",true,"sum","ge",10]}
+{"id":"train094","split":"train","seed":911094,"voice":"M3","text":"팀별로 시간 기록장을 만들어 줘. 십 이상인 값만 골라서 합계를 구해 줘.","target":["시간",true,"sum","ge",10]}
+{"id":"train095","split":"train","seed":911095,"voice":"M1","text":"시간을 입력하면 십 이상만 팀별 합계를 계산해 줘.","target":["시간",true,"sum","ge",10]}
+{"id":"train096","split":"train","seed":911096,"voice":"F3","text":"팀별로 금액을 기록하고 십 초과인 기록의 평균을 보여 줘.","target":["금액",true,"mean","gt",10]}
+{"id":"train097","split":"train","seed":911097,"voice":"M3","text":"금액을 적을 때마다 십 초과만 팀별로 평균을 내 줘.","target":["금액",true,"mean","gt",10]}
+{"id":"train098","split":"train","seed":911098,"voice":"F2","text":"팀별로 금액 기록장을 만들어 줘. 십을 넘는 값만 골라서 평균을 구해 줘.","target":["금액",true,"mean","gt",10]}
+{"id":"train099","split":"train","seed":911099,"voice":"M2","text":"금액을 입력하면 십 초과만 팀별 평균을 계산해 줘.","target":["금액",true,"mean","gt",10]}
+{"id":"train100","split":"train","seed":911100,"voice":"M3","text":"시간을 기록하고 십 이상인 기록의 합계를 보여 줘.","target":["시간",false,"sum","ge",10]}
+{"id":"train101","split":"train","seed":911101,"voice":"M2","text":"시간을 적을 때마다 십 이상만 더해 줘.","target":["시간",false,"sum","ge",10]}
+{"id":"train102","split":"train","seed":911102,"voice":"M1","text":"시간 기록장을 만들어 줘. 십 이상인 값만 골라서 합계를 구해 줘.","target":["시간",false,"sum","ge",10]}
+{"id":"train103","split":"train","seed":911103,"voice":"F3","text":"시간을 입력하면 십 이상만 합계를 계산해 줘.","target":["시간",false,"sum","ge",10]}
+{"id":"train104","split":"train","seed":911104,"voice":"M3","text":"팀별로 금액을 기록하고 기록의 합계를 보여 줘.","target":["금액",true,"sum","none",0]}
+{"id":"train105","split":"train","seed":911105,"voice":"M2","text":"금액을 적을 때마다 팀별로 더해 줘.","target":["금액",true,"sum","none",0]}
+{"id":"train106","split":"train","seed":911106,"voice":"M1","text":"팀별로 금액 기록장을 만들어 줘. 합계를 구해 줘.","target":["금액",true,"sum","none",0]}
+{"id":"train107","split":"train","seed":911107,"voice":"F1","text":"금액을 입력하면 팀별 합계를 계산해 줘.","target":["금액",true,"sum","none",0]}
+{"id":"train108","split":"train","seed":911108,"voice":"M2","text":"금액을 기록하고 십 이상인 기록의 합계를 보여 줘.","target":["금액",false,"sum","ge",10]}
+{"id":"train109","split":"train","seed":911109,"voice":"M3","text":"금액을 적을 때마다 십 이상만 더해 줘.","target":["금액",false,"sum","ge",10]}
+{"id":"train110","split":"train","seed":911110,"voice":"F3","text":"금액 기록장을 만들어 줘. 십 이상인 값만 골라서 합계를 구해 줘.","target":["금액",false,"sum","ge",10]}
+{"id":"train111","split":"train","seed":911111,"voice":"M1","text":"금액을 입력하면 십 이상만 합계를 계산해 줘.","target":["금액",false,"sum","ge",10]}
+{"id":"train112","split":"train","seed":911112,"voice":"M3","text":"팀별로 시간을 기록하고 십 초과인 기록의 평균을 보여 줘.","target":["시간",true,"mean","gt",10]}
+{"id":"train113","split":"train","seed":911113,"voice":"F1","text":"시간을 적을 때마다 십 초과만 팀별로 평균을 내 줘.","target":["시간",true,"mean","gt",10]}
+{"id":"train114","split":"train","seed":911114,"voice":"F2","text":"팀별로 시간 기록장을 만들어 줘. 십을 넘는 값만 골라서 평균을 구해 줘.","target":["시간",true,"mean","gt",10]}
+{"id":"train115","split":"train","seed":911115,"voice":"F3","text":"시간을 입력하면 십 초과만 팀별 평균을 계산해 줘.","target":["시간",true,"mean","gt",10]}
+{"id":"train116","split":"train","seed":911116,"voice":"F2","text":"무게를 기록하고 십 초과인 기록의 합계를 보여 줘.","target":["무게",false,"sum","gt",10]}
+{"id":"train117","split":"train","seed":911117,"voice":"F3","text":"무게를 적을 때마다 십 초과만 더해 줘.","target":["무게",false,"sum","gt",10]}
+{"id":"train118","split":"train","seed":911118,"voice":"M2","text":"무게 기록장을 만들어 줘. 십을 넘는 값만 골라서 합계를 구해 줘.","target":["무게",false,"sum","gt",10]}
+{"id":"train119","split":"train","seed":911119,"voice":"M3","text":"무게를 입력하면 십 초과만 합계를 계산해 줘.","target":["무게",false,"sum","gt",10]}
+{"id":"train120","split":"train","seed":911120,"voice":"F1","text":"무게를 기록하고 이십 이상인 기록의 최댓값을 보여 줘.","target":["무게",false,"high","ge",20]}
+{"id":"train121","split":"train","seed":911121,"voice":"F2","text":"무게를 적을 때마다 이십 이상만 가장 큰 값을 찾아 줘.","target":["무게",false,"high","ge",20]}
+{"id":"train122","split":"train","seed":911122,"voice":"M3","text":"무게 기록장을 만들어 줘. 이십 이상인 값만 골라서 최댓값을 구해 줘.","target":["무게",false,"high","ge",20]}
+{"id":"train123","split":"train","seed":911123,"voice":"M2","text":"무게를 입력하면 이십 이상만 최댓값을 계산해 줘.","target":["무게",false,"high","ge",20]}
+{"id":"train124","split":"train","seed":911124,"voice":"F2","text":"팀별로 점수를 기록하고 기록의 평균을 보여 줘.","target":["점수",true,"mean","none",0]}
+{"id":"train125","split":"train","seed":911125,"voice":"M3","text":"점수를 적을 때마다 팀별로 평균을 내 줘.","target":["점수",true,"mean","none",0]}
+{"id":"train126","split":"train","seed":911126,"voice":"M2","text":"팀별로 점수 기록장을 만들어 줘. 평균을 구해 줘.","target":["점수",true,"mean","none",0]}
+{"id":"train127","split":"train","seed":911127,"voice":"F3","text":"점수를 입력하면 팀별 평균을 계산해 줘.","target":["점수",true,"mean","none",0]}
+{"id":"train128","split":"train","seed":911128,"voice":"M1","text":"시간을 기록하고 이십 초과인 기록의 합계를 보여 줘.","target":["시간",false,"sum","gt",20]}
+{"id":"train129","split":"train","seed":911129,"voice":"F2","text":"시간을 적을 때마다 이십 초과만 더해 줘.","target":["시간",false,"sum","gt",20]}
+{"id":"train130","split":"train","seed":911130,"voice":"M3","text":"시간 기록장을 만들어 줘. 이십을 넘는 값만 골라서 합계를 구해 줘.","target":["시간",false,"sum","gt",20]}
+{"id":"train131","split":"train","seed":911131,"voice":"M2","text":"시간을 입력하면 이십 초과만 합계를 계산해 줘.","target":["시간",false,"sum","gt",20]}
+{"id":"train132","split":"train","seed":911132,"voice":"M1","text":"점수를 기록하고 이십 초과인 기록의 합계를 보여 줘.","target":["점수",false,"sum","gt",20]}
+{"id":"train133","split":"train","seed":911133,"voice":"M3","text":"점수를 적을 때마다 이십 초과만 더해 줘.","target":["점수",false,"sum","gt",20]}
+{"id":"train134","split":"train","seed":911134,"voice":"M2","text":"점수 기록장을 만들어 줘. 이십을 넘는 값만 골라서 합계를 구해 줘.","target":["점수",false,"sum","gt",20]}
+{"id":"train135","split":"train","seed":911135,"voice":"F2","text":"점수를 입력하면 이십 초과만 합계를 계산해 줘.","target":["점수",false,"sum","gt",20]}
+{"id":"train136","split":"train","seed":911136,"voice":"M1","text":"팀별로 점수를 기록하고 이십 이상인 기록의 평균을 보여 줘.","target":["점수",true,"mean","ge",20]}
+{"id":"train137","split":"train","seed":911137,"voice":"F1","text":"점수를 적을 때마다 이십 이상만 팀별로 평균을 내 줘.","target":["점수",true,"mean","ge",20]}
+{"id":"train138","split":"train","seed":911138,"voice":"M3","text":"팀별로 점수 기록장을 만들어 줘. 이십 이상인 값만 골라서 평균을 구해 줘.","target":["점수",true,"mean","ge",20]}
+{"id":"train139","split":"train","seed":911139,"voice":"F2","text":"점수를 입력하면 이십 이상만 팀별 평균을 계산해 줘.","target":["점수",true,"mean","ge",20]}
+{"id":"train140","split":"train","seed":911140,"voice":"F2","text":"금액을 기록하고 이십 이상인 기록의 최댓값을 보여 줘.","target":["금액",false,"high","ge",20]}
+{"id":"train141","split":"train","seed":911141,"voice":"M1","text":"금액을 적을 때마다 이십 이상만 가장 큰 값을 찾아 줘.","target":["금액",false,"high","ge",20]}
+{"id":"train142","split":"train","seed":911142,"voice":"M3","text":"금액 기록장을 만들어 줘. 이십 이상인 값만 골라서 최댓값을 구해 줘.","target":["금액",false,"high","ge",20]}
+{"id":"train143","split":"train","seed":911143,"voice":"F1","text":"금액을 입력하면 이십 이상만 최댓값을 계산해 줘.","target":["금액",false,"high","ge",20]}
+{"id":"train144","split":"train","seed":911144,"voice":"M1","text":"팀별로 점수를 기록하고 기록의 최댓값을 보여 줘.","target":["점수",true,"high","none",0]}
+{"id":"train145","split":"train","seed":911145,"voice":"M2","text":"점수를 적을 때마다 팀별로 가장 큰 값을 찾아 줘.","target":["점수",true,"high","none",0]}
+{"id":"train146","split":"train","seed":911146,"voice":"F1","text":"팀별로 점수 기록장을 만들어 줘. 최댓값을 구해 줘.","target":["점수",true,"high","none",0]}
+{"id":"train147","split":"train","seed":911147,"voice":"F2","text":"점수를 입력하면 팀별 최댓값을 계산해 줘.","target":["점수",true,"high","none",0]}
+{"id":"train148","split":"train","seed":911148,"voice":"F2","text":"팀별로 점수를 기록하고 이십 초과인 기록의 합계를 보여 줘.","target":["점수",true,"sum","gt",20]}
+{"id":"train149","split":"train","seed":911149,"voice":"F3","text":"점수를 적을 때마다 이십 초과만 팀별로 더해 줘.","target":["점수",true,"sum","gt",20]}
+{"id":"train150","split":"train","seed":911150,"voice":"M1","text":"팀별로 점수 기록장을 만들어 줘. 이십을 넘는 값만 골라서 합계를 구해 줘.","target":["점수",true,"sum","gt",20]}
+{"id":"train151","split":"train","seed":911151,"voice":"F1","text":"점수를 입력하면 이십 초과만 팀별 합계를 계산해 줘.","target":["점수",true,"sum","gt",20]}
+{"id":"train152","split":"train","seed":911152,"voice":"F1","text":"무게를 기록하고 십 이상인 기록의 합계를 보여 줘.","target":["무게",false,"sum","ge",10]}
+{"id":"train153","split":"train","seed":911153,"voice":"F2","text":"무게를 적을 때마다 십 이상만 더해 줘.","target":["무게",false,"sum","ge",10]}
+{"id":"train154","split":"train","seed":911154,"voice":"M3","text":"무게 기록장을 만들어 줘. 십 이상인 값만 골라서 합계를 구해 줘.","target":["무게",false,"sum","ge",10]}
+{"id":"train155","split":"train","seed":911155,"voice":"M1","text":"무게를 입력하면 십 이상만 합계를 계산해 줘.","target":["무게",false,"sum","ge",10]}
+{"id":"train156","split":"train","seed":911156,"voice":"M3","text":"팀별로 무게를 기록하고 이십 이상인 기록의 평균을 보여 줘.","target":["무게",true,"mean","ge",20]}
+{"id":"train157","split":"train","seed":911157,"voice":"F2","text":"무게를 적을 때마다 이십 이상만 팀별로 평균을 내 줘.","target":["무게",true,"mean","ge",20]}
+{"id":"train158","split":"train","seed":911158,"voice":"F1","text":"팀별로 무게 기록장을 만들어 줘. 이십 이상인 값만 골라서 평균을 구해 줘.","target":["무게",true,"mean","ge",20]}
+{"id":"train159","split":"train","seed":911159,"voice":"M2","text":"무게를 입력하면 이십 이상만 팀별 평균을 계산해 줘.","target":["무게",true,"mean","ge",20]}
+{"id":"train160","split":"train","seed":911160,"voice":"F1","text":"시간을 기록하고 십 초과인 기록의 합계를 보여 줘.","target":["시간",false,"sum","gt",10]}
+{"id":"train161","split":"train","seed":911161,"voice":"F3","text":"시간을 적을 때마다 십 초과만 더해 줘.","target":["시간",false,"sum","gt",10]}
+{"id":"train162","split":"train","seed":911162,"voice":"F2","text":"시간 기록장을 만들어 줘. 십을 넘는 값만 골라서 합계를 구해 줘.","target":["시간",false,"sum","gt",10]}
+{"id":"train163","split":"train","seed":911163,"voice":"M1","text":"시간을 입력하면 십 초과만 합계를 계산해 줘.","target":["시간",false,"sum","gt",10]}
+{"id":"train164","split":"train","seed":911164,"voice":"M3","text":"금액을 기록하고 이십 이상인 기록의 평균을 보여 줘.","target":["금액",false,"mean","ge",20]}
+{"id":"train165","split":"train","seed":911165,"voice":"F1","text":"금액을 적을 때마다 이십 이상만 평균을 내 줘.","target":["금액",false,"mean","ge",20]}
+{"id":"train166","split":"train","seed":911166,"voice":"M2","text":"금액 기록장을 만들어 줘. 이십 이상인 값만 골라서 평균을 구해 줘.","target":["금액",false,"mean","ge",20]}
+{"id":"train167","split":"train","seed":911167,"voice":"M1","text":"금액을 입력하면 이십 이상만 평균을 계산해 줘.","target":["금액",false,"mean","ge",20]}
+{"id":"train168","split":"train","seed":911168,"voice":"F2","text":"팀별로 무게를 기록하고 십 초과인 기록의 평균을 보여 줘.","target":["무게",true,"mean","gt",10]}
+{"id":"train169","split":"train","seed":911169,"voice":"M3","text":"무게를 적을 때마다 십 초과만 팀별로 평균을 내 줘.","target":["무게",true,"mean","gt",10]}
+{"id":"train170","split":"train","seed":911170,"voice":"F3","text":"팀별로 무게 기록장을 만들어 줘. 십을 넘는 값만 골라서 평균을 구해 줘.","target":["무게",true,"mean","gt",10]}
+{"id":"train171","split":"train","seed":911171,"voice":"M2","text":"무게를 입력하면 십 초과만 팀별 평균을 계산해 줘.","target":["무게",true,"mean","gt",10]}
+{"id":"train172","split":"train","seed":911172,"voice":"M2","text":"금액을 기록하고 이십 초과인 기록의 합계를 보여 줘.","target":["금액",false,"sum","gt",20]}
+{"id":"train173","split":"train","seed":911173,"voice":"F1","text":"금액을 적을 때마다 이십 초과만 더해 줘.","target":["금액",false,"sum","gt",20]}
+{"id":"train174","split":"train","seed":911174,"voice":"F3","text":"금액 기록장을 만들어 줘. 이십을 넘는 값만 골라서 합계를 구해 줘.","target":["금액",false,"sum","gt",20]}
+{"id":"train175","split":"train","seed":911175,"voice":"M1","text":"금액을 입력하면 이십 초과만 합계를 계산해 줘.","target":["금액",false,"sum","gt",20]}
+{"id":"train176","split":"train","seed":911176,"voice":"F3","text":"팀별로 시간을 기록하고 이십 이상인 기록의 평균을 보여 줘.","target":["시간",true,"mean","ge",20]}
+{"id":"train177","split":"train","seed":911177,"voice":"F2","text":"시간을 적을 때마다 이십 이상만 팀별로 평균을 내 줘.","target":["시간",true,"mean","ge",20]}
+{"id":"train178","split":"train","seed":911178,"voice":"M2","text":"팀별로 시간 기록장을 만들어 줘. 이십 이상인 값만 골라서 평균을 구해 줘.","target":["시간",true,"mean","ge",20]}
+{"id":"train179","split":"train","seed":911179,"voice":"M3","text":"시간을 입력하면 이십 이상만 팀별 평균을 계산해 줘.","target":["시간",true,"mean","ge",20]}
+{"id":"train180","split":"train","seed":911180,"voice":"F3","text":"팀별로 점수를 기록하고 이십 이상인 기록의 합계를 보여 줘.","target":["점수",true,"sum","ge",20]}
+{"id":"train181","split":"train","seed":911181,"voice":"F2","text":"점수를 적을 때마다 이십 이상만 팀별로 더해 줘.","target":["점수",true,"sum","ge",20]}
+{"id":"train182","split":"train","seed":911182,"voice":"M3","text":"팀별로 점수 기록장을 만들어 줘. 이십 이상인 값만 골라서 합계를 구해 줘.","target":["점수",true,"sum","ge",20]}
+{"id":"train183","split":"train","seed":911183,"voice":"F1","text":"점수를 입력하면 이십 이상만 팀별 합계를 계산해 줘.","target":["점수",true,"sum","ge",20]}
+{"id":"train184","split":"train","seed":911184,"voice":"F3","text":"점수를 기록하고 이십 이상인 기록의 합계를 보여 줘.","target":["점수",false,"sum","ge",20]}
+{"id":"train185","split":"train","seed":911185,"voice":"F2","text":"점수를 적을 때마다 이십 이상만 더해 줘.","target":["점수",false,"sum","ge",20]}
+{"id":"train186","split":"train","seed":911186,"voice":"M3","text":"점수 기록장을 만들어 줘. 이십 이상인 값만 골라서 합계를 구해 줘.","target":["점수",false,"sum","ge",20]}
+{"id":"train187","split":"train","seed":911187,"voice":"M1","text":"점수를 입력하면 이십 이상만 합계를 계산해 줘.","target":["점수",false,"sum","ge",20]}
+{"id":"train188","split":"train","seed":911188,"voice":"M3","text":"점수를 기록하고 십 이상인 기록의 평균을 보여 줘.","target":["점수",false,"mean","ge",10]}
+{"id":"train189","split":"train","seed":911189,"voice":"F2","text":"점수를 적을 때마다 십 이상만 평균을 내 줘.","target":["점수",false,"mean","ge",10]}
+{"id":"train190","split":"train","seed":911190,"voice":"F3","text":"점수 기록장을 만들어 줘. 십 이상인 값만 골라서 평균을 구해 줘.","target":["점수",false,"mean","ge",10]}
+{"id":"train191","split":"train","seed":911191,"voice":"M1","text":"점수를 입력하면 십 이상만 평균을 계산해 줘.","target":["점수",false,"mean","ge",10]}
+{"id":"train192","split":"train","seed":911192,"voice":"M3","text":"시간을 기록하고 기록의 평균을 보여 줘.","target":["시간",false,"mean","none",0]}
+{"id":"train193","split":"train","seed":911193,"voice":"F1","text":"시간을 적을 때마다 평균을 내 줘.","target":["시간",false,"mean","none",0]}
+{"id":"train194","split":"train","seed":911194,"voice":"M1","text":"시간 기록장을 만들어 줘. 평균을 구해 줘.","target":["시간",false,"mean","none",0]}
+{"id":"train195","split":"train","seed":911195,"voice":"F2","text":"시간을 입력하면 평균을 계산해 줘.","target":["시간",false,"mean","none",0]}
+{"id":"train196","split":"train","seed":911196,"voice":"M1","text":"점수를 기록하고 이십 이상인 기록의 최댓값을 보여 줘.","target":["점수",false,"high","ge",20]}
+{"id":"train197","split":"train","seed":911197,"voice":"M3","text":"점수를 적을 때마다 이십 이상만 가장 큰 값을 찾아 줘.","target":["점수",false,"high","ge",20]}
+{"id":"train198","split":"train","seed":911198,"voice":"F1","text":"점수 기록장을 만들어 줘. 이십 이상인 값만 골라서 최댓값을 구해 줘.","target":["점수",false,"high","ge",20]}
+{"id":"train199","split":"train","seed":911199,"voice":"F3","text":"점수를 입력하면 이십 이상만 최댓값을 계산해 줘.","target":["점수",false,"high","ge",20]}
+{"id":"train200","split":"train","seed":911200,"voice":"M3","text":"시간을 기록하고 기록의 합계를 보여 줘.","target":["시간",false,"sum","none",0]}
+{"id":"train201","split":"train","seed":911201,"voice":"F1","text":"시간을 적을 때마다 더해 줘.","target":["시간",false,"sum","none",0]}
+{"id":"train202","split":"train","seed":911202,"voice":"F2","text":"시간 기록장을 만들어 줘. 합계를 구해 줘.","target":["시간",false,"sum","none",0]}
+{"id":"train203","split":"train","seed":911203,"voice":"M2","text":"시간을 입력하면 합계를 계산해 줘.","target":["시간",false,"sum","none",0]}
+{"id":"train204","split":"train","seed":911204,"voice":"M3","text":"시간을 기록하고 이십 이상인 기록의 최댓값을 보여 줘.","target":["시간",false,"high","ge",20]}
+{"id":"train205","split":"train","seed":911205,"voice":"F3","text":"시간을 적을 때마다 이십 이상만 가장 큰 값을 찾아 줘.","target":["시간",false,"high","ge",20]}
+{"id":"train206","split":"train","seed":911206,"voice":"F1","text":"시간 기록장을 만들어 줘. 이십 이상인 값만 골라서 최댓값을 구해 줘.","target":["시간",false,"high","ge",20]}
+{"id":"train207","split":"train","seed":911207,"voice":"M1","text":"시간을 입력하면 이십 이상만 최댓값을 계산해 줘.","target":["시간",false,"high","ge",20]}
+{"id":"train208","split":"train","seed":911208,"voice":"M2","text":"팀별로 금액을 기록하고 십 초과인 기록의 합계를 보여 줘.","target":["금액",true,"sum","gt",10]}
+{"id":"train209","split":"train","seed":911209,"voice":"M3","text":"금액을 적을 때마다 십 초과만 팀별로 더해 줘.","target":["금액",true,"sum","gt",10]}
+{"id":"train210","split":"train","seed":911210,"voice":"F2","text":"팀별로 금액 기록장을 만들어 줘. 십을 넘는 값만 골라서 합계를 구해 줘.","target":["금액",true,"sum","gt",10]}
+{"id":"train211","split":"train","seed":911211,"voice":"M1","text":"금액을 입력하면 십 초과만 팀별 합계를 계산해 줘.","target":["금액",true,"sum","gt",10]}
+{"id":"train212","split":"train","seed":911212,"voice":"F2","text":"무게를 기록하고 기록의 합계를 보여 줘.","target":["무게",false,"sum","none",0]}
+{"id":"train213","split":"train","seed":911213,"voice":"F3","text":"무게를 적을 때마다 더해 줘.","target":["무게",false,"sum","none",0]}
+{"id":"train214","split":"train","seed":911214,"voice":"F1","text":"무게 기록장을 만들어 줘. 합계를 구해 줘.","target":["무게",false,"sum","none",0]}
+{"id":"train215","split":"train","seed":911215,"voice":"M3","text":"무게를 입력하면 합계를 계산해 줘.","target":["무게",false,"sum","none",0]}
+{"id":"train216","split":"train","seed":911216,"voice":"M3","text":"무게를 기록하고 기록의 평균을 보여 줘.","target":["무게",false,"mean","none",0]}
+{"id":"train217","split":"train","seed":911217,"voice":"F1","text":"무게를 적을 때마다 평균을 내 줘.","target":["무게",false,"mean","none",0]}
+{"id":"train218","split":"train","seed":911218,"voice":"M2","text":"무게 기록장을 만들어 줘. 평균을 구해 줘.","target":["무게",false,"mean","none",0]}
+{"id":"train219","split":"train","seed":911219,"voice":"M1","text":"무게를 입력하면 평균을 계산해 줘.","target":["무게",false,"mean","none",0]}
+{"id":"train220","split":"train","seed":911220,"voice":"M3","text":"팀별로 점수를 기록하고 십 초과인 기록의 합계를 보여 줘.","target":["점수",true,"sum","gt",10]}
+{"id":"train221","split":"train","seed":911221,"voice":"M1","text":"점수를 적을 때마다 십 초과만 팀별로 더해 줘.","target":["점수",true,"sum","gt",10]}
+{"id":"train222","split":"train","seed":911222,"voice":"F3","text":"팀별로 점수 기록장을 만들어 줘. 십을 넘는 값만 골라서 합계를 구해 줘.","target":["점수",true,"sum","gt",10]}
+{"id":"train223","split":"train","seed":911223,"voice":"F1","text":"점수를 입력하면 십 초과만 팀별 합계를 계산해 줘.","target":["점수",true,"sum","gt",10]}
+{"id":"train224","split":"train","seed":911224,"voice":"M2","text":"팀별로 무게를 기록하고 이십 이상인 기록의 합계를 보여 줘.","target":["무게",true,"sum","ge",20]}
+{"id":"train225","split":"train","seed":911225,"voice":"F3","text":"무게를 적을 때마다 이십 이상만 팀별로 더해 줘.","target":["무게",true,"sum","ge",20]}
+{"id":"train226","split":"train","seed":911226,"voice":"M3","text":"팀별로 무게 기록장을 만들어 줘. 이십 이상인 값만 골라서 합계를 구해 줘.","target":["무게",true,"sum","ge",20]}
+{"id":"train227","split":"train","seed":911227,"voice":"F2","text":"무게를 입력하면 이십 이상만 팀별 합계를 계산해 줘.","target":["무게",true,"sum","ge",20]}
+{"id":"train228","split":"train","seed":911228,"voice":"F1","text":"점수를 기록하고 기록의 평균을 보여 줘.","target":["점수",false,"mean","none",0]}
+{"id":"train229","split":"train","seed":911229,"voice":"M3","text":"점수를 적을 때마다 평균을 내 줘.","target":["점수",false,"mean","none",0]}
+{"id":"train230","split":"train","seed":911230,"voice":"M1","text":"점수 기록장을 만들어 줘. 평균을 구해 줘.","target":["점수",false,"mean","none",0]}
+{"id":"train231","split":"train","seed":911231,"voice":"F2","text":"점수를 입력하면 평균을 계산해 줘.","target":["점수",false,"mean","none",0]}
+{"id":"train232","split":"train","seed":911232,"voice":"M1","text":"팀별로 시간을 기록하고 기록의 최댓값을 보여 줘.","target":["시간",true,"high","none",0]}
+{"id":"train233","split":"train","seed":911233,"voice":"F2","text":"시간을 적을 때마다 팀별로 가장 큰 값을 찾아 줘.","target":["시간",true,"high","none",0]}
+{"id":"train234","split":"train","seed":911234,"voice":"M3","text":"팀별로 시간 기록장을 만들어 줘. 최댓값을 구해 줘.","target":["시간",true,"high","none",0]}
+{"id":"train235","split":"train","seed":911235,"voice":"M2","text":"시간을 입력하면 팀별 최댓값을 계산해 줘.","target":["시간",true,"high","none",0]}
+{"id":"train236","split":"train","seed":911236,"voice":"F2","text":"금액을 기록하고 기록의 평균을 보여 줘.","target":["금액",false,"mean","none",0]}
+{"id":"train237","split":"train","seed":911237,"voice":"M2","text":"금액을 적을 때마다 평균을 내 줘.","target":["금액",false,"mean","none",0]}
+{"id":"train238","split":"train","seed":911238,"voice":"M3","text":"금액 기록장을 만들어 줘. 평균을 구해 줘.","target":["금액",false,"mean","none",0]}
+{"id":"train239","split":"train","seed":911239,"voice":"F3","text":"금액을 입력하면 평균을 계산해 줘.","target":["금액",false,"mean","none",0]}
+{"id":"train240","split":"train","seed":911240,"voice":"F1","text":"팀별로 무게를 기록하고 십 이상인 기록의 합계를 보여 줘.","target":["무게",true,"sum","ge",10]}
+{"id":"train241","split":"train","seed":911241,"voice":"M1","text":"무게를 적을 때마다 십 이상만 팀별로 더해 줘.","target":["무게",true,"sum","ge",10]}
+{"id":"train242","split":"train","seed":911242,"voice":"M2","text":"팀별로 무게 기록장을 만들어 줘. 십 이상인 값만 골라서 합계를 구해 줘.","target":["무게",true,"sum","ge",10]}
+{"id":"train243","split":"train","seed":911243,"voice":"M3","text":"무게를 입력하면 십 이상만 팀별 합계를 계산해 줘.","target":["무게",true,"sum","ge",10]}
+{"id":"train244","split":"train","seed":911244,"voice":"M1","text":"팀별로 무게를 기록하고 십 초과인 기록의 합계를 보여 줘.","target":["무게",true,"sum","gt",10]}
+{"id":"train245","split":"train","seed":911245,"voice":"M2","text":"무게를 적을 때마다 십 초과만 팀별로 더해 줘.","target":["무게",true,"sum","gt",10]}
+{"id":"train246","split":"train","seed":911246,"voice":"F2","text":"팀별로 무게 기록장을 만들어 줘. 십을 넘는 값만 골라서 합계를 구해 줘.","target":["무게",true,"sum","gt",10]}
+{"id":"train247","split":"train","seed":911247,"voice":"M3","text":"무게를 입력하면 십 초과만 팀별 합계를 계산해 줘.","target":["무게",true,"sum","gt",10]}
+{"id":"train248","split":"train","seed":911248,"voice":"F3","text":"팀별로 시간을 기록하고 기록의 합계를 보여 줘.","target":["시간",true,"sum","none",0]}
+{"id":"train249","split":"train","seed":911249,"voice":"M3","text":"시간을 적을 때마다 팀별로 더해 줘.","target":["시간",true,"sum","none",0]}
+{"id":"train250","split":"train","seed":911250,"voice":"F2","text":"팀별로 시간 기록장을 만들어 줘. 합계를 구해 줘.","target":["시간",true,"sum","none",0]}
+{"id":"train251","split":"train","seed":911251,"voice":"M2","text":"시간을 입력하면 팀별 합계를 계산해 줘.","target":["시간",true,"sum","none",0]}
+{"id":"train252","split":"train","seed":911252,"voice":"M3","text":"팀별로 무게를 기록하고 이십 초과인 기록의 평균을 보여 줘.","target":["무게",true,"mean","gt",20]}
+{"id":"train253","split":"train","seed":911253,"voice":"F3","text":"무게를 적을 때마다 이십 초과만 팀별로 평균을 내 줘.","target":["무게",true,"mean","gt",20]}
+{"id":"train254","split":"train","seed":911254,"voice":"M2","text":"팀별로 무게 기록장을 만들어 줘. 이십을 넘는 값만 골라서 평균을 구해 줘.","target":["무게",true,"mean","gt",20]}
+{"id":"train255","split":"train","seed":911255,"voice":"M1","text":"무게를 입력하면 이십 초과만 팀별 평균을 계산해 줘.","target":["무게",true,"mean","gt",20]}
+{"id":"train256","split":"train","seed":911256,"voice":"F3","text":"팀별로 무게를 기록하고 십 이상인 기록의 평균을 보여 줘.","target":["무게",true,"mean","ge",10]}
+{"id":"train257","split":"train","seed":911257,"voice":"F2","text":"무게를 적을 때마다 십 이상만 팀별로 평균을 내 줘.","target":["무게",true,"mean","ge",10]}
+{"id":"train258","split":"train","seed":911258,"voice":"M2","text":"팀별로 무게 기록장을 만들어 줘. 십 이상인 값만 골라서 평균을 구해 줘.","target":["무게",true,"mean","ge",10]}
+{"id":"train259","split":"train","seed":911259,"voice":"M1","text":"무게를 입력하면 십 이상만 팀별 평균을 계산해 줘.","target":["무게",true,"mean","ge",10]}
+{"id":"train260","split":"train","seed":911260,"voice":"M3","text":"팀별로 금액을 기록하고 이십 초과인 기록의 평균을 보여 줘.","target":["금액",true,"mean","gt",20]}
+{"id":"train261","split":"train","seed":911261,"voice":"F2","text":"금액을 적을 때마다 이십 초과만 팀별로 평균을 내 줘.","target":["금액",true,"mean","gt",20]}
+{"id":"train262","split":"train","seed":911262,"voice":"M1","text":"팀별로 금액 기록장을 만들어 줘. 이십을 넘는 값만 골라서 평균을 구해 줘.","target":["금액",true,"mean","gt",20]}
+{"id":"train263","split":"train","seed":911263,"voice":"F3","text":"금액을 입력하면 이십 초과만 팀별 평균을 계산해 줘.","target":["금액",true,"mean","gt",20]}
+{"id":"train264","split":"train","seed":911264,"voice":"M2","text":"팀별로 시간을 기록하고 이십 이상인 기록의 합계를 보여 줘.","target":["시간",true,"sum","ge",20]}
+{"id":"train265","split":"train","seed":911265,"voice":"F1","text":"시간을 적을 때마다 이십 이상만 팀별로 더해 줘.","target":["시간",true,"sum","ge",20]}
+{"id":"train266","split":"train","seed":911266,"voice":"F2","text":"팀별로 시간 기록장을 만들어 줘. 이십 이상인 값만 골라서 합계를 구해 줘.","target":["시간",true,"sum","ge",20]}
+{"id":"train267","split":"train","seed":911267,"voice":"M1","text":"시간을 입력하면 이십 이상만 팀별 합계를 계산해 줘.","target":["시간",true,"sum","ge",20]}
+{"id":"train268","split":"train","seed":911268,"voice":"M2","text":"무게를 기록하고 십 이상인 기록의 평균을 보여 줘.","target":["무게",false,"mean","ge",10]}
+{"id":"train269","split":"train","seed":911269,"voice":"F1","text":"무게를 적을 때마다 십 이상만 평균을 내 줘.","target":["무게",false,"mean","ge",10]}
+{"id":"train270","split":"train","seed":911270,"voice":"M3","text":"무게 기록장을 만들어 줘. 십 이상인 값만 골라서 평균을 구해 줘.","target":["무게",false,"mean","ge",10]}
+{"id":"train271","split":"train","seed":911271,"voice":"F2","text":"무게를 입력하면 십 이상만 평균을 계산해 줘.","target":["무게",false,"mean","ge",10]}
+{"id":"train272","split":"train","seed":911272,"voice":"M2","text":"점수를 기록하고 이십 초과인 기록의 최댓값을 보여 줘.","target":["점수",false,"high","gt",20]}
+{"id":"train273","split":"train","seed":911273,"voice":"M1","text":"점수를 적을 때마다 이십 초과만 가장 큰 값을 찾아 줘.","target":["점수",false,"high","gt",20]}
+{"id":"train274","split":"train","seed":911274,"voice":"F3","text":"점수 기록장을 만들어 줘. 이십을 넘는 값만 골라서 최댓값을 구해 줘.","target":["점수",false,"high","gt",20]}
+{"id":"train275","split":"train","seed":911275,"voice":"F2","text":"점수를 입력하면 이십 초과만 최댓값을 계산해 줘.","target":["점수",false,"high","gt",20]}
+{"id":"train276","split":"train","seed":911276,"voice":"F1","text":"팀별로 금액을 기록하고 기록의 최댓값을 보여 줘.","target":["금액",true,"high","none",0]}
+{"id":"train277","split":"train","seed":911277,"voice":"M3","text":"금액을 적을 때마다 팀별로 가장 큰 값을 찾아 줘.","target":["금액",true,"high","none",0]}
+{"id":"train278","split":"train","seed":911278,"voice":"M2","text":"팀별로 금액 기록장을 만들어 줘. 최댓값을 구해 줘.","target":["금액",true,"high","none",0]}
+{"id":"train279","split":"train","seed":911279,"voice":"M1","text":"금액을 입력하면 팀별 최댓값을 계산해 줘.","target":["금액",true,"high","none",0]}
+{"id":"train280","split":"train","seed":911280,"voice":"F2","text":"무게를 기록하고 기록의 최댓값을 보여 줘.","target":["무게",false,"high","none",0]}
+{"id":"train281","split":"train","seed":911281,"voice":"M2","text":"무게를 적을 때마다 가장 큰 값을 찾아 줘.","target":["무게",false,"high","none",0]}
+{"id":"train282","split":"train","seed":911282,"voice":"M3","text":"무게 기록장을 만들어 줘. 최댓값을 구해 줘.","target":["무게",false,"high","none",0]}
+{"id":"train283","split":"train","seed":911283,"voice":"M1","text":"무게를 입력하면 최댓값을 계산해 줘.","target":["무게",false,"high","none",0]}
+{"id":"train284","split":"train","seed":911284,"voice":"F2","text":"팀별로 금액을 기록하고 이십 이상인 기록의 평균을 보여 줘.","target":["금액",true,"mean","ge",20]}
+{"id":"train285","split":"train","seed":911285,"voice":"M3","text":"금액을 적을 때마다 이십 이상만 팀별로 평균을 내 줘.","target":["금액",true,"mean","ge",20]}
+{"id":"train286","split":"train","seed":911286,"voice":"F3","text":"팀별로 금액 기록장을 만들어 줘. 이십 이상인 값만 골라서 평균을 구해 줘.","target":["금액",true,"mean","ge",20]}
+{"id":"train287","split":"train","seed":911287,"voice":"F1","text":"금액을 입력하면 이십 이상만 팀별 평균을 계산해 줘.","target":["금액",true,"mean","ge",20]}
+{"id":"train288","split":"train","seed":911288,"voice":"M3","text":"팀별로 금액을 기록하고 십 이상인 기록의 합계를 보여 줘.","target":["금액",true,"sum","ge",10]}
+{"id":"train289","split":"train","seed":911289,"voice":"F1","text":"금액을 적을 때마다 십 이상만 팀별로 더해 줘.","target":["금액",true,"sum","ge",10]}
+{"id":"train290","split":"train","seed":911290,"voice":"F2","text":"팀별로 금액 기록장을 만들어 줘. 십 이상인 값만 골라서 합계를 구해 줘.","target":["금액",true,"sum","ge",10]}
+{"id":"train291","split":"train","seed":911291,"voice":"M2","text":"금액을 입력하면 십 이상만 팀별 합계를 계산해 줘.","target":["금액",true,"sum","ge",10]}
+{"id":"train292","split":"train","seed":911292,"voice":"M2","text":"시간을 기록하고 십 이상인 기록의 평균을 보여 줘.","target":["시간",false,"mean","ge",10]}
+{"id":"train293","split":"train","seed":911293,"voice":"M1","text":"시간을 적을 때마다 십 이상만 평균을 내 줘.","target":["시간",false,"mean","ge",10]}
+{"id":"train294","split":"train","seed":911294,"voice":"F3","text":"시간 기록장을 만들어 줘. 십 이상인 값만 골라서 평균을 구해 줘.","target":["시간",false,"mean","ge",10]}
+{"id":"train295","split":"train","seed":911295,"voice":"F1","text":"시간을 입력하면 십 이상만 평균을 계산해 줘.","target":["시간",false,"mean","ge",10]}
+{"id":"train296","split":"train","seed":911296,"voice":"F1","text":"무게를 기록하고 이십 초과인 기록의 최댓값을 보여 줘.","target":["무게",false,"high","gt",20]}
+{"id":"train297","split":"train","seed":911297,"voice":"F2","text":"무게를 적을 때마다 이십 초과만 가장 큰 값을 찾아 줘.","target":["무게",false,"high","gt",20]}
+{"id":"train298","split":"train","seed":911298,"voice":"M2","text":"무게 기록장을 만들어 줘. 이십을 넘는 값만 골라서 최댓값을 구해 줘.","target":["무게",false,"high","gt",20]}
+{"id":"train299","split":"train","seed":911299,"voice":"M1","text":"무게를 입력하면 이십 초과만 최댓값을 계산해 줘.","target":["무게",false,"high","gt",20]}
+{"id":"train300","split":"train","seed":911300,"voice":"F3","text":"팀별로 금액을 기록하고 기록의 평균을 보여 줘.","target":["금액",true,"mean","none",0]}
+{"id":"train301","split":"train","seed":911301,"voice":"M3","text":"금액을 적을 때마다 팀별로 평균을 내 줘.","target":["금액",true,"mean","none",0]}
+{"id":"train302","split":"train","seed":911302,"voice":"M2","text":"팀별로 금액 기록장을 만들어 줘. 평균을 구해 줘.","target":["금액",true,"mean","none",0]}
+{"id":"train303","split":"train","seed":911303,"voice":"F1","text":"금액을 입력하면 팀별 평균을 계산해 줘.","target":["금액",true,"mean","none",0]}
+{"id":"train304","split":"train","seed":911304,"voice":"M2","text":"시간을 기록하고 이십 이상인 기록의 합계를 보여 줘.","target":["시간",false,"sum","ge",20]}
+{"id":"train305","split":"train","seed":911305,"voice":"M3","text":"시간을 적을 때마다 이십 이상만 더해 줘.","target":["시간",false,"sum","ge",20]}
+{"id":"train306","split":"train","seed":911306,"voice":"F2","text":"시간 기록장을 만들어 줘. 이십 이상인 값만 골라서 합계를 구해 줘.","target":["시간",false,"sum","ge",20]}
+{"id":"train307","split":"train","seed":911307,"voice":"F1","text":"시간을 입력하면 이십 이상만 합계를 계산해 줘.","target":["시간",false,"sum","ge",20]}
+{"id":"train308","split":"train","seed":911308,"voice":"F1","text":"점수를 기록하고 십 초과인 기록의 합계를 보여 줘.","target":["점수",false,"sum","gt",10]}
+{"id":"train309","split":"train","seed":911309,"voice":"F2","text":"점수를 적을 때마다 십 초과만 더해 줘.","target":["점수",false,"sum","gt",10]}
+{"id":"train310","split":"train","seed":911310,"voice":"F3","text":"점수 기록장을 만들어 줘. 십을 넘는 값만 골라서 합계를 구해 줘.","target":["점수",false,"sum","gt",10]}
+{"id":"train311","split":"train","seed":911311,"voice":"M1","text":"점수를 입력하면 십 초과만 합계를 계산해 줘.","target":["점수",false,"sum","gt",10]}
+{"id":"train312","split":"train","seed":911312,"voice":"F3","text":"팀별로 점수를 기록하고 이십 초과인 기록의 평균을 보여 줘.","target":["점수",true,"mean","gt",20]}
+{"id":"train313","split":"train","seed":911313,"voice":"F2","text":"점수를 적을 때마다 이십 초과만 팀별로 평균을 내 줘.","target":["점수",true,"mean","gt",20]}
+{"id":"train314","split":"train","seed":911314,"voice":"M2","text":"팀별로 점수 기록장을 만들어 줘. 이십을 넘는 값만 골라서 평균을 구해 줘.","target":["점수",true,"mean","gt",20]}
+{"id":"train315","split":"train","seed":911315,"voice":"M3","text":"점수를 입력하면 이십 초과만 팀별 평균을 계산해 줘.","target":["점수",true,"mean","gt",20]}
+{"id":"train316","split":"train","seed":911316,"voice":"F2","text":"점수를 기록하고 십 이상인 기록의 합계를 보여 줘.","target":["점수",false,"sum","ge",10]}
+{"id":"train317","split":"train","seed":911317,"voice":"F1","text":"점수를 적을 때마다 십 이상만 더해 줘.","target":["점수",false,"sum","ge",10]}
+{"id":"train318","split":"train","seed":911318,"voice":"F3","text":"점수 기록장을 만들어 줘. 십 이상인 값만 골라서 합계를 구해 줘.","target":["점수",false,"sum","ge",10]}
+{"id":"train319","split":"train","seed":911319,"voice":"M2","text":"점수를 입력하면 십 이상만 합계를 계산해 줘.","target":["점수",false,"sum","ge",10]}
+{"id":"train320","split":"train","seed":911320,"voice":"M1","text":"팀별로 점수를 기록하고 기록의 합계를 보여 줘.","target":["점수",true,"sum","none",0]}
+{"id":"train321","split":"train","seed":911321,"voice":"F3","text":"점수를 적을 때마다 팀별로 더해 줘.","target":["점수",true,"sum","none",0]}
+{"id":"train322","split":"train","seed":911322,"voice":"F1","text":"팀별로 점수 기록장을 만들어 줘. 합계를 구해 줘.","target":["점수",true,"sum","none",0]}
+{"id":"train323","split":"train","seed":911323,"voice":"M3","text":"점수를 입력하면 팀별 합계를 계산해 줘.","target":["점수",true,"sum","none",0]}
+{"id":"train324","split":"train","seed":911324,"voice":"M3","text":"팀별로 시간을 기록하고 십 초과인 기록의 합계를 보여 줘.","target":["시간",true,"sum","gt",10]}
+{"id":"train325","split":"train","seed":911325,"voice":"M2","text":"시간을 적을 때마다 십 초과만 팀별로 더해 줘.","target":["시간",true,"sum","gt",10]}
+{"id":"train326","split":"train","seed":911326,"voice":"F1","text":"팀별로 시간 기록장을 만들어 줘. 십을 넘는 값만 골라서 합계를 구해 줘.","target":["시간",true,"sum","gt",10]}
+{"id":"train327","split":"train","seed":911327,"voice":"F3","text":"시간을 입력하면 십 초과만 팀별 합계를 계산해 줘.","target":["시간",true,"sum","gt",10]}
+{"id":"train328","split":"train","seed":911328,"voice":"M1","text":"점수를 기록하고 십 이상인 기록의 최댓값을 보여 줘.","target":["점수",false,"high","ge",10]}
+{"id":"train329","split":"train","seed":911329,"voice":"M3","text":"점수를 적을 때마다 십 이상만 가장 큰 값을 찾아 줘.","target":["점수",false,"high","ge",10]}
+{"id":"train330","split":"train","seed":911330,"voice":"F2","text":"점수 기록장을 만들어 줘. 십 이상인 값만 골라서 최댓값을 구해 줘.","target":["점수",false,"high","ge",10]}
+{"id":"train331","split":"train","seed":911331,"voice":"F1","text":"점수를 입력하면 십 이상만 최댓값을 계산해 줘.","target":["점수",false,"high","ge",10]}
+{"id":"train332","split":"train","seed":911332,"voice":"M2","text":"무게를 기록하고 십 이상인 기록의 최댓값을 보여 줘.","target":["무게",false,"high","ge",10]}
+{"id":"train333","split":"train","seed":911333,"voice":"F3","text":"무게를 적을 때마다 십 이상만 가장 큰 값을 찾아 줘.","target":["무게",false,"high","ge",10]}
+{"id":"train334","split":"train","seed":911334,"voice":"M1","text":"무게 기록장을 만들어 줘. 십 이상인 값만 골라서 최댓값을 구해 줘.","target":["무게",false,"high","ge",10]}
+{"id":"train335","split":"train","seed":911335,"voice":"F2","text":"무게를 입력하면 십 이상만 최댓값을 계산해 줘.","target":["무게",false,"high","ge",10]}
+{"id":"train336","split":"train","seed":911336,"voice":"M1","text":"금액을 기록하고 기록의 합계를 보여 줘.","target":["금액",false,"sum","none",0]}
+{"id":"train337","split":"train","seed":911337,"voice":"F1","text":"금액을 적을 때마다 더해 줘.","target":["금액",false,"sum","none",0]}
+{"id":"train338","split":"train","seed":911338,"voice":"M2","text":"금액 기록장을 만들어 줘. 합계를 구해 줘.","target":["금액",false,"sum","none",0]}
+{"id":"train339","split":"train","seed":911339,"voice":"M3","text":"금액을 입력하면 합계를 계산해 줘.","target":["금액",false,"sum","none",0]}
+{"id":"train340","split":"train","seed":911340,"voice":"F1","text":"팀별로 무게를 기록하고 기록의 합계를 보여 줘.","target":["무게",true,"sum","none",0]}
+{"id":"train341","split":"train","seed":911341,"voice":"M1","text":"무게를 적을 때마다 팀별로 더해 줘.","target":["무게",true,"sum","none",0]}
+{"id":"train342","split":"train","seed":911342,"voice":"F3","text":"팀별로 무게 기록장을 만들어 줘. 합계를 구해 줘.","target":["무게",true,"sum","none",0]}
+{"id":"train343","split":"train","seed":911343,"voice":"M2","text":"무게를 입력하면 팀별 합계를 계산해 줘.","target":["무게",true,"sum","none",0]}
+{"id":"train344","split":"train","seed":911344,"voice":"F3","text":"점수를 기록하고 이십 이상인 기록의 평균을 보여 줘.","target":["점수",false,"mean","ge",20]}
+{"id":"train345","split":"train","seed":911345,"voice":"M2","text":"점수를 적을 때마다 이십 이상만 평균을 내 줘.","target":["점수",false,"mean","ge",20]}
+{"id":"train346","split":"train","seed":911346,"voice":"M3","text":"점수 기록장을 만들어 줘. 이십 이상인 값만 골라서 평균을 구해 줘.","target":["점수",false,"mean","ge",20]}
+{"id":"train347","split":"train","seed":911347,"voice":"F1","text":"점수를 입력하면 이십 이상만 평균을 계산해 줘.","target":["점수",false,"mean","ge",20]}
+{"id":"train348","split":"train","seed":911348,"voice":"M3","text":"무게를 기록하고 이십 이상인 기록의 평균을 보여 줘.","target":["무게",false,"mean","ge",20]}
+{"id":"train349","split":"train","seed":911349,"voice":"M2","text":"무게를 적을 때마다 이십 이상만 평균을 내 줘.","target":["무게",false,"mean","ge",20]}
+{"id":"train350","split":"train","seed":911350,"voice":"F1","text":"무게 기록장을 만들어 줘. 이십 이상인 값만 골라서 평균을 구해 줘.","target":["무게",false,"mean","ge",20]}
+{"id":"train351","split":"train","seed":911351,"voice":"F2","text":"무게를 입력하면 이십 이상만 평균을 계산해 줘.","target":["무게",false,"mean","ge",20]}
+{"id":"train352","split":"train","seed":911352,"voice":"F1","text":"팀별로 무게를 기록하고 기록의 최댓값을 보여 줘.","target":["무게",true,"high","none",0]}
+{"id":"train353","split":"train","seed":911353,"voice":"M2","text":"무게를 적을 때마다 팀별로 가장 큰 값을 찾아 줘.","target":["무게",true,"high","none",0]}
+{"id":"train354","split":"train","seed":911354,"voice":"M1","text":"팀별로 무게 기록장을 만들어 줘. 최댓값을 구해 줘.","target":["무게",true,"high","none",0]}
+{"id":"train355","split":"train","seed":911355,"voice":"M3","text":"무게를 입력하면 팀별 최댓값을 계산해 줘.","target":["무게",true,"high","none",0]}
+{"id":"train356","split":"train","seed":911356,"voice":"F3","text":"무게를 기록하고 이십 이상인 기록의 합계를 보여 줘.","target":["무게",false,"sum","ge",20]}
+{"id":"train357","split":"train","seed":911357,"voice":"F1","text":"무게를 적을 때마다 이십 이상만 더해 줘.","target":["무게",false,"sum","ge",20]}
+{"id":"train358","split":"train","seed":911358,"voice":"M1","text":"무게 기록장을 만들어 줘. 이십 이상인 값만 골라서 합계를 구해 줘.","target":["무게",false,"sum","ge",20]}
+{"id":"train359","split":"train","seed":911359,"voice":"M2","text":"무게를 입력하면 이십 이상만 합계를 계산해 줘.","target":["무게",false,"sum","ge",20]}
+{"id":"train360","split":"train","seed":911360,"voice":"F2","text":"금액을 기록하고 십 이상인 기록의 최댓값을 보여 줘.","target":["금액",false,"high","ge",10]}
+{"id":"train361","split":"train","seed":911361,"voice":"M2","text":"금액을 적을 때마다 십 이상만 가장 큰 값을 찾아 줘.","target":["금액",false,"high","ge",10]}
+{"id":"train362","split":"train","seed":911362,"voice":"M3","text":"금액 기록장을 만들어 줘. 십 이상인 값만 골라서 최댓값을 구해 줘.","target":["금액",false,"high","ge",10]}
+{"id":"train363","split":"train","seed":911363,"voice":"M1","text":"금액을 입력하면 십 이상만 최댓값을 계산해 줘.","target":["금액",false,"high","ge",10]}
+{"id":"train364","split":"train","seed":911364,"voice":"M2","text":"무게를 기록하고 이십 초과인 기록의 합계를 보여 줘.","target":["무게",false,"sum","gt",20]}
+{"id":"train365","split":"train","seed":911365,"voice":"F3","text":"무게를 적을 때마다 이십 초과만 더해 줘.","target":["무게",false,"sum","gt",20]}
+{"id":"train366","split":"train","seed":911366,"voice":"F1","text":"무게 기록장을 만들어 줘. 이십을 넘는 값만 골라서 합계를 구해 줘.","target":["무게",false,"sum","gt",20]}
+{"id":"train367","split":"train","seed":911367,"voice":"M1","text":"무게를 입력하면 이십 초과만 합계를 계산해 줘.","target":["무게",false,"sum","gt",20]}
+{"id":"train368","split":"train","seed":911368,"voice":"M3","text":"금액을 기록하고 십 초과인 기록의 최댓값을 보여 줘.","target":["금액",false,"high","gt",10]}
+{"id":"train369","split":"train","seed":911369,"voice":"F3","text":"금액을 적을 때마다 십 초과만 가장 큰 값을 찾아 줘.","target":["금액",false,"high","gt",10]}
+{"id":"train370","split":"train","seed":911370,"voice":"M2","text":"금액 기록장을 만들어 줘. 십을 넘는 값만 골라서 최댓값을 구해 줘.","target":["금액",false,"high","gt",10]}
+{"id":"train371","split":"train","seed":911371,"voice":"F2","text":"금액을 입력하면 십 초과만 최댓값을 계산해 줘.","target":["금액",false,"high","gt",10]}
+{"id":"train372","split":"train","seed":911372,"voice":"M1","text":"팀별로 금액을 기록하고 이십 초과인 기록의 합계를 보여 줘.","target":["금액",true,"sum","gt",20]}
+{"id":"train373","split":"train","seed":911373,"voice":"M2","text":"금액을 적을 때마다 이십 초과만 팀별로 더해 줘.","target":["금액",true,"sum","gt",20]}
+{"id":"train374","split":"train","seed":911374,"voice":"F3","text":"팀별로 금액 기록장을 만들어 줘. 이십을 넘는 값만 골라서 합계를 구해 줘.","target":["금액",true,"sum","gt",20]}
+{"id":"train375","split":"train","seed":911375,"voice":"M3","text":"금액을 입력하면 이십 초과만 팀별 합계를 계산해 줘.","target":["금액",true,"sum","gt",20]}
+{"id":"train376","split":"train","seed":911376,"voice":"F1","text":"시간을 기록하고 십 초과인 기록의 최댓값을 보여 줘.","target":["시간",false,"high","gt",10]}
+{"id":"train377","split":"train","seed":911377,"voice":"M3","text":"시간을 적을 때마다 십 초과만 가장 큰 값을 찾아 줘.","target":["시간",false,"high","gt",10]}
+{"id":"train378","split":"train","seed":911378,"voice":"F2","text":"시간 기록장을 만들어 줘. 십을 넘는 값만 골라서 최댓값을 구해 줘.","target":["시간",false,"high","gt",10]}
+{"id":"train379","split":"train","seed":911379,"voice":"F3","text":"시간을 입력하면 십 초과만 최댓값을 계산해 줘.","target":["시간",false,"high","gt",10]}
+{"id":"train380","split":"train","seed":911380,"voice":"M1","text":"점수를 기록하고 기록의 합계를 보여 줘.","target":["점수",false,"sum","none",0]}
+{"id":"train381","split":"train","seed":911381,"voice":"F1","text":"점수를 적을 때마다 더해 줘.","target":["점수",false,"sum","none",0]}
+{"id":"train382","split":"train","seed":911382,"voice":"M2","text":"점수 기록장을 만들어 줘. 합계를 구해 줘.","target":["점수",false,"sum","none",0]}
+{"id":"train383","split":"train","seed":911383,"voice":"M3","text":"점수를 입력하면 합계를 계산해 줘.","target":["점수",false,"sum","none",0]}
+{"id":"dev000","split":"dev","seed":911384,"voice":"F4","text":"팀별 시간 기록에서 이십 초과인 항목의 합계를 알고 싶어.","target":["시간",true,"sum","gt",20]}
+{"id":"dev001","split":"dev","seed":911385,"voice":"M4","text":"금액 기록에서 십 이상인 항목의 평균을 알고 싶어.","target":["금액",false,"mean","ge",10]}
+{"id":"dev002","split":"dev","seed":911386,"voice":"F4","text":"금액 기록에서 항목의 최댓값을 알고 싶어.","target":["금액",false,"high","none",0]}
+{"id":"dev003","split":"dev","seed":911387,"voice":"M4","text":"시간 기록에서 이십 이상인 항목의 평균을 알고 싶어.","target":["시간",false,"mean","ge",20]}
+{"id":"dev004","split":"dev","seed":911388,"voice":"F4","text":"금액 기록에서 이십 초과인 항목의 최댓값을 알고 싶어.","target":["금액",false,"high","gt",20]}
+{"id":"dev005","split":"dev","seed":911389,"voice":"M4","text":"팀별 무게 기록에서 이십 초과인 항목의 합계를 알고 싶어.","target":["무게",true,"sum","gt",20]}
+{"id":"dev006","split":"dev","seed":911390,"voice":"F4","text":"금액 기록에서 십 초과인 항목의 합계를 알고 싶어.","target":["금액",false,"sum","gt",10]}
+{"id":"dev007","split":"dev","seed":911391,"voice":"M4","text":"팀별 시간 기록에서 십 이상인 항목의 평균을 알고 싶어.","target":["시간",true,"mean","ge",10]}
+{"id":"dev008","split":"dev","seed":911392,"voice":"F4","text":"팀별 금액 기록에서 십 초과인 항목의 평균을 알고 싶어.","target":["금액",true,"mean","gt",10]}
+{"id":"dev009","split":"dev","seed":911393,"voice":"M4","text":"금액 기록에서 십 이상인 항목의 합계를 알고 싶어.","target":["금액",false,"sum","ge",10]}
+{"id":"dev010","split":"dev","seed":911394,"voice":"F4","text":"무게 기록에서 이십 이상인 항목의 최댓값을 알고 싶어.","target":["무게",false,"high","ge",20]}
+{"id":"dev011","split":"dev","seed":911395,"voice":"M4","text":"점수 기록에서 이십 초과인 항목의 합계를 알고 싶어.","target":["점수",false,"sum","gt",20]}
+{"id":"dev012","split":"dev","seed":911396,"voice":"F4","text":"팀별 점수 기록에서 항목의 최댓값을 알고 싶어.","target":["점수",true,"high","none",0]}
+{"id":"dev013","split":"dev","seed":911397,"voice":"M4","text":"팀별 무게 기록에서 이십 이상인 항목의 평균을 알고 싶어.","target":["무게",true,"mean","ge",20]}
+{"id":"dev014","split":"dev","seed":911398,"voice":"F4","text":"팀별 무게 기록에서 십 초과인 항목의 평균을 알고 싶어.","target":["무게",true,"mean","gt",10]}
+{"id":"dev015","split":"dev","seed":911399,"voice":"M4","text":"팀별 점수 기록에서 이십 이상인 항목의 합계를 알고 싶어.","target":["점수",true,"sum","ge",20]}
+{"id":"dev016","split":"dev","seed":911400,"voice":"F4","text":"시간 기록에서 항목의 평균을 알고 싶어.","target":["시간",false,"mean","none",0]}
+{"id":"dev017","split":"dev","seed":911401,"voice":"M4","text":"시간 기록에서 이십 이상인 항목의 최댓값을 알고 싶어.","target":["시간",false,"high","ge",20]}
+{"id":"dev018","split":"dev","seed":911402,"voice":"F4","text":"무게 기록에서 항목의 평균을 알고 싶어.","target":["무게",false,"mean","none",0]}
+{"id":"dev019","split":"dev","seed":911403,"voice":"M4","text":"점수 기록에서 항목의 평균을 알고 싶어.","target":["점수",false,"mean","none",0]}
+{"id":"dev020","split":"dev","seed":911404,"voice":"F4","text":"팀별 무게 기록에서 십 이상인 항목의 합계를 알고 싶어.","target":["무게",true,"sum","ge",10]}
+{"id":"dev021","split":"dev","seed":911405,"voice":"M4","text":"팀별 무게 기록에서 이십 초과인 항목의 평균을 알고 싶어.","target":["무게",true,"mean","gt",20]}
+{"id":"dev022","split":"dev","seed":911406,"voice":"F4","text":"팀별 시간 기록에서 이십 이상인 항목의 합계를 알고 싶어.","target":["시간",true,"sum","ge",20]}
+{"id":"dev023","split":"dev","seed":911407,"voice":"M4","text":"팀별 금액 기록에서 항목의 최댓값을 알고 싶어.","target":["금액",true,"high","none",0]}
+{"id":"dev024","split":"dev","seed":911408,"voice":"F4","text":"팀별 금액 기록에서 십 이상인 항목의 합계를 알고 싶어.","target":["금액",true,"sum","ge",10]}
+{"id":"dev025","split":"dev","seed":911409,"voice":"M4","text":"팀별 금액 기록에서 항목의 평균을 알고 싶어.","target":["금액",true,"mean","none",0]}
+{"id":"dev026","split":"dev","seed":911410,"voice":"F4","text":"팀별 점수 기록에서 이십 초과인 항목의 평균을 알고 싶어.","target":["점수",true,"mean","gt",20]}
+{"id":"dev027","split":"dev","seed":911411,"voice":"M4","text":"팀별 시간 기록에서 십 초과인 항목의 합계를 알고 싶어.","target":["시간",true,"sum","gt",10]}
+{"id":"dev028","split":"dev","seed":911412,"voice":"F4","text":"금액 기록에서 항목의 합계를 알고 싶어.","target":["금액",false,"sum","none",0]}
+{"id":"dev029","split":"dev","seed":911413,"voice":"M4","text":"무게 기록에서 이십 이상인 항목의 평균을 알고 싶어.","target":["무게",false,"mean","ge",20]}
+{"id":"dev030","split":"dev","seed":911414,"voice":"F4","text":"금액 기록에서 십 이상인 항목의 최댓값을 알고 싶어.","target":["금액",false,"high","ge",10]}
+{"id":"dev031","split":"dev","seed":911415,"voice":"M4","text":"팀별 금액 기록에서 이십 초과인 항목의 합계를 알고 싶어.","target":["금액",true,"sum","gt",20]}
+{"id":"novel000","split":"novel","seed":911416,"voice":"M5","text":"금액을 계속 모을 거야. 이십 초과만 팀별로 최댓값을 알려 줄래?","target":["금액",true,"high","gt",20]}
+{"id":"familiar000","split":"familiar","seed":911417,"voice":"M5","text":"금액을 계속 모을 거야. 이십 초과만 팀별로 합계를 알려 줄래?","target":["금액",true,"sum","gt",20]}
+{"id":"novel001","split":"novel","seed":911418,"voice":"M5","text":"무게를 계속 모을 거야. 십 초과만 평균을 알려 줄래?","target":["무게",false,"mean","gt",10]}
+{"id":"familiar001","split":"familiar","seed":911419,"voice":"M5","text":"무게를 계속 모을 거야. 십 초과만 최댓값을 알려 줄래?","target":["무게",false,"high","gt",10]}
+{"id":"novel002","split":"novel","seed":911420,"voice":"F5","text":"시간을 계속 모을 거야. 십 초과만 팀별로 최댓값을 알려 줄래?","target":["시간",true,"high","gt",10]}
+{"id":"familiar002","split":"familiar","seed":911421,"voice":"F5","text":"시간을 계속 모을 거야. 십 초과만 팀별로 합계를 알려 줄래?","target":["시간",true,"sum","gt",10]}
+{"id":"novel003","split":"novel","seed":911422,"voice":"F5","text":"금액을 계속 모을 거야. 이십 이상만 팀별로 최댓값을 알려 줄래?","target":["금액",true,"high","ge",20]}
+{"id":"familiar003","split":"familiar","seed":911423,"voice":"F5","text":"금액을 계속 모을 거야. 이십 이상만 팀별로 평균을 알려 줄래?","target":["금액",true,"mean","ge",20]}
+{"id":"novel004","split":"novel","seed":911424,"voice":"M5","text":"점수를 계속 모을 거야. 십 초과만 평균을 알려 줄래?","target":["점수",false,"mean","gt",10]}
+{"id":"familiar004","split":"familiar","seed":911425,"voice":"M5","text":"점수를 계속 모을 거야. 십 초과만 합계를 알려 줄래?","target":["점수",false,"sum","gt",10]}
+{"id":"novel005","split":"novel","seed":911426,"voice":"M5","text":"금액을 계속 모을 거야. 십 초과만 팀별로 최댓값을 알려 줄래?","target":["금액",true,"high","gt",10]}
+{"id":"familiar005","split":"familiar","seed":911427,"voice":"M5","text":"금액을 계속 모을 거야. 십 초과만 팀별로 평균을 알려 줄래?","target":["금액",true,"mean","gt",10]}
+{"id":"novel006","split":"novel","seed":911428,"voice":"F5","text":"금액을 계속 모을 거야. 십 초과만 평균을 알려 줄래?","target":["금액",false,"mean","gt",10]}
+{"id":"familiar006","split":"familiar","seed":911429,"voice":"F5","text":"금액을 계속 모을 거야. 십 초과만 합계를 알려 줄래?","target":["금액",false,"sum","gt",10]}
+{"id":"novel007","split":"novel","seed":911430,"voice":"F5","text":"시간을 계속 모을 거야. 이십 이상만 팀별로 최댓값을 알려 줄래?","target":["시간",true,"high","ge",20]}
+{"id":"familiar007","split":"familiar","seed":911431,"voice":"F5","text":"시간을 계속 모을 거야. 이십 이상만 팀별로 평균을 알려 줄래?","target":["시간",true,"mean","ge",20]}
+{"id":"novel008","split":"novel","seed":911432,"voice":"M5","text":"시간을 계속 모을 거야. 이십 초과만 평균을 알려 줄래?","target":["시간",false,"mean","gt",20]}
+{"id":"familiar008","split":"familiar","seed":911433,"voice":"M5","text":"시간을 계속 모을 거야. 이십 초과만 합계를 알려 줄래?","target":["시간",false,"sum","gt",20]}
+{"id":"novel009","split":"novel","seed":911434,"voice":"M5","text":"시간을 계속 모을 거야. 십 초과만 평균을 알려 줄래?","target":["시간",false,"mean","gt",10]}
+{"id":"familiar009","split":"familiar","seed":911435,"voice":"M5","text":"시간을 계속 모을 거야. 십 초과만 최댓값을 알려 줄래?","target":["시간",false,"high","gt",10]}
+{"id":"novel010","split":"novel","seed":911436,"voice":"F5","text":"무게를 계속 모을 거야. 십 초과만 팀별로 최댓값을 알려 줄래?","target":["무게",true,"high","gt",10]}
+{"id":"familiar010","split":"familiar","seed":911437,"voice":"F5","text":"무게를 계속 모을 거야. 십 초과만 팀별로 합계를 알려 줄래?","target":["무게",true,"sum","gt",10]}
+{"id":"novel011","split":"novel","seed":911438,"voice":"F5","text":"시간을 계속 모을 거야. 이십 초과만 팀별로 최댓값을 알려 줄래?","target":["시간",true,"high","gt",20]}
+{"id":"familiar011","split":"familiar","seed":911439,"voice":"F5","text":"시간을 계속 모을 거야. 이십 초과만 팀별로 평균을 알려 줄래?","target":["시간",true,"mean","gt",20]}
+{"id":"novel012","split":"novel","seed":911440,"voice":"M5","text":"무게를 계속 모을 거야. 이십 초과만 평균을 알려 줄래?","target":["무게",false,"mean","gt",20]}
+{"id":"familiar012","split":"familiar","seed":911441,"voice":"M5","text":"무게를 계속 모을 거야. 이십 초과만 합계를 알려 줄래?","target":["무게",false,"sum","gt",20]}
+{"id":"novel013","split":"novel","seed":911442,"voice":"M5","text":"무게를 계속 모을 거야. 이십 이상만 팀별로 최댓값을 알려 줄래?","target":["무게",true,"high","ge",20]}
+{"id":"familiar013","split":"familiar","seed":911443,"voice":"M5","text":"무게를 계속 모을 거야. 이십 이상만 팀별로 평균을 알려 줄래?","target":["무게",true,"mean","ge",20]}
+{"id":"novel014","split":"novel","seed":911444,"voice":"F5","text":"점수를 계속 모을 거야. 이십 초과만 팀별로 최댓값을 알려 줄래?","target":["점수",true,"high","gt",20]}
+{"id":"familiar014","split":"familiar","seed":911445,"voice":"F5","text":"점수를 계속 모을 거야. 이십 초과만 팀별로 합계를 알려 줄래?","target":["점수",true,"sum","gt",20]}
+{"id":"novel015","split":"novel","seed":911446,"voice":"F5","text":"금액을 계속 모을 거야. 이십 초과만 평균을 알려 줄래?","target":["금액",false,"mean","gt",20]}
+{"id":"familiar015","split":"familiar","seed":911447,"voice":"F5","text":"금액을 계속 모을 거야. 이십 초과만 최댓값을 알려 줄래?","target":["금액",false,"high","gt",20]}
+{"id":"novel016","split":"novel","seed":911448,"voice":"M5","text":"금액을 계속 모을 거야. 십 이상만 팀별로 최댓값을 알려 줄래?","target":["금액",true,"high","ge",10]}
+{"id":"familiar016","split":"familiar","seed":911449,"voice":"M5","text":"금액을 계속 모을 거야. 십 이상만 팀별로 합계를 알려 줄래?","target":["금액",true,"sum","ge",10]}
+{"id":"novel017","split":"novel","seed":911450,"voice":"M5","text":"무게를 계속 모을 거야. 십 이상만 팀별로 최댓값을 알려 줄래?","target":["무게",true,"high","ge",10]}
+{"id":"familiar017","split":"familiar","seed":911451,"voice":"M5","text":"무게를 계속 모을 거야. 십 이상만 팀별로 평균을 알려 줄래?","target":["무게",true,"mean","ge",10]}
+{"id":"novel018","split":"novel","seed":911452,"voice":"F5","text":"시간을 계속 모을 거야. 십 이상만 팀별로 최댓값을 알려 줄래?","target":["시간",true,"high","ge",10]}
+{"id":"familiar018","split":"familiar","seed":911453,"voice":"F5","text":"시간을 계속 모을 거야. 십 이상만 팀별로 합계를 알려 줄래?","target":["시간",true,"sum","ge",10]}
+{"id":"novel019","split":"novel","seed":911454,"voice":"F5","text":"무게를 계속 모을 거야. 이십 초과만 팀별로 최댓값을 알려 줄래?","target":["무게",true,"high","gt",20]}
+{"id":"familiar019","split":"familiar","seed":911455,"voice":"F5","text":"무게를 계속 모을 거야. 이십 초과만 팀별로 평균을 알려 줄래?","target":["무게",true,"mean","gt",20]}
+{"id":"novel020","split":"novel","seed":911456,"voice":"M5","text":"점수를 계속 모을 거야. 십 이상만 팀별로 최댓값을 알려 줄래?","target":["점수",true,"high","ge",10]}
+{"id":"familiar020","split":"familiar","seed":911457,"voice":"M5","text":"점수를 계속 모을 거야. 십 이상만 팀별로 합계를 알려 줄래?","target":["점수",true,"sum","ge",10]}
+{"id":"novel021","split":"novel","seed":911458,"voice":"M5","text":"점수를 계속 모을 거야. 십 초과만 팀별로 최댓값을 알려 줄래?","target":["점수",true,"high","gt",10]}
+{"id":"familiar021","split":"familiar","seed":911459,"voice":"M5","text":"점수를 계속 모을 거야. 십 초과만 팀별로 평균을 알려 줄래?","target":["점수",true,"mean","gt",10]}
+{"id":"novel022","split":"novel","seed":911460,"voice":"F5","text":"점수를 계속 모을 거야. 이십 이상만 팀별로 최댓값을 알려 줄래?","target":["점수",true,"high","ge",20]}
+{"id":"familiar022","split":"familiar","seed":911461,"voice":"F5","text":"점수를 계속 모을 거야. 이십 이상만 팀별로 합계를 알려 줄래?","target":["점수",true,"sum","ge",20]}
+{"id":"novel023","split":"novel","seed":911462,"voice":"F5","text":"점수를 계속 모을 거야. 이십 초과만 평균을 알려 줄래?","target":["점수",false,"mean","gt",20]}
+{"id":"familiar023","split":"familiar","seed":911463,"voice":"F5","text":"점수를 계속 모을 거야. 이십 초과만 최댓값을 알려 줄래?","target":["점수",false,"high","gt",20]}

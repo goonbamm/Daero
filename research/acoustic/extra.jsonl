@@ -1,0 +1,264 @@
+{"id":"more000","split":"train","seed":195000,"voice":"F3","text":"내가 시간을 적을게. 팀별로 이십보다 큰 것만 모두 더해 줘.","target":["시간",true,"sum","gt",20]}
+{"id":"more001","split":"train","seed":195001,"voice":"M3","text":"이십 초과인 시간이 있으면 팀마다 합계를 보고 싶어.","target":["시간",true,"sum","gt",20]}
+{"id":"more002","split":"train","seed":195002,"voice":"M2","text":"내가 시간을 적을게. 이십보다 큰 것만 최대가 얼마야.","target":["시간",false,"high","gt",20]}
+{"id":"more003","split":"train","seed":195003,"voice":"M1","text":"이십 초과인 시간이 있으면 최댓값을 보고 싶어.","target":["시간",false,"high","gt",20]}
+{"id":"more004","split":"train","seed":195004,"voice":"F2","text":"내가 무게를 적을게. 팀별로 평균이 궁금해.","target":["무게",true,"mean","none",0]}
+{"id":"more005","split":"train","seed":195005,"voice":"F2","text":"무게가 있으면 팀마다 평균을 보고 싶어.","target":["무게",true,"mean","none",0]}
+{"id":"more006","split":"train","seed":195006,"voice":"F1","text":"내가 금액을 적을게. 십 이상인 것만 평균이 궁금해.","target":["금액",false,"mean","ge",10]}
+{"id":"more007","split":"train","seed":195007,"voice":"M3","text":"십 이상인 금액이 있으면 평균을 보고 싶어.","target":["금액",false,"mean","ge",10]}
+{"id":"more008","split":"train","seed":195008,"voice":"F2","text":"내가 시간을 적을게. 십 이상인 것만 최대가 얼마야.","target":["시간",false,"high","ge",10]}
+{"id":"more009","split":"train","seed":195009,"voice":"M2","text":"십 이상인 시간이 있으면 최댓값을 보고 싶어.","target":["시간",false,"high","ge",10]}
+{"id":"more010","split":"train","seed":195010,"voice":"F3","text":"내가 점수를 적을게. 팀별로 십 이상인 것만 모두 더해 줘.","target":["점수",true,"sum","ge",10]}
+{"id":"more011","split":"train","seed":195011,"voice":"F2","text":"십 이상인 점수가 있으면 팀마다 합계를 보고 싶어.","target":["점수",true,"sum","ge",10]}
+{"id":"more012","split":"train","seed":195012,"voice":"M3","text":"내가 금액을 적을게. 최대가 얼마야.","target":["금액",false,"high","none",0]}
+{"id":"more013","split":"train","seed":195013,"voice":"M3","text":"금액이 있으면 최댓값을 보고 싶어.","target":["금액",false,"high","none",0]}
+{"id":"more014","split":"train","seed":195014,"voice":"M3","text":"내가 금액을 적을게. 팀별로 십 이상인 것만 평균이 궁금해.","target":["금액",true,"mean","ge",10]}
+{"id":"more015","split":"train","seed":195015,"voice":"F2","text":"십 이상인 금액이 있으면 팀마다 평균을 보고 싶어.","target":["금액",true,"mean","ge",10]}
+{"id":"more016","split":"train","seed":195016,"voice":"F2","text":"내가 시간을 적을게. 팀별로 이십보다 큰 것만 평균이 궁금해.","target":["시간",true,"mean","gt",20]}
+{"id":"more017","split":"train","seed":195017,"voice":"M3","text":"이십 초과인 시간이 있으면 팀마다 평균을 보고 싶어.","target":["시간",true,"mean","gt",20]}
+{"id":"more018","split":"train","seed":195018,"voice":"F2","text":"내가 시간을 적을게. 이십 이상인 것만 평균이 궁금해.","target":["시간",false,"mean","ge",20]}
+{"id":"more019","split":"train","seed":195019,"voice":"M1","text":"이십 이상인 시간이 있으면 평균을 보고 싶어.","target":["시간",false,"mean","ge",20]}
+{"id":"more020","split":"train","seed":195020,"voice":"M3","text":"내가 금액을 적을게. 팀별로 이십 이상인 것만 모두 더해 줘.","target":["금액",true,"sum","ge",20]}
+{"id":"more021","split":"train","seed":195021,"voice":"M3","text":"이십 이상인 금액이 있으면 팀마다 합계를 보고 싶어.","target":["금액",true,"sum","ge",20]}
+{"id":"more022","split":"train","seed":195022,"voice":"F2","text":"내가 금액을 적을게. 이십 이상인 것만 모두 더해 줘.","target":["금액",false,"sum","ge",20]}
+{"id":"more023","split":"train","seed":195023,"voice":"F3","text":"이십 이상인 금액이 있으면 합계를 보고 싶어.","target":["금액",false,"sum","ge",20]}
+{"id":"more024","split":"train","seed":195024,"voice":"F2","text":"내가 금액을 적을게. 이십보다 큰 것만 최대가 얼마야.","target":["금액",false,"high","gt",20]}
+{"id":"more025","split":"train","seed":195025,"voice":"M2","text":"이십 초과인 금액이 있으면 최댓값을 보고 싶어.","target":["금액",false,"high","gt",20]}
+{"id":"more026","split":"train","seed":195026,"voice":"F3","text":"내가 점수를 적을게. 최대가 얼마야.","target":["점수",false,"high","none",0]}
+{"id":"more027","split":"train","seed":195027,"voice":"M1","text":"점수가 있으면 최댓값을 보고 싶어.","target":["점수",false,"high","none",0]}
+{"id":"more028","split":"train","seed":195028,"voice":"F3","text":"내가 무게를 적을게. 십보다 큰 것만 최대가 얼마야.","target":["무게",false,"high","gt",10]}
+{"id":"more029","split":"train","seed":195029,"voice":"M3","text":"십 초과인 무게가 있으면 최댓값을 보고 싶어.","target":["무게",false,"high","gt",10]}
+{"id":"more030","split":"train","seed":195030,"voice":"F2","text":"내가 무게를 적을게. 팀별로 이십보다 큰 것만 모두 더해 줘.","target":["무게",true,"sum","gt",20]}
+{"id":"more031","split":"train","seed":195031,"voice":"M3","text":"이십 초과인 무게가 있으면 팀마다 합계를 보고 싶어.","target":["무게",true,"sum","gt",20]}
+{"id":"more032","split":"train","seed":195032,"voice":"M1","text":"내가 점수를 적을게. 십보다 큰 것만 최대가 얼마야.","target":["점수",false,"high","gt",10]}
+{"id":"more033","split":"train","seed":195033,"voice":"F1","text":"십 초과인 점수가 있으면 최댓값을 보고 싶어.","target":["점수",false,"high","gt",10]}
+{"id":"more034","split":"train","seed":195034,"voice":"M1","text":"내가 시간을 적을게. 팀별로 평균이 궁금해.","target":["시간",true,"mean","none",0]}
+{"id":"more035","split":"train","seed":195035,"voice":"M1","text":"시간이 있으면 팀마다 평균을 보고 싶어.","target":["시간",true,"mean","none",0]}
+{"id":"more036","split":"train","seed":195036,"voice":"M1","text":"내가 금액을 적을게. 십보다 큰 것만 모두 더해 줘.","target":["금액",false,"sum","gt",10]}
+{"id":"more037","split":"train","seed":195037,"voice":"M3","text":"십 초과인 금액이 있으면 합계를 보고 싶어.","target":["금액",false,"sum","gt",10]}
+{"id":"more038","split":"train","seed":195038,"voice":"M2","text":"내가 점수를 적을게. 팀별로 십보다 큰 것만 평균이 궁금해.","target":["점수",true,"mean","gt",10]}
+{"id":"more039","split":"train","seed":195039,"voice":"F3","text":"십 초과인 점수가 있으면 팀마다 평균을 보고 싶어.","target":["점수",true,"mean","gt",10]}
+{"id":"more040","split":"train","seed":195040,"voice":"F2","text":"내가 점수를 적을게. 팀별로 십 이상인 것만 평균이 궁금해.","target":["점수",true,"mean","ge",10]}
+{"id":"more041","split":"train","seed":195041,"voice":"M2","text":"십 이상인 점수가 있으면 팀마다 평균을 보고 싶어.","target":["점수",true,"mean","ge",10]}
+{"id":"more042","split":"train","seed":195042,"voice":"F1","text":"내가 시간을 적을게. 팀별로 십 이상인 것만 평균이 궁금해.","target":["시간",true,"mean","ge",10]}
+{"id":"more043","split":"train","seed":195043,"voice":"F2","text":"십 이상인 시간이 있으면 팀마다 평균을 보고 싶어.","target":["시간",true,"mean","ge",10]}
+{"id":"more044","split":"train","seed":195044,"voice":"M3","text":"내가 시간을 적을게. 최대가 얼마야.","target":["시간",false,"high","none",0]}
+{"id":"more045","split":"train","seed":195045,"voice":"F3","text":"시간이 있으면 최댓값을 보고 싶어.","target":["시간",false,"high","none",0]}
+{"id":"more046","split":"train","seed":195046,"voice":"F1","text":"내가 시간을 적을게. 팀별로 십 이상인 것만 모두 더해 줘.","target":["시간",true,"sum","ge",10]}
+{"id":"more047","split":"train","seed":195047,"voice":"F1","text":"십 이상인 시간이 있으면 팀마다 합계를 보고 싶어.","target":["시간",true,"sum","ge",10]}
+{"id":"more048","split":"train","seed":195048,"voice":"M3","text":"내가 금액을 적을게. 팀별로 십보다 큰 것만 평균이 궁금해.","target":["금액",true,"mean","gt",10]}
+{"id":"more049","split":"train","seed":195049,"voice":"F1","text":"십 초과인 금액이 있으면 팀마다 평균을 보고 싶어.","target":["금액",true,"mean","gt",10]}
+{"id":"more050","split":"train","seed":195050,"voice":"M2","text":"내가 시간을 적을게. 십 이상인 것만 모두 더해 줘.","target":["시간",false,"sum","ge",10]}
+{"id":"more051","split":"train","seed":195051,"voice":"M3","text":"십 이상인 시간이 있으면 합계를 보고 싶어.","target":["시간",false,"sum","ge",10]}
+{"id":"more052","split":"train","seed":195052,"voice":"M2","text":"내가 금액을 적을게. 팀별로 모두 더해 줘.","target":["금액",true,"sum","none",0]}
+{"id":"more053","split":"train","seed":195053,"voice":"M1","text":"금액이 있으면 팀마다 합계를 보고 싶어.","target":["금액",true,"sum","none",0]}
+{"id":"more054","split":"train","seed":195054,"voice":"M3","text":"내가 금액을 적을게. 십 이상인 것만 모두 더해 줘.","target":["금액",false,"sum","ge",10]}
+{"id":"more055","split":"train","seed":195055,"voice":"M2","text":"십 이상인 금액이 있으면 합계를 보고 싶어.","target":["금액",false,"sum","ge",10]}
+{"id":"more056","split":"train","seed":195056,"voice":"F2","text":"내가 시간을 적을게. 팀별로 십보다 큰 것만 평균이 궁금해.","target":["시간",true,"mean","gt",10]}
+{"id":"more057","split":"train","seed":195057,"voice":"M3","text":"십 초과인 시간이 있으면 팀마다 평균을 보고 싶어.","target":["시간",true,"mean","gt",10]}
+{"id":"more058","split":"train","seed":195058,"voice":"F2","text":"내가 무게를 적을게. 십보다 큰 것만 모두 더해 줘.","target":["무게",false,"sum","gt",10]}
+{"id":"more059","split":"train","seed":195059,"voice":"M3","text":"십 초과인 무게가 있으면 합계를 보고 싶어.","target":["무게",false,"sum","gt",10]}
+{"id":"more060","split":"train","seed":195060,"voice":"M2","text":"내가 무게를 적을게. 이십 이상인 것만 최대가 얼마야.","target":["무게",false,"high","ge",20]}
+{"id":"more061","split":"train","seed":195061,"voice":"M2","text":"이십 이상인 무게가 있으면 최댓값을 보고 싶어.","target":["무게",false,"high","ge",20]}
+{"id":"more062","split":"train","seed":195062,"voice":"M2","text":"내가 점수를 적을게. 팀별로 평균이 궁금해.","target":["점수",true,"mean","none",0]}
+{"id":"more063","split":"train","seed":195063,"voice":"M1","text":"점수가 있으면 팀마다 평균을 보고 싶어.","target":["점수",true,"mean","none",0]}
+{"id":"more064","split":"train","seed":195064,"voice":"F1","text":"내가 시간을 적을게. 이십보다 큰 것만 모두 더해 줘.","target":["시간",false,"sum","gt",20]}
+{"id":"more065","split":"train","seed":195065,"voice":"F1","text":"이십 초과인 시간이 있으면 합계를 보고 싶어.","target":["시간",false,"sum","gt",20]}
+{"id":"more066","split":"train","seed":195066,"voice":"M3","text":"내가 점수를 적을게. 이십보다 큰 것만 모두 더해 줘.","target":["점수",false,"sum","gt",20]}
+{"id":"more067","split":"train","seed":195067,"voice":"F3","text":"이십 초과인 점수가 있으면 합계를 보고 싶어.","target":["점수",false,"sum","gt",20]}
+{"id":"more068","split":"train","seed":195068,"voice":"M2","text":"내가 점수를 적을게. 팀별로 이십 이상인 것만 평균이 궁금해.","target":["점수",true,"mean","ge",20]}
+{"id":"more069","split":"train","seed":195069,"voice":"F2","text":"이십 이상인 점수가 있으면 팀마다 평균을 보고 싶어.","target":["점수",true,"mean","ge",20]}
+{"id":"more070","split":"train","seed":195070,"voice":"M3","text":"내가 금액을 적을게. 이십 이상인 것만 최대가 얼마야.","target":["금액",false,"high","ge",20]}
+{"id":"more071","split":"train","seed":195071,"voice":"M2","text":"이십 이상인 금액이 있으면 최댓값을 보고 싶어.","target":["금액",false,"high","ge",20]}
+{"id":"more072","split":"train","seed":195072,"voice":"M1","text":"내가 점수를 적을게. 팀별로 최대가 얼마야.","target":["점수",true,"high","none",0]}
+{"id":"more073","split":"train","seed":195073,"voice":"M2","text":"점수가 있으면 팀마다 최댓값을 보고 싶어.","target":["점수",true,"high","none",0]}
+{"id":"more074","split":"train","seed":195074,"voice":"M2","text":"내가 점수를 적을게. 팀별로 이십보다 큰 것만 모두 더해 줘.","target":["점수",true,"sum","gt",20]}
+{"id":"more075","split":"train","seed":195075,"voice":"F1","text":"이십 초과인 점수가 있으면 팀마다 합계를 보고 싶어.","target":["점수",true,"sum","gt",20]}
+{"id":"more076","split":"train","seed":195076,"voice":"F1","text":"내가 무게를 적을게. 십 이상인 것만 모두 더해 줘.","target":["무게",false,"sum","ge",10]}
+{"id":"more077","split":"train","seed":195077,"voice":"M2","text":"십 이상인 무게가 있으면 합계를 보고 싶어.","target":["무게",false,"sum","ge",10]}
+{"id":"more078","split":"train","seed":195078,"voice":"M2","text":"내가 무게를 적을게. 팀별로 이십 이상인 것만 평균이 궁금해.","target":["무게",true,"mean","ge",20]}
+{"id":"more079","split":"train","seed":195079,"voice":"M3","text":"이십 이상인 무게가 있으면 팀마다 평균을 보고 싶어.","target":["무게",true,"mean","ge",20]}
+{"id":"more080","split":"train","seed":195080,"voice":"F1","text":"내가 시간을 적을게. 십보다 큰 것만 모두 더해 줘.","target":["시간",false,"sum","gt",10]}
+{"id":"more081","split":"train","seed":195081,"voice":"M3","text":"십 초과인 시간이 있으면 합계를 보고 싶어.","target":["시간",false,"sum","gt",10]}
+{"id":"more082","split":"train","seed":195082,"voice":"F1","text":"내가 금액을 적을게. 이십 이상인 것만 평균이 궁금해.","target":["금액",false,"mean","ge",20]}
+{"id":"more083","split":"train","seed":195083,"voice":"F2","text":"이십 이상인 금액이 있으면 평균을 보고 싶어.","target":["금액",false,"mean","ge",20]}
+{"id":"more084","split":"train","seed":195084,"voice":"M2","text":"내가 무게를 적을게. 팀별로 십보다 큰 것만 평균이 궁금해.","target":["무게",true,"mean","gt",10]}
+{"id":"more085","split":"train","seed":195085,"voice":"F1","text":"십 초과인 무게가 있으면 팀마다 평균을 보고 싶어.","target":["무게",true,"mean","gt",10]}
+{"id":"more086","split":"train","seed":195086,"voice":"M1","text":"내가 금액을 적을게. 이십보다 큰 것만 모두 더해 줘.","target":["금액",false,"sum","gt",20]}
+{"id":"more087","split":"train","seed":195087,"voice":"M3","text":"이십 초과인 금액이 있으면 합계를 보고 싶어.","target":["금액",false,"sum","gt",20]}
+{"id":"more088","split":"train","seed":195088,"voice":"F3","text":"내가 시간을 적을게. 팀별로 이십 이상인 것만 평균이 궁금해.","target":["시간",true,"mean","ge",20]}
+{"id":"more089","split":"train","seed":195089,"voice":"F1","text":"이십 이상인 시간이 있으면 팀마다 평균을 보고 싶어.","target":["시간",true,"mean","ge",20]}
+{"id":"more090","split":"train","seed":195090,"voice":"F1","text":"내가 점수를 적을게. 팀별로 이십 이상인 것만 모두 더해 줘.","target":["점수",true,"sum","ge",20]}
+{"id":"more091","split":"train","seed":195091,"voice":"F2","text":"이십 이상인 점수가 있으면 팀마다 합계를 보고 싶어.","target":["점수",true,"sum","ge",20]}
+{"id":"more092","split":"train","seed":195092,"voice":"F2","text":"내가 점수를 적을게. 이십 이상인 것만 모두 더해 줘.","target":["점수",false,"sum","ge",20]}
+{"id":"more093","split":"train","seed":195093,"voice":"M3","text":"이십 이상인 점수가 있으면 합계를 보고 싶어.","target":["점수",false,"sum","ge",20]}
+{"id":"more094","split":"train","seed":195094,"voice":"F2","text":"내가 점수를 적을게. 십 이상인 것만 평균이 궁금해.","target":["점수",false,"mean","ge",10]}
+{"id":"more095","split":"train","seed":195095,"voice":"F1","text":"십 이상인 점수가 있으면 평균을 보고 싶어.","target":["점수",false,"mean","ge",10]}
+{"id":"more096","split":"train","seed":195096,"voice":"F1","text":"내가 시간을 적을게. 평균이 궁금해.","target":["시간",false,"mean","none",0]}
+{"id":"more097","split":"train","seed":195097,"voice":"M2","text":"시간이 있으면 평균을 보고 싶어.","target":["시간",false,"mean","none",0]}
+{"id":"more098","split":"train","seed":195098,"voice":"F2","text":"내가 점수를 적을게. 이십 이상인 것만 최대가 얼마야.","target":["점수",false,"high","ge",20]}
+{"id":"more099","split":"train","seed":195099,"voice":"F3","text":"이십 이상인 점수가 있으면 최댓값을 보고 싶어.","target":["점수",false,"high","ge",20]}
+{"id":"more100","split":"train","seed":195100,"voice":"F3","text":"내가 시간을 적을게. 모두 더해 줘.","target":["시간",false,"sum","none",0]}
+{"id":"more101","split":"train","seed":195101,"voice":"F2","text":"시간이 있으면 합계를 보고 싶어.","target":["시간",false,"sum","none",0]}
+{"id":"more102","split":"train","seed":195102,"voice":"M2","text":"내가 시간을 적을게. 이십 이상인 것만 최대가 얼마야.","target":["시간",false,"high","ge",20]}
+{"id":"more103","split":"train","seed":195103,"voice":"M3","text":"이십 이상인 시간이 있으면 최댓값을 보고 싶어.","target":["시간",false,"high","ge",20]}
+{"id":"more104","split":"train","seed":195104,"voice":"M3","text":"내가 금액을 적을게. 팀별로 십보다 큰 것만 모두 더해 줘.","target":["금액",true,"sum","gt",10]}
+{"id":"more105","split":"train","seed":195105,"voice":"M1","text":"십 초과인 금액이 있으면 팀마다 합계를 보고 싶어.","target":["금액",true,"sum","gt",10]}
+{"id":"more106","split":"train","seed":195106,"voice":"F1","text":"내가 무게를 적을게. 모두 더해 줘.","target":["무게",false,"sum","none",0]}
+{"id":"more107","split":"train","seed":195107,"voice":"M3","text":"무게가 있으면 합계를 보고 싶어.","target":["무게",false,"sum","none",0]}
+{"id":"more108","split":"train","seed":195108,"voice":"F2","text":"내가 무게를 적을게. 평균이 궁금해.","target":["무게",false,"mean","none",0]}
+{"id":"more109","split":"train","seed":195109,"voice":"F3","text":"무게가 있으면 평균을 보고 싶어.","target":["무게",false,"mean","none",0]}
+{"id":"more110","split":"train","seed":195110,"voice":"F3","text":"내가 점수를 적을게. 팀별로 십보다 큰 것만 모두 더해 줘.","target":["점수",true,"sum","gt",10]}
+{"id":"more111","split":"train","seed":195111,"voice":"F3","text":"십 초과인 점수가 있으면 팀마다 합계를 보고 싶어.","target":["점수",true,"sum","gt",10]}
+{"id":"more112","split":"train","seed":195112,"voice":"M3","text":"내가 무게를 적을게. 팀별로 이십 이상인 것만 모두 더해 줘.","target":["무게",true,"sum","ge",20]}
+{"id":"more113","split":"train","seed":195113,"voice":"M2","text":"이십 이상인 무게가 있으면 팀마다 합계를 보고 싶어.","target":["무게",true,"sum","ge",20]}
+{"id":"more114","split":"train","seed":195114,"voice":"F3","text":"내가 점수를 적을게. 평균이 궁금해.","target":["점수",false,"mean","none",0]}
+{"id":"more115","split":"train","seed":195115,"voice":"F2","text":"점수가 있으면 평균을 보고 싶어.","target":["점수",false,"mean","none",0]}
+{"id":"more116","split":"train","seed":195116,"voice":"F1","text":"내가 시간을 적을게. 팀별로 최대가 얼마야.","target":["시간",true,"high","none",0]}
+{"id":"more117","split":"train","seed":195117,"voice":"F1","text":"시간이 있으면 팀마다 최댓값을 보고 싶어.","target":["시간",true,"high","none",0]}
+{"id":"more118","split":"train","seed":195118,"voice":"M3","text":"내가 금액을 적을게. 평균이 궁금해.","target":["금액",false,"mean","none",0]}
+{"id":"more119","split":"train","seed":195119,"voice":"F1","text":"금액이 있으면 평균을 보고 싶어.","target":["금액",false,"mean","none",0]}
+{"id":"more120","split":"train","seed":195120,"voice":"F1","text":"내가 무게를 적을게. 팀별로 십 이상인 것만 모두 더해 줘.","target":["무게",true,"sum","ge",10]}
+{"id":"more121","split":"train","seed":195121,"voice":"M2","text":"십 이상인 무게가 있으면 팀마다 합계를 보고 싶어.","target":["무게",true,"sum","ge",10]}
+{"id":"more122","split":"train","seed":195122,"voice":"F1","text":"내가 무게를 적을게. 팀별로 십보다 큰 것만 모두 더해 줘.","target":["무게",true,"sum","gt",10]}
+{"id":"more123","split":"train","seed":195123,"voice":"F1","text":"십 초과인 무게가 있으면 팀마다 합계를 보고 싶어.","target":["무게",true,"sum","gt",10]}
+{"id":"more124","split":"train","seed":195124,"voice":"F3","text":"내가 시간을 적을게. 팀별로 모두 더해 줘.","target":["시간",true,"sum","none",0]}
+{"id":"more125","split":"train","seed":195125,"voice":"F2","text":"시간이 있으면 팀마다 합계를 보고 싶어.","target":["시간",true,"sum","none",0]}
+{"id":"more126","split":"train","seed":195126,"voice":"F3","text":"내가 무게를 적을게. 팀별로 이십보다 큰 것만 평균이 궁금해.","target":["무게",true,"mean","gt",20]}
+{"id":"more127","split":"train","seed":195127,"voice":"F1","text":"이십 초과인 무게가 있으면 팀마다 평균을 보고 싶어.","target":["무게",true,"mean","gt",20]}
+{"id":"more128","split":"train","seed":195128,"voice":"F2","text":"내가 무게를 적을게. 팀별로 십 이상인 것만 평균이 궁금해.","target":["무게",true,"mean","ge",10]}
+{"id":"more129","split":"train","seed":195129,"voice":"F3","text":"십 이상인 무게가 있으면 팀마다 평균을 보고 싶어.","target":["무게",true,"mean","ge",10]}
+{"id":"more130","split":"train","seed":195130,"voice":"M2","text":"내가 금액을 적을게. 팀별로 이십보다 큰 것만 평균이 궁금해.","target":["금액",true,"mean","gt",20]}
+{"id":"more131","split":"train","seed":195131,"voice":"F2","text":"이십 초과인 금액이 있으면 팀마다 평균을 보고 싶어.","target":["금액",true,"mean","gt",20]}
+{"id":"more132","split":"train","seed":195132,"voice":"M3","text":"내가 시간을 적을게. 팀별로 이십 이상인 것만 모두 더해 줘.","target":["시간",true,"sum","ge",20]}
+{"id":"more133","split":"train","seed":195133,"voice":"M3","text":"이십 이상인 시간이 있으면 팀마다 합계를 보고 싶어.","target":["시간",true,"sum","ge",20]}
+{"id":"more134","split":"train","seed":195134,"voice":"M2","text":"내가 무게를 적을게. 십 이상인 것만 평균이 궁금해.","target":["무게",false,"mean","ge",10]}
+{"id":"more135","split":"train","seed":195135,"voice":"F3","text":"십 이상인 무게가 있으면 평균을 보고 싶어.","target":["무게",false,"mean","ge",10]}
+{"id":"more136","split":"train","seed":195136,"voice":"F2","text":"내가 점수를 적을게. 이십보다 큰 것만 최대가 얼마야.","target":["점수",false,"high","gt",20]}
+{"id":"more137","split":"train","seed":195137,"voice":"M3","text":"이십 초과인 점수가 있으면 최댓값을 보고 싶어.","target":["점수",false,"high","gt",20]}
+{"id":"more138","split":"train","seed":195138,"voice":"M1","text":"내가 금액을 적을게. 팀별로 최대가 얼마야.","target":["금액",true,"high","none",0]}
+{"id":"more139","split":"train","seed":195139,"voice":"F3","text":"금액이 있으면 팀마다 최댓값을 보고 싶어.","target":["금액",true,"high","none",0]}
+{"id":"more140","split":"train","seed":195140,"voice":"M3","text":"내가 무게를 적을게. 최대가 얼마야.","target":["무게",false,"high","none",0]}
+{"id":"more141","split":"train","seed":195141,"voice":"M1","text":"무게가 있으면 최댓값을 보고 싶어.","target":["무게",false,"high","none",0]}
+{"id":"more142","split":"train","seed":195142,"voice":"M1","text":"내가 금액을 적을게. 팀별로 이십 이상인 것만 평균이 궁금해.","target":["금액",true,"mean","ge",20]}
+{"id":"more143","split":"train","seed":195143,"voice":"F3","text":"이십 이상인 금액이 있으면 팀마다 평균을 보고 싶어.","target":["금액",true,"mean","ge",20]}
+{"id":"more144","split":"train","seed":195144,"voice":"M2","text":"내가 금액을 적을게. 팀별로 십 이상인 것만 모두 더해 줘.","target":["금액",true,"sum","ge",10]}
+{"id":"more145","split":"train","seed":195145,"voice":"F1","text":"십 이상인 금액이 있으면 팀마다 합계를 보고 싶어.","target":["금액",true,"sum","ge",10]}
+{"id":"more146","split":"train","seed":195146,"voice":"M3","text":"내가 시간을 적을게. 십 이상인 것만 평균이 궁금해.","target":["시간",false,"mean","ge",10]}
+{"id":"more147","split":"train","seed":195147,"voice":"M2","text":"십 이상인 시간이 있으면 평균을 보고 싶어.","target":["시간",false,"mean","ge",10]}
+{"id":"more148","split":"train","seed":195148,"voice":"M3","text":"내가 무게를 적을게. 이십보다 큰 것만 최대가 얼마야.","target":["무게",false,"high","gt",20]}
+{"id":"more149","split":"train","seed":195149,"voice":"F2","text":"이십 초과인 무게가 있으면 최댓값을 보고 싶어.","target":["무게",false,"high","gt",20]}
+{"id":"more150","split":"train","seed":195150,"voice":"F3","text":"내가 금액을 적을게. 팀별로 평균이 궁금해.","target":["금액",true,"mean","none",0]}
+{"id":"more151","split":"train","seed":195151,"voice":"M3","text":"금액이 있으면 팀마다 평균을 보고 싶어.","target":["금액",true,"mean","none",0]}
+{"id":"more152","split":"train","seed":195152,"voice":"M1","text":"내가 시간을 적을게. 이십 이상인 것만 모두 더해 줘.","target":["시간",false,"sum","ge",20]}
+{"id":"more153","split":"train","seed":195153,"voice":"M1","text":"이십 이상인 시간이 있으면 합계를 보고 싶어.","target":["시간",false,"sum","ge",20]}
+{"id":"more154","split":"train","seed":195154,"voice":"M1","text":"내가 점수를 적을게. 십보다 큰 것만 모두 더해 줘.","target":["점수",false,"sum","gt",10]}
+{"id":"more155","split":"train","seed":195155,"voice":"M3","text":"십 초과인 점수가 있으면 합계를 보고 싶어.","target":["점수",false,"sum","gt",10]}
+{"id":"more156","split":"train","seed":195156,"voice":"F2","text":"내가 점수를 적을게. 팀별로 이십보다 큰 것만 평균이 궁금해.","target":["점수",true,"mean","gt",20]}
+{"id":"more157","split":"train","seed":195157,"voice":"M2","text":"이십 초과인 점수가 있으면 팀마다 평균을 보고 싶어.","target":["점수",true,"mean","gt",20]}
+{"id":"more158","split":"train","seed":195158,"voice":"M3","text":"내가 점수를 적을게. 십 이상인 것만 모두 더해 줘.","target":["점수",false,"sum","ge",10]}
+{"id":"more159","split":"train","seed":195159,"voice":"F2","text":"십 이상인 점수가 있으면 합계를 보고 싶어.","target":["점수",false,"sum","ge",10]}
+{"id":"more160","split":"train","seed":195160,"voice":"M1","text":"내가 점수를 적을게. 팀별로 모두 더해 줘.","target":["점수",true,"sum","none",0]}
+{"id":"more161","split":"train","seed":195161,"voice":"F2","text":"점수가 있으면 팀마다 합계를 보고 싶어.","target":["점수",true,"sum","none",0]}
+{"id":"more162","split":"train","seed":195162,"voice":"F2","text":"내가 시간을 적을게. 팀별로 십보다 큰 것만 모두 더해 줘.","target":["시간",true,"sum","gt",10]}
+{"id":"more163","split":"train","seed":195163,"voice":"M3","text":"십 초과인 시간이 있으면 팀마다 합계를 보고 싶어.","target":["시간",true,"sum","gt",10]}
+{"id":"more164","split":"train","seed":195164,"voice":"F1","text":"내가 점수를 적을게. 십 이상인 것만 최대가 얼마야.","target":["점수",false,"high","ge",10]}
+{"id":"more165","split":"train","seed":195165,"voice":"F1","text":"십 이상인 점수가 있으면 최댓값을 보고 싶어.","target":["점수",false,"high","ge",10]}
+{"id":"more166","split":"train","seed":195166,"voice":"M2","text":"내가 무게를 적을게. 십 이상인 것만 최대가 얼마야.","target":["무게",false,"high","ge",10]}
+{"id":"more167","split":"train","seed":195167,"voice":"M3","text":"십 이상인 무게가 있으면 최댓값을 보고 싶어.","target":["무게",false,"high","ge",10]}
+{"id":"more168","split":"train","seed":195168,"voice":"M1","text":"내가 금액을 적을게. 모두 더해 줘.","target":["금액",false,"sum","none",0]}
+{"id":"more169","split":"train","seed":195169,"voice":"F1","text":"금액이 있으면 합계를 보고 싶어.","target":["금액",false,"sum","none",0]}
+{"id":"more170","split":"train","seed":195170,"voice":"F3","text":"내가 무게를 적을게. 팀별로 모두 더해 줘.","target":["무게",true,"sum","none",0]}
+{"id":"more171","split":"train","seed":195171,"voice":"M2","text":"무게가 있으면 팀마다 합계를 보고 싶어.","target":["무게",true,"sum","none",0]}
+{"id":"more172","split":"train","seed":195172,"voice":"F3","text":"내가 점수를 적을게. 이십 이상인 것만 평균이 궁금해.","target":["점수",false,"mean","ge",20]}
+{"id":"more173","split":"train","seed":195173,"voice":"M3","text":"이십 이상인 점수가 있으면 평균을 보고 싶어.","target":["점수",false,"mean","ge",20]}
+{"id":"more174","split":"train","seed":195174,"voice":"F3","text":"내가 무게를 적을게. 이십 이상인 것만 평균이 궁금해.","target":["무게",false,"mean","ge",20]}
+{"id":"more175","split":"train","seed":195175,"voice":"F1","text":"이십 이상인 무게가 있으면 평균을 보고 싶어.","target":["무게",false,"mean","ge",20]}
+{"id":"more176","split":"train","seed":195176,"voice":"M2","text":"내가 무게를 적을게. 팀별로 최대가 얼마야.","target":["무게",true,"high","none",0]}
+{"id":"more177","split":"train","seed":195177,"voice":"M1","text":"무게가 있으면 팀마다 최댓값을 보고 싶어.","target":["무게",true,"high","none",0]}
+{"id":"more178","split":"train","seed":195178,"voice":"M1","text":"내가 무게를 적을게. 이십 이상인 것만 모두 더해 줘.","target":["무게",false,"sum","ge",20]}
+{"id":"more179","split":"train","seed":195179,"voice":"F3","text":"이십 이상인 무게가 있으면 합계를 보고 싶어.","target":["무게",false,"sum","ge",20]}
+{"id":"more180","split":"train","seed":195180,"voice":"M3","text":"내가 금액을 적을게. 십 이상인 것만 최대가 얼마야.","target":["금액",false,"high","ge",10]}
+{"id":"more181","split":"train","seed":195181,"voice":"F1","text":"십 이상인 금액이 있으면 최댓값을 보고 싶어.","target":["금액",false,"high","ge",10]}
+{"id":"more182","split":"train","seed":195182,"voice":"M1","text":"내가 무게를 적을게. 이십보다 큰 것만 모두 더해 줘.","target":["무게",false,"sum","gt",20]}
+{"id":"more183","split":"train","seed":195183,"voice":"M2","text":"이십 초과인 무게가 있으면 합계를 보고 싶어.","target":["무게",false,"sum","gt",20]}
+{"id":"more184","split":"train","seed":195184,"voice":"F1","text":"내가 금액을 적을게. 십보다 큰 것만 최대가 얼마야.","target":["금액",false,"high","gt",10]}
+{"id":"more185","split":"train","seed":195185,"voice":"M3","text":"십 초과인 금액이 있으면 최댓값을 보고 싶어.","target":["금액",false,"high","gt",10]}
+{"id":"more186","split":"train","seed":195186,"voice":"F2","text":"내가 금액을 적을게. 팀별로 이십보다 큰 것만 모두 더해 줘.","target":["금액",true,"sum","gt",20]}
+{"id":"more187","split":"train","seed":195187,"voice":"F1","text":"이십 초과인 금액이 있으면 팀마다 합계를 보고 싶어.","target":["금액",true,"sum","gt",20]}
+{"id":"more188","split":"train","seed":195188,"voice":"F2","text":"내가 시간을 적을게. 십보다 큰 것만 최대가 얼마야.","target":["시간",false,"high","gt",10]}
+{"id":"more189","split":"train","seed":195189,"voice":"M2","text":"십 초과인 시간이 있으면 최댓값을 보고 싶어.","target":["시간",false,"high","gt",10]}
+{"id":"more190","split":"train","seed":195190,"voice":"M1","text":"내가 점수를 적을게. 모두 더해 줘.","target":["점수",false,"sum","none",0]}
+{"id":"more191","split":"train","seed":195191,"voice":"F3","text":"점수가 있으면 합계를 보고 싶어.","target":["점수",false,"sum","none",0]}
+{"id":"more192","split":"negative","seed":195192,"voice":"M2","text":"점수 기록은 지워 줘.","target":null}
+{"id":"more193","split":"negative","seed":195193,"voice":"F1","text":"엑셀에서 점수 합계를 가져와 줘.","target":null}
+{"id":"more194","split":"negative","seed":195194,"voice":"F3","text":"점수 사진을 찍어 줘.","target":null}
+{"id":"more195","split":"negative","seed":195195,"voice":"F1","text":"팀별 점수 기록을 친구에게 보내 줘.","target":null}
+{"id":"more196","split":"negative","seed":195196,"voice":"M2","text":"내일 점수 확인하라고 알려 줘.","target":null}
+{"id":"more197","split":"negative","seed":195197,"voice":"F2","text":"지금 점수 알려 줄래?","target":null}
+{"id":"more198","split":"negative","seed":195198,"voice":"M2","text":"금액 기록은 지워 줘.","target":null}
+{"id":"more199","split":"negative","seed":195199,"voice":"F2","text":"엑셀에서 금액 합계를 가져와 줘.","target":null}
+{"id":"more200","split":"negative","seed":195200,"voice":"F3","text":"금액 사진을 찍어 줘.","target":null}
+{"id":"more201","split":"negative","seed":195201,"voice":"F3","text":"팀별 금액 기록을 친구에게 보내 줘.","target":null}
+{"id":"more202","split":"negative","seed":195202,"voice":"F2","text":"내일 금액 확인하라고 알려 줘.","target":null}
+{"id":"more203","split":"negative","seed":195203,"voice":"F2","text":"지금 금액 알려 줄래?","target":null}
+{"id":"more204","split":"negative","seed":195204,"voice":"F1","text":"시간 기록은 지워 줘.","target":null}
+{"id":"more205","split":"negative","seed":195205,"voice":"M2","text":"엑셀에서 시간 합계를 가져와 줘.","target":null}
+{"id":"more206","split":"negative","seed":195206,"voice":"M1","text":"시간 사진을 찍어 줘.","target":null}
+{"id":"more207","split":"negative","seed":195207,"voice":"M3","text":"팀별 시간 기록을 친구에게 보내 줘.","target":null}
+{"id":"more208","split":"negative","seed":195208,"voice":"F1","text":"내일 시간 확인하라고 알려 줘.","target":null}
+{"id":"more209","split":"negative","seed":195209,"voice":"F2","text":"지금 시간 알려 줄래?","target":null}
+{"id":"more210","split":"negative","seed":195210,"voice":"M2","text":"무게 기록은 지워 줘.","target":null}
+{"id":"more211","split":"negative","seed":195211,"voice":"F2","text":"엑셀에서 무게 합계를 가져와 줘.","target":null}
+{"id":"more212","split":"negative","seed":195212,"voice":"F3","text":"무게 사진을 찍어 줘.","target":null}
+{"id":"more213","split":"negative","seed":195213,"voice":"M3","text":"팀별 무게 기록을 친구에게 보내 줘.","target":null}
+{"id":"more214","split":"negative","seed":195214,"voice":"F2","text":"내일 무게 확인하라고 알려 줘.","target":null}
+{"id":"more215","split":"negative","seed":195215,"voice":"M3","text":"지금 무게 알려 줄래?","target":null}
+{"id":"more216","split":"negative","seed":195216,"voice":"F2","text":"지출 기록은 지워 줘.","target":null}
+{"id":"more217","split":"negative","seed":195217,"voice":"F1","text":"엑셀에서 지출 합계를 가져와 줘.","target":null}
+{"id":"more218","split":"negative","seed":195218,"voice":"M2","text":"지출 사진을 찍어 줘.","target":null}
+{"id":"more219","split":"negative","seed":195219,"voice":"F2","text":"팀별 지출 기록을 친구에게 보내 줘.","target":null}
+{"id":"more220","split":"negative","seed":195220,"voice":"F3","text":"내일 지출 확인하라고 알려 줘.","target":null}
+{"id":"more221","split":"negative","seed":195221,"voice":"F2","text":"지금 지출 알려 줄래?","target":null}
+{"id":"more222","split":"negative","seed":195222,"voice":"M1","text":"매출 기록은 지워 줘.","target":null}
+{"id":"more223","split":"negative","seed":195223,"voice":"F2","text":"엑셀에서 매출 합계를 가져와 줘.","target":null}
+{"id":"more224","split":"negative","seed":195224,"voice":"F2","text":"매출 사진을 찍어 줘.","target":null}
+{"id":"more225","split":"negative","seed":195225,"voice":"M2","text":"팀별 매출 기록을 친구에게 보내 줘.","target":null}
+{"id":"more226","split":"negative","seed":195226,"voice":"M1","text":"내일 매출 확인하라고 알려 줘.","target":null}
+{"id":"more227","split":"negative","seed":195227,"voice":"M2","text":"지금 매출 알려 줄래?","target":null}
+{"id":"more228","split":"negative","seed":195228,"voice":"M1","text":"전화번호 기록은 지워 줘.","target":null}
+{"id":"more229","split":"negative","seed":195229,"voice":"M1","text":"엑셀에서 전화번호 합계를 가져와 줘.","target":null}
+{"id":"more230","split":"negative","seed":195230,"voice":"F3","text":"전화번호 사진을 찍어 줘.","target":null}
+{"id":"more231","split":"negative","seed":195231,"voice":"M2","text":"팀별 전화번호 기록을 친구에게 보내 줘.","target":null}
+{"id":"more232","split":"negative","seed":195232,"voice":"F1","text":"내일 전화번호 확인하라고 알려 줘.","target":null}
+{"id":"more233","split":"negative","seed":195233,"voice":"M2","text":"지금 전화번호 알려 줄래?","target":null}
+{"id":"more234","split":"negative","seed":195234,"voice":"M3","text":"온도 기록은 지워 줘.","target":null}
+{"id":"more235","split":"negative","seed":195235,"voice":"F2","text":"엑셀에서 온도 합계를 가져와 줘.","target":null}
+{"id":"more236","split":"negative","seed":195236,"voice":"F2","text":"온도 사진을 찍어 줘.","target":null}
+{"id":"more237","split":"negative","seed":195237,"voice":"F3","text":"팀별 온도 기록을 친구에게 보내 줘.","target":null}
+{"id":"more238","split":"negative","seed":195238,"voice":"M2","text":"내일 온도 확인하라고 알려 줘.","target":null}
+{"id":"more239","split":"negative","seed":195239,"voice":"M1","text":"지금 온도 알려 줄래?","target":null}
+{"id":"more240","split":"negative","seed":195240,"voice":"M1","text":"타이머를 맞춰 줘.","target":null}
+{"id":"more241","split":"negative","seed":195241,"voice":"M2","text":"잠시만, 타이머를 맞춰 줘.","target":null}
+{"id":"more242","split":"negative","seed":195242,"voice":"M1","text":"부탁이 있어. 타이머를 맞춰 줘.","target":null}
+{"id":"more243","split":"negative","seed":195243,"voice":"M3","text":"노래를 들려 줘.","target":null}
+{"id":"more244","split":"negative","seed":195244,"voice":"M1","text":"잠시만, 노래를 들려 줘.","target":null}
+{"id":"more245","split":"negative","seed":195245,"voice":"F3","text":"부탁이 있어. 노래를 들려 줘.","target":null}
+{"id":"more246","split":"negative","seed":195246,"voice":"F2","text":"일정을 열어 줘.","target":null}
+{"id":"more247","split":"negative","seed":195247,"voice":"M1","text":"잠시만, 일정을 열어 줘.","target":null}
+{"id":"more248","split":"negative","seed":195248,"voice":"F3","text":"부탁이 있어. 일정을 열어 줘.","target":null}
+{"id":"more249","split":"negative","seed":195249,"voice":"F3","text":"날씨가 어때.","target":null}
+{"id":"more250","split":"negative","seed":195250,"voice":"M3","text":"잠시만, 날씨가 어때.","target":null}
+{"id":"more251","split":"negative","seed":195251,"voice":"F2","text":"부탁이 있어. 날씨가 어때.","target":null}
+{"id":"more252","split":"negative","seed":195252,"voice":"F1","text":"메모를 저장해 줘.","target":null}
+{"id":"more253","split":"negative","seed":195253,"voice":"F3","text":"잠시만, 메모를 저장해 줘.","target":null}
+{"id":"more254","split":"negative","seed":195254,"voice":"M1","text":"부탁이 있어. 메모를 저장해 줘.","target":null}
+{"id":"more255","split":"negative","seed":195255,"voice":"F3","text":"버스를 찾아 줘.","target":null}
+{"id":"more256","split":"negative","seed":195256,"voice":"M1","text":"잠시만, 버스를 찾아 줘.","target":null}
+{"id":"more257","split":"negative","seed":195257,"voice":"F2","text":"부탁이 있어. 버스를 찾아 줘.","target":null}
+{"id":"more258","split":"negative","seed":195258,"voice":"F3","text":"장보기 목록이 필요해.","target":null}
+{"id":"more259","split":"negative","seed":195259,"voice":"M2","text":"잠시만, 장보기 목록이 필요해.","target":null}
+{"id":"more260","split":"negative","seed":195260,"voice":"M2","text":"부탁이 있어. 장보기 목록이 필요해.","target":null}
+{"id":"more261","split":"negative","seed":195261,"voice":"M2","text":"운동을 시작하고 싶어.","target":null}
+{"id":"more262","split":"negative","seed":195262,"voice":"F3","text":"잠시만, 운동을 시작하고 싶어.","target":null}
+{"id":"more263","split":"negative","seed":195263,"voice":"M1","text":"부탁이 있어. 운동을 시작하고 싶어.","target":null}
