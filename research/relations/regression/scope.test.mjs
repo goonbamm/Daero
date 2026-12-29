@@ -79,3 +79,71 @@ test('transfers cannot be split by a unilateral delete', () => {
   ]
   assert.throws(() => make([...pair, ['remove', 'Cut', 4]]), /transfer/)
 })
+test('sibling fields and shares outside their population cannot leak into an aggregate', () => {
+  assert.throws(
+    () =>
+      make([
+        key,
+        value,
+        ['append', 'Save', 0, 1],
+        ['text', 'Name'],
+        ['append', 'Store', 3],
+        ['gSum', '', 4, 3, 1],
+        ['table', 'Totals', 5, 3, 1],
+      ]),
+    /out of scope/
+  )
+  const s = [
+    key,
+    ['check', 'Member'],
+    ['check', 'Paid'],
+    ['upsert', 'Submit', 0, 1, 2],
+    ['where', '', 3, 1],
+    ['num', 'Bill', 100],
+    ['share', 'Pay', 4, 5, 2],
+  ]
+  assert.throws(() => make([...s, ['table', 'Totals', 3, 0, 6]]), /out of scope/)
+  assert.doesNotThrow(() => make([...s, ['table', 'Totals', 4, 0, 6]]))
+})
+test('editing survives a prior deletion, not a schema change', () => {
+  const s = [
+    key,
+    value,
+    ['append', 'Add', 0, 1],
+    ['edit', 'Edit', 2],
+    ['remove', 'Delete', 2],
+    ['table', 'All', 2, 0, 1],
+  ]
+  const m = make(s)
+  for (const [k, v] of [
+    ['a', 10],
+    ['b', 99],
+  ]) {
+    m.set('Key', k)
+    m.set('Total', v)
+    m.press('Add')
+  }
+  m.press('Edit', 1)
+  m.set('Total', 200)
+  m.press('Delete', 0)
+  m.press('Add')
+  assert.deepEqual(view(m), [['b', 200]])
+  const changed = structuredClone(s)
+  changed[2] = ['append', 'Add', 1, 0]
+  const next = lower(encode('Local', changed)).source
+  for (const sameTurn of [false, true]) assert.deepEqual(view(m.fork(next, { sameTurn })), [])
+})
+test('an aggregate can guard a write', () => {
+  const m = make([
+    key,
+    ['append', 'Save', 0],
+    ['count', '', 1],
+    ['const', '', 2],
+    ['lt', '', 2, 3],
+    ['guard', '', 1, 4],
+  ])
+  m.set('Key', 'a')
+  assert.equal(m.press('Save'), true)
+  assert.equal(m.press('Save'), true)
+  assert.equal(m.press('Save'), false)
+})

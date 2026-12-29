@@ -50,11 +50,18 @@ export function graphFor(packet) {
   const items = []
   const buttons = new Set()
   const labels = new Set()
+  const storedFields = new Set(
+    slots.flatMap(([op, , ...args]) =>
+      op === 'appendTo' ? args.slice(1) : ['append', 'upsert', 'register'].includes(op) ? args : []
+    )
+  )
   const relation = (x, cols, tree, ...parents) => {
     unique(cols)
     x.cols = cols
     x.source = symbol(x)
     x.blocked = new Set(parents.flatMap((p) => [...p.blocked, ...p.cols]))
+    const preservesRows = ['where', 'top', 'bottom', 'rank', 'joinSum', 'missing'].includes(x.op)
+    x.lineage = new Set([x, ...(preservesRows ? parents[0].lineage : [])])
     if (tree) nodes.push(['let', identifier(x), tree])
   }
   // Limit expansion independently of Flow's AST and VM limits.
@@ -62,6 +69,8 @@ export function graphFor(packet) {
   function val(x, scope = null, hoist = false) {
     check(--remaining >= 0 && x?.type, 'scalar required')
     if (scope?.cols.includes(x)) return cell(column(scope, x))
+    if (scope && x.field) check(!storedFields.has(x.id), 'field out of scope')
+    if (x.bound) check(scope?.lineage.has(x.bound), 'conditional share out of scope')
     if (x.op !== 'global') check(!scope?.blocked.has(x), 'column out of scope')
     if (x.symbol !== undefined) return x.symbol
     check(x.f, 'unbound expression')
@@ -149,12 +158,16 @@ export function graphFor(packet) {
               ? ['append', table, entry]
               : yes(adding, ['append', table, entry], set(table, index, entry))
         }
-        nodes.push(['state', identifier(x), row()])
+        // Declarations are also the VM's migration key. Empty tables with
+        // different write schemas must not share the same initializer.
+        const schema = row(op, ...inputs.map((y) => y.type + ' ' + y.label))
+        const empty = ['slice', schema, 0, 0]
+        nodes.push(['state', identifier(x), empty])
         const writes = [[identifier(x), update]]
         if (editing) {
           check(append, 'keyed rows use the key for editing')
           x.edit = edit
-          nodes.push(['state', edit, -1])
+          nodes.push(['state', edit, ['-', len(empty), 1]])
           writes.push([edit, -1])
         }
         x.button = button(x, when, writes)
@@ -164,6 +177,10 @@ export function graphFor(packet) {
         stored(r)
         check(a.type === 'check')
         r.button[2] = and(r.button[2], val(a))
+        // Guards apply to this write button. A predicate may use a let
+        // declared after the table, such as a count of existing entries.
+        nodes.splice(nodes.indexOf(r.button), 1)
+        nodes.push(r.button)
         break
       case 'edit':
         stored(r)
@@ -183,14 +200,22 @@ export function graphFor(packet) {
           'deletion would orphan a dependent row or split a transfer'
         )
         const writes = [[identifier(r), op === 'clear' ? row() : ['remove', ref(r), '$i']]]
-        if (r.edit) writes.push([r.edit, -1])
+        if (r.edit) {
+          const editing = '$' + r.edit
+          const next = yes(
+            equal(editing, '$i'),
+            -1,
+            yes(['>', editing, '$i'], ['-', editing, 1], editing)
+          )
+          writes.push([r.edit, op === 'clear' ? -1 : next])
+        }
         if (op === 'clear') button(x, ['>', len(ref(r)), 0], writes)
         else output('list', x, ref(r), writes)
         break
       }
       case 'replace': {
         const root = r.origin ?? r
-        keyed(root)
+        check(root.op === 'upsert', 'replace requires an upsert table')
         check(root.cols[0] === a && b !== a && b.type === c.type)
         const i = ['index', map(ref(root), cell(0)), '$it']
         const pos = column(root, b)
@@ -270,6 +295,7 @@ export function graphFor(packet) {
         x.type = 'num'
         if (!b) x.symbol = split
         else {
+          x.bound = r
           x.args = [b]
           x.f = (member) => yes(member, split, 0)
         }
