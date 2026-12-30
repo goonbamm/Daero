@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+  />
+  <title>Daero • 소형 언어 모델로 설계한 첫 앱 평가</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      color: #182037;
+      margin: 0;
+      font:
+        16px/1.6 system-ui,
+        sans-serif;
+      letter-spacing: -0.03em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    header {
+      border-bottom: 1px solid #dce1eb;
+    }
+    header > div,
+    main {
+      max-width: 1010px;
+      margin: auto;
+      padding: 0 24px;
+    }
+    header > div {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-block: 17px;
+      font-size: 14px;
+      color: #515e7c;
+    }
+    strong {
+      color: #2e50ec;
+    }
+    header b {
+      font-size: 24px;
+      color: #131a2e;
+      letter-spacing: -1.4px;
+    }
+    header span:last-child {
+      margin-left: auto;
+      font: 12px monospace;
+    }
+    h1,
+    h2 {
+      line-height: 1.3;
+      letter-spacing: -0.05em;
+    }
+    h1 {
+      font-size: clamp(29px, 4.2vw, 43px);
+      margin: 42px 0 12px;
+    }
+    h2 {
+      margin: 40px 0 12px;
+      font-size: 24px;
+    }
+    p {
+      margin: 10px 0;
+      color: #43526e;
+    }
+    button,
+    select {
+      border: 1px solid #c8d0e3;
+      background: white;
+      border-radius: 9px;
+      color: #253350;
+      font: inherit;
+      font-size: 14px;
+      padding: 9px 13px;
+      cursor: pointer;
+    }
+    button[aria-pressed='true'] {
+      background: #2e50ec;
+      color: white;
+      border-color: transparent;
+    }
+    #summary tr:hover {
+      background: #f0f4ff;
+    }
+    #summary button {
+      border: 0;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      background: transparent;
+      border-bottom: 1px dotted #92a2c1;
+      border-radius: 0;
+      padding: 0;
+    }
+    #summary button:hover {
+      color: #2e50ec;
+    }
+    button:hover,
+    select:hover {
+      border-color: #2e50ec;
+    }
+    nav,
+    .flex {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav {
+      margin: 28px 0 15px;
+    }
+    table {
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    th,
+    td {
+      text-align: right;
+      padding: 10px 9px;
+      border-bottom: 1px solid #e1e6ef;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+    th {
+      font-size: 13px;
+      color: #556484;
+      background: #f5f7fb;
+    }
+    .active {
+      color: #2347ed;
+      background: #eef3ff;
+      font-weight: 650;
+    }
+    meter {
+      width: 110px;
+      vertical-align: middle;
+      margin-right: 14px;
+      height: 14px;
+      accent-color: #3152ea;
+    }
+    meter::-webkit-meter-bar {
+      background: #dfe6f2;
+      border: none;
+    }
+    meter::-webkit-meter-optimum-value {
+      background: #3152ea;
+    }
+    .note,
+    footer {
+      font-size: 14px;
+      color: #52607b;
+    }
+    section {
+      margin-top: 18px;
+      border: 1px solid #d8dfee;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+    }
+    #grid button {
+      padding: 8px 0;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    #grid button.good:not([aria-pressed='true']) {
+      background: #dff7ee;
+      color: #086b52;
+      border-color: #90d3bd;
+    }
+    #grid button.missing:not([aria-pressed='true']) {
+      background: #f4f5f9;
+      color: #707c94;
+      border-color: #e6eaf2;
+    }
+    blockquote {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.6;
+      margin: 0;
+      background: #f5f8ff;
+      padding: 20px;
+    }
+    article {
+      padding: 15px 20px;
+    }
+    article p {
+      margin: 5px 0 12px;
+    }
+    details {
+      padding: 12px 0;
+      border-top: 1px solid #e1e6ef;
+    }
+    summary {
+      cursor: pointer;
+      color: #2948bb;
+      font-weight: 600;
+    }
+    pre {
+      padding: 16px;
+      background: #171e33;
+      color: #e6edff;
+      font: 13px/1.65 monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      border-radius: 9px;
+    }
+    footer {
+      border-top: 1px solid #dce2ef;
+      margin: 30px 0 50px;
+      padding-top: 20px;
+    }
+    @media (max-width: 650px) {
+      header > div,
+      main {
+        padding-inline: 15px;
+      }
+      body {
+        font-size: 15px;
+      }
+      header span:last-child,
+      meter {
+        display: none;
+      }
+      td,
+      th {
+        font-size: 12px;
+        padding: 9px 4px;
+      }
+      #grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      blockquote {
+        font-size: 16px;
+      }
+      nav button {
+        padding-inline: 9px;
+      }
+      select {
+        max-width: 100%;
+      }
+      article,
+      blockquote {
+        padding: 14px;
+      }
+    }
+  </style>
+  <header>
+    <div><b>Daero</b><span>CPU 실험 보고서</span><span>ea1380e · E5</span></div>
+  </header>
+  <main>
+    <h1>목적 분류 점수는 올랐지만, 완성한 앱은 늘지 않았습니다</h1>
+    <p>
+      다섯 방식 모두 새 자유 요청 <strong>32건 중 0건</strong>을 해결했습니다. E5를 결합한 설계기는
+      앱 19개를 제안했지만 처음부터 사용자의 요구를 충족한 앱은 없었습니다. 별도 계산 진단에서는
+      기존 검증기와 같은 3건에 성공했고, 처리 시간의 95백분위수는 5.04ms에서 12.11ms로 늘어나 10ms
+      목표를 넘겼습니다.
+    </p>
+    <details>
+      <summary>사전학습 모델이 맡은 역할과 선택 기준</summary>
+      <p>
+        문장을 읽는 multilingual-E5-small의 앞 3개 층은 그대로 두고 384차원 문장 벡터에서 목적
+        34가지를 구별하는 가중치 13,056개를 학습했습니다. 문자 대조군은 같은 설계기에서 문장 벡터
+        대신 글자 조합을 사용합니다.
+      </p>
+      <p>
+        개발 예문 331건으로 학습하고 따로 둔 68건을 분류했습니다. 문자 대조군은 22건, E5 앞 3층은
+        29건, 6층은 23건, 전체 12층은 32건을 맞혔습니다. 인코더 p95가 5ms 이하인 후보 중 가장 많이
+        맞힌 3층(1.64ms)을 골라 399건으로 다시 학습했습니다.
+      </p>
+      <p>
+        설계기는 분류 후보와 문장에 나타난 단서를 함께 읽습니다. 동작형은 기존 위젯과 실행기에
+        연결하고, 기록형은 입력과 계산 구조를 검사합니다. 일부 복합 계산은 분류를 건너뛰고 기존
+        검증기에 맡깁니다. 아래 점수는 이 전체 과정이 내놓은 첫 앱의 성적입니다.
+      </p>
+      <p>
+        새 자유 요청 32건 중 26건에서 E5를 호출했고 11건이 새 분류를 따라 앱을 만들었습니다. 계산
+        진단에서는 E5를 7번 호출했습니다. 맞힌 세 앱은 모두 기존 경로가 만들었습니다.
+      </p>
+    </details>
+    <nav><button id="free">자유 요청 32개</button><button id="records">계산 진단 16개</button></nav>
+    <table>
+      <thead>
+        <tr>
+          <th>방식</th>
+          <th>성공</th>
+          <th>제안</th>
+          <th>p50 (ms)</th>
+          <th>p95 (ms)</th>
+        </tr>
+      </thead>
+      <tbody id="summary"></tbody>
+    </table>
+    <p id="explain" class="note"></p>
+    <p id="latency" class="note"></p>
+    <details>
+      <summary>처리 순서를 바꾸면 빨라질까?</summary>
+      <p>
+        채점 후 같은 48개 문장을 사용한 별도 실험입니다. 인코더가 작동하는 동안 기존 검증기로 대안을
+        미리 계산했습니다. 두 방식 모두 20회씩 실행했고 매번 처음 저장한 앱과 일치했습니다. CPU
+        작업량은 늘 수 있습니다.
+      </p>
+      <p id="schedule"></p>
+    </details>
+    <h2>요청별 결과</h2>
+    <div class="flex">
+      <select id="mode" aria-label="설계 방식"></select
+      ><span class="note">파랑은 선택한 요청, 초록은 성공, 흰색은 실패, 회색은 미제안입니다.</span>
+    </div>
+    <div id="grid"></div>
+    <section aria-live="polite">
+      <blockquote id="prompt"></blockquote>
+      <article>
+        <strong id="verdict"></strong>
+        <p id="detail"></p>
+        <p id="criterion"></p>
+        <p class="note" id="relation"></p>
+        <details id="history">
+          <summary>입력 순서와 기대값</summary>
+          <pre id="trace"></pre>
+        </details>
+        <details id="code">
+          <summary>처음 제안한 앱 정의</summary>
+          <pre id="source"></pre>
+        </details>
+      </article>
+    </section>
+    <h2>기존 계산은 얼마나 유지했나</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>기존 문항</th>
+          <th>병렬</th>
+          <th>검증기</th>
+          <th>문자</th>
+          <th>E5 결합</th>
+        </tr>
+      </thead>
+      <tbody id="dev"></tbody>
+    </table>
+    <p>
+      각 숫자는 정답 수입니다. 개발용 두 묶음에서는 기존 검증기가 맞힌 문항을 모두 유지했습니다.
+      마지막 회귀 검사에서는 검증기보다 두 건을 더 맞히고 한 건을 놓쳤습니다. 이미 본 자료이므로 새
+      요청의 성적과 따로 봐야 합니다.
+    </p>
+    <h2>스트리밍 음성 128개</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>경로</th>
+          <th>성공</th>
+          <th>수동 종료 p95</th>
+          <th>무음 대기 포함 p95</th>
+        </tr>
+      </thead>
+      <tbody id="old"></tbody>
+    </table>
+    <p>
+      기존 개발 요청 64건을 두 합성 음성으로 재생한 기록입니다. 저장된 Zipformer 패킷별 처리 시간에
+      이번 CPU 설계 시간을 더해 추정했습니다. 수동 종료 후 E5 결합은 기존 검증기의 정답 중 네 건을
+      놓쳤습니다. 마지막 열은 자동 종료에서 잘린 13건을 제외한 115건의 추정치입니다.
+    </p>
+    <footer>
+      구현과 채점 기준을 동결한 뒤 독립 AI 작성자 세 명이 한국어 요청을 작성했습니다. 이 작은
+      표본으로 실제 사용자 전체의 성공률을 추정하기는 어렵습니다. CPU는 Intel Xeon Platinum 8573C,
+      Node.js 24.22.3입니다. 각 문항을 한 번 예열한 후 방식과 문항 순서를 바꿔 10회 측정했습니다.
+      세션 생성부터 첫 확정까지 토큰화와 프로세스 간 통신, 검증을 포함합니다. 화면 렌더링과 모델
+      초기 로딩은 제외합니다.
+    </footer>
+  </main>
+  <script>
+    const data = __RESULTS__
+    const names = {
+      release: '공개판',
+      parallel: '기존 병렬',
+      guard: '기존 검증기',
+      lexical: '문자 대조군',
+      semantic: 'E5 결합',
+    }
+    const why = {
+      'no offer': '앱을 제안하지 않았습니다.',
+      input: '필요한 입력이 맞지 않습니다.',
+      display: '필요한 출력 형식이 없습니다.',
+      match: '모든 단계와 취소·재입력이 일치했습니다.',
+      'value-or-control': '첫 계산 또는 저장에 실패했습니다.',
+      'value-or-state': '입력 후 계산값 또는 저장 상태가 달랐습니다.',
+      'no-program': '검사 가능한 단일 프로그램이 아닙니다.',
+      'no-submit': '저장할 수 없습니다.',
+      'missing-input': '필수 입력이 빠졌습니다.',
+    }
+    const $ = (s) => document.getElementById(s)
+    let track = 'free',
+      index = 1
+    for (const [value, title] of Object.entries(names)) $('mode').add(new Option(title, value))
+    $('mode').value = 'semantic'
+    const fmt = (x) => JSON.stringify(x)
+    function draw() {
+      const mode = $('mode').value
+      for (const name of ['free', 'records']) $(name).setAttribute('aria-pressed', name === track)
+      $('summary').replaceChildren()
+      for (const [k, s] of Object.entries(data.summary[track])) {
+        const tr = $('summary').insertRow()
+        if (mode === k) tr.className = 'active'
+        for (const v of [
+          names[k],
+          s.hit + ' / ' + s.n,
+          s.offered,
+          s.ms.p50.toFixed(2),
+          s.ms.p95.toFixed(2),
+        ])
+          tr.insertCell().textContent = v
+        const b = document.createElement('button')
+        b.textContent = names[k]
+        b.setAttribute('aria-pressed', k === mode)
+        b.onclick = () => {
+          $('mode').value = k
+          draw()
+          $('summary').querySelector('.active button').focus({ preventScroll: true })
+        }
+        tr.cells[0].replaceChildren(b)
+        const bar = document.createElement('meter')
+        bar.max = s.n
+        bar.value = s.hit
+        bar.setAttribute('aria-label', names[k] + ' 성공 수')
+        tr.cells[1].prepend(bar)
+      }
+      const list = data[track],
+        item = list[index],
+        id = item.id,
+        x = data.grades[id][mode],
+        a = data.answers[id][mode]
+      $('explain').textContent =
+        track === 'free'
+          ? '제안은 앱을 내놓은 건수입니다. 같은 요청의 동일한 앱을 합친 41건을 방식 이름을 가리고 두 차례 검토했습니다. 첫 앱으로 목적을 달성해야 성공입니다.'
+          : '정답 129개를 별도 코드로 대조했습니다. 연속 입력, 마지막 입력 취소와 재입력까지 값이 모두 맞아야 성공입니다. 필드명과 단위의 적절성은 평가하지 않았습니다.'
+      const stats = data.summary[track][mode]
+      $('latency').textContent =
+        '표의 p50은 중앙값, p95는 95백분위수이며 미제안도 포함합니다. ' +
+        names[mode] +
+        '에서 앱을 제안한 ' +
+        stats.offered +
+        '건만 보면 p95는 ' +
+        stats.offeredMs.p95.toFixed(2) +
+        'ms입니다.'
+      $('grid').replaceChildren()
+      list.forEach(({ id }, i) => {
+        const b = document.createElement('button'),
+          r = data.grades[id][mode]
+        b.textContent = id
+        b.className = r.hit ? 'good' : r.offered ? '' : 'missing'
+        b.setAttribute('aria-pressed', i === index)
+        b.setAttribute('aria-label', id + ' ' + (r.hit ? '성공' : r.offered ? '실패' : '미제안'))
+        b.onclick = () => {
+          index = i
+          draw()
+          $('grid').children[i].focus({ preventScroll: true })
+        }
+        $('grid').append(b)
+      })
+      $('prompt').textContent = id + '   “' + item.text + '”'
+      $('verdict').textContent =
+        names[mode] + '  ·  ' + (x.hit ? '기능 통과' : x.offered ? '실패' : '미제안')
+      $('detail').textContent =
+        (why[x.reason] || x.reason) +
+        (x.example
+          ? '  ' +
+            x.example.step +
+            '번째 입력의 기대값은 ' +
+            fmt(x.example.expected) +
+            '이고 실제 값은 ' +
+            fmt(x.example.observed) +
+            '입니다.'
+          : '')
+      $('criterion').textContent = item.success
+        ? '통과하려면 · ' + item.success
+        : '필수 입력은 ' + item.fields.map((f) => f[1]).join(', ') + '입니다.'
+      const comparison = data.schedule[track].summary
+      $('schedule').textContent =
+        '현재 선택한 자료의 p95는 순차 실행 ' +
+        comparison.serial.ms.p95.toFixed(2) +
+        'ms, 동시 실행 ' +
+        comparison.overlap.ms.p95.toFixed(2) +
+        'ms입니다. 위의 첫 실험과 측정 시점이 다릅니다.'
+      const route = data.decisions[id][mode]
+      const describe =
+        route &&
+        [
+          route.prediction ? '분류 1순위 ' + route.prediction.top[0][0] : '분류 생략',
+          route.label ? '선택 ' + route.label : '',
+          '최종 경로 ' + route.path,
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      const g = data.grades[id].guard
+      const contrast =
+        mode === 'guard'
+          ? ''
+          : '기존 검증기와 비교 · ' +
+            (!g.offered && !x.offered
+              ? '양쪽 모두 미제안'
+              : x.key === g.key
+                ? '같은 앱'
+                : !g.offered
+                  ? '검증기만 미제안'
+                  : !x.offered
+                    ? '검증기만 제안'
+                    : '서로 다른 앱')
+      $('relation').style.whiteSpace = 'pre-line'
+      $('relation').textContent = [
+        x.key && data.second[x.key] && '독립 재검토 · ' + data.second[x.key],
+        contrast,
+        describe,
+        '이 요청의 처리 시간 · 중앙값 ' +
+          x.ms.p50.toFixed(2) +
+          'ms · 10회 중 최댓값 ' +
+          x.ms.p95.toFixed(2) +
+          'ms',
+      ]
+        .filter(Boolean)
+        .join('\n')
+      $('history').hidden = !item.rows
+      $('trace').textContent =
+        item.rows
+          ?.map((r, i) => i + 1 + '   ' + fmt(r) + '  →  ' + fmt(item.expected[i]))
+          .join('\n') || ''
+      $('code').hidden = !a.length
+      $('source').textContent = (a.length === 1 && a[0]?.source) || JSON.stringify(a, null, 2)
+    }
+    $('free').onclick = () => {
+      track = 'free'
+      index = 1
+      draw()
+    }
+    $('records').onclick = () => {
+      track = 'records'
+      index = 0
+      draw()
+    }
+    $('mode').onchange = draw
+    for (const [k, label] of Object.entries({
+      older: '개발 · 기존 64',
+      contrast: '개발 · 대조 56',
+      parallel: '병렬 회귀 · 16',
+      execute: '실행 회귀 · 32',
+      guard: '검증 회귀 · 16',
+    })) {
+      const row = $('dev').insertRow(),
+        item = data.dev[k]
+      for (const x of [label, item.parallel, item.guard, item.lexical, item.semantic])
+        row.insertCell().textContent = x
+    }
+    for (const k of ['parallel', 'guard', 'semantic']) {
+      const row = $('old').insertRow(),
+        v = data.speech.full[k]
+      for (const x of [
+        names[k],
+        v.hit + ' / 128',
+        v.latencyMs.p95.toFixed(1) + ' ms',
+        data.speech.auto[k].endAfterFileMsIfComplete.p95.toFixed(1) + ' ms',
+      ])
+        row.insertCell().textContent = x
+    }
+    draw()
+  </script>
+</html>

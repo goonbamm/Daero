@@ -60,11 +60,19 @@ export function classifier(kind) {
     return JSON.parse(msg)
   }
   if (!read(60000).ready) throw new Error('Failed to start local encoder')
-  const predict = (text) => {
+  const predict = (text, duringInference) => {
     if (closed || typeof text !== 'string' || text.length > 512)
       throw new Error('Invalid classification call')
     if (Atomics.compareExchange(state, 0, 1, 0) !== 1) throw new Error('Local encoder unavailable')
     worker.postMessage(JSON.stringify(text))
+    if (duringInference) {
+      try {
+        duringInference()
+      } catch (error) {
+        read(10000) // drain this reply before reusing the single-slot mailbox
+        throw error
+      }
+    }
     return read(10000)
   }
   predict.close = () => {

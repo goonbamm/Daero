@@ -309,7 +309,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const port = Number(process.env.PORT || 3000)
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('Invalid PORT')
   const { createSemantic } = await import('./planner.mjs')
-  const server = await demoServer(createSemantic())
+  const server = await demoServer(
+    createSemantic('encoder', { overlap: process.env.OVERLAP === '1' })
+  )
   server.listen(port, '127.0.0.1', () =>
     console.log('Daero http://127.0.0.1:' + server.address().port)
   )

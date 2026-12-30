@@ -133,14 +133,15 @@ function checked(specs) {
   for (const app of specs) if (app.type === 'program') createMachine(app.source)
   return true
 }
-export function createSemantic(kind = 'encoder') {
+export function createSemantic(kind = 'encoder', { overlap = false } = {}) {
   const guard = createGuard(),
     predict = classifier(kind)
   const inspect = (text, base = []) => {
     let prediction = null
+    let speculative
     const answer = (path, specs, extra = {}) => ({ path, specs, prediction, ...extra })
     const fallback = () => {
-      const old = guard.inspect(text, base)
+      const old = speculative ?? guard.inspect(text, base)
       return { ...old, path: 'guard/' + old.path, prediction }
     }
     if (!accepted(text)) return answer('blocked', null)
@@ -158,7 +159,16 @@ export function createSemantic(kind = 'encoder') {
       return fallback()
     if (complex.test(s) && !/(?:할인|세일|진행률|달성률|카운터|점수판|타이머)/.test(s))
       return fallback()
-    prediction = predict(text)
+    // Optional scheduling experiment. The guard is pure. Its proposed specs
+    // never enter session state unless the original routing calls fallback().
+    prediction = predict(
+      text,
+      overlap
+        ? () => {
+            speculative = guard.inspect(text, base)
+          }
+        : undefined
+    )
     if (prediction.truncated) return fallback()
     const [{ label, weight, score }] = ranked(prediction, s)
     if (label === 'other' && score > 0.18 && contract.scope !== 'record' && !recordCue.test(s))
