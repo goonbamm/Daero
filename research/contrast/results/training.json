@@ -1,0 +1,34 @@
+{
+  "torch": "2.8.0+cpu",
+  "numpy": "2.5.5",
+  "review": {
+    "seed": 552,
+    "n": 9479,
+    "epochs": 9,
+    "features": 2985,
+    "parameters": 119440,
+    "seconds": 4.3,
+    "bytes": 192053,
+    "sha256": "55b147ffa426cc1e8a44d6d3774332b73facea161b93370717e2c175aceb993c"
+  },
+  "plain": {
+    "seed": 150,
+    "n": 17836,
+    "epochs": 9,
+    "features": 2048,
+    "parameters": 81960,
+    "seconds": 5.12,
+    "bytes": 131391,
+    "sha256": "7de07a2136141c4ff6b869dce1e8ab5ba203f9fb173393c86f2ffbdb02f3d76c"
+  },
+  "paired": {
+    "seed": 150,
+    "n": 17836,
+    "epochs": 9,
+    "features": 2048,
+    "parameters": 81960,
+    "seconds": 4.94,
+    "bytes": 131393,
+    "sha256": "907c5b96a7fbcd421416e09a158d999503a13d22ad5ce6c4c31521a7c6b7b9ce"
+  }
+}
