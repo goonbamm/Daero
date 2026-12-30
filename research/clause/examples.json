@@ -1,0 +1,625 @@
+[
+  {
+    "text": "책 한 권당 단가에 권수를 곱하고 제본비는 전체에 한 번만 붙여 줘. 83400원 초과인 경우에만 경고해 줘.",
+    "src": "app 인쇄 견적\nnum 권수=0\nnum 단가=0\nnum 제본비=0\nlet _v0=권수*단가+제본비\nshow 결과=_v0\nalert _v0>83400=>\"기준 도달\"",
+    "graph": [
+      {
+        "id": 0,
+        "op": "app",
+        "value": "인쇄 견적",
+        "inputs": [],
+        "clause": 1
+      },
+      {
+        "id": 1,
+        "op": "blank:num",
+        "value": "권수",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 2,
+        "op": "blank:num",
+        "value": "단가",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 3,
+        "op": "blank:num",
+        "value": "제본비",
+        "inputs": [],
+        "clause": 1
+      },
+      {
+        "id": 4,
+        "op": "let",
+        "value": "_v0",
+        "inputs": [
+          5
+        ],
+        "clause": 2
+      },
+      {
+        "id": 5,
+        "op": "+",
+        "value": "",
+        "inputs": [
+          6,
+          9
+        ],
+        "clause": 1
+      },
+      {
+        "id": 6,
+        "op": "*",
+        "value": "",
+        "inputs": [
+          7,
+          8
+        ],
+        "clause": 0
+      },
+      {
+        "id": 7,
+        "op": "ref",
+        "value": "권수",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 8,
+        "op": "ref",
+        "value": "단가",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 9,
+        "op": "ref",
+        "value": "제본비",
+        "inputs": [],
+        "clause": 1
+      },
+      {
+        "id": 10,
+        "op": "show",
+        "value": "결과",
+        "inputs": [
+          11
+        ],
+        "clause": 2
+      },
+      {
+        "id": 11,
+        "op": "ref",
+        "value": "_v0",
+        "inputs": [],
+        "clause": 1
+      },
+      {
+        "id": 12,
+        "op": "alert",
+        "value": "",
+        "inputs": [
+          13,
+          16
+        ],
+        "clause": 2
+      },
+      {
+        "id": 13,
+        "op": ">",
+        "value": "",
+        "inputs": [
+          14,
+          15
+        ],
+        "clause": 2
+      },
+      {
+        "id": 14,
+        "op": "ref",
+        "value": "_v0",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 15,
+        "op": "lit",
+        "value": "83400",
+        "inputs": [],
+        "clause": 2
+      },
+      {
+        "id": 16,
+        "op": "lit",
+        "value": "\"기준 도달\"",
+        "inputs": [],
+        "clause": 2
+      }
+    ],
+    "clauses": [
+      "책 한 권당 단가에 권수를 곱하고",
+      "제본비는 전체에 한 번만 붙여 줘",
+      "83400원 초과인 경우에만 경고해 줘"
+    ],
+    "id": "dev3",
+    "development": true,
+    "tests": [
+      {
+        "inputs": {
+          "권수": 20,
+          "단가": 4200,
+          "제본비": 5000
+        },
+        "expected": 89000,
+        "alert": true
+      },
+      {
+        "inputs": {
+          "권수": 20,
+          "단가": 4000,
+          "제본비": 3400
+        },
+        "expected": 83400,
+        "alert": false
+      },
+      {
+        "inputs": {
+          "권수": 10,
+          "단가": 3000,
+          "제본비": 1200
+        },
+        "expected": 31200,
+        "alert": false
+      }
+    ],
+    "note": "학습 유형을 변형한 개발 예시입니다. 계산과 경고를 3회 확인했습니다."
+  },
+  {
+    "text": "식사 비용과 장소 대관비를 합쳐 지원금을 빼고 참석 인원끼리 똑같이 나누려 해. 지원금이 남으면 부담은 0원이야. 19500원 이상이면 경고해 줘.",
+    "src": "app 모임 정산\nnum 식사=0\nnum 대관=0\nnum 지원금=0\nnum 인원=0\nlet _v0=인원>0?max(0,식사+대관-지원금)/인원:0\nshow 결과=_v0\nalert _v0>=19500=>\"기준 도달\"",
+    "graph": [
+      {
+        "id": 0,
+        "op": "app",
+        "value": "모임 정산",
+        "inputs": [],
+        "clause": 3
+      },
+      {
+        "id": 1,
+        "op": "blank:num",
+        "value": "식사",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 2,
+        "op": "blank:num",
+        "value": "대관",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 3,
+        "op": "blank:num",
+        "value": "지원금",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 4,
+        "op": "blank:num",
+        "value": "인원",
+        "inputs": [],
+        "clause": 1
+      },
+      {
+        "id": 5,
+        "op": "let",
+        "value": "_v0",
+        "inputs": [
+          6
+        ],
+        "clause": 0
+      },
+      {
+        "id": 6,
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          7,
+          10,
+          19
+        ],
+        "clause": 2
+      },
+      {
+        "id": 7,
+        "op": ">",
+        "value": "",
+        "inputs": [
+          8,
+          9
+        ],
+        "clause": 4
+      },
+      {
+        "id": 8,
+        "op": "ref",
+        "value": "인원",
+        "inputs": [],
+        "clause": 1
+      },
+      {
+        "id": 9,
+        "op": "lit",
+        "value": "0",
+        "inputs": [],
+        "clause": 3
+      },
+      {
+        "id": 10,
+        "op": "/",
+        "value": "",
+        "inputs": [
+          11,
+          18
+        ],
+        "clause": 1
+      },
+      {
+        "id": 11,
+        "op": "@max",
+        "value": "",
+        "inputs": [
+          12,
+          13
+        ],
+        "clause": 1
+      },
+      {
+        "id": 12,
+        "op": "#0",
+        "value": "",
+        "inputs": [],
+        "clause": 3
+      },
+      {
+        "id": 13,
+        "op": "-",
+        "value": "",
+        "inputs": [
+          14,
+          17
+        ],
+        "clause": 0
+      },
+      {
+        "id": 14,
+        "op": "+",
+        "value": "",
+        "inputs": [
+          15,
+          16
+        ],
+        "clause": 0
+      },
+      {
+        "id": 15,
+        "op": "ref",
+        "value": "식사",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 16,
+        "op": "ref",
+        "value": "대관",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 17,
+        "op": "ref",
+        "value": "지원금",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 18,
+        "op": "ref",
+        "value": "인원",
+        "inputs": [],
+        "clause": 1
+      },
+      {
+        "id": 19,
+        "op": "#0",
+        "value": "",
+        "inputs": [],
+        "clause": 3
+      },
+      {
+        "id": 20,
+        "op": "show",
+        "value": "결과",
+        "inputs": [
+          21
+        ],
+        "clause": 4
+      },
+      {
+        "id": 21,
+        "op": "ref",
+        "value": "_v0",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 22,
+        "op": "alert",
+        "value": "",
+        "inputs": [
+          23,
+          26
+        ],
+        "clause": 4
+      },
+      {
+        "id": 23,
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          24,
+          25
+        ],
+        "clause": 4
+      },
+      {
+        "id": 24,
+        "op": "ref",
+        "value": "_v0",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 25,
+        "op": "lit",
+        "value": "19500",
+        "inputs": [],
+        "clause": 4
+      },
+      {
+        "id": 26,
+        "op": "lit",
+        "value": "\"기준 도달\"",
+        "inputs": [],
+        "clause": 4
+      }
+    ],
+    "clauses": [
+      "식사 비용과 장소 대관비를 합쳐 지원금을 빼고",
+      "참석 인원끼리 똑같이 나누려 해",
+      "지원금이 남으면",
+      "부담은 0원이야",
+      "19500원 이상이면 경고해 줘"
+    ],
+    "id": "dev4",
+    "development": true,
+    "tests": [
+      {
+        "inputs": {
+          "식사": 90000,
+          "대관": 30000,
+          "지원금": 10000,
+          "인원": 5
+        },
+        "expected": 22000,
+        "alert": true
+      },
+      {
+        "inputs": {
+          "식사": 90000,
+          "대관": 30000,
+          "지원금": 22500,
+          "인원": 5
+        },
+        "expected": 19500,
+        "alert": true
+      },
+      {
+        "inputs": {
+          "식사": 90000,
+          "대관": 30000,
+          "지원금": 30000,
+          "인원": 5
+        },
+        "expected": 18000,
+        "alert": false
+      },
+      {
+        "inputs": {
+          "식사": 10,
+          "대관": 20,
+          "지원금": 40,
+          "인원": 3
+        },
+        "expected": 0,
+        "alert": false
+      },
+      {
+        "inputs": {
+          "식사": 10,
+          "대관": 20,
+          "지원금": 4,
+          "인원": 0
+        },
+        "expected": 0,
+        "alert": false
+      }
+    ],
+    "note": "학습 유형을 변형한 개발 예시입니다. 계산과 경고를 5회 확인했습니다."
+  },
+  {
+    "text": "최고 온도와 최저 온도의 차이를 절댓값으로 구해 줘. 13도 초과일 때 경고해 줘.",
+    "src": "app 온도 차\nnum 최고=0\nnum 최저=0\nlet _v0=abs(최고-최저)\nshow 결과=_v0\nalert _v0>13=>\"기준 도달\"",
+    "graph": [
+      {
+        "id": 0,
+        "op": "app",
+        "value": "온도 차",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 1,
+        "op": "blank:num",
+        "value": "최고",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 2,
+        "op": "blank:num",
+        "value": "최저",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 3,
+        "op": "let",
+        "value": "_v0",
+        "inputs": [
+          4
+        ],
+        "clause": 1
+      },
+      {
+        "id": 4,
+        "op": "@abs",
+        "value": "",
+        "inputs": [
+          5
+        ],
+        "clause": 0
+      },
+      {
+        "id": 5,
+        "op": "-",
+        "value": "",
+        "inputs": [
+          6,
+          7
+        ],
+        "clause": 0
+      },
+      {
+        "id": 6,
+        "op": "ref",
+        "value": "최고",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 7,
+        "op": "ref",
+        "value": "최저",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 8,
+        "op": "show",
+        "value": "결과",
+        "inputs": [
+          9
+        ],
+        "clause": 1
+      },
+      {
+        "id": 9,
+        "op": "ref",
+        "value": "_v0",
+        "inputs": [],
+        "clause": 0
+      },
+      {
+        "id": 10,
+        "op": "alert",
+        "value": "",
+        "inputs": [
+          11,
+          14
+        ],
+        "clause": 1
+      },
+      {
+        "id": 11,
+        "op": ">",
+        "value": "",
+        "inputs": [
+          12,
+          13
+        ],
+        "clause": 1
+      },
+      {
+        "id": 12,
+        "op": "ref",
+        "value": "_v0",
+        "inputs": [],
+        "clause": 1
+      },
+      {
+        "id": 13,
+        "op": "lit",
+        "value": "13",
+        "inputs": [],
+        "clause": 1
+      },
+      {
+        "id": 14,
+        "op": "lit",
+        "value": "\"기준 도달\"",
+        "inputs": [],
+        "clause": 1
+      }
+    ],
+    "clauses": [
+      "최고 온도와 최저 온도의 차이를 절댓값으로 구해 줘",
+      "13도 초과일 때 경고해 줘"
+    ],
+    "id": "dev2",
+    "development": true,
+    "tests": [
+      {
+        "inputs": {
+          "최고": 28,
+          "최저": 9
+        },
+        "expected": 19,
+        "alert": true
+      },
+      {
+        "inputs": {
+          "최고": 24,
+          "최저": 11
+        },
+        "expected": 13,
+        "alert": false
+      },
+      {
+        "inputs": {
+          "최고": 10,
+          "최저": 17
+        },
+        "expected": 7,
+        "alert": false
+      }
+    ],
+    "note": "학습 유형을 변형한 개발 예시입니다. 계산과 경고를 3회 확인했습니다."
+  }
+]
