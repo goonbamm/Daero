@@ -247,7 +247,34 @@ add('shuffle', (a) => {
   }
   return b
 })
-const loops = new Set(['map', 'filter', 'count', 'find', 'reduce'])
+add('pad', (value, n) => display(value).padStart(size(n), '0'))
+add('replace', (s, a, b) => {
+  const parts = string(s).split(string(a))
+  requireValue((parts.length - 1) * string(b).length <= limit.text)
+  return parts.join(b)
+})
+add(
+  'isnum',
+  (v) =>
+    typeof v === 'number' ||
+    (typeof v === 'string' &&
+      v.trim() !== '' &&
+      Number.isFinite(Number(v)) &&
+      Math.abs(Number(v)) <= 1e12)
+)
+add('code', (s) => string(s).codePointAt(0))
+add('char', (n) => String.fromCodePoint(integer(n)))
+add('compare', (a, b) => display(a).localeCompare(display(b), 'ko'))
+add('get', (a, k, fallback) => sequence(a).at(integer(k)) ?? fallback)
+add('swap', (a, i, j) => {
+  const out = [...array(a)]
+  const x = index(a, i),
+    y = index(a, j)
+  out[x] = a[y]
+  out[y] = a[x]
+  return out
+})
+const loops = new Set(['map', 'filter', 'count', 'find', 'reduce', 'scan', 'by', 'total'])
 const random = new Set(['random', 'pick', 'shuffle'])
 const reserved = new Set([
   'it',
@@ -354,7 +381,7 @@ export function expression(source, names, { locals = [], action = false } = {}) 
       if (loops.has(word)) {
         const data = sub()
         must(',')
-        const start = word === 'reduce' ? sub() : null
+        const start = word === 'reduce' || word === 'scan' ? sub() : null
         if (start) must(',')
         const body = sub(0, new Set([...scope, 'it', 'i', ...(start ? ['acc'] : [])]))
         must(')')
@@ -366,18 +393,33 @@ export function expression(source, names, { locals = [], action = false } = {}) 
             charge(vm)
             const it = list[i]
             const val = body(vm, { ...s, it, i, ...(start ? { acc } : {}) })
-            if (start) acc = checked(val, vm)
+            if (start) {
+              acc = checked(val, vm)
+              if (word === 'scan') out.push(acc)
+            } else if (word === 'by') {
+              requireValue(typeof val === 'string' || typeof val === 'number')
+              out.push([val, it])
+            } else if (word === 'total') out.push(numeric(val))
             else if (word === 'map') out.push(val)
             else if (word === 'find' && val) return i
             else if (val) out.push(it)
           }
-          if (start) return acc
+          if (word === 'by')
+            return out
+              .sort(([a], [b]) =>
+                typeof a === 'number' && typeof b === 'number'
+                  ? a - b
+                  : display(a).localeCompare(display(b), 'ko')
+              )
+              .map((x) => x[1])
+          if (word === 'total') return numeric(out.reduce((a, b) => a + b, 0))
+          if (word === 'reduce') return acc
           if (word === 'count') return out.length
           if (word === 'find') return -1
           return checked(out, vm)
         }
       } else {
-        const f = functions.get(word)
+        const f = functions.get(word) ?? names.routines?.get(word)
         if (!f || (random.has(word) && !action)) fail()
         const args = []
         if (!take(')')) {
@@ -390,7 +432,12 @@ export function expression(source, names, { locals = [], action = false } = {}) 
         read = (vm, s) => {
           const values = args.map((a) => a(vm, s))
           for (const v of values) if (Array.isArray(v)) charge(vm, v.length)
-          return checked(f.fn(...values), vm)
+          return checked(
+            f.run
+              ? f.run(vm, Object.fromEntries(f.params.map((k, i) => [k, values[i]])))
+              : f.fn(...values),
+            vm
+          )
         }
       }
     } else if (scope.has(word)) {
@@ -431,4 +478,22 @@ export function expression(source, names, { locals = [], action = false } = {}) 
   const result = parse()
   if (pos !== tokens.length) fail()
   return result
+}
+
+// Functions capture only earlier declarations. Calls share the evaluator budget.
+// Resolve the body before registration to rule out self and mutual recursion.
+export function defineRoutine(names, name, params, body) {
+  const routines = (names.routines ??= new Map())
+  if (
+    !isName(name) ||
+    routines.has(name) ||
+    functions.has(name) ||
+    loops.has(name) ||
+    params.length > 12 ||
+    !params.every(isName) ||
+    new Set(params).size !== params.length
+  )
+    fail()
+  const run = expression(body, names, { locals: params })
+  routines.set(name, { run, params, min: params.length, max: params.length })
 }

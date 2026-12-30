@@ -1,5 +1,6 @@
 import {
   binary,
+  defineRoutine,
   checked,
   dayNumber,
   minuteNumber,
@@ -130,6 +131,16 @@ function statement(line, model) {
   const m = line.match(/^([a-z]+)\s+(.+)$/)
   assert(m)
   const [, kind, raw] = m
+  if (kind === 'fn') {
+    const def = raw.match(/^([^\s(]+)\(([^)]*)\)\s*=\s*(.+)$/)
+    assert(def)
+    return defineRoutine(
+      model.names,
+      def[1],
+      def[2].trim() ? def[2].split(',').map((x) => x.trim()) : [],
+      def[3]
+    )
+  }
   const expr = (s) => expression(s, model.names)
   if (kind === 'section') return model.views.push({ kind, label: label(raw) })
   if (kind === 'button' || kind === 'alert') {
@@ -323,7 +334,7 @@ export function writeKey(source, exact = false) {
     .split('\n')
     .filter(
       (line) =>
-        (/^(?:state|text|paragraph|date|time|slider|choice|check|button|list|grid|draw) /.test(
+        (/^(?:fn|state|text|paragraph|date|time|slider|choice|check|button|list|grid|draw) /.test(
           line
         ) &&
           !/ => entries = \[\]$/.test(line)) ||
