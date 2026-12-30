@@ -1,0 +1,59 @@
+function consume(stock, need, day) {
+  const result = { stock, cost: 0, bought: {} };
+
+  // 1. Calculate total cost for today
+  const todayCost = Object.values(stock).reduce((sum, item) => sum + item.price, 0);
+
+  // 2. Process stock consumption
+  for (const [ingredient, item] of Object.entries(stock)) {
+    // Check if ingredient is needed today
+    if (need[ingredient] > 0) {
+      // Check if ingredient is edible today (expiry <= today)
+      if (item.expiry <= day) {
+        // Check if ingredient is extra (not needed today)
+        if (item.extra > 0) {
+          // Use extra first
+          item.qty += item.extra;
+          item.extra = 0;
+        } else {
+          // Need today
+          item.qty -= need[ingredient];
+        }
+      } else {
+        // Expired, cannot be consumed
+        item.expiry = item.expiry + 1;
+      }
+    }
+  }
+
+  // 3. Calculate remaining stock
+  const remainingStock = {};
+  for (const [ingredient, item] of Object.entries(stock)) {
+    if (item.expiry <= day) {
+      item.expiry = item.expiry + 1;
+    }
+    if (item.extra > 0) {
+      item.extra = 0;
+    }
+    if (item.qty <= 0) {
+      item.qty = 0;
+    }
+    remainingStock[ingredient] = item;
+  }
+
+  // 4. Calculate total cost for remaining stock
+  const remainingCost = Object.values(remainingStock).reduce((sum, item) => sum + item.price, 0);
+
+  // 5. Calculate bought quantity
+  const bought = {};
+  for (const [ingredient, item] of Object.entries(stock)) {
+    if (item.expiry <= day) {
+      // Check if ingredient is extra
+      if (item.extra > 0) {
+        item.extra = 0;
+      }
+      // Check if ingredient is needed today
+      if (need[ingredient] > 0) {
+        // Buy whole pack if needed
+        if (item.qty > need[ingredient]) {
+          item

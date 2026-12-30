@@ -1,0 +1,322 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>한 주 식탁 · Daero</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#203e34;font:15px/1.5 system-ui,sans-serif;letter-spacing:-.4px;word-break:keep-all}main{max-width:1110px;margin:auto;padding:0 24px 55px}header,section,article,.row,nav{display:flex;align-items:center;gap:14px}header,section{justify-content:space-between}header{height:80px}b{font-weight:700}button,input,select{font:inherit;color:inherit;border-radius:10px;border:1px solid #d9ded4;background:white;padding:9px 12px;max-width:100%;min-width:0}button,select{cursor:pointer;font-weight:600}button:hover,select:hover{border-color:#387c57}button.primary{background:#1b553d;color:white;border:0;padding:11px 17px}h1,h2,p,h3{margin:0}h1{font-size:32px;letter-spacing:-1.5px}h2{font-size:20px}small,.sub{color:#68766a;font-size:13px}#hero{position:relative;overflow:hidden;background:#194937;color:white;border-radius:24px;padding:30px 36px;margin-bottom:25px}#hero svg{position:absolute;right:1%;top:-15px;width:270px;transform:rotate(12deg)}#hero p{color:#e1e9ca;margin-top:7px}#hero strong{color:#dcf49a;font-size:12px;letter-spacing:2px}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}.box,dialog{background:white;padding:23px;border:1px solid #e3e6de;border-radius:20px;box-shadow:0 3px 5px #183b3003}.box{margin-bottom:16px}.box>section{margin-bottom:15px}article{border-top:1px solid #edf0eb;padding:13px 0;min-height:73px}article:last-child{padding-bottom:0}article div{flex:1}article select{width:100%;border:none;background:#f6f7f3;font-size:16px;padding:7px 5px}article button{font-size:13px;padding:7px 9px}.ico{background:#fff1d8;font-size:24px;width:45px;height:45px;border-radius:16px;display:grid;place-items:center}.date{font-size:13px;text-align:center;width:39px}.date b{font-size:16px}.tag,.pin{font-size:12px;color:#346239;background:#ebf4db;border-radius:9px;padding:5px 9px;font-weight:650}.pin{background:#ffebd6;color:#99451f}#money{font-size:28px;letter-spacing:-1px}progress{accent-color:#52854e;width:100%;height:13px}aside article{gap:9px;min-height:50px;padding:11px 0}.bad{color:#b5471e}summary{cursor:pointer;font-weight:600}details{margin-top:12px}dialog{width:min(730px,96vw);max-height:90dvh;color:inherit}dialog::backdrop{background:#0b261d66}label{display:grid;gap:4px;font-size:13px;flex:1}input{width:100%;font-size:15px}form>*{margin-bottom:14px}.food{display:grid;grid-template-columns:1.15fr 1fr 1.8fr .9fr 1.2fr;gap:5px;align-items:center;margin:6px 0;font-size:13px}.food input{padding:8px 3px;font-size:14px}footer{position:sticky;bottom:-24px;background:white;padding:15px 0;display:flex;justify-content:end;gap:12px}#warning{margin:10px 0}.dim{opacity:.65}input[type=checkbox]{width:17px;accent-color:#245a43}aside .row{gap:5px}.pad{margin:12px 0}
+@media(max-width:860px){.grid{display:block}#hero svg{width:175px;top:12px;right:-25px}main{max-width:700px}}@media(max-width:570px){main{padding:0 12px 30px}header{height:65px}.box,dialog{padding:14px}#hero{padding:20px;margin-bottom:16px}#hero svg{width:105px;top:-13px;right:-12px}h1{font-size:24px}#hero p{font-size:13px}article,.row{gap:6px}.ico{width:33px;height:38px;font-size:20px}.date{width:30px}article select{font-size:14px}article small{font-size:11px}article button{padding:7px 5px}h2{font-size:17px}.food{grid-template-columns:1fr 1fr 1.65fr}.food label{display:block}.food input{font-size:12px}.food{border-bottom:1px solid #eee;padding-bottom:6px}footer{bottom:-14px}header small{display:none}}
+</style>
+<main><header><h2>◒ &nbsp;daero <small> &nbsp; / &nbsp; 주간 식단</small></h2><nav><small id="saved"></small><button class=primary id="edit">재고 · 가족 설정</button></nav></header>
+<div id=hero><strong>WEEKLY TABLE</strong><h1>한 주 식탁</h1><p id=intro></p>
+<svg viewBox="0 0 260 230" aria-hidden="true"><circle cx="130" cy="112" r="106" fill="#113828"/><circle cx="125" cy="105" r="103" fill="#f9efdc"/><circle cx="125" cy="105" r="86" fill="#fffdf4" stroke="#e7dbc0" stroke-width="3"/><g fill="#8fb745"><ellipse cx="81" cy="75" rx="33" ry="27"/><ellipse cx="112" cy="54" rx="28" ry="22"/><ellipse cx="70" cy="114" rx="24" ry="26"/></g><g fill="#ef6036" stroke="#ffac70" stroke-width="4"><circle cx="164" cy="64" r="22"/><circle cx="185" cy="99" r="18"/></g><g stroke="#da873f" stroke-width="15" stroke-linecap="round"><path d="M79 147l66 21M92 128l68 21M109 113l66 19"/></g><path d="M100 70Q135 45 149 80T137 126Q80 151 83 106Q80 85 100 70" fill="white" stroke="#eee5c8" stroke-width="2"/><circle cx="116" cy="99" r="21" fill="#ffb820"/></svg></div>
+<div id=warning class=bad role=status></div><div class=grid><div><div class=box><section><h2>저녁 식단</h2><button id=reset>모두 자동 추천</button></section><p class=sub>메뉴를 고르면 고정돼요. 나머지 날짜는 다시 계산합니다.</p><div id=days></div></div><div class=box><h2>냉장고 잔량</h2><div id=left></div></div></div>
+<aside><div class=box id=budget></div><div class=box><section><h2>장보기 목록</h2><span class=tag id=count></span></section><div id=shopping></div></div><div class=box><h3>계산 기준</h3><p class="sub pad">매일 저녁 한 끼 기준입니다. 외식비는 제외해요. 자동 추천은 반복을 줄이며 구매비와 기한 내 못 쓰는 재고의 가치를 함께 낮추는 근사 계산입니다.</p><p class=sub>가격과 포장 크기는 예시로, 설정에서 바꿀 수 있어요. 새로 산 재료는 이번 주 내내 사용 가능하다고 가정합니다. 알레르기는 등록한 재료명만 비교하므로 실제 제품 성분과 교차 오염을 확인하세요.</p></div></aside></div>
+<dialog id=panel><form id=config></form></dialog></main>
+<script>
+function consume(stock, need, day) {
+  const bought = {}
+  let totalCost = 0
+
+  // Create a copy of stock to avoid mutation
+  const stockCopy = {}
+  for (const key in stock) {
+    if (stock[key]) {
+      stockCopy[key] = { ...stock[key] }
+    }
+  }
+
+  // Process each ingredient needed
+  for (const ingredient in need) {
+    const required = need[ingredient]
+    const stockItem = stockCopy[ingredient]
+    if (!stockItem) continue
+
+    let remaining = required
+
+    // Use original edible quantity first (up to expiry)
+    const expiry = stockItem.expiry
+    const currentDay = day
+    const usableDays = expiry - currentDay + 1
+    const usableQty = usableDays > 0 ? Math.min(stockItem.qty, remaining) : 0
+
+    if (usableQty > 0) {
+      remaining -= usableQty
+      stockItem.qty -= usableQty
+    }
+
+    // Use extra (never expires)
+    const extra = stockItem.extra
+    if (remaining > 0 && extra > 0) {
+      const extraUsed = Math.min(extra, remaining)
+      remaining -= extraUsed
+      // Update extra after consumption
+      stockItem.extra -= extraUsed
+    }
+
+    // Buy whole packs if needed
+    if (remaining > 0 && stockItem.pack && stockItem.price) {
+      const packSize = stockItem.pack
+      const packPrice = stockItem.price
+      const packsNeeded = Math.ceil(remaining / packSize)
+      const packQty = packsNeeded * packSize
+      bought[ingredient] = packsNeeded
+      totalCost += packsNeeded * packPrice
+      // Update stock: only add excess beyond need
+      stockItem.extra += packQty - remaining
+    }
+  }
+  return { stock: stockCopy, cost: totalCost, bought }
+}
+
+const $ = (id) => document.getElementById(id),
+  money = (n) => n.toLocaleString('ko-KR') + '원'
+const items = [
+  ['쌀', 'g', 400, 20, 1000, 5100],
+  ['달걀', '개', 4, 2, 10, 3900],
+  ['두부', 'g', 300, 1, 300, 1700],
+  ['닭고기', 'g', 250, 0, 500, 6200],
+  ['감자', 'g', 300, 5, 500, 2300],
+  ['양파', 'g', 190, 4, 500, 1900],
+  ['토마토', 'g', 300, 2, 500, 4200],
+  ['버섯', 'g', 100, 1, 200, 2300],
+  ['돼지고기', 'g', 0, 0, 400, 5400],
+  ['고구마', 'g', 150, 6, 600, 3600],
+]
+const recipes = [
+  ['닭고기 덮밥', '🍗', { 쌀: 90, 닭고기: 125, 양파: 40 }],
+  ['두부 버섯솥밥', '🍚', { 쌀: 85, 두부: 120, 버섯: 50 }],
+  ['토마토 달걀볶음', '🍅', { 달걀: 2, 토마토: 150, 쌀: 80 }],
+  ['감자 오믈렛', '🍳', { 달걀: 2, 감자: 150, 양파: 40 }],
+  ['두부 스테이크', '🥗', { 두부: 150, 양파: 45, 감자: 100 }],
+  ['포크 라이스', '🍛', { 돼지고기: 100, 쌀: 90, 양파: 50 }],
+  ['닭고기 감자구이', '🥔', { 닭고기: 110, 감자: 150 }],
+  ['버섯 리소토', '🍄', { 버섯: 80, 쌀: 100, 양파: 40 }],
+  ['돼지고기 두부찜', '🥘', { 두부: 130, 돼지고기: 100 }],
+  ['토마토 감자수프', '🍲', { 토마토: 160, 감자: 170, 양파: 30 }],
+  ['고구마 닭구이', '🍠', { 닭고기: 100, 고구마: 180 }],
+  ['감자 버섯볶음', '🥔', { 감자: 180, 버섯: 80 }],
+  ['고구마 달걀 샐러드', '🥚', { 고구마: 180, 달걀: 2 }],
+  ['두부 토마토볼', '🥙', { 두부: 150, 토마토: 120 }],
+]
+const key = 'daero.week.v1',
+  iso = (d) =>
+    [
+      d.getFullYear(),
+      String(d.getMonth() + 1).padStart(2, '0'),
+      String(d.getDate()).padStart(2, '0'),
+    ].join('-')
+function date(start, i) {
+  let d = new Date(start + 'T12:00:00')
+  d.setDate(d.getDate() + i)
+  return d
+}
+let start = iso(new Date()),
+  s = {
+    start,
+    n: 2,
+    limit: 30000,
+    people: [
+      ['지민', []],
+      ['민재', ['돼지고기']],
+    ],
+    food: items.map(([name, u, q, t, p, c]) => [q, iso(date(start, t)), p, c]),
+    locks: Array(7).fill(null),
+    checks: {},
+  }
+try {
+  s = JSON.parse(localStorage.getItem(key)) || s
+} catch {}
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(s))
+    $('saved').textContent = '자동 저장됨'
+  } catch {
+    $('saved').textContent = '저장 불가'
+  }
+}
+function solve() {
+  let bad = new Set(s.people.flatMap((p) => p[1]))
+  let ok = recipes
+    .map((r, i) => i)
+    .filter((i) => Object.keys(recipes[i][2]).every((k) => !bad.has(k)))
+  let rejected = 0
+  s.locks = s.locks.map((i) => {
+    if (i === null || i === -1 || ok.includes(i)) return i
+    rejected++
+    return null
+  })
+  let stock = Object.fromEntries(
+    items.map(([name], i) => {
+      let [qty, t, pack, price] = s.food[i]
+      return [
+        name,
+        { qty, expiry: (Date.parse(t) - Date.parse(s.start)) / 86400000, extra: 0, pack, price },
+      ]
+    })
+  )
+  let needs = recipes.map((r) =>
+    Object.fromEntries(Object.entries(r[2]).map(([k, v]) => [k, v * s.n]))
+  )
+  let beam = [{ stock, cost: 0, list: [], bought: {}, repeat: 0 }]
+  for (let day = 0; day < 7; day++) {
+    let pool = []
+    for (let a of beam)
+      for (let i of s.locks[day] === null ? (ok.length ? ok : [-2]) : [s.locks[day]]) {
+        let next = i < 0 ? { stock: a.stock, cost: 0, bought: {} } : consume(a.stock, needs[i], day)
+        let bought = { ...a.bought }
+        for (let [k, v] of Object.entries(next.bought)) if (v) bought[k] = (bought[k] || 0) + v
+        let repeat =
+          a.repeat +
+          (i >= 0 && a.list.includes(i) ? 7000 : 0) +
+          (i >= 0 && a.list.at(-1) === i ? 4000 : 0)
+        let cost = a.cost + next.cost
+        let waste = Object.values(next.stock).reduce(
+          (w, x) =>
+            w + (x.expiry <= 6 ? ((x.qty * x.price) / x.pack) * (x.expiry <= day ? 2 : 1) : 0),
+          0
+        )
+        pool.push({
+          stock: next.stock,
+          cost,
+          list: [...a.list, i],
+          bought,
+          repeat,
+          score: cost + waste + repeat + 1000 * Math.max(0, cost - s.limit),
+        })
+      }
+    pool.sort((a, b) => a.score - b.score)
+    let seen = new Set()
+    beam = []
+    for (let x of pool) {
+      let signature =
+        x.list.slice().sort().join() +
+        ':' +
+        x.list.at(-1) +
+        ':' +
+        Object.values(x.stock)
+          .map((o) => o.qty)
+          .join()
+      if (!seen.has(signature)) {
+        beam.push(x)
+        seen.add(signature)
+      }
+      if (beam.length === 90) break
+    }
+  }
+  return { ...beam[0], ok, needs, rejected }
+}
+const show = (i) => (i === -1 ? '외식' : i === -2 ? '추천 불가' : recipes[i][0])
+function render() {
+  let a = solve(),
+    diff = s.limit - a.cost
+  s.list = a.list
+  $('intro').textContent =
+    `${s.start.replaceAll('-', '.')}부터 7일 · ${s.n}인 · 집밥 ${a.list.filter((i) => i >= 0).length}회`
+  $('warning').textContent = [
+    a.rejected ? '알레르기와 충돌하는 고정을 해제했습니다.' : '',
+    a.list.includes(-2) ? '허용된 메뉴가 없습니다. 식재료 설정을 확인하세요.' : '',
+    diff < 0 ? '추천안이 예산을 넘습니다. 고정 메뉴나 예산을 조정하세요.' : '',
+  ].join(' ')
+  $('days').innerHTML = a.list
+    .map((i, j) => {
+      let d = date(s.start, j),
+        pin = s.locks[j] !== null
+      return `<article><span class=date><b>${'일월화수목금토'[d.getDay()]}</b><br><small>${d.getMonth() + 1}/${d.getDate()}</small></span><span class=ico>${i < 0 ? '🍽️' : recipes[i][1]}</span><div><select aria-label="${j + 1}일 메뉴" data-day="${j}">${[...a.ok, -1, ...(i === -2 ? [-2] : [])].map((k) => `<option value="${k}" ${i === k ? 'selected' : ''}>${show(k)}</option>`).join('')}</select><small>${
+        i < 0
+          ? ''
+          : Object.entries(a.needs[i])
+              .map(([k, v]) => k + ' ' + v + unit(k))
+              .join(' · ')
+      }</small></div><button data-lock="${j}" class="${pin ? 'pin' : ''}" ${i === -2 ? 'disabled' : ''}>${pin ? '고정 해제' : '고정'}</button></article>`
+    })
+    .join('')
+  $('budget').innerHTML =
+    `<section><b>예상 장보기 비용</b><span class="${diff < 0 ? 'bad' : 'tag'}">${money(Math.abs(diff))} ${diff < 0 ? '초과' : '남음'}</span></section><b id=money>${money(a.cost)}</b> <small> / ${money(s.limit)}</small><progress max="${s.limit || 1}" value="${a.cost}"></progress>`
+  let buys = Object.entries(a.bought)
+  $('count').textContent = buys.length + '종'
+  $('shopping').innerHTML =
+    buys
+      .map(([k, n]) => {
+        let x = a.stock[k],
+          id = k + n + '-' + x.pack
+        return `<article><input type=checkbox aria-label="${k} 구매" data-buy="${id}" ${s.checks[id] ? 'checked' : ''}><div><b>${k}</b> · ${x.pack}${unit(k)} × ${n}팩<br><small>구매분 잔량 ${x.extra}${unit(k)}</small></div><b>${money(n * x.price)}</b></article>`
+      })
+      .join('') || '추가 구매가 없어요.'
+  $('left').innerHTML =
+    Object.entries(a.stock)
+      .filter(([k, x], i) => s.food[i][0])
+      .map(
+        ([k, x]) =>
+          `<article><div>${k} <small>· ${s.food[items.findIndex((y) => y[0] === k)][1]}까지</small></div><b class="${x.qty && x.expiry <= 6 ? 'bad' : ''}">${x.qty && x.expiry <= 6 ? '폐기 예상 ' : ''}${x.qty}${unit(k)}</b></article>`
+      )
+      .join('') || '등록된 재고가 없습니다.'
+  save()
+}
+function unit(k) {
+  return items.find((x) => x[0] === k)[1]
+}
+$('days').onchange = (e) => {
+  s.locks[e.target.dataset.day] = Number(e.target.value)
+  render()
+}
+$('days').onclick = (e) => {
+  let j = e.target.dataset.lock
+  if (j !== undefined) {
+    s.locks[j] = s.locks[j] === null ? s.list[j] : null
+    render()
+  }
+}
+$('shopping').onchange = (e) => {
+  s.checks[e.target.dataset.buy] = e.target.checked
+  save()
+}
+$('reset').onclick = () => {
+  s.locks.fill(null)
+  render()
+}
+
+function member([name, blocked]) {
+  let row = document.createElement('details')
+  row.open = true
+  row.className = 'person'
+  row.innerHTML = `<summary>가족별 제외 재료</summary><div class="row pad"><input aria-label="가족 이름" required placeholder="이름"><button type=button>삭제</button></div><div class=row style="flex-wrap:wrap">${items.map(([k]) => `<label style="display:flex;align-items:center;flex:none"><input type=checkbox value="${k}" ${blocked.includes(k) ? 'checked' : ''}>${k}</label>`).join('')}</div>`
+  row.querySelector('input').value = name
+  row.querySelector('button').onclick = () => row.remove()
+  $('people').append(row)
+}
+$('edit').onclick = () => {
+  let number = (v, min, max) =>
+    `<input type=number value="${v}" required min="${min}" max="${max}">`
+  $('config').innerHTML =
+    `<h2>식탁 설정</h2><div class=row><label>시작일<input type=date id=start required value="${s.start}"></label><label>식사 인원${number(s.n, 1, 50)}</label><label>예산 (원)${number(s.limit, 0, 100000000)}</label></div><section><h3>알레르기</h3><button type=button id=add>＋ 가족 추가</button></section><div id=people></div><h3>재고와 판매 단위</h3><p class=sub>등록한 재고가 없으면 0으로 입력하세요. 포장 가격은 원 단위입니다.</p>${items
+      .map(([k, u], i) => {
+        let [q, t, p, c] = s.food[i]
+        return `<div class=food><b>${k} (${u})</b><label>재고${number(q, 0, 100000)}</label><label>소비기한<input type=date required value="${t}"></label><label>팩당 수량${number(p, 1, 100000)}</label><label>팩 가격${number(c, 1, 1000000)}</label></div>`
+      })
+      .join(
+        ''
+      )}<footer><button id=cancel type=button>취소</button><button class=primary>저장하고 다시 짜기</button></footer>`
+  s.people.forEach(member)
+  $('add').onclick = () => member(['', []])
+  $('cancel').onclick = () => $('panel').close()
+  $('panel').showModal()
+  $('panel').scrollTop = 0
+}
+$('config').onsubmit = (e) => {
+  e.preventDefault()
+  let [t, n, b] = $('config').querySelectorAll('input')
+  if (s.start !== t.value) s.locks.fill(null)
+  s.start = t.value
+  s.n = +n.value
+  s.limit = +b.value
+  s.people = [...document.querySelectorAll('.person')].map((row) => [
+    row.querySelector('input').value,
+    [...row.querySelectorAll(':checked')].map((x) => x.value),
+  ])
+  s.food = [...document.querySelectorAll('.food')].map((row) =>
+    [...row.querySelectorAll('input')].map((x) => (x.type === 'date' ? x.value : +x.value))
+  )
+  s.checks = {}
+  $('panel').close()
+  render()
+}
+render()
+
+</script></html>

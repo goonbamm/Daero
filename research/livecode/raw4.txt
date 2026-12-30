@@ -1,0 +1,61 @@
+function consume(stock, need, day) {
+  const updatedStock = {};
+  const bought = {};
+  let totalCost = 0;
+
+  // Create a copy of stock to avoid mutation
+  const stockCopy = {};
+  for (const key in stock) {
+    if (stock[key]) {
+      stockCopy[key] = { ...stock[key] };
+    }
+  }
+
+  // Process each ingredient needed
+  for (const ingredient in need) {
+    const required = need[ingredient];
+    const stockItem = stockCopy[ingredient];
+    if (!stockItem) continue;
+
+    let available = 0;
+    let remaining = required;
+
+    // Use original edible quantity first (up to expiry)
+    const expiry = stockItem.expiry;
+    const currentDay = day;
+    const usableDays = expiry - currentDay + 1;
+    const usableQty = Math.min(stockItem.qty, remaining);
+
+    if (usableQty > 0) {
+      available += usableQty;
+      remaining -= usableQty;
+    }
+
+    // Use extra (never expires)
+    const extra = stockItem.extra;
+    if (remaining > 0 && extra > 0) {
+      const extraUsed = Math.min(extra, remaining);
+      available += extraUsed;
+      remaining -= extraUsed;
+      // Update extra after consumption
+      stockItem.extra -= extraUsed;
+    }
+
+    // Buy whole packs if needed
+    if (remaining > 0 && stockItem.pack && stockItem.price) {
+      const packSize = stockItem.pack;
+      const packPrice = stockItem.price;
+      const packsNeeded = Math.ceil(remaining / packSize);
+      const packQty = packsNeeded * packSize;
+      bought[ingredient] = packsNeeded;
+      totalCost += packsNeeded * packPrice;
+      // Update stock: only add excess beyond need
+      stockItem.qty += packQty - remaining;
+      stockItem.extra += packQty - remaining; // This is not correct; we should not add extra from pack
+      // Correction: we only add excess to extra if it's not used
+      // Actually, we should not add to extra from pack; instead, pack is consumed and excess is retained
+      // But the requirement says: "retaining excess as extra"
+      // So after buying, any unused portion from pack becomes extra
+      // But we already consumed required amount, so excess is retained
+      // So we just add the unused portion to extra
+      // But we already
