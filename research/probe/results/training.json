@@ -1,0 +1,124 @@
+{
+  "seed": 724,
+  "torch": "2.8.0+cpu",
+  "trainHash": "b76408bfb510e11b55a5e1c1338ea8002ebc5a003dbdab8b34ba5f507f3801dd",
+  "devHash": "81e5a639078a4a6d9d91d9f3316f1cabcef52fed0c4d14e59edba85cf189a4ab",
+  "single": {
+    "train": 2654,
+    "families": 2654,
+    "epochs": 14,
+    "steps": 588,
+    "parameters": 39975,
+    "features": 1024,
+    "width": 39,
+    "bytes": 64525,
+    "sha256": "0d09ebfb635c79717f78d2a2250180d66714fa5136e3e4be66093ca916537130",
+    "seconds": 3.668,
+    "dev": {
+      "texts": 584,
+      "correct": 253,
+      "families": 146,
+      "all4": 27,
+      "some": 104,
+      "heldFamilies": 11,
+      "heldAll4": 0,
+      "byAxis": {
+        "mode": {
+          "correct": 489,
+          "n": 584
+        },
+        "key": {
+          "correct": 276,
+          "n": 360
+        },
+        "flag": {
+          "correct": 351,
+          "n": 360
+        },
+        "write": {
+          "correct": 336,
+          "n": 360
+        },
+        "map": {
+          "correct": 293,
+          "n": 360
+        },
+        "where": {
+          "correct": 340,
+          "n": 360
+        },
+        "reduce": {
+          "correct": 315,
+          "n": 360
+        },
+        "group": {
+          "correct": 290,
+          "n": 360
+        },
+        "window": {
+          "correct": 336,
+          "n": 360
+        }
+      }
+    }
+  },
+  "family": {
+    "train": 10616,
+    "families": 2654,
+    "epochs": 14,
+    "steps": 588,
+    "parameters": 39975,
+    "features": 1024,
+    "width": 39,
+    "bytes": 64516,
+    "sha256": "e2cc775840ff20b156085edb8efd574be0486c7652383167541dd578f0eec6e8",
+    "seconds": 5.864,
+    "dev": {
+      "texts": 584,
+      "correct": 256,
+      "families": 146,
+      "all4": 26,
+      "some": 108,
+      "heldFamilies": 11,
+      "heldAll4": 0,
+      "byAxis": {
+        "mode": {
+          "correct": 486,
+          "n": 584
+        },
+        "key": {
+          "correct": 285,
+          "n": 360
+        },
+        "flag": {
+          "correct": 338,
+          "n": 360
+        },
+        "write": {
+          "correct": 337,
+          "n": 360
+        },
+        "map": {
+          "correct": 292,
+          "n": 360
+        },
+        "where": {
+          "correct": 341,
+          "n": 360
+        },
+        "reduce": {
+          "correct": 314,
+          "n": 360
+        },
+        "group": {
+          "correct": 292,
+          "n": 360
+        },
+        "window": {
+          "correct": 336,
+          "n": 360
+        }
+      }
+    }
+  }
+}

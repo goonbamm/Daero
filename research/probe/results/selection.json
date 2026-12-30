@@ -1,0 +1,905 @@
+{
+  "fit": {
+    "maxN": 5,
+    "mask": 0,
+    "lr": 0.12,
+    "metrics": {
+      "seed": 724,
+      "torch": "2.8.0+cpu",
+      "trainHash": "b76408bfb510e11b55a5e1c1338ea8002ebc5a003dbdab8b34ba5f507f3801dd",
+      "devHash": "81e5a639078a4a6d9d91d9f3316f1cabcef52fed0c4d14e59edba85cf189a4ab",
+      "single": {
+        "train": 2654,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 479271,
+        "features": 12288,
+        "width": 39,
+        "bytes": 801758,
+        "sha256": "0ff52a9eb74c7f64d3b84fedd640228949001becc17cf95554487c25ba21501c",
+        "seconds": 7.742,
+        "dev": {
+          "texts": 584,
+          "correct": 207,
+          "families": 146,
+          "all4": 14,
+          "some": 91,
+          "heldFamilies": 11,
+          "heldAll4": 0,
+          "byAxis": {
+            "mode": {
+              "correct": 442,
+              "n": 584
+            },
+            "key": {
+              "correct": 281,
+              "n": 360
+            },
+            "flag": {
+              "correct": 353,
+              "n": 360
+            },
+            "write": {
+              "correct": 344,
+              "n": 360
+            },
+            "map": {
+              "correct": 296,
+              "n": 360
+            },
+            "where": {
+              "correct": 345,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 308,
+              "n": 360
+            },
+            "group": {
+              "correct": 269,
+              "n": 360
+            },
+            "window": {
+              "correct": 335,
+              "n": 360
+            }
+          }
+        }
+      },
+      "family": {
+        "train": 10616,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 479271,
+        "features": 12288,
+        "width": 39,
+        "bytes": 801273,
+        "sha256": "8f3589465d59269e2bacf66d30eabeb19733ecc789ade2ec931178be943924be",
+        "seconds": 8.083,
+        "dev": {
+          "texts": 584,
+          "correct": 170,
+          "families": 146,
+          "all4": 15,
+          "some": 84,
+          "heldFamilies": 11,
+          "heldAll4": 0,
+          "byAxis": {
+            "mode": {
+              "correct": 426,
+              "n": 584
+            },
+            "key": {
+              "correct": 274,
+              "n": 360
+            },
+            "flag": {
+              "correct": 354,
+              "n": 360
+            },
+            "write": {
+              "correct": 341,
+              "n": 360
+            },
+            "map": {
+              "correct": 297,
+              "n": 360
+            },
+            "where": {
+              "correct": 337,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 308,
+              "n": 360
+            },
+            "group": {
+              "correct": 273,
+              "n": 360
+            },
+            "window": {
+              "correct": 336,
+              "n": 360
+            }
+          }
+        }
+      }
+    }
+  },
+  "drop": {
+    "maxN": 5,
+    "mask": 0.4,
+    "lr": 0.08,
+    "metrics": {
+      "seed": 724,
+      "torch": "2.8.0+cpu",
+      "trainHash": "b76408bfb510e11b55a5e1c1338ea8002ebc5a003dbdab8b34ba5f507f3801dd",
+      "devHash": "81e5a639078a4a6d9d91d9f3316f1cabcef52fed0c4d14e59edba85cf189a4ab",
+      "single": {
+        "train": 2654,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 479271,
+        "features": 12288,
+        "width": 39,
+        "bytes": 801754,
+        "sha256": "d8bddb6912a0a27f5f5ba4ac664ad8a249173a7770fc7acabafd0ad6acf190dc",
+        "seconds": 6.286,
+        "dev": {
+          "texts": 584,
+          "correct": 212,
+          "families": 146,
+          "all4": 18,
+          "some": 95,
+          "heldFamilies": 11,
+          "heldAll4": 0,
+          "byAxis": {
+            "mode": {
+              "correct": 446,
+              "n": 584
+            },
+            "key": {
+              "correct": 288,
+              "n": 360
+            },
+            "flag": {
+              "correct": 350,
+              "n": 360
+            },
+            "write": {
+              "correct": 344,
+              "n": 360
+            },
+            "map": {
+              "correct": 297,
+              "n": 360
+            },
+            "where": {
+              "correct": 345,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 309,
+              "n": 360
+            },
+            "group": {
+              "correct": 275,
+              "n": 360
+            },
+            "window": {
+              "correct": 335,
+              "n": 360
+            }
+          }
+        }
+      },
+      "family": {
+        "train": 10616,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 479271,
+        "features": 12288,
+        "width": 39,
+        "bytes": 801287,
+        "sha256": "41c2d490b035b31e929d87522135c6be23aa4f5346ab3c66e55db485f16eb251",
+        "seconds": 7.734,
+        "dev": {
+          "texts": 584,
+          "correct": 196,
+          "families": 146,
+          "all4": 16,
+          "some": 90,
+          "heldFamilies": 11,
+          "heldAll4": 0,
+          "byAxis": {
+            "mode": {
+              "correct": 438,
+              "n": 584
+            },
+            "key": {
+              "correct": 282,
+              "n": 360
+            },
+            "flag": {
+              "correct": 356,
+              "n": 360
+            },
+            "write": {
+              "correct": 344,
+              "n": 360
+            },
+            "map": {
+              "correct": 296,
+              "n": 360
+            },
+            "where": {
+              "correct": 342,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 311,
+              "n": 360
+            },
+            "group": {
+              "correct": 271,
+              "n": 360
+            },
+            "window": {
+              "correct": 335,
+              "n": 360
+            }
+          }
+        }
+      }
+    }
+  },
+  "short": {
+    "maxN": 3,
+    "mask": 0.4,
+    "lr": 0.08,
+    "metrics": {
+      "seed": 724,
+      "torch": "2.8.0+cpu",
+      "trainHash": "b76408bfb510e11b55a5e1c1338ea8002ebc5a003dbdab8b34ba5f507f3801dd",
+      "devHash": "81e5a639078a4a6d9d91d9f3316f1cabcef52fed0c4d14e59edba85cf189a4ab",
+      "single": {
+        "train": 2654,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 159783,
+        "features": 4096,
+        "width": 39,
+        "bytes": 255659,
+        "sha256": "3380236fc5cfd8e84a71bdcaf86cecd61529a394aa2bbf32ffb54f915b3d1ece",
+        "seconds": 7.654,
+        "dev": {
+          "texts": 584,
+          "correct": 227,
+          "families": 146,
+          "all4": 22,
+          "some": 95,
+          "heldFamilies": 11,
+          "heldAll4": 1,
+          "byAxis": {
+            "mode": {
+              "correct": 456,
+              "n": 584
+            },
+            "key": {
+              "correct": 297,
+              "n": 360
+            },
+            "flag": {
+              "correct": 353,
+              "n": 360
+            },
+            "write": {
+              "correct": 341,
+              "n": 360
+            },
+            "map": {
+              "correct": 296,
+              "n": 360
+            },
+            "where": {
+              "correct": 349,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 317,
+              "n": 360
+            },
+            "group": {
+              "correct": 267,
+              "n": 360
+            },
+            "window": {
+              "correct": 336,
+              "n": 360
+            }
+          }
+        }
+      },
+      "family": {
+        "train": 10616,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 159783,
+        "features": 4096,
+        "width": 39,
+        "bytes": 255697,
+        "sha256": "c598f1f241f53c28f9418e3a977cf7ab910ee00ff6da41d8a721d89c24642a57",
+        "seconds": 8.645,
+        "dev": {
+          "texts": 584,
+          "correct": 215,
+          "families": 146,
+          "all4": 22,
+          "some": 92,
+          "heldFamilies": 11,
+          "heldAll4": 1,
+          "byAxis": {
+            "mode": {
+              "correct": 450,
+              "n": 584
+            },
+            "key": {
+              "correct": 295,
+              "n": 360
+            },
+            "flag": {
+              "correct": 358,
+              "n": 360
+            },
+            "write": {
+              "correct": 341,
+              "n": 360
+            },
+            "map": {
+              "correct": 295,
+              "n": 360
+            },
+            "where": {
+              "correct": 345,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 313,
+              "n": 360
+            },
+            "group": {
+              "correct": 277,
+              "n": 360
+            },
+            "window": {
+              "correct": 336,
+              "n": 360
+            }
+          }
+        }
+      }
+    }
+  },
+  "middle": {
+    "maxN": 3,
+    "mask": 0.4,
+    "lr": 0.08,
+    "metrics": {
+      "seed": 724,
+      "torch": "2.8.0+cpu",
+      "trainHash": "b76408bfb510e11b55a5e1c1338ea8002ebc5a003dbdab8b34ba5f507f3801dd",
+      "devHash": "81e5a639078a4a6d9d91d9f3316f1cabcef52fed0c4d14e59edba85cf189a4ab",
+      "single": {
+        "train": 2654,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 79911,
+        "features": 2048,
+        "width": 39,
+        "bytes": 128208,
+        "sha256": "705582c76de204a033449ccc04aae7612d7915eb42ea5b057d73ae3ec271e165",
+        "seconds": 3.303,
+        "dev": {
+          "texts": 584,
+          "correct": 229,
+          "families": 146,
+          "all4": 18,
+          "some": 100,
+          "heldFamilies": 11,
+          "heldAll4": 1,
+          "byAxis": {
+            "mode": {
+              "correct": 468,
+              "n": 584
+            },
+            "key": {
+              "correct": 291,
+              "n": 360
+            },
+            "flag": {
+              "correct": 346,
+              "n": 360
+            },
+            "write": {
+              "correct": 344,
+              "n": 360
+            },
+            "map": {
+              "correct": 295,
+              "n": 360
+            },
+            "where": {
+              "correct": 341,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 310,
+              "n": 360
+            },
+            "group": {
+              "correct": 269,
+              "n": 360
+            },
+            "window": {
+              "correct": 336,
+              "n": 360
+            }
+          }
+        }
+      },
+      "family": {
+        "train": 10616,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 79911,
+        "features": 2048,
+        "width": 39,
+        "bytes": 128213,
+        "sha256": "733515a61e551113c8de1e8eda83a5684e116168e00463669f1de482cd398695",
+        "seconds": 5.68,
+        "dev": {
+          "texts": 584,
+          "correct": 230,
+          "families": 146,
+          "all4": 17,
+          "some": 98,
+          "heldFamilies": 11,
+          "heldAll4": 0,
+          "byAxis": {
+            "mode": {
+              "correct": 458,
+              "n": 584
+            },
+            "key": {
+              "correct": 295,
+              "n": 360
+            },
+            "flag": {
+              "correct": 350,
+              "n": 360
+            },
+            "write": {
+              "correct": 344,
+              "n": 360
+            },
+            "map": {
+              "correct": 295,
+              "n": 360
+            },
+            "where": {
+              "correct": 347,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 313,
+              "n": 360
+            },
+            "group": {
+              "correct": 275,
+              "n": 360
+            },
+            "window": {
+              "correct": 336,
+              "n": 360
+            }
+          }
+        }
+      }
+    }
+  },
+  "tiny": {
+    "maxN": 3,
+    "mask": 0.4,
+    "lr": 0.08,
+    "metrics": {
+      "seed": 724,
+      "torch": "2.8.0+cpu",
+      "trainHash": "b76408bfb510e11b55a5e1c1338ea8002ebc5a003dbdab8b34ba5f507f3801dd",
+      "devHash": "81e5a639078a4a6d9d91d9f3316f1cabcef52fed0c4d14e59edba85cf189a4ab",
+      "single": {
+        "train": 2654,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 39975,
+        "features": 1024,
+        "width": 39,
+        "bytes": 64525,
+        "sha256": "0d09ebfb635c79717f78d2a2250180d66714fa5136e3e4be66093ca916537130",
+        "seconds": 3.668,
+        "dev": {
+          "texts": 584,
+          "correct": 253,
+          "families": 146,
+          "all4": 27,
+          "some": 104,
+          "heldFamilies": 11,
+          "heldAll4": 0,
+          "byAxis": {
+            "mode": {
+              "correct": 489,
+              "n": 584
+            },
+            "key": {
+              "correct": 276,
+              "n": 360
+            },
+            "flag": {
+              "correct": 351,
+              "n": 360
+            },
+            "write": {
+              "correct": 336,
+              "n": 360
+            },
+            "map": {
+              "correct": 293,
+              "n": 360
+            },
+            "where": {
+              "correct": 340,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 315,
+              "n": 360
+            },
+            "group": {
+              "correct": 290,
+              "n": 360
+            },
+            "window": {
+              "correct": 336,
+              "n": 360
+            }
+          }
+        }
+      },
+      "family": {
+        "train": 10616,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 39975,
+        "features": 1024,
+        "width": 39,
+        "bytes": 64516,
+        "sha256": "e2cc775840ff20b156085edb8efd574be0486c7652383167541dd578f0eec6e8",
+        "seconds": 5.864,
+        "dev": {
+          "texts": 584,
+          "correct": 256,
+          "families": 146,
+          "all4": 26,
+          "some": 108,
+          "heldFamilies": 11,
+          "heldAll4": 0,
+          "byAxis": {
+            "mode": {
+              "correct": 486,
+              "n": 584
+            },
+            "key": {
+              "correct": 285,
+              "n": 360
+            },
+            "flag": {
+              "correct": 338,
+              "n": 360
+            },
+            "write": {
+              "correct": 337,
+              "n": 360
+            },
+            "map": {
+              "correct": 292,
+              "n": 360
+            },
+            "where": {
+              "correct": 341,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 314,
+              "n": 360
+            },
+            "group": {
+              "correct": 292,
+              "n": 360
+            },
+            "window": {
+              "correct": 336,
+              "n": 360
+            }
+          }
+        }
+      }
+    }
+  },
+  "mini": {
+    "maxN": 3,
+    "mask": 0.4,
+    "lr": 0.08,
+    "metrics": {
+      "seed": 724,
+      "torch": "2.8.0+cpu",
+      "trainHash": "b76408bfb510e11b55a5e1c1338ea8002ebc5a003dbdab8b34ba5f507f3801dd",
+      "devHash": "81e5a639078a4a6d9d91d9f3316f1cabcef52fed0c4d14e59edba85cf189a4ab",
+      "single": {
+        "train": 2654,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 20007,
+        "features": 512,
+        "width": 39,
+        "bytes": 32994,
+        "sha256": "2bbbbf725e8e59363530ff4fd2d86626bb51e871bf2629c31b1a48541fa66c3c",
+        "seconds": 2.731,
+        "dev": {
+          "texts": 584,
+          "correct": 241,
+          "families": 146,
+          "all4": 29,
+          "some": 98,
+          "heldFamilies": 11,
+          "heldAll4": 0,
+          "byAxis": {
+            "mode": {
+              "correct": 498,
+              "n": 584
+            },
+            "key": {
+              "correct": 261,
+              "n": 360
+            },
+            "flag": {
+              "correct": 322,
+              "n": 360
+            },
+            "write": {
+              "correct": 332,
+              "n": 360
+            },
+            "map": {
+              "correct": 287,
+              "n": 360
+            },
+            "where": {
+              "correct": 333,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 307,
+              "n": 360
+            },
+            "group": {
+              "correct": 288,
+              "n": 360
+            },
+            "window": {
+              "correct": 336,
+              "n": 360
+            }
+          }
+        }
+      },
+      "family": {
+        "train": 10616,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 20007,
+        "features": 512,
+        "width": 39,
+        "bytes": 33020,
+        "sha256": "84b047f147cceb32290a594a98798e73c7f25e792ae4c3fea7454679dca67939",
+        "seconds": 5.052,
+        "dev": {
+          "texts": 584,
+          "correct": 221,
+          "families": 146,
+          "all4": 26,
+          "some": 92,
+          "heldFamilies": 11,
+          "heldAll4": 0,
+          "byAxis": {
+            "mode": {
+              "correct": 491,
+              "n": 584
+            },
+            "key": {
+              "correct": 264,
+              "n": 360
+            },
+            "flag": {
+              "correct": 318,
+              "n": 360
+            },
+            "write": {
+              "correct": 334,
+              "n": 360
+            },
+            "map": {
+              "correct": 287,
+              "n": 360
+            },
+            "where": {
+              "correct": 331,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 308,
+              "n": 360
+            },
+            "group": {
+              "correct": 278,
+              "n": 360
+            },
+            "window": {
+              "correct": 336,
+              "n": 360
+            }
+          }
+        }
+      }
+    }
+  },
+  "bi": {
+    "maxN": 2,
+    "mask": 0.4,
+    "lr": 0.08,
+    "metrics": {
+      "seed": 724,
+      "torch": "2.8.0+cpu",
+      "trainHash": "b76408bfb510e11b55a5e1c1338ea8002ebc5a003dbdab8b34ba5f507f3801dd",
+      "devHash": "81e5a639078a4a6d9d91d9f3316f1cabcef52fed0c4d14e59edba85cf189a4ab",
+      "single": {
+        "train": 2654,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 39975,
+        "features": 1024,
+        "width": 39,
+        "bytes": 63355,
+        "sha256": "48bf87014a38bc97af6ab019c8ca17d5136da4d9e0c802cc555cecc8f31dd715",
+        "seconds": 3.075,
+        "dev": {
+          "texts": 584,
+          "correct": 248,
+          "families": 146,
+          "all4": 24,
+          "some": 101,
+          "heldFamilies": 11,
+          "heldAll4": 1,
+          "byAxis": {
+            "mode": {
+              "correct": 476,
+              "n": 584
+            },
+            "key": {
+              "correct": 300,
+              "n": 360
+            },
+            "flag": {
+              "correct": 351,
+              "n": 360
+            },
+            "write": {
+              "correct": 341,
+              "n": 360
+            },
+            "map": {
+              "correct": 293,
+              "n": 360
+            },
+            "where": {
+              "correct": 340,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 315,
+              "n": 360
+            },
+            "group": {
+              "correct": 280,
+              "n": 360
+            },
+            "window": {
+              "correct": 336,
+              "n": 360
+            }
+          }
+        }
+      },
+      "family": {
+        "train": 10616,
+        "families": 2654,
+        "epochs": 14,
+        "steps": 588,
+        "parameters": 39975,
+        "features": 1024,
+        "width": 39,
+        "bytes": 63341,
+        "sha256": "7ee897e3a9142a800627ff17b4ac8b0e5a324efe5df4f3380413d95d8f63a03f",
+        "seconds": 4.838,
+        "dev": {
+          "texts": 584,
+          "correct": 236,
+          "families": 146,
+          "all4": 19,
+          "some": 99,
+          "heldFamilies": 11,
+          "heldAll4": 2,
+          "byAxis": {
+            "mode": {
+              "correct": 467,
+              "n": 584
+            },
+            "key": {
+              "correct": 305,
+              "n": 360
+            },
+            "flag": {
+              "correct": 352,
+              "n": 360
+            },
+            "write": {
+              "correct": 342,
+              "n": 360
+            },
+            "map": {
+              "correct": 289,
+              "n": 360
+            },
+            "where": {
+              "correct": 343,
+              "n": 360
+            },
+            "reduce": {
+              "correct": 313,
+              "n": 360
+            },
+            "group": {
+              "correct": 275,
+              "n": 360
+            },
+            "window": {
+              "correct": 336,
+              "n": 360
+            }
+          }
+        }
+      }
+    }
+  }
+}
