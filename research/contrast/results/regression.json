@@ -1,0 +1,100 @@
+{
+  "older": {
+    "n": 64,
+    "probe": 61,
+    "plain": 61,
+    "paired": 61,
+    "checked": 61,
+    "contrast": 61,
+    "won": [],
+    "lost": []
+  },
+  "opposites": {
+    "n": 56,
+    "probe": 56,
+    "plain": 56,
+    "paired": 56,
+    "checked": 56,
+    "contrast": 56,
+    "won": [],
+    "lost": []
+  },
+  "held": {
+    "n": 30,
+    "probe": 22,
+    "plain": 22,
+    "paired": 22,
+    "checked": 26,
+    "contrast": 26,
+    "won": [
+      "H09",
+      "H11",
+      "H20",
+      "H27"
+    ],
+    "lost": []
+  },
+  "parallel": {
+    "n": 16,
+    "probe": 2,
+    "plain": 5,
+    "paired": 5,
+    "checked": 5,
+    "contrast": 5,
+    "won": [
+      "R01",
+      "R03",
+      "R05"
+    ],
+    "lost": []
+  },
+  "execute": {
+    "n": 32,
+    "probe": 13,
+    "plain": 15,
+    "paired": 15,
+    "checked": 15,
+    "contrast": 15,
+    "won": [
+      "R01",
+      "R15",
+      "R27"
+    ],
+    "lost": [
+      "R18"
+    ]
+  },
+  "guard": {
+    "n": 16,
+    "probe": 3,
+    "plain": 3,
+    "paired": 3,
+    "checked": 3,
+    "contrast": 3,
+    "won": [],
+    "lost": []
+  },
+  "semantic": {
+    "n": 16,
+    "probe": 2,
+    "plain": 3,
+    "paired": 3,
+    "checked": 4,
+    "contrast": 4,
+    "won": [
+      "R01",
+      "R05"
+    ],
+    "lost": []
+  },
+  "compose": {
+    "n": 16,
+    "probe": 0,
+    "plain": 0,
+    "paired": 0,
+    "checked": 0,
+    "contrast": 0,
+    "won": [],
+    "lost": []
+  }
+}

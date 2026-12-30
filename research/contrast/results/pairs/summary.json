@@ -1,0 +1,436 @@
+{
+  "n": 24,
+  "trials": 10,
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "uniqueOffers": 32,
+  "sha256": {
+    "requests": "7d32f2a83295e9de58d246ee5b2f48a97fde980cf16c8ede31912115cb4ca26b",
+    "capture": "c0c5769401163593e01251b24ad8d55880ac939b07afca4bf8f8fddd89ad4d9b",
+    "records": "6074fc8bcd6cf408b2711a796893fd5118b9688e523e4890d519cf7592290160"
+  },
+  "methods": {
+    "probe": {
+      "n": 24,
+      "offered": 24,
+      "noOffer": 0,
+      "hit": 10,
+      "wrongOffers": 14,
+      "hitRate": 0.4166666666666667,
+      "precision": 0.4166666666666667,
+      "ms": {
+        "n": 240,
+        "p50": 1.186855,
+        "p95": 6.244185
+      },
+      "offeredMs": {
+        "n": 240,
+        "p50": 1.186855,
+        "p95": 6.244185
+      }
+    },
+    "plain": {
+      "n": 24,
+      "offered": 24,
+      "noOffer": 0,
+      "hit": 13,
+      "wrongOffers": 11,
+      "hitRate": 0.5416666666666666,
+      "precision": 0.5416666666666666,
+      "ms": {
+        "n": 240,
+        "p50": 0.866502,
+        "p95": 3.15506
+      },
+      "offeredMs": {
+        "n": 240,
+        "p50": 0.866502,
+        "p95": 3.15506
+      }
+    },
+    "paired": {
+      "n": 24,
+      "offered": 24,
+      "noOffer": 0,
+      "hit": 13,
+      "wrongOffers": 11,
+      "hitRate": 0.5416666666666666,
+      "precision": 0.5416666666666666,
+      "ms": {
+        "n": 240,
+        "p50": 0.870908,
+        "p95": 3.308792
+      },
+      "offeredMs": {
+        "n": 240,
+        "p50": 0.870908,
+        "p95": 3.308792
+      }
+    },
+    "checked": {
+      "n": 24,
+      "offered": 24,
+      "noOffer": 0,
+      "hit": 13,
+      "wrongOffers": 11,
+      "hitRate": 0.5416666666666666,
+      "precision": 0.5416666666666666,
+      "ms": {
+        "n": 240,
+        "p50": 0.938495,
+        "p95": 3.589293
+      },
+      "offeredMs": {
+        "n": 240,
+        "p50": 0.938495,
+        "p95": 3.589293
+      }
+    },
+    "contrast": {
+      "n": 24,
+      "offered": 24,
+      "noOffer": 0,
+      "hit": 13,
+      "wrongOffers": 11,
+      "hitRate": 0.5416666666666666,
+      "precision": 0.5416666666666666,
+      "ms": {
+        "n": 240,
+        "p50": 0.938714,
+        "p95": 3.317636
+      },
+      "offeredMs": {
+        "n": 240,
+        "p50": 0.938714,
+        "p95": 3.317636
+      }
+    }
+  },
+  "paired": {
+    "probe": {
+      "n": 24,
+      "wins": 4,
+      "losses": 1,
+      "bothPass": 9,
+      "bothFail": 10,
+      "winIds": [
+        "D03a",
+        "D03b",
+        "D04a",
+        "D06b"
+      ],
+      "lossIds": [
+        "D08a"
+      ],
+      "sameOffer": 16,
+      "changedOffer": 8,
+      "neitherOffered": 0,
+      "contrastAdded": [],
+      "contrastWithheldCorrect": [],
+      "contrastWithheldWrong": []
+    },
+    "plain": {
+      "n": 24,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 13,
+      "bothFail": 11,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 24,
+      "changedOffer": 0,
+      "neitherOffered": 0,
+      "contrastAdded": [],
+      "contrastWithheldCorrect": [],
+      "contrastWithheldWrong": []
+    },
+    "paired": {
+      "n": 24,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 13,
+      "bothFail": 11,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 24,
+      "changedOffer": 0,
+      "neitherOffered": 0,
+      "contrastAdded": [],
+      "contrastWithheldCorrect": [],
+      "contrastWithheldWrong": []
+    },
+    "checked": {
+      "n": 24,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 13,
+      "bothFail": 11,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 24,
+      "changedOffer": 0,
+      "neitherOffered": 0,
+      "contrastAdded": [],
+      "contrastWithheldCorrect": [],
+      "contrastWithheldWrong": []
+    }
+  },
+  "families": {
+    "n": 12,
+    "methods": {
+      "probe": {
+        "n": 12,
+        "hit": 3,
+        "hitRate": 0.25,
+        "histogram": [
+          5,
+          4,
+          3
+        ]
+      },
+      "plain": {
+        "n": 12,
+        "hit": 5,
+        "hitRate": 0.4166666666666667,
+        "histogram": [
+          4,
+          3,
+          5
+        ]
+      },
+      "paired": {
+        "n": 12,
+        "hit": 5,
+        "hitRate": 0.4166666666666667,
+        "histogram": [
+          4,
+          3,
+          5
+        ]
+      },
+      "checked": {
+        "n": 12,
+        "hit": 5,
+        "hitRate": 0.4166666666666667,
+        "histogram": [
+          4,
+          3,
+          5
+        ]
+      },
+      "contrast": {
+        "n": 12,
+        "hit": 5,
+        "hitRate": 0.4166666666666667,
+        "histogram": [
+          4,
+          3,
+          5
+        ]
+      }
+    },
+    "paired": {
+      "probe": {
+        "n": 12,
+        "wins": 2,
+        "losses": 0,
+        "winIds": [
+          "D03",
+          "D04"
+        ],
+        "lossIds": []
+      },
+      "plain": {
+        "n": 12,
+        "wins": 0,
+        "losses": 0,
+        "winIds": [],
+        "lossIds": []
+      },
+      "paired": {
+        "n": 12,
+        "wins": 0,
+        "losses": 0,
+        "winIds": [],
+        "lossIds": []
+      },
+      "checked": {
+        "n": 12,
+        "wins": 0,
+        "losses": 0,
+        "winIds": [],
+        "lossIds": []
+      }
+    },
+    "groups": [
+      {
+        "family": "D01",
+        "ids": [
+          "D01a",
+          "D01b"
+        ],
+        "hits": {
+          "probe": 0,
+          "plain": 0,
+          "paired": 0,
+          "checked": 0,
+          "contrast": 0
+        }
+      },
+      {
+        "family": "D02",
+        "ids": [
+          "D02a",
+          "D02b"
+        ],
+        "hits": {
+          "probe": 2,
+          "plain": 2,
+          "paired": 2,
+          "checked": 2,
+          "contrast": 2
+        }
+      },
+      {
+        "family": "D03",
+        "ids": [
+          "D03a",
+          "D03b"
+        ],
+        "hits": {
+          "probe": 0,
+          "plain": 2,
+          "paired": 2,
+          "checked": 2,
+          "contrast": 2
+        }
+      },
+      {
+        "family": "D04",
+        "ids": [
+          "D04a",
+          "D04b"
+        ],
+        "hits": {
+          "probe": 1,
+          "plain": 2,
+          "paired": 2,
+          "checked": 2,
+          "contrast": 2
+        }
+      },
+      {
+        "family": "D05",
+        "ids": [
+          "D05a",
+          "D05b"
+        ],
+        "hits": {
+          "probe": 2,
+          "plain": 2,
+          "paired": 2,
+          "checked": 2,
+          "contrast": 2
+        }
+      },
+      {
+        "family": "D06",
+        "ids": [
+          "D06a",
+          "D06b"
+        ],
+        "hits": {
+          "probe": 0,
+          "plain": 1,
+          "paired": 1,
+          "checked": 1,
+          "contrast": 1
+        }
+      },
+      {
+        "family": "D07",
+        "ids": [
+          "D07a",
+          "D07b"
+        ],
+        "hits": {
+          "probe": 2,
+          "plain": 2,
+          "paired": 2,
+          "checked": 2,
+          "contrast": 2
+        }
+      },
+      {
+        "family": "D08",
+        "ids": [
+          "D08a",
+          "D08b"
+        ],
+        "hits": {
+          "probe": 1,
+          "plain": 0,
+          "paired": 0,
+          "checked": 0,
+          "contrast": 0
+        }
+      },
+      {
+        "family": "D09",
+        "ids": [
+          "D09a",
+          "D09b"
+        ],
+        "hits": {
+          "probe": 1,
+          "plain": 1,
+          "paired": 1,
+          "checked": 1,
+          "contrast": 1
+        }
+      },
+      {
+        "family": "D10",
+        "ids": [
+          "D10a",
+          "D10b"
+        ],
+        "hits": {
+          "probe": 0,
+          "plain": 0,
+          "paired": 0,
+          "checked": 0,
+          "contrast": 0
+        }
+      },
+      {
+        "family": "D11",
+        "ids": [
+          "D11a",
+          "D11b"
+        ],
+        "hits": {
+          "probe": 1,
+          "plain": 1,
+          "paired": 1,
+          "checked": 1,
+          "contrast": 1
+        }
+      },
+      {
+        "family": "D12",
+        "ids": [
+          "D12a",
+          "D12b"
+        ],
+        "hits": {
+          "probe": 0,
+          "plain": 0,
+          "paired": 0,
+          "checked": 0,
+          "contrast": 0
+        }
+      }
+    ]
+  }
+}
