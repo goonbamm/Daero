@@ -1,0 +1,27 @@
+{"key": "09045d3ee675a937", "reason": "5만원 이하도 전체 합에 포함해야 함", "pass": false}
+{"key": "13c1d7523cf69153", "reason": "이름과 금액만으로 저장할 수 없고 사람들 필드도 강제함", "pass": false}
+{"key": "15631ba22a00da3c", "reason": "성공 실패 버튼이 없고 비율을 단순 합산", "pass": false}
+{"key": "169af16a11c323ad", "reason": "여러 후보와 동률 계산이 없음", "pass": false}
+{"key": "2dde0853569a85f0", "reason": "최근 평균 하나만 표시", "pass": false}
+{"key": "36e18c960bcc9c16", "reason": "마지막 네 번 평균과 전체 최소를 유지", "pass": true}
+{"key": "4616bef3ab46ce44", "reason": "재생시간만 계산하고 절약시간 누락", "pass": false}
+{"key": "4acc63523087a46f", "reason": "사흘 대신 전체 평균을 계산", "pass": false}
+{"key": "52d1ce02a7eeeb06", "reason": "대금 및 지연 위약금 계산 누락", "pass": false}
+{"key": "58639f3a13d121d4", "reason": "지원금 차감과 균등 분배 누락", "pass": false}
+{"key": "5dbb10765d5486dc", "reason": "급수일 및 오늘로 갱신 기능 누락", "pass": false}
+{"key": "6564db07977c8cf7", "reason": "사흘을 전체로 해석", "pass": false}
+{"key": "6c70161a3dd05d87", "reason": "거리와 시간 두 입력 및 서로 다른 연산 누락", "pass": false}
+{"key": "7a2fa4bd5db93534", "reason": "세 번째 기록에서 누적 평균과 마지막 두 요금 합산 확인", "pass": true}
+{"key": "8891a73352f83427", "reason": "두 가격의 단위 비교 불가", "pass": false}
+{"key": "8aae4e201c78ab0b", "reason": "수동 재배열과 방문 체크 누락", "pass": false}
+{"key": "9172806adbe2da94", "reason": "불필요한 그룹을 강제하고 전체 최저도 최근 네 건으로 제한", "pass": false}
+{"key": "9d04759bcad3b36a", "reason": "두 행으로 비용 합과 무게 평균 확인", "pass": true}
+{"key": "a5c7e6ddf1abdca6", "reason": "연표 정렬 대신 투표를 제안", "pass": false}
+{"key": "a93a3cb52b3a8778", "reason": "비용 입력이 없음", "pass": false}
+{"key": "ad0625ef62d3f73f", "reason": "전체 최고까지 최근 세 건으로 제한", "pass": false}
+{"key": "b1a6265d899c2619", "reason": "두 직사각형의 넓이와 둘레 일치", "pass": true}
+{"key": "b529411427c38882", "reason": "작업 완료 표시 및 담당자 배정 누락", "pass": false}
+{"key": "b5396348dd0b0284", "reason": "첫날 및 목표와 비교하지 않음", "pass": false}
+{"key": "ba7a9ca8ec723caa", "reason": "최근 세 번 대신 전체 평균", "pass": false}
+{"key": "e7e5f81ff5ba56f8", "reason": "경계 50000은 총액에만 포함하고 초과 건수는 별도 계산", "pass": true}
+{"key": "ea374cf6f99db1c9", "reason": "처음 점수가 평균에서 빠져도 전체 최고 유지", "pass": true}

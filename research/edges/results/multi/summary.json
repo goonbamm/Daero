@@ -1,0 +1,120 @@
+{
+  "n": 12,
+  "trials": 12,
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "uniqueOffers": 25,
+  "sha256": {
+    "requests": "32d83a13e92daf97d5852d16bd59f20a163bd11c0e6dac470c1f4fd66afc8532",
+    "capture": "97797088852642b93775bc6eb4892a68d32aff0d6ae8a7b4dffe45a8af047710",
+    "records": "b1e96fc5617f0e990d609bfedc17730d80eadcd75d4ad793d20dd3276fe6a48c"
+  },
+  "methods": {
+    "graph": {
+      "n": 12,
+      "offered": 12,
+      "noOffer": 0,
+      "hit": 0,
+      "wrongOffers": 12,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 144,
+        "p50": 0.558117,
+        "p95": 1.087095
+      },
+      "offeredMs": {
+        "n": 144,
+        "p50": 0.558117,
+        "p95": 1.087095
+      }
+    },
+    "near": {
+      "n": 12,
+      "offered": 12,
+      "noOffer": 0,
+      "hit": 5,
+      "wrongOffers": 7,
+      "hitRate": 0.4166666666666667,
+      "precision": 0.4166666666666667,
+      "ms": {
+        "n": 144,
+        "p50": 0.770507,
+        "p95": 1.356585
+      },
+      "offeredMs": {
+        "n": 144,
+        "p50": 0.770507,
+        "p95": 1.356585
+      }
+    },
+    "edges": {
+      "n": 12,
+      "offered": 12,
+      "noOffer": 0,
+      "hit": 10,
+      "wrongOffers": 2,
+      "hitRate": 0.8333333333333334,
+      "precision": 0.8333333333333334,
+      "ms": {
+        "n": 144,
+        "p50": 0.729683,
+        "p95": 1.458004
+      },
+      "offeredMs": {
+        "n": 144,
+        "p50": 0.729683,
+        "p95": 1.458004
+      }
+    }
+  },
+  "paired": {
+    "graph": {
+      "n": 12,
+      "wins": 10,
+      "losses": 0,
+      "bothPass": 0,
+      "bothFail": 2,
+      "winIds": [
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "lossIds": [],
+      "sameOffer": 2,
+      "changedOffer": 10,
+      "neitherOffered": 0,
+      "edgesAdded": [],
+      "edgesWithheldCorrect": [],
+      "edgesWithheldWrong": []
+    },
+    "near": {
+      "n": 12,
+      "wins": 5,
+      "losses": 0,
+      "bothPass": 5,
+      "bothFail": 2,
+      "winIds": [
+        "M03",
+        "M04",
+        "M08",
+        "M11",
+        "M12"
+      ],
+      "lossIds": [],
+      "sameOffer": 7,
+      "changedOffer": 5,
+      "neitherOffered": 0,
+      "edgesAdded": [],
+      "edgesWithheldCorrect": [],
+      "edgesWithheldWrong": []
+    }
+  }
+}
