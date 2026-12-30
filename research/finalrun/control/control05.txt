@@ -1,0 +1,80 @@
+<h2>텃밭 하루 급수 계획</h2>
+<section id="garden">
+<style>
+#garden{font-family:inherit;color:#193f35;line-height:1.55;max-width:900px;margin:auto}
+#garden *{box-sizing:border-box}
+#garden .settings,#garden .summary{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#garden label{display:block;font-weight:600;font-size:14px}
+#garden input{width:100%;min-width:0;margin:5px 0;padding:9px;border:1px solid #bed2c9;background:white;border-radius:8px;color:#173b31;font:inherit}
+#garden input:invalid{border-color:#c74d34}
+#garden .summary{background:#154b3e;color:white;margin:18px 0;padding:20px;border-radius:16px;font-size:14px}
+#garden .summary strong{display:block;font-size:clamp(21px,5vw,34px);color:#ddf7b5;overflow-wrap:anywhere}
+#garden small{display:block;font-size:13px}
+#garden .toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:15px 0}
+#garden h3{margin:0;font-size:18px}
+#garden button{margin:0;padding:8px 12px;cursor:pointer;border-radius:8px;background:#21624d;color:white;border:0;font:inherit;font-size:14px}
+#garden button.danger{background:#fff1ed;color:#963621}
+#garden .plot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;align-items:center;gap:12px;border-top:1px solid #d8e5df;padding:14px 0}
+#garden .amount{text-align:right;overflow-wrap:anywhere}
+#garden .amount b{font-size:18px}
+#garden .note{background:#eef6ee;border-radius:10px;padding:12px 15px;font-size:13px}
+#garden [role=alert]{color:#a83121;font-size:14px}
+@media(max-width:620px){#garden .plot{grid-template-columns:1fr 1fr;gap:6px 12px}#garden .plot label:first-child{grid-column:1/3}#garden .amount{text-align:left}#garden .plot button{justify-self:end}#garden .summary{padding:15px}}
+</style>
+<div class="settings">
+<label>예상 강수량 (mm/일)<input id="rain" type="number" min="0" step="any" value="2" required></label>
+<label>물통 용량 (L)<input id="bucket" type="number" min="0" step="any" value="10" required></label>
+</div>
+<div class="summary" aria-live="polite">
+<div>하루 총 급수량<strong id="liters">—</strong><small id="area"></small></div>
+<div>필요한 물통 수<strong id="count">—</strong><small id="last"></small></div>
+</div>
+<div role="alert" id="warning"></div>
+<div class="toolbar"><h3>구역별 급수량</h3><button type="button" id="add">＋ 구역 추가</button></div>
+<div id="plots"></div>
+<div class="note">1㎡에 물을 1mm 깊이로 주면 1L가 필요해요. 각 구역의 하루 필요 수심에서 예상 강수량을 뺀 뒤, 남은 수심이 0보다 클 때만 면적을 곱해요. 물통 수는 전체 급수량을 기준으로 올림해요.</div>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('garden'), get=id=>root.querySelector('#'+id), plots=get('plots');
+let seq=0;
+const fmt=n=>n.toLocaleString('ko-KR',{maximumSignificantDigits:14});
+function add(name='',size='',depth=''){
+ const row=document.createElement('div');
+ row.className='plot';
+ row.innerHTML='<label>구역 이름<input type="text" maxlength="40"></label><label>면적 (㎡)<input type="number" min="0" step="any" required></label><label>필요 수심 (mm/일)<input type="number" min="0" step="any" required></label><div class="amount"><small>급수량</small><b>—</b><small class="remain"></small></div><button class="danger" type="button">삭제</button>';
+ const fields=row.querySelectorAll('input');
+ fields[0].value=name||'구역 '+(seq+1);seq++;
+ fields[1].value=size;fields[2].value=depth;
+ row.querySelector('button').onclick=()=>{row.remove();calculate()};
+ plots.append(row);
+ return fields[0];
+}
+function value(el){return el.validity.valid && el.valueAsNumber>=0 ? el.valueAsNumber : NaN}
+function calculate(){
+ const rain=value(get('rain')), cap=value(get('bucket'));
+ get('bucket').setAttribute('aria-invalid',String(!(cap>0)));
+ let sum=0,area=0,invalid=!Number.isFinite(rain);
+ for(const row of plots.children){
+  const [name,a,d]=row.querySelectorAll('input'), size=value(a), depth=value(d);
+  const left=Math.max(0,depth-rain), amount=left*size;
+  row.querySelector('button').setAttribute('aria-label',(name.value||'구역')+' 삭제');
+  row.querySelector('b').textContent=Number.isFinite(amount)?fmt(amount)+' L':'—';
+  row.querySelector('.remain').textContent=Number.isFinite(left)?(left===0?'급수 불필요':'보충 '+fmt(left)+' mm'):'';
+  invalid ||= !Number.isFinite(amount);
+  sum+=amount;area+=size;
+ }
+ invalid ||= !Number.isFinite(sum)||!Number.isFinite(area);
+ const ratio=sum/cap, count=Math.ceil(Number(ratio.toPrecision(15)));
+ const canCount=!invalid&&cap>0&&Number.isSafeInteger(count);
+ get('liters').textContent=invalid?'—':fmt(sum)+' L';
+ get('area').textContent=plots.childElementCount+'개 구역'+(invalid?'':' · '+fmt(area)+' ㎡');
+ get('count').textContent=canCount?fmt(count)+'통':'—';
+ get('last').textContent=!canCount?'':count===0?'물을 채울 필요가 없어요': '마지막 통 '+fmt(Math.min(cap,sum-(count-1)*cap))+' L';
+ get('warning').textContent=invalid?'강수량, 면적, 필요 수심에 0 이상의 유효한 숫자를 입력해 주세요.':!(cap>0)?'물통 용량은 0보다 커야 해요.':!canCount?'물통 수가 너무 커요. 입력값을 확인해 주세요.':!plots.childElementCount?'급수할 구역을 추가해 주세요.':'';
+}
+get('add').onclick=()=>{const field=add();field.focus();field.select();calculate()};
+root.addEventListener('input',calculate);
+add('상추밭',6,5);add('토마토밭',8,4);calculate();
+})();
+</script>

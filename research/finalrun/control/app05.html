@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daero</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#192f2a; --muted:#586b65; --green:#10634d; --line:#dce5df;
+  --soft:#edf7f1; --red:#ac3431;
+  font: 16px/1.65 Pretendard, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+  color:var(--ink); background:#f5f7f3; accent-color:var(--green);
+}
+*,*::before,*::after { box-sizing:border-box }
+body { margin:0; word-break:keep-all; overflow-wrap:anywhere; letter-spacing:-.018em }
+.daero-shell { width:min(920px,92%); margin:auto; padding:clamp(20px,4vw,48px) 0 10vh }
+.daero-bar,.daero-brand,.daero-status { display:flex; align-items:center; gap:.55rem }
+.daero-bar { justify-content:space-between; padding-bottom:1.25rem; border-bottom:1px solid #cddad2 }
+.daero-brand { font:750 23px/1 system-ui,sans-serif; letter-spacing:-.055em; color:#103f32 }
+.daero-status { font-size:.8125rem; color:var(--muted); font-weight:600 }
+.daero-status::before { content:""; width:7px; height:7px; border-radius:50%; background:#378566; box-shadow:0 0 0 4px #e0ede4 }
+h1,h2,h3,h4 { line-height:1.35; letter-spacing:-.04em; text-wrap:balance }
+.daero-title { font-size:clamp(1.75rem,4vw,2.5rem); margin:clamp(1.6rem,4vw,2.6rem) 0 1.35rem }
+h2 { font-size:1.3rem }
+h3 { font-size:1.1rem }
+h2,h3,h4,p,ul,ol,dl { margin:0 0 1rem }
+.daero-app,.card { min-width:0; padding:clamp(18px,4vw,36px); border:1px solid var(--line); border-radius:20px; background:white; box-shadow:0 5px 20px #143c2d06 }
+.card,fieldset,.result { padding:clamp(14px,2.5vw,22px); border-radius:14px; margin:1rem 0 }
+fieldset { border:1px solid var(--line); min-width:0 }
+legend { font-weight:700; padding-inline:.4rem }
+.result,output { background:var(--soft); color:#144f3f; font-weight:600; font-variant-numeric:tabular-nums }
+output { display:block; padding:.8rem 1rem; border-radius:12px; margin-top:1rem }
+.result:empty,output:empty,[hidden] { display:none!important }
+form { margin:0 0 1.35rem }
+.row { display:flex; gap:.75rem; align-items:end; flex-wrap:wrap; margin-bottom:.9rem }
+.row > :where(div,label,input,select,textarea) { flex:1 1 12rem; min-width:0; margin-bottom:0 }
+label { display:block; font-weight:600; font-size:.93rem; margin-bottom:.42rem }
+input,textarea,button,select { font:inherit; letter-spacing:inherit; max-width:100%; color:inherit }
+input:not([type=checkbox],[type=radio],[type=submit],[type=button],[type=reset],[type=hidden],[type=range]),textarea,select {
+  display:block; width:100%; min-height:46px; padding:.62rem .85rem; margin-bottom:1rem;
+  background:#fcfdfc; border:1px solid #c3d1c9; border-radius:10px; font-size:1rem; font-weight:400;
+}
+label :is(input,select,textarea) { margin-top:.4rem }
+.row > :is(input,select,textarea),.row > label > :is(input,select,textarea) { margin-bottom:0!important }
+textarea { min-height:7rem; resize:vertical }
+input:is([type=checkbox],[type=radio]) { width:1.1rem; height:1.1rem; margin:0 .35rem 0 0; vertical-align:middle }
+input[type=range] { width:100% }
+::placeholder { color:#728179; opacity:1 }
+button,input:is([type=button],[type=submit],[type=reset]) {
+  cursor:pointer; background:var(--green); color:white; border:1px solid transparent;
+  font-weight:650; border-radius:10px; padding:.58rem 1.2rem; min-height:46px;
+  transition:filter .15s, transform .15s;
+}
+.secondary,input[type=reset] { color:#264b40; background:#edf2ef; border-color:var(--line) }
+.danger { color:var(--red); background:#fff1ef; border-color:#f5d7d4 }
+:where(button,input[type=button],input[type=submit],input[type=reset]):enabled:hover { filter:brightness(.94) }
+button:enabled:active { transform:translateY(1px) }
+:disabled { cursor:default; opacity:.55 }
+:focus-visible { outline:3px solid #69bc9d; outline-offset:2px }
+small,time { color:var(--muted) }
+a { color:var(--green); text-underline-offset:3px }
+hr { border:0; border-top:1px solid var(--line); margin:1.5rem 0 }
+table { display:block; width:100%; overflow-x:auto; border-collapse:collapse; font-size:.93rem; font-variant-numeric:tabular-nums; margin:1rem 0 }
+tbody,thead,tfoot { width:100% }
+td,th { padding:.75rem .9rem; border-bottom:1px solid var(--line); text-align:start; min-width:5rem; overflow-wrap:normal }
+th { background:#f0f5f1; color:#35564b; white-space:nowrap }
+td:last-child,th:last-child { width:100% }
+:is(li,td) button { min-height:36px; font-size:.875rem; padding:.3rem .8rem; white-space:nowrap }
+ul,ol { padding-left:1.35rem }
+li { padding:.45rem 0 }
+li::marker { color:var(--green); font-weight:600 }
+li+li { border-top:1px solid var(--line) }
+pre { overflow:auto }
+img,video,canvas,svg { max-width:100% }
+:where(.daero-app,.card,.result,form) > :first-child { margin-top:0 }
+:where(.daero-app,.card,.result,form) > :last-child { margin-bottom:0 }
+@media(max-width:540px) {
+  .daero-app { border-radius:16px }
+  .row > button { flex-grow:1 }
+  td,th { padding:.65rem }
+}
+</style>
+</head>
+<body>
+<div class="daero-shell">
+  <div class="daero-bar">
+    <div class="daero-brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#10634d"/>
+        <path d="M8 7h8a9 9 0 1 1 0 18H8v-5h8a4 4 0 1 0 0-8H8Z" fill="#fff"/>
+        <circle cx="10.5" cy="16" r="2.5" fill="#c8ed86"/>
+      </svg>
+      Daero
+    </div>
+    <span class="daero-status">오프라인</span>
+  </div>
+  <h1 class="daero-title">텃밭 하루 급수 계획</h1>
+  <main class="daero-app">
+
+<section id="garden">
+<style>
+#garden{font-family:inherit;color:#193f35;line-height:1.55;max-width:900px;margin:auto}
+#garden *{box-sizing:border-box}
+#garden .settings,#garden .summary{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#garden label{display:block;font-weight:600;font-size:14px}
+#garden input{width:100%;min-width:0;margin:5px 0;padding:9px;border:1px solid #bed2c9;background:white;border-radius:8px;color:#173b31;font:inherit}
+#garden input:invalid{border-color:#c74d34}
+#garden .summary{background:#154b3e;color:white;margin:18px 0;padding:20px;border-radius:16px;font-size:14px}
+#garden .summary strong{display:block;font-size:clamp(21px,5vw,34px);color:#ddf7b5;overflow-wrap:anywhere}
+#garden small{display:block;font-size:13px}
+#garden .toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:15px 0}
+#garden h3{margin:0;font-size:18px}
+#garden button{margin:0;padding:8px 12px;cursor:pointer;border-radius:8px;background:#21624d;color:white;border:0;font:inherit;font-size:14px}
+#garden button.danger{background:#fff1ed;color:#963621}
+#garden .plot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;align-items:center;gap:12px;border-top:1px solid #d8e5df;padding:14px 0}
+#garden .amount{text-align:right;overflow-wrap:anywhere}
+#garden .amount b{font-size:18px}
+#garden .note{background:#eef6ee;border-radius:10px;padding:12px 15px;font-size:13px}
+#garden [role=alert]{color:#a83121;font-size:14px}
+@media(max-width:620px){#garden .plot{grid-template-columns:1fr 1fr;gap:6px 12px}#garden .plot label:first-child{grid-column:1/3}#garden .amount{text-align:left}#garden .plot button{justify-self:end}#garden .summary{padding:15px}}
+</style>
+<div class="settings">
+<label>예상 강수량 (mm/일)<input id="rain" type="number" min="0" step="any" value="2" required></label>
+<label>물통 용량 (L)<input id="bucket" type="number" min="0" step="any" value="10" required></label>
+</div>
+<div class="summary" aria-live="polite">
+<div>하루 총 급수량<strong id="liters">—</strong><small id="area"></small></div>
+<div>필요한 물통 수<strong id="count">—</strong><small id="last"></small></div>
+</div>
+<div role="alert" id="warning"></div>
+<div class="toolbar"><h3>구역별 급수량</h3><button type="button" id="add">＋ 구역 추가</button></div>
+<div id="plots"></div>
+<div class="note">1㎡에 물을 1mm 깊이로 주면 1L가 필요해요. 각 구역의 하루 필요 수심에서 예상 강수량을 뺀 뒤, 남은 수심이 0보다 클 때만 면적을 곱해요. 물통 수는 전체 급수량을 기준으로 올림해요.</div>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('garden'), get=id=>root.querySelector('#'+id), plots=get('plots');
+let seq=0;
+const fmt=n=>n.toLocaleString('ko-KR',{maximumSignificantDigits:14});
+function add(name='',size='',depth=''){
+ const row=document.createElement('div');
+ row.className='plot';
+ row.innerHTML='<label>구역 이름<input type="text" maxlength="40"></label><label>면적 (㎡)<input type="number" min="0" step="any" required></label><label>필요 수심 (mm/일)<input type="number" min="0" step="any" required></label><div class="amount"><small>급수량</small><b>—</b><small class="remain"></small></div><button class="danger" type="button">삭제</button>';
+ const fields=row.querySelectorAll('input');
+ fields[0].value=name||'구역 '+(seq+1);seq++;
+ fields[1].value=size;fields[2].value=depth;
+ row.querySelector('button').onclick=()=>{row.remove();calculate()};
+ plots.append(row);
+ return fields[0];
+}
+function value(el){return el.validity.valid && el.valueAsNumber>=0 ? el.valueAsNumber : NaN}
+function calculate(){
+ const rain=value(get('rain')), cap=value(get('bucket'));
+ get('bucket').setAttribute('aria-invalid',String(!(cap>0)));
+ let sum=0,area=0,invalid=!Number.isFinite(rain);
+ for(const row of plots.children){
+  const [name,a,d]=row.querySelectorAll('input'), size=value(a), depth=value(d);
+  const left=Math.max(0,depth-rain), amount=left*size;
+  row.querySelector('button').setAttribute('aria-label',(name.value||'구역')+' 삭제');
+  row.querySelector('b').textContent=Number.isFinite(amount)?fmt(amount)+' L':'—';
+  row.querySelector('.remain').textContent=Number.isFinite(left)?(left===0?'급수 불필요':'보충 '+fmt(left)+' mm'):'';
+  invalid ||= !Number.isFinite(amount);
+  sum+=amount;area+=size;
+ }
+ invalid ||= !Number.isFinite(sum)||!Number.isFinite(area);
+ const ratio=sum/cap, count=Math.ceil(Number(ratio.toPrecision(15)));
+ const canCount=!invalid&&cap>0&&Number.isSafeInteger(count);
+ get('liters').textContent=invalid?'—':fmt(sum)+' L';
+ get('area').textContent=plots.childElementCount+'개 구역'+(invalid?'':' · '+fmt(area)+' ㎡');
+ get('count').textContent=canCount?fmt(count)+'통':'—';
+ get('last').textContent=!canCount?'':count===0?'물을 채울 필요가 없어요': '마지막 통 '+fmt(Math.min(cap,sum-(count-1)*cap))+' L';
+ get('warning').textContent=invalid?'강수량, 면적, 필요 수심에 0 이상의 유효한 숫자를 입력해 주세요.':!(cap>0)?'물통 용량은 0보다 커야 해요.':!canCount?'물통 수가 너무 커요. 입력값을 확인해 주세요.':!plots.childElementCount?'급수할 구역을 추가해 주세요.':'';
+}
+get('add').onclick=()=>{const field=add();field.focus();field.select();calculate()};
+root.addEventListener('input',calculate);
+add('상추밭',6,5);add('토마토밭',8,4);calculate();
+})();
+</script>
+  </main>
+</div>
+</body>
+</html>
+
