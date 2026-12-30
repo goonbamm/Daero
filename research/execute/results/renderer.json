@@ -1,0 +1,138 @@
+{
+  "demo": "Daero-Execute.html",
+  "bytes": 5702975,
+  "sha256": "b794339ccf8cbc17ce58e4c0b0979387a8973940636ae771dedadc1173081a88",
+  "node": "v24.22.3",
+  "planner": "research/execute/selected.mjs createSelected()",
+  "inputSource": "research/execute/dev.jsonl",
+  "inputs": [
+    [
+      "강변",
+      "10"
+    ],
+    [
+      "숲길",
+      "9"
+    ],
+    [
+      "숲길",
+      "13"
+    ],
+    [
+      "강변",
+      "15"
+    ]
+  ],
+  "request": "통학버스 지각 현황을 살피고 싶어. 매번 노선과 지연 시간을 분 단위로 적으면 10분 이상 늦은 횟수를 노선별로 세어 줘.",
+  "program": "app 노선 건수\ntext 노선 = \"\"\nnum 시간 = 0\nstate _v2 = slice([\"append\",\"text 노선\",\"num 시간\"],0,0)\nstate _e2 = (len(slice([\"append\",\"text 노선\",\"num 시간\"],0,0))-1)\nbutton 추가 if (trim(노선)!=\"\") => _v2 = ((_e2<0)?append(_v2,[노선,시간]):set(_v2,_e2,[노선,시간])); _e2 = -1\nlet _v5 = filter(_v2,(it[1]>=10))\nlet _v6 = map(groupBy(map(_v5,[it[0]]),1),[it[0][0],len(it)])\ntable 결과 = [\"노선\",\"건수\"],map(_v6,[it[0],it[1]])\nlist 수정 = _v2 => _e2 = i; 노선 = it[0]; 시간 = it[1]\nlist 삭제 = _v2 => _v2 = remove(_v2,i); _e2 = ((_e2==i)?-1:((_e2>i)?(_e2-1):_e2))",
+  "sourceHashes": {
+    "research/execute/selected.mjs": "8ab28d3e64a3a306f8bf7ea07fb451f00ab8006733a2be5224d43436b92fad07",
+    "research/execute/weights.json": "dd2517429d0463c0620339c99b6c97e8bc9c1144ca733e96e5787871d3fca341",
+    "public/app.js": "d995845c938d68b64873cd42e0e3bd9103921f990b023e64acd2171e91f32e90",
+    "public/widgets.js": "d8b07c89e444712de79b5e9f868405c12e5bf28b90b65114cc0c40ac58926f79",
+    "public/program-view.js": "d48e98064a4085c77801bf1ddc0a9ce2225ede6eaae329c60a5bd340469d0230",
+    "public/widgets.css": "68e397a0957c13fc2fd3c9bbe91be7f41e171092ac5df760a2b85e2d158ad89a",
+    "public/style.css": "de6d42ad3e216067d3dbaf0207243190ed8bc267af4575bbd139a714fd66317f"
+  },
+  "checks": [
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "layout": {
+        "pageWidth": 1440,
+        "pageHeight": 960,
+        "surfaceWidth": 907,
+        "surfaceScrollWidth": 907
+      },
+      "offline": true,
+      "load": "page.setContent",
+      "programMatchesPlanner": true,
+      "blankSaveDisabled": true,
+      "counts": [
+        [
+          "강변",
+          "2"
+        ],
+        [
+          "숲길",
+          "1"
+        ]
+      ],
+      "afterDelete": [
+        [
+          "강변",
+          "1"
+        ],
+        [
+          "숲길",
+          "1"
+        ]
+      ],
+      "afterUndo": [
+        [
+          "강변",
+          "2"
+        ],
+        [
+          "숲길",
+          "1"
+        ]
+      ],
+      "externalRequests": [],
+      "errors": []
+    },
+    {
+      "device": "narrow",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "layout": {
+        "pageWidth": 390,
+        "pageHeight": 1485,
+        "surfaceWidth": 359,
+        "surfaceScrollWidth": 359
+      },
+      "offline": true,
+      "load": "page.setContent",
+      "programMatchesPlanner": true,
+      "blankSaveDisabled": true,
+      "counts": [
+        [
+          "강변",
+          "2"
+        ],
+        [
+          "숲길",
+          "1"
+        ]
+      ],
+      "afterDelete": [
+        [
+          "강변",
+          "1"
+        ],
+        [
+          "숲길",
+          "1"
+        ]
+      ],
+      "afterUndo": [
+        [
+          "강변",
+          "2"
+        ],
+        [
+          "숲길",
+          "1"
+        ]
+      ],
+      "externalRequests": [],
+      "errors": []
+    }
+  ],
+  "chromium": "156.0.8078.79"
+}
