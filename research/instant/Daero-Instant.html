@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Daero · 앱 갤러리</title>
+  <style>
+    :root {
+      --ink: #1b263c;
+      --muted: #56657d;
+      --line: #dce3ee;
+      --blue: #2e50d5;
+      --tint: #edf2ff;
+      --surface: #f6f8fc;
+      --mono: ui-monospace, Consolas, monospace;
+      accent-color: var(--blue);
+      font:
+        15px/1.55 system-ui,
+        'Apple SD Gothic Neo',
+        'Malgun Gothic',
+        sans-serif;
+      color: var(--ink);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(#ccd6e680 0.8px, transparent 1px) 0 0/18px 18px,
+        var(--surface);
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 0;
+      background: transparent;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.43;
+    }
+    button:enabled:hover {
+      background: var(--tint);
+      color: var(--blue);
+    }
+    button[aria-pressed='true'] {
+      color: var(--blue);
+      background: var(--tint);
+    }
+    button:active:enabled {
+      transform: translateY(1px);
+    }
+    :focus-visible {
+      outline: 3px solid #7797ff;
+      outline-offset: 2px;
+    }
+    svg:not(.pg-landscape, .pg-drawing) {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      background: white;
+      border-bottom: 1px solid var(--line);
+      padding: 14px clamp(14px, 3vw, 48px);
+      gap: 12px;
+    }
+    .row,
+    nav,
+    .pg-heading,
+    .pg-heading h2,
+    .pg-actions,
+    .pg-note,
+    .pg-day {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 22px;
+      letter-spacing: -0.8px;
+      margin-right: 14px;
+    }
+    h1 svg.brand {
+      width: 29px;
+      height: 29px;
+      fill: var(--blue);
+      stroke: none;
+    }
+    nav {
+      gap: 12px;
+    }
+    #pos {
+      font: 14px var(--mono);
+      color: var(--muted);
+    }
+    #pos strong {
+      color: var(--ink);
+    }
+    .end {
+      margin-left: auto;
+    }
+    .outline,
+    nav button {
+      border: 1px solid var(--line);
+      background: white;
+      box-shadow: 0 1px 2px #152a5210;
+    }
+    .square,
+    nav button {
+      padding: 9px;
+    }
+    main {
+      margin: clamp(20px, 6vh, 72px) auto 60px;
+      width: min(900px, 94%);
+      display: grid;
+      gap: 18px;
+      align-items: start;
+    }
+    main.split {
+      width: min(1360px, 94%);
+      grid-template-columns: minmax(0, 1.6fr) minmax(360px, 1fr);
+    }
+    .meta {
+      margin: 0 4px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    #status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #status:before,
+    .result:after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #099e74;
+      box-shadow: 0 0 0 3px #ddf5ed;
+    }
+    #status.fail:before,
+    .result.fail:after {
+      background: #d6532e;
+      box-shadow: 0 0 0 3px #ffeadf;
+    }
+    #edited {
+      color: var(--blue);
+    }
+    #app,
+    aside {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      box-shadow:
+        0 14px 45px -20px #21396324,
+        0 3px 5px #21396305;
+      container-type: inline-size;
+    }
+    aside {
+      padding: 20px;
+      align-self: start;
+      margin-top: 33px;
+    }
+    aside h2,
+    dialog h2 {
+      font-size: 18px;
+    }
+    aside h3 {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 20px 0 5px;
+    }
+    aside p,
+    aside li {
+      white-space: pre-wrap;
+    }
+    ol {
+      padding-left: 23px;
+      margin: 0;
+    }
+    li {
+      padding: 4px;
+    }
+    li::marker {
+      color: var(--blue);
+      font-weight: 600;
+    }
+    #source {
+      font: 14px/1.7 var(--mono);
+      tab-size: 2;
+      resize: vertical;
+      height: clamp(230px, 48vh, 640px);
+      margin: 12px 0;
+      display: block;
+      background: #172039;
+      color: #e2ecff;
+      caret-color: white;
+      white-space: pre-wrap;
+      overflow: auto;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
+    #editor .row {
+      flex-wrap: wrap;
+    }
+    #message,
+    #note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    #message.fail,
+    .pg-error,
+    #note.fail {
+      color: #b03923;
+    }
+    dialog {
+      margin: 0;
+      border: 0;
+      color: inherit;
+      width: min(410px, 95vw);
+      max-width: none;
+      height: 100%;
+      max-height: 100%;
+      padding: 20px;
+    }
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    dialog::backdrop {
+      background: #16253c50;
+    }
+    body:has(dialog[open]) {
+      overflow: hidden;
+    }
+    #list {
+      overflow: auto;
+      overscroll-behavior: contain;
+      flex: 1;
+      padding: 4px;
+    }
+    #count {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .result {
+      display: grid;
+      width: 100%;
+      grid-template-columns: 36px 1fr 10px;
+      text-align: left;
+      padding: 13px 10px;
+    }
+    .result span {
+      font: 13px var(--mono);
+      color: var(--muted);
+    }
+    .result[aria-current] {
+      background: var(--tint);
+      color: var(--blue);
+    }
+    #app > div {
+      padding: clamp(17px, 4cqi, 36px);
+    }
+    .pg-heading {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      isolation: isolate;
+    }
+    .pg-heading h2 {
+      gap: 13px;
+      font-size: clamp(20px, 3.3cqi, 28px);
+      line-height: 1.3;
+      letter-spacing: -0.04em;
+      margin-right: auto;
+    }
+    .pg-heading h2 svg {
+      width: 42px;
+      height: 42px;
+      background: var(--tint);
+      padding: 10px;
+      border-radius: 12px;
+      color: var(--blue);
+    }
+    .pg-back {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 9px;
+    }
+    .pg-summit {
+      padding-bottom: clamp(80px, 20cqi, 160px);
+      overflow: hidden;
+    }
+    .pg-landscape {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 90%;
+      z-index: -1;
+    }
+    .pg-panes,
+    .pg-inputs,
+    .pg-outputs {
+      display: grid;
+      gap: 16px;
+    }
+    .pg-panes {
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .pg-inputs,
+    .pg-outputs {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 166px), 1fr));
+      align-items: start;
+    }
+    .pg-inputs,
+    .pg-outputs,
+    .pg-actions,
+    .pg-block,
+    .pg-error {
+      margin-top: 20px;
+    }
+    .pg-input {
+      display: grid;
+      gap: 7px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .pg-unit,
+    .pg-example {
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .pg-prose,
+    .pg-meter {
+      grid-column: 1/-1;
+    }
+    input:not([type='checkbox'], [type='range']),
+    textarea,
+    select {
+      display: block;
+      border: 1px solid #cbd5e3;
+      border-radius: 10px;
+      padding: 10px 12px;
+      width: 100%;
+      background: white;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    input[aria-invalid] {
+      outline: 2px solid #c5412d;
+    }
+    input[type='checkbox'] {
+      width: 21px;
+      height: 21px;
+      margin: 9px 0;
+    }
+    input[type='range'] {
+      height: 40px;
+      margin: 0;
+      width: 100%;
+    }
+    .pg-day {
+      align-items: end;
+    }
+    .pg-day label {
+      flex: 1;
+    }
+    .pg-today {
+      height: 45px;
+      background: var(--surface);
+    }
+    .pg-actions {
+      flex-wrap: wrap;
+    }
+    .primary {
+      background: var(--blue);
+      color: white;
+      min-height: 42px;
+      padding: 10px 19px;
+    }
+    .primary:enabled:hover {
+      background: #1f3eb8;
+      color: white;
+    }
+    .pg-actions .primary:enabled ~ .primary,
+    .pg-actions .pg-secondary {
+      background: var(--tint);
+      color: var(--blue);
+    }
+    .pg-actions button.primary.pg-destructive {
+      background: #ffefeb;
+      color: #a63123;
+    }
+    .pg-actions button.primary:enabled:hover {
+      filter: brightness(0.94);
+    }
+    .pg-value {
+      padding: 18px;
+      background: var(--tint);
+      border-radius: 14px;
+      font-size: 14px;
+      color: #445371;
+      font-weight: 600;
+    }
+    .pg-value output {
+      display: block;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(20px, 3.2cqi, 28px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--blue);
+      white-space: pre-wrap;
+    }
+    progress {
+      width: 100%;
+      height: 12px;
+    }
+    .pg-alert,
+    .pg-error,
+    .pg-note {
+      background: #fff4e1;
+      color: #844609;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+    .pg-note,
+    .pg-empty,
+    .pg-blank {
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .pg-caption,
+    .pg-section,
+    .pg-table caption {
+      font-size: 16px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .pg-caption,
+    .pg-table caption {
+      margin-bottom: 10px;
+    }
+    .pg-scroll {
+      max-height: 420px;
+      overflow: auto;
+    }
+    .pg-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+    }
+    th,
+    td {
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      padding: 10px;
+      white-space: pre;
+    }
+    th {
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+    }
+    .pg-number-column,
+    .pg-numeric {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .pg-list,
+    .pg-grid {
+      display: grid;
+      gap: clamp(2px, 1cqi, 8px);
+    }
+    .pg-cell,
+    .pg-empty {
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 11px 14px;
+      white-space: pre-wrap;
+      text-align: left;
+      justify-content: space-between;
+    }
+    .pg-grid {
+      grid-auto-rows: minmax(0, 1fr);
+      margin: auto;
+    }
+    .pg-grid .pg-cell {
+      contain: strict;
+      display: block;
+      align-content: center;
+      text-align: center;
+      padding: 0;
+      min-height: 0;
+      overflow: hidden;
+      font-size: clamp(10px, 3cqi, 18px);
+      background: #eef2fc;
+    }
+    .pg-grid .filled {
+      background: var(--blue);
+      color: white;
+    }
+    .pg-cell:enabled:hover {
+      box-shadow: inset 0 0 0 2px #87a0ee;
+    }
+    .pg-chart {
+      display: flex;
+      height: 155px;
+      gap: 2px;
+      background: linear-gradient(#e9eef6 1px, transparent 1px) 0 0/100% 25%;
+      border-bottom: 1px solid var(--line);
+    }
+    .pg-chart .pg-cell {
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      flex: 1;
+      padding: 0;
+      background: transparent;
+    }
+    .pg-chart span {
+      background: #5273ee;
+      width: 100%;
+      max-width: 64px;
+      border-radius: 5px 5px 0 0;
+    }
+    .pg-canvas,
+    .pg-drawing {
+      display: block;
+      aspect-ratio: 1;
+      width: 100%;
+      max-width: 420px;
+      margin: auto;
+      padding: 0;
+      border-radius: 14px;
+      background: var(--surface);
+      overflow: hidden;
+      stroke: none;
+      stroke-width: 0.7;
+    }
+    @container (max-width:610px) {
+      .pg-panes {
+        display: block;
+      }
+      .pg-back span {
+        display: none;
+      }
+      .pg-heading {
+        gap: 1px;
+      }
+      .pg-heading h2 {
+        gap: 8px;
+      }
+      .pg-heading h2 svg {
+        width: 32px;
+        height: 32px;
+        padding: 6px;
+      }
+    }
+    @media (max-width: 920px) {
+      main.split {
+        grid-template-columns: 1fr;
+        width: min(900px, 94%);
+      }
+      aside {
+        grid-row: 1;
+        margin: 0;
+      }
+      #source {
+        height: 30vh;
+      }
+    }
+    @media (max-width: 760px) {
+      header {
+        grid-template-columns: 1fr auto;
+        gap: 12px 4px;
+        padding: 12px;
+      }
+      nav {
+        grid-row: 2;
+        grid-column: 1/-1;
+        justify-content: center;
+      }
+      h1 {
+        font-size: 19px;
+        margin: 0;
+      }
+      .row {
+        gap: 4px;
+      }
+      header button {
+        font-size: 13px;
+        padding: 9px 8px;
+      }
+      header .row button svg {
+        display: none;
+      }
+      .meta {
+        gap: 8px;
+      }
+      main {
+        margin-top: 22px;
+      }
+    }
+  </style>
+  <header>
+    <div class="row">
+      <h1>
+        <svg class="brand" viewBox="0 0 40 40" aria-hidden="true">
+          <path
+            d="M3 6a3 3 0 0 1 3-3h12a17 17 0 0 1 0 34H6a3 3 0 0 1-3-3v-4.5h14.5a9.5 9.5 0 0 0 0-19H3zM3 15h14a5 5 0 0 1 0 10H3l6-5z"
+          /></svg
+        >Daero
+      </h1>
+      <button class="outline" id="browse" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z" /></svg
+        >앱 목록
+      </button>
+    </div>
+    <nav aria-label="앱 이동">
+      <button id="prev" aria-label="이전 앱" title="이전 앱">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+      </button>
+      <span id="pos"><strong id="index"></strong> / <span id="total"></span></span>
+      <button id="next" aria-label="다음 앱" title="다음 앱">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+      </button>
+    </nav>
+    <div class="row end">
+      <button id="details" aria-pressed="false" aria-controls="info">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 5h12M9 12h12M9 19h12M2 5l1 1 3-3M2 12l1 1 3-3M2 19l1 1 3-3" /></svg
+        >요청과 검증
+      </button>
+      <button id="code" class="outline" aria-pressed="false" aria-controls="editor">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16" /></svg
+        >코드
+      </button>
+    </div>
+  </header>
+  <main>
+    <section aria-label="실행 중인 앱">
+      <div class="row meta" aria-live="polite">
+        <span id="name"></span><span id="edited" hidden>수정본</span
+        ><span class="end" id="status"></span>
+      </div>
+      <p id="goal" style="margin:10px 0 20px;line-height:1.65;font-weight:550"></p><div id="app"></div>
+    </section>
+    <aside hidden>
+      <div class="row">
+        <h2 id="panelTitle"></h2>
+        <button class="square end" id="close" aria-label="패널 닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div id="info" hidden>
+        <h3>사용자 요청</h3>
+        <p id="request"></p>
+        <h3>검증 항목</h3>
+        <ol id="checks"></ol>
+        <p id="note"></p>
+      </div>
+      <div id="editor" hidden>
+        <small id="size"></small>
+        <textarea
+          id="source"
+          aria-label="앱 소스 코드"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          wrap="soft"
+        ></textarea>
+        <div class="row">
+          <button class="primary" id="apply" title="Ctrl / ⌘ + Enter">적용</button
+          ><button class="outline" id="reset">원본 복원</button
+          ><button class="end" id="expand">변환 결과</button>
+        </div>
+        <p id="message" role="status"></p>
+      </div>
+    </aside>
+  </main>
+  <dialog aria-labelledby="drawerTitle">
+    <div class="row">
+      <h2 id="drawerTitle">앱 목록</h2>
+      <button id="dismiss" class="square end" aria-label="목록 닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <input
+      id="search"
+      type="search"
+      placeholder="번호, 앱 이름, 요청 내용 검색"
+      aria-label="앱 검색"
+      autofocus
+    />
+    <div id="count" aria-live="polite"></div>
+    <div id="list"></div>
+  </dialog>
+  <script>
+    (()=>{var J={count:256,text:512,work:4e4};function V(e){if(!e)throw new RangeError("Invalid value or operation limit")}function ee(e,t=1){e.left-=t,V(e.left>=0)}function z(e){return V(Number.isFinite(e)&&Math.abs(e)<=1e12),e}function G(e){return V(Number.isSafeInteger(e)),e}function I(e){return V(typeof e=="string"&&e.length<=J.text),e}function $(e){return V(Array.isArray(e)&&e.length<=J.count),e}function oe(e){return typeof e=="string"?I(e):$(e)}function R(e,t,n=0){if(ee(t),Array.isArray(e)){V(n<4);for(let r of $(e))R(r,t,n+1)}else typeof e=="string"?(ee(t,Math.ceil(e.length/8)),I(e)):typeof e!="boolean"&&z(e);return e}function _(e){return V(!Array.isArray(e)),String(e)}function fe(e,t,n){if(e==="=="||e==="===")return t===n;if(e==="!="||e==="!==")return t!==n;if(e==="+"&&(typeof t=="string"||typeof n=="string"))return I(_(t)+_(n));if(e==="+"&&Array.isArray(t))return $(t.concat($(n)));switch(z(t),z(n),e){case"+":return z(t+n);case"-":return z(t-n);case"*":return z(t*n);case"/":return z(t/n);case"%":return z(t%n);case"**":return z(t**n);case">":return t>n;case"<":return t<n;case">=":return t>=n;case"<=":return t<=n;default:throw new SyntaxError("Unknown operator")}}function se(e,t){return V(G(t)>=0&&t<$(e).length),t}function pe(e){return V(G(e)>=0&&e<=J.count),e}function de(e){return $(e).map(z)}function Ze(e,t){let n="";for(let[r,s]of $(e).entries())n=I(n+(r?I(t):"")+_(s));return n}var He=[0,31,59,90,120,151,181,212,243,273,304,334,365];function ne(e){V(/^\d{4}-\d\d-\d\d$/.test(I(e)));let[t,n,r]=e.split("-").map(Number),s=t%4===0&&(t%100!==0||t%400===0),a=p=>He[p]+(p>=2&&s?1:0);V(t>0&&n>=1&&n<=12&&r>0&&r<=a(n)-a(n-1));let l=t-1;return l*365+Math.floor(l/4)-Math.floor(l/100)+Math.floor(l/400)+a(n-1)+r}function he(e){return V(/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(I(e))),Number(e.slice(0,2))*60+Number(e.slice(3))}var me=new Map;function M(e,t,n=t.length,r=n){me.set(e,{fn:t,min:n,max:r})}M("dayNumber",ne);var Ee=ne("1970-01-01"),Te=ne("9999-12-31");M("dateText",e=>(V(G(e)>=1&&e<=Te),new Date((e-Ee)*864e5).toISOString().slice(0,10)));M("minuteNumber",he);M("clockText",e=>{let t=(G(z(e))%1440+1440)%1440,n=r=>String(r).padStart(2,"0");return n(Math.floor(t/60))+":"+n(t%60)});for(let e of["floor","ceil","abs","sqrt","sin","cos","tan","log","exp"])M(e,t=>Math[e](z(t)));M("pow",(e,t)=>z(e)**z(t));M("round",(e,t=0)=>(V(G(t)>=0&&t<=8),Math.round(z(e)*10**t)/10**t),1,2);M("fixed",(e,t)=>(V(G(t)>=0&&t<=8),z(e).toFixed(t)));for(let e of["min","max"])M(e,(...t)=>Math[e](...de(t.length===1&&Array.isArray(t[0])?t[0]:t)),1,16);M("clamp",(e,t,n)=>Math.min(z(n),Math.max(z(t),z(e))));M("sum",e=>de(e).reduce((t,n)=>t+n,0));M("sumBy",(e,t)=>{V($(e).length===$(t).length);let n=new Map;for(let[r,s]of t.entries()){let a=I(s);n.set(a,z((n.get(a)??0)+z(e[r])))}return[...n]});M("groupBy",(e,t)=>{V(G(t)>0&&t<=8);let n=new Map;for(let r of $(e)){V($(r).length>=t);let s=r.slice(0,t);V(s.every(l=>!Array.isArray(l)));let a=JSON.stringify(s);n.has(a)||n.set(a,[]),n.get(a).push(r)}return[...n.values()]});M("orderBy",(e,t,n)=>{V(G(t)>=0&&t<J.count&&typeof n=="boolean");for(let r of $(e))z($(r)[t]);return[...e].sort((r,s)=>n?s[t]-r[t]:r[t]-s[t])});M("mean",e=>$(e).length?de(e).reduce((t,n)=>t+n,0)/e.length:0);M("len",e=>oe(e).length);M("str",_);M("number",e=>Number(_(e)));M("upper",e=>I(e).toUpperCase());M("lower",e=>I(e).toLowerCase());M("trim",e=>I(e).trim());M("includes",(e,t)=>typeof e=="string"?e.includes(I(t)):$(e).includes(t));M("index",(e,t)=>$(e).indexOf(t));M("split",(e,t)=>I(e).split(I(t)));M("join",(e,t=", ")=>Ze(e,t),1,2);M("slice",(e,t,n)=>oe(e).slice(G(t),n===void 0?n:G(n)),2,3);M("range",e=>Array.from({length:pe(e)},(t,n)=>n));M("repeat",(e,t)=>Array(pe(t)).fill(e));M("append",(e,t)=>[...$(e),t]);M("concat",(e,t)=>$(e).concat($(t)));M("remove",(e,t)=>{let n=[...$(e)];return n.splice(se(e,t),1),n});M("set",(e,t,n)=>{let r=[...$(e)];return r[se(e,t)]=n,r});M("reverse",e=>[...$(e)].reverse());M("unique",e=>[...new Set($(e))]);M("sort",e=>[...$(e)].sort((t,n)=>typeof t=="number"&&typeof n=="number"?t-n:_(t).localeCompare(_(n))));M("random",()=>Math.random());M("pick",e=>(V($(e).length>0),e[Math.floor(Math.random()*e.length)]));M("shuffle",e=>{let t=[...$(e)];for(let n=t.length-1;n>0;n--){let r=Math.floor(Math.random()*(n+1));[t[n],t[r]]=[t[r],t[n]]}return t});M("pad",(e,t)=>_(e).padStart(pe(t),"0"));M("replace",(e,t,n)=>{let r=I(e).split(I(t));return V((r.length-1)*I(n).length<=J.text),r.join(n)});M("isnum",e=>typeof e=="number"||typeof e=="string"&&e.trim()!==""&&Number.isFinite(Number(e))&&Math.abs(Number(e))<=1e12);M("code",e=>I(e).codePointAt(0));M("char",e=>String.fromCodePoint(G(e)));M("compare",(e,t)=>_(e).localeCompare(_(t),"ko"));M("get",(e,t,n)=>oe(e).at(G(t))??n);M("swap",(e,t,n)=>{let r=[...$(e)],s=se(e,t),a=se(e,n);return r[s]=e[a],r[a]=e[s],r});var ye=new Set(["map","filter","count","find","reduce","scan","by","total"]),Pe=new Set(["random","pick","shuffle"]),Ve=new Set(["it","i","acc","row","col","px","py","true","false","pi","if","constructor","prototype","__proto__"]),te=e=>/^[\p{L}_][\p{L}\p{N}_]{0,31}$/u.test(e)&&!Ve.has(e),je=new Map([["||",1],["&&",2],["==",3],["!=",3],["===",3],["!==",3],["<",4],["<=",4],[">",4],[">=",4],["+",5],["-",5],["*",6],["/",6],["%",6],["**",7]]),ue=/\s+|\d+(?:\.\d+)?|\.\d+|"([^"\\\r\n]|\\.)*"|'([^'\\\r\n]|\\.)*'|[\p{L}_][\p{L}\p{N}_]*|===|!==|==|!=|>=|<=|&&|\|\||\*\*|[-+*/%()<>,!?[\]:]/uy;function W(){throw new SyntaxError("Invalid expression")}function re(e,t,{locals:n=[],action:r=!1}={}){let s=[];for(let i=0;i<e.length;){ue.lastIndex=i;let u=ue.exec(e);(!u||s.length>=192)&&W(),i=ue.lastIndex,u[0].trim()&&s.push(u[0])}let a=0,l=i=>s[a]!==i?!1:(a++,!0),p=i=>{l(i)||W()},f=new Set(n);function d(i=0,u=0,w=f){u>24&&W();let L=(b=0,y=w)=>d(b,u+1,y),h=s[a++];h||W();let q;if(h==="(")q=L(),p(")");else if(h==="["){let b=[];if(!l("]")){do b.push(L());while(l(","));p("]")}q=(y,S)=>R(b.map(j=>j(y,S)),y)}else if(h==="!"||h==="-"||h==="+"){let b=L(8);q=(y,S)=>h==="!"?!b(y,S):z(b(y,S))*(h==="-"?-1:1)}else if(/^['"]/.test(h)){let b=I(JSON.parse(h[0]==='"'?h:'"'+h.slice(1,-1).replaceAll("\\'","'").replaceAll('"','\\"')+'"'));q=()=>b}else if(/^[\d.]/.test(h)){let b=z(Number(h));q=()=>b}else if(h==="true"||h==="false"||h==="pi"){let b=h==="pi"?Math.PI:h==="true";q=()=>b}else if(l("("))if(ye.has(h)){let b=L();p(",");let y=h==="reduce"||h==="scan"?L():null;y&&p(",");let S=L(0,new Set([...w,"it","i",...y?["acc"]:[]]));p(")"),q=(j,C)=>{let x=$(b(j,C)),D=y?.(j,C),c=[];for(let v=0;v<x.length;v++){ee(j);let H=x[v],k=S(j,{...C,it:H,i:v,...y?{acc:D}:{}});if(y)D=R(k,j),h==="scan"&&c.push(D);else if(h==="by")V(typeof k=="string"||typeof k=="number"),c.push([k,H]);else if(h==="total")c.push(z(k));else if(h==="map")c.push(k);else{if(h==="find"&&k)return v;k&&c.push(H)}}return h==="by"?c.sort(([v],[H])=>typeof v=="number"&&typeof H=="number"?v-H:_(v).localeCompare(_(H),"ko")).map(v=>v[1]):h==="total"?z(c.reduce((v,H)=>v+H,0)):h==="reduce"?D:h==="count"?c.length:h==="find"?-1:R(c,j)}}else{let b=me.get(h)??t.routines?.get(h);(!b||Pe.has(h)&&!r)&&W();let y=[];if(!l(")")){do y.push(L());while(l(","));p(")")}(y.length<b.min||y.length>b.max)&&W(),q=(S,j)=>{let C=y.map(x=>x(S,j));for(let x of C)Array.isArray(x)&&ee(S,x.length);return R(b.run?b.run(S,Object.fromEntries(b.params.map((x,D)=>[x,C[D]]))):b.fn(...C),S)}}else w.has(h)?q=(b,y)=>y[h]:t.has(h)?q=b=>b.get(h):W();for(;;){let b=q;if(l("[")){let C=L();p("]"),q=(x,D)=>oe(b(x,D)).at(G(C(x,D)))??"";continue}let y=s[a],S=je.get(y);if(!S||S<i)break;a++;let j=L(S+(y==="**"?0:1));y==="&&"?q=(C,x)=>b(C,x)&&j(C,x):y==="||"?q=(C,x)=>b(C,x)||j(C,x):q=(C,x)=>fe(y,b(C,x),j(C,x))}if(i===0&&l("?")){let b=q,y=L();p(":");let S=L();q=(j,C)=>b(j,C)?y(j,C):S(j,C)}return(b,y)=>(ee(b),q(b,y))}let o=d();return a!==s.length&&W(),o}function ve(e,t,n,r){let s=e.routines??(e.routines=new Map);(!te(t)||s.has(t)||me.has(t)||ye.has(t)||n.length>12||!n.every(te)||new Set(n).size!==n.length)&&W();let a=re(r,e,{locals:n});s.set(t,{run:a,params:n,min:n.length,max:n.length})}var Ae=new Set(["num","text","paragraph","date","time","state","slider","choice","check"]),Ie=new Set(["show","meter","list","grid","table","chart","draw","let"]),Oe=/^([\p{L}_][\p{L}\p{N}_]*)\s*(\+=|-=|\*=|\/=|=(?!=))\s*(.+)$/u,Qe=/^([^=]{1,48}?)\s*=\s*(.+)$/,Ge=["i","it","row","col"],De=6144;function m(e){if(!e)throw new SyntaxError("Invalid statement")}function ae(e){let t=e.trim().replace(/^"(.*)"$/,"$1");return m(t.length>0&&t.length<=48),t}function X(e,t){let n=[],r="",s=0,a=0;for(let l=0;l<e.length;l++){let p=e[l];r?p==="\\"?l++:p===r&&(r=""):p==='"'||p==="'"?r=p:p==="["||p==="("?a++:p==="]"||p===")"?a--:!a&&e.startsWith(t,l)&&(n.push(e.slice(s,l).trim()),s=l+t.length,l=s-1)}return n.push(e.slice(s).trim()),n}function we(e,t,n=[]){let r=X(e.replace(/;\s*$/,""),";");return m(r.length<=16),r.map(s=>{let a=s.match(Oe);return m(a&&t.inputs.has(a[1])),{name:a[1],op:a[2],run:re(a[3],t.names,{action:!0,locals:n})}})}function le(e,t,n=J.work){let r=new Map,s={left:n,get(a){return e.has(a)?e.get(a):(r.has(a)||r.set(a,R(t.derived.get(a)(s),s)),r.get(a))},invalidate:()=>r.clear()};return s}function Fe(e,t,n,r){m(te(t)&&!r.names.has(t));let s=e==="date"||e==="time"?{kind:"text",format:e,label:t}:e==="paragraph"?{kind:"text",multiline:!0,label:t}:{kind:e,label:t},a=le(r.start,r),l=d=>R(re(d,r.names)(a),a),p=X(n,","),f=l(p[0]);if(e==="slider"){m([3,4].includes(p.length));let[d,o,i=1]=p.slice(1).map(u=>z(l(u)));m(d<o&&i>0&&z(f)>=d&&f<=o),Object.assign(s,{lo:d,hi:o,step:i})}else m(p.length===1),e==="num"&&z(f),s.kind==="text"&&m(typeof f=="string"),e==="check"&&m(typeof f=="boolean"),e==="choice"&&(m(Array.isArray(f)&&f.length>0&&f.length<=32&&f.every(d=>typeof d=="string"&&d.length>0&&d.length<=80)),s.options=f,f=f[0]);s.key=JSON.stringify([e,n]),r.start.set(t,f),r.names.add(t),r.inputs.set(t,s),e!=="state"&&r.views.push(s)}function Re(e,t){let n=e.match(/^([a-z]+)\s+(.+)$/);m(n);let[,r,s]=n;if(r==="fn"){let o=s.match(/^([^\s(]+)\(([^)]*)\)\s*=\s*(.+)$/);return m(o),ve(t.names,o[1],o[2].trim()?o[2].split(",").map(i=>i.trim()):[],o[3])}let a=o=>re(o,t.names);if(r==="section")return t.views.push({kind:r,label:ae(s)});if(r==="button"||r==="alert"){let o=X(s,"=>");if(m(o.length===2),r==="alert")return t.views.push({kind:r,condition:a(o[0]),run:a(o[1])});let i=o[0].match(/^(.+?)(?:\s+if\s+(.+))?$/);m(i);let u=ae(i[1]);m(!t.views.some(w=>w.kind==="button"&&w.label===u)),t.views.push({kind:r,label:u,condition:i[2]?a(i[2]):null,action:we(o[1],t)});return}let l=s.match(Qe);m(l);let p=ae(l[1]),f=l[2];if(Ae.has(r))return Fe(r,p,f,t);if(m(Ie.has(r)),r==="let"){m(te(p)&&!t.names.has(p)),t.derived.set(p,a(f)),t.names.add(p);return}let d={kind:r,label:p};if(r==="table"){let o=X(f,",");m(o.length===2);let i=JSON.parse(o[0]);m(Array.isArray(i)&&i.length>0&&i.length<=12&&i.every(u=>typeof u=="string"&&u.trim()&&u.length<=48)),d.headers=i,d.run=a(o[1])}else if(["list","grid","draw"].includes(r)){let o=X(f,"=>");m(o.length<=2);let i=X(o[0],",");if(r==="grid"){let u=Number(i.shift());m(Number.isInteger(u)&&u>=1&&u<=16),d.cols=u}m(i.length===1),d.run=a(i[0]),o.length===2&&(d.action=we(o[1],t,r==="draw"?["px","py"]:Ge))}else d.run=a(f);t.views.push(d)}var xe={dot:3,box:4,line:4,text:2};function _e(e){m(Array.isArray(e)&&e.length<=160);for(let t of e){m(Array.isArray(t));let[n,...r]=t;m(typeof n=="string"&&Object.hasOwn(xe,n));let s=xe[n];m(r.length===s+(n==="text"?2:1));for(let l=0;l<s;l++)m(Math.abs(z(r[l]))<=1e4);n==="text"&&m(!Array.isArray(r[2]));let a=r.at(-1);m(typeof a=="string"&&/^(?:#[0-9a-f]{6}|blue|teal|red|gold|pink|green|purple|gray|white|black|orange)$/i.test(a))}}function ge(e,t){let n=le(e,t);for(let[s,a]of e){R(a,n);let l=t.inputs.get(s),p=t.start.get(s);m(typeof a==typeof p),l.kind==="slider"&&m(l.lo<=a&&a<=l.hi),l.kind==="choice"&&m(l.options.includes(a)),l.format&&a!==""&&(l.format==="date"?ne:he)(a)}return t.views.map((s,a)=>{let{run:l,condition:p,action:f,key:d,...o}=s,i={...o,id:a};if(p&&(i.enabled=!!p(n)),s.kind==="alert"&&!i.enabled)return i;if(f&&(i.interactive=!0),l?i.value=R(l(n),n):Ae.has(s.kind)&&(i.value=e.get(s.label)),(s.kind==="grid"||s.kind==="list")&&m(Array.isArray(i.value)),s.kind==="table"&&m(Array.isArray(i.value)&&i.value.every(u=>Array.isArray(u)&&u.length===s.headers.length&&u.every(w=>!Array.isArray(w)))),s.kind==="chart"){m(Array.isArray(i.value));for(let u of i.value)z(u)}return s.kind==="meter"&&z(i.value),s.kind==="draw"&&_e(i.value),i})}function Be(e){m(typeof e=="string"&&e.length<=De&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(e));let t=e.trim().split(/\r?\n/);m(t.length>=2&&t.length<=80);let n=t.shift().trim().match(/^app\s+(.+)$/);m(n);let r={title:ae(n[1]),inputs:new Map,names:new Set,start:new Map,derived:new Map,views:[]};for(let[s,a]of t.entries())if(a.trim())try{m(a.length<=1024),Re(a.trim(),r)}catch{throw new SyntaxError("Invalid program at line "+(s+2))}return m(r.views.some(s=>s.kind!=="section")),r}var Y=typeof document>"u"?null:new Map;function We(e){if(Y?.has(e))return Y.get(e);let t=Be(e),n=ce(ge(t.start,t)),r={model:t,initial:n};return Y&&(Y.size>=4&&Y.delete(Y.keys().next().value),Y.set(e,r)),r}function ce(e){if(e&&typeof e=="object"&&!Object.isFrozen(e)){for(let t of Object.values(e))ce(t);Object.freeze(e)}return e}function ke(e,t=!1){return e.split(`
+`).filter(n=>/^(?:fn|state|text|paragraph|date|time|slider|choice|check|button|list|grid|draw) /.test(n)&&!/ => entries = \[\]$/.test(n)||t&&n.startsWith("num ")).join(`
+`)}function ie(e){return Ne(e)}function Ne(e,t){let{model:n,initial:r}=We(e),s=n.start,a=r,l=[];function p(f,d=!0){let o=ce(ge(f,n));return d&&(l.push(s),l.length>30&&l.shift()),s=f,a=o,!0}return(t?.sameTurn?t.continuing:t?.model.title===n.title)&&(p((d=>{let o=new Map(n.start);for(let[i,u]of n.inputs)u.key===t.model.inputs.get(i)?.key&&o.set(i,d.get(i));return o})(t.data),!1),[...n.inputs].every(([d,o])=>o.key===t.model.inputs.get(d)?.key)&&n.inputs.size===t.model.inputs.size&&(l=t.history.filter(d=>{try{return ge(d,n),!0}catch{return!1}}))),Object.freeze({get title(){return n.title},get view(){return a},get canUndo(){return l.length>0},read(f){m(n.names.has(f));let d=le(s,n);return ce(R(d.get(f),d))},set(f,d){let o=n.inputs.get(f);return m(o&&o.kind!=="state"&&["boolean","number","string"].includes(typeof d)),d===s.get(f)?!0:p(new Map(s).set(f,d))},press(f,d=0,o=0){let i=typeof f=="string"?a.findIndex(q=>q.interactive&&q.label===f):f;m(Number.isInteger(i));let u=a[i];if(m(u?.interactive),u.enabled===!1)return!1;let w;if(u.kind==="draw")m(z(d)>=0&&d<=100&&z(o)>=0&&o<=100),w={px:d,py:o};else if(u.kind!=="button"){m(Number.isInteger(d)&&d>=0&&d<u.value.length);let q=u.cols??1;w={i:d,it:u.value[d],row:Math.floor(d/q),col:d%q}}let L=new Map(s),h=le(L,n);for(let{run:q,name:b,op:y}of n.views[i].action){let S=q(h,w);L.set(b,R(y==="="?S:fe(y[0],L.get(b),S),h)),h.invalidate()}return p(L)},undo(){return l.length?(p(l.at(-1),!1),l.pop(),!0):!1},reset(){return p(n.start)},fork(f,{sameTurn:d=!1}={}){let o=w=>new Set([...w.matchAll(/^num (\S+) = /gm)].map(L=>L[1])),i=d&&o(f),u=d&&ke(e)===ke(f)&&[...o(e)].every(w=>i.has(w));return Ne(f,{model:n,data:s,history:l,continuing:u,sameTurn:d})}})}function ze(e){let t=[],n=0,r=0,s="";for(let a=0;a<e.length;a++){let l=e[a];s?l==="\\"?a++:l===s&&(s=""):l==='"'||l==="'"?s=l:l==="["||l==="("?r++:l==="]"||l===")"?r--:l===","&&!r&&(t.push(e.slice(n,a).trim()),n=a+1)}if(r||s)throw Error("괄호 또는 따옴표가 닫히지 않았습니다");return t.push(e.slice(n).trim()),t}var qe={n:["num","0"],s:["text",'""'],b:["check","false"],d:["date",'""'],t:["time",'""'],p:["paragraph",'""'],c:["choice"],r:["slider"]};function Ue(e){let t=e[0],n=e.slice(1).trim();if(t==="?"||t==="$"||t===":")return ze(n).map(s=>{let a=s.match(/^([^\s=:]+)(?::([a-z]))?(?:\s*=\s*(.+))?$/);if(!a)throw Error("잘못된 선언 "+s);let[,l,p,f]=a;if(t!=="?"){if(p||t===":"&&!f)throw Error("상태 또는 파생식 확인");return(t==="$"?"state ":"let ")+l+" = "+(f??"[]")}let d=p??(/^["']/.test(f)?"s":/^(true|false)$/.test(f)?"b":f?.startsWith("[")?"c":"n");if(!Object.hasOwn(qe,d))throw Error("입력 타입 확인");let[o,i]=qe[d];if(!f&&!i)throw Error("초기값 필요");let u=d==="r"?ze(f.replace(/^\[|\]$/g,"")).join(","):f??i;return o+" "+l+" = "+u});if(t==="|"){let s=n.match(/^([^|]+)\|([^|]+)\|(.+)$/);if(!s)throw Error("표 제목과 열 확인");return["table "+s[1]+" = "+JSON.stringify(s[2].trim().split(/\s+/))+","+s[3]]}let r={"!":"button",">":"show","@":"list","%":"meter","^":"chart","~":"alert","#":"section","&":"fn"};return[r[t]?r[t]+" "+n:e]}function Je(e){if(typeof e!="string"||e.length>6144)throw Error("최대 길이 6144");let[t,...n]=e.trim().split(/\r?\n/),r=[t.startsWith("app ")?t:"app "+t.trim()],s=[1];for(let[a,l]of n.entries()){let p=l.trim();if(!(!p||p.startsWith("//")))try{for(let f of Ue(p))r.push(f),s.push(a+2)}catch(f){throw new SyntaxError(a+2+"행 "+f.message)}}return{program:r.join(`
+`),locations:s}}function Ye(e){let{program:t,locations:n}=Je(e);try{return{program:t,machine:ie(t)}}catch(r){let s=Number(r.message.match(/line (\d+)/)?.[1]);throw new SyntaxError((s?n[s-1]+"행 "+t.split(`
+`)[s-1]+" · ":"")+r.message)}}function Me(e){return Ye(e).program}var Ke={github:"M12 1.5a10.7 10.7 0 0 0-3.38 20.85c.54.1.73-.23.73-.51v-2.02c-2.98.65-3.61-1.27-3.61-1.27-.48-1.23-1.19-1.56-1.19-1.56-.97-.66.08-.65.08-.65 1.07.08 1.63 1.1 1.63 1.1.95 1.65 2.5 1.17 3.11.9.1-.68.37-1.15.68-1.42-2.38-.27-4.88-1.19-4.88-5.29 0-1.17.42-2.13 1.1-2.88-.1-.27-.47-1.36.11-2.84 0 0 .9-.29 2.94 1.1A10 10 0 0 1 12 6.65c.91 0 1.82.12 2.67.36 2.04-1.39 2.94-1.1 2.94-1.1.59 1.48.22 2.57.11 2.84a4.16 4.16 0 0 1 1.11 2.88c0 4.11-2.51 5.01-4.9 5.28.39.34.73.99.73 2v2.93c0 .28.2.62.74.51A10.7 10.7 0 0 0 12 1.5Z",send:"M4 12h16M13 5l7 7-7 7",flow:"M3 3h7v6H3ZM14 15h7v6h-7ZM6.5 9v6q0 3 3 3H14M14 6h4M16 4v4",down:"M6 9l6 6 6-6",bike:"M9 16a4 4 0 1 1-8 0 4 4 0 0 1 8 0M23 16a4 4 0 1 1-8 0 4 4 0 0 1 8 0M19 16 15 4h3M7 6h4M9 6l3 10H5l5-7h6l-4 7",bag:"M5 7h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M8 7v14M16 7v14",fridge:"M7 2H17Q19 2 19 4V19Q19 21 17 21H7Q5 21 5 19V4Q5 2 7 2M5 10H19M8 6V7M8 13v3M8 21v1M16 21v1",pill:"M4 11 11 4a6.36 6.36 0 0 1 9 9l-7 7a6.36 6.36 0 0 1-9-9ZM7.5 7.5l9 9",undo:"M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2",graph:"M3 4v16h18M7 14l4-5 3 3 6-7M16 5h4v4",rows:"M3 4h18v16H3zM3 9h18M3 14.5h18M10 9v11",target:"M20.7 9.8A9 9 0 1 1 14.2 3.3M16.9 11.5a5 5 0 1 1-4.4-4.4M12 12l9-9M17 3v4h4",check:"m4 12 5 5 11-11",info:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 11v5M12 8h.01",remove:"M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7",edit:"m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z",grid:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",program:"M3 5h18v14H3zM3 9h18M9 9v10M12 14h6M15 11v6",wave:"M3 10v4M7 6v12M12 3v18M17 6v12M21 10v4",back:"M20 12H4M11 5l-7 7 7 7",calculator:"M5 3H19Q21 3 21 5V19Q21 21 19 21H5Q3 21 3 19V5Q3 3 5 3ZM7 8h10M7 13h1M12 13h1M17 13v4M7 17h1M12 17h1",lab:"M9 3h6M10 3v6l-6 10q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8",download:"M12 3v12M7 10l5 5 5-5M4 15v5h16v-5",history:"M3 4v5h5M3 9a9.2 9.2 0 1 1 .6 7 M12 7v5l3 2",book:"M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",mic:"M9 5a3 3 0 1 1 6 0v7a3 3 0 0 1-6 0ZM5 10v2a7 7 0 0 0 14 0v-2M12 19v3",arrow:"M12 20V4M5 11l7-7 7 7",timer:"M20.4 14a8.4 8.4 0 1 1-16.8 0 8.4 8.4 0 0 1 16.8 0M10 2h4M12 10v4l3 1M18 7l2-2",checklist:"M20 12v6q0 3-3 3H6q-3 0-3-3V7q0-3 3-3h9M8 11l4 4L21 5",split:"M7 3v18M17 3v18M4 8h16M4 16h16",tracker:"M3 4h18v16H3zM3 10h18M10 10v10",counter:"M20 14a8 8 0 1 1-16 0Q4 10 12 2q8 8 8 12M8 14q0 3 3 4",notes:"M4 5q0-2 2-2h12q2 0 2 2v10l-6 6H6q-2 0-2-2ZM14 21v-6h6M8 8h8M8 12h4",monitor:"M4 4h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M12 18v3M8 21h8",bolt:"M14 2 4.5 14h7l-1.5 8L20 10h-7Z",code:"M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16",expand:"M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5",shrink:"M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",spark:"M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6M16 5h6",x:"M6 6l12 12M18 6 6 18",reset:"M3 4v6h6M3.5 9a9 9 0 1 1 0 6",play:"M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z",pause:"M6 4h4v16H6ZM14 4h4v16h-4Z",plus:"M4 12h16M12 4v16",minus:"M4 12h16",coffee:"M3 8h14v6q0 5-5 5H8q-5 0-5-5ZM17 9h2a3 3 0 0 1 0 6h-2M6 2v2M10 2v2M14 2v2",focus:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0",coins:"M16 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M21 9A7 7 0 0 1 10 21M9 6v6M7 7h4M7 11h4",enter:"M20 5v10H4M9 10l-5 5 5 5"};function U(e){let t=document.createElementNS("http://www.w3.org/2000/svg","svg");t.setAttribute("viewBox","0 0 24 24"),t.setAttribute("aria-hidden","true");let n=document.createElementNS(t.namespaceURI,"path");return n.setAttribute("d",Ke[e]),["play","pause"].includes(e)&&n.setAttribute("fill","currentColor"),t.append(n),t}function Le(e){function t(o,i,u){let w=document.createElementNS("http://www.w3.org/2000/svg",o);for(let[L,h]of Object.entries(i))w.setAttribute(L,h);return u&&u.append(w),w}let n=t("svg",{class:"pg-landscape",viewBox:"0 0 640 188","aria-hidden":"true",focusable:"false",preserveAspectRatio:"xMaxYMax meet"}),r=(o,i,u=n)=>t("path",{d:o,fill:i},u),s=(o,i,u=1,w=n)=>t("path",{d:o,fill:"none",stroke:i,"stroke-width":u,"stroke-linecap":"round","stroke-linejoin":"round"},w),a=(o,i,u,w,L=n)=>t("circle",{cx:o,cy:i,r:u,fill:w},L),l="#162e5d",p="#fff",f=o=>t("g",{transform:o},n);a(452,70,45,"#ffcc7c"),r("M80 68h176q-8-6-26-6-7-10-25-7-13-22-41-7-15-2-23 8-20-1-25 7zM332 40h84l-20-4q-9-9-21-3-11-3-17 3zm151 16h137l-24-5q-7-9-23-6-12-19-35-6-16-2-21 9z",p),r("M0 100Q65 96 112 91L181 81 218 84 276 67 329 89 367 80 388 81 400 77 414 83 444 94 506 75 543 83 578 66 640 74V154H0Z","#c5dbff"),r("M7 107 98 92 145 94 195 80 217 82 269 98Q305 109 349 103L381 96 412 104 450 108 513 91 541 80 592 73 640 52V145H0Z","#9abff6"),r("M0 115 70 105 114 99 146 101 211 111Q293 113 317 122L407 125Q480 114 542 91L586 91 640 81V149H0Z","#729fe3"),r("M0 117H511L391 158H0Z","#b8dafa"),r("M7 119h316l-92 2H55Zm192 5h123l-33 1zm86 4h90l-49 1zm14 6h64l-82 2zm72-14h69l-25 2z",p),s("M267 46q4-1 6 3 1-4 6-5m11 11q4-1 6 3 1-4 6-5m-3-20q5 0 8 4 2-5 8-6","#5b79b8",1.65),r("M0 122q75-11 134 1 57 18 116 18 125-1 176-18 143-24 214-53v118H0Z","#577fda");let d=(o,i,u,w)=>{let L=f("translate("+o+" "+i+") scale("+u/100+")");r("M-2 0v-17l-18 2 11-23-7 1 11-22-6 1 11-42 11 42-6-1 11 22-7-1 11 23-18-2V0Z",w,L)};for(let[o,i,u]of[[172,148,31],[191,149,46],[206,150,30],[225,155,32],[295,159,24],[465,135,41],[491,137,53],[518,138,44],[534,143,66],[590,126,72],[608,118,62],[637,124,92]])d(o,i,u,"#3c65be");r("M0 134q63-9 121 4 54 9 116 7 67 1 143-6 97-11 148-22L640 98v90H0z","#315abe"),r("M0 166Q111 126 275 163L640 116v72H0Z","#254c9b"),r("M0 182 640 117v33L0 186Z","#a6c0ea"),r("M0 180 640 117v4L0 182ZM253 168l136-13-27 4zm161-15 147-14-15 4zm161-16 65-7v3z",p);for(let[o,i,u]of[[119,161,53],[141,155,66],[154,156,39],[539,133,55],[566,130,83],[604,125,102],[629,125,59]])d(o,i,u,"#244d98");if(e){let o=f("translate(381 114) rotate(-5.8) scale(1.06)"),i="#112345";for(let u of[-35,38]){t("circle",{cx:u,cy:0,r:24.5,fill:"none",stroke:i,"stroke-width":3.4},o),t("circle",{cx:u,cy:0,r:22.25,fill:"none",stroke:p,"stroke-width":.9},o);for(let w=0;w<6;w++)t("path",{d:"M"+u+" -22v44",transform:"rotate("+w*30+" "+u+" 0)",stroke:"#425e93","stroke-width":.55},o);a(u,0,2,i,o)}s("M-12-40 7-19 20-1",i,8,o),s("M19-1l9 2",i,4,o),s("M-34 0-3 4-15-34 24-34 27-25-3 4M-15-34-35 0M20-42 38 0","#fff9de",3.1,o),s("M-14-32-18-45m-8 0h14m33 6v-5h12q8 3 3 10h-4",i,2.9,o),s("M-35 0-5-1M-35 0l31 9",i,1,o),a(-3,4,6,i,o),s("M-3 4l-7 10",i,2.3,o),r("M-4-70 13-72Q23-66 22-56L3-48-9-34-23-39Q-28-53-4-70Z","#ff7139",o),r("M-22-45q9-3 17-16l4 9-11 14-11-2Z","#d83c24",o),s("M-19-53 1-70","#ffba5b",2,o),r("M-23-43-10-40 8-28 1-17-22-30Q-29-35-23-43Z",i,o),s("M4-23-10 9","#ec8056",6.6,o),s("M-6 0-10 10",p,6.8,o),r("M-13 7-7 9 1 14 0 16-15 13Z",i,o),s("M13-62 21-48 34-43","#f29162",5.5,o),s("M12-63l7 11","#ff7438",10,o),s("M31-44l4 1",i,5,o),r("M11-70 17-77 30-79 28-69 30-66 26-65 24-60 16-64Z","#f3996e",o),r("M12-65q-11-11 2-19l12 1 6 9-12 2-3 6Z",i,o),r("M5-74q-1-15 16-14 9 1 12 11l-14 1-5 5Z","#f7fcff",o),s("M12-82l7 1m-1-4 6 1",l,1.5,o),s("M23-71h7",i,2.5,o)}else s("M407 142V54",l,3),r("M409 54q13-9 29 0 16 7 36-1l-13 15 11 13q-14 9-34 0-14-8-29 1Z","#ff723d");r("M0 188v-32l62-3 48 3q42-4 94 7l63 6q93 6 181-2l192-31v52Z",l);for(let[o,i,u]of[[579,171,76],[609,174,97],[634,158,59]])d(o,i,u,l);return s("M528 172l5-14m-3 15 10-8m-13 9-5-11m-226 18-4-6m10 5 4-8m180 3 4-9m-3 9 8-7","#6388c4",1.5),n}var $e="http://www.w3.org/2000/svg",Xe={dot:["circle","cx","cy","r"],line:["line","x1","y1","x2","y2"],box:["rect","x","y","width","height"],text:["text","x","y"]},et={blue:"#3659ED",teal:"#007E70",red:"#D33C47",gold:"#E7A72A",pink:"#D94487",green:"#15834B",purple:"#7646CC",gray:"#ADB6CA",white:"#FFFFFF",black:"#20263D",orange:"#DE680A"};function tt(e,t){let n=t.map(([r,...s])=>{let[a,...l]=Xe[r],p=document.createElementNS($e,a);for(let[d,o]of l.entries()){let i=["r","height","width"].includes(o)?Math.max(0,s[d]):s[d];p.setAttribute(o,i)}let f=s.at(-1).toLowerCase();return p.setAttribute(r==="line"?"stroke":"fill",et[f]??f),r==="text"&&(p.textContent=s[2],p.setAttribute("font-size","5")),p});e.replaceChildren(...n)}var be=new Map,nt=new Map([["남은일수","남은 일수"],["남은주","남은 주 수"],["남은개월","남은 개월 수"],["최소보유량","최소 보유량"],["그룹수","그룹 수"],["최소판매수량","최소 판매 수량"],["개당이익","개당 이익"],["기존비용","기존 비용"],["변경비용","변경 후 비용"],["단위가격","단위 가격"],["기존재료량","기존 재료량"],["기존인분","기존 인분"],["목표인분","목표 인분"],["한명당","한 명당"],["필요한양","필요한 양"],["필요수량","필요 수량"],["할인후금액","할인 후 금액"],["연료단가","연료 단가"],["소비전력W","소비 전력 (W)"],["높이차","높이 차"]]);function Se(e){return e.split("_").map(t=>nt.get(t)??t.replace(/([a-z])([A-Z])/g,"$1 $2")).join(" ")}function rt(e){return e.replace(/^\d+(?:일|주|개월) (?:안에|동안) /,"").replace(/(?:살|구할) 돈 \d+(?:[,.]\d+)?[십백천만]*\s*원[을를]? (?:모으고 싶어|저축할래)요?$/,"구입 자금").replace(/(?<=.{6}) (?:하고 싶어|궁금해|하고 싶다|알고 싶어|보고 싶어)요?$/u,"").replaceAll("_"," ")}function it(e){let t=new Set(e.map(n=>n.kind));return t.has("meter")?"target":t.has("chart")?"graph":t.has("grid")?"grid":t.has("draw")?"spark":t.has("table")?"rows":t.has("list")?"notes":t.has("num")?"calculator":"program"}function st(e,t){let n=i=>["outputs","table","list","chart"].includes(i.kind),r=t.findIndex(n);if(r<=0||t.slice(r).some(i=>["inputs","actions","grid","draw"].includes(i.kind)))return;let s=t.slice(0,r);if(!s.some(i=>i.kind==="inputs"))return;let a=r,l=s.map(i=>i.kind).lastIndexOf("actions");if(l>=0){let i=s.findIndex((u,w)=>w>l&&["section","inputs"].includes(u.kind));i>=0&&(a=i)}let p=t.length,f=t.findIndex(i=>i.kind==="list");f>r&&t.slice(f).every(i=>i.kind==="list")&&(p=t[f-1].kind==="section"?f-1:f);let d=(i,u)=>{let w=document.createElement("div");return w.className=i,w.append(...u.map(L=>L.element)),w},o=document.createElement("div");o.className="pg-panes",o.append(d("pg-form",t.slice(0,a)),d("pg-results",t.slice(a,p))),e.append(o),p<t.length&&e.append(d("pg-history",t.slice(p)))}function ot(e,t){/^(?:선택한 기록 삭제|삭제|제거|Remove|Delete)$/i.test(t)?(e.classList.add("pg-destructive"),e.prepend(U("remove"))):/^(?:수정 취소|취소|Cancel)$/i.test(t)?(e.classList.add("pg-secondary"),e.prepend(U("x"))):/^(?:저장|수정 저장|Save)$/i.test(t)?e.prepend(U("check")):/(?:추가|기록|저축|^Add|^Record|^Deposit)$/i.test(t)&&e.prepend(U("plus"))}function Ce(e,t,n,r,s=!1,a){let l,p=!1;try{l=r?.fork(t.source,{sameTurn:s})??ie(t.source)}catch{l=ie(t.source),p=!0}let f=n?"ko-KR":"en-US";be.has(f)||be.set(f,new Intl.NumberFormat(f,{maximumFractionDigits:8}));let d=be.get(f);function o(c){return Array.isArray(c)?c.map(o).join(" · "):typeof c=="number"?d.format(c):typeof c=="boolean"?c?n?"예":"Yes":n?"아니요":"No":c}function i(c,v,H){let k=document.createElement(c);return v&&(k.className=v),H!=null&&(k.textContent=H),c==="button"&&(k.type="button"),k}let u=i("p","pg-error");u.setAttribute("role","status"),u.hidden=!0;let w=i("div","pg-heading"),L=i("h2","",a?.caption??(a?rt(l.title):l.title)),h=i("button","pg-back",n?"실행 취소":"Undo"),q=i("button","pg-back",n?"초기화":"Reset"),b=it(l.view);b==="target"?(w.classList.add("pg-summit"),w.append(Le(/자전거|\b(?:bike|bicycle|cycling)\b/i.test(l.title)))):L.prepend(U(b));for(let[c,v]of[[h,"undo"],[q,"reset"]])c.title=c.textContent,c.setAttribute("aria-label",c.title),c.replaceChildren(U(v),i("span","",c.title));w.append(L,h,q),e.append(w,u);let y=[];function S(c,v){try{c(),u.hidden=!0,v?.removeAttribute("aria-invalid"),h.disabled=!l.canUndo;for(let H of y)H(v)}catch{v?.setAttribute("aria-invalid","true"),u.textContent=n?"값 또는 계산 범위를 확인하세요. 마지막 결과를 유지합니다.":"Check the value or calculation limits. The last result is unchanged.",u.hidden=!1}}h.onclick=()=>S(l.undo),q.onclick=()=>S(l.reset);function j(c,v){let H=i("label","pg-input"),k=Se(c.label),O=i("span","",k),B=c.kind==="num"&&k.match(/ (원|분|kg|km|cm|시간|일|개|명|장|잔|달러|초|회|점|권|mL|g|h)$/);B&&(O.textContent=k.slice(0,-B[0].length),O.append(i("small","pg-unit",B[0])));let A=a?.examples.includes(c.label)?i("small","pg-example",n?"예시":"Example"):null,g=i(c.kind==="choice"?"select":c.multiline?"textarea":"input");if(c.multiline&&(g.rows=4,H.classList.add("pg-prose")),a?.outline&&c.kind==="text"){let N=a.outline.split(" | ",1)[0].split(" "),E=c.format==="date"?"@":c.format==="time"?"~":"";if(N.includes(c.label+E+"?")){let T=n?"선택 사항":"Optional";c.format?(O.append(i("small","pg-example",T)),g.setAttribute("aria-description",T)):g.placeholder=T}}if(g.setAttribute("aria-label",k),g.dataset.variable=c.label,c.kind==="choice")for(let N of c.options)g.append(i("option","",N));else c.multiline||(g.type=c.format??{num:"number",text:"text",slider:"range",check:"checkbox"}[c.kind]),c.kind==="text"&&(g.maxLength=512),c.kind==="num"&&(g.step="any"),c.kind==="slider"&&Object.assign(g,{min:c.lo,max:c.hi,step:c.step});let Q=N=>{let E=l.view[c.id].value;c.kind==="slider"&&(O.textContent=k+" · "+o(E)),A&&(A.hidden=E!==c.value),g!==N&&(c.kind==="check"?g.checked=E:g.value!==String(E)&&(g.value=E),g.removeAttribute("aria-invalid"))};if(g.oninput=()=>{let N=c.kind==="check"?g.checked:["slider","num"].includes(c.kind)?g.valueAsNumber:g.value;S(()=>l.set(c.label,N),g)},g.onblur=()=>{g.hasAttribute("aria-invalid")&&Q()},A&&O.append(A),H.append(O,g),c.format==="date"){let N=i("div","pg-day"),E=i("button","pg-today",n?"오늘":"Today");E.setAttribute("aria-label",k+(n?" 오늘로 설정":" set to today")),E.onclick=()=>{let T=new Date,P=F=>String(F).padStart(2,"0"),Z=[T.getFullYear(),P(T.getMonth()+1),P(T.getDate())].join("-");S(()=>l.set(c.label,Z))},N.append(H,E),v.append(N)}else v.append(H);return Q}let C=[],x,D;for(let c of l.view){let{kind:v,id:H,label:k}=c,O=()=>l.view[H],B={num:"inputs",text:"inputs",check:"inputs",choice:"inputs",slider:"inputs",button:"actions",show:"outputs",meter:"outputs"}[v];if((!B||B!==D)&&(x=i("div","pg-"+(B||"block")),C.push({kind:B||v,element:x}),e.append(x)),D=B,B==="inputs")y.push(j(c,x));else if(v==="section"){let A=C.at(-2)?.kind==="inputs"&&l.view[H+1]?.kind==="button"||a?.outline?.split(" | ").includes("note "+k),g=A?i("p","pg-note",k):i("h3","pg-section",k);A&&g.prepend(U("info")),x.append(g)}else if(v==="button"){let A=i("button","primary",k);ot(A,k),x.append(A),A.onclick=()=>S(()=>l.press(H)),y.push(()=>{A.disabled=O().enabled===!1})}else if(v==="show"||v==="meter"){let A=i("div","pg-value"),g=i("output"),Q=Se(k);g.setAttribute("aria-label",Q),A.append(i("span","",Q),g);let N=i("progress");v==="meter"&&(A.classList.add("pg-meter"),N.max=1,N.setAttribute("aria-label",Q),A.append(N)),x.append(A),y.push(()=>{let E=O().value;v==="meter"?(g.value=o(Math.round(E*1e3)/10)+"%",N.value=E):g.value=o(E)})}else if(v==="alert"){let A=x,g=i("p","pg-alert");g.setAttribute("role","status"),x.append(g),y.push(()=>{g.hidden=A.hidden=!O().enabled,g.textContent=g.hidden?"":o(O().value)})}else if(v==="table"){let A=i("div","pg-scroll");A.tabIndex=0,A.setAttribute("role","region"),A.setAttribute("aria-label",k);let g=i("table","pg-table"),Q=g.createTHead().insertRow();g.createCaption().textContent=k;for(let T of c.headers){let P=i("th","",T);P.scope="col",Q.append(P)}let N=g.createTBody();A.append(g),x.append(A);let E;y.push(()=>{let T=O().value;if(T!==E){E=T;for(let P=0;P<Q.cells.length;P++)Q.cells[P].classList.toggle("pg-number-column",typeof T[0]?.[P]=="number");if(!T.length){let P=i("tr"),Z=i("td","pg-blank",n?"첫 기록을 추가하면 여기에 결과가 표시돼요.":"Add an observation to see the results.");Z.colSpan=c.headers.length,P.append(Z),N.replaceChildren(P);return}N.replaceChildren(...T.map(P=>{let Z=i("tr");for(let F of P){let K=i("td",typeof F=="number"?"pg-numeric":"",o(F));Z.append(K)}return Z}))}})}else{if(x.append(i("div","pg-caption",k)),v==="draw"){let N=document.createElementNS($e,"svg");if(N.setAttribute("class","pg-drawing"),N.setAttribute("viewBox","0 0 100 100"),N.setAttribute("role","img"),N.setAttribute("aria-label",k),c.interactive){let E=i("button","pg-canvas");E.setAttribute("aria-label",k),E.onclick=T=>{let P=N.getBoundingClientRect(),Z=(F,K)=>T.detail?Math.max(0,Math.min(100,Math.round(F*100/K))):50;S(()=>l.press(H,Z(T.clientX-P.x,P.width),Z(T.clientY-P.y,P.height)))},E.append(N),x.append(E)}else x.append(N);y.push(()=>tt(N,O().value));continue}let A=i("div","pg-"+v),g=v==="list"&&c.interactive?/(?:삭제|제외|remove|delete)/i.test(k)?"remove":/(?:전체 기록|수정|^records$|edit)/i.test(k)?"edit":null:null;c.cols&&(A.style.gridTemplateColumns="repeat("+c.cols+",minmax(0,1fr))",A.style.maxWidth=Math.min(540,c.cols*112)+"px"),x.append(A);let Q=i("p","pg-empty",n?"아직 항목이 없어요.":"No entries yet.");x.append(Q),y.push(()=>{let N=O().value;c.cols&&N.length&&(A.style.aspectRatio=c.cols+" / "+Math.ceil(N.length/c.cols));let E=v==="chart"?Math.max(1,...N.map(Math.abs)):0;for(Q.hidden=N.length>0,A.hidden=!N.length;A.children.length>N.length;)A.lastChild.remove();N.forEach((T,P)=>{let Z=A.children[P];Z||(Z=i(c.interactive?"button":"div","pg-cell"),c.interactive&&(Z.onclick=()=>S(()=>l.press(H,P))),A.append(Z));let F=o(T);if(v==="chart"){let K=i("span");K.style.height=Math.abs(T)*100/E+"%",Z.replaceChildren(K),Z.title=String(P+1)+" · "+F,Z.setAttribute("aria-label",Z.title)}else(Z.textContent!==F||g&&!Z.firstChild)&&(Z.textContent=F,g&&Z.append(U(g))),v==="grid"&&(Z.classList.toggle("filled",!!T&&T!=="·"&&T!=="□"),Z.setAttribute("aria-label",k+" "+(P+1)+" · "+F)),Z.title=F})})}}return st(e,C),S(()=>{}),p&&(u.hidden=!1,u.textContent=n?"기존 값으로 새 규칙을 계산할 수 없어 초기값으로 표시합니다.":"The new rule cannot use the old values. Showing initial values."),{machine:l}}globalThis.Daero={items:[{id:1,title:"도예 성형 치수",text:"도예 수업에서 쓸 건데, 다 구웠을 때 원하는 지름이랑 높이를 센티미터로 말하고 흙이 몇 퍼센트 줄어드는지 넣으면 처음에 얼마나 크게 빚어야 하는지 두 치수 다 소수 첫째 자리까지 반올림해서 알려 줘. 굽기 전 지름이 내 물레판 지름보다 크면 경고도 해 줘.",checks:["완성 지름 18, 높이 9, 수축률 10%, 물레판 20을 넣으면 처음 지름 20.0cm와 높이 10.0cm가 나오고 경고는 없다.","완성 지름 20, 높이 10, 수축률 15%, 물레판 23이면 지름 23.5cm와 높이 11.8cm가 나오고 경고가 뜬다."],src:`도예 성형 치수
+?완성지름cm,완성높이cm,수축률퍼센트,물레판지름cm
+:유효=완성지름cm>0&&완성높이cm>0&&수축률퍼센트>=0&&수축률퍼센트<100
+:비율=유효?100/(100-수축률퍼센트):0
+~!유효=>"완성 치수는 양수로, 수축률은 0% 이상 100% 미만으로 입력하세요."
+>굽기전지름=유효?fixed(완성지름cm*비율,1)+" cm":"—"
+>굽기전높이=유효?fixed(완성높이cm*비율,1)+" cm":"—"
+~물레판지름cm<=0=>"물레판 지름을 입력하면 크기를 비교합니다."
+~유효&&물레판지름cm>0&&완성지름cm*비율>물레판지름cm=>"굽기 전 지름이 물레판보다 큽니다."`,passed:!0,runnable:!0,results:[2,2],errors:[],note:"두 치수의 소수 첫째 자리 반올림을 검증했다. 이름 없는 경고는 별도로 화면 출력을 검사해 물레판과 같을 때 없고 초과할 때만 뜸을 확인했다.",size:"GPT · 332자 · 9줄"},{id:2,title:"장난감 나눔방",text:"우리 동네 장난감 나눔방 대여판 하나 만들어 줄래? 장난감 이름으로 등록하고 누가 빌려 갔는지 적게 해 줘. 이미 나간 건 다른 사람이 못 빌리게 하고, 반납 누르면 다시 대여 가능 목록에 뜨게 해 줘.",checks:["기차를 등록하고 지우에게 빌려준 뒤 선호에게 또 빌려주려고 하면 거절되고 대여자는 지우로 유지된다.","곰 인형을 등록해 유나에게 빌려주고 반납하면 대여 가능 목록에 곰 인형이 나타나고 민재에게 새로 빌려줄 수 있다."],src:`장난감 나눔방
+?장난감이름:s
+$목록
+:이름=trim(장난감이름)
+!등록 if 이름!=""&&!includes(map(목록,it[0]),이름)&&len(목록)<256 =>목록=append(목록,[이름,""]);장난감이름=""
+~이름!=""&&includes(map(목록,it[0]),이름)=>"이미 등록된 장난감입니다"
+?빌리는사람:s
+:가능=filter(목록,it[1]==""),대여중=filter(목록,it[1]!="")
+&위치(x)=find(목록,it[0]==x)
+#대여 가능
+@대여=map(가능,it[0])=>목록=trim(빌리는사람)!=""?set(목록,위치(가능[i][0]),[가능[i][0],trim(빌리는사람)]):목록;빌리는사람=""
+|대여 중|장난감 빌린사람|대여중
+@반납=map(대여중,it[0])=>목록=set(목록,위치(대여중[i][0]),[대여중[i][0],""])`,passed:!0,runnable:!0,results:[6,6],errors:[],note:"대여 중에는 대여 목록에서 빠지고 중복 등록이 막힌다. 반납 후 새 대여자가 표시된다.",size:"GPT · 442자 · 13줄"},{id:3,title:"필름 현상액 희석",text:"필름 현상액을 매번 헷갈려서 그래. 원액 한 부에 물 몇 부인지랑 만들 총량을 밀리리터로 넣으면 원액이랑 물을 각각 얼마나 부을지 계산해 줘. 가진 원액이 모자라면 지금 있는 걸로 같은 비율로 만들 수 있는 최대 총량도 보여 줘.",checks:["원액 1에 물 9, 총량 500mL, 보유 원액 60mL이면 원액 50mL와 물 450mL가 필요하고 부족 안내는 없다.","원액 1에 물 4, 총량 750mL, 보유 원액 100mL이면 원액 150mL와 물 600mL가 필요하며 최대 500mL를 만들 수 있다고 나온다."],src:`필름 현상액 희석
+?원액한부당물부수,목표총량ml,보유원액ml
+:유효=원액한부당물부수>=0&&목표총량ml>0&&보유원액ml>=0,배수=1+원액한부당물부수,필요량=유효?목표총량ml/배수:0
+~!유효=>"총량은 양수로, 물의 부수와 보유량은 0 이상으로 입력하세요."
+>필요원액ml=유효?필요량:""
+>필요물ml=유효?목표총량ml-필요량:""
+~유효&&보유원액ml<필요량=>"원액이 부족합니다."
+>최대총량ml=유효?보유원액ml*배수:""`,passed:!0,runnable:!0,results:[3,3],errors:[],note:"두 희석 비율의 원액·물·최대량을 확인했다. 별도로 화면에서 원액이 부족할 때만 경고가 켜지는지 확인했다.",size:"GPT · 242자 · 8줄"},{id:4,title:"낭독회 순서표",text:"낭독회 진행하면서 쓸 순서표가 필요해. 사람 이름을 부르는 순서대로 줄에 넣고 첫 사람은 지금 읽을 사람으로 따로 표시해 줘. 패스하면 맨 뒤로 보내고 다 읽었다고 누르면 줄에서 빼서 끝낸 사람 명단에 순서대로 쌓아 줘.",checks:["서진, 현, 루미를 차례로 넣고 패스하면 현재는 현이고 줄은 현, 루미, 서진 순이며 끝낸 사람은 없다.","다인과 보라를 넣고 두 번 완료하면 줄이 비고 현재 읽을 사람이 없으며 완료 명단은 다인, 보라 순이다."],src:`낭독회 순서표
+?이름:s
+$대기,완료
+!줄에넣기 if trim(이름)!=""&&len(대기)+len(완료)<256 =>대기=append(대기,trim(이름));이름=""
+>지금읽을사람=get(대기,0,"대기자 없음")
+!패스 if len(대기)>0 =>대기=append(remove(대기,0),대기[0])
+!다읽었어요 if len(대기)>0 =>완료=append(완료,대기[0]);대기=remove(대기,0)
+|낭독 순서|순번 이름|map(대기,[i+1,it])
+|끝낸 사람|완료순 이름|map(완료,[i+1,it])`,passed:!0,runnable:!0,results:[4,7],errors:[],note:"패스한 사람이 맨 뒤로 이동하고 완료한 사람은 대기열에서 빠져 완료 순서대로 쌓인다.",size:"GPT · 289자 · 9줄"},{id:5,title:"정원 디딤돌 간격",text:"정원에 디딤돌 놓는 거 좀 도와줘. 길 양 끝에 첫 돌이랑 마지막 돌의 바깥 모서리를 딱 맞출 거야. 길 전체 길이, 똑같은 돌 한 장 길이, 돌 개수를 넣으면 돌 사이 간격을 똑같이 몇 센티미터로 해야 할지 알려 주고, 돌이 다 안 들어가면 몇 센티미터가 넘치는지 알려 줘. 돌은 두 장 이상이야.",checks:["길 400cm에 40cm짜리 돌 6장이면 돌 사이 간격은 32cm다.","길 210cm에 45cm짜리 돌 5장이면 길이 15cm 모자란다고 나온다."],src:`정원 디딤돌 간격
+?길전체길이cm,돌한장길이cm,돌개수=2
+:유효=길전체길이cm>0&&돌한장길이cm>0&&돌개수>=2&&돌개수==floor(돌개수)
+:여유=round(길전체길이cm-돌한장길이cm*돌개수,8)
+~!유효=>"길이는 양수로, 돌 개수는 2 이상의 정수로 입력하세요"
+>돌사이간격=유효&&여유>=0?str(round(여유/(돌개수-1),6))+" cm":"—"
+>넘치는길이=유효?str(max(0,-여유))+" cm":"—"`,passed:!0,runnable:!0,results:[4,2],errors:[],note:"균등 간격 32cm와 초과 길이 15cm를 구분하며 정확히 맞을 때는 간격 0cm다.",size:"GPT · 242자 · 7줄"},{id:6,title:"향 맞히기",text:"친구들이랑 향 맡고 맞히기 게임 할 거거든. 번호마다 향 이름을 미리 적어 두고 시작하면 정답은 가려 줘. 번호를 골라 답을 한 번만 제출하게 하고 글자가 정답과 똑같으면 1점, 틀리면 0점으로 해서 맞힌 개수랑 아직 안 푼 개수를 바로 보여 줘.",checks:["1번 레몬, 2번 장미를 등록하고 시작하면 향 이름이 숨겨지고 2번에 장미를 제출하면 1점, 미응답 1개다.","1번 솔잎만 등록한 뒤 1번에 박하를 제출하고 다시 솔잎을 내려고 해도 재제출이 막혀 0점, 미응답 0개다."],src:`향 맞히기
+$번호들,정답들,제출목록,시작됨=false,점수=0
+?등록번호,향이름:s
+:등록가능=!시작됨&&등록번호>0&&floor(등록번호)==등록번호&&!includes(번호들,등록번호)&&trim(향이름)!=""&&len(번호들)<256
+!향등록 if 등록가능 =>번호들=append(번호들,등록번호);정답들=append(정답들,향이름);향이름="";등록번호=0
+|향 목록|번호 향|map(번호들,[it,시작됨?"가림":정답들[i]])
+?선택번호,내답:s
+!시작 if !시작됨&&len(번호들)>0 =>시작됨=true;향이름="";내답="";선택번호=번호들[0]
+:남은번호=filter(번호들,!includes(제출목록,it))
+@번호선택=시작됨?남은번호:[]=>선택번호=남은번호[i];내답=""
+!답제출 if 시작됨&&includes(남은번호,선택번호)&&trim(내답)!="" =>점수=점수+(내답==정답들[index(번호들,선택번호)]?1:0);제출목록=append(제출목록,선택번호);내답=""
+>맞힌개수=점수
+>미해결개수=len(남은번호)
+~시작됨&&len(남은번호)==0=>"모든 향을 풀었습니다."`,passed:!0,runnable:!0,results:[8,6],errors:[],note:"시작 후 정답 가림, 번호 선택, 정답과 오답의 점수 및 미응답 수, 재제출 차단을 확인했다.",size:"GPT · 567자 · 14줄"},{id:7,title:"야간 작업 수당",text:"야간 작업한 시간 정리하는 화면 좀 만들어 줘. 시작이랑 끝을 시각으로 입력하면 끝이 더 이를 땐 다음 날로 봐 줘. 거기서 쉬었던 분 수를 빼고 실제 일한 시간을 몇 시간 몇 분으로 보여 주고, 30분을 꽉 채울 때마다 주는 수당까지 합산해 줘. 30분당 금액은 내가 바꿀게.",checks:["22시 40분부터 1시 20분까지 휴식 15분, 30분당 3000원이면 실근무 2시간 25분에 수당 12000원이다.","9시 10분부터 10시까지 휴식 25분, 30분당 5000원이면 실근무 0시간 25분에 수당 0원이다."],src:`야간 작업 수당
+?시작:t,종료:t,휴식분,삼십분당원
+:입력됨=시작!=""&&종료!=""
+:차이=입력됨?minuteNumber(종료)-minuteNumber(시작):0
+:전체=차이<0?차이+1440:차이
+:유효=입력됨&&휴식분>=0&&휴식분<=전체&&floor(휴식분)==휴식분
+:실근무=유효?전체-휴식분:0,횟수=floor(실근무/30)
+~입력됨&&!유효=>"휴식은 전체 시간 이내의 0 이상 정수 분으로 입력하세요."
+~삼십분당원<0=>"수당 단가는 0원 이상이어야 합니다."
+>종료일=입력됨?(차이<0?"다음 날":"당일"):"—"
+>실제작업시간=유효?floor(실근무/60)+"시간 "+실근무%60+"분":"—"
+>삼십분완료횟수=유효?횟수+"회":"—"
+>총수당=유효&&삼십분당원>=0?횟수*삼십분당원+"원":"—"`,passed:!0,runnable:!0,results:[4,5],errors:[],note:"자정 경과와 당일 근무 모두 휴식을 빼며 30분을 채울 때마다 지정 단가를 적용한다.",size:"GPT · 404자 · 13줄"},{id:8,title:"뜨개질 단수 세기",text:"내가 뜨개질하다가 자꾸 단수를 까먹어. 목표 단수랑 몇 단마다 색을 바꿀지 정해 놓고 한 단 끝날 때마다 버튼으로 세게 해 줘. 남은 단수도 표시하고 색 바꿀 단수를 마쳤을 때는 알림을 띄워 줘. 마지막 단에서는 색 바꾸라는 말 대신 완성이라고 해 주고, 잘못 누른 건 한 단 되돌릴 수 있게 해 줘.",checks:["목표 10단, 3단마다 색 변경으로 놓고 세 번 누르면 3단 완료, 7단 남음과 색 변경 안내가 뜬다. 한 단 되돌리면 2단 완료, 8단 남음으로 안내가 사라진다.","목표 4단, 2단마다 색 변경으로 놓고 네 번 누르면 0단 남음과 완성이 표시되고 색 변경 안내는 없다."],src:`뜨개질 단수 세기
+?목표단수=30,색변경주기=5
+$완료=0
+:유효=목표단수>0&&목표단수==floor(목표단수)&&색변경주기>0&&색변경주기==floor(색변경주기)&&목표단수>=완료
+~!유효=>"목표와 주기는 양의 정수로, 목표는 완료한 단수 이상으로 정하세요"
+>완료단수=완료
+>남은단수=유효?목표단수-완료:"—"
+!한단완료 if 유효&&완료<목표단수 =>완료=완료+1
+!한단되돌리기 if 완료>0 =>완료=완료-1
+~유효&&완료==목표단수=>"완성!"
+~유효&&완료>0&&완료<목표단수&&완료%색변경주기==0=>"다음 단부터 색을 바꾸세요"`,passed:!0,runnable:!0,results:[5,3],errors:[],note:"단수와 되돌리기, 최종 버튼 잠금을 확인했다. 이름 없는 알림은 별도 화면 검사로 3단 색 변경, 되돌리면 사라짐, 마지막 완성만 표시됨을 확인했다.",size:"GPT · 305자 · 11줄"},{id:9,title:"영화제 상영 시간표",text:"소규모 영화제에서 쓸 상영 시간표 짜 줘. 첫 상영 시작 시각을 정하고 영화 제목이랑 상영 시간을 분으로 차례대로 넣을게. 영화 사이에만 내가 정한 만큼 쉬는 시간을 넣어서 각 영화 시작이랑 종료 시각을 계산해 줘. 순서를 바꾸면 시간도 다시 맞춰 줘.",checks:["14시 시작, 휴식 10분으로 바다 50분, 숲 40분 순이면 바다는 14시부터 14시 50분, 숲은 15시부터 15시 40분까지다.","10시 시작, 휴식 5분으로 봄 20분, 밤 35분을 넣고 밤을 처음으로 옮기면 밤은 10시부터 10시 35분, 봄은 10시 40분부터 11시까지다."],src:`영화제 상영 시간표
+?첫시작:t,쉬는시간분
+?영화제목:s,상영시간분
+$영화
+!영화추가 if trim(영화제목)!=""&&상영시간분>0&&floor(상영시간분)==상영시간분&&len(영화)<256 =>영화=append(영화,[영화제목,상영시간분]);영화제목="";상영시간분=0
+:유효=첫시작!=""&&쉬는시간분>=0&&floor(쉬는시간분)==쉬는시간분,시각=유효?minuteNumber(첫시작):0,종료=유효?scan(영화,시각,acc+it[1]+(i>0?쉬는시간분:0)):[]
+&표시(x)=(x>=1440?"+"+floor(x/1440)+"일 ":"")+clockText(x)
+~!유효=>"첫 시작 시각과 0 이상의 정수 휴식 시간을 입력하세요."
+|상영 순서|영화 분 시작 종료|map(영화,[it[0],it[1],유효?표시(종료[i]-it[1]):"",유효?표시(종료[i]):""])
+@한칸위로=map(filter(영화,i>0),it[0])=>영화=swap(영화,i,i+1)
+@한칸아래로=map(filter(영화,i<len(영화)-1),it[0])=>영화=swap(영화,i,i+1)
+@삭제=map(영화,it[0])=>영화=remove(영화,i)`,passed:!0,runnable:!0,results:[2,2],errors:[],note:"영화 사이에만 휴식이 들어가며 밤을 맨 앞으로 옮기면 두 영화의 시작·종료 시각이 다시 계산됐다.",size:"GPT · 587자 · 12줄"},{id:10,title:"직사각형 재단 비교",text:"재봉할 때 남은 천으로 똑같은 직사각형 조각을 몇 개 뽑을 수 있나 보고 싶어. 천이랑 조각 가로세로를 넣고, 조각의 네 변에 시접을 내가 적은 폭만큼 더해 줘. 전부 같은 방향으로 격자에 놓을 때랑 전부 90도 돌렸을 때 개수를 비교해서 더 많이 나오는 쪽을 알려 줘. 같으면 둘 다 괜찮다고 해 줘.",checks:["천 100×60cm, 조각 28×18cm, 시접 1cm면 재단 크기는 30×20cm이고 기본 9개, 회전 10개여서 회전을 권한다.","천 60×60cm, 조각 16×26cm, 시접 2cm면 재단 크기는 20×30cm이고 두 방향 모두 6개라 둘 다 괜찮다고 나온다."],src:`직사각형 재단 비교
+?천가로cm,천세로cm,조각가로cm,조각세로cm,시접폭cm
+:유효=천가로cm>0&&천세로cm>0&&조각가로cm>0&&조각세로cm>0&&시접폭cm>=0
+:폭=조각가로cm+2*시접폭cm,높이=조각세로cm+2*시접폭cm
+&개수(x,y)=유효?floor(천가로cm/x)*floor(천세로cm/y):0
+:기본=개수(폭,높이),회전=개수(높이,폭)
+~!유효=>"천과 조각의 치수는 양수로, 시접은 0 이상으로 입력하세요."
+>시접포함치수=유효?폭+" × "+높이+" cm":"—"
+>원래방향=유효?기본+"개":"—"
+>구십도회전=유효?회전+"개":"—"
+>추천방향=!유효?"—":기본==회전?"둘 다 괜찮아요":기본>회전?"원래 방향":"90도 회전"`,passed:!0,runnable:!0,results:[7,4],errors:[],note:"네 변의 시접을 포함해 방향별 개수를 비교하고 회전 우세, 기본 우세, 동률을 구분한다.",size:"GPT · 369자 · 11줄"},{id:11,title:"합주실 사물함",text:"우리 합주실 사물함에 번호별로 주인이 누군지 표시하고 싶어. 칸 수를 정하면 1번부터 번호를 붙이고, 빈 칸을 누르면 이름을 적게 해 줘. 주인을 다른 빈 칸으로 옮기면 원래 칸은 비우고 이미 찬 칸으로는 못 옮기게 해 줘. 빈 칸이 총 몇 개인지도 보여 줘.",checks:["칸 4개 중 2번에 소라를 넣고 4번으로 옮기면 2번은 비고 4번에 소라가 표시되며 빈 칸은 3개다.","칸 3개 중 1번에 해준, 2번에 도윤을 넣고 1번 주인을 2번으로 옮기면 이동이 거절되고 원래 두 이름과 빈 칸 1개가 유지된다."],src:`합주실 사물함
+?칸수=10
+$칸,선택=-1,출발=-1
+!칸수확정 if len(칸)==0&&칸수>=1&&칸수<=256&&floor(칸수)==칸수 =>칸=repeat("",칸수)
+>빈칸수=count(칸,it=="")
+#빈 칸을 눌러 등록하거나 주인을 누른 뒤 빈 칸을 눌러 이동하세요
+?이름:s
+@사물함=map(칸,str(i+1)+"번 "+(it==""?"빈 칸":it))=>선택=i;칸=출발>=0&&칸[i]==""?swap(칸,출발,i):칸;출발=출발>=0?-1:(칸[i]!=""?i:-1);이름=""
+>선택상태=출발>=0?str(출발+1)+"번에서 옮길 빈 칸을 고르세요":선택>=0&&칸[선택]==""?str(선택+1)+"번 주인의 이름을 적으세요":"칸을 고르세요"
+!등록 if 선택>=0&&칸[선택]==""&&출발<0&&trim(이름)!="" =>칸=set(칸,선택,trim(이름));이름="";선택=-1`,passed:!0,runnable:!0,results:[5,3],errors:[],note:"빈 칸 선택과 등록, 이동 후 기존 칸 비우기, 찬 칸 이동 거절과 빈 칸 수를 확인했다.",size:"GPT · 453자 · 10줄"},{id:12,title:"산책길 새 관찰",text:"산책길에서 새를 셀 때 종 이름을 직접 추가해서 보일 때마다 그 종 버튼을 누르고 싶어. 처음 추가하면 0마리로 두고 한 번 누를 때마다 한 마리씩 더해 줘. 전체 마릿수랑 한 마리라도 본 종이 몇 종류인지 보여 주고 마지막으로 누른 관찰 한 건은 취소할 수 있게 해 줘.",checks:["직박구리와 까치를 추가하고 까치만 두 번 누르면 까치 2마리, 직박구리 0마리, 전체 2마리, 관찰한 종 1종이다.","참새와 왜가리를 추가해서 참새, 왜가리 순으로 한 번씩 누른 뒤 취소하면 참새 1마리, 왜가리 0마리, 전체 1마리, 관찰한 종 1종이다."],src:`산책길 새 관찰
+?종이름:s
+$종목록,마릿수,마지막=-1
+!종추가 if trim(종이름)!=""&&!includes(종목록,trim(종이름))&&len(종목록)<256 =>종목록=append(종목록,trim(종이름));마릿수=append(마릿수,0);종이름=""
+@한마리관찰=종목록=>마릿수=set(마릿수,i,마릿수[i]+1);마지막=i
+!마지막관찰취소 if 마지막>=0 =>마릿수=set(마릿수,마지막,마릿수[마지막]-1);마지막=-1
+>전체마릿수=sum(마릿수)
+>관찰한종수=count(마릿수,it>0)
+|관찰 현황|종 마리|map(종목록,[it,마릿수[i]])`,passed:!0,runnable:!0,results:[6,7],errors:[],note:"새 종의 초기값 0, 반복 관찰, 마지막 관찰 취소 전후의 종별 수와 전체 마릿수 및 관찰 종수를 확인했다.",size:"GPT · 316자 · 9줄"},{id:13,title:"오디오북 완청 계획",text:"오디오북 남은 분량을 며칠이면 다 들을지 계산해 줄래? 원래 재생 시간하고 원본 기준으로 이미 들은 시간을 분 단위로 넣고 앞으로 들을 배속이랑 하루에 실제로 들을 수 있는 분 수를 정할게. 실제 남은 청취 시간과 필요한 일수, 마지막 날 몇 분 들으면 되는지까지 알려 줘.",checks:["총 600분 중 150분을 들었고 1.5배속에 하루 80분이면 실제 300분이 남아 4일 걸리고 마지막 날 60분 듣는다.","총 500분 중 100분을 들었고 2배속에 하루 50분이면 실제 200분이 남아 4일 걸리고 마지막 날 50분 듣는다."],src:`오디오북 완청 계획
+?원본전체분,원본기준들은분,배속=1,하루청취분
+:유효=원본전체분>=0&&원본기준들은분>=0&&원본기준들은분<=원본전체분&&배속>0&&하루청취분>0
+:남음=유효?(원본전체분-원본기준들은분)/배속:0
+:일수=유효?ceil(남음/하루청취분):0
+:마지막=일수>0?남음-(일수-1)*하루청취분:0
+~!유효=>"들은 분량은 0부터 전체 분량까지, 배속과 하루 청취 시간은 0보다 크게 입력하세요."
+>실제남은청취시간=유효?round(남음,4)+"분":"—"
+>필요일수=유효?일수+"일":"—"
+>마지막날청취시간=유효?round(마지막,4)+"분":"—"`,passed:!0,runnable:!0,results:[3,3],errors:[],note:"배속을 반영해 실제 남은 시간과 필요 일수를 계산하며 딱 나누어떨어져도 마지막 날에 하루 분량을 표시한다.",size:"GPT · 315자 · 10줄"},{id:14,title:"보물찾기 힌트 카드",text:"집에서 보물찾기 할 때 쓸 힌트 카드 좀 만들어 줘. 장소 이름이랑 힌트를 여러 쌍 적어 두면 게임 중에는 장소 이름만 보이다가 고른 카드의 힌트만 펼쳐지게 해 줘. 다른 걸 열면 앞에 건 닫고, 같은 카드를 몇 번 보더라도 지금까지 본 서로 다른 힌트가 몇 개인지만 세 줘.",checks:["현관과 부엌에 각각 신발 밑, 냄비 안을 적고 시작하면 힌트는 둘 다 가려져 있다. 현관을 열고 부엌을 열면 냄비 안만 보이고 본 힌트는 2개다.","책상에 서랍 속, 침대에 베개 밑을 적고 책상, 침대, 책상 순으로 열면 서랍 속만 보이고 본 힌트는 2개다."],src:`보물찾기 힌트 카드
+?장소:s,힌트:p
+$카드,본카드,선택=-1
+!카드추가 if trim(장소)!=""&&trim(힌트)!=""&&len(카드)<256 =>카드=append(카드,[trim(장소),trim(힌트)]);장소="";힌트="";선택=-1
+@장소선택=map(카드,it[0])=>선택=선택==i?-1:i;본카드=includes(본카드,i)?본카드:append(본카드,i)
+>열린힌트=선택>=0?카드[선택][1]:""
+>서로다른힌트수=len(본카드)`,passed:!0,runnable:!0,results:[8,10],errors:[],note:"추가 즉시 힌트가 가려지고 선택한 하나만 보인다. 다시 열어도 열람 수는 그대로다.",size:"GPT · 254자 · 7줄"},{id:15,title:"잼 병에 나눠 담기",text:"직접 만든 잼을 병에 나눠 담는데 큰 병부터 꽉 채우고 남는 건 작은 병에 담을 거야. 잼 총무게랑 큰 병 한 개에 들어가는 무게, 가진 큰 병 개수, 작은 병 용량을 그램 기준으로 넣게 해 줘. 큰 병을 몇 개 채우고 작은 병은 몇 개 필요할지, 작은 병이 필요하면 마지막 작은 병에 몇 그램이 들어갈지도 알려 줘.",checks:["잼 1250g, 큰 병 400g짜리 2개, 작은 병 200g이면 큰 병 2개를 채우고 작은 병 3개가 필요하며 마지막에는 50g이 들어간다.","잼 900g, 큰 병 300g짜리 5개, 작은 병 120g이면 큰 병 3개를 채우고 작은 병은 0개다."],src:`잼 병에 나눠 담기
+?잼총무게g,큰병용량g,큰병보유개수,작은병용량g
+:유효=잼총무게g>=0&&큰병용량g>0&&작은병용량g>0&&큰병보유개수>=0&&floor(큰병보유개수)==큰병보유개수
+:큰병=유효?min(큰병보유개수,floor(잼총무게g/큰병용량g)):0,나머지=잼총무게g-큰병*큰병용량g,작은병=유효?ceil(나머지/작은병용량g):0
+~!유효=>"병 용량은 양수, 잼 무게는 0 이상, 큰 병 개수는 0 이상의 정수로 입력하세요."
+>가득채운큰병수=유효?큰병:""
+>필요한작은병수=유효?작은병:""
+>마지막작은병g=작은병>0?나머지-(작은병-1)*작은병용량g:""`,passed:!0,runnable:!0,results:[3,3],errors:[],note:"큰 병 보유량이 제한될 때 작은 병 3개와 마지막 50g이 표시되고 큰 병만으로 충분하면 작은 병이 0개였다.",size:"GPT · 317자 · 8줄"},{id:16,title:"공동 텃밭 물주기",text:"공동 텃밭에 물 준 기록 남기는 거 하나 해 줘. 구역 이름이랑 며칠 간격으로 물 줄지 등록하고 물 준 날짜를 여러 번 적어 둘게. 가장 최근에 준 날에 그 간격을 더해서 다음 날짜를 보여 주고 내가 고른 기준일에 물 줄 때가 됐거나 지났으면 그 구역을 따로 모아 줘.",checks:["상추를 3일 간격으로 등록하고 2026년 4월 29일에 물을 줬다면 다음은 5월 2일이고 기준일이 5월 2일이면 물 줄 목록에 뜬다.","고추를 4일 간격으로 등록하고 2026년 6월 8일과 6월 2일 순으로 기록하면 다음은 6월 12일이며 기준일 6월 10일에는 물 줄 목록에서 빠진다."],src:`공동 텃밭 물주기
+?구역이름:s,간격일
+$구역,간격,최근,기록
+:이름=trim(구역이름)
+~includes(구역,이름)=>"이미 등록한 구역입니다."
+!구역등록 if 이름!=""&&!includes(구역,이름)&&간격일>0&&간격일==floor(간격일)&&len(구역)<256 =>구역=append(구역,이름);간격=append(간격,간격일);최근=append(최근,0);구역이름=""
+?물준날짜:d
+:날=물준날짜!=""?dayNumber(물준날짜):0
+@물준구역기록=날>0&&len(기록)<256?구역:[]=>기록=append(기록,[구역[i],물준날짜]);최근=set(최근,i,max(최근[i],날))
+?기준일:d
+:기준=기준일!=""?dayNumber(기준일):0
+:예정=map(최근,it>0?it+간격[i]:0)
+&날짜(n)=n==0?"미기록":n>3652059?"범위 초과":dateText(n)
+:현황=map(구역,[it,간격[i],날짜(최근[i]),날짜(예정[i])])
+|물 줄 때가 된 구역|구역 간격일 최근 다음|filter(현황,예정[i]>0&&예정[i]<=기준)
+|전체 구역|구역 간격일 최근 다음|현황
+|물주기 기록|구역 날짜|기록`,passed:!0,runnable:!0,results:[3,3],errors:[],note:"월말을 넘는 예정일, 당일과 연체 구역 표시, 날짜 역순 입력 시 최신 날짜 유지와 예정일 전 제외를 확인했다.",size:"GPT · 589자 · 17줄"},{id:17,title:"탁구 점수판",text:"친구랑 탁구 칠 때 점수판 대신 쓰게 해 줘. 두 사람 점수를 따로 한 점씩 올리고 11점 이상이면서 두 점 이상 앞서면 그 사람이 이긴 걸로 해 줘. 그 뒤로는 점수가 안 바뀌고 새 경기 누르면 둘 다 0점으로 돌아가게 해 줘.",checks:["10대 10에서 왼쪽이 한 점을 따면 경기가 계속되고 한 점 더 따면 12대 10으로 왼쪽 승리가 표시된다.","오른쪽이 11대 7로 이긴 뒤 왼쪽 점수를 눌러도 왼쪽은 7점이다. 새 경기를 누르면 0대 0이 되고 승리 표시가 사라진다."],src:`탁구 점수판
+$가=0,나=0
+:승자=가>=11&&가-나>=2?"가":나>=11&&나-가>=2?"나":""
+>가점수=가
+>나점수=나
+!가득점 if 승자=="" =>가=가+1
+!나득점 if 승자=="" =>나=나+1
+>경기결과=승자==""?"경기 중":승자+" 승리!"
+!새경기 =>가=0;나=0`,passed:!0,runnable:!0,results:[11,14],errors:[],note:"가와 나를 각각 첫째와 둘째 선수로 두고 듀스, 양측 승리, 종료 후 점수 잠금과 초기화를 확인했다.",size:"GPT · 163자 · 9줄"},{id:18,title:"택배 요금 계산",text:"택배 부칠 때 상자 세 변을 센티미터로 넣으면 다 곱해서 6000으로 나눈 부피 무게랑 실제 무게를 킬로그램으로 비교해 줘. 더 무거운 쪽을 0.5킬로 단위로 올림해서 요금 기준 무게를 정하고 내가 입력한 0.5킬로당 단가로 요금도 계산해 줘.",checks:["상자 40×30×21cm, 실제 3kg, 단가 700원이면 부피 무게 4.2kg, 요금 기준 4.5kg, 요금 6300원이다.","상자 30×20×10cm, 실제 2.5kg, 단가 800원이면 부피 무게 1kg, 요금 기준 2.5kg, 요금 4000원이다."],src:`택배 요금 계산
+?가로cm,세로cm,높이cm,실제무게kg,반킬로당단가원
+:유효=가로cm>0&&세로cm>0&&높이cm>0&&실제무게kg>=0&&반킬로당단가원>=0,부피=가로cm*세로cm*높이cm/6000,단위수=ceil(max(부피,실제무게kg)*2)
+~!유효=>"세 변은 양수로, 실제 무게와 단가는 0 이상으로 입력하세요."
+>부피무게kg=유효?부피:""
+>더무거운쪽=유효?(부피>실제무게kg?"부피 무게":부피<실제무게kg?"실제 무게":"같음"):""
+>요금기준무게kg=유효?단위수/2:""
+>요금원=유효?단위수*반킬로당단가원:""`,passed:!0,runnable:!0,results:[4,4],errors:[],note:"부피 무게와 실제 무게가 각각 더 큰 경우를 확인하고 0.5kg 단위 올림 및 요금을 검증했다.",size:"GPT · 300자 · 8줄"},{id:19,title:"연습 장면별 소품",text:"연극 소품을 장면별로 챙기고 싶어. 장면 이름마다 소품을 하나씩 추가해 놓고 오늘 연습할 장면들을 체크하면 필요한 소품 이름을 중복 없이 모아 줘. 각 소품 옆에는 선택한 장면 중 어디에서 쓰는지도 다 적어 주고 장면 체크를 풀면 거기에 맞춰 다시 정리해 줘.",checks:["역에 가방과 시계, 집에 시계와 컵을 넣고 두 장면을 고르면 가방, 시계, 컵 세 가지가 나오고 시계 옆에 역과 집이 모두 표시된다.","숲에 등불과 지도, 동굴에 등불을 넣고 둘 다 선택했다가 숲을 해제하면 등불만 남고 사용 장면은 동굴만 나온다."],src:`연습 장면별 소품
+?장면이름:s,소품이름:s
+$목록,선택
+:장면=trim(장면이름),소품=trim(소품이름)
+!소품추가 if 장면!=""&&소품!=""&&len(목록)<256&&count(목록,it[0]==장면&&it[1]==소품)==0 =>목록=append(목록,[장면,소품]);소품이름=""
+:장면들=unique(map(목록,it[0]))
+@연습장면=map(장면들,(includes(선택,it)?"☑ ":"☐ ")+it)=>선택=includes(선택,장면들[i])?remove(선택,index(선택,장면들[i])):append(선택,장면들[i])
+:연습=filter(목록,includes(선택,it[0]))
+:준비물=unique(map(연습,it[1]))
+&사용처(x)=join(map(filter(연습,it[1]==x),it[0]),", ")
+|오늘 필요한 소품|소품 사용장면|map(준비물,[it,사용처(it)])
+|전체 등록 목록|장면 소품|목록`,passed:!0,runnable:!0,results:[2,2],errors:[],note:"공통 소품의 사용 장면을 한 줄에 모으고 장면 해제 시 해당 장면 및 전용 소품이 사라진다.",size:"GPT · 478자 · 12줄"},{id:20,title:"단어 플래시카드",text:"내가 외울 단어랑 뜻을 직접 넣는 플래시카드 만들어 줘. 넣은 순서대로 단어부터 보여 주고 눌러야 뜻이 나오게 해 줘. 안다고 하면 이번 공부에서 빼고 헷갈린다고 하면 맨 뒤에 다시 넣어 줘. 지금 몇 장 남았는지 보여 주다가 다 알게 되면 끝났다고 해 줘.",checks:["봄과 spring, 여름과 summer를 순서대로 넣고 시작하면 봄만 보인다. 눌러서 spring을 확인하고 헷갈림을 고르면 여름이 먼저 나오며 2장 남는다.","달과 moon 한 쌍을 넣고 뜻을 연 뒤 헷갈림을 고르면 달이 뜻이 가려진 채로 다시 나온다. 뜻을 열고 안다고 하면 0장 남고 공부 종료가 표시된다."],src:`단어 플래시카드
+?단어:s,뜻:p
+$카드,공개=false,시작=false
+!추가 if trim(단어)!=""&&trim(뜻)!=""&&len(카드)<256 =>카드=append(카드,[trim(단어),trim(뜻)]);단어="";뜻="";시작=true
+>남은카드수=len(카드)
+>현재단어=len(카드)>0?카드[0][0]:시작?"공부가 끝났어요!":"단어와 뜻을 추가하세요"
+!뜻보기 if len(카드)>0&&!공개 =>공개=true
+>단어뜻=공개?카드[0][1]:""
+!알아요 if 공개&&len(카드)>0 =>카드=remove(카드,0);공개=false
+!헷갈려요 if 공개&&len(카드)>0 =>카드=append(remove(카드,0),카드[0]);공개=false`,passed:!0,runnable:!0,results:[17,15],errors:[],note:"입력 순서, 공개 전 뜻 숨김, 헷갈린 카드의 맨 뒤 재배치, 한 장 반복과 공부 종료를 확인했다.",size:"GPT · 376자 · 10줄"}],compile:Me,mount(e,t){let n=Me(t),r=document.createElement("div"),{machine:s}=Ce(r,{source:n},!0);return e.replaceChildren(...r.childNodes),s}};})();
+
+  </script>
+  <script>
+    ;(() => {
+      const { items, mount, compile } = globalThis.Daero
+      const $ = (id) => document.getElementById(id)
+      const drawer = document.querySelector('dialog')
+      const source = $('source')
+      const states = new Map()
+      let index = -1,
+        item,
+        state,
+        expanded = false,
+        panel = ''
+      const number = (id) => String(id).padStart(3, '0')
+      $('total').textContent = items.length
+
+      function notice(text, fail = false) {
+        $('message').textContent = text
+        $('message').classList.toggle('fail', fail)
+      }
+
+      // Stage each run separately so a compile error cannot clear a working app.
+      function run(src) {
+        const node = document.createElement('div')
+        node.className = 'program'
+        try {
+          mount(node, src)
+        } catch (error) {
+          const reason = '실행 오류 · ' + error.message
+          notice(reason, true)
+          if (!state.node) {
+            node.className = 'pg-error'
+            node.textContent = reason
+            $('app').replaceChildren(node)
+          }
+          return false
+        }
+        state.node = node
+        state.applied = src
+        display()
+        return true
+      }
+
+      function display() {
+        $('app').replaceChildren(state.node)
+        $('edited').hidden = item.src === state.applied
+        const title = state.node.querySelector('.pg-heading h2')?.textContent
+        $('name').textContent = title === item.title ? '앱 갤러리' : item.title
+      }
+
+      function edit() {
+        expanded = false
+        source.readOnly = false
+        source.value = state.draft
+        $('expand').textContent = '변환 결과'
+        $('apply').disabled = $('reset').disabled = false
+        feedback()
+      }
+
+      function feedback() {
+        notice(
+          state.draft !== state.applied
+            ? '아직 적용하지 않은 변경 사항이 있습니다.'
+            : '적용하면 앱이 다시 시작됩니다. 변경 사항은 이 페이지에서만 유지됩니다.'
+        )
+      }
+
+      function select() {
+        const id = Number(location.hash.slice(1)) || 1
+        const i = Math.max(
+          0,
+          items.findIndex((x) => x.id === id)
+        )
+        if (index === i) return
+        index = i
+        item = items[i]
+        if (!states.has(i)) states.set(i, { draft: item.src, applied: item.src })
+        state = states.get(i)
+        document.title = item.title + ' · Daero'
+        $('index').textContent = number(i + 1)
+        $('name').textContent = item.title
+        $('status').textContent = item.passed ? 'GPT · 2개 시나리오 통과' : '미통과'
+        $('status').classList.toggle('fail', !item.passed)
+        $('edited').hidden = item.src === state.applied
+        $('size').textContent = item.size
+        $('goal').textContent = $('request').textContent = item.text
+        $('checks').replaceChildren(
+          ...item.checks.map((check) => {
+            const li = document.createElement('li')
+            li.textContent = check
+            return li
+          })
+        )
+        $('note').textContent = item.note
+        $('note').classList.toggle('fail', !item.passed)
+        edit()
+        if (state.node) display()
+        else run(item.src)
+        window.scrollTo(0, 0)
+      }
+      function go(i) {
+        location.hash = items[(i + items.length) % items.length].id
+        select()
+      }
+      window.addEventListener('hashchange', select)
+      $('prev').onclick = () => go(index - 1)
+      $('next').onclick = () => go(index + 1)
+
+      function toggle(name) {
+        panel = panel === name ? '' : name
+        $('details').setAttribute('aria-pressed', panel === 'details')
+        $('code').setAttribute('aria-pressed', panel === 'code')
+        document.querySelector('aside').hidden = !panel
+        document.querySelector('main').classList.toggle('split', !!panel)
+        $('panelTitle').textContent = panel === 'code' ? '코드 편집' : '요청과 검증'
+        $('info').hidden = panel !== 'details'
+        $('editor').hidden = panel !== 'code'
+      }
+      $('details').onclick = () => toggle('details')
+      $('code').onclick = () => toggle('code')
+      $('close').onclick = () => {
+        $(panel).focus()
+        toggle('')
+      }
+      source.oninput = () => {
+        state.draft = source.value
+        feedback()
+      }
+      source.onkeydown = (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault()
+          $('apply').click()
+        }
+      }
+      $('apply').onclick = () => {
+        if (run(state.draft)) notice('적용했습니다. 앱이 초기값으로 다시 시작되었습니다.')
+      }
+      $('reset').onclick = () => {
+        if (run(item.src)) {
+          state.draft = item.src
+          edit()
+          notice('원본 코드와 앱 초기값을 복원했습니다.')
+        }
+      }
+      $('expand').onclick = () => {
+        if (expanded) return edit()
+        try {
+          source.value = compile(state.draft)
+          expanded = true
+          source.readOnly = true
+          $('apply').disabled = $('reset').disabled = true
+          $('expand').textContent = '편집으로 돌아가기'
+          notice('현재 코드의 변환 결과입니다. 읽기 전용입니다.')
+        } catch (error) {
+          notice('변환 오류 · ' + error.message, true)
+        }
+      }
+
+      const normalize = (value) => value.toLowerCase().replace(/\s/g, '')
+      function filter() {
+        const query = normalize($('search').value)
+        const matches = []
+        items.forEach((x, i) => {
+          if (!normalize(number(x.id) + x.title + x.text).includes(query)) return
+          const button = document.createElement('button')
+          const label = document.createElement('span')
+          label.textContent = number(x.id)
+          button.className = x.passed ? 'result' : 'result fail'
+          button.append(label, x.title)
+          if (i === index) button.setAttribute('aria-current', 'true')
+          button.onclick = () => {
+            drawer.close()
+            go(i)
+          }
+          matches.push(button)
+        })
+        $('count').textContent = matches.length
+          ? '앱 ' + matches.length + '개'
+          : '검색 결과가 없습니다.'
+        $('list').replaceChildren(...matches)
+        $('list').scrollTop = 0
+      }
+      $('search').oninput = filter
+      $('search').onkeydown = (e) => {
+        if (e.key === 'Enter' && !e.isComposing) $('list').firstElementChild?.click()
+      }
+      $('browse').onclick = () => {
+        $('search').value = ''
+        filter()
+        drawer.showModal()
+        $('list').querySelector('[aria-current]').scrollIntoView({ block: 'nearest' })
+      }
+      $('dismiss').onclick = () => drawer.close()
+      drawer.onclick = (e) => {
+        if (e.clientX > drawer.getBoundingClientRect().right) drawer.close()
+      }
+      select()
+    })()
+  </script>
+</html>
