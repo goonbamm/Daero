@@ -1,0 +1,56 @@
+{
+  "sha256": "0b733da6c6dd95ba9f189b377f8daaa981eabd3dbb3e7f1bd9be7e9b63ec39bd",
+  "torch": "2.8.0+cpu",
+  "seed": 7031,
+  "epochs": 22,
+  "counts": {
+    "base": 640,
+    "short": 160,
+    "legacy": 1290
+  },
+  "base": {
+    "base": {
+      "all": 640,
+      "action": 399,
+      "build": 480,
+      "write": 428,
+      "output": 281,
+      "nodes": 85,
+      "fieldSignature": 77,
+      "exactGraphWithAction": 0
+    },
+    "short": {
+      "all": 160,
+      "action": 118,
+      "build": 160,
+      "write": 105,
+      "output": 106,
+      "nodes": 20,
+      "fieldSignature": 23,
+      "exactGraphWithAction": 0
+    }
+  },
+  "extended": {
+    "base": {
+      "all": 640,
+      "action": 461,
+      "build": 480,
+      "write": 412,
+      "output": 288,
+      "nodes": 91,
+      "fieldSignature": 68,
+      "exactGraphWithAction": 0
+    },
+    "short": {
+      "all": 160,
+      "action": 142,
+      "build": 160,
+      "write": 107,
+      "output": 122,
+      "nodes": 30,
+      "fieldSignature": 26,
+      "exactGraphWithAction": 0
+    }
+  },
+  "elapsedSeconds": 43.604
+}
