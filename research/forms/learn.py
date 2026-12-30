@@ -4,9 +4,8 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM","false")
 from tokenizers import Tokenizer,models,trainers
 def save(path,x):
     pathlib.Path(path).write_text(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n')
-import sys,statistics
-preview='--dev' in sys.argv
-data=json.load(open('scratch.json' if preview else 'corpus.json'))
+import statistics
+data=json.load(open('corpus.json'))
 symbols=[chr(256+i) for i in range(256)]
 def totext(b):
     return ''.join(symbols[i] for i in b)
@@ -44,7 +43,7 @@ for key in data[0]['bytes']:
     folds=[(row['id']-1)%5 if row['set']=='independent' else 5 for row in data]
     for fold in range(6):
         train=[s for i,s in enumerate(docs) if folds[i]!=5 and folds[i]!=fold]
-        if not preview: assert len(train)==(80 if fold<5 else 100)
+        assert len(train)==(80 if fold<5 else 100)
         t=fit(train)
         name=key+str(fold)
         score=probe(t,train)
@@ -65,5 +64,5 @@ for key in data[0]['bytes']:
         sel=[b[key] for a,b in zip(data,streams) if a['set']==group]
         sizes=[len(e['ids']) for e in sel]
         print(group,len(sel),sum(sizes),statistics.median(sizes),round(sum(s['probeBits'] for s in sel)))
-save('prep-books.json' if preview else 'books.json',books)
-save('prep-streams.json' if preview else 'streams.json',streams)
+save('books.json',books)
+save('streams.json',streams)

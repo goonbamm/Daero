@@ -1,0 +1,60 @@
+[
+  {
+    "n": 167,
+    "reachable": 142,
+    "unseen": [
+      "@char",
+      "@sumBy",
+      "col",
+      "column:acc2",
+      "grid",
+      "text"
+    ],
+    "constant": {
+      "microF1": 0.22379507920458375,
+      "exact": 0,
+      "dev": 152
+    },
+    "ridge": {
+      "microF1": 0.5640074211502782,
+      "exact": 0,
+      "dev": 152
+    }
+  },
+  {
+    "n": 334,
+    "reachable": 148,
+    "unseen": [
+      "col",
+      "column:acc2"
+    ],
+    "constant": {
+      "microF1": 0.22379507920458375,
+      "exact": 0,
+      "dev": 152
+    },
+    "ridge": {
+      "microF1": 0.6006668376506796,
+      "exact": 0,
+      "dev": 152
+    }
+  },
+  {
+    "n": 668,
+    "reachable": 148,
+    "unseen": [
+      "col",
+      "column:acc2"
+    ],
+    "constant": {
+      "microF1": 0.22379507920458375,
+      "exact": 0,
+      "dev": 152
+    },
+    "ridge": {
+      "microF1": 0.6190357232075943,
+      "exact": 0,
+      "dev": 152
+    }
+  }
+]

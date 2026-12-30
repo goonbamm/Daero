@@ -15,13 +15,13 @@ try {
     )
     await p.goto('http://127.0.0.1:8081/')
     console.log(width, errors)
-    for(const k of ['prefix','dag','typed','relation','frame']){
-      await p.click('[data-key="'+k+'"]')
-      assert.equal(await p.locator('#app output').first().innerText(),'6')
+    for (const k of ['prefix', 'dag', 'typed', 'relation', 'frame']) {
+      await p.click('[data-key="' + k + '"]')
+      assert.equal(await p.locator('#app output').first().innerText(), '6')
       await p.locator('.pg-grid button').nth(4).click()
-      assert.equal(await p.locator('#app output').first().innerText(),'2')
+      assert.equal(await p.locator('#app output').first().innerText(), '2')
     }
-    await p.screenshot({path:'Forms-'+width+'.png',fullPage:true})
+    await p.screenshot({ path: 'Forms-' + width + '.png', fullPage: true })
     const res = await p.evaluate((cases) => {
       const captured = []
       const host = document.querySelector('#app .program')
@@ -30,7 +30,7 @@ try {
           checks = 0,
           overflow = 0
         try {
-          const m = Daero.mount(host, Daero.items[c.id-1].src)
+          const m = Daero.mount(host, Daero.items[c.id - 1].src)
           const query = (q) => [...host.querySelectorAll(q)]
           const ok = (x, msg = 'mismatch') => {
             if (!x) throw Error(msg)
@@ -75,7 +75,10 @@ try {
                   if (el.type === 'checkbox') el.checked = y
                   else el.value = y
                   el.dispatchEvent(new Event('input', { bubbles: true }))
-                  ok(same(m.read(name), typeof y==='string'?y.replaceAll('\r\n','\n'):y), 'set ' + name)
+                  ok(
+                    same(m.read(name), typeof y === 'string' ? y.replaceAll('\r\n', '\n') : y),
+                    'set ' + name
+                  )
                 } else {
                   const v = m.view.find((x) => x.label === k)
                   const a =
@@ -109,7 +112,10 @@ try {
     )
     await p.reload()
     await p.click('#code')
-    await p.fill('#source', '[["app","검사"],["num","값",["#4",""]],["show","제곱",["*","",["ref","값"],["ref","값"]]]]')
+    await p.fill(
+      '#source',
+      '[["app","검사"],["num","값",["#4",""]],["show","제곱",["*","",["ref","값"],["ref","값"]]]]'
+    )
     await p.click('#apply')
     assert.equal(await p.locator('#app output').first().innerText(), '16')
     await p.close()
