@@ -1,0 +1,382 @@
+[
+  {
+    "id": 1,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "사람별 입력 비용만 더하며 드럼 이용자끼리 대여료를 나누지 않는다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "public": {
+      "passed": false,
+      "note": "드럼 이용자 구분 없이 대여료까지 전원 균등 분담한다."
+    }
+  },
+  {
+    "id": 2,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "종류와 날짜를 숫자로 더하며 날짜별 재고와 선입선출 차감이 없다."
+    },
+    "public": {
+      "passed": false,
+      "note": "품목별 잔량만 집계해 얼린 날짜순 차감과 한 팩 목록이 없다."
+    }
+  },
+  {
+    "id": 3,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "public": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    }
+  },
+  {
+    "id": 4,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "비율을 조건별로 합산하며 총중량과 두 매입가로 원가를 계산하지 않는다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "원두별 매입가 입력과 배합 중량 계산이 없다."
+    },
+    "public": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    }
+  },
+  {
+    "id": 5,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "수치 합계만 표시하며 발표 미루기와 완료 명단이 없다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "public": {
+      "passed": false,
+      "note": "준비 상태 검색만 가능하며 대기 맨 뒤 이동과 완료 순서 기록이 없다."
+    }
+  },
+  {
+    "id": 6,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "광고와 시간의 합만 있어 시작 시각과 도보 시간, 막차 날짜를 반영할 수 없다."
+    },
+    "public": {
+      "passed": false,
+      "note": "기록한 분만 합산하며 자정 이후 종료 시각과 막차 여유 시간을 계산하지 않는다."
+    }
+  },
+  {
+    "id": 7,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "체크한 항목 수만 세며 늘림 간격과 목표 단수를 설정할 수 없다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "목표와 코의 차이만 표시해 주기별 늘림 표시가 없다."
+    },
+    "public": {
+      "passed": false,
+      "note": "저축 기록을 합산하며 단수에 따른 늘림 표시가 없다."
+    }
+  },
+  {
+    "id": 8,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "가격 하나만 기록해 희망가와 실판매가를 구분하지 못한다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "숫자 두 개만 더하며 물건별 판매 상태와 주인별 매출을 기록하지 않는다."
+    },
+    "public": {
+      "passed": false,
+      "note": "주인별 수입은 집계하지만 물건별 희망가와 미판매 합계가 없다."
+    }
+  },
+  {
+    "id": 9,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "거리 합계만 있어 벽 폭에 따른 균일 간격과 액자 중심을 구할 수 없다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "public": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    }
+  },
+  {
+    "id": 10,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "금액을 인원으로 나누며 책과 투표자를 기록할 수 없다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "public": {
+      "passed": false,
+      "note": "문자열 일치 검색만 하며 개인별 두 표 제한과 공동 1등 집계가 없다."
+    }
+  },
+  {
+    "id": 11,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "후보를 무작위로 뽑으며 기준일과 급수일 입력이 없다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "날짜와 간격만 더하며 기준일에 물 줄 작물을 선별하지 않는다."
+    },
+    "public": {
+      "passed": false,
+      "note": "두 날짜 차이만 계산해 작물별 급수 주기와 지연 순위를 반영하지 못한다."
+    }
+  },
+  {
+    "id": 12,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "두 숫자의 최솟값만 표시해 단어와 뜻을 등록할 수 없다."
+    },
+    "public": {
+      "passed": false,
+      "note": "항목 빈도만 세며 뜻 공개와 자가 채점, 오답 재연습이 없다."
+    }
+  },
+  {
+    "id": 13,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "문자 기록 건수만 세며 개별 결제와 정액권 비용 비교가 없다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "횟수와 고정값만 비교하며 요금 입력과 정액권이 유리해지는 횟수 계산이 없다."
+    },
+    "public": {
+      "passed": false,
+      "note": "예산으로 살 수 있는 수량만 구하며 포함 횟수와 초과 요금을 반영하지 않는다."
+    }
+  },
+  {
+    "id": 14,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "장면별 수치 평균만 구하며 소품의 제거·유지·추가 구분이 없다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "public": {
+      "passed": false,
+      "note": "준비물 완료 여부만 관리해 장면별 소품을 비교하지 못한다."
+    }
+  },
+  {
+    "id": 15,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "항목별 두 수의 차이를 2로 나눈 나머지만 구해 전체 사료로 먹일 일수를 계산할 수 없다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "두 수의 차이만 있어 두 마리의 하루 섭취량과 급여 일수를 계산하지 않는다."
+    },
+    "public": {
+      "passed": false,
+      "note": "두 날짜 차이만 구하며 사료 재고와 끼니별 급여량 입력이 없다."
+    }
+  },
+  {
+    "id": 16,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "줄별 최솟값만 구하며 연속 좌석 탐색과 배정 차단이 없다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "public": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    }
+  },
+  {
+    "id": 17,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "길이만 합산하며 목표까지 필요한 왕복 수 계산이 없다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "public": {
+      "passed": false,
+      "note": "후보 득표수만 세며 편도 길이와 목표 거리 입력이 없다."
+    }
+  },
+  {
+    "id": 18,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "사람별 건수만 세며 무게 합계와 한도 초과량을 계산하지 않는다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "두 수를 나누며 물건별 담당자 변경과 개인별 한도 비교가 없다."
+    },
+    "public": {
+      "passed": false,
+      "note": "이름 순서만 돌리며 물건별 무게와 개인별 한도 입력이 없다."
+    }
+  },
+  {
+    "id": 19,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "측정값 합계를 목표로 나누며 마지막 부피 증가율과 첫 도달 순번을 구하지 않는다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "두 값의 곱을 100으로 나누며 측정 이력과 최초 목표 도달 순번이 없다."
+    },
+    "public": {
+      "passed": false,
+      "note": "저축액을 누적하며 시작 부피 대비 증가율과 최초 도달 순번을 구하지 않는다."
+    }
+  },
+  {
+    "id": 20,
+    "clause": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "dynamics": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "copygraph": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    },
+    "public": {
+      "passed": false,
+      "note": "실행 가능한 앱을 반환하지 않았습니다."
+    }
+  }
+]
