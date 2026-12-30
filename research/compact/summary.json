@@ -1,0 +1,85 @@
+{
+  "tokenizer": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "all": {
+    "chars": {
+      "median": 398.5,
+      "p95": 655,
+      "maximum": 840,
+      "total": 41432
+    },
+    "lines": {
+      "median": 10.0,
+      "p95": 14,
+      "maximum": 16,
+      "total": 1018
+    },
+    "bytes": {
+      "median": 560.5,
+      "p95": 876,
+      "maximum": 1069,
+      "total": 57731
+    },
+    "expandedChars": {
+      "median": 483.5,
+      "p95": 751,
+      "maximum": 937,
+      "total": 50120
+    },
+    "tokens": {
+      "median": 237.0,
+      "p95": 365,
+      "maximum": 478,
+      "total": 24757
+    },
+    "expandedTokens": {
+      "median": 253.5,
+      "p95": 391,
+      "maximum": 493,
+      "total": 26351
+    }
+  },
+  "complete": {
+    "chars": {
+      "median": 402.5,
+      "p95": 660,
+      "maximum": 840,
+      "total": 40850
+    },
+    "lines": {
+      "median": 10.0,
+      "p95": 14,
+      "maximum": 16,
+      "total": 998
+    },
+    "bytes": {
+      "median": 564.5,
+      "p95": 903,
+      "maximum": 1069,
+      "total": 56912
+    },
+    "expandedChars": {
+      "median": 485.5,
+      "p95": 762,
+      "maximum": 937,
+      "total": 49412
+    },
+    "tokens": {
+      "median": 238.5,
+      "p95": 367,
+      "maximum": 478,
+      "total": 24376
+    },
+    "expandedTokens": {
+      "median": 257.0,
+      "p95": 396,
+      "maximum": 493,
+      "total": 25957
+    }
+  },
+  "ms": {
+    "median": 0.5916150000000471,
+    "p95": 4.040711000000101,
+    "maximum": 118.54520300000013,
+    "total": 2154.743973000004
+  }
+}
