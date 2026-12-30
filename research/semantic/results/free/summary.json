@@ -1,0 +1,209 @@
+{
+  "n": 32,
+  "trials": 10,
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "uniqueOffers": 41,
+  "sha256": {
+    "requests": "ff9066109d4ce7297ce81b1fad0d93f1d9b14992bdc3e8ed0279c5899bd2f755",
+    "capture": "6b075f2f320fbc50146cd853b362f3684cda1c9f2a6e614ce38a057e4d2cefe2",
+    "criteria": "a84bed4f095d738cff0cd28761ab0efc1717869a20451f62fc293b16eb87cd63",
+    "review": "94e23037254d1071e21decc2d0158e9be14a3ed0cd78bae4c16372f63740856f",
+    "reviews": "49ed121be67a706637b8b2c2c054d601332e254d46184cce858ecdb75e65c44b"
+  },
+  "methods": {
+    "release": {
+      "n": 32,
+      "offered": 21,
+      "noOffer": 11,
+      "hit": 0,
+      "wrongOffers": 21,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 320,
+        "p50": 2.714766,
+        "p95": 8.323648
+      },
+      "offeredMs": {
+        "n": 210,
+        "p50": 2.801094,
+        "p95": 10.969144
+      }
+    },
+    "parallel": {
+      "n": 32,
+      "offered": 21,
+      "noOffer": 11,
+      "hit": 0,
+      "wrongOffers": 21,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 320,
+        "p50": 2.596187,
+        "p95": 5.843792
+      },
+      "offeredMs": {
+        "n": 210,
+        "p50": 2.815477,
+        "p95": 7.32171
+      }
+    },
+    "guard": {
+      "n": 32,
+      "offered": 21,
+      "noOffer": 11,
+      "hit": 0,
+      "wrongOffers": 21,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 320,
+        "p50": 2.452187,
+        "p95": 6.567774
+      },
+      "offeredMs": {
+        "n": 210,
+        "p50": 2.723509,
+        "p95": 7.750674
+      }
+    },
+    "lexical": {
+      "n": 32,
+      "offered": 21,
+      "noOffer": 11,
+      "hit": 0,
+      "wrongOffers": 21,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 320,
+        "p50": 3.182571,
+        "p95": 9.015138
+      },
+      "offeredMs": {
+        "n": 210,
+        "p50": 3.776861,
+        "p95": 9.791129
+      }
+    },
+    "semantic": {
+      "n": 32,
+      "offered": 19,
+      "noOffer": 13,
+      "hit": 0,
+      "wrongOffers": 19,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 320,
+        "p50": 4.283695,
+        "p95": 9.512701
+      },
+      "offeredMs": {
+        "n": 190,
+        "p50": 5.226561,
+        "p95": 11.507825
+      }
+    }
+  },
+  "paired": {
+    "release": {
+      "n": 32,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 0,
+      "bothFail": 32,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 2,
+      "changedOffer": 12,
+      "neitherOffered": 6,
+      "semanticAdded": [
+        "F02",
+        "F06",
+        "F20",
+        "F23",
+        "F29"
+      ],
+      "semanticWithheldCorrect": [],
+      "semanticWithheldWrong": [
+        "F01",
+        "F03",
+        "F04",
+        "F14",
+        "F16",
+        "F19",
+        "F21"
+      ]
+    },
+    "parallel": {
+      "n": 32,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 0,
+      "bothFail": 32,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 7,
+      "changedOffer": 10,
+      "neitherOffered": 9,
+      "semanticAdded": [
+        "F23",
+        "F29"
+      ],
+      "semanticWithheldCorrect": [],
+      "semanticWithheldWrong": [
+        "F01",
+        "F03",
+        "F04",
+        "F21"
+      ]
+    },
+    "guard": {
+      "n": 32,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 0,
+      "bothFail": 32,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 8,
+      "changedOffer": 9,
+      "neitherOffered": 9,
+      "semanticAdded": [
+        "F23",
+        "F29"
+      ],
+      "semanticWithheldCorrect": [],
+      "semanticWithheldWrong": [
+        "F01",
+        "F03",
+        "F04",
+        "F21"
+      ]
+    },
+    "lexical": {
+      "n": 32,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 0,
+      "bothFail": 32,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 9,
+      "changedOffer": 9,
+      "neitherOffered": 10,
+      "semanticAdded": [
+        "F23"
+      ],
+      "semanticWithheldCorrect": [],
+      "semanticWithheldWrong": [
+        "F01",
+        "F03",
+        "F21"
+      ]
+    }
+  }
+}

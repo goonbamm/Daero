@@ -1,0 +1,68 @@
+{
+  "older": {
+    "n": 64,
+    "parallel": 58,
+    "lexical": 61,
+    "semantic": 61,
+    "guard": 61,
+    "won": [],
+    "lost": [],
+    "lostVsLexical": []
+  },
+  "contrast": {
+    "n": 56,
+    "parallel": 7,
+    "lexical": 56,
+    "semantic": 56,
+    "guard": 56,
+    "won": [],
+    "lost": [],
+    "lostVsLexical": []
+  },
+  "parallel": {
+    "n": 16,
+    "parallel": 2,
+    "lexical": 5,
+    "semantic": 5,
+    "guard": 4,
+    "won": [
+      "R08"
+    ],
+    "lost": [],
+    "lostVsLexical": [
+      "R10"
+    ]
+  },
+  "execute": {
+    "n": 32,
+    "parallel": 8,
+    "lexical": 17,
+    "semantic": 17,
+    "guard": 14,
+    "won": [
+      "R06",
+      "R08",
+      "R10"
+    ],
+    "lost": [],
+    "lostVsLexical": []
+  },
+  "guard": {
+    "n": 16,
+    "parallel": 2,
+    "lexical": 6,
+    "semantic": 4,
+    "guard": 3,
+    "won": [
+      "R05",
+      "R07"
+    ],
+    "lost": [
+      "R01"
+    ],
+    "lostVsLexical": [
+      "R01",
+      "R13"
+    ]
+  }
+}
