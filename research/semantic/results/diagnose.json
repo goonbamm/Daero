@@ -1,0 +1,32 @@
+{
+  "F02": {
+    "observed": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "specified": [
+      4800,
+      9600,
+      4800,
+      9600
+    ],
+    "savings": "app 커피 절약\nstate 잔수 = 0\nbutton 한 잔 추가 => 잔수 = 잔수+1\nshow 누적 절약액 = 잔수*4800"
+  },
+  "R05": {
+    "original": {
+      "issues": [],
+      "hit": false,
+      "reason": "display",
+      "source": "app 학생 합계\ntext 학생 = \"\"\nnum 시간 = 0\nnum 거리 = 0\nstate _v3 = slice([\"append\",\"text 학생\",\"num 시간\",\"num 거리\"],0,0)\nstate _e3 = (len(slice([\"append\",\"text 학생\",\"num 시간\",\"num 거리\"],0,0))-1)\nbutton 추가 if (trim(학생)!=\"\") => _v3 = ((_e3<0)?append(_v3,[학생,시간,거리]):set(_v3,_e3,[학생,시간,거리])); _e3 = -1\nlet _v5 = sum(map(_v3,(it[1]*it[2])))\nshow 결과 = _v5\nlist 수정 = _v3 => _e3 = i; 학생 = it[0]; 시간 = it[1]; 거리 = it[2]\nlist 삭제 = _v3 => _v3 = remove(_v3,i); _e3 = ((_e3==i)?-1:((_e3>i)?(_e3-1):_e3))"
+    },
+    "corrected": {
+      "issues": [],
+      "hit": true,
+      "checked": 10,
+      "reason": "match",
+      "source": "app 학생 최댓값\ntext 학생 = \"\"\nnum 거리 = 0\nstate _v2 = slice([\"append\",\"text 학생\",\"num 거리\"],0,0)\nstate _e2 = (len(slice([\"append\",\"text 학생\",\"num 거리\"],0,0))-1)\nbutton 추가 if (trim(학생)!=\"\") => _v2 = ((_e2<0)?append(_v2,[학생,거리]):set(_v2,_e2,[학생,거리])); _e2 = -1\nlet _v3 = map(groupBy(map(_v2,[it[0],it[1]]),1),[it[0][0],(len(map(it,it[1]))?max(map(it,it[1])):0)])\ntable 결과 = [\"학생\",\"거리\"],map(_v3,[it[0],it[1]])\nlist 수정 = _v2 => _e2 = i; 학생 = it[0]; 거리 = it[1]\nlist 삭제 = _v2 => _v2 = remove(_v2,i); _e2 = ((_e2==i)?-1:((_e2>i)?(_e2-1):_e2))"
+    }
+  }
+}

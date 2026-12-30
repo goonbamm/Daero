@@ -59,5 +59,7 @@ cmp "$out/decisions.jsonl" "$r/decisions.jsonl"
 if [[ "${SCHEDULE:-0}" == 1 ]]; then
   node "$d/schedule.mjs" "$out/schedule.json"
 fi
+node "$d/diagnose.mjs" > "$out/diagnose.json"
+cmp "$out/diagnose.json" "$r/diagnose.json"
 node "$d/report.mjs" "$out/report.html"
 echo "Verified first outputs, labels, regression, decisions and streaming replay."

@@ -1,0 +1,37 @@
+Third-party assets used for local inference
+--------------------------------------------
+Multilingual E5 small by Liang Wang et al. (intfloat)
+https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3
+License declared by the original model card: MIT.
+The original model repository does not supply a separate copyright file.
+Attribution: multilingual-e5-small authors and contributors.
+
+ONNX conversion and quantization by Xenova
+https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78
+Files used: tokenizer.json and onnx/model_quantized.onnx
+The ONNX conversion's repository links the upstream model and does not
+specify a separate license. Daero retains the tokenizer, embedding and first
+three transformer blocks. extract.py removes later blocks. The original
+model and tokenizer hashes are in model.py. The local graph hash is in
+results/selection.json. The model itself is not stored in the Git tree.
+
+MIT License
+
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
