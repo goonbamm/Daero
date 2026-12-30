@@ -1,0 +1,105 @@
+{
+  "n": 24,
+  "trials": 12,
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "uniqueOffers": 20,
+  "sha256": {
+    "requests": "e7a1b8db1741a78c368b8867853472d9e29b3844f69c46f5295bf936b7487bdb",
+    "capture": "cf66688fad18623d170de9c2a90ffd74fca1e20d6db72023eb906512649efb18",
+    "criteria": "a9f80d6bf7145e35c89b9c153de1a7b94820947f94a8e14934a8a6a1f143dd07",
+    "review": "f0a345f6ba6644131a3ba41be4c4dea58c2254b807a04fd5e7a1ad1f97664ba3",
+    "reviews": "bd481acda34901a8e7c0902e1f569d317b5e8c4d5885cc6433001c1340eec6c9"
+  },
+  "methods": {
+    "dynamics": {
+      "n": 24,
+      "offered": 17,
+      "noOffer": 7,
+      "hit": 0,
+      "wrongOffers": 17,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 288,
+        "p50": 1.054256,
+        "p95": 3.75834
+      },
+      "offeredMs": {
+        "n": 204,
+        "p50": 1.389252,
+        "p95": 4.17742
+      }
+    },
+    "char": {
+      "n": 24,
+      "offered": 17,
+      "noOffer": 7,
+      "hit": 0,
+      "wrongOffers": 17,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 288,
+        "p50": 1.086538,
+        "p95": 4.23338
+      },
+      "offeredMs": {
+        "n": 204,
+        "p50": 1.408621,
+        "p95": 4.671049
+      }
+    },
+    "entity": {
+      "n": 24,
+      "offered": 17,
+      "noOffer": 7,
+      "hit": 0,
+      "wrongOffers": 17,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 288,
+        "p50": 1.289584,
+        "p95": 7.155584
+      },
+      "offeredMs": {
+        "n": 204,
+        "p50": 2.115548,
+        "p95": 7.527278
+      }
+    }
+  },
+  "paired": {
+    "dynamics": {
+      "n": 24,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 0,
+      "bothFail": 24,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 14,
+      "changedOffer": 3,
+      "neitherOffered": 7,
+      "entityAdded": [],
+      "entityWithheldCorrect": [],
+      "entityWithheldWrong": []
+    },
+    "char": {
+      "n": 24,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 0,
+      "bothFail": 24,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 14,
+      "changedOffer": 3,
+      "neitherOffered": 7,
+      "entityAdded": [],
+      "entityWithheldCorrect": [],
+      "entityWithheldWrong": []
+    }
+  }
+}
