@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daero · 대조 학습과 독립 검증</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.65 system-ui,
+          sans-serif;
+        color: #17223c;
+        background: #f5f7fb;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid #dee4ed;
+      }
+      main,
+      header > div {
+        width: min(1100px, 93%);
+        margin: auto;
+      }
+      header > div,
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      header > div {
+        height: 64px;
+        color: #55617c;
+        font-weight: 600;
+      }
+      header strong {
+        font-size: 23px;
+        letter-spacing: -1px;
+        color: #122045;
+      }
+      i {
+        color: #3157e5;
+        font-style: normal;
+      }
+      h1 {
+        letter-spacing: -1.7px;
+        line-height: 1.25;
+        font-size: clamp(26px, 4vw, 44px);
+        margin: 26px 0 10px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 18px 0 8px;
+        letter-spacing: -0.6px;
+      }
+      p {
+        margin: 6px 0 12px;
+        color: #45516a;
+      }
+      section,
+      .stat {
+        background: white;
+        border: 1px solid #dee4ed;
+        border-radius: 16px;
+        padding: 20px;
+        margin-top: 14px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .stat {
+        color: #4a5a72;
+        font-weight: 600;
+      }
+      .stat b {
+        font-size: 30px;
+        color: #193eac;
+        display: block;
+      }
+      button,
+      select {
+        font: inherit;
+        color: #253759;
+        padding: 6px 13px;
+        background: #f6f8fc;
+        border-radius: 8px;
+        border: 1px solid #d6deea;
+        cursor: pointer;
+      }
+      button.on {
+        background: #294fe3;
+        color: white;
+        border-color: #294fe3;
+      }
+      button:hover,
+      select:hover {
+        border-color: #3157e5;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        padding: 10px 14px;
+        border-bottom: 1px solid #e6eaf0;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      thead,
+      small {
+        color: #54617a;
+        font-size: 13px;
+      }
+      tr.active {
+        background: #edf3ff;
+        color: #103bba;
+        font-weight: 650;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      #grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 14px 0;
+      }
+      #grid button {
+        padding: 5px 8px;
+        font-size: 13px;
+      }
+      #grid .good {
+        color: #00624a;
+        background: #edfcf6;
+      }
+      #grid .on {
+        outline: 2px solid #3157e5;
+        color: white;
+        background: #3157e5;
+      }
+      #text {
+        font-size: 19px;
+        margin: 16px 0 8px;
+      }
+      aside {
+        border-left: 3px solid #3157e5;
+        background: #f3f7ff;
+        padding: 10px 15px;
+        margin: 15px 0;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        color: #16284a;
+        background: #f3f6fb;
+        padding: 12px;
+        border-radius: 10px;
+      }
+      details {
+        margin-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      footer {
+        padding: 24px 0 42px;
+        color: #495977;
+      }
+      .bad {
+        color: #ae381b;
+      }
+      .good {
+        color: #007458;
+      }
+      @media (max-width: 650px) {
+        .cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stat:last-child {
+          grid-column: 1/-1;
+        }
+        .stat b {
+          font-size: 23px;
+        }
+        section,
+        .stat {
+          padding: 13px;
+        }
+        header > div {
+          font-size: 12px;
+        }
+        button,
+        select {
+          font-size: 14px;
+          padding: 6px 9px;
+        }
+        td,
+        th {
+          padding: 9px;
+        }
+        #text {
+          font-size: 17px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong><i>◗</i> Daero</strong><span>대조 학습 실험　/　CPU · 한국어</span>
+      </div>
+    </header>
+    <main>
+      <h1>비슷한 말에서 다른 동작을 읽었을까?</h1>
+      <p>
+        두 요청을 모두 맞힌 쌍은 늘었습니다. 자유 요청에서는 점수판을 새로 해결하고 저축 목표 계산을
+        잃었습니다. 같은 자료로 일반 학습을 한 모델도 최종 정답은 같았습니다.
+      </p>
+      <div class="cards">
+        <div class="stat">첫 앱으로 해결<b>7 / 32</b>기존과 동률</div>
+        <div class="stat">대조 쌍 동시 성공<b>5 / 12</b>기존 3개에서 2개 증가</div>
+        <div class="stat">자유 요청 p95<b>5.37 ms</b>기존 4.98 ms · 첫 측정</div>
+      </div>
+      <section>
+        <div class="row">
+          <h2>다섯 방식 비교</h2>
+          <nav><button id="free">자유 요청 32개</button><button id="pairs">대조 12쌍</button></nav>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>방식</th>
+                <th>성공</th>
+                <th>쌍 완결</th>
+                <th>오답 제안</th>
+                <th>미제안</th>
+                <th>중앙값</th>
+                <th>p95</th>
+                <th>제안만 p95</th>
+              </tr>
+            </thead>
+            <tbody id="summary"></tbody>
+          </table>
+        </div>
+        <small
+          >단위는 ms입니다. 한 번 예열하고 문항별 10회씩 순서를 바꿔 세션 생성부터 첫 확정까지
+          측정했습니다. 가중치 로드, 음성 인식과 화면 표시는 제외했습니다.</small
+        >
+        <aside>
+          원문을 따로 읽은 검증기는 35건에서 작동했습니다. 17건에서 설계 항목을 바꿨지만 최종 제안이
+          달라진 것은 3건입니다. 대조 손실을 추가해도 일반 학습에 비해 첫 제안은 바뀌지 않았습니다.
+        </aside>
+        <details>
+          <summary>측정 조건과 한계</summary>
+          <p>
+            기존 Probe와 같은 UI와 실행기를 썼습니다. 생성기 두 개는 같은 8,918쌍으로 학습하고 대조
+            손실만 다르게 적용했습니다. 검증기는 별도 한국어 9,479문장으로 학습했습니다. 강한 이견이
+            있어도 명시적 조건이 우선할 수 있고 지원 범위 밖이면 기존 경로로 넘깁니다.
+          </p>
+          <p>
+            모델과 기준을 먼저 잠근 뒤 구현한 AI가 새 문항을 작성하고 방식 이름을 가린 36개 제안을
+            판정했습니다. 자유 요청 성공 후보는 모두 실행했습니다. 대조 쌍은 매 입력 직후와
+            취소·재입력까지 실제 출력 순서를 비교했습니다. 실제 사용자 독립 평가로 해석할 수
+            없습니다.
+          </p>
+          <p>
+            기존 합성 음성 128개 재생에서 수동 종료 신호 뒤 p95 추정은 기존 91.66ms, 새 방식
+            91.20ms였습니다. 성공은 59개에서 57개로 줄었습니다. 무음 대기와 실제 마이크 환경은 이
+            지연에 포함하지 않습니다.
+          </p>
+        </details>
+      </section>
+      <section>
+        <div class="row">
+          <h2>요청별 첫 앱</h2>
+          <select id="method" aria-label="비교 방식"></select>
+        </div>
+        <small
+          >✓는 성공, ×는 잘못 만든 앱, –는 미제안입니다. 버튼을 눌러 판정과 모델 이견을
+          확인하세요.</small
+        >
+        <div id="grid"></div>
+        <h3 id="text"></h3>
+        <p id="criterion"></p>
+        <strong id="result"></strong>
+        <p id="reason"></p>
+        <aside>
+          <b>대조 학습 + 검증 경로</b>
+          <p id="route"></p>
+          <div id="decision"></div>
+        </aside>
+        <details id="traces">
+          <summary>가상 입력과 정답</summary>
+          <pre id="values"></pre>
+        </details>
+        <details>
+          <summary>선택한 방식의 첫 앱 정의</summary>
+          <pre id="source"></pre>
+        </details>
+        <details>
+          <summary>대조 학습 + 검증의 전체 판정 기록</summary>
+          <pre id="raw"></pre>
+        </details>
+      </section>
+      <footer>
+        Daero · Contrast　/　저장한 첫 제안과 판정을 읽습니다. 이 페이지에서는 앱 코드를 실행하지
+        않습니다.
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      __DATA__
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        data = JSON.parse($('data').textContent),
+        names = {
+          probe: '기존 Probe',
+          plain: '일반 학습',
+          paired: '대조 학습',
+          checked: '일반 학습 + 검증',
+          contrast: '대조 학습 + 검증',
+        }
+      let set = 'free',
+        method = 'contrast',
+        id = 'F25'
+      const fmt = (v) => JSON.stringify(v),
+        num = (n) => n?.toFixed(2) ?? '–'
+      const str = (k, v) => ($(k).textContent = v)
+      for (const k of data.names) $('method').add(new Option(names[k], k))
+      $('method').value = method
+      $('method').onchange = (e) => {
+        method = e.target.value
+        draw()
+      }
+      for (const k of ['free', 'pairs'])
+        $(k).onclick = () => {
+          set = k
+          id = k === 'free' ? 'F25' : 'D03a'
+          draw()
+        }
+      function draw() {
+        const { summary, cases, questions, answers } = data.sets[set]
+        for (const k of ['free', 'pairs']) $(k).className = k === set ? 'on' : ''
+        $('summary').replaceChildren()
+        for (const k of data.names) {
+          const s = summary.methods[k],
+            tr = $('summary').insertRow()
+          for (const item of [
+            names[k],
+            s.hit + ' / ' + s.n,
+            summary.families ? summary.families.methods[k].hit + ' / 12' : '–',
+            s.wrongOffers,
+            s.noOffer,
+            num(s.ms.p50),
+            num(s.ms.p95),
+            num(s.offeredMs?.p95),
+          ])
+            tr.insertCell().textContent = item
+          tr.className = k === method ? 'active' : ''
+        }
+        $('grid').replaceChildren()
+        for (const x of cases) {
+          const b = document.createElement('button'),
+            o = x[method]
+          b.textContent = x.id + ' ' + (o.hit ? '✓' : o.offered ? '×' : '–')
+          b.className = x.id === id ? 'on' : o.hit ? 'good' : ''
+          b.onclick = () => {
+            id = x.id
+            draw()
+          }
+          $('grid').append(b)
+        }
+        const q = questions[id],
+          g = cases.find((x) => x.id === id)[method],
+          dec = data.decisions[id]
+        str('text', id + '　' + q.text)
+        str('criterion', q.success || '필수 입력　' + q.fields.map((f) => f[1]).join(' · '))
+        str(
+          'result',
+          names[method] +
+            '　' +
+            (g.hit ? '성공' : g.offered ? '요구 미충족' : '미제안') +
+            '　·　중앙값 ' +
+            num(g.ms.p50) +
+            ' ms'
+        )
+        $('result').className = g.hit ? 'good' : 'bad'
+        const reason = {
+          match: '입력 이력과 순서, 취소와 재입력을 모두 통과했습니다.',
+          input: '필수 입력이 빠졌습니다.',
+          display: '결과의 표시 형식이 다릅니다.',
+          order: '결과 순서가 다릅니다.',
+          'extra input': '불필요한 입력이 있습니다.',
+          'no-program': '기록을 실행할 프로그램이 없습니다.',
+          'value-or-state': '중간값 또는 갱신 동작이 다릅니다.',
+          'value-or-control': '첫 입력 또는 첫 결과가 다릅니다.',
+        }
+        str(
+          'reason',
+          g.offered
+            ? (reason[g.reason] || g.reason) +
+                (g.example
+                  ? '　기대 ' + fmt(g.example.expected) + ' / 관측 ' + fmt(g.example.observed)
+                  : '')
+            : '첫 앱 제안이 없었습니다.'
+        )
+        str(
+          'route',
+          dec.path.startsWith('probe/')
+            ? '기존 경로에 위임 · ' + dec.path
+            : dec.path === 'blocked'
+              ? '지원 범위 밖'
+              : dec.path +
+                ' · ' +
+                (dec.tests.at(-1)?.ok
+                  ? '가상 실행 ' + dec.tests.at(-1).steps + '단계 통과'
+                  : '조작형 위젯')
+        )
+        str(
+          'decision',
+          dec.review
+            ? '생성기 ' +
+                dec.proposal.plan.mode +
+                ' / 검증기 ' +
+                dec.review.plan.mode +
+                ' · 중간 설계 변경 ' +
+                (dec.edits.join(', ') || '없음')
+            : '독립 검증을 적용하지 않았습니다.'
+        )
+        $('traces').hidden = !q.rows
+        str('values', q.rows?.map((r, i) => fmt(r) + ' → ' + fmt(q.expected[i])).join('\n') || '')
+        str('source', answers[id][method].map((x) => x.source || fmt(x)).join('\n') || '미제안')
+        str('raw', JSON.stringify(dec, null, 2))
+      }
+      draw()
+    </script>
+  </body>
+</html>
