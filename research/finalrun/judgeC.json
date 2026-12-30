@@ -1,0 +1,274 @@
+[
+  {
+    "id": 11,
+    "steps": [
+      {
+        "fields": {
+          "inputUSD": 100,
+          "inputKRW": 130000
+        },
+        "button": "recordBtn",
+        "expected": "avg 1300",
+        "actual": "Daero\n오프라인\n가족 여행 환전 장부\n환전 금액 (원)\n받은 달러 금액\n기록\n지출 달러 금액\n지출 처리\n기록 내역\n환전일\t원화\t달러\t매입 환율\n2026. 12. 30.\t130,000\t100.00\t1300.0000\n현재 상태\n\n보유 달러: 100.00\n\n남은 원화: 130000\n\n현재 평균 환율: 0.0000",
+        "dialogs": []
+      },
+      {
+        "fields": {
+          "inputUSD": 200,
+          "inputKRW": 280000
+        },
+        "button": "recordBtn",
+        "expected": "avg 1366.67",
+        "actual": "Daero\n오프라인\n가족 여행 환전 장부\n환전 금액 (원)\n받은 달러 금액\n기록\n지출 달러 금액\n지출 처리\n기록 내역\n환전일\t원화\t달러\t매입 환율\n2026. 12. 30.\t130,000\t100.00\t1300.0000\n2026. 12. 30.\t280,000\t200.00\t1400.0000\n현재 상태\n\n보유 달러: 300.00\n\n남은 원화: 410000\n\n현재 평균 환율: 0.0000",
+        "dialogs": []
+      },
+      {
+        "fields": {
+          "spendUSD": 150
+        },
+        "button": "spendBtn",
+        "expected": "150 USD / 205000 KRW",
+        "actual": "Daero\n오프라인\n가족 여행 환전 장부\n환전 금액 (원)\n받은 달러 금액\n기록\n지출 달러 금액\n지출 처리\n기록 내역\n환전일\t원화\t달러\t매입 환율\n2026. 12. 30.\t130,000\t100.00\t1300.0000\n2026. 12. 30.\t280,000\t200.00\t1400.0000\n현재 상태\n\n보유 달러: 150.00\n\n남은 원화: 410000\n\n현재 평균 환율: 1350.0000",
+        "dialogs": []
+      },
+      {
+        "fields": {
+          "inputUSD": 50,
+          "inputKRW": 75000
+        },
+        "button": "recordBtn",
+        "expected": "200 USD / avg 1400",
+        "actual": "Daero\n오프라인\n가족 여행 환전 장부\n환전 금액 (원)\n받은 달러 금액\n기록\n지출 달러 금액\n지출 처리\n기록 내역\n환전일\t원화\t달러\t매입 환율\n2026. 12. 30.\t130,000\t100.00\t1300.0000\n2026. 12. 30.\t280,000\t200.00\t1400.0000\n2026. 12. 30.\t75,000\t50.00\t1500.0000\n현재 상태\n\n보유 달러: 200.00\n\n남은 원화: 485000\n\n현재 평균 환율: 1350.0000",
+        "dialogs": []
+      },
+      {
+        "fields": {
+          "spendUSD": 201
+        },
+        "button": "spendBtn",
+        "expected": "reject",
+        "actual": "Daero\n오프라인\n가족 여행 환전 장부\n환전 금액 (원)\n받은 달러 금액\n기록\n지출 달러 금액\n지출 처리\n기록 내역\n환전일\t원화\t달러\t매입 환율\n2026. 12. 30.\t130,000\t100.00\t1300.0000\n2026. 12. 30.\t280,000\t200.00\t1400.0000\n2026. 12. 30.\t75,000\t50.00\t1500.0000\n현재 상태\n\n보유 달러: 200.00\n\n남은 원화: 485000\n\n현재 평균 환율: 1350.0000",
+        "dialogs": [
+          "지출 금액이 보유 달러를 초과합니다."
+        ]
+      },
+      {
+        "fields": {
+          "spendUSD": 200
+        },
+        "button": "spendBtn",
+        "expected": "0 USD / 0 KRW",
+        "actual": "Daero\n오프라인\n가족 여행 환전 장부\n환전 금액 (원)\n받은 달러 금액\n기록\n지출 달러 금액\n지출 처리\n기록 내역\n환전일\t원화\t달러\t매입 환율\n2026. 12. 30.\t130,000\t100.00\t1300.0000\n2026. 12. 30.\t280,000\t200.00\t1400.0000\n2026. 12. 30.\t75,000\t50.00\t1500.0000\n현재 상태\n\n보유 달러: 0.00\n\n남은 원화: 215000\n\n현재 평균 환율: 1400.0000",
+        "dialogs": []
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": 12,
+    "steps": [
+      {
+        "fields": {
+          "hint": "가능",
+          "answer": "할 수 있다"
+        },
+        "button": "addProblem",
+        "expected": "answers hidden",
+        "actual": "Daero\n오프라인\n아이들 받아쓰기 연습장\n문제 힌트\n정답 (가려짐)\n문제 추가\n현재 문제 목록\n번호\t힌트\t정답\t결과\n1\t가능\t✗\t오답\n결과\n\n문제가 추가되었습니다.\n\n모든 문제 점검 틀린 문제 다시 보기\n\n오답 수: 0",
+        "dialogs": []
+      },
+      {
+        "fields": {
+          "hint": "과일",
+          "answer": "사과"
+        },
+        "button": "addProblem",
+        "expected": "answers hidden",
+        "actual": "Daero\n오프라인\n아이들 받아쓰기 연습장\n문제 힌트\n정답 (가려짐)\n문제 추가\n현재 문제 목록\n번호\t힌트\t정답\t결과\n1\t가능\t✗\t오답\n2\t과일\t✗\t오답\n결과\n\n문제가 추가되었습니다.\n\n모든 문제 점검 틀린 문제 다시 보기\n\n오답 수: 0",
+        "dialogs": []
+      },
+      {
+        "fields": {},
+        "button": "checkAll",
+        "expected": "1 wrong",
+        "actual": "Daero\n오프라인\n아이들 받아쓰기 연습장\n문제 힌트\n정답 (가려짐)\n문제 추가\n현재 문제 목록\n번호\t힌트\t정답\t결과\n1\t가능\t✗\t오답\n2\t과일\t✓\t정답\n결과\n\n점검 완료. 1 문제를 다시 풀어보세요.\n\n모든 문제 점검 틀린 문제 다시 보기\n\n오답 수: 1",
+        "dialogs": [
+          {
+            "message": "문제 1: \"가능\"\n정답을 입력하세요 (앞뒤 공백 무시):",
+            "reply": "할수있다"
+          },
+          {
+            "message": "문제 2: \"과일\"\n정답을 입력하세요 (앞뒤 공백 무시):",
+            "reply": " 사과 "
+          }
+        ]
+      },
+      {
+        "fields": {},
+        "button": "showWrong",
+        "expected": "retry first only then 0 wrong",
+        "actual": "Daero\n오프라인\n아이들 받아쓰기 연습장\n문제 힌트\n정답 (가려짐)\n문제 추가\n현재 문제 목록\n번호\t힌트\t정답\t결과\n1\t가능\t✗\t오답\n2\t과일\t✓\t정답\n결과\n\n틀린 문제 목록\n힌트: 가능\n정답: 할 수 있다\n\n모든 문제 점검 틀린 문제 다시 보기\n\n오답 수: 1",
+        "dialogs": []
+      },
+      {
+        "fields": {},
+        "button": "checkAll",
+        "expected": "retry first only",
+        "actual": "Daero\n오프라인\n아이들 받아쓰기 연습장\n문제 힌트\n정답 (가려짐)\n문제 추가\n현재 문제 목록\n번호\t힌트\t정답\t결과\n1\t가능\t✓\t정답\n2\t과일\t✓\t정답\n결과\n\n점검 완료. 0 문제를 다시 풀어보세요.\n\n모든 문제 점검 틀린 문제 다시 보기\n\n오답 수: 0",
+        "dialogs": [
+          {
+            "message": "문제 1: \"가능\"\n정답을 입력하세요 (앞뒤 공백 무시):",
+            "reply": "할 수 있다"
+          },
+          {
+            "message": "문제 2: \"과일\"\n정답을 입력하세요 (앞뒤 공백 무시):",
+            "reply": " 사과 "
+          }
+        ]
+      },
+      {
+        "fields": {},
+        "button": "checkAll",
+        "expected": "1 wrong (internal double space)",
+        "actual": "Daero\n오프라인\n아이들 받아쓰기 연습장\n문제 힌트\n정답 (가려짐)\n문제 추가\n현재 문제 목록\n번호\t힌트\t정답\t결과\n1\t가능\t✓\t정답\n2\t과일\t✓\t정답\n결과\n\n점검 완료. 0 문제를 다시 풀어보세요.\n\n모든 문제 점검 틀린 문제 다시 보기\n\n오답 수: 0",
+        "dialogs": [
+          {
+            "message": "문제 1: \"가능\"\n정답을 입력하세요 (앞뒤 공백 무시):",
+            "reply": "할  수 있다"
+          },
+          {
+            "message": "문제 2: \"과일\"\n정답을 입력하세요 (앞뒤 공백 무시):",
+            "reply": " 사과 "
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": 13,
+    "steps": [
+      {
+        "volumeInputCheck": "Daero\n오프라인\n수족관 물갈이 계획\n초기 농도 (mg/L)\n목표 농도 (mg/L)\n물 제거 비율 (%)\n새 물 농도 (mg/L)\n계산 시작"
+      },
+      {
+        "fields": {
+          "initialConcentration": 80,
+          "newWaterConcentration": 0,
+          "removeRatio": 50,
+          "targetConcentration": 20
+        },
+        "button": "calculateBtn",
+        "expected": "40,20 ppm / 2 / 100 L",
+        "actual": "첫으로 목표 이하로 도달한 회차: 2\n\n총 새 물 사용량: 60.00 mg/L",
+        "dialogs": []
+      },
+      {
+        "fields": {
+          "initialConcentration": 20,
+          "newWaterConcentration": 0,
+          "removeRatio": 50,
+          "targetConcentration": 20
+        },
+        "button": "calculateBtn",
+        "expected": "0",
+        "actual": "목표 농도가 초기 농도 이상이므로 도달 불가.",
+        "dialogs": []
+      },
+      {
+        "fields": {
+          "initialConcentration": 80,
+          "newWaterConcentration": 20,
+          "removeRatio": 50,
+          "targetConcentration": 20
+        },
+        "button": "calculateBtn",
+        "expected": "unreachable",
+        "actual": "첫으로 목표 이하로 도달한 회차: 16\n\n총 새 물 사용량: 220.00 mg/L",
+        "dialogs": []
+      },
+      {
+        "fields": {
+          "initialConcentration": 80,
+          "newWaterConcentration": 20,
+          "removeRatio": 100,
+          "targetConcentration": 20
+        },
+        "button": "calculateBtn",
+        "expected": "1",
+        "actual": "물 제거 비율은 0%~100% 사이여야 합니다.",
+        "dialogs": []
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": 14,
+    "steps": [
+      {
+        "fields": {
+          "originalList": "a.raw.JPG\nb.png\ntrip001.jpg",
+          "prefix": "trip",
+          "startNum": 1,
+          "exclude": "trip001.jpg"
+        },
+        "button": "processBtn",
+        "expected": "trip001.JPG, trip002.png, trip001.jpg + warning",
+        "actual": "trip001_a.raw.JPG\ntrip002_b.png\ntrip001.jpg",
+        "dialogs": []
+      },
+      {
+        "fields": {
+          "originalList": "a.raw.JPG\nb.png\ntrip001.jpg",
+          "prefix": "trip",
+          "startNum": 999,
+          "exclude": "a.raw.JPG"
+        },
+        "button": "processBtn",
+        "expected": "a.raw.JPG, trip999.png, trip1000.jpg",
+        "actual": "a.raw.JPG\ntrip1000_b.png\ntrip1001_trip001.jpg",
+        "dialogs": []
+      }
+    ],
+    "errors": []
+  },
+  {
+    "id": 15,
+    "steps": [
+      {
+        "fields": {
+          "startDate": "2025-01-01",
+          "usageDays": 10,
+          "pausePeriods": "2025-01-03~2025-01-05, 2025-01-05~2025-01-06"
+        },
+        "button": "calculateBtn",
+        "expected": "2025-01-14",
+        "actual": "시작일: 2025-01-01 → 마지막 이용일: 2025-01-07 (정지 기간 반영 후)",
+        "dialogs": []
+      },
+      {
+        "fields": {
+          "startDate": "2025-01-01",
+          "usageDays": 10,
+          "pausePeriods": "2025-01-03~2025-01-05, 2025-01-05~2025-01-06, 2025-01-13~2025-01-14"
+        },
+        "button": "calculateBtn",
+        "expected": "2025-01-16",
+        "actual": "시작일: 2025-01-01 → 마지막 이용일: 2025-01-06 (정지 기간 반영 후)",
+        "dialogs": []
+      },
+      {
+        "fields": {
+          "startDate": "2025-01-01",
+          "usageDays": 10,
+          "pausePeriods": "2025-01-03~2025-01-05, 2025-01-05~2025-01-06, 2025-01-13~2025-01-14, 2025-01-17~2025-01-19"
+        },
+        "button": "calculateBtn",
+        "expected": "2025-01-16",
+        "actual": "시작일: 2025-01-01 → 마지막 이용일: 2025-01-04 (정지 기간 반영 후)",
+        "dialogs": []
+      }
+    ],
+    "errors": []
+  }
+]

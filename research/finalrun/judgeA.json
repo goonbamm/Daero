@@ -1,0 +1,1065 @@
+[
+  {
+    "id": 1,
+    "steps": [
+      {
+        "action": "initial",
+        "body": "Daero\n오프라인\n동네 합주실 대관 관리\n예약 등록\n예약 등록\n예약 취소\n취소\n현재 예약 목록\n방 번호\t시작 시간\t종료 시간\t총 시간(30분 단위)\n매출 정보\n\n당일 매출: 0 원",
+        "inputs": [
+          [
+            "room",
+            ""
+          ],
+          [
+            "start",
+            ""
+          ],
+          [
+            "end",
+            ""
+          ],
+          [
+            "cancelId",
+            ""
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "bookBtn",
+          {
+            "room": 1,
+            "start": "2026-06-01T10:00",
+            "end": "2026-06-01T10:31"
+          }
+        ],
+        "body": "Daero\n오프라인\n동네 합주실 대관 관리\n예약 등록\n예약 등록\n예약 취소\n취소\n현재 예약 목록\n방 번호\t시작 시간\t종료 시간\t총 시간(30분 단위)\n1\t오전 10:00\t오전 10:31\t2시간\n매출 정보\n\n당일 매출: 60,000 원",
+        "inputs": [
+          [
+            "room",
+            "1"
+          ],
+          [
+            "start",
+            "2026-06-01T10:00"
+          ],
+          [
+            "end",
+            "2026-06-01T10:31"
+          ],
+          [
+            "cancelId",
+            ""
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "bookBtn",
+          {
+            "room": 1,
+            "start": "2026-06-01T10:30",
+            "end": "2026-06-01T11:00"
+          }
+        ],
+        "body": "Daero\n오프라인\n동네 합주실 대관 관리\n예약 등록\n예약 등록\n예약 취소\n취소\n현재 예약 목록\n방 번호\t시작 시간\t종료 시간\t총 시간(30분 단위)\n1\t오전 10:00\t오전 10:31\t2시간\n1\t오전 10:30\t오전 11:00\t1시간\n매출 정보\n\n당일 매출: 90,000 원",
+        "inputs": [
+          [
+            "room",
+            "1"
+          ],
+          [
+            "start",
+            "2026-06-01T10:30"
+          ],
+          [
+            "end",
+            "2026-06-01T11:00"
+          ],
+          [
+            "cancelId",
+            ""
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "bookBtn",
+          {
+            "room": 2,
+            "start": "2026-06-01T10:30",
+            "end": "2026-06-01T11:00"
+          }
+        ],
+        "body": "Daero\n오프라인\n동네 합주실 대관 관리\n예약 등록\n예약 등록\n예약 취소\n취소\n현재 예약 목록\n방 번호\t시작 시간\t종료 시간\t총 시간(30분 단위)\n1\t오전 10:00\t오전 10:31\t2시간\n1\t오전 10:30\t오전 11:00\t1시간\n2\t오전 10:30\t오전 11:00\t1시간\n매출 정보\n\n당일 매출: 120,000 원",
+        "inputs": [
+          [
+            "room",
+            "2"
+          ],
+          [
+            "start",
+            "2026-06-01T10:30"
+          ],
+          [
+            "end",
+            "2026-06-01T11:00"
+          ],
+          [
+            "cancelId",
+            ""
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "bookBtn",
+          {
+            "room": 1,
+            "start": "2026-06-01T10:31",
+            "end": "2026-06-01T11:01"
+          }
+        ],
+        "body": "Daero\n오프라인\n동네 합주실 대관 관리\n예약 등록\n예약 등록\n예약 취소\n취소\n현재 예약 목록\n방 번호\t시작 시간\t종료 시간\t총 시간(30분 단위)\n1\t오전 10:00\t오전 10:31\t2시간\n1\t오전 10:30\t오전 11:00\t1시간\n2\t오전 10:30\t오전 11:00\t1시간\n1\t오전 10:31\t오전 11:01\t1시간\n매출 정보\n\n당일 매출: 150,000 원",
+        "inputs": [
+          [
+            "room",
+            "1"
+          ],
+          [
+            "start",
+            "2026-06-01T10:31"
+          ],
+          [
+            "end",
+            "2026-06-01T11:01"
+          ],
+          [
+            "cancelId",
+            ""
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "cancelBtn",
+          {}
+        ],
+        "body": "Daero\n오프라인\n동네 합주실 대관 관리\n예약 등록\n예약 등록\n예약 취소\n취소\n현재 예약 목록\n방 번호\t시작 시간\t종료 시간\t총 시간(30분 단위)\n1\t오전 10:00\t오전 10:31\t2시간\n1\t오전 10:30\t오전 11:00\t1시간\n2\t오전 10:30\t오전 11:00\t1시간\n1\t오전 10:31\t오전 11:01\t1시간\n매출 정보\n\n당일 매출: 150,000 원",
+        "inputs": [
+          [
+            "room",
+            "1"
+          ],
+          [
+            "start",
+            "2026-06-01T10:31"
+          ],
+          [
+            "end",
+            "2026-06-01T11:01"
+          ],
+          [
+            "cancelId",
+            ""
+          ]
+        ],
+        "dialogCount": 1
+      },
+      {
+        "action": [
+          "bookBtn",
+          {
+            "room": 1,
+            "start": "2026-06-01T10:00",
+            "end": "2026-06-01T10:30"
+          }
+        ],
+        "body": "Daero\n오프라인\n동네 합주실 대관 관리\n예약 등록\n예약 등록\n예약 취소\n취소\n현재 예약 목록\n방 번호\t시작 시간\t종료 시간\t총 시간(30분 단위)\n1\t오전 10:00\t오전 10:31\t2시간\n1\t오전 10:30\t오전 11:00\t1시간\n2\t오전 10:30\t오전 11:00\t1시간\n1\t오전 10:31\t오전 11:01\t1시간\n1\t오전 10:00\t오전 10:30\t1시간\n매출 정보\n\n당일 매출: 180,000 원",
+        "inputs": [
+          [
+            "room",
+            "1"
+          ],
+          [
+            "start",
+            "2026-06-01T10:00"
+          ],
+          [
+            "end",
+            "2026-06-01T10:30"
+          ],
+          [
+            "cancelId",
+            ""
+          ]
+        ],
+        "dialogCount": 1
+      }
+    ],
+    "errors": [],
+    "dialogs": [
+      "취소할 예약을 선택해 주세요."
+    ]
+  },
+  {
+    "id": 2,
+    "steps": [
+      {
+        "action": "initial",
+        "body": "Daero\n오프라인\n카페 원두 섞기 계산기\n목표 중량 (g):\n첫 원두 비율 (%):\n두 원두 비율 (%):\n첫 원두 가격 (kg당 원):\n두 원두 가격 (kg당 원):\n첫 원두 보유량 (kg):\n두 원두 보유량 (kg):\n계산\n확정 배합\n취소",
+        "inputs": [
+          [
+            "targetWeight",
+            "100"
+          ],
+          [
+            "ratio1",
+            "50"
+          ],
+          [
+            "ratio2",
+            "50"
+          ],
+          [
+            "price1",
+            "10000"
+          ],
+          [
+            "price2",
+            "15000"
+          ],
+          [
+            "stock1",
+            "2"
+          ],
+          [
+            "stock2",
+            "3"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "calculate",
+          {
+            "targetWeight": 500,
+            "ratio1": 40,
+            "ratio2": 60,
+            "price1": 20000,
+            "price2": 30000,
+            "stock1": 0.2,
+            "stock2": 0.299
+          }
+        ],
+        "body": "Daero\n오프라인\n카페 원두 섞기 계산기\n목표 중량 (g):\n첫 원두 비율 (%):\n두 원두 비율 (%):\n첫 원두 가격 (kg당 원):\n두 원두 가격 (kg당 원):\n첫 원두 보유량 (kg):\n두 원두 보유량 (kg):\n계산\n확정 배합\n취소\n필요한 중량: 200.00g (첫 원두), 300.00g (두 원두) 재료비: 13000원 ❌ 재고 부족. 배합 불가.\n재고 부족: 첫 원두는 , 두 원두는 (0.30kg 필요)입니다.",
+        "inputs": [
+          [
+            "targetWeight",
+            "500"
+          ],
+          [
+            "ratio1",
+            "40"
+          ],
+          [
+            "ratio2",
+            "60"
+          ],
+          [
+            "price1",
+            "20000"
+          ],
+          [
+            "price2",
+            "30000"
+          ],
+          [
+            "stock1",
+            "0.2"
+          ],
+          [
+            "stock2",
+            "0.299"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "confirm",
+          {}
+        ],
+        "body": "Daero\n오프라인\n카페 원두 섞기 계산기\n목표 중량 (g):\n첫 원두 비율 (%):\n두 원두 비율 (%):\n첫 원두 가격 (kg당 원):\n두 원두 가격 (kg당 원):\n첫 원두 보유량 (kg):\n두 원두 보유량 (kg):\n계산\n확정 배합\n취소\n먼저 계산을 해주세요.\n재고 부족: 첫 원두는 , 두 원두는 (0.30kg 필요)입니다.",
+        "inputs": [
+          [
+            "targetWeight",
+            "500"
+          ],
+          [
+            "ratio1",
+            "40"
+          ],
+          [
+            "ratio2",
+            "60"
+          ],
+          [
+            "price1",
+            "20000"
+          ],
+          [
+            "price2",
+            "30000"
+          ],
+          [
+            "stock1",
+            "0.2"
+          ],
+          [
+            "stock2",
+            "0.299"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "calculate",
+          {
+            "stock2": 0.3
+          }
+        ],
+        "body": "Daero\n오프라인\n카페 원두 섞기 계산기\n목표 중량 (g):\n첫 원두 비율 (%):\n두 원두 비율 (%):\n첫 원두 가격 (kg당 원):\n두 원두 가격 (kg당 원):\n첫 원두 보유량 (kg):\n두 원두 보유량 (kg):\n계산\n확정 배합\n취소\n필요한 중량: 200.00g (첫 원두), 300.00g (두 원두) 재료비: 13000원 ✅ 재고 충분. 배합 가능.",
+        "inputs": [
+          [
+            "targetWeight",
+            "500"
+          ],
+          [
+            "ratio1",
+            "40"
+          ],
+          [
+            "ratio2",
+            "60"
+          ],
+          [
+            "price1",
+            "20000"
+          ],
+          [
+            "price2",
+            "30000"
+          ],
+          [
+            "stock1",
+            "0.2"
+          ],
+          [
+            "stock2",
+            "0.3"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "confirm",
+          {}
+        ],
+        "body": "Daero\n오프라인\n카페 원두 섞기 계산기\n목표 중량 (g):\n첫 원두 비율 (%):\n두 원두 비율 (%):\n첫 원두 가격 (kg당 원):\n두 원두 가격 (kg당 원):\n첫 원두 보유량 (kg):\n두 원두 보유량 (kg):\n계산\n확정 배합\n취소\n배합 완료! 500g, 첫 원두 0.20kg, 두 원두 0.30kg\n재고 업데이트: 첫 원두 0.00kg, 두 원두 0.00kg",
+        "inputs": [
+          [
+            "targetWeight",
+            "500"
+          ],
+          [
+            "ratio1",
+            "40"
+          ],
+          [
+            "ratio2",
+            "60"
+          ],
+          [
+            "price1",
+            "20000"
+          ],
+          [
+            "price2",
+            "30000"
+          ],
+          [
+            "stock1",
+            "0.2"
+          ],
+          [
+            "stock2",
+            "0.3"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "calculate",
+          {}
+        ],
+        "body": "Daero\n오프라인\n카페 원두 섞기 계산기\n목표 중량 (g):\n첫 원두 비율 (%):\n두 원두 비율 (%):\n첫 원두 가격 (kg당 원):\n두 원두 가격 (kg당 원):\n첫 원두 보유량 (kg):\n두 원두 보유량 (kg):\n계산\n확정 배합\n취소\n필요한 중량: 200.00g (첫 원두), 300.00g (두 원두) 재료비: 13000원 ✅ 재고 충분. 배합 가능.",
+        "inputs": [
+          [
+            "targetWeight",
+            "500"
+          ],
+          [
+            "ratio1",
+            "40"
+          ],
+          [
+            "ratio2",
+            "60"
+          ],
+          [
+            "price1",
+            "20000"
+          ],
+          [
+            "price2",
+            "30000"
+          ],
+          [
+            "stock1",
+            "0.2"
+          ],
+          [
+            "stock2",
+            "0.3"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "cancel",
+          {}
+        ],
+        "body": "Daero\n오프라인\n카페 원두 섞기 계산기\n목표 중량 (g):\n첫 원두 비율 (%):\n두 원두 비율 (%):\n첫 원두 가격 (kg당 원):\n두 원두 가격 (kg당 원):\n첫 원두 보유량 (kg):\n두 원두 보유량 (kg):\n계산\n확정 배합\n취소\n확정 취소됨.",
+        "inputs": [
+          [
+            "targetWeight",
+            "500"
+          ],
+          [
+            "ratio1",
+            "40"
+          ],
+          [
+            "ratio2",
+            "60"
+          ],
+          [
+            "price1",
+            "20000"
+          ],
+          [
+            "price2",
+            "30000"
+          ],
+          [
+            "stock1",
+            "0.2"
+          ],
+          [
+            "stock2",
+            "0.3"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "calculate",
+          {}
+        ],
+        "body": "Daero\n오프라인\n카페 원두 섞기 계산기\n목표 중량 (g):\n첫 원두 비율 (%):\n두 원두 비율 (%):\n첫 원두 가격 (kg당 원):\n두 원두 가격 (kg당 원):\n첫 원두 보유량 (kg):\n두 원두 보유량 (kg):\n계산\n확정 배합\n취소\n필요한 중량: 200.00g (첫 원두), 300.00g (두 원두) 재료비: 13000원 ✅ 재고 충분. 배합 가능.",
+        "inputs": [
+          [
+            "targetWeight",
+            "500"
+          ],
+          [
+            "ratio1",
+            "40"
+          ],
+          [
+            "ratio2",
+            "60"
+          ],
+          [
+            "price1",
+            "20000"
+          ],
+          [
+            "price2",
+            "30000"
+          ],
+          [
+            "stock1",
+            "0.2"
+          ],
+          [
+            "stock2",
+            "0.3"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "confirm",
+          {}
+        ],
+        "body": "Daero\n오프라인\n카페 원두 섞기 계산기\n목표 중량 (g):\n첫 원두 비율 (%):\n두 원두 비율 (%):\n첫 원두 가격 (kg당 원):\n두 원두 가격 (kg당 원):\n첫 원두 보유량 (kg):\n두 원두 보유량 (kg):\n계산\n확정 배합\n취소\n배합 완료! 500g, 첫 원두 0.20kg, 두 원두 0.30kg\n재고 업데이트: 첫 원두 0.00kg, 두 원두 0.00kg",
+        "inputs": [
+          [
+            "targetWeight",
+            "500"
+          ],
+          [
+            "ratio1",
+            "40"
+          ],
+          [
+            "ratio2",
+            "60"
+          ],
+          [
+            "price1",
+            "20000"
+          ],
+          [
+            "price2",
+            "30000"
+          ],
+          [
+            "stock1",
+            "0.2"
+          ],
+          [
+            "stock2",
+            "0.3"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "cancel",
+          {}
+        ],
+        "body": "Daero\n오프라인\n카페 원두 섞기 계산기\n목표 중량 (g):\n첫 원두 비율 (%):\n두 원두 비율 (%):\n첫 원두 가격 (kg당 원):\n두 원두 가격 (kg당 원):\n첫 원두 보유량 (kg):\n두 원두 보유량 (kg):\n계산\n확정 배합\n취소\n확정 취소됨.",
+        "inputs": [
+          [
+            "targetWeight",
+            "500"
+          ],
+          [
+            "ratio1",
+            "40"
+          ],
+          [
+            "ratio2",
+            "60"
+          ],
+          [
+            "price1",
+            "20000"
+          ],
+          [
+            "price2",
+            "30000"
+          ],
+          [
+            "stock1",
+            "0.2"
+          ],
+          [
+            "stock2",
+            "0.3"
+          ]
+        ],
+        "dialogCount": 0
+      }
+    ],
+    "errors": [],
+    "dialogs": []
+  },
+  {
+    "id": 3,
+    "steps": [
+      {
+        "action": "initial",
+        "body": "Daero\n오프라인\n반려견 산책 기록 관리\n날짜 (YYYY-MM-DD):\n강아지 이름:\n산책 횟수:\n기록 추가\n목표 달성 여부 계산\n초기화\n기록 목록\n날짜\t강아지 이름\t산책 횟수\t목표 달성 여부\n연속 달성 일수\n\n선택한 날짜까지 연속 달성 일수: 0일",
+        "inputs": [
+          [
+            "dateInput",
+            ""
+          ],
+          [
+            "dogNameInput",
+            ""
+          ],
+          [
+            "walkCountInput",
+            "1"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "addWalkBtn",
+          {
+            "dateInput": "2026-06-01",
+            "dogNameInput": "콩이",
+            "walkCountInput": 30
+          }
+        ],
+        "body": "Daero\n오프라인\n반려견 산책 기록 관리\n날짜 (YYYY-MM-DD):\n강아지 이름:\n산책 횟수:\n기록 추가\n목표 달성 여부 계산\n초기화\n기록 목록\n날짜\t강아지 이름\t산책 횟수\t목표 달성 여부\n2026-06-01\t콩이\t30\t달성\n연속 달성 일수\n\n선택한 날짜까지 연속 달성 일수: 0일",
+        "inputs": [
+          [
+            "dateInput",
+            "2026-06-01"
+          ],
+          [
+            "dogNameInput",
+            "콩이"
+          ],
+          [
+            "walkCountInput",
+            "30"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "addWalkBtn",
+          {
+            "dateInput": "2026-06-02",
+            "dogNameInput": "콩이",
+            "walkCountInput": 10
+          }
+        ],
+        "body": "Daero\n오프라인\n반려견 산책 기록 관리\n날짜 (YYYY-MM-DD):\n강아지 이름:\n산책 횟수:\n기록 추가\n목표 달성 여부 계산\n초기화\n기록 목록\n날짜\t강아지 이름\t산책 횟수\t목표 달성 여부\n2026-06-01\t콩이\t30\t달성\n2026-06-02\t콩이\t10\t달성\n연속 달성 일수\n\n선택한 날짜까지 연속 달성 일수: 0일",
+        "inputs": [
+          [
+            "dateInput",
+            "2026-06-02"
+          ],
+          [
+            "dogNameInput",
+            "콩이"
+          ],
+          [
+            "walkCountInput",
+            "10"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "addWalkBtn",
+          {
+            "dateInput": "2026-06-02",
+            "dogNameInput": "콩이",
+            "walkCountInput": 20
+          }
+        ],
+        "body": "Daero\n오프라인\n반려견 산책 기록 관리\n날짜 (YYYY-MM-DD):\n강아지 이름:\n산책 횟수:\n기록 추가\n목표 달성 여부 계산\n초기화\n기록 목록\n날짜\t강아지 이름\t산책 횟수\t목표 달성 여부\n2026-06-01\t콩이\t30\t달성\n2026-06-02\t콩이\t30\t달성\n연속 달성 일수\n\n선택한 날짜까지 연속 달성 일수: 0일",
+        "inputs": [
+          [
+            "dateInput",
+            "2026-06-02"
+          ],
+          [
+            "dogNameInput",
+            "콩이"
+          ],
+          [
+            "walkCountInput",
+            "20"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "addWalkBtn",
+          {
+            "dateInput": "2026-06-02",
+            "dogNameInput": "별이",
+            "walkCountInput": 5
+          }
+        ],
+        "body": "Daero\n오프라인\n반려견 산책 기록 관리\n날짜 (YYYY-MM-DD):\n강아지 이름:\n산책 횟수:\n기록 추가\n목표 달성 여부 계산\n초기화\n기록 목록\n날짜\t강아지 이름\t산책 횟수\t목표 달성 여부\n2026-06-01\t콩이\t30\t달성\n2026-06-02\t콩이\t30\t달성\n2026-06-02\t별이\t5\t달성\n연속 달성 일수\n\n선택한 날짜까지 연속 달성 일수: 0일",
+        "inputs": [
+          [
+            "dateInput",
+            "2026-06-02"
+          ],
+          [
+            "dogNameInput",
+            "별이"
+          ],
+          [
+            "walkCountInput",
+            "5"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "calculateBtn",
+          {
+            "dateInput": "2026-06-02",
+            "dogNameInput": "콩이"
+          }
+        ],
+        "body": "Daero\n오프라인\n반려견 산책 기록 관리\n날짜 (YYYY-MM-DD):\n강아지 이름:\n산책 횟수:\n기록 추가\n목표 달성 여부 계산\n초기화\n기록 목록\n날짜\t강아지 이름\t산책 횟수\t목표 달성 여부\n2026-06-01\t콩이\t30\t달성\n2026-06-02\t콩이\t30\t달성\n연속 달성 일수\n\n선택한 날짜까지 연속 달성 일수: 2일",
+        "inputs": [
+          [
+            "dateInput",
+            "2026-06-02"
+          ],
+          [
+            "dogNameInput",
+            "콩이"
+          ],
+          [
+            "walkCountInput",
+            "5"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "calculateBtn",
+          {
+            "dateInput": "2026-06-03",
+            "dogNameInput": "콩이"
+          }
+        ],
+        "body": "Daero\n오프라인\n반려견 산책 기록 관리\n날짜 (YYYY-MM-DD):\n강아지 이름:\n산책 횟수:\n기록 추가\n목표 달성 여부 계산\n초기화\n기록 목록\n날짜\t강아지 이름\t산책 횟수\t목표 달성 여부\n2026-06-01\t콩이\t30\t달성\n2026-06-02\t콩이\t30\t달성\n연속 달성 일수\n\n선택한 날짜까지 연속 달성 일수: 2일",
+        "inputs": [
+          [
+            "dateInput",
+            "2026-06-03"
+          ],
+          [
+            "dogNameInput",
+            "콩이"
+          ],
+          [
+            "walkCountInput",
+            "5"
+          ]
+        ],
+        "dialogCount": 0
+      }
+    ],
+    "errors": [],
+    "dialogs": []
+  },
+  {
+    "id": 4,
+    "steps": [
+      {
+        "action": "initial",
+        "body": "Daero\n오프라인\n동아리 공동구매 배송비 분할\n총 상품 금액 (원)\n배송비 비율 (%)\n참여 인원 수\n계산\n각자 부담 금액\n인원\t부담 금액 (원)\t입금액 (원)\t상태\n\n총 배송비: 0 원\n\n부족액: 0 원\n\n초과액: 0 원",
+        "inputs": [
+          [
+            "totalAmount",
+            "0"
+          ],
+          [
+            "deliveryRatio",
+            "5"
+          ],
+          [
+            "memberCount",
+            "3"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "calculateBtn",
+          {
+            "totalAmount": 3000,
+            "deliveryRatio": 3.3333333333333335,
+            "memberCount": 3
+          }
+        ],
+        "body": "Daero\n오프라인\n동아리 공동구매 배송비 분할\n총 상품 금액 (원)\n배송비 비율 (%)\n참여 인원 수\n계산\n각자 부담 금액\n인원\t부담 금액 (원)\t입금액 (원)\t상태\n\n총 배송비: 0 원\n\n부족액: 0 원\n\n초과액: 0 원",
+        "inputs": [
+          [
+            "totalAmount",
+            "3000"
+          ],
+          [
+            "deliveryRatio",
+            "3.3333333333333335"
+          ],
+          [
+            "memberCount",
+            "3"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "calculateBtn",
+          {
+            "totalAmount": 3000,
+            "deliveryRatio": 0.03333333333333333,
+            "memberCount": 2
+          }
+        ],
+        "body": "Daero\n오프라인\n동아리 공동구매 배송비 분할\n총 상품 금액 (원)\n배송비 비율 (%)\n참여 인원 수\n계산\n각자 부담 금액\n인원\t부담 금액 (원)\t입금액 (원)\t상태\n\n총 배송비: 0 원\n\n부족액: 0 원\n\n초과액: 0 원",
+        "inputs": [
+          [
+            "totalAmount",
+            "3000"
+          ],
+          [
+            "deliveryRatio",
+            "0.03333333333333333"
+          ],
+          [
+            "memberCount",
+            "2"
+          ]
+        ],
+        "dialogCount": 0
+      }
+    ],
+    "errors": [
+      "Assignment to constant variable.",
+      "Assignment to constant variable."
+    ],
+    "dialogs": []
+  },
+  {
+    "id": 5,
+    "steps": [
+      {
+        "action": "initial",
+        "body": "Daero\n오프라인\n텃밭 물 공급 계획\n구역 이름\n면적 (m²)\n하루 필요 수심 (mm)\n공통 예상 강수량 (mm)\n물통 용량 (리)\n구역 추가\n계산\n구역별 급수량\n구역\t면적 (m²)\t수심 (mm)\t급수량 (리)\t물통 수\n전체 급수량\n\n0 리\n\n0 통",
+        "inputs": [
+          [
+            "areaName",
+            ""
+          ],
+          [
+            "areaSize",
+            ""
+          ],
+          [
+            "waterDepth",
+            ""
+          ],
+          [
+            "rainfall",
+            ""
+          ],
+          [
+            "tankCapacity",
+            "10"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "addArea",
+          {
+            "areaName": "A",
+            "areaSize": 10,
+            "waterDepth": 5,
+            "rainfall": 3,
+            "tankCapacity": 8
+          }
+        ],
+        "body": "Daero\n오프라인\n텃밭 물 공급 계획\n구역 이름\n면적 (m²)\n하루 필요 수심 (mm)\n공통 예상 강수량 (mm)\n물통 용량 (리)\n구역 추가\n계산\n구역별 급수량\n구역\t면적 (m²)\t수심 (mm)\t급수량 (리)\t물통 수\nA\t10\t5 mm\t4.70 리\t1\n전체 급수량\n\n0 리\n\n0 통",
+        "inputs": [
+          [
+            "areaName",
+            ""
+          ],
+          [
+            "areaSize",
+            ""
+          ],
+          [
+            "waterDepth",
+            ""
+          ],
+          [
+            "rainfall",
+            ""
+          ],
+          [
+            "tankCapacity",
+            "8"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "addArea",
+          {
+            "areaName": "B",
+            "areaSize": 4,
+            "waterDepth": 2,
+            "rainfall": 3,
+            "tankCapacity": 8
+          }
+        ],
+        "body": "Daero\n오프라인\n텃밭 물 공급 계획\n구역 이름\n면적 (m²)\n하루 필요 수심 (mm)\n공통 예상 강수량 (mm)\n물통 용량 (리)\n구역 추가\n계산\n구역별 급수량\n구역\t면적 (m²)\t수심 (mm)\t급수량 (리)\t물통 수\nA\t10\t5 mm\t4.70 리\t1\nB\t4\t2 mm\t0.50 리\t1\n전체 급수량\n\n0 리\n\n0 통",
+        "inputs": [
+          [
+            "areaName",
+            ""
+          ],
+          [
+            "areaSize",
+            ""
+          ],
+          [
+            "waterDepth",
+            ""
+          ],
+          [
+            "rainfall",
+            ""
+          ],
+          [
+            "tankCapacity",
+            "8"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "calculate",
+          {}
+        ],
+        "body": "Daero\n오프라인\n텃밭 물 공급 계획\n구역 이름\n면적 (m²)\n하루 필요 수심 (mm)\n공통 예상 강수량 (mm)\n물통 용량 (리)\n구역 추가\n계산\n구역별 급수량\n구역\t면적 (m²)\t수심 (mm)\t급수량 (리)\t물통 수\nA\t10\t5 mm\t4.70 리\t1\nB\t4\t2 mm\t0.50 리\t1\n전체 급수량\n\n5.20 리\n\n1 통",
+        "inputs": [
+          [
+            "areaName",
+            ""
+          ],
+          [
+            "areaSize",
+            ""
+          ],
+          [
+            "waterDepth",
+            ""
+          ],
+          [
+            "rainfall",
+            ""
+          ],
+          [
+            "tankCapacity",
+            "8"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "calculate",
+          {
+            "rainfall": 5
+          }
+        ],
+        "body": "Daero\n오프라인\n텃밭 물 공급 계획\n구역 이름\n면적 (m²)\n하루 필요 수심 (mm)\n공통 예상 강수량 (mm)\n물통 용량 (리)\n구역 추가\n계산\n구역별 급수량\n구역\t면적 (m²)\t수심 (mm)\t급수량 (리)\t물통 수\nA\t10\t5 mm\t4.70 리\t1\nB\t4\t2 mm\t0.50 리\t1\n전체 급수량\n\n5.20 리\n\n1 통",
+        "inputs": [
+          [
+            "areaName",
+            ""
+          ],
+          [
+            "areaSize",
+            ""
+          ],
+          [
+            "waterDepth",
+            ""
+          ],
+          [
+            "rainfall",
+            "5"
+          ],
+          [
+            "tankCapacity",
+            "8"
+          ]
+        ],
+        "dialogCount": 0
+      },
+      {
+        "action": [
+          "calculate",
+          {
+            "tankCapacity": 0
+          }
+        ],
+        "body": "Daero\n오프라인\n텃밭 물 공급 계획\n구역 이름\n면적 (m²)\n하루 필요 수심 (mm)\n공통 예상 강수량 (mm)\n물통 용량 (리)\n구역 추가\n계산\n구역별 급수량\n구역\t면적 (m²)\t수심 (mm)\t급수량 (리)\t물통 수\nA\t10\t5 mm\t4.70 리\t1\nB\t4\t2 mm\t0.50 리\t1\n전체 급수량\n\n5.20 리\n\nInfinity 통",
+        "inputs": [
+          [
+            "areaName",
+            ""
+          ],
+          [
+            "areaSize",
+            ""
+          ],
+          [
+            "waterDepth",
+            ""
+          ],
+          [
+            "rainfall",
+            "5"
+          ],
+          [
+            "tankCapacity",
+            "0"
+          ]
+        ],
+        "dialogCount": 0
+      }
+    ],
+    "errors": [],
+    "dialogs": []
+  }
+]

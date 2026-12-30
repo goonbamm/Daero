@@ -1,0 +1,419 @@
+[
+  {
+    "id": 6,
+    "errors": [],
+    "steps": [
+      {
+        "action": "initial",
+        "body": "Daero\n오프라인\n도서 대출 관리\n관리번호:\n\n\n대출일 (YYYY-MM-DD):\n\n대출 추가\n기준일 (YYYY-MM-DD):\n\n연체 처리 및 반납\n연체된 책 목록\n관리번호\t대출일\t반납기한\t상태",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "bookId": "01",
+            "loanDate": "2024-02-16"
+          },
+          "selector": "#addBtn"
+        },
+        "body": "Daero\n오프라인\n도서 대출 관리\n관리번호:\n\n\n대출일 (YYYY-MM-DD):\n\n대출 추가\n기준일 (YYYY-MM-DD):\n\n연체 처리 및 반납\n연체된 책 목록\n관리번호\t대출일\t반납기한\t상태\n01\t2024. 2. 16.\t2024. 3. 1.\t대출 중",
+        "dialogs": []
+      },
+      {
+        "action": "reload",
+        "body": "Daero\n오프라인\n도서 대출 관리\n관리번호:\n\n\n대출일 (YYYY-MM-DD):\n\n대출 추가\n기준일 (YYYY-MM-DD):\n\n연체 처리 및 반납\n연체된 책 목록\n관리번호\t대출일\t반납기한\t상태",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "bookId": "01",
+            "loanDate": "2024-02-16"
+          },
+          "selector": "#addBtn"
+        },
+        "body": "Daero\n오프라인\n도서 대출 관리\n관리번호:\n\n\n대출일 (YYYY-MM-DD):\n\n대출 추가\n기준일 (YYYY-MM-DD):\n\n연체 처리 및 반납\n연체된 책 목록\n관리번호\t대출일\t반납기한\t상태\n01\t2024. 2. 16.\t2024. 3. 1.\t대출 중",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "bookId": "01",
+            "loanDate": "2024-02-16"
+          },
+          "selector": "#addBtn"
+        },
+        "body": "Daero\n오프라인\n도서 대출 관리\n관리번호:\n\n\n대출일 (YYYY-MM-DD):\n\n대출 추가\n기준일 (YYYY-MM-DD):\n\n연체 처리 및 반납\n연체된 책 목록\n관리번호\t대출일\t반납기한\t상태\n01\t2024. 2. 16.\t2024. 3. 1.\t대출 중\n01\t2024. 2. 16.\t2024. 3. 1.\t대출 중",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "referenceDate": "2024-03-01"
+          },
+          "selector": "#processBtn"
+        },
+        "body": "Daero\n오프라인\n도서 대출 관리\n관리번호:\n\n\n대출일 (YYYY-MM-DD):\n\n대출 추가\n기준일 (YYYY-MM-DD):\n\n연체 처리 및 반납\n연체된 책 목록\n관리번호\t대출일\t반납기한\t상태\n01\t2024. 2. 16.\t2024. 3. 1.\t대출 중\n01\t2024. 2. 16.\t2024. 3. 1.\t대출 중",
+        "dialogs": [
+          "0권의 책이 연체 처리되었습니다."
+        ]
+      },
+      {
+        "action": {
+          "fields": {
+            "referenceDate": "2024-03-02"
+          },
+          "selector": "#processBtn"
+        },
+        "body": "Daero\n오프라인\n도서 대출 관리\n관리번호:\n\n\n대출일 (YYYY-MM-DD):\n\n대출 추가\n기준일 (YYYY-MM-DD):\n\n연체 처리 및 반납\n연체된 책 목록\n관리번호\t대출일\t반납기한\t상태",
+        "dialogs": [
+          "2권의 책이 연체 처리되었습니다."
+        ]
+      },
+      {
+        "action": {
+          "fields": {
+            "bookId": "01",
+            "loanDate": "2024-03-02"
+          },
+          "selector": "#addBtn"
+        },
+        "body": "Daero\n오프라인\n도서 대출 관리\n관리번호:\n\n\n대출일 (YYYY-MM-DD):\n\n대출 추가\n기준일 (YYYY-MM-DD):\n\n연체 처리 및 반납\n연체된 책 목록\n관리번호\t대출일\t반납기한\t상태\n01\t2024. 3. 2.\t2024. 3. 16.\t대출 중",
+        "dialogs": []
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "errors": [],
+    "steps": [
+      {
+        "action": "initial",
+        "body": "Daero\n오프라인\n타일 주문량 계산기\n벽 개수\n각 벽 면적 (m²)\n창문 면적 (m²)\n여유율 (%)\n박스 시공 면적 (m²)\n박스 단가 (원)\n계산하기 초기화\n결과\n총 벽 면적\t0\n창문 면적\t0\n실제 시공 면적\t0\n여유 면적\t0\n총 시공 면적 (여유 포함)\t0\n필요 박스 수\t0\n결제액 (원)\t0\n남는 시공 면적\t0",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "wallCount": 2,
+            "wallArea": 6,
+            "windowArea": 2,
+            "marginRate": 10,
+            "boxArea": 1.5,
+            "boxPrice": 20000
+          },
+          "selector": "#calculate"
+        },
+        "body": "Daero\n오프라인\n타일 주문량 계산기\n벽 개수\n각 벽 면적 (m²)\n창문 면적 (m²)\n여유율 (%)\n박스 시공 면적 (m²)\n박스 단가 (원)\n계산하기 초기화\n결과\n총 벽 면적\t12.00\n창문 면적\t2.00\n실제 시공 면적\t10.00\n여유 면적\t1.00\n총 시공 면적 (여유 포함)\t11.00\n필요 박스 수\t8\n결제액 (원)\t160,000\n남는 시공 면적\t-1.00",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "wallCount": 2,
+            "wallArea": 6,
+            "windowArea": 12,
+            "marginRate": 10,
+            "boxArea": 1.5,
+            "boxPrice": 20000
+          },
+          "selector": "#calculate"
+        },
+        "body": "Daero\n오프라인\n타일 주문량 계산기\n벽 개수\n각 벽 면적 (m²)\n창문 면적 (m²)\n여유율 (%)\n박스 시공 면적 (m²)\n박스 단가 (원)\n계산하기 초기화\n결과\n총 벽 면적\t12.00\n창문 면적\t12.00\n실제 시공 면적\t0.00\n여유 면적\t0.00\n총 시공 면적 (여유 포함)\t0.00\n필요 박스 수\t0\n결제액 (원)\t0\n남는 시공 면적\t0.00",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "wallCount": 2,
+            "wallArea": 6,
+            "windowArea": 13,
+            "marginRate": 10,
+            "boxArea": 1.5,
+            "boxPrice": 20000
+          },
+          "selector": "#calculate"
+        },
+        "body": "Daero\n오프라인\n타일 주문량 계산기\n벽 개수\n각 벽 면적 (m²)\n창문 면적 (m²)\n여유율 (%)\n박스 시공 면적 (m²)\n박스 단가 (원)\n계산하기 초기화\n결과\n총 벽 면적\t12.00\n창문 면적\t13.00\n실제 시공 면적\t-1.00\n여유 면적\t-0.10\n총 시공 면적 (여유 포함)\t-1.10\n필요 박스 수\t0\n결제액 (원)\t-0\n남는 시공 면적\t-1.10",
+        "dialogs": []
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "errors": [],
+    "steps": [
+      {
+        "action": "initial",
+        "body": "Daero\n오프라인\n마을 영화제 투표\n관객 번호:\n작품 이름:\n점수 (1~5):\n투표하기\n최소 투표 수:\n순위 업데이트\n순위 결과\n작품\t평균 점수\t투표 수",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "viewerId": 1,
+            "workTitle": "A",
+            "score": 5
+          },
+          "selector": "#submitVote"
+        },
+        "body": "Daero\n오프라인\n마을 영화제 투표\n관객 번호:\n작품 이름:\n점수 (1~5):\n투표하기\n최소 투표 수:\n순위 업데이트\n순위 결과\n작품\t평균 점수\t투표 수\nA\t5.0\t1",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "viewerId": 2,
+            "workTitle": "A",
+            "score": 3
+          },
+          "selector": "#submitVote"
+        },
+        "body": "Daero\n오프라인\n마을 영화제 투표\n관객 번호:\n작품 이름:\n점수 (1~5):\n투표하기\n최소 투표 수:\n순위 업데이트\n순위 결과\n작품\t평균 점수\t투표 수\nA\t4.0\t2",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "viewerId": 1,
+            "workTitle": "B",
+            "score": 4
+          },
+          "selector": "#submitVote"
+        },
+        "body": "Daero\n오프라인\n마을 영화제 투표\n관객 번호:\n작품 이름:\n점수 (1~5):\n투표하기\n최소 투표 수:\n순위 업데이트\n순위 결과\n작품\t평균 점수\t투표 수\nA\t4.0\t2\nB\t4.0\t1",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "viewerId": 1,
+            "workTitle": "A",
+            "score": 1
+          },
+          "selector": "#submitVote"
+        },
+        "body": "Daero\n오프라인\n마을 영화제 투표\n관객 번호:\n작품 이름:\n점수 (1~5):\n투표하기\n최소 투표 수:\n순위 업데이트\n순위 결과\n작품\t평균 점수\t투표 수\nB\t4.0\t1\nA\t2.0\t2",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "minVotes": 2
+          },
+          "selector": "#updateRanking"
+        },
+        "body": "Daero\n오프라인\n마을 영화제 투표\n관객 번호:\n작품 이름:\n점수 (1~5):\n투표하기\n최소 투표 수:\n순위 업데이트\n순위 결과\n작품\t평균 점수\t투표 수\nA\t2.0\t2",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "viewerId": 1,
+            "workTitle": "A",
+            "score": 6
+          },
+          "selector": "#submitVote"
+        },
+        "body": "Daero\n오프라인\n마을 영화제 투표\n관객 번호:\n작품 이름:\n점수 (1~5):\n투표하기\n최소 투표 수:\n순위 업데이트\n순위 결과\n작품\t평균 점수\t투표 수\nA\t2.0\t2",
+        "dialogs": [
+          "점수는 1~5 사이여야 합니다."
+        ]
+      },
+      {
+        "action": {
+          "fields": {
+            "minVotes": 1
+          },
+          "selector": "#updateRanking"
+        },
+        "body": "Daero\n오프라인\n마을 영화제 투표\n관객 번호:\n작품 이름:\n점수 (1~5):\n투표하기\n최소 투표 수:\n순위 업데이트\n순위 결과\n작품\t평균 점수\t투표 수\nB\t4.0\t1\nA\t2.0\t2",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "viewerId": 1,
+            "workTitle": "B",
+            "score": 4
+          },
+          "selector": "#submitVote"
+        },
+        "body": "Daero\n오프라인\n마을 영화제 투표\n관객 번호:\n작품 이름:\n점수 (1~5):\n투표하기\n최소 투표 수:\n순위 업데이트\n순위 결과\n작품\t평균 점수\t투표 수\nB\t4.0\t1",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "viewerId": 1,
+            "workTitle": "A",
+            "score": 5
+          },
+          "selector": "#submitVote"
+        },
+        "body": "Daero\n오프라인\n마을 영화제 투표\n관객 번호:\n작품 이름:\n점수 (1~5):\n투표하기\n최소 투표 수:\n순위 업데이트\n순위 결과\n작품\t평균 점수\t투표 수\nA\t5.0\t1\nB\t4.0\t1",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "viewerId": 2,
+            "workTitle": "A",
+            "score": 3
+          },
+          "selector": "#submitVote"
+        },
+        "body": "Daero\n오프라인\n마을 영화제 투표\n관객 번호:\n작품 이름:\n점수 (1~5):\n투표하기\n최소 투표 수:\n순위 업데이트\n순위 결과\n작품\t평균 점수\t투표 수\nA\t4.0\t2\nB\t4.0\t1",
+        "dialogs": []
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "errors": [],
+    "steps": [
+      {
+        "action": "initial",
+        "body": "Daero\n오프라인\n자전거 여행 계산기\n구간 번호:\n\n\n거리 (km):\n\n\n평균 속력 (km/h):\n\n\n휴식 시간 (분):\n\n구간 추가 계산 시작\n도착 시각 계산 결과\n구간\t거리\t속력\t소요 시간\t도착 시각\t휴식",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "distance": 15,
+            "speed": 15,
+            "restTime": 20
+          },
+          "selector": "button:has-text(\"구간 추가\")"
+        },
+        "body": "Daero\n오프라인\n자전거 여행 계산기\n구간 번호:\n\n\n거리 (km):\n\n\n평균 속력 (km/h):\n\n\n휴식 시간 (분):\n\n구간 추가 계산 시작\n도착 시각 계산 결과\n구간\t거리\t속력\t소요 시간\t도착 시각\t휴식\n1\t15 km\t15 km/h\t60.0 분\t\t20 분",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "distance": 10,
+            "speed": 20,
+            "restTime": 20
+          },
+          "selector": "button:has-text(\"구간 추가\")"
+        },
+        "body": "Daero\n오프라인\n자전거 여행 계산기\n구간 번호:\n\n\n거리 (km):\n\n\n평균 속력 (km/h):\n\n\n휴식 시간 (분):\n\n구간 추가 계산 시작\n도착 시각 계산 결과\n구간\t거리\t속력\t소요 시간\t도착 시각\t휴식\n1\t15 km\t15 km/h\t60.0 분\t\t20 분\n2\t10 km\t20 km/h\t30.0 분\t\t20 분",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "distance": 10,
+            "speed": 0,
+            "restTime": 20
+          },
+          "selector": "button:has-text(\"구간 추가\")"
+        },
+        "body": "Daero\n오프라인\n자전거 여행 계산기\n구간 번호:\n\n\n거리 (km):\n\n\n평균 속력 (km/h):\n\n\n휴식 시간 (분):\n\n구간 추가 계산 시작\n도착 시각 계산 결과\n구간\t거리\t속력\t소요 시간\t도착 시각\t휴식\n1\t15 km\t15 km/h\t60.0 분\t\t20 분\n2\t10 km\t20 km/h\t30.0 분\t\t20 분",
+        "dialogs": [
+          "거리와 속력은 양수여야 합니다."
+        ]
+      },
+      {
+        "action": {
+          "fields": {},
+          "selector": "button:has-text(\"계산 시작\")"
+        },
+        "body": "Daero\n오프라인\n자전거 여행 계산기\n구간 번호:\n\n\n거리 (km):\n\n\n평균 속력 (km/h):\n\n\n휴식 시간 (분):\n\n구간 추가 계산 시작\n도착 시각 계산 결과\n구간\t거리\t속력\t소요 시간\t도착 시각\t휴식",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "distance": 15,
+            "speed": 15,
+            "restTime": 20
+          },
+          "selector": "button:has-text(\"구간 추가\")"
+        },
+        "body": "Daero\n오프라인\n자전거 여행 계산기\n구간 번호:\n\n\n거리 (km):\n\n\n평균 속력 (km/h):\n\n\n휴식 시간 (분):\n\n구간 추가 계산 시작\n도착 시각 계산 결과\n구간\t거리\t속력\t소요 시간\t도착 시각\t휴식\n3\t15 km\t15 km/h\t60.0 분\t\t20 분",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {},
+          "selector": "button:has-text(\"계산 시작\")"
+        },
+        "body": "Daero\n오프라인\n자전거 여행 계산기\n구간 번호:\n\n\n거리 (km):\n\n\n평균 속력 (km/h):\n\n\n휴식 시간 (분):\n\n구간 추가 계산 시작\n도착 시각 계산 결과\n구간\t거리\t속력\t소요 시간\t도착 시각\t휴식",
+        "dialogs": []
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "errors": [],
+    "steps": [
+      {
+        "action": "initial",
+        "body": "Daero\n오프라인\n소모품 입출고 관리\n품목 추가\n추가\n입고\n입고\n출고\n출고\n현재 재고\n품목\t잔량\t안전 재고\t발주 목표량\t발주 필요 묶음",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "item-name": "펜",
+            "safe-qty": 5,
+            "target-qty": 20
+          },
+          "selector": "#add-item"
+        },
+        "body": "Daero\n오프라인\n소모품 입출고 관리\n품목 추가\n추가\n입고\n입고\n출고\n펜\n출고\n현재 재고\n품목\t잔량\t안전 재고\t발주 목표량\t발주 필요 묶음\n펜\t0\t5\t20\t2 묶음",
+        "dialogs": []
+      },
+      {
+        "action": {
+          "fields": {
+            "in-qty": 14
+          },
+          "selector": "#add-in"
+        },
+        "body": "Daero\n오프라인\n소모품 입출고 관리\n품목 추가\n추가\n입고\n입고\n출고\n펜\n출고\n현재 재고\n품목\t잔량\t안전 재고\t발주 목표량\t발주 필요 묶음\n펜\t0\t5\t20\t2 묶음",
+        "dialogs": [
+          "품목과 수량을 입력하세요."
+        ]
+      },
+      {
+        "action": {
+          "fields": {
+            "out-qty": 9
+          },
+          "selector": "#add-out"
+        },
+        "body": "Daero\n오프라인\n소모품 입출고 관리\n품목 추가\n추가\n입고\n입고\n출고\n펜\n출고\n현재 재고\n품목\t잔량\t안전 재고\t발주 목표량\t발주 필요 묶음\n펜\t0\t5\t20\t2 묶음",
+        "dialogs": [
+          "잔량이 출고 수량보다 적습니다. 출고를 막습니다."
+        ]
+      },
+      {
+        "action": {
+          "fields": {
+            "out-qty": 6
+          },
+          "selector": "#add-out"
+        },
+        "body": "Daero\n오프라인\n소모품 입출고 관리\n품목 추가\n추가\n입고\n입고\n출고\n펜\n출고\n현재 재고\n품목\t잔량\t안전 재고\t발주 목표량\t발주 필요 묶음\n펜\t0\t5\t20\t2 묶음",
+        "dialogs": [
+          "잔량이 출고 수량보다 적습니다. 출고를 막습니다."
+        ]
+      },
+      {
+        "action": {
+          "fields": {
+            "in-qty": 1
+          },
+          "selector": "#add-in"
+        },
+        "body": "Daero\n오프라인\n소모품 입출고 관리\n품목 추가\n추가\n입고\n입고\n출고\n펜\n출고\n현재 재고\n품목\t잔량\t안전 재고\t발주 목표량\t발주 필요 묶음\n펜\t0\t5\t20\t2 묶음",
+        "dialogs": [
+          "품목과 수량을 입력하세요."
+        ]
+      }
+    ]
+  }
+]
