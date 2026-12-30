@@ -1,0 +1,170 @@
+<style>
+  body {
+    color: #1c2847;
+    background: #f4f6fb;
+  }
+  article {
+    margin: 34px auto;
+    padding: 0 16px;
+    max-width: 1000px;
+  }
+  h1 {
+    font-size: 26px;
+    letter-spacing: -0.04em;
+  }
+  h2 {
+    font-size: 19px;
+  }
+  .box {
+    background: white;
+    border: 1px solid #dfe5f1;
+    border-radius: 20px;
+    padding: 22px;
+    margin-top: 17px;
+  }
+  p,
+  summary {
+    line-height: 1.6;
+  }
+  .muted {
+    font-size: 14px;
+    color: #55647d;
+  }
+  table {
+    width: 100%;
+    font-size: 14px;
+    border-collapse: collapse;
+    white-space: nowrap;
+  }
+  th,
+  td {
+    text-align: right;
+    padding: 13px 8px;
+    border-bottom: 1px solid #ecf0f6;
+  }
+  td:first-child,
+  th:first-child {
+    text-align: left;
+    font-weight: 650;
+  }
+  th {
+    color: #536482;
+  }
+  select {
+    max-width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #bdcbe2;
+    color: inherit;
+    background: white;
+    font-size: 15px;
+  }
+  #mode {
+    margin-top: 12px;
+  }
+  #mode button {
+    margin-right: 6px;
+  }
+  button[aria-pressed='true'] {
+    background: #2446b6;
+    color: #fff;
+  }
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+    background: #f2f5fa;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  #status {
+    font-size: 14px;
+    color: #923d12;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .grid > div {
+    min-width: 0;
+  }
+  @media (max-width: 680px) {
+    table{font-size:12px;letter-spacing:-.25px}
+    th,td{padding:11px 3px}
+    th{white-space:normal;word-break:keep-all}
+    #status{color:#374467}
+    .grid {
+      display: block;
+    }
+    .box {
+      padding: 14px;
+    }
+    article {
+      padding: 0 9px;
+    }
+  }
+</style>
+<article>
+  <h1>Daero · CPU 실험</h1>
+  <p class="muted">사전학습 모델 4종 · Q4_K_M · 모델당 CPU 스레드 1개 · GPU 미사용</p>
+  <div class="box">
+    <h2>출력 시간과 동작 정확도</h2>
+    <div id="mode">
+      <button id="free">자유 생성 6건</button><button id="short">문법 제한 3건</button>
+    </div>
+    <div style="overflow: auto">
+      <table>
+        <thead>
+          <tr>
+            <th>모델</th>
+            <th>첫 텍스트</th>
+            <th>출력 종료</th>
+            <th>컴파일</th>
+            <th>통과</th>
+          </tr>
+        </thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="hint"></p>
+    <p class="muted">
+      실패 포함 중앙값입니다. 모델 로딩, 공통 지시문 예열, 컴파일과 화면 표시는 제외했습니다. 요청당
+      한 번 측정했고 다른 CPU 작업과 실행 시간이 겹칩니다.
+    </p>
+  </div>
+  <div class="box">
+    <h2>생성된 앱 확인</h2>
+    <select aria-label="모델" id="model"></select>
+    <select aria-label="요청" id="case"></select>
+    <p id="goal"></p>
+    <div class="grid">
+      <div>
+        <b id="speed"></b>
+        <pre id="src"></pre>
+        <p id="status"></p>
+      </div>
+      <div id="view"></div>
+    </div>
+  </div>
+  <div class="box">
+    <h2>무손실 압축 · 1,056건</h2>
+    <div style="overflow: auto">
+      <table>
+        <thead>
+          <tr>
+            <th>데이터</th>
+            <th>Qwen3 토큰</th>
+            <th>전용 기호</th>
+            <th>100개 이하</th>
+          </tr>
+        </thead>
+        <tbody id="pack"></tbody>
+      </table>
+    </div>
+    <p class="muted">
+      요청문과 공유 사전이 필요합니다. 전용 기호는 새 모델이 학습할 목표입니다. 위 네 모델은 기존
+      토큰을 출력했습니다. 바이트 복원과 동작 검사 6,907건을 통과했습니다.
+    </p>
+  </div>
+</article>

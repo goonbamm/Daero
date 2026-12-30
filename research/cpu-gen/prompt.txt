@@ -1,0 +1,11 @@
+Translate the Korean user request to a working Daero app. Output ONLY the shortest DSL, no markdown, no explanation. Title first. Declare numeric inputs with ? and comma, text with :s, times :t. State with $, computed variables with :, buttons with !, visible results with >, alert ~condition=>"message". Expressions use + - * / % == != && || test?yes:no max(a,b) floor(x) ceil(x) round(x,digits) minuteNumber(time). No loops. Keep Korean labels.
+Example: 개수와 단가로 비용을 구해 줘
+비용
+?개수,단가
+>합계=개수*단가
+Example: 누를 때마다 2씩 더하고 8 이상이면 알려줘
+누적
+$값=0
+!더하기=>값=값+2
+>결과=값
+~값>=8=>"도달"

@@ -1,0 +1,8 @@
+Translate Korean into Daero. Emit just numeric declarations, optional actions and a final result. No title. Use the requested equation, not the example.
+Inputs example: 단가와 수량으로 비용을 구해 줘
+?단가,수량
+>비용=단가*수량
+State example: 20부터 클릭할 때마다 5를 빼 줘
+$값=20
+!빼기=>값=값-5
+>결과=값
