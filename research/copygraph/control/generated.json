@@ -1,0 +1,449 @@
+[
+  {
+    "id": 31,
+    "text": "노을 버튼은 7을 더하고 이슬 버튼은 3을 빼 줘.",
+    "graph": [
+      {
+        "id": 0,
+        "op": "field",
+        "value": "노",
+        "offset": 0,
+        "inputs": []
+      },
+      {
+        "id": 2,
+        "op": "num",
+        "value": "7",
+        "offset": 7,
+        "inputs": []
+      },
+      {
+        "id": 4,
+        "op": "add",
+        "value": "더하고",
+        "offset": 10,
+        "inputs": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": 7,
+        "op": "num",
+        "value": "3",
+        "offset": 21,
+        "inputs": []
+      },
+      {
+        "id": 9,
+        "op": "sub",
+        "value": "빼",
+        "offset": 24,
+        "inputs": [
+          4,
+          7
+        ]
+      }
+    ],
+    "src": "노\n?노=0\n:합계=노+7\n>합계=합계\n:차액=합계-3\n>차액=차액"
+  },
+  {
+    "id": 32,
+    "text": "입력값에 4를 곱한 뒤 6을 빼는 모래를 만들어 줘.",
+    "graph": [
+      {
+        "id": 0,
+        "op": "field",
+        "value": "입력값",
+        "offset": 0,
+        "inputs": []
+      },
+      {
+        "id": 1,
+        "op": "num",
+        "value": "4",
+        "offset": 5,
+        "inputs": []
+      },
+      {
+        "id": 3,
+        "op": "mul",
+        "value": "곱한",
+        "offset": 8,
+        "inputs": [
+          0,
+          1
+        ]
+      }
+    ],
+    "src": "입력값\n?입력값=0\n:곱=입력값*4\n>곱=곱"
+  },
+  {
+    "id": 33,
+    "text": "풀잎에서 8을 더한 값이 20을 넘으면 알려 줘.",
+    "graph": [
+      {
+        "id": 0,
+        "op": "field",
+        "value": "풀잎",
+        "offset": 0,
+        "inputs": []
+      },
+      {
+        "id": 1,
+        "op": "num",
+        "value": "8",
+        "offset": 5,
+        "inputs": []
+      },
+      {
+        "id": 3,
+        "op": "add",
+        "value": "더한",
+        "offset": 8,
+        "inputs": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "op": "num",
+        "value": "20",
+        "offset": 14,
+        "inputs": []
+      },
+      {
+        "id": 7,
+        "op": "gt",
+        "value": "넘으면",
+        "offset": 18,
+        "inputs": [
+          3,
+          5
+        ]
+      }
+    ],
+    "src": "풀잎\n?풀잎=0\n:합계=풀잎+8\n>합계=합계\n~합계>20 => \"합계 > 20 · 조건 충족\""
+  },
+  {
+    "id": 34,
+    "text": "가람을 누르면 9 올리고 여울을 누르면 2 내려 줘.",
+    "graph": [
+      {
+        "id": 0,
+        "op": "state",
+        "value": "가람",
+        "offset": 0,
+        "inputs": []
+      },
+      {
+        "id": 2,
+        "op": "num",
+        "value": "9",
+        "offset": 8,
+        "inputs": []
+      },
+      {
+        "id": 3,
+        "op": "inc",
+        "value": "올리고",
+        "offset": 10,
+        "inputs": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": 4,
+        "op": "state",
+        "value": "여울",
+        "offset": 14,
+        "inputs": []
+      },
+      {
+        "id": 6,
+        "op": "num",
+        "value": "2",
+        "offset": 22,
+        "inputs": []
+      },
+      {
+        "id": 7,
+        "op": "dec",
+        "value": "내려",
+        "offset": 24,
+        "inputs": [
+          4,
+          6
+        ]
+      }
+    ],
+    "src": "가람 · 여울\n$가람=0\n>가람=가람\n!가람추가 =>가람+=9\n$여울=0\n>여울=여울\n!여울차감 =>여울-=2"
+  },
+  {
+    "id": 35,
+    "text": "다래는 입력한 수에서 5를 뺀 뒤 3을 곱해 줘.",
+    "graph": [
+      {
+        "id": 0,
+        "op": "field",
+        "value": "다래",
+        "offset": 0,
+        "inputs": []
+      },
+      {
+        "id": 3,
+        "op": "num",
+        "value": "5",
+        "offset": 12,
+        "inputs": []
+      },
+      {
+        "id": 5,
+        "op": "sub",
+        "value": "뺀",
+        "offset": 15,
+        "inputs": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": 7,
+        "op": "num",
+        "value": "3",
+        "offset": 19,
+        "inputs": []
+      },
+      {
+        "id": 9,
+        "op": "mul",
+        "value": "곱해",
+        "offset": 22,
+        "inputs": [
+          5,
+          7
+        ]
+      }
+    ],
+    "src": "다래\n?다래=0\n:차액=다래-5\n>차액=차액\n:곱=차액*3\n>곱=곱"
+  },
+  {
+    "id": 36,
+    "text": "마루에서 입력값을 2로 나눠 6 미만이면 경고해 줘.",
+    "graph": [
+      {
+        "id": 0,
+        "op": "field",
+        "value": "마루",
+        "offset": 0,
+        "inputs": []
+      },
+      {
+        "id": 2,
+        "op": "num",
+        "value": "2",
+        "offset": 10,
+        "inputs": []
+      },
+      {
+        "id": 4,
+        "op": "div",
+        "value": "나눠",
+        "offset": 13,
+        "inputs": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": 5,
+        "op": "num",
+        "value": "6",
+        "offset": 16,
+        "inputs": []
+      },
+      {
+        "id": 6,
+        "op": "lt",
+        "value": "미만이면",
+        "offset": 18,
+        "inputs": [
+          4,
+          5
+        ]
+      }
+    ],
+    "src": "마루\n?마루=0\n:나눈값=2==0?0:마루/2\n>나눈값=나눈값\n~나눈값<6 => \"나눈값 < 6 · 조건 충족\""
+  },
+  {
+    "id": 37,
+    "text": "솔빛 버튼으로 12씩 늘리고 안개 버튼으로 5씩 줄여 줘.",
+    "graph": [],
+    "src": ""
+  },
+  {
+    "id": 38,
+    "text": "윤슬에 숫자를 넣으면 6을 더한 뒤 4로 나눠 줘.",
+    "graph": [
+      {
+        "id": 0,
+        "op": "field",
+        "value": "윤슬",
+        "offset": 0,
+        "inputs": []
+      },
+      {
+        "id": 3,
+        "op": "num",
+        "value": "6",
+        "offset": 12,
+        "inputs": []
+      },
+      {
+        "id": 5,
+        "op": "add",
+        "value": "더한",
+        "offset": 15,
+        "inputs": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": 7,
+        "op": "num",
+        "value": "4",
+        "offset": 20,
+        "inputs": []
+      },
+      {
+        "id": 9,
+        "op": "div",
+        "value": "나눠",
+        "offset": 23,
+        "inputs": [
+          5,
+          7
+        ]
+      }
+    ],
+    "src": "윤슬\n?윤슬=0\n:합계=윤슬+6\n>합계=합계\n:나눈값=4==0?0:합계/4\n>나눈값=나눈값"
+  },
+  {
+    "id": 39,
+    "text": "새벽에서 3을 곱한 결과가 30 이상이면 알림을 띄워 줘.",
+    "graph": [
+      {
+        "id": 0,
+        "op": "field",
+        "value": "새벽",
+        "offset": 0,
+        "inputs": []
+      },
+      {
+        "id": 1,
+        "op": "num",
+        "value": "3",
+        "offset": 5,
+        "inputs": []
+      },
+      {
+        "id": 3,
+        "op": "mul",
+        "value": "곱한",
+        "offset": 8,
+        "inputs": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "op": "num",
+        "value": "30",
+        "offset": 15,
+        "inputs": []
+      },
+      {
+        "id": 6,
+        "op": "ge",
+        "value": "이상이면",
+        "offset": 18,
+        "inputs": [
+          3,
+          5
+        ]
+      }
+    ],
+    "src": "새벽\n?새벽=0\n:곱=새벽*3\n>곱=곱\n~곱>=30 => \"곱 >= 30 · 조건 충족\""
+  },
+  {
+    "id": 40,
+    "text": "단비는 누를 때마다 4를 더하고 서리는 6을 빼게 해 줘.",
+    "graph": [
+      {
+        "id": 0,
+        "op": "state",
+        "value": "단비",
+        "offset": 0,
+        "inputs": []
+      },
+      {
+        "id": 3,
+        "op": "num",
+        "value": "4",
+        "offset": 11,
+        "inputs": []
+      },
+      {
+        "id": 5,
+        "op": "add",
+        "value": "더하고",
+        "offset": 14,
+        "inputs": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": 6,
+        "op": "init",
+        "value": "서리",
+        "offset": 18,
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "id": 7,
+        "op": "num",
+        "value": "6",
+        "offset": 22,
+        "inputs": []
+      },
+      {
+        "id": 8,
+        "op": "gt",
+        "value": "을",
+        "offset": 23,
+        "inputs": [
+          0,
+          6
+        ]
+      },
+      {
+        "id": 9,
+        "op": "gt",
+        "value": "빼게",
+        "offset": 25,
+        "inputs": [
+          5,
+          7
+        ]
+      }
+    ],
+    "src": "단비 · 서리\n$단비=0\n>단비=단비\n:합계=단비+4\n>합계=합계\n?서리=6\n~단비>서리 => \"단비 > 서리 · 조건 충족\"\n~합계>6 => \"합계 > 6 · 조건 충족\""
+  }
+]
