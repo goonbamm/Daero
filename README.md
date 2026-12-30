@@ -1,10 +1,10 @@
 # Daero
 
-**Describe a goal by voice or text. Daero builds a small, interactive app in your browser as the words come in.**
+**Turn a spoken or typed goal into a small browser app.** Change a number or add a record and the result updates in place.
 
 [**Try Daero ↗**](https://goonbamm.github.io/Daero/) · [Inspect a generated app](https://goonbamm.github.io/Daero/#process) · [Speech replay](https://goonbamm.github.io/Daero/#listen) · [Offline ZIP](demo/Daero.zip?raw=true) · [SDK](docs/sdk.md) · [한국어](README.ko.md)
 
-[**48-prompt benchmark**](#open-source-comparison) · [Calculator lab](demo/Daero-calculator-benchmark.zip?raw=true) · [Records lab](demo/Daero-records-lab.zip?raw=true) · [Model training](research/scale/README.md)
+[How it works](#how-a-sentence-becomes-an-app) · [Latest results](#same-inputs-different-calculations) · [Speech](#how-does-daero-hear-a-request) · [48-prompt comparison](#open-source-comparison)
 
 [![Daero turns a 90-day bike savings goal into a tracker. A deposit of ₩90,000 brings progress to 20% and leaves ₩360,000 to save.](docs/media/daero.png)](https://goonbamm.github.io/Daero/)
 
@@ -17,36 +17,6 @@ The [playground](https://goonbamm.github.io/Daero/) opens with the Korean equiva
 3. Choose **명세 → HTML 저장** to keep a standalone copy. The file contains the program and its defaults. Entries stay in the current tab and disappear on reload.
 
 Daero takes its name from the Korean phrase *말하는 대로*, “as you say it.” The interface is in Korean and the planner also understands some English requests. Text works without an account or API key, including in the [offline build](demo/README.md).
-
-## How does Daero hear a request?
-
-**The public demo’s planner receives text.** The speech recognizer handles the audio waveform. The [microphone handler](public/app.js) reads interim and final transcripts from the browser’s Web Speech API. A recognizer can revise earlier words, so the [session](public/session.js) receives the entire current transcript on each update. Typing skips recognition.
-
-[![Browser or optional local speech recognition produces text. The release and lab planners each turn the Korean request for team totals into an interactive table.](docs/media/daero-voice-en.svg)](docs/media/daero-voice-en.svg)
-
-- **Default microphone.** The browser provides `SpeechRecognition` or `webkitSpeechRecognition`. It chooses the engine and may send audio to an external service. Daero has no access to that engine’s internal encoder or weights. [Privacy and security](SECURITY.md)
-- **[Optional local server](examples/voice/README.md).** A separate installation runs Vosk or [Zipformer](examples/voice/zipformer.py) on 80 ms blocks of 16 kHz mono PCM audio. In Zipformer, a joiner combines the audio encoder’s output with the decoder’s representation of previous tokens to predict the next token.
-- **[Streaming speech research](research/acoustic/incremental/scope/README.md#english)** opens editable fields from 80 ms packets of Korean microphone audio. Three predictors with 296,317 parameters share a frozen Zipformer. In the [fourth CPU trial](research/acoustic/incremental/scope/RESULTS.ko.md), the model passed 95/120 synthetic record requests, with 89 ready before speech ended. It committed 9 incorrect apps on 60 unsupported requests and solved [0/36 unrestricted goals](research/acoustic/incremental/scope/results/FREE.ko.md). [Compare three methods on your own voice](research/acoustic/selfcheck/README.md), [replay six paths offline](research/acoustic/incremental/scope/results/replay.html?raw=true) or see the [third trial](research/acoustic/incremental/agreement/README.md#english).
-
-The two planners in the diagram belong to different builds. The **public demo** uses the default planner below. The [research build](research/relations/README.md#english) uses 32-dimensional character-fragment embeddings to rank rule-generated plans. Its 99,496 parameters belong to the ranker alone. The example translates the Korean prompt `팀별 점수 합계를 보여 줘`.
-
-**Try your voice locally.** With Node 22+ and [uv](https://docs.astral.sh/uv/getting-started/installation/), run this from the checkout and open `http://127.0.0.1:8787/check` in Chromium on the same computer. [First use](research/acoustic/selfcheck/README.md) downloads 126.3 MiB of Korean speech model files plus Python dependencies. This scorecard processes audio on your device.
-
-```sh
-uv run research/acoustic/try_voice.py --download
-```
-
-## What runs in the browser?
-
-Daero combines task-specific predictors with rules. **The default text planner has no pretrained base LLM.** Ridge regression and averaged perceptrons identify cues and field roles. An arithmetic classifier and convolutional parsers interpret quantities and record queries. A compiler builds the executable program.
-
-| Measurement | Size |
-| --- | ---: |
-| Stored coefficients across 11 models | 320,701 |
-| Model data files | 1,201,977 bytes (1.15 MiB) |
-| Standalone HTML including code, artwork and example audio | 3,693,310 bytes (3.52 MiB) |
-
-The count sums stored weights and biases across different architectures. File sizes are uncompressed and exclude speech recognition and optional generators. See the [per-model breakdown and training methods](docs/models.md) or run `npm run size:models` from a checkout.
 
 ## How a sentence becomes an app
 
@@ -65,6 +35,9 @@ flowchart LR
   C -->|Render| D["Inputs and table"]
   D -->|Add a row or edit a filter| C
 ```
+
+<details>
+<summary>Inspect the live outline, compiled behavior and sample rows</summary>
 
 ### While you speak
 
@@ -95,6 +68,60 @@ The [compiler](public/outline.js) turns the outline into a [program](docs/progra
 | 하린 | 2 | 215 | 유리 |
 
 The glass filter returns **하린, 2.5, 240**. Change **일치 재질** to `도자기` (ceramic) and the table shows **도윤, 6, 280**. The same program recomputes over the same three entries without calling a model again.
+
+</details>
+
+## Same inputs, different calculations
+
+A taxi refund capped **per ride** uses the same fields as one capped **per person**. The order of operations changes the result. The two amounts below come from reference apps. The relation planner missed both requests.
+
+[![A per-ride cap pays ₩14,000. A per-person cap pays ₩10,000. The relation planner missed both.](docs/media/intent-en.svg)](docs/media/intent-en.svg)
+
+**Why work on candidate generation first?** Of 64 Korean development requests, 33 produced no candidate, 19 had incompatible or missing inputs and five failed other checks. Even accepting any of four candidates gave **7 passes**, exactly as many as taking the first choice. The next step is to infer the fields and order of operations directly.
+
+| Existing path | Text passes / 64 | Speech passes / 128 | Manual stop to code, p95 |
+| --- | ---: | ---: | ---: |
+| Release planner | 4 | 4 | 94.6 ms |
+| Research planner including fallback | 9 | 8 | 94.3 ms |
+| Direct prediction from Zipformer features | N/A | 0 | 71.3 ms |
+
+Each of 32 scenarios has two goals, spoken in two synthetic voices each. A pass requires correct results across changes to inputs and actions. All speech paths shared a local Zipformer encoder. Warm CPU estimates combine measured packet processing and queueing, including incorrect apps and declines.
+
+**How long after speech ends?** Automatic endpointing cut 13 of 128 clips short. For the other 115, the research path took an estimated **1.75 seconds at p95** from audio end to a browser frame opportunity, including the silence wait. Phone latency remains unmeasured.
+
+**Data preparation** · Of 1,024 AI-authored first requests, 640 remain after holding out scenarios with overlapping computations or disputed interpretations. We checked 320 reference apps across the training and development sets against independent calculations at 20,486 states. These are development results for existing models. Human review and training on the new data are pending.
+
+[Baseline code](https://github.com/goonbamm/Daero/tree/929a3619be30b7f57f6331cbde125787cfa09033) · [Relation planner](research/relations/README.md#english) · [Speech path](research/acoustic/incremental/scope/README.md#english) · [Corpus and checks](research/intent-data/README.md#english) · [Report in Korean](research/intent-data/REPORT.ko.md)
+
+## How does Daero hear a request?
+
+**The public demo’s planner receives text.** The speech recognizer handles the audio waveform. The [microphone handler](public/app.js) reads interim and final transcripts from the browser’s Web Speech API. A recognizer can revise earlier words, so the [session](public/session.js) receives the entire current transcript on each update. Typing skips recognition.
+
+[![Browser or optional local speech recognition produces text. The release and lab planners each turn the Korean request for team totals into an interactive table.](docs/media/daero-voice-en.svg)](docs/media/daero-voice-en.svg)
+
+- **Default microphone.** The browser provides `SpeechRecognition` or `webkitSpeechRecognition`. It chooses the engine and may send audio to an external service. Daero has no access to that engine’s internal encoder or weights. [Privacy and security](SECURITY.md)
+- **[Optional local server](examples/voice/README.md).** A separate installation runs Vosk or [Zipformer](examples/voice/zipformer.py) on 80 ms blocks of 16 kHz mono PCM audio. In Zipformer, a joiner combines the audio encoder’s output with the decoder’s representation of previous tokens to predict the next token.
+- **[Streaming speech research](research/acoustic/incremental/scope/README.md#english)** opens editable fields from 80 ms packets of Korean microphone audio. Three predictors with 296,317 parameters share a frozen Zipformer. In the [fourth CPU trial](research/acoustic/incremental/scope/RESULTS.ko.md), the model passed 95/120 synthetic record requests, with 89 ready before speech ended. It committed 9 incorrect apps on 60 unsupported requests and solved [0/36 unrestricted goals](research/acoustic/incremental/scope/results/FREE.ko.md). [Compare three methods on your own voice](research/acoustic/selfcheck/README.md), [replay six paths offline](research/acoustic/incremental/scope/results/replay.html?raw=true) or see the [third trial](research/acoustic/incremental/agreement/README.md#english).
+
+The two planners in the diagram belong to different builds. The **public demo** uses the default planner below. The [research build](research/relations/README.md#english) uses 32-dimensional character-fragment embeddings to rank rule-generated plans. Its 99,496 parameters belong to the ranker alone. The example translates the Korean prompt `팀별 점수 합계를 보여 줘`.
+
+**Try your voice locally.** With Node 22+ and [uv](https://docs.astral.sh/uv/getting-started/installation/), run this from the checkout and open `http://127.0.0.1:8787/check` in Chromium on the same computer. [First use](research/acoustic/selfcheck/README.md) downloads 126.3 MiB of Korean speech model files plus Python dependencies. This scorecard processes audio on your device.
+
+```sh
+uv run research/acoustic/try_voice.py --download
+```
+
+## What runs in the browser?
+
+Daero combines task-specific predictors with rules. **The default text planner has no pretrained base LLM.** Ridge regression and averaged perceptrons identify cues and field roles. An arithmetic classifier and convolutional parsers interpret quantities and record queries. A compiler builds the executable program.
+
+| Measurement | Size |
+| --- | ---: |
+| Stored coefficients across 11 models | 320,701 |
+| Model data files | 1,201,977 bytes (1.15 MiB) |
+| Standalone HTML including code, artwork and example audio | 3,693,310 bytes (3.52 MiB) |
+
+The count sums stored weights and biases across different architectures. File sizes are uncompressed and exclude speech recognition and optional generators. See the [per-model breakdown and training methods](docs/models.md) or run `npm run size:models` from a checkout.
 
 ## Run from source
 
@@ -132,6 +159,9 @@ Add two amber samples with depth and diameter pairs of `(10, 8)` and `(20, 9)`. 
 
 Daero is a research project for small apps such as trackers, calculators and record books. It can miss conditions or infer the wrong calculation even when the screen appears quickly. General app generation and access to external services remain outside its reliable scope.
 
+<details>
+<summary>Earlier results on 72 text requests and 40 speech samples</summary>
+
 In a [first-exposure evaluation](research/unseen/README.md), independent AI authors wrote 72 Korean requests after the implementations were frozen. The baseline was the earlier Daero planner [99f8565](https://github.com/goonbamm/Daero/commit/99f8565d4b49d77ebe8c1006721240934711f269). The candidate was [f094632](https://github.com/goonbamm/Daero/commit/f0946329c34a3cfcbd69a0fe72f2673994715f5e). Both received the same requests and were scored on the first attempt. Frame time runs from text input to the second animation frame and includes incorrect apps.
 
 | Request family | Passed, baseline → candidate | Median frame time | p95 |
@@ -141,6 +171,8 @@ In a [first-exposure evaluation](research/unseen/README.md), independent AI auth
 | Open-ended goals | 0/12 → 0/12 | Unmeasured | Unmeasured |
 
 A [separate speech experiment](research/conversation/RESULTS.md) tested whether the first correct action worked within 250 ms of speech ending. Both policies used the same Zipformer speech models. The standard policy passed 2 of 40 synthetic utterances. The [draft policy](research/conversation/PLAN.md), including short-pause proposals and wider decoding, passed 6 of 40.
+
+</details>
 
 ### Open-source comparison
 
@@ -156,6 +188,8 @@ A first edit counted only if the app also passed the label, input order, initial
 | A2UI · Lit | 0/48 | 0/48 | 20/48 | 28/48 | 59.34 s | 83.24 s |
 | Daero outline | 7/48 | 37/48 | 37/48 | 37/48 | 11.98 s | 16.28 s |
 
+**The harness excluded five working replies.** [Checking all 27 exclusions](research/comparison/json-audit/README.md#english) recovered four OpenUI replies with label symbols and one A2UI reply with an unused state key. All five ran unchanged. Post hoc final counts were **OpenUI 44, Daero program 42, A2UI 29 and json-render 26**. Missing edit times put OpenUI between 40 and 44 by 30 seconds. The added A2UI reply took 70.53 seconds to generate.
+
 <details>
 <summary>Show passing calculators over the first 100 seconds</summary>
 
@@ -164,8 +198,6 @@ A first edit counted only if the app also passed the label, input order, initial
 </details>
 
 **Daero program met the prespecified criteria against json-render and A2UI Lit** on this task. The one-case lead over OpenUI Lang was inconclusive. Daero outline was secondary. These findings apply to the tested calculator prompts and integrations.
-
-**The harness excluded five working replies.** [Checking all 27 exclusions](research/comparison/json-audit/README.md#english) recovered four OpenUI replies with label symbols and one A2UI reply with an unused state key. All five ran unchanged. Post hoc final counts were **OpenUI 44, Daero program 42, A2UI 29 and json-render 26**. Missing edit times put OpenUI between 40 and 44 by 30 seconds. The added A2UI reply took 70.53 seconds to generate.
 
 On **33/48** requests, Daero program’s first correct edit took less time than OpenUI took to finish generating its reply. The reverse held on **7 to 9**. These [post hoc bounds](research/comparison/latency/README.md#english) rely on waiting for the entire reply before rendering. A separate [arithmetic check](research/comparison/equivalence/README.md#english) found **46/48 equivalent formulas for each** when the four replies were included.
 

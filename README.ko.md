@@ -1,10 +1,10 @@
 # Daero
 
-**하고 싶은 일을 말하거나 쓰면, 브라우저에서 바로 조작할 수 있는 작은 앱이 만들어집니다.**
+**말하거나 입력한 목표를 브라우저에서 바로 쓸 수 있는 작은 앱으로 만듭니다.** 숫자를 바꾸거나 기록을 추가하면 같은 화면에서 결과가 다시 계산됩니다.
 
 [**데모 열기 ↗**](https://goonbamm.github.io/Daero/) · [생성 과정 보기](https://goonbamm.github.io/Daero/#process) · [음성 예시](https://goonbamm.github.io/Daero/#listen) · [오프라인 ZIP](demo/Daero.zip?raw=true) · [SDK](docs/sdk.md) · [English](README.md)
 
-[**오픈소스 비교 48문항**](#다른-오픈소스와의-비교) · [계산 앱 비교](demo/Daero-calculator-benchmark.zip?raw=true) · [기록 앱 만들기](demo/Daero-records-lab.zip?raw=true) · [모델 학습](research/scale/README.md)
+[문장에서 앱까지](#한-문장이-앱이-되는-과정) · [최신 실험](#같은-입력-다른-계산) · [음성 인식](#음성을-어떻게-인식하나요) · [오픈소스 비교 48문항](#다른-오픈소스와의-비교)
 
 [![Daero에서 90일 안에 자전거 살 돈 45만 원을 모으겠다고 입력한 뒤 9만 원을 저축한 화면. 남은 금액은 36만 원이고 달성률은 20%입니다.](docs/media/daero.png)](https://goonbamm.github.io/Daero/)
 
@@ -17,36 +17,6 @@
 3. **명세 → HTML 저장**으로 앱을 가져가세요. 저장한 파일에는 실행 코드와 초기값이 들어갑니다. 직접 입력한 기록은 현재 탭에만 남으며 새로고침하면 사라집니다.
 
 이름은 ‘말하는 대로’에서 따왔습니다. 한국어와 일부 영어 요청을 지원합니다. 글로 입력할 때는 계정이나 API 키가 필요 없습니다. [오프라인 버전](demo/README.md)에서도 같은 설계기를 씁니다.
-
-## 음성을 어떻게 인식하나요?
-
-**공개 데모의 앱 설계기는 인식된 문장을 읽습니다.** 음성 파형을 처리하는 일은 음성 인식기가 맡습니다. [마이크 처리 코드](public/app.js)는 브라우저의 Web Speech API에서 중간 인식문과 최종 인식문을 받습니다. 브라우저가 앞 단어를 정정할 수 있어, [세션](public/session.js)에 매번 최신 문장 전체를 전달합니다. 키보드로 입력하면 음성 인식을 건너뜁니다.
-
-[![브라우저 또는 선택한 음성 인식기가 마이크 소리를 글로 바꿉니다. 공개판과 연구판은 각각 텍스트를 해석해 팀별 점수를 합산하는 앱을 만듭니다.](docs/media/daero-voice-ko.svg)](docs/media/daero-voice-ko.svg)
-
-- **기본 마이크**는 브라우저의 `SpeechRecognition` 또는 `webkitSpeechRecognition`을 씁니다. 브라우저가 음성 인식 엔진을 선택하며 외부 서비스에 소리를 보낼 수 있습니다. Daero에는 이 엔진의 내부 인코더나 가중치가 제공되지 않습니다. [개인정보와 보안](SECURITY.md)
-- **[선택형 로컬 서버](examples/voice/README.md#한국어-설정)**는 16kHz 모노 음성(PCM)을 80ms씩 받아 Vosk 또는 [Zipformer](examples/voice/zipformer.py)로 인식합니다. Zipformer의 음성 인코더가 소리를 처리하고, 결합기(joiner)가 그 결과와 디코더가 읽은 이전 토큰 정보를 합쳐 다음 토큰을 예측합니다. 이 인식기는 별도로 설치합니다.
-- **[한국어 스트리밍 음성 실험](research/acoustic/incremental/scope/README.md)**은 로컬에서 마이크 소리를 80ms씩 받아 말하는 중에 입력란을 엽니다. 고정 Zipformer와 296,317개의 학습 계수를 사용합니다. [네 번째 CPU 시험](research/acoustic/incremental/scope/RESULTS.ko.md)에서 합성 음성으로 요청한 기록 앱 120건 중 95건이 실행 검사를 통과했고 89건은 말끝 전에 준비됐습니다. 미지원 요청 60건에 9번 잘못 답했고, [별도 자유 목표 36건](research/acoustic/incremental/scope/results/FREE.ko.md)은 하나도 해결하지 못했습니다. [내 목소리로 세 방법 비교하기](research/acoustic/selfcheck/README.md) · [여섯 경로 재생 파일](research/acoustic/incremental/scope/results/replay.html?raw=true) · [세 번째 시험](research/acoustic/incremental/agreement/README.md)
-
-그림의 왼쪽과 오른쪽은 같은 요청을 두 버전으로 처리한 예입니다. **공개 데모**에서는 아래의 기본 설계기가 동작합니다. [연구판](research/relations/README.md)은 문자 조각을 32차원 벡터로 바꿔 규칙이 만든 후보의 순위를 매깁니다. 99,496개는 이 선택기의 계수 수입니다.
-
-**내 목소리로 비교하려면** Node 22 이상과 [uv](https://docs.astral.sh/uv/getting-started/installation/)를 설치한 컴퓨터에서 아래 명령을 실행한 뒤, 같은 컴퓨터의 Chromium에서 `http://127.0.0.1:8787/check`를 여세요. [첫 실행](research/acoustic/selfcheck/README.md) 때 약 126.3MiB의 한국어 모델과 Python 패키지를 받습니다. 이 비교 화면은 음성을 로컬에서만 처리합니다.
-
-```sh
-uv run research/acoustic/try_voice.py --download
-```
-
-## 어떤 모델을 쓰나요?
-
-기본 모드는 브라우저에서 과제별 예측 모델과 규칙을 조합합니다. **사전 학습한 기반 언어 모델은 없습니다.** 릿지 회귀와 평균 퍼셉트론으로 문장의 단서를 찾고, 수량 분류기와 합성곱 신경망으로 계산과 기록 요청을 해석합니다. 컴파일러가 해석 결과를 실행 코드로 바꿉니다.
-
-| 측정 대상 | 크기 |
-| --- | ---: |
-| 모델 11개의 저장 계수 합계 | 320,701개 |
-| 모델 데이터 파일 합계 | 1,201,977바이트 (약 1.15 MiB) |
-| 코드·그림·예시 음성을 포함한 데모 HTML | 3,693,310바이트 (약 3.52 MiB) |
-
-계수 수는 서로 다른 모델에서 저장한 가중치와 편향의 합입니다. 파일 용량은 압축 전 기준이며 음성 인식기와 선택형 생성 모델은 제외했습니다. [모델별 크기와 학습 방식](docs/models.md)을 확인하거나 저장소에서 `npm run size:models`로 재현하세요.
 
 ## 한 문장이 앱이 되는 과정
 
@@ -65,6 +35,9 @@ flowchart LR
   C -->|결과 표시| D["입력란과 표"]
   D -->|기록 추가 · 조건 변경| C
 ```
+
+<details>
+<summary>중간 문장, 실제 생성 코드와 입력 예시 보기</summary>
 
 ### 말이 끝나기 전에 준비하는 일
 
@@ -95,6 +68,60 @@ flowchart LR
 | 하린 | 2 | 215 | 유리 |
 
 처음에는 하린의 평균 두께 **2.5**, 최대 무게 **240**이 보입니다. **일치 재질**을 ‘도자기’로 바꾸면 도윤의 **6**, **280**이 보입니다. 같은 프로그램이 기존 기록을 다시 계산하므로 문장을 다시 해석하거나 모델 응답을 기다릴 필요가 없습니다.
+
+</details>
+
+## 같은 입력, 다른 계산
+
+택시비를 **한 번 탈 때마다** 만 원까지 돌려줄 때와 **한 사람당** 만 원까지 돌려줄 때, 입력란은 같아도 계산 순서가 달라집니다. 아래 두 금액은 기준 앱의 정답입니다. 기존 관계 설계기는 두 요청 모두 놓쳤습니다.
+
+[![건별 한도라면 14,000원, 인당 한도라면 10,000원입니다. 기존 관계 설계기는 두 요청 모두 실패했습니다.](docs/media/intent-ko.svg)](docs/media/intent-ko.svg)
+
+**왜 후보를 더 잘 고르는 것만으로는 부족할까요?** 한국어 개발 요청 64건 중 33건에서는 후보가 없었고, 19건은 필수 입력이 맞지 않았습니다. 5건은 계산 등이 틀렸습니다. 최대 네 후보를 전부 검사해도 첫 선택과 똑같이 **7건**만 통과했습니다. 다음 과제는 요청에서 입력과 계산 순서를 직접 구성하는 것입니다.
+
+| 기존 설계 경로 | 원문 64건 | 합성 발화 128건 | 수동 종료 후 코드 준비 p95 |
+| --- | ---: | ---: | ---: |
+| 공개판 설계기 | 4 | 4 | 94.6ms |
+| 기존 경로도 쓰는 통합 연구판 | 9 | 8 | 94.3ms |
+| Zipformer 음향 특징으로 직접 예측 | 해당 없음 | 0 | 71.3ms |
+
+32개 상황에서 두 목표씩 만들고 각각 두 음색으로 합성했습니다. 표의 건수는 입력과 조작을 바꿔도 기대한 결과가 나온 경우입니다. 음성 실험에서는 동일한 로컬 인식기를 사용했습니다. 시간은 예열된 CPU에서 패킷별 처리 시간과 대기를 합산했고, 오답과 제안이 없는 경우도 포함합니다.
+
+**말끝부터 화면까지는 얼마나 걸릴까요?** 자동 종료는 128개 중 13개를 끝까지 받지 못했습니다. 나머지 115개에서 연구판의 음성 파일 끝부터 화면 갱신 기회까지는 p95 **1.75초**로 추정했습니다. 이 값에는 무음 대기가 들어갑니다. 실제 휴대폰에서의 지연은 아직 측정하지 않았습니다.
+
+**데이터 제작 현황** · AI가 작성한 첫 요청 1,024건 중 계산 중복이나 해석 이견이 있는 상황을 제외해 640건을 남겼습니다. 학습·개발용 기준 앱 320개의 실행 결과를 독립 계산과 20,486개 시점에서 대조했습니다. 위 점수는 기존 모델의 개발 진단입니다. 사람 검수와 새 모델 학습은 남아 있습니다.
+
+[실험 기준 코드](https://github.com/goonbamm/Daero/tree/929a3619be30b7f57f6331cbde125787cfa09033) · [관계 설계기](research/relations/README.md) · [음성 경로](research/acoustic/incremental/scope/README.md) · [데이터와 검증 방법](research/intent-data/README.md) · [실험 보고서](research/intent-data/REPORT.ko.md)
+
+## 음성을 어떻게 인식하나요?
+
+**공개 데모의 앱 설계기는 인식된 문장을 읽습니다.** 음성 파형을 처리하는 일은 음성 인식기가 맡습니다. [마이크 처리 코드](public/app.js)는 브라우저의 Web Speech API에서 중간 인식문과 최종 인식문을 받습니다. 브라우저가 앞 단어를 정정할 수 있어, [세션](public/session.js)에 매번 최신 문장 전체를 전달합니다. 키보드로 입력하면 음성 인식을 건너뜁니다.
+
+[![브라우저 또는 선택한 음성 인식기가 마이크 소리를 글로 바꿉니다. 공개판과 연구판은 각각 텍스트를 해석해 팀별 점수를 합산하는 앱을 만듭니다.](docs/media/daero-voice-ko.svg)](docs/media/daero-voice-ko.svg)
+
+- **기본 마이크**는 브라우저의 `SpeechRecognition` 또는 `webkitSpeechRecognition`을 씁니다. 브라우저가 음성 인식 엔진을 선택하며 외부 서비스에 소리를 보낼 수 있습니다. Daero에는 이 엔진의 내부 인코더나 가중치가 제공되지 않습니다. [개인정보와 보안](SECURITY.md)
+- **[선택형 로컬 서버](examples/voice/README.md#한국어-설정)**는 16kHz 모노 음성(PCM)을 80ms씩 받아 Vosk 또는 [Zipformer](examples/voice/zipformer.py)로 인식합니다. Zipformer의 음성 인코더가 소리를 처리하고, 결합기(joiner)가 그 결과와 디코더가 읽은 이전 토큰 정보를 합쳐 다음 토큰을 예측합니다. 이 인식기는 별도로 설치합니다.
+- **[한국어 스트리밍 음성 실험](research/acoustic/incremental/scope/README.md)**은 로컬에서 마이크 소리를 80ms씩 받아 말하는 중에 입력란을 엽니다. 고정 Zipformer와 296,317개의 학습 계수를 사용합니다. [네 번째 CPU 시험](research/acoustic/incremental/scope/RESULTS.ko.md)에서 합성 음성으로 요청한 기록 앱 120건 중 95건이 실행 검사를 통과했고 89건은 말끝 전에 준비됐습니다. 미지원 요청 60건에 9번 잘못 답했고, [별도 자유 목표 36건](research/acoustic/incremental/scope/results/FREE.ko.md)은 하나도 해결하지 못했습니다. [내 목소리로 세 방법 비교하기](research/acoustic/selfcheck/README.md) · [여섯 경로 재생 파일](research/acoustic/incremental/scope/results/replay.html?raw=true) · [세 번째 시험](research/acoustic/incremental/agreement/README.md)
+
+그림의 왼쪽과 오른쪽은 같은 요청을 두 버전으로 처리한 예입니다. **공개 데모**에서는 아래의 기본 설계기가 동작합니다. [연구판](research/relations/README.md)은 문자 조각을 32차원 벡터로 바꿔 규칙이 만든 후보의 순위를 매깁니다. 99,496개는 이 선택기의 계수 수입니다.
+
+**내 목소리로 비교하려면** Node 22 이상과 [uv](https://docs.astral.sh/uv/getting-started/installation/)를 설치한 컴퓨터에서 아래 명령을 실행한 뒤, 같은 컴퓨터의 Chromium에서 `http://127.0.0.1:8787/check`를 여세요. [첫 실행](research/acoustic/selfcheck/README.md) 때 약 126.3MiB의 한국어 모델과 Python 패키지를 받습니다. 이 비교 화면은 음성을 로컬에서만 처리합니다.
+
+```sh
+uv run research/acoustic/try_voice.py --download
+```
+
+## 어떤 모델을 쓰나요?
+
+기본 모드는 브라우저에서 과제별 예측 모델과 규칙을 조합합니다. **사전 학습한 기반 언어 모델은 없습니다.** 릿지 회귀와 평균 퍼셉트론으로 문장의 단서를 찾고, 수량 분류기와 합성곱 신경망으로 계산과 기록 요청을 해석합니다. 컴파일러가 해석 결과를 실행 코드로 바꿉니다.
+
+| 측정 대상 | 크기 |
+| --- | ---: |
+| 모델 11개의 저장 계수 합계 | 320,701개 |
+| 모델 데이터 파일 합계 | 1,201,977바이트 (약 1.15 MiB) |
+| 코드·그림·예시 음성을 포함한 데모 HTML | 3,693,310바이트 (약 3.52 MiB) |
+
+계수 수는 서로 다른 모델에서 저장한 가중치와 편향의 합입니다. 파일 용량은 압축 전 기준이며 음성 인식기와 선택형 생성 모델은 제외했습니다. [모델별 크기와 학습 방식](docs/models.md)을 확인하거나 저장소에서 `npm run size:models`로 재현하세요.
 
 ## 소스에서 실행하기
 
@@ -132,6 +159,9 @@ app.session.begin().commit(goal)
 
 Daero는 기록장, 계산기, 목표 추적기 같은 작은 앱을 연구하는 프로젝트입니다. 화면이 빨리 떠도 조건을 잘못 읽거나 필요한 연산을 놓칠 수 있습니다. 임의의 앱을 안정적으로 생성하거나 외부 서비스의 데이터를 가져오는 기능은 지원하지 않습니다.
 
+<details>
+<summary>이전 72문항 평가와 음성 40건 결과</summary>
+
 [처음 보는 한국어 요청 72개로 진행한 실험](research/unseen/README.md#한국어)에서는 구현을 고정한 뒤 독립적인 AI 작성자가 문제를 만들었습니다. 베이스라인은 기존 Daero [99f8565](https://github.com/goonbamm/Daero/commit/99f8565d4b49d77ebe8c1006721240934711f269), 비교 대상은 [f094632](https://github.com/goonbamm/Daero/commit/f0946329c34a3cfcbd69a0fe72f2673994715f5e)입니다. 같은 요청에 대한 두 버전의 첫 시도 통과 수를 비교했습니다. 화면 시간은 오답을 포함해 글 입력부터 두 번째 화면 갱신까지 측정했습니다.
 
 | 요청 종류 | 이전 버전 → 실험 버전 통과 | 화면 시간 중앙값 | 화면 시간 p95 |
@@ -141,6 +171,8 @@ Daero는 기록장, 계산기, 목표 추적기 같은 작은 앱을 연구하�
 | 자유 요청 | 0/12 → 0/12 | 측정 안 함 | 측정 안 함 |
 
 [음성 실험](research/conversation/RESULTS.md#한국어)에서는 발화 종료 후 250 ms 안에 첫 동작까지 맞는지 따로 확인했습니다. 같은 Zipformer 음성 인식기로 합성 음성 40개를 처리했을 때 기본 정책은 2개, 짧은 쉼에서 초안을 만들고 인식 후보를 더 탐색하는 정책은 6개가 통과했습니다. [두 정책의 차이](research/conversation/PLAN.md)
+
+</details>
 
 ### 다른 오픈소스와의 비교
 
@@ -156,6 +188,8 @@ Daero는 기록장, 계산기, 목표 추적기 같은 작은 앱을 연구하�
 | A2UI · Lit | 0/48 | 0/48 | 20/48 | 28/48 | 59.34초 | 83.24초 |
 | Daero outline | 7/48 | 37/48 | 37/48 | 37/48 | 11.98초 | 16.28초 |
 
+**비교용 검사기가 유효한 답 5개를 걸렀습니다.** [실행 전에 거절된 27건을 재검사](research/comparison/json-audit/README.md)하자 OpenUI 4개와 A2UI 1개가 원문 그대로 통과했습니다. 이때 최종 통과는 **OpenUI 44개, Daero program 42개, A2UI 29개, json-render 26개**입니다. 원래 조작 시각이 없어 OpenUI의 30초 통과는 40~44개로만 추정할 수 있습니다. 추가로 통과한 A2UI 답은 생성에만 70.53초가 걸렸습니다.
+
 <details>
 <summary>0~100초에 걸쳐 실제로 조작할 수 있었던 계산 앱 수 보기</summary>
 
@@ -164,8 +198,6 @@ Daero는 기록장, 계산기, 목표 추적기 같은 작은 앱을 연구하�
 </details>
 
 이번 조건에서 **Daero program은 json-render와 A2UI Lit을 상대로 사전 기준을 충족**했습니다. OpenUI Lang과의 차이는 한 건으로 판단을 보류했습니다. outline은 보조 비교입니다. 결과는 이 계산 과제와 실행기 연결 방식에 한정됩니다.
-
-**비교용 검사기가 유효한 답 5개를 걸렀습니다.** [실행 전에 거절된 27건을 재검사](research/comparison/json-audit/README.md)하자 OpenUI 4개와 A2UI 1개가 원문 그대로 통과했습니다. 이때 최종 통과는 **OpenUI 44개, Daero program 42개, A2UI 29개, json-render 26개**입니다. 원래 조작 시각이 없어 OpenUI의 30초 통과는 40~44개로만 추정할 수 있습니다. 추가로 통과한 A2UI 답은 생성에만 70.53초가 걸렸습니다.
 
 **48개 중 33개**에서 Daero program의 첫 정답 조작까지 걸린 시간이 OpenUI의 생성 시간보다 짧았습니다. 반대 방향은 **7~9개**입니다. [이 사후 분석](research/comparison/latency/README.md)은 전체 답을 받은 뒤 그리는 방식에 한정됩니다. 명칭 기호를 허용하고 [계산식만 대조](research/comparison/equivalence/README.md)하면 두 형식 모두 **46/48**이 정답 식과 일치합니다.
 
