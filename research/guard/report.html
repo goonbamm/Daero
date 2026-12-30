@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+  />
+  <title>Daero • 목적과 계산을 대조한 48개 요청</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      color: #182037;
+      margin: 0;
+      font:
+        16px/1.6 system-ui,
+        sans-serif;
+      letter-spacing: -0.03em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    header {
+      border-bottom: 1px solid #dce1eb;
+    }
+    header > div,
+    main {
+      max-width: 1010px;
+      margin: auto;
+      padding: 0 24px;
+    }
+    header > div {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-block: 17px;
+      font-size: 14px;
+      color: #515e7c;
+    }
+    strong {
+      color: #2e50ec;
+    }
+    header b {
+      font-size: 24px;
+      color: #131a2e;
+      letter-spacing: -1.4px;
+    }
+    header span:last-child {
+      margin-left: auto;
+      font: 12px monospace;
+    }
+    h1,
+    h2 {
+      line-height: 1.3;
+      letter-spacing: -0.05em;
+    }
+    h1 {
+      font-size: clamp(29px, 4.7vw, 48px);
+      margin: 42px 0 12px;
+    }
+    h2 {
+      margin: 40px 0 12px;
+      font-size: 24px;
+    }
+    p {
+      margin: 10px 0;
+      color: #43526e;
+    }
+    button,
+    select {
+      border: 1px solid #c8d0e3;
+      background: white;
+      border-radius: 9px;
+      color: #253350;
+      font: inherit;
+      font-size: 14px;
+      padding: 9px 13px;
+      cursor: pointer;
+    }
+    button[aria-pressed='true'] {
+      background: #2e50ec;
+      color: white;
+      border-color: transparent;
+    }
+    button:hover,
+    select:hover {
+      border-color: #2e50ec;
+    }
+    nav,
+    .flex {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav {
+      margin: 28px 0 15px;
+    }
+    table {
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    th,
+    td {
+      text-align: right;
+      padding: 10px 9px;
+      border-bottom: 1px solid #e1e6ef;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+    th {
+      font-size: 13px;
+      color: #556484;
+      background: #f5f7fb;
+    }
+    .active {
+      color: #2347ed;
+      background: #eef3ff;
+      font-weight: 650;
+    }
+    meter {
+      width: 110px;
+      vertical-align: middle;
+      margin-right: 14px;
+      height: 14px;
+      accent-color: #3152ea;
+    }
+    meter::-webkit-meter-bar {
+      background: #dfe6f2;
+      border: none;
+    }
+    meter::-webkit-meter-optimum-value {
+      background: #3152ea;
+    }
+    .note,
+    footer {
+      font-size: 14px;
+      color: #52607b;
+    }
+    section {
+      margin-top: 18px;
+      border: 1px solid #d8dfee;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+    }
+    #grid button {
+      padding: 8px 0;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    #grid button.good:not([aria-pressed='true']) {
+      background: #dff7ee;
+      color: #086b52;
+      border-color: #90d3bd;
+    }
+    #grid button.missing:not([aria-pressed='true']) {
+      background: #f4f5f9;
+      color: #707c94;
+      border-color: #e6eaf2;
+    }
+    blockquote {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.6;
+      margin: 0;
+      background: #f5f8ff;
+      padding: 20px;
+    }
+    article {
+      padding: 15px 20px;
+    }
+    article p {
+      margin: 5px 0 12px;
+    }
+    details {
+      padding: 12px 0;
+      border-top: 1px solid #e1e6ef;
+    }
+    summary {
+      cursor: pointer;
+      color: #2948bb;
+      font-weight: 600;
+    }
+    pre {
+      padding: 16px;
+      background: #171e33;
+      color: #e6edff;
+      font: 13px/1.65 monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      border-radius: 9px;
+    }
+    footer {
+      border-top: 1px solid #dce2ef;
+      margin: 30px 0 50px;
+      padding-top: 20px;
+    }
+    @media (max-width: 650px) {
+      header > div,
+      main {
+        padding-inline: 15px;
+      }
+      body {
+        font-size: 15px;
+      }
+      header span:last-child,
+      meter {
+        display: none;
+      }
+      td,
+      th {
+        font-size: 12px;
+        padding: 9px 4px;
+      }
+      #grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      blockquote {
+        font-size: 16px;
+      }
+      nav button {
+        padding-inline: 9px;
+      }
+      select {
+        max-width: 100%;
+      }
+      article,
+      blockquote {
+        padding: 14px;
+      }
+    }
+  </style>
+  <header>
+    <div><b>Daero</b><span>CPU 실험 보고서</span><span>f45ac4b · CPU</span></div>
+  </header>
+  <main>
+    <h1>조건을 검사해도, 목적을 잘못 읽으면 틀립니다</h1>
+    <p>
+      다섯 방식 모두 새 자유 요청 32개에서 바로 쓸 수 있는 앱을 만들지 못했습니다. 별도 계산
+      진단에서는 16개 중 8개가 검사 대상이었습니다. 처음부터 검사를 통과한 3개는 모두 정답이었고
+      <strong>교정한 5개는 모두 오답</strong>이었습니다.
+    </p>
+    <nav><button id="free">자유 요청 32개</button><button id="records">계산 진단 16개</button></nav>
+    <table>
+      <thead>
+        <tr>
+          <th>방식</th>
+          <th>성공</th>
+          <th>제안</th>
+          <th>p50 (ms)</th>
+          <th>p95 (ms)</th>
+        </tr>
+      </thead>
+      <tbody id="summary"></tbody>
+    </table>
+    <p id="explain" class="note"></p>
+    <h2>요청별 결과</h2>
+    <div class="flex">
+      <select id="mode" aria-label="설계 방식"></select
+      ><span class="note">초록은 성공, 흰색은 실패, 회색은 미제안입니다.</span>
+    </div>
+    <div id="grid"></div>
+    <section aria-live="polite">
+      <blockquote id="prompt"></blockquote>
+      <article>
+        <strong id="verdict"></strong>
+        <p id="detail"></p>
+        <p id="criterion"></p>
+        <p class="note" id="relation"></p>
+        <details id="history">
+          <summary>입력 순서와 기대값</summary>
+          <pre id="trace"></pre>
+        </details>
+        <details id="code">
+          <summary>처음 제안한 앱 정의</summary>
+          <pre id="source"></pre>
+        </details>
+      </article>
+    </section>
+    <h2>기존 계산은 얼마나 유지했나</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>기존 문항</th>
+          <th>병렬</th>
+          <th>모델 B</th>
+          <th>검사 생략</th>
+          <th>검증기</th>
+        </tr>
+      </thead>
+      <tbody id="dev"></tbody>
+    </table>
+    <p>
+      처음 두 줄은 규칙을 개발한 자료이고 나머지 두 줄은 이전 시험의 회귀 검사입니다. 네 묶음에서
+      병렬 모델의 정답은 모두 유지했습니다. 새 계산 진단에서는 사람별 여행 경비를 더하는 한 문항을
+      잃었습니다.
+    </p>
+    <h2>스트리밍 음성 128개</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>경로</th>
+          <th>성공</th>
+          <th>수동 종료 p95</th>
+          <th>무음 대기 포함 p95</th>
+        </tr>
+      </thead>
+      <tbody id="old"></tbody>
+    </table>
+    <p>
+      저장된 Zipformer 합성 음성 패킷 기록에 CPU 설계 처리 실측을 합산했습니다. 기존 병렬 모델 대비
+      6건을 새로 맞혔고 1건을 잃었습니다. 자동 종료에서 잘린 13건을 제외한 115건에 한해 무음
+      대기까지 포함했습니다.
+    </p>
+    <footer>
+      세 명의 독립 AI 작성자가 코드 동결 후 새 요청을 작성했습니다. 실제 사용자 조사 결과가
+      아닙니다. CPU는 Intel Xeon Platinum 8573C, Node.js 24.22.3입니다. 텍스트는 예열 후 각 문항을
+      10회씩 교차 측정했습니다. 세션 생성부터 첫 확정까지의 시간에 보류를 포함하며 렌더링과 초기
+      모델 로딩은 제외했습니다.
+    </footer>
+  </main>
+  <script>
+    const data = __RESULTS__
+    const names = {
+      release: '공개판',
+      parallel: '기존 병렬',
+      unchecked: '검사 생략',
+      selected: '모델 B',
+      guard: '검증기',
+    }
+    const why = {
+      'no offer': '앱을 제안하지 않았습니다.',
+      input: '필요한 입력이 맞지 않습니다.',
+      display: '필요한 출력 형식이 없습니다.',
+      match: '모든 단계와 취소·재입력이 일치했습니다.',
+      'value-or-control': '첫 계산 또는 저장에 실패했습니다.',
+      'value-or-state': '입력 후 계산값 또는 저장 상태가 달랐습니다.',
+      'no-program': '검사 가능한 단일 프로그램이 아닙니다.',
+      'no-submit': '저장할 수 없습니다.',
+      'missing-input': '필수 입력이 빠졌습니다.',
+    }
+    const $ = (s) => document.getElementById(s)
+    let track = 'records',
+      index = 6
+    for (const [value, title] of Object.entries(names)) $('mode').add(new Option(title, value))
+    $('mode').value = 'guard'
+    const fmt = (x) => JSON.stringify(x)
+    function draw() {
+      const mode = $('mode').value
+      for (const name of ['free', 'records']) $(name).setAttribute('aria-pressed', name === track)
+      $('summary').replaceChildren()
+      for (const [k, s] of Object.entries(data.summary[track])) {
+        const tr = $('summary').insertRow()
+        if (mode === k) tr.className = 'active'
+        for (const v of [
+          names[k],
+          s.hit + ' / ' + s.n,
+          s.offered,
+          s.ms.p50.toFixed(2),
+          s.ms.p95.toFixed(2),
+        ])
+          tr.insertCell().textContent = v
+        const bar = document.createElement('meter')
+        bar.max = s.n
+        bar.value = s.hit
+        bar.setAttribute('aria-label', names[k] + ' 성공 수')
+        tr.cells[1].prepend(bar)
+      }
+      const list = data[track],
+        item = list[index],
+        id = item.id,
+        x = data.grades[id][mode],
+        a = data.answers[id][mode]
+      $('explain').textContent =
+        track === 'free'
+          ? '같은 출력은 한 번만 검토했습니다. 평가자는 모델 이름을 보지 않고 29개 제안을 검토했습니다. 독립 재검토에서도 통과한 앱은 없었습니다.'
+          : '독립 Python 정답 131개를 기준으로 연속 입력, 취소, 재입력까지 검사했습니다. 모든 시점이 맞아야 성공입니다. 입력 이름과 단위는 점수에 포함하지 않았습니다.'
+      $('grid').replaceChildren()
+      list.forEach(({ id }, i) => {
+        const b = document.createElement('button'),
+          r = data.grades[id][mode]
+        b.textContent = id
+        b.className = r.hit ? 'good' : r.offered ? '' : 'missing'
+        b.setAttribute('aria-pressed', i === index)
+        b.setAttribute('aria-label', id + ' ' + (r.hit ? '성공' : r.offered ? '실패' : '미제안'))
+        b.onclick = () => {
+          index = i
+          draw()
+        }
+        $('grid').append(b)
+      })
+      $('prompt').textContent = id + '   “' + item.text + '”'
+      $('verdict').textContent =
+        names[mode] + '  ·  ' + (x.hit ? '기능 통과' : x.offered ? '실패' : '미제안')
+      $('detail').textContent =
+        (why[x.reason] || x.reason) +
+        (x.example
+          ? '  ' +
+            x.example.step +
+            '번째 입력의 기대값은 ' +
+            fmt(x.example.expected) +
+            '이고 실제 값은 ' +
+            fmt(x.example.observed) +
+            '입니다.'
+          : '')
+      $('criterion').textContent = item.success
+        ? '통과하려면 · ' + item.success
+        : '필수 입력은 ' + item.fields.map((f) => f[1]).join(', ') + '입니다.'
+      const d = data.decisions[id]
+      const c = d.contract
+      const paths = {
+        parallel: '병렬 모델에 위임',
+        interactive: '직접 조작 기능',
+        external: '외부 연동 필요',
+        blocked: '기존 제한',
+        B: '모델 B 원안 채택',
+        repair: '한 차례 교정',
+        unverified: '검사 실패',
+      }
+      const operation = {
+        x: '원래 값',
+        sub: '빼기',
+        mul: '곱하기',
+        add: '더하기',
+        div: '나누기',
+        positiveDiff: '차이가 음수이면 0',
+      }
+      const reduce = {
+        sum: '합계',
+        mean: '평균',
+        low: '최솟값',
+        high: '최댓값',
+        count: '건수',
+        raw: '목록',
+        distinct: '중복 없는 목록',
+      }
+      const detail = ['검증기 경로 · ' + paths[d.path]]
+      if (c.scope === 'record') {
+        detail.push(
+          '인식한 입력 · ' +
+            [
+              c.key && (c.groupName || '이름'),
+              c.numbers && '숫자 ' + c.numbers + '개',
+              c.flag && c.flag + ' 여부',
+            ]
+              .filter(Boolean)
+              .join(', ')
+        )
+        detail.push(
+          '계산 · ' +
+            [
+              c.write === 'append' ? '누적 저장' : '같은 항목 갱신',
+              operation[c.map],
+              c.group && '그룹별',
+              reduce[c.reduce],
+            ]
+              .filter(Boolean)
+              .join(' → ')
+        )
+        const terms = [
+          c.flag && c.flag + (c.polarity === 'yes' ? ' 표시' : ' 미표시'),
+          ...c.bound.map(
+            (b) => b.n + ' ' + { gt: '초과', ge: '이상', lt: '미만', le: '이하' }[b.op]
+          ),
+        ].filter(Boolean)
+        detail.push('조건 · ' + (terms.join(c.logic === 'or' ? ' 또는 ' : ' 그리고 ') || '없음'))
+        for (const a of d.checks)
+          detail.push(a.candidate + ' · ' + (a.issues.join(', ') || '인식한 조건과 구조 일치'))
+      } else detail.push('검증 대상 밖이므로 구조 검사 결과가 없습니다.')
+      $('relation').style.whiteSpace = 'pre-line'
+      $('relation').textContent =
+        mode === 'guard'
+          ? detail.join('\n')
+          : '검증기를 선택하면 같은 문장의 검사 경로를 확인할 수 있습니다.'
+      $('history').hidden = !item.rows
+      $('trace').textContent =
+        item.rows
+          ?.map((r, i) => i + 1 + '   ' + fmt(r) + '  →  ' + fmt(item.expected[i]))
+          .join('\n') || ''
+      $('code').hidden = !a.length
+      $('source').textContent = (a.length === 1 && a[0]?.source) || JSON.stringify(a, null, 2)
+    }
+    $('free').onclick = () => {
+      track = 'free'
+      index = 17
+      draw()
+    }
+    $('records').onclick = () => {
+      track = 'records'
+      index = 6
+      draw()
+    }
+    $('mode').onchange = draw
+    for (const [k, label] of Object.entries({
+      older: '개발 · 기존 64',
+      contrast: '개발 · 대조 56',
+      parallel: '회귀 · 16',
+      execute: '회귀 · 32',
+    })) {
+      const row = $('dev').insertRow(),
+        item = data.dev[k]
+      for (const x of [label, item.parallel, item.selected, item.unchecked, item.guard])
+        row.insertCell().textContent = x
+    }
+    for (const k of ['parallel', 'selected', 'guard']) {
+      const row = $('old').insertRow(),
+        v = data.speech.full[k]
+      for (const x of [
+        names[k],
+        v.hit,
+        v.latencyMs.p95.toFixed(1) + ' ms',
+        data.speech.auto[k].endAfterFileMsIfComplete.p95.toFixed(1) + ' ms',
+      ])
+        row.insertCell().textContent = x
+    }
+    draw()
+  </script>
+</html>
