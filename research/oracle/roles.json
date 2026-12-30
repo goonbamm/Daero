@@ -1,0 +1,10857 @@
+[
+  {
+    "id": 1,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "참여자",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\",\"",
+        "inputs": []
+      },
+      {
+        "op": "@split",
+        "value": "",
+        "inputs": [
+          3,
+          4
+        ]
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "@trim",
+        "value": "",
+        "inputs": [
+          6
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          5,
+          7
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          6,
+          0
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          8,
+          9
+        ]
+      },
+      {
+        "op": "@unique",
+        "value": "",
+        "inputs": [
+          10
+        ]
+      },
+      {
+        "op": "param",
+        "value": "n",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "내역",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          6,
+          1
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "n",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          14,
+          15
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          6,
+          17
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          16,
+          18,
+          1
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "2",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          6,
+          20
+        ]
+      },
+      {
+        "op": "@includes",
+        "value": "",
+        "inputs": [
+          21,
+          15
+        ]
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          21
+        ]
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          18,
+          23
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          22,
+          24,
+          1
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          19,
+          25
+        ]
+      },
+      {
+        "op": "@total",
+        "value": "",
+        "inputs": [
+          13,
+          26
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "6",
+        "inputs": []
+      },
+      {
+        "op": "@round",
+        "value": "",
+        "inputs": [
+          27,
+          28
+        ]
+      },
+      {
+        "op": "acc",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          30,
+          14
+        ]
+      },
+      {
+        "op": "@concat",
+        "value": "",
+        "inputs": [
+          31,
+          21
+        ]
+      },
+      {
+        "op": "@reduce",
+        "value": "",
+        "inputs": [
+          13,
+          2,
+          32
+        ]
+      },
+      {
+        "op": "@unique",
+        "value": "",
+        "inputs": [
+          33
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "사람",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "잔액",
+        "inputs": [
+          6
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          36,
+          1
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          35,
+          37
+        ]
+      },
+      {
+        "op": "<",
+        "value": "",
+        "inputs": [
+          36,
+          1
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          35,
+          39
+        ]
+      },
+      {
+        "op": "param",
+        "value": "a",
+        "inputs": []
+      },
+      {
+        "op": "param",
+        "value": "k",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "a",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "k",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          44,
+          17
+        ]
+      },
+      {
+        "op": "@slice",
+        "value": "",
+        "inputs": [
+          43,
+          1,
+          45
+        ]
+      },
+      {
+        "op": "@abs",
+        "value": "",
+        "inputs": [
+          36
+        ]
+      },
+      {
+        "op": "@total",
+        "value": "",
+        "inputs": [
+          46,
+          47
+        ]
+      },
+      {
+        "op": "param",
+        "value": "x",
+        "inputs": []
+      },
+      {
+        "op": "param",
+        "value": "y",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "낼",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "x",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "끝",
+        "inputs": [
+          51,
+          52
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "받을",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "y",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "끝",
+        "inputs": [
+          54,
+          55
+        ]
+      },
+      {
+        "op": "@min",
+        "value": "",
+        "inputs": [
+          53,
+          56
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          52,
+          17
+        ]
+      },
+      {
+        "op": "call",
+        "value": "끝",
+        "inputs": [
+          51,
+          58
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          55,
+          17
+        ]
+      },
+      {
+        "op": "call",
+        "value": "끝",
+        "inputs": [
+          54,
+          60
+        ]
+      },
+      {
+        "op": "@max",
+        "value": "",
+        "inputs": [
+          59,
+          61
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          57,
+          62
+        ]
+      },
+      {
+        "op": "@max",
+        "value": "",
+        "inputs": [
+          1,
+          63
+        ]
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          54
+        ]
+      },
+      {
+        "op": "@range",
+        "value": "",
+        "inputs": [
+          65
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          51,
+          52
+        ]
+      },
+      {
+        "op": "i",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          54,
+          68
+        ]
+      },
+      {
+        "op": "call",
+        "value": "송금",
+        "inputs": [
+          52,
+          68
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          67,
+          69,
+          70
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          66,
+          71
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "결제자",
+        "inputs": []
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          73,
+          0
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "금액",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          75,
+          1
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          74,
+          76
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "명단",
+        "inputs": []
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          78
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          79,
+          1
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          77,
+          80
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          73,
+          75,
+          78
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          13,
+          82
+        ]
+      },
+      {
+        "op": "write",
+        "value": "내역=",
+        "inputs": [
+          83
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"보내는분\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"받는분\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"금액\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          85,
+          86,
+          87
+        ]
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          51
+        ]
+      },
+      {
+        "op": "@range",
+        "value": "",
+        "inputs": [
+          89
+        ]
+      },
+      {
+        "op": "call",
+        "value": "행",
+        "inputs": [
+          68
+        ]
+      },
+      {
+        "op": "@concat",
+        "value": "",
+        "inputs": [
+          30,
+          91
+        ]
+      },
+      {
+        "op": "@reduce",
+        "value": "",
+        "inputs": [
+          90,
+          2,
+          92
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          21,
+          1
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          93,
+          94
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "여행 정산",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "결제자",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "금액",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "참여자",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "내역",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "명단",
+        "inputs": [
+          11
+        ]
+      },
+      {
+        "role": "function",
+        "label": "잔액",
+        "inputs": [
+          12,
+          29
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "사람",
+        "inputs": [
+          34
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "받을",
+        "inputs": [
+          38
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "낼",
+        "inputs": [
+          40
+        ]
+      },
+      {
+        "role": "function",
+        "label": "끝",
+        "inputs": [
+          41,
+          42,
+          48
+        ]
+      },
+      {
+        "role": "function",
+        "label": "송금",
+        "inputs": [
+          49,
+          50,
+          64
+        ]
+      },
+      {
+        "role": "function",
+        "label": "행",
+        "inputs": [
+          49,
+          72
+        ]
+      },
+      {
+        "role": "action",
+        "label": "기록",
+        "inputs": [
+          81,
+          84
+        ]
+      },
+      {
+        "role": "result",
+        "label": "송금표",
+        "format": "table",
+        "inputs": [
+          88,
+          95
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "기존개수",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          4,
+          1
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "목표개수",
+        "inputs": []
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          6,
+          4
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          5,
+          7,
+          1
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "목록",
+        "inputs": []
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          10,
+          1
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "재료",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          11,
+          12
+        ]
+      },
+      {
+        "op": "@find",
+        "value": "",
+        "inputs": [
+          9,
+          13
+        ]
+      },
+      {
+        "op": "param",
+        "value": "n",
+        "inputs": []
+      },
+      {
+        "op": "param",
+        "value": "w",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "n",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "w",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "배율",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          18,
+          19
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "밀가루",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          21,
+          1
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "100",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          23,
+          18
+        ]
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          24,
+          21
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          22,
+          25,
+          1
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          17,
+          20,
+          26
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          12,
+          2
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "색인",
+        "inputs": []
+      },
+      {
+        "op": "<",
+        "value": "",
+        "inputs": [
+          29,
+          1
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          28,
+          30
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "무게",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          12,
+          32
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          9,
+          33
+        ]
+      },
+      {
+        "op": "write",
+        "value": "목록=",
+        "inputs": [
+          34
+        ]
+      },
+      {
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          29,
+          1
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          19,
+          1
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          36,
+          37
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "수정무게",
+        "inputs": []
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          39,
+          19
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          12,
+          40
+        ]
+      },
+      {
+        "op": "@set",
+        "value": "",
+        "inputs": [
+          9,
+          29,
+          41
+        ]
+      },
+      {
+        "op": "write",
+        "value": "목록=",
+        "inputs": [
+          42
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"재료\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"그램\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"비율\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          44,
+          45,
+          46
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"밀가루\"",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "줄",
+        "inputs": [
+          48,
+          21
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          49
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          10,
+          0
+        ]
+      },
+      {
+        "op": "call",
+        "value": "줄",
+        "inputs": [
+          11,
+          51
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          9,
+          52
+        ]
+      },
+      {
+        "op": "@concat",
+        "value": "",
+        "inputs": [
+          50,
+          53
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "제빵 배율",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "기존개수",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "목표개수",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "밀가루",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "재료",
+        "format": "text",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "input",
+        "label": "무게",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "수정무게",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "목록",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "배율",
+        "inputs": [
+          8
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "색인",
+        "inputs": [
+          14
+        ]
+      },
+      {
+        "role": "function",
+        "label": "줄",
+        "inputs": [
+          15,
+          16,
+          27
+        ]
+      },
+      {
+        "role": "action",
+        "label": "등록",
+        "inputs": [
+          31,
+          35
+        ]
+      },
+      {
+        "role": "action",
+        "label": "목표무게수정",
+        "inputs": [
+          38,
+          43
+        ]
+      },
+      {
+        "role": "result",
+        "label": "배합",
+        "format": "table",
+        "inputs": [
+          47,
+          54
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "terms": [
+      {
+        "op": "true",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"🟦\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"🟨\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"🟥\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"⬜\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "8",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "판",
+        "inputs": []
+      },
+      {
+        "op": "i",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "색",
+        "inputs": []
+      },
+      {
+        "op": "@set",
+        "value": "",
+        "inputs": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "대칭",
+        "inputs": []
+      },
+      {
+        "op": "row",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          13,
+          7
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "7",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          14,
+          15
+        ]
+      },
+      {
+        "op": "col",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          16,
+          17
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          12,
+          18,
+          9
+        ]
+      },
+      {
+        "op": "@set",
+        "value": "",
+        "inputs": [
+          11,
+          19,
+          10
+        ]
+      },
+      {
+        "op": "write",
+        "value": "판=",
+        "inputs": [
+          20
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "픽셀 스튜디오",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "대칭",
+        "format": "check",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "색",
+        "format": "choice",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "판",
+        "inputs": [
+          6
+        ]
+      },
+      {
+        "role": "result",
+        "label": "그림",
+        "format": "grid",
+        "inputs": [
+          7,
+          8,
+          21
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "false",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "표",
+        "inputs": []
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "op": "@max",
+        "value": "",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "마침",
+        "inputs": []
+      },
+      {
+        "op": "!",
+        "value": "",
+        "inputs": [
+          8
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "후보",
+        "inputs": []
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          10,
+          0
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          9,
+          11
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "책",
+        "inputs": []
+      },
+      {
+        "op": "@includes",
+        "value": "",
+        "inputs": [
+          13,
+          10
+        ]
+      },
+      {
+        "op": "!",
+        "value": "",
+        "inputs": [
+          14
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          12,
+          15
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          13,
+          10
+        ]
+      },
+      {
+        "op": "write",
+        "value": "책=",
+        "inputs": [
+          17
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          3,
+          6
+        ]
+      },
+      {
+        "op": "write",
+        "value": "표=",
+        "inputs": [
+          19
+        ]
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          13
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          21,
+          6
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          22,
+          9
+        ]
+      },
+      {
+        "op": "true",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "write",
+        "value": "마침=",
+        "inputs": [
+          24
+        ]
+      },
+      {
+        "op": "i",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          3,
+          26
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "최다",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          27,
+          28
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          13,
+          29
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\", \"",
+        "inputs": []
+      },
+      {
+        "op": "@join",
+        "value": "",
+        "inputs": [
+          30,
+          31
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"투표 중\"",
+        "inputs": []
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          8,
+          32,
+          33
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          8,
+          1,
+          13
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          27,
+          36
+        ]
+      },
+      {
+        "op": "@set",
+        "value": "",
+        "inputs": [
+          3,
+          26,
+          37
+        ]
+      },
+      {
+        "op": "write",
+        "value": "표=",
+        "inputs": [
+          38
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"책\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"득표\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          40,
+          41
+        ]
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          43,
+          27
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          13,
+          44
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          8,
+          45,
+          1
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "책 투표",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "후보",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "책",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "표",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "마침",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "최다",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "role": "action",
+        "label": "등록",
+        "inputs": [
+          16,
+          18,
+          20
+        ]
+      },
+      {
+        "role": "action",
+        "label": "마감",
+        "inputs": [
+          23,
+          25
+        ]
+      },
+      {
+        "role": "result",
+        "label": "공동선두",
+        "format": "show",
+        "inputs": [
+          34
+        ]
+      },
+      {
+        "role": "result",
+        "label": "투표",
+        "format": "list",
+        "inputs": [
+          35,
+          39
+        ]
+      },
+      {
+        "role": "result",
+        "label": "집계",
+        "format": "table",
+        "inputs": [
+          42,
+          46
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"2026-01-01\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"09:00\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"18:00\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "종료",
+        "inputs": []
+      },
+      {
+        "op": "@minuteNumber",
+        "value": "",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "시작",
+        "inputs": []
+      },
+      {
+        "op": "@minuteNumber",
+        "value": "",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          6,
+          8
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "1440",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          9,
+          10
+        ]
+      },
+      {
+        "op": "%",
+        "value": "",
+        "inputs": [
+          11,
+          10
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "휴게분",
+        "inputs": []
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          12,
+          13
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "기록",
+        "inputs": []
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          16,
+          17
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "시급",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          18,
+          19
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "60",
+        "inputs": []
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          20,
+          21
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          15,
+          22
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "근무",
+        "inputs": []
+      },
+      {
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          24,
+          3
+        ]
+      },
+      {
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          13,
+          3
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          25,
+          26
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "출근일",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          28,
+          24
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          15,
+          29
+        ]
+      },
+      {
+        "op": "write",
+        "value": "기록=",
+        "inputs": [
+          30
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "급여",
+        "inputs": []
+      },
+      {
+        "op": "@sum",
+        "value": "",
+        "inputs": [
+          32
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"날짜\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"급여\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          34,
+          35
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          16,
+          3
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          15,
+          37
+        ]
+      },
+      {
+        "op": "@sumBy",
+        "value": "",
+        "inputs": [
+          32,
+          38
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "교대 급여",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "출근일",
+        "format": "date",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "시작",
+        "format": "time",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "종료",
+        "format": "time",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "input",
+        "label": "휴게분",
+        "format": "num",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "input",
+        "label": "시급",
+        "format": "num",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "기록",
+        "inputs": [
+          4
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "근무",
+        "inputs": [
+          14
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "급여",
+        "inputs": [
+          23
+        ]
+      },
+      {
+        "role": "action",
+        "label": "추가",
+        "inputs": [
+          27,
+          31
+        ]
+      },
+      {
+        "role": "result",
+        "label": "합계",
+        "format": "show",
+        "inputs": [
+          33
+        ]
+      },
+      {
+        "role": "result",
+        "label": "일별",
+        "format": "table",
+        "inputs": [
+          36,
+          39
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "false",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "앞",
+        "inputs": []
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          3,
+          0
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "대기",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "뒤",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          3,
+          6
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          5,
+          7
+        ]
+      },
+      {
+        "op": "write",
+        "value": "대기=",
+        "inputs": [
+          8
+        ]
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          10,
+          11
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "뒤집힘",
+        "inputs": []
+      },
+      {
+        "op": "!",
+        "value": "",
+        "inputs": [
+          13
+        ]
+      },
+      {
+        "op": "write",
+        "value": "뒤집힘=",
+        "inputs": [
+          14
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "@slice",
+        "value": "",
+        "inputs": [
+          5,
+          16
+        ]
+      },
+      {
+        "op": "write",
+        "value": "대기=",
+        "inputs": [
+          17
+        ]
+      },
+      {
+        "op": "write",
+        "value": "뒤집힘=",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "오답",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          5,
+          11
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          20,
+          21
+        ]
+      },
+      {
+        "op": "write",
+        "value": "오답=",
+        "inputs": [
+          22
+        ]
+      },
+      {
+        "op": "!",
+        "value": "",
+        "inputs": [
+          10
+        ]
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          20
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          25,
+          11
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          24,
+          26
+        ]
+      },
+      {
+        "op": "write",
+        "value": "대기=",
+        "inputs": [
+          20
+        ]
+      },
+      {
+        "op": "write",
+        "value": "오답=",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          13,
+          16,
+          11
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          21,
+          30
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"끝\"",
+        "inputs": []
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          10,
+          31,
+          32
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "어휘 카드",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "앞",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "뒤",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "대기",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "오답",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "뒤집힘",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "action",
+        "label": "추가",
+        "inputs": [
+          4,
+          9
+        ]
+      },
+      {
+        "role": "action",
+        "label": "뒤집기",
+        "inputs": [
+          12,
+          15
+        ]
+      },
+      {
+        "role": "action",
+        "label": "맞음",
+        "inputs": [
+          12,
+          18,
+          19
+        ]
+      },
+      {
+        "role": "action",
+        "label": "틀림",
+        "inputs": [
+          12,
+          23,
+          18,
+          19
+        ]
+      },
+      {
+        "role": "action",
+        "label": "재시험",
+        "inputs": [
+          27,
+          28,
+          29,
+          19
+        ]
+      },
+      {
+        "role": "result",
+        "label": "카드",
+        "format": "show",
+        "inputs": [
+          33
+        ]
+      },
+      {
+        "role": "result",
+        "label": "남은장수",
+        "format": "show",
+        "inputs": [
+          10
+        ]
+      },
+      {
+        "role": "result",
+        "label": "오답수",
+        "format": "show",
+        "inputs": [
+          25
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "창고",
+        "inputs": []
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          5,
+          1
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "재료",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          6,
+          7
+        ]
+      },
+      {
+        "op": "@find",
+        "value": "",
+        "inputs": [
+          4,
+          8
+        ]
+      },
+      {
+        "op": "param",
+        "value": "n",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "주문",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "배합",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "제품",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          6,
+          13
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          5,
+          2
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "n",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          15,
+          16
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          14,
+          17
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "2",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          5,
+          19
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          18,
+          20,
+          1
+        ]
+      },
+      {
+        "op": "@total",
+        "value": "",
+        "inputs": [
+          12,
+          21
+        ]
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          11,
+          22
+        ]
+      },
+      {
+        "op": "call",
+        "value": "필요",
+        "inputs": [
+          6
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          15,
+          24
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          6,
+          25
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          4,
+          26
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "차감후",
+        "inputs": []
+      },
+      {
+        "op": "<",
+        "value": "",
+        "inputs": [
+          15,
+          1
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          28,
+          29
+        ]
+      },
+      {
+        "op": "neg",
+        "value": "",
+        "inputs": [
+          15
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          6,
+          31
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          30,
+          32
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "위치",
+        "inputs": []
+      },
+      {
+        "op": "<",
+        "value": "",
+        "inputs": [
+          34,
+          1
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          7,
+          0
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          35,
+          36
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "보유",
+        "inputs": []
+      },
+      {
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          38,
+          1
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          37,
+          39
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          7,
+          38
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          4,
+          41
+        ]
+      },
+      {
+        "op": "write",
+        "value": "창고=",
+        "inputs": [
+          42
+        ]
+      },
+      {
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          34,
+          1
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "소요",
+        "inputs": []
+      },
+      {
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          45,
+          1
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          44,
+          46
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          13,
+          0
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          47,
+          48
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          6,
+          13
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          15,
+          7
+        ]
+      },
+      {
+        "op": "||",
+        "value": "",
+        "inputs": [
+          50,
+          51
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          12,
+          52
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          13,
+          7,
+          45
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          53,
+          54
+        ]
+      },
+      {
+        "op": "write",
+        "value": "배합=",
+        "inputs": [
+          55
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          11,
+          1
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "부족",
+        "inputs": []
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          58
+        ]
+      },
+      {
+        "op": "!",
+        "value": "",
+        "inputs": [
+          59
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          57,
+          60
+        ]
+      },
+      {
+        "op": "@count",
+        "value": "",
+        "inputs": [
+          12,
+          14
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          62,
+          1
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          61,
+          63
+        ]
+      },
+      {
+        "op": "write",
+        "value": "창고=",
+        "inputs": [
+          28
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"재료\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"잔량\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          66,
+          67
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"부족\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          66,
+          69
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "공방 재고",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "재료",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "보유",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "제품",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "소요",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "주문",
+        "format": "num",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "창고",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "배합",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "위치",
+        "inputs": [
+          9
+        ]
+      },
+      {
+        "role": "function",
+        "label": "필요",
+        "inputs": [
+          10,
+          23
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "차감후",
+        "inputs": [
+          27
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "부족",
+        "inputs": [
+          33
+        ]
+      },
+      {
+        "role": "action",
+        "label": "재료등록",
+        "inputs": [
+          40,
+          43
+        ]
+      },
+      {
+        "role": "action",
+        "label": "배합저장",
+        "inputs": [
+          49,
+          56
+        ]
+      },
+      {
+        "role": "action",
+        "label": "제작",
+        "inputs": [
+          64,
+          65
+        ]
+      },
+      {
+        "role": "result",
+        "label": "재고",
+        "format": "table",
+        "inputs": [
+          68,
+          4
+        ]
+      },
+      {
+        "role": "result",
+        "label": "부족량",
+        "format": "table",
+        "inputs": [
+          70,
+          58
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "60",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "3",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "순서",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          3,
+          4
+        ]
+      },
+      {
+        "op": "write",
+        "value": "순서=",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "op": "write",
+        "value": "순서=",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "분당박",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          8,
+          2
+        ]
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          0,
+          8
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          9,
+          10,
+          2
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "마디",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          12,
+          2
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          3,
+          2
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          13,
+          14
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          3,
+          4
+        ]
+      },
+      {
+        "op": "%",
+        "value": "",
+        "inputs": [
+          16,
+          12
+        ]
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          17,
+          2
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          15,
+          18
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "박자 미리보기",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "분당박",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "마디",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "순서",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "action",
+        "label": "다음",
+        "inputs": [
+          6
+        ]
+      },
+      {
+        "role": "action",
+        "label": "정지",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "role": "result",
+        "label": "간격",
+        "format": "show",
+        "inputs": [
+          11
+        ]
+      },
+      {
+        "role": "result",
+        "label": "강세",
+        "format": "show",
+        "inputs": [
+          19
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "param",
+        "value": "s",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "s",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"\\n\"",
+        "inputs": []
+      },
+      {
+        "op": "@split",
+        "value": "",
+        "inputs": [
+          2,
+          3
+        ]
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "@trim",
+        "value": "",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          4,
+          6
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          5,
+          0
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          7,
+          8
+        ]
+      },
+      {
+        "op": "@unique",
+        "value": "",
+        "inputs": [
+          9
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "왼쪽",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "정리",
+        "inputs": [
+          11
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "오른쪽",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "정리",
+        "inputs": [
+          13
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "좌",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "우",
+        "inputs": []
+      },
+      {
+        "op": "@includes",
+        "value": "",
+        "inputs": [
+          16,
+          5
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          15,
+          17
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\", \"",
+        "inputs": []
+      },
+      {
+        "op": "@join",
+        "value": "",
+        "inputs": [
+          18,
+          19
+        ]
+      },
+      {
+        "op": "!",
+        "value": "",
+        "inputs": [
+          17
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          15,
+          21
+        ]
+      },
+      {
+        "op": "@join",
+        "value": "",
+        "inputs": [
+          22,
+          19
+        ]
+      },
+      {
+        "op": "@includes",
+        "value": "",
+        "inputs": [
+          15,
+          5
+        ]
+      },
+      {
+        "op": "!",
+        "value": "",
+        "inputs": [
+          24
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          16,
+          25
+        ]
+      },
+      {
+        "op": "@join",
+        "value": "",
+        "inputs": [
+          26,
+          19
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "명단 비교",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "왼쪽",
+        "format": "paragraph",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "오른쪽",
+        "format": "paragraph",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "function",
+        "label": "정리",
+        "inputs": [
+          1,
+          10
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "좌",
+        "inputs": [
+          12
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "우",
+        "inputs": [
+          14
+        ]
+      },
+      {
+        "role": "result",
+        "label": "공통",
+        "format": "show",
+        "inputs": [
+          20
+        ]
+      },
+      {
+        "role": "result",
+        "label": "좌측만",
+        "format": "show",
+        "inputs": [
+          23
+        ]
+      },
+      {
+        "role": "result",
+        "label": "우측만",
+        "format": "show",
+        "inputs": [
+          27
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"2026-01-01\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "param",
+        "value": "k",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "재고",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "k",
+        "inputs": []
+      },
+      {
+        "op": "@slice",
+        "value": "",
+        "inputs": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          9,
+          6
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "식품",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          10,
+          11
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "2",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          9,
+          13
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          12,
+          14,
+          6
+        ]
+      },
+      {
+        "op": "@total",
+        "value": "",
+        "inputs": [
+          8,
+          15
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          5,
+          7
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          17,
+          6
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          18,
+          11
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          17,
+          13
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "수량",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "앞",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          21,
+          22
+        ]
+      },
+      {
+        "op": "@max",
+        "value": "",
+        "inputs": [
+          6,
+          23
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          20,
+          24
+        ]
+      },
+      {
+        "op": "@max",
+        "value": "",
+        "inputs": [
+          6,
+          25
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          19,
+          20,
+          26
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          11,
+          0
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          21,
+          6
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          28,
+          29
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "기한",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          11,
+          31,
+          21
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          5,
+          32
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          9,
+          2
+        ]
+      },
+      {
+        "op": "@dayNumber",
+        "value": "",
+        "inputs": [
+          34
+        ]
+      },
+      {
+        "op": "@by",
+        "value": "",
+        "inputs": [
+          33,
+          35
+        ]
+      },
+      {
+        "op": "write",
+        "value": "재고=",
+        "inputs": [
+          36
+        ]
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "op": "call",
+        "value": "앞",
+        "inputs": [
+          38
+        ]
+      },
+      {
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          39,
+          21
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          29,
+          40
+        ]
+      },
+      {
+        "op": "i",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "잔량",
+        "inputs": [
+          42
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          10,
+          34,
+          43
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          5,
+          44
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          14,
+          6
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          45,
+          46
+        ]
+      },
+      {
+        "op": "write",
+        "value": "재고=",
+        "inputs": [
+          47
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"식품\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"기한\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"수량\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          49,
+          50,
+          51
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "냉동실",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "식품",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "기한",
+        "format": "date",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "수량",
+        "format": "num",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "재고",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "function",
+        "label": "앞",
+        "inputs": [
+          4,
+          16
+        ]
+      },
+      {
+        "role": "function",
+        "label": "잔량",
+        "inputs": [
+          4,
+          27
+        ]
+      },
+      {
+        "role": "action",
+        "label": "넣기",
+        "inputs": [
+          30,
+          37
+        ]
+      },
+      {
+        "role": "action",
+        "label": "먹기",
+        "inputs": [
+          41,
+          48
+        ]
+      },
+      {
+        "role": "result",
+        "label": "보관",
+        "format": "table",
+        "inputs": [
+          52,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"2026-01-01\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"13:00\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"14:00\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "neg",
+        "value": "",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "시작",
+        "inputs": []
+      },
+      {
+        "op": "@minuteNumber",
+        "value": "",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "종료",
+        "inputs": []
+      },
+      {
+        "op": "@minuteNumber",
+        "value": "",
+        "inputs": [
+          9
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "가",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "나",
+        "inputs": []
+      },
+      {
+        "op": "<",
+        "value": "",
+        "inputs": [
+          11,
+          12
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "예약",
+        "inputs": []
+      },
+      {
+        "op": "i",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "선택",
+        "inputs": []
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          15,
+          16
+        ]
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          18,
+          19
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "날짜",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          20,
+          21
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          17,
+          22
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          18,
+          5
+        ]
+      },
+      {
+        "op": "@minuteNumber",
+        "value": "",
+        "inputs": [
+          24
+        ]
+      },
+      {
+        "op": "<",
+        "value": "",
+        "inputs": [
+          25,
+          12
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          23,
+          26
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "2",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          18,
+          28
+        ]
+      },
+      {
+        "op": "@minuteNumber",
+        "value": "",
+        "inputs": [
+          29
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          30,
+          11
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          27,
+          31
+        ]
+      },
+      {
+        "op": "@count",
+        "value": "",
+        "inputs": [
+          14,
+          32
+        ]
+      },
+      {
+        "op": "!",
+        "value": "",
+        "inputs": [
+          33
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          13,
+          34
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "팀",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          21,
+          7,
+          9,
+          36
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "가능",
+        "inputs": []
+      },
+      {
+        "op": "<",
+        "value": "",
+        "inputs": [
+          16,
+          19
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "신규",
+        "inputs": []
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          14,
+          40
+        ]
+      },
+      {
+        "op": "@set",
+        "value": "",
+        "inputs": [
+          14,
+          16,
+          40
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          39,
+          41,
+          42
+        ]
+      },
+      {
+        "op": "write",
+        "value": "예약=",
+        "inputs": [
+          43
+        ]
+      },
+      {
+        "op": "write",
+        "value": "선택=",
+        "inputs": [
+          6
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\" \"",
+        "inputs": []
+      },
+      {
+        "op": "@join",
+        "value": "",
+        "inputs": [
+          18,
+          46
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          14,
+          47
+        ]
+      },
+      {
+        "op": "write",
+        "value": "선택=",
+        "inputs": [
+          15
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          14,
+          15
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          50,
+          19
+        ]
+      },
+      {
+        "op": "write",
+        "value": "날짜=",
+        "inputs": [
+          51
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          50,
+          5
+        ]
+      },
+      {
+        "op": "write",
+        "value": "시작=",
+        "inputs": [
+          53
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          50,
+          28
+        ]
+      },
+      {
+        "op": "write",
+        "value": "종료=",
+        "inputs": [
+          55
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "3",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          50,
+          57
+        ]
+      },
+      {
+        "op": "write",
+        "value": "팀=",
+        "inputs": [
+          58
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"날짜\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"시작\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"끝\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"팀\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "회의실 달력",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "날짜",
+        "format": "date",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "시작",
+        "format": "time",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "종료",
+        "format": "time",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "input",
+        "label": "팀",
+        "format": "text",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "예약",
+        "inputs": [
+          4
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "선택",
+        "inputs": [
+          6
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "가",
+        "inputs": [
+          8
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "나",
+        "inputs": [
+          10
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "가능",
+        "inputs": [
+          35
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "신규",
+        "inputs": [
+          37
+        ]
+      },
+      {
+        "role": "action",
+        "label": "저장",
+        "inputs": [
+          38,
+          44,
+          45
+        ]
+      },
+      {
+        "role": "action",
+        "label": "취소",
+        "inputs": [
+          45
+        ]
+      },
+      {
+        "role": "result",
+        "label": "이동",
+        "format": "list",
+        "inputs": [
+          48,
+          49,
+          52,
+          54,
+          56,
+          59
+        ]
+      },
+      {
+        "role": "result",
+        "label": "일정",
+        "format": "table",
+        "inputs": [
+          64,
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"2026-01-01\"",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "기준일",
+        "inputs": []
+      },
+      {
+        "op": "@dayNumber",
+        "value": "",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "31",
+        "inputs": []
+      },
+      {
+        "op": "@range",
+        "value": "",
+        "inputs": [
+          4
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "오늘",
+        "inputs": []
+      },
+      {
+        "op": "i",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          6,
+          7
+        ]
+      },
+      {
+        "op": "@dateText",
+        "value": "",
+        "inputs": [
+          8
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "7",
+        "inputs": []
+      },
+      {
+        "op": "@slice",
+        "value": "",
+        "inputs": [
+          9,
+          0,
+          10
+        ]
+      },
+      {
+        "op": "@slice",
+        "value": "",
+        "inputs": [
+          2,
+          0,
+          10
+        ]
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          11,
+          12
+        ]
+      },
+      {
+        "op": "@count",
+        "value": "",
+        "inputs": [
+          5,
+          13
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "추가액",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          15,
+          0
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "저축",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          17,
+          15
+        ]
+      },
+      {
+        "op": "write",
+        "value": "저축=",
+        "inputs": [
+          18
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "목표",
+        "inputs": []
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          20,
+          17
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "일수",
+        "inputs": []
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          21,
+          22
+        ]
+      },
+      {
+        "op": "@ceil",
+        "value": "",
+        "inputs": [
+          23
+        ]
+      },
+      {
+        "op": "@max",
+        "value": "",
+        "inputs": [
+          0,
+          24
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          17,
+          20
+        ]
+      },
+      {
+        "op": "@max",
+        "value": "",
+        "inputs": [
+          0,
+          26
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "저축 목표",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "목표",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "저축",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "기준일",
+        "format": "date",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "추가액",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "오늘",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "일수",
+        "inputs": [
+          14
+        ]
+      },
+      {
+        "role": "action",
+        "label": "입금",
+        "inputs": [
+          16,
+          19
+        ]
+      },
+      {
+        "role": "result",
+        "label": "하루필요액",
+        "format": "show",
+        "inputs": [
+          25
+        ]
+      },
+      {
+        "role": "result",
+        "label": "초과액",
+        "format": "show",
+        "inputs": [
+          27
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "기울기A",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "기울기B",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          2,
+          3
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "같음",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "절편B",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "절편A",
+        "inputs": []
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          6,
+          7
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          2,
+          3
+        ]
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          8,
+          9
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          5,
+          1,
+          10
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "교점X",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          2,
+          12
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          13,
+          7
+        ]
+      },
+      {
+        "op": "param",
+        "value": "a",
+        "inputs": []
+      },
+      {
+        "op": "param",
+        "value": "b",
+        "inputs": []
+      },
+      {
+        "op": "param",
+        "value": "c",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"line\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "50",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "5",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "b",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "10",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "a",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          22,
+          23
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          21,
+          24
+        ]
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          20,
+          25
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          19,
+          26
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "100",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          21,
+          24
+        ]
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          20,
+          29
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          19,
+          30
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "c",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          18,
+          1,
+          27,
+          28,
+          31,
+          32
+        ]
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          7,
+          6
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"일치\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"평행\"",
+        "inputs": []
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          34,
+          35,
+          36
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"(\"",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          38,
+          12
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\", \"",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          39,
+          40
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "교점Y",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          41,
+          42
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\")\"",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          43,
+          44
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          5,
+          37,
+          45
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"gray\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          18,
+          1,
+          19,
+          28,
+          19,
+          47
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          18,
+          19,
+          1,
+          19,
+          28,
+          47
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"blue\"",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "선",
+        "inputs": [
+          2,
+          7,
+          50
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"red\"",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "선",
+        "inputs": [
+          3,
+          6,
+          52
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          48,
+          49,
+          51,
+          53
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"dot\"",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          20,
+          12
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          19,
+          57
+        ]
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          20,
+          42
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          19,
+          59
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "2",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"gold\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          56,
+          58,
+          60,
+          61,
+          62
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          63
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          5,
+          55,
+          64
+        ]
+      },
+      {
+        "op": "@concat",
+        "value": "",
+        "inputs": [
+          54,
+          65
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "두 직선",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "기울기A",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "절편A",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "기울기B",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "절편B",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "같음",
+        "inputs": [
+          4
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "교점X",
+        "inputs": [
+          11
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "교점Y",
+        "inputs": [
+          14
+        ]
+      },
+      {
+        "role": "function",
+        "label": "선",
+        "inputs": [
+          15,
+          16,
+          17,
+          33
+        ]
+      },
+      {
+        "role": "result",
+        "label": "관계",
+        "format": "show",
+        "inputs": [
+          46
+        ]
+      },
+      {
+        "role": "result",
+        "label": "좌표",
+        "format": "draw",
+        "inputs": [
+          66
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"09:00\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "20",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "일정",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "시작",
+        "inputs": []
+      },
+      {
+        "op": "@minuteNumber",
+        "value": "",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "op": "acc",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          8,
+          9
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          7,
+          10
+        ]
+      },
+      {
+        "op": "@scan",
+        "value": "",
+        "inputs": [
+          4,
+          6,
+          11
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "분",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          13,
+          14
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "할일",
+        "inputs": []
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          16,
+          1
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          15,
+          17
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          16,
+          13
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          4,
+          19
+        ]
+      },
+      {
+        "op": "write",
+        "value": "일정=",
+        "inputs": [
+          20
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"할일\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"시작\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"종료\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          22,
+          23,
+          24
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          8,
+          14
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "끝",
+        "inputs": []
+      },
+      {
+        "op": "i",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          27,
+          28
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          29,
+          10
+        ]
+      },
+      {
+        "op": "@clockText",
+        "value": "",
+        "inputs": [
+          30
+        ]
+      },
+      {
+        "op": "@clockText",
+        "value": "",
+        "inputs": [
+          29
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          26,
+          31,
+          32
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          4,
+          33
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          4,
+          26
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          28,
+          9
+        ]
+      },
+      {
+        "op": "@max",
+        "value": "",
+        "inputs": [
+          14,
+          36
+        ]
+      },
+      {
+        "op": "@swap",
+        "value": "",
+        "inputs": [
+          4,
+          28,
+          37
+        ]
+      },
+      {
+        "op": "write",
+        "value": "일정=",
+        "inputs": [
+          38
+        ]
+      },
+      {
+        "op": "@remove",
+        "value": "",
+        "inputs": [
+          4,
+          28
+        ]
+      },
+      {
+        "op": "write",
+        "value": "일정=",
+        "inputs": [
+          40
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "일정 순서",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "시작",
+        "format": "time",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "할일",
+        "format": "text",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "분",
+        "format": "num",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "일정",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "끝",
+        "inputs": [
+          12
+        ]
+      },
+      {
+        "role": "action",
+        "label": "추가",
+        "inputs": [
+          18,
+          21
+        ]
+      },
+      {
+        "role": "result",
+        "label": "계획",
+        "format": "table",
+        "inputs": [
+          25,
+          34
+        ]
+      },
+      {
+        "role": "result",
+        "label": "위로",
+        "format": "list",
+        "inputs": [
+          35,
+          39
+        ]
+      },
+      {
+        "role": "result",
+        "label": "완료",
+        "format": "list",
+        "inputs": [
+          35,
+          41
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "neg",
+        "value": "",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "선수A",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "선수B",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "점수A",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "점수B",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "기록",
+        "inputs": []
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          11,
+          1
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          10,
+          12
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          11,
+          3
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          10,
+          14
+        ]
+      },
+      {
+        "op": "@concat",
+        "value": "",
+        "inputs": [
+          13,
+          15
+        ]
+      },
+      {
+        "op": "@unique",
+        "value": "",
+        "inputs": [
+          16
+        ]
+      },
+      {
+        "op": "param",
+        "value": "n",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "n",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          12,
+          19
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "2",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          11,
+          21
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "3",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          11,
+          23
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          22,
+          24
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          20,
+          25
+        ]
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          14,
+          19
+        ]
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          24,
+          22
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          27,
+          28
+        ]
+      },
+      {
+        "op": "||",
+        "value": "",
+        "inputs": [
+          26,
+          29
+        ]
+      },
+      {
+        "op": "@count",
+        "value": "",
+        "inputs": [
+          10,
+          30
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          27,
+          4,
+          1
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          20,
+          3,
+          32
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          22,
+          24
+        ]
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          33,
+          34
+        ]
+      },
+      {
+        "op": "@total",
+        "value": "",
+        "inputs": [
+          10,
+          35
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "명단",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "승",
+        "inputs": [
+          11
+        ]
+      },
+      {
+        "op": "call",
+        "value": "차",
+        "inputs": [
+          11
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          11,
+          38,
+          39
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          37,
+          40
+        ]
+      },
+      {
+        "op": "neg",
+        "value": "",
+        "inputs": [
+          22
+        ]
+      },
+      {
+        "op": "@by",
+        "value": "",
+        "inputs": [
+          41,
+          42
+        ]
+      },
+      {
+        "op": "neg",
+        "value": "",
+        "inputs": [
+          14
+        ]
+      },
+      {
+        "op": "@by",
+        "value": "",
+        "inputs": [
+          43,
+          44
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          5,
+          0
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          6,
+          0
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          46,
+          47
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          5,
+          6
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          48,
+          49
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          7,
+          8
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          50,
+          51
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "선택",
+        "inputs": []
+      },
+      {
+        "op": "<",
+        "value": "",
+        "inputs": [
+          53,
+          1
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "경기",
+        "inputs": []
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          10,
+          55
+        ]
+      },
+      {
+        "op": "@set",
+        "value": "",
+        "inputs": [
+          10,
+          53,
+          55
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          54,
+          56,
+          57
+        ]
+      },
+      {
+        "op": "write",
+        "value": "기록=",
+        "inputs": [
+          58
+        ]
+      },
+      {
+        "op": "write",
+        "value": "선택=",
+        "inputs": [
+          4
+        ]
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          10
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"선수\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"승\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"득실\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          62,
+          63,
+          64
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "순위",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\" \"",
+        "inputs": []
+      },
+      {
+        "op": "@join",
+        "value": "",
+        "inputs": [
+          11,
+          67
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          10,
+          68
+        ]
+      },
+      {
+        "op": "i",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "write",
+        "value": "선택=",
+        "inputs": [
+          70
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          10,
+          70
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          72,
+          1
+        ]
+      },
+      {
+        "op": "write",
+        "value": "선수A=",
+        "inputs": [
+          73
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          72,
+          3
+        ]
+      },
+      {
+        "op": "write",
+        "value": "선수B=",
+        "inputs": [
+          75
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          72,
+          21
+        ]
+      },
+      {
+        "op": "write",
+        "value": "점수A=",
+        "inputs": [
+          77
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          72,
+          23
+        ]
+      },
+      {
+        "op": "write",
+        "value": "점수B=",
+        "inputs": [
+          79
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "단식 리그",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "선수A",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "선수B",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "점수A",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "점수B",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "기록",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "선택",
+        "inputs": [
+          4
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "경기",
+        "inputs": [
+          9
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "명단",
+        "inputs": [
+          17
+        ]
+      },
+      {
+        "role": "function",
+        "label": "승",
+        "inputs": [
+          18,
+          31
+        ]
+      },
+      {
+        "role": "function",
+        "label": "차",
+        "inputs": [
+          18,
+          36
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "순위",
+        "inputs": [
+          45
+        ]
+      },
+      {
+        "role": "action",
+        "label": "저장",
+        "inputs": [
+          52,
+          59,
+          60
+        ]
+      },
+      {
+        "role": "result",
+        "label": "경기수",
+        "format": "show",
+        "inputs": [
+          61
+        ]
+      },
+      {
+        "role": "result",
+        "label": "순위표",
+        "format": "table",
+        "inputs": [
+          65,
+          66
+        ]
+      },
+      {
+        "role": "result",
+        "label": "정정",
+        "format": "list",
+        "inputs": [
+          69,
+          71,
+          74,
+          76,
+          78,
+          80
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"#FFFFFF\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"#000000\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"가나다\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"0123456789ABCDEF\"",
+        "inputs": []
+      },
+      {
+        "op": "@split",
+        "value": "",
+        "inputs": [
+          4,
+          3
+        ]
+      },
+      {
+        "op": "param",
+        "value": "s",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "s",
+        "inputs": []
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "7",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          8,
+          9
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          7,
+          11
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"#\"",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          12,
+          13
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          10,
+          14
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "@slice",
+        "value": "",
+        "inputs": [
+          7,
+          16
+        ]
+      },
+      {
+        "op": "@upper",
+        "value": "",
+        "inputs": [
+          17
+        ]
+      },
+      {
+        "op": "@split",
+        "value": "",
+        "inputs": [
+          18,
+          3
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "숫자",
+        "inputs": []
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "@includes",
+        "value": "",
+        "inputs": [
+          20,
+          21
+        ]
+      },
+      {
+        "op": "@count",
+        "value": "",
+        "inputs": [
+          19,
+          22
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "6",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          23,
+          24
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          15,
+          25
+        ]
+      },
+      {
+        "op": "call",
+        "value": "유효",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "op": "@upper",
+        "value": "",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          27,
+          28,
+          0
+        ]
+      },
+      {
+        "op": "param",
+        "value": "k",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "16",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "k",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          7,
+          32
+        ]
+      },
+      {
+        "op": "@index",
+        "value": "",
+        "inputs": [
+          20,
+          33
+        ]
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          31,
+          34
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          32,
+          16
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          7,
+          36
+        ]
+      },
+      {
+        "op": "@index",
+        "value": "",
+        "inputs": [
+          20,
+          37
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          35,
+          38
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "255",
+        "inputs": []
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          39,
+          40
+        ]
+      },
+      {
+        "op": "param",
+        "value": "x",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "x",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0.04045",
+        "inputs": []
+      },
+      {
+        "op": "<=",
+        "value": "",
+        "inputs": [
+          43,
+          44
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "12.92",
+        "inputs": []
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          43,
+          46
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "0.055",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          43,
+          48
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "1.055",
+        "inputs": []
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          49,
+          50
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "2.4",
+        "inputs": []
+      },
+      {
+        "op": "@pow",
+        "value": "",
+        "inputs": [
+          51,
+          52
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          45,
+          47,
+          53
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "0.2126",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "값",
+        "inputs": [
+          7,
+          16
+        ]
+      },
+      {
+        "op": "call",
+        "value": "선형",
+        "inputs": [
+          56
+        ]
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          55,
+          57
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "0.7152",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "3",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "값",
+        "inputs": [
+          7,
+          60
+        ]
+      },
+      {
+        "op": "call",
+        "value": "선형",
+        "inputs": [
+          61
+        ]
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          59,
+          62
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          58,
+          63
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "0.0722",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "5",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "값",
+        "inputs": [
+          7,
+          66
+        ]
+      },
+      {
+        "op": "call",
+        "value": "선형",
+        "inputs": [
+          67
+        ]
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          65,
+          68
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          64,
+          69
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "배경",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "색",
+        "inputs": [
+          71
+        ]
+      },
+      {
+        "op": "call",
+        "value": "휘도",
+        "inputs": [
+          72
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "글자",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "색",
+        "inputs": [
+          74
+        ]
+      },
+      {
+        "op": "call",
+        "value": "휘도",
+        "inputs": [
+          75
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "밝기A",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "밝기B",
+        "inputs": []
+      },
+      {
+        "op": "@max",
+        "value": "",
+        "inputs": [
+          77,
+          78
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "0.05",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          79,
+          80
+        ]
+      },
+      {
+        "op": "@min",
+        "value": "",
+        "inputs": [
+          77,
+          78
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          82,
+          80
+        ]
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          81,
+          83
+        ]
+      },
+      {
+        "op": "write",
+        "value": "임시=",
+        "inputs": [
+          71
+        ]
+      },
+      {
+        "op": "write",
+        "value": "배경=",
+        "inputs": [
+          74
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "임시",
+        "inputs": []
+      },
+      {
+        "op": "write",
+        "value": "글자=",
+        "inputs": [
+          87
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "비",
+        "inputs": []
+      },
+      {
+        "op": "@round",
+        "value": "",
+        "inputs": [
+          89,
+          60
+        ]
+      },
+      {
+        "op": "call",
+        "value": "유효",
+        "inputs": [
+          71
+        ]
+      },
+      {
+        "op": "!",
+        "value": "",
+        "inputs": [
+          91
+        ]
+      },
+      {
+        "op": "call",
+        "value": "유효",
+        "inputs": [
+          74
+        ]
+      },
+      {
+        "op": "!",
+        "value": "",
+        "inputs": [
+          93
+        ]
+      },
+      {
+        "op": "||",
+        "value": "",
+        "inputs": [
+          92,
+          94
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"#RRGGBB 입력\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "4.5",
+        "inputs": []
+      },
+      {
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          89,
+          97
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"AA 통과\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"AA 미달\"",
+        "inputs": []
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          98,
+          99,
+          100
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          95,
+          96,
+          101
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"box\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "100",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          103,
+          11,
+          11,
+          104,
+          104,
+          72
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"text\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "50",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "문장",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          106,
+          107,
+          107,
+          108,
+          75
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          105,
+          109
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "대비 검사",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "배경",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "글자",
+        "format": "text",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "문장",
+        "format": "text",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "임시",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "숫자",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "role": "function",
+        "label": "유효",
+        "inputs": [
+          6,
+          26
+        ]
+      },
+      {
+        "role": "function",
+        "label": "색",
+        "inputs": [
+          6,
+          29
+        ]
+      },
+      {
+        "role": "function",
+        "label": "값",
+        "inputs": [
+          6,
+          30,
+          41
+        ]
+      },
+      {
+        "role": "function",
+        "label": "선형",
+        "inputs": [
+          42,
+          54
+        ]
+      },
+      {
+        "role": "function",
+        "label": "휘도",
+        "inputs": [
+          6,
+          70
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "밝기A",
+        "inputs": [
+          73
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "밝기B",
+        "inputs": [
+          76
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "비",
+        "inputs": [
+          84
+        ]
+      },
+      {
+        "role": "action",
+        "label": "맞바꾸기",
+        "inputs": [
+          85,
+          86,
+          88
+        ]
+      },
+      {
+        "role": "result",
+        "label": "대비",
+        "format": "show",
+        "inputs": [
+          90
+        ]
+      },
+      {
+        "role": "result",
+        "label": "판정",
+        "format": "show",
+        "inputs": [
+          102
+        ]
+      },
+      {
+        "role": "result",
+        "label": "미리보기",
+        "format": "draw",
+        "inputs": [
+          110
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "3",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "12",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "4",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "2",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "param",
+        "value": "k",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "k",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "열수",
+        "inputs": []
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          9,
+          10
+        ]
+      },
+      {
+        "op": "@floor",
+        "value": "",
+        "inputs": [
+          11
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          12,
+          1
+        ]
+      },
+      {
+        "op": "%",
+        "value": "",
+        "inputs": [
+          9,
+          10
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          14,
+          1
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          13,
+          15
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "배치",
+        "inputs": []
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          18,
+          1
+        ]
+      },
+      {
+        "op": "call",
+        "value": "자리",
+        "inputs": [
+          9
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          20,
+          5
+        ]
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          19,
+          21
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          18,
+          4
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          20,
+          1
+        ]
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          23,
+          24
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          22,
+          25
+        ]
+      },
+      {
+        "op": "@find",
+        "value": "",
+        "inputs": [
+          17,
+          26
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "통로열",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          24,
+          28
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"통로\"",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "찾기",
+        "inputs": [
+          9
+        ]
+      },
+      {
+        "op": "<",
+        "value": "",
+        "inputs": [
+          31,
+          5
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"빈자리\"",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          17,
+          31
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          34,
+          5
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          32,
+          33,
+          35
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          29,
+          30,
+          36
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "행수",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          38,
+          10
+        ]
+      },
+      {
+        "op": "@range",
+        "value": "",
+        "inputs": [
+          39
+        ]
+      },
+      {
+        "op": "i",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "라벨",
+        "inputs": [
+          41
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          40,
+          42
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "좌석",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          18,
+          33
+        ]
+      },
+      {
+        "op": "@count",
+        "value": "",
+        "inputs": [
+          44,
+          45
+        ]
+      },
+      {
+        "op": "call",
+        "value": "자리",
+        "inputs": [
+          41
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"-\"",
+        "inputs": []
+      },
+      {
+        "op": "@join",
+        "value": "",
+        "inputs": [
+          47,
+          48
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\" \"",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          49,
+          50
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          51,
+          18
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          44,
+          52
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "이름",
+        "inputs": []
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          54,
+          6
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          44,
+          41
+        ]
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          56,
+          33
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          55,
+          57
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          18,
+          5
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          59,
+          54
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          17,
+          60
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          54
+        ]
+      },
+      {
+        "op": "@concat",
+        "value": "",
+        "inputs": [
+          62,
+          47
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          61,
+          63
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          58,
+          64,
+          17
+        ]
+      },
+      {
+        "op": "write",
+        "value": "배치=",
+        "inputs": [
+          65
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"이름\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"행\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"열\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          67,
+          68,
+          69
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "행사 좌석",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "행수",
+        "format": "slider",
+        "inputs": [
+          0,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "열수",
+        "format": "slider",
+        "inputs": [
+          3,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "통로열",
+        "format": "slider",
+        "inputs": [
+          4,
+          5,
+          2,
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "이름",
+        "format": "text",
+        "inputs": [
+          6
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "배치",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "role": "function",
+        "label": "자리",
+        "inputs": [
+          8,
+          16
+        ]
+      },
+      {
+        "role": "function",
+        "label": "찾기",
+        "inputs": [
+          8,
+          27
+        ]
+      },
+      {
+        "role": "function",
+        "label": "라벨",
+        "inputs": [
+          8,
+          37
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "좌석",
+        "inputs": [
+          43
+        ]
+      },
+      {
+        "role": "result",
+        "label": "남은자리",
+        "format": "show",
+        "inputs": [
+          46
+        ]
+      },
+      {
+        "role": "result",
+        "label": "배정",
+        "format": "list",
+        "inputs": [
+          53,
+          66
+        ]
+      },
+      {
+        "role": "result",
+        "label": "현황",
+        "format": "table",
+        "inputs": [
+          70,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "true",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "구분",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "원문",
+        "inputs": []
+      },
+      {
+        "op": "@lower",
+        "value": "",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "찾기",
+        "inputs": []
+      },
+      {
+        "op": "@lower",
+        "value": "",
+        "inputs": [
+          6
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          2,
+          6,
+          7
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "키",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          9,
+          0
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "대상",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          11
+        ]
+      },
+      {
+        "op": "@split",
+        "value": "",
+        "inputs": [
+          11,
+          9
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          10,
+          12,
+          13
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "조각",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "acc",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          18
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          17,
+          19
+        ]
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          9
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          20,
+          21
+        ]
+      },
+      {
+        "op": "@scan",
+        "value": "",
+        "inputs": [
+          15,
+          16,
+          22
+        ]
+      },
+      {
+        "op": "param",
+        "value": "k",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "위치",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "k",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          25,
+          26
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          27,
+          21
+        ]
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          15,
+          26
+        ]
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          29
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          28,
+          30
+        ]
+      },
+      {
+        "op": "@slice",
+        "value": "",
+        "inputs": [
+          3,
+          31,
+          28
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          9,
+          0
+        ]
+      },
+      {
+        "op": "i",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "call",
+        "value": "부분",
+        "inputs": [
+          34
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          15,
+          35
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "교체",
+        "inputs": []
+      },
+      {
+        "op": "@join",
+        "value": "",
+        "inputs": [
+          36,
+          37
+        ]
+      },
+      {
+        "op": "write",
+        "value": "원문=",
+        "inputs": [
+          38
+        ]
+      },
+      {
+        "op": "@len",
+        "value": "",
+        "inputs": [
+          15
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          40,
+          41
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "찾아 바꾸기",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "원문",
+        "format": "paragraph",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "찾기",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "교체",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "구분",
+        "format": "check",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "대상",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "키",
+        "inputs": [
+          8
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "조각",
+        "inputs": [
+          14
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "위치",
+        "inputs": [
+          23
+        ]
+      },
+      {
+        "role": "function",
+        "label": "부분",
+        "inputs": [
+          24,
+          32
+        ]
+      },
+      {
+        "role": "action",
+        "label": "바꾸기",
+        "inputs": [
+          33,
+          39
+        ]
+      },
+      {
+        "role": "result",
+        "label": "건수",
+        "format": "show",
+        "inputs": [
+          42
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "10000",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "false",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "예산",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "기록",
+        "inputs": []
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          8,
+          3
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "참가자",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          9,
+          10
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "2",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          8,
+          12
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          11,
+          13,
+          2
+        ]
+      },
+      {
+        "op": "@total",
+        "value": "",
+        "inputs": [
+          7,
+          14
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          6,
+          15
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "선두",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          17,
+          1
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "최소",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "최고",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "폭",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          20,
+          21
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          18,
+          19,
+          22
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "진행",
+        "inputs": []
+      },
+      {
+        "op": "!",
+        "value": "",
+        "inputs": [
+          24
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "물건",
+        "inputs": []
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          26,
+          1
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          25,
+          27
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "인상폭",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          29,
+          2
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          28,
+          30
+        ]
+      },
+      {
+        "op": "true",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "write",
+        "value": "진행=",
+        "inputs": [
+          32
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "시작가",
+        "inputs": []
+      },
+      {
+        "op": "write",
+        "value": "최소=",
+        "inputs": [
+          34
+        ]
+      },
+      {
+        "op": "write",
+        "value": "폭=",
+        "inputs": [
+          29
+        ]
+      },
+      {
+        "op": "write",
+        "value": "상품=",
+        "inputs": [
+          26
+        ]
+      },
+      {
+        "op": "write",
+        "value": "최고=",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "op": "write",
+        "value": "선두=",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          10,
+          1
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          24,
+          40
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "입찰액",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "하한",
+        "inputs": []
+      },
+      {
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          42,
+          43
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          41,
+          44
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "잔액",
+        "inputs": []
+      },
+      {
+        "op": "<=",
+        "value": "",
+        "inputs": [
+          42,
+          46
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          45,
+          47
+        ]
+      },
+      {
+        "op": "write",
+        "value": "선두=",
+        "inputs": [
+          10
+        ]
+      },
+      {
+        "op": "write",
+        "value": "최고=",
+        "inputs": [
+          42
+        ]
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          17,
+          1
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          24,
+          51
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "상품",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          53,
+          17,
+          20
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          7,
+          54
+        ]
+      },
+      {
+        "op": "write",
+        "value": "기록=",
+        "inputs": [
+          55
+        ]
+      },
+      {
+        "op": "write",
+        "value": "진행=",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"상품\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"낙찰자\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"가격\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          58,
+          59,
+          60
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "모의 경매",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "예산",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "물건",
+        "format": "text",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "시작가",
+        "format": "num",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "input",
+        "label": "인상폭",
+        "format": "num",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "input",
+        "label": "참가자",
+        "format": "text",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "입찰액",
+        "format": "num",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "기록",
+        "inputs": [
+          4
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "선두",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "최고",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "진행",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "최소",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "폭",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "상품",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "잔액",
+        "inputs": [
+          16
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "하한",
+        "inputs": [
+          23
+        ]
+      },
+      {
+        "role": "action",
+        "label": "시작",
+        "inputs": [
+          31,
+          33,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      },
+      {
+        "role": "action",
+        "label": "입찰",
+        "inputs": [
+          48,
+          49,
+          50
+        ]
+      },
+      {
+        "role": "action",
+        "label": "낙찰",
+        "inputs": [
+          52,
+          56,
+          57
+        ]
+      },
+      {
+        "role": "result",
+        "label": "남은돈",
+        "format": "show",
+        "inputs": [
+          46
+        ]
+      },
+      {
+        "role": "result",
+        "label": "최고가",
+        "format": "show",
+        "inputs": [
+          20
+        ]
+      },
+      {
+        "role": "result",
+        "label": "현재선두",
+        "format": "show",
+        "inputs": [
+          17
+        ]
+      },
+      {
+        "role": "result",
+        "label": "결과",
+        "format": "table",
+        "inputs": [
+          61,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "\"\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"2026-01-01\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "4",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "목록",
+        "inputs": []
+      },
+      {
+        "op": "it",
+        "value": "",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          5,
+          6
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          5,
+          8
+        ]
+      },
+      {
+        "op": "@dayNumber",
+        "value": "",
+        "inputs": [
+          9
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "2",
+        "inputs": []
+      },
+      {
+        "op": "at",
+        "value": "",
+        "inputs": [
+          5,
+          11
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          10,
+          12
+        ]
+      },
+      {
+        "op": "@dateText",
+        "value": "",
+        "inputs": [
+          13
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          7,
+          14
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          4,
+          15
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "예정",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "기준일",
+        "inputs": []
+      },
+      {
+        "op": "@dayNumber",
+        "value": "",
+        "inputs": [
+          18
+        ]
+      },
+      {
+        "op": "<=",
+        "value": "",
+        "inputs": [
+          10,
+          19
+        ]
+      },
+      {
+        "op": "@filter",
+        "value": "",
+        "inputs": [
+          17,
+          20
+        ]
+      },
+      {
+        "op": "param",
+        "value": "n",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "n",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          7,
+          23
+        ]
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          23,
+          18,
+          12
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          24,
+          25,
+          5
+        ]
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          4,
+          26
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "화분",
+        "inputs": []
+      },
+      {
+        "op": "!=",
+        "value": "",
+        "inputs": [
+          28,
+          0
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "주기",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          30,
+          6
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          29,
+          31
+        ]
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          7,
+          28
+        ]
+      },
+      {
+        "op": "@count",
+        "value": "",
+        "inputs": [
+          4,
+          33
+        ]
+      },
+      {
+        "op": "!",
+        "value": "",
+        "inputs": [
+          34
+        ]
+      },
+      {
+        "op": "&&",
+        "value": "",
+        "inputs": [
+          32,
+          35
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "마지막",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          28,
+          37,
+          30
+        ]
+      },
+      {
+        "op": "@append",
+        "value": "",
+        "inputs": [
+          4,
+          38
+        ]
+      },
+      {
+        "op": "write",
+        "value": "목록=",
+        "inputs": [
+          39
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "대상",
+        "inputs": []
+      },
+      {
+        "op": "@map",
+        "value": "",
+        "inputs": [
+          41,
+          7
+        ]
+      },
+      {
+        "op": "call",
+        "value": "갱신",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "op": "write",
+        "value": "목록=",
+        "inputs": [
+          43
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"화분\"",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "\"예정일\"",
+        "inputs": []
+      },
+      {
+        "op": "array",
+        "value": "",
+        "inputs": [
+          45,
+          46
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "화분 돌봄",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "화분",
+        "format": "text",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "마지막",
+        "format": "date",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "주기",
+        "format": "num",
+        "inputs": [
+          2
+        ]
+      },
+      {
+        "role": "input",
+        "label": "기준일",
+        "format": "date",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "memory",
+        "label": "목록",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "예정",
+        "inputs": [
+          16
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "대상",
+        "inputs": [
+          21
+        ]
+      },
+      {
+        "role": "function",
+        "label": "갱신",
+        "inputs": [
+          22,
+          27
+        ]
+      },
+      {
+        "role": "action",
+        "label": "등록",
+        "inputs": [
+          36,
+          40
+        ]
+      },
+      {
+        "role": "result",
+        "label": "물주기",
+        "format": "list",
+        "inputs": [
+          42,
+          44
+        ]
+      },
+      {
+        "role": "result",
+        "label": "계획",
+        "format": "table",
+        "inputs": [
+          47,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "흙값",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "소성비",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          2,
+          3
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "작품수",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          4,
+          5
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "80000",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          6,
+          7
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"예산 초과\"",
+        "inputs": []
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "공방 견적",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "흙값",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "소성비",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "작품수",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "result",
+        "label": "총액",
+        "format": "show",
+        "inputs": [
+          6
+        ]
+      },
+      {
+        "role": "warning",
+        "label": "",
+        "inputs": [
+          8,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "13",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "참가자",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          1,
+          2
+        ]
+      },
+      {
+        "op": "write",
+        "value": "참가자=",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          1,
+          5
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          1,
+          2
+        ]
+      },
+      {
+        "op": "write",
+        "value": "참가자=",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "18",
+        "inputs": []
+      },
+      {
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          1,
+          9
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"조를 나눠 주세요\"",
+        "inputs": []
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "야간 산책",
+        "inputs": []
+      },
+      {
+        "role": "memory",
+        "label": "참가자",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "action",
+        "label": "합류",
+        "inputs": [
+          4
+        ]
+      },
+      {
+        "role": "action",
+        "label": "귀가",
+        "inputs": [
+          6,
+          8
+        ]
+      },
+      {
+        "role": "result",
+        "label": "인원",
+        "format": "show",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "warning",
+        "label": "",
+        "inputs": [
+          10,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "상자당",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          2,
+          0
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "수확량",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "탈락량",
+        "inputs": []
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          4,
+          5
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "시식용",
+        "inputs": []
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          6,
+          7
+        ]
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          8,
+          2
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          3,
+          0,
+          9
+        ]
+      },
+      {
+        "op": "@floor",
+        "value": "",
+        "inputs": [
+          10
+        ]
+      },
+      {
+        "op": "@max",
+        "value": "",
+        "inputs": [
+          0,
+          11
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "배 출하",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "수확량",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "탈락량",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "시식용",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "상자당",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "result",
+        "label": "상자수",
+        "format": "show",
+        "inputs": [
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "27",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "패들",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          1,
+          2
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          1,
+          4
+        ]
+      },
+      {
+        "op": "write",
+        "value": "패들=",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          1,
+          4
+        ]
+      },
+      {
+        "op": "write",
+        "value": "패들=",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "4",
+        "inputs": []
+      },
+      {
+        "op": "<=",
+        "value": "",
+        "inputs": [
+          1,
+          9
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"재고 부족\"",
+        "inputs": []
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "패들 대여",
+        "inputs": []
+      },
+      {
+        "role": "memory",
+        "label": "패들",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "action",
+        "label": "대여",
+        "inputs": [
+          3,
+          6
+        ]
+      },
+      {
+        "role": "action",
+        "label": "반납",
+        "inputs": [
+          8
+        ]
+      },
+      {
+        "role": "result",
+        "label": "남은수",
+        "format": "show",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "warning",
+        "label": "",
+        "inputs": [
+          10,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "인원",
+        "inputs": []
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          2,
+          0
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "롤당",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "롤수",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          4,
+          5
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "택배비",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          6,
+          7
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "쿠폰",
+        "inputs": []
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          8,
+          9
+        ]
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          10,
+          2
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          3,
+          0,
+          11
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "현상비 정산",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "롤당",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "롤수",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "택배비",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "쿠폰",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "인원",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "result",
+        "label": "개인부담",
+        "format": "show",
+        "inputs": [
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "일반권",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "12000",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          1,
+          2
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "청소년권",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "7500",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          4,
+          5
+        ]
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          3,
+          6
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "매출",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "150000",
+        "inputs": []
+      },
+      {
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          8,
+          9
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"대관료 확보\"",
+        "inputs": []
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "극장 매표",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "일반권",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "청소년권",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "매출",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "role": "result",
+        "label": "총매출",
+        "format": "show",
+        "inputs": [
+          8
+        ]
+      },
+      {
+        "role": "warning",
+        "label": "",
+        "inputs": [
+          10,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "46",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "땀",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "5",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          1,
+          2
+        ]
+      },
+      {
+        "op": "write",
+        "value": "땀=",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "op": "write",
+        "value": "땀=",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "100",
+        "inputs": []
+      },
+      {
+        "op": ">=",
+        "value": "",
+        "inputs": [
+          1,
+          6
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"축하합니다\"",
+        "inputs": []
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "자수 연습",
+        "inputs": []
+      },
+      {
+        "role": "memory",
+        "label": "땀",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "action",
+        "label": "추가",
+        "inputs": [
+          4
+        ]
+      },
+      {
+        "role": "action",
+        "label": "처음으로",
+        "inputs": [
+          5
+        ]
+      },
+      {
+        "role": "result",
+        "label": "누적",
+        "format": "show",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "warning",
+        "label": "",
+        "inputs": [
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "화분",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "급수량",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          2,
+          3
+        ]
+      },
+      {
+        "op": "==",
+        "value": "",
+        "inputs": [
+          4,
+          0
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "현재",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "비상용",
+        "inputs": []
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          6,
+          7
+        ]
+      },
+      {
+        "op": "/",
+        "value": "",
+        "inputs": [
+          8,
+          4
+        ]
+      },
+      {
+        "op": "?:",
+        "value": "",
+        "inputs": [
+          5,
+          0,
+          9
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "일수",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "2",
+        "inputs": []
+      },
+      {
+        "op": "<",
+        "value": "",
+        "inputs": [
+          11,
+          12
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"물을 보충하세요\"",
+        "inputs": []
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "온실 물통",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "현재",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "비상용",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "화분",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "급수량",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "일수",
+        "inputs": [
+          10
+        ]
+      },
+      {
+        "role": "result",
+        "label": "남은일수",
+        "format": "show",
+        "inputs": [
+          11
+        ]
+      },
+      {
+        "role": "warning",
+        "label": "",
+        "inputs": [
+          13,
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "8",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "대기",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          1,
+          2
+        ]
+      },
+      {
+        "op": "write",
+        "value": "대기=",
+        "inputs": [
+          3
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          1,
+          5
+        ]
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          1,
+          2
+        ]
+      },
+      {
+        "op": "write",
+        "value": "대기=",
+        "inputs": [
+          7
+        ]
+      },
+      {
+        "op": "write",
+        "value": "대기=",
+        "inputs": [
+          5
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "빵집 픽업",
+        "inputs": []
+      },
+      {
+        "role": "memory",
+        "label": "대기",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "action",
+        "label": "접수",
+        "inputs": [
+          4
+        ]
+      },
+      {
+        "role": "action",
+        "label": "전달",
+        "inputs": [
+          6,
+          8
+        ]
+      },
+      {
+        "role": "action",
+        "label": "마감",
+        "inputs": [
+          9
+        ]
+      },
+      {
+        "role": "result",
+        "label": "주문",
+        "format": "show",
+        "inputs": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "terms": [
+      {
+        "op": "lit",
+        "value": "1",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "0",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "예약",
+        "inputs": []
+      },
+      {
+        "op": "ref",
+        "value": "무료",
+        "inputs": []
+      },
+      {
+        "op": "-",
+        "value": "",
+        "inputs": [
+          2,
+          3
+        ]
+      },
+      {
+        "op": "@max",
+        "value": "",
+        "inputs": [
+          1,
+          4
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "시간당",
+        "inputs": []
+      },
+      {
+        "op": "*",
+        "value": "",
+        "inputs": [
+          5,
+          6
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "장비비",
+        "inputs": []
+      },
+      {
+        "op": "+",
+        "value": "",
+        "inputs": [
+          7,
+          8
+        ]
+      },
+      {
+        "op": "ref",
+        "value": "비용",
+        "inputs": []
+      },
+      {
+        "op": "lit",
+        "value": "95000",
+        "inputs": []
+      },
+      {
+        "op": ">",
+        "value": "",
+        "inputs": [
+          10,
+          11
+        ]
+      },
+      {
+        "op": "lit",
+        "value": "\"담당자 승인 필요\"",
+        "inputs": []
+      }
+    ],
+    "roles": [
+      {
+        "role": "title",
+        "label": "녹음실 예약",
+        "inputs": []
+      },
+      {
+        "role": "input",
+        "label": "예약",
+        "format": "num",
+        "inputs": [
+          0
+        ]
+      },
+      {
+        "role": "input",
+        "label": "무료",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "시간당",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "input",
+        "label": "장비비",
+        "format": "num",
+        "inputs": [
+          1
+        ]
+      },
+      {
+        "role": "derive",
+        "label": "비용",
+        "inputs": [
+          9
+        ]
+      },
+      {
+        "role": "result",
+        "label": "최종금액",
+        "format": "show",
+        "inputs": [
+          10
+        ]
+      },
+      {
+        "role": "warning",
+        "label": "",
+        "inputs": [
+          12,
+          13
+        ]
+      }
+    ]
+  }
+]

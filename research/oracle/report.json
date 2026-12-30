@@ -1,0 +1,946 @@
+{
+  "logs": [
+    {
+      "id": 1,
+      "reason": "참여자 집합·채무 상계",
+      "checks": 2,
+      "complete": true,
+      "steps": 6,
+      "terms": 96
+    },
+    {
+      "id": 2,
+      "reason": "재료별 비례 계산",
+      "checks": 2,
+      "complete": true,
+      "steps": 6,
+      "terms": 55
+    },
+    {
+      "id": 3,
+      "reason": "격자·동시 쓰기",
+      "checks": 2,
+      "complete": true,
+      "steps": 4,
+      "terms": 22
+    },
+    {
+      "id": 4,
+      "reason": "비공개 집계·동률",
+      "checks": 4,
+      "complete": true,
+      "steps": 9,
+      "terms": 47
+    },
+    {
+      "id": 5,
+      "reason": "자정 경계·일별 집계",
+      "checks": 3,
+      "complete": true,
+      "steps": 6,
+      "terms": 40
+    },
+    {
+      "id": 6,
+      "reason": "카드 큐·오답 재시험",
+      "checks": 5,
+      "complete": true,
+      "steps": 12,
+      "terms": 34
+    },
+    {
+      "id": 7,
+      "reason": "재료별 원자적 차감",
+      "checks": 3,
+      "complete": true,
+      "steps": 12,
+      "terms": 71
+    },
+    {
+      "id": 8,
+      "reason": "타이머 미지원",
+      "checks": 4,
+      "complete": false,
+      "steps": 7,
+      "terms": 20
+    },
+    {
+      "id": 9,
+      "reason": "집합 연산",
+      "checks": 4,
+      "complete": true,
+      "steps": 2,
+      "terms": 28
+    },
+    {
+      "id": 10,
+      "reason": "날짜 정렬·선입선출",
+      "checks": 2,
+      "complete": true,
+      "steps": 8,
+      "terms": 53
+    },
+    {
+      "id": 11,
+      "reason": "구간 교차·수정",
+      "checks": 2,
+      "complete": true,
+      "steps": 8,
+      "terms": 65
+    },
+    {
+      "id": 12,
+      "reason": "월말 날짜·올림",
+      "checks": 3,
+      "complete": true,
+      "steps": 4,
+      "terms": 28
+    },
+    {
+      "id": 13,
+      "reason": "분기·좌표 시각화",
+      "checks": 3,
+      "complete": true,
+      "steps": 3,
+      "terms": 67
+    },
+    {
+      "id": 14,
+      "reason": "드래그 미지원",
+      "checks": 2,
+      "complete": false,
+      "steps": 8,
+      "terms": 42
+    },
+    {
+      "id": 15,
+      "reason": "다중 키 순위·경기 수정",
+      "checks": 3,
+      "complete": true,
+      "steps": 9,
+      "terms": 81
+    },
+    {
+      "id": 16,
+      "reason": "문자 색상·휘도 변환",
+      "checks": 6,
+      "complete": true,
+      "steps": 4,
+      "terms": 111
+    },
+    {
+      "id": 17,
+      "reason": "가변 좌석·배정 이동",
+      "checks": 4,
+      "complete": true,
+      "steps": 6,
+      "terms": 71
+    },
+    {
+      "id": 18,
+      "reason": "문자열 일괄 치환",
+      "checks": 4,
+      "complete": true,
+      "steps": 6,
+      "terms": 43
+    },
+    {
+      "id": 19,
+      "reason": "입찰·낙찰 상태 전이",
+      "checks": 3,
+      "complete": true,
+      "steps": 11,
+      "terms": 62
+    },
+    {
+      "id": 20,
+      "reason": "영구 저장 미지원",
+      "checks": 3,
+      "complete": false,
+      "steps": 7,
+      "terms": 48
+    },
+    {
+      "id": 21,
+      "reason": "단위·피연산자",
+      "checks": 4,
+      "complete": true,
+      "steps": 2,
+      "terms": 10
+    },
+    {
+      "id": 22,
+      "reason": "상태·행동 누락",
+      "checks": 4,
+      "complete": true,
+      "steps": 8,
+      "terms": 12
+    },
+    {
+      "id": 23,
+      "reason": "내림·연속 차감",
+      "checks": 2,
+      "complete": true,
+      "steps": 2,
+      "terms": 13
+    },
+    {
+      "id": 24,
+      "reason": "행동을 수식으로 오인",
+      "checks": 4,
+      "complete": true,
+      "steps": 26,
+      "terms": 12
+    },
+    {
+      "id": 25,
+      "reason": "중간 결과 연결",
+      "checks": 2,
+      "complete": true,
+      "steps": 2,
+      "terms": 13
+    },
+    {
+      "id": 26,
+      "reason": "암시된 연산·단위",
+      "checks": 4,
+      "complete": true,
+      "steps": 2,
+      "terms": 12
+    },
+    {
+      "id": 27,
+      "reason": "초기값·리셋",
+      "checks": 4,
+      "complete": true,
+      "steps": 14,
+      "terms": 9
+    },
+    {
+      "id": 28,
+      "reason": "병렬 분기·한글 숫자",
+      "checks": 4,
+      "complete": true,
+      "steps": 2,
+      "terms": 15
+    },
+    {
+      "id": 29,
+      "reason": "조건부 행동·별도 초기값",
+      "checks": 2,
+      "complete": true,
+      "steps": 7,
+      "terms": 10
+    },
+    {
+      "id": 30,
+      "reason": "수식 연결·조건 누락",
+      "checks": 4,
+      "complete": true,
+      "steps": 2,
+      "terms": 14
+    }
+  ],
+  "old": [
+    {
+      "id": 1,
+      "checks": 5,
+      "steps": 2,
+      "passed": true,
+      "terms": 32
+    },
+    {
+      "id": 2,
+      "checks": 8,
+      "steps": 3,
+      "passed": true,
+      "terms": 113
+    },
+    {
+      "id": 3,
+      "checks": 4,
+      "steps": 3,
+      "passed": true,
+      "terms": 111
+    },
+    {
+      "id": 4,
+      "checks": 4,
+      "steps": 2,
+      "passed": true,
+      "terms": 73
+    },
+    {
+      "id": 5,
+      "checks": 3,
+      "steps": 6,
+      "passed": true,
+      "terms": 59
+    },
+    {
+      "id": 6,
+      "checks": 3,
+      "steps": 14,
+      "passed": true,
+      "terms": 61
+    },
+    {
+      "id": 7,
+      "checks": 3,
+      "steps": 3,
+      "passed": true,
+      "terms": 44
+    },
+    {
+      "id": 8,
+      "checks": 4,
+      "steps": 3,
+      "passed": true,
+      "terms": 49
+    },
+    {
+      "id": 9,
+      "checks": 3,
+      "steps": 15,
+      "passed": true,
+      "terms": 86
+    },
+    {
+      "id": 10,
+      "checks": 4,
+      "steps": 4,
+      "passed": true,
+      "terms": 57
+    },
+    {
+      "id": 11,
+      "checks": 5,
+      "steps": 8,
+      "passed": true,
+      "terms": 59
+    },
+    {
+      "id": 12,
+      "checks": 2,
+      "steps": 12,
+      "passed": true,
+      "terms": 71
+    },
+    {
+      "id": 13,
+      "checks": 3,
+      "steps": 5,
+      "passed": true,
+      "terms": 66
+    },
+    {
+      "id": 14,
+      "checks": 4,
+      "steps": 2,
+      "passed": true,
+      "terms": 88
+    },
+    {
+      "id": 15,
+      "checks": 5,
+      "steps": 16,
+      "passed": true,
+      "terms": 58
+    },
+    {
+      "id": 16,
+      "checks": 6,
+      "steps": 11,
+      "passed": true,
+      "terms": 100
+    },
+    {
+      "id": 17,
+      "checks": 5,
+      "steps": 7,
+      "passed": true,
+      "terms": 63
+    },
+    {
+      "id": 18,
+      "checks": 5,
+      "steps": 11,
+      "passed": true,
+      "terms": 54
+    },
+    {
+      "id": 19,
+      "checks": 6,
+      "steps": 13,
+      "passed": true,
+      "terms": 86
+    },
+    {
+      "id": 20,
+      "checks": 4,
+      "steps": 4,
+      "passed": true,
+      "terms": 75
+    },
+    {
+      "id": 21,
+      "checks": 3,
+      "steps": 5,
+      "passed": true,
+      "terms": 103
+    },
+    {
+      "id": 22,
+      "checks": 2,
+      "steps": 2,
+      "passed": true,
+      "terms": 53
+    },
+    {
+      "id": 23,
+      "checks": 6,
+      "steps": 6,
+      "passed": true,
+      "terms": 74
+    },
+    {
+      "id": 24,
+      "checks": 4,
+      "steps": 8,
+      "passed": true,
+      "terms": 60
+    },
+    {
+      "id": 25,
+      "checks": 4,
+      "steps": 15,
+      "passed": true,
+      "terms": 73
+    },
+    {
+      "id": 26,
+      "checks": 3,
+      "steps": 9,
+      "passed": true,
+      "terms": 104
+    },
+    {
+      "id": 27,
+      "checks": 3,
+      "steps": 5,
+      "passed": true,
+      "terms": 110
+    },
+    {
+      "id": 28,
+      "checks": 3,
+      "steps": 13,
+      "passed": true,
+      "terms": 40
+    },
+    {
+      "id": 29,
+      "checks": 3,
+      "steps": 13,
+      "passed": true,
+      "terms": 84
+    },
+    {
+      "id": 30,
+      "checks": 4,
+      "steps": 9,
+      "passed": true,
+      "terms": 61
+    },
+    {
+      "id": 31,
+      "checks": 3,
+      "steps": 2,
+      "passed": true,
+      "terms": 90
+    },
+    {
+      "id": 32,
+      "checks": 6,
+      "steps": 10,
+      "passed": true,
+      "terms": 67
+    },
+    {
+      "id": 33,
+      "checks": 3,
+      "steps": 7,
+      "passed": true,
+      "terms": 85
+    },
+    {
+      "id": 34,
+      "checks": 5,
+      "steps": 18,
+      "passed": true,
+      "terms": 84
+    },
+    {
+      "id": 35,
+      "checks": 5,
+      "steps": 10,
+      "passed": true,
+      "terms": 111
+    },
+    {
+      "id": 36,
+      "checks": 4,
+      "steps": 13,
+      "passed": true,
+      "terms": 72
+    },
+    {
+      "id": 37,
+      "checks": 7,
+      "steps": 16,
+      "passed": true,
+      "terms": 84
+    },
+    {
+      "id": 38,
+      "checks": 4,
+      "steps": 10,
+      "passed": true,
+      "terms": 56
+    },
+    {
+      "id": 39,
+      "checks": 5,
+      "steps": 10,
+      "passed": true,
+      "terms": 105
+    },
+    {
+      "id": 40,
+      "checks": 2,
+      "steps": 22,
+      "passed": true,
+      "terms": 69
+    },
+    {
+      "id": 41,
+      "checks": 3,
+      "steps": 2,
+      "passed": true,
+      "terms": 40
+    },
+    {
+      "id": 42,
+      "checks": 5,
+      "steps": 13,
+      "passed": false,
+      "terms": 46
+    },
+    {
+      "id": 43,
+      "checks": 3,
+      "steps": 3,
+      "passed": true,
+      "terms": 91
+    },
+    {
+      "id": 44,
+      "checks": 3,
+      "steps": 9,
+      "passed": true,
+      "terms": 78
+    },
+    {
+      "id": 45,
+      "checks": 3,
+      "steps": 2,
+      "passed": true,
+      "terms": 29
+    },
+    {
+      "id": 46,
+      "checks": 4,
+      "steps": 10,
+      "passed": true,
+      "terms": 110
+    },
+    {
+      "id": 47,
+      "checks": 3,
+      "steps": 9,
+      "passed": true,
+      "terms": 58
+    },
+    {
+      "id": 48,
+      "checks": 8,
+      "steps": 17,
+      "passed": true,
+      "terms": 90
+    },
+    {
+      "id": 49,
+      "checks": 9,
+      "steps": 9,
+      "passed": true,
+      "terms": 30
+    },
+    {
+      "id": 50,
+      "checks": 3,
+      "steps": 11,
+      "passed": true,
+      "terms": 129
+    },
+    {
+      "id": 51,
+      "checks": 5,
+      "steps": 9,
+      "passed": true,
+      "terms": 73
+    },
+    {
+      "id": 52,
+      "checks": 2,
+      "steps": 7,
+      "passed": true,
+      "terms": 55
+    },
+    {
+      "id": 53,
+      "checks": 4,
+      "steps": 10,
+      "passed": true,
+      "terms": 115
+    },
+    {
+      "id": 54,
+      "checks": 4,
+      "steps": 11,
+      "passed": true,
+      "terms": 70
+    },
+    {
+      "id": 55,
+      "checks": 11,
+      "steps": 5,
+      "passed": true,
+      "terms": 117
+    },
+    {
+      "id": 56,
+      "checks": 3,
+      "steps": 3,
+      "passed": true,
+      "terms": 76
+    },
+    {
+      "id": 57,
+      "checks": 3,
+      "steps": 12,
+      "passed": true,
+      "terms": 76
+    },
+    {
+      "id": 58,
+      "checks": 2,
+      "steps": 4,
+      "passed": true,
+      "terms": 79
+    },
+    {
+      "id": 59,
+      "checks": 3,
+      "steps": 3,
+      "passed": true,
+      "terms": 68
+    },
+    {
+      "id": 60,
+      "checks": 5,
+      "steps": 12,
+      "passed": true,
+      "terms": 63
+    },
+    {
+      "id": 61,
+      "checks": 3,
+      "steps": 18,
+      "passed": true,
+      "terms": 76
+    },
+    {
+      "id": 62,
+      "checks": 3,
+      "steps": 12,
+      "passed": true,
+      "terms": 85
+    },
+    {
+      "id": 63,
+      "checks": 3,
+      "steps": 3,
+      "passed": true,
+      "terms": 76
+    },
+    {
+      "id": 64,
+      "checks": 7,
+      "steps": 27,
+      "passed": true,
+      "terms": 41
+    },
+    {
+      "id": 65,
+      "checks": 4,
+      "steps": 6,
+      "passed": true,
+      "terms": 161
+    },
+    {
+      "id": 66,
+      "checks": 2,
+      "steps": 9,
+      "passed": true,
+      "terms": 49
+    },
+    {
+      "id": 67,
+      "checks": 5,
+      "steps": 4,
+      "passed": true,
+      "terms": 122
+    },
+    {
+      "id": 68,
+      "checks": 3,
+      "steps": 13,
+      "passed": true,
+      "terms": 82
+    },
+    {
+      "id": 69,
+      "checks": 3,
+      "steps": 6,
+      "passed": true,
+      "terms": 95
+    },
+    {
+      "id": 70,
+      "checks": 6,
+      "steps": 8,
+      "passed": true,
+      "terms": 63
+    },
+    {
+      "id": 71,
+      "checks": 3,
+      "steps": 3,
+      "passed": true,
+      "terms": 59
+    },
+    {
+      "id": 72,
+      "checks": 4,
+      "steps": 7,
+      "passed": true,
+      "terms": 102
+    },
+    {
+      "id": 73,
+      "checks": 5,
+      "steps": 4,
+      "passed": true,
+      "terms": 70
+    },
+    {
+      "id": 74,
+      "checks": 3,
+      "steps": 9,
+      "passed": true,
+      "terms": 77
+    },
+    {
+      "id": 75,
+      "checks": 2,
+      "steps": 9,
+      "passed": true,
+      "terms": 75
+    },
+    {
+      "id": 76,
+      "checks": 4,
+      "steps": 9,
+      "passed": true,
+      "terms": 71
+    },
+    {
+      "id": 77,
+      "checks": 4,
+      "steps": 7,
+      "passed": true,
+      "terms": 34
+    },
+    {
+      "id": 78,
+      "checks": 2,
+      "steps": 2,
+      "passed": true,
+      "terms": 67
+    },
+    {
+      "id": 79,
+      "checks": 3,
+      "steps": 7,
+      "passed": true,
+      "terms": 80
+    },
+    {
+      "id": 80,
+      "checks": 4,
+      "steps": 9,
+      "passed": true,
+      "terms": 68
+    },
+    {
+      "id": 81,
+      "checks": 3,
+      "steps": 10,
+      "passed": true,
+      "terms": 88
+    },
+    {
+      "id": 82,
+      "checks": 5,
+      "steps": 3,
+      "passed": false,
+      "terms": 57
+    },
+    {
+      "id": 83,
+      "checks": 4,
+      "steps": 6,
+      "passed": true,
+      "terms": 40
+    },
+    {
+      "id": 84,
+      "checks": 4,
+      "steps": 6,
+      "passed": true,
+      "terms": 36
+    },
+    {
+      "id": 85,
+      "checks": 3,
+      "steps": 11,
+      "passed": true,
+      "terms": 99
+    },
+    {
+      "id": 86,
+      "checks": 6,
+      "steps": 17,
+      "passed": true,
+      "terms": 88
+    },
+    {
+      "id": 87,
+      "checks": 3,
+      "steps": 8,
+      "passed": true,
+      "terms": 78
+    },
+    {
+      "id": 88,
+      "checks": 3,
+      "steps": 9,
+      "passed": true,
+      "terms": 97
+    },
+    {
+      "id": 89,
+      "checks": 4,
+      "steps": 16,
+      "passed": true,
+      "terms": 43
+    },
+    {
+      "id": 90,
+      "checks": 5,
+      "steps": 2,
+      "passed": true,
+      "terms": 93
+    },
+    {
+      "id": 91,
+      "checks": 3,
+      "steps": 16,
+      "passed": true,
+      "terms": 80
+    },
+    {
+      "id": 92,
+      "checks": 4,
+      "steps": 9,
+      "passed": true,
+      "terms": 67
+    },
+    {
+      "id": 93,
+      "checks": 3,
+      "steps": 9,
+      "passed": true,
+      "terms": 91
+    },
+    {
+      "id": 94,
+      "checks": 3,
+      "steps": 7,
+      "passed": true,
+      "terms": 61
+    },
+    {
+      "id": 95,
+      "checks": 5,
+      "steps": 3,
+      "passed": true,
+      "terms": 69
+    },
+    {
+      "id": 96,
+      "checks": 4,
+      "steps": 11,
+      "passed": true,
+      "terms": 95
+    },
+    {
+      "id": 97,
+      "checks": 5,
+      "steps": 3,
+      "passed": true,
+      "terms": 27
+    },
+    {
+      "id": 98,
+      "checks": 3,
+      "steps": 2,
+      "passed": true,
+      "terms": 72
+    },
+    {
+      "id": 99,
+      "checks": 2,
+      "steps": 7,
+      "passed": true,
+      "terms": 79
+    },
+    {
+      "id": 100,
+      "checks": 5,
+      "steps": 5,
+      "passed": true,
+      "terms": 61
+    }
+  ]
+}
