@@ -4,9 +4,64 @@
 
 [**Try Daero ↗**](https://goonbamm.github.io/Daero/) · [Inspect a generated app](https://goonbamm.github.io/Daero/#process) · [Speech replay](https://goonbamm.github.io/Daero/#listen) · [Offline ZIP](demo/Daero.zip?raw=true) · [SDK](docs/sdk.md) · [한국어](README.ko.md)
 
-[How it works](#how-a-sentence-becomes-an-app) · [Latest results](#same-inputs-different-calculations) · [Speech](#how-does-daero-hear-a-request) · [48-prompt comparison](#open-source-comparison)
+[How it works](#how-a-sentence-becomes-an-app) · [Planner results](#same-inputs-different-calculations) · [Speech](#how-does-daero-hear-a-request) · [48-prompt comparison](#open-source-comparison)
 
 [![Daero turns a 90-day bike savings goal into a tracker. A deposit of ₩90,000 brings progress to 20% and leaves ₩360,000 to save.](docs/media/daero.png)](https://goonbamm.github.io/Daero/)
+
+## Final research results
+
+**GPT agents built all 20 apps in a held-out test.** The agents saw the requests but not the two scenarios per app. Nineteen programs compiled on the first attempt. An agent fixed one compiler error. All 40 scenarios passed without human code edits. The public playground uses a separate local planner.
+
+[Download the 20 apps](research/instant/Daero-Instant.html?raw=true) · [Download the CPU comparison](research/cpu-gen/Daero-CPU.html?raw=true) · [한국어 업데이트 로그](README.ko.md#최종-연구-결과)
+
+Open either HTML file locally. Try app 17 for a table tennis scoreboard that locks at a two-point lead after deuce.
+
+| Experiment | Result |
+|---|---|
+| [Language and runtime](research/instant/README.ko.md) | Shared UI and compiler. Median **0.17 ms** to compile and prepare the first VM view, excluding generation, speech and rendering. |
+| [Lossless compression](research/squeeze/README.ko.md) | 1,056 exact round trips and 6,907 checks. Source size fell **56.8%** including the dictionary and framing, with request text supplied separately. |
+| [Small models on CPU](research/cpu-gen/RESULTS.ko.md) | Four Q4 models passed **0/24** free-generation attempts. In a separate simple task set, **12/12** constrained outputs compiled and **2/12** worked. |
+| [Streaming speech](research/instant/POLICY.md) | Simulated streaming passed integration tests. The goal of a working app within **300 ms** of speech ending remains unverified. |
+
+<details>
+<summary><strong>Development log · 32 milestones</strong></summary>
+
+| # | Update |
+|---|---|
+| 01 | Started a voice-to-app prototype. |
+| 02 | Combined seven built-in tools into the first apps. |
+| 03 | Tested open-ended requests beyond those tools. |
+| 04 | Profiled a generation path that took 41 seconds. |
+| 05 | Unified the Daero name and visual design. |
+| 06 | Published the source and demos on GitHub. |
+| 07 | Introduced held-out requests to test generalization. |
+| 08 | Trained a small model for app generation. |
+| 09 | Trained a Transformer to separate state, conditions, operations and actions. |
+| 10 | Compared training sets of 32,768 and 300,000 examples. |
+| 11 | Ran scaling experiments on Kaggle GPUs. |
+| 12 | Tested direct prediction from Zipformer speech features. |
+| 13 | Processed streaming speech before utterances ended. |
+| 14 | Trained a planner to predict app structure in parallel. |
+| 15 | Checked generated plans for missing inputs and conditions. |
+| 16 | Contrasted similar wording with different intended behavior. |
+| 17 | Linked inputs, operations and outputs in a graph. |
+| 18 | Tested variable-length graphs and conditional transitions. |
+| 19 | Explored separate state machines for individual entities. |
+| 20 | Built the Daero language and compiler. |
+| 21 | Tested language coverage on 100 complex requests. |
+| 22 | Used CopyGraph to copy names and numbers from requests. |
+| 23 | Paired 1,016 Korean requests with runnable programs. |
+| 24 | The 423,724-parameter Clause Transformer passed 0 of 20 fresh requests. |
+| 25 | GPT agents implemented all 20 previously failed requests with access to checks. |
+| 26 | GPT agents passed 40 scenarios for 20 independently authored requests. |
+| 27 | Verified early generation, incremental compilation and cancellation on simulated streams. |
+| 28 | Measured a median of 0.17 ms to compile and prepare the initial VM view. |
+| 29 | Restored 1,056 programs byte for byte and passed 6,907 behavioral checks. |
+| 30 | Compared four small CPU models. None of 24 free-generation attempts passed. |
+| 31 | All 12 grammar-constrained outputs compiled and two passed behavior checks. |
+| 32 | Archived model outputs, failures, interactive demos and reproduction steps. |
+
+</details>
 
 ## Try it in 30 seconds
 
