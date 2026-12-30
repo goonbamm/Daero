@@ -1,0 +1,184 @@
+{
+  "n": 32,
+  "trials": 10,
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "uniqueOffers": 41,
+  "sha256": {
+    "requests": "ad9b18a275f511f3d8dbbe7911176ba99b7519621fe537abe2b49d8e88a4052d",
+    "capture": "f8188d80c33ae386dcf37848b05a950639230a51e1fffcd9434f061321eb0df2",
+    "criteria": "fadb0e89c6fafa58c9e424a523bc1b92430a5bb9542a27dc2cf5aac67c6463e0",
+    "review": "30bf3398c5ab92d0ef355c5816c2bcae5c8a7a403fcce3f050826d92ee103c24",
+    "reviews": "556248a06f85090c41356e785a344571ef9ad72b2a6dbf2749f07436c936c7ef"
+  },
+  "methods": {
+    "guard": {
+      "n": 32,
+      "offered": 20,
+      "noOffer": 12,
+      "hit": 0,
+      "wrongOffers": 20,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 320,
+        "p50": 2.481951,
+        "p95": 11.091815
+      },
+      "offeredMs": {
+        "n": 200,
+        "p50": 2.728863,
+        "p95": 11.939909
+      }
+    },
+    "compose": {
+      "n": 32,
+      "offered": 23,
+      "noOffer": 9,
+      "hit": 1,
+      "wrongOffers": 22,
+      "hitRate": 0.03125,
+      "precision": 0.043478260869565216,
+      "ms": {
+        "n": 320,
+        "p50": 4.051283,
+        "p95": 10.105857
+      },
+      "offeredMs": {
+        "n": 230,
+        "p50": 4.195361,
+        "p95": 10.105857
+      }
+    },
+    "single": {
+      "n": 32,
+      "offered": 24,
+      "noOffer": 8,
+      "hit": 1,
+      "wrongOffers": 23,
+      "hitRate": 0.03125,
+      "precision": 0.041666666666666664,
+      "ms": {
+        "n": 320,
+        "p50": 3.114055,
+        "p95": 11.520035
+      },
+      "offeredMs": {
+        "n": 240,
+        "p50": 3.185797,
+        "p95": 9.569607
+      }
+    },
+    "direct": {
+      "n": 32,
+      "offered": 25,
+      "noOffer": 7,
+      "hit": 1,
+      "wrongOffers": 24,
+      "hitRate": 0.03125,
+      "precision": 0.04,
+      "ms": {
+        "n": 320,
+        "p50": 2.980021,
+        "p95": 9.691453
+      },
+      "offeredMs": {
+        "n": 250,
+        "p50": 3.117835,
+        "p95": 10.091902
+      }
+    },
+    "probe": {
+      "n": 32,
+      "offered": 24,
+      "noOffer": 8,
+      "hit": 1,
+      "wrongOffers": 23,
+      "hitRate": 0.03125,
+      "precision": 0.041666666666666664,
+      "ms": {
+        "n": 320,
+        "p50": 3.190703,
+        "p95": 11.666543
+      },
+      "offeredMs": {
+        "n": 240,
+        "p50": 3.45101,
+        "p95": 10.357611
+      }
+    }
+  },
+  "paired": {
+    "guard": {
+      "n": 32,
+      "wins": 1,
+      "losses": 0,
+      "bothPass": 0,
+      "bothFail": 31,
+      "winIds": [
+        "F18"
+      ],
+      "lossIds": [],
+      "sameOffer": 13,
+      "changedOffer": 7,
+      "neitherOffered": 8,
+      "probeAdded": [
+        "F06",
+        "F17",
+        "F29",
+        "F31"
+      ],
+      "probeWithheldCorrect": [],
+      "probeWithheldWrong": []
+    },
+    "compose": {
+      "n": 32,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 1,
+      "bothFail": 31,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 15,
+      "changedOffer": 8,
+      "neitherOffered": 8,
+      "probeAdded": [
+        "F06"
+      ],
+      "probeWithheldCorrect": [],
+      "probeWithheldWrong": []
+    },
+    "single": {
+      "n": 32,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 1,
+      "bothFail": 31,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 22,
+      "changedOffer": 2,
+      "neitherOffered": 8,
+      "probeAdded": [],
+      "probeWithheldCorrect": [],
+      "probeWithheldWrong": []
+    },
+    "direct": {
+      "n": 32,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 1,
+      "bothFail": 31,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 22,
+      "changedOffer": 2,
+      "neitherOffered": 7,
+      "probeAdded": [],
+      "probeWithheldCorrect": [],
+      "probeWithheldWrong": [
+        "F05"
+      ]
+    }
+  }
+}

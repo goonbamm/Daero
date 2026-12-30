@@ -1,0 +1,617 @@
+{
+  "scope": "Post-hoc audit of archived hits using the original mapping, button and projection. No alternate bindings tested.",
+  "criterion": "Exact output order at every prefix, undo and resubmission. Original scalar tolerance. Extra fields left untouched.",
+  "records": {
+    "sha256": {
+      "requests": "af3714cfc1de512ca410e36f1be428a631c66ed1295514a040e8734e68166995",
+      "capture": "4aff8902e7ae261efb78f9782f16cd5b11f65336f875bb8f33521f76c052fe1f",
+      "records": "9df6f7633ec1534c2411fc1c6ee664bf0e9c934411cedb31a2c7277b14b41792",
+      "grades": "1f58a9a88510b11cb954c3dfb138216c8d1cc75629ad1c308db43fd80db0537e"
+    },
+    "methods": {
+      "guard": {
+        "n": 16,
+        "hit": 5,
+        "ordered": 4,
+        "lostIds": [
+          "R09"
+        ],
+        "steps": 47,
+        "firstFailures": [
+          {
+            "id": "R09",
+            "step": 4,
+            "op": "submit",
+            "prefix": 4,
+            "expected": [
+              [
+                "테이프",
+                0
+              ],
+              [
+                "봉투",
+                5
+              ]
+            ],
+            "actual": [
+              [
+                "봉투",
+                5
+              ],
+              [
+                "테이프",
+                0
+              ]
+            ]
+          }
+        ],
+        "extraFields": []
+      },
+      "compose": {
+        "n": 16,
+        "hit": 5,
+        "ordered": 4,
+        "lostIds": [
+          "R09"
+        ],
+        "steps": 47,
+        "firstFailures": [
+          {
+            "id": "R09",
+            "step": 4,
+            "op": "submit",
+            "prefix": 4,
+            "expected": [
+              [
+                "테이프",
+                0
+              ],
+              [
+                "봉투",
+                5
+              ]
+            ],
+            "actual": [
+              [
+                "봉투",
+                5
+              ],
+              [
+                "테이프",
+                0
+              ]
+            ]
+          }
+        ],
+        "extraFields": []
+      },
+      "single": {
+        "n": 16,
+        "hit": 4,
+        "ordered": 3,
+        "lostIds": [
+          "R09"
+        ],
+        "steps": 38,
+        "firstFailures": [
+          {
+            "id": "R09",
+            "step": 4,
+            "op": "submit",
+            "prefix": 4,
+            "expected": [
+              [
+                "테이프",
+                0
+              ],
+              [
+                "봉투",
+                5
+              ]
+            ],
+            "actual": [
+              [
+                "봉투",
+                5
+              ],
+              [
+                "테이프",
+                0
+              ]
+            ]
+          }
+        ],
+        "extraFields": []
+      },
+      "direct": {
+        "n": 16,
+        "hit": 4,
+        "ordered": 3,
+        "lostIds": [
+          "R09"
+        ],
+        "steps": 38,
+        "firstFailures": [
+          {
+            "id": "R09",
+            "step": 4,
+            "op": "submit",
+            "prefix": 4,
+            "expected": [
+              [
+                "테이프",
+                0
+              ],
+              [
+                "봉투",
+                5
+              ]
+            ],
+            "actual": [
+              [
+                "봉투",
+                5
+              ],
+              [
+                "테이프",
+                0
+              ]
+            ]
+          }
+        ],
+        "extraFields": []
+      },
+      "probe": {
+        "n": 16,
+        "hit": 4,
+        "ordered": 3,
+        "lostIds": [
+          "R09"
+        ],
+        "steps": 38,
+        "firstFailures": [
+          {
+            "id": "R09",
+            "step": 4,
+            "op": "submit",
+            "prefix": 4,
+            "expected": [
+              [
+                "테이프",
+                0
+              ],
+              [
+                "봉투",
+                5
+              ]
+            ],
+            "actual": [
+              [
+                "봉투",
+                5
+              ],
+              [
+                "테이프",
+                0
+              ]
+            ]
+          }
+        ],
+        "extraFields": []
+      }
+    }
+  },
+  "pairs": {
+    "sha256": {
+      "requests": "d1940d4e3cb7848c77fa130cb474f14641ad750dc833274df6174718c6da5053",
+      "capture": "2b5e168d2f87203fd8a590800562d7b4fcbaf1c1d129edb5efbec041dc7c205d",
+      "records": "33c1e0b84b79adaf93f9d061f840ab3ecd2052c98993c2b0b7c8f90d6d164d63",
+      "grades": "6469f1fb2523a9294b7c58ef657a4d99763696b87c43b7b17bd35844a8f36d87"
+    },
+    "methods": {
+      "guard": {
+        "n": 36,
+        "hit": 13,
+        "ordered": 12,
+        "lostIds": [
+          "P08b"
+        ],
+        "steps": 120,
+        "firstFailures": [
+          {
+            "id": "P08b",
+            "family": "P08",
+            "step": 3,
+            "op": "submit",
+            "prefix": 3,
+            "expected": [
+              [
+                "민호",
+                4
+              ],
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ]
+            ],
+            "actual": [
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ],
+              [
+                "민호",
+                4
+              ]
+            ]
+          }
+        ],
+        "extraFields": [
+          {
+            "id": "P08b",
+            "family": "P08",
+            "ordered": false,
+            "fields": [
+              [
+                "check",
+                "봉사여부"
+              ]
+            ]
+          }
+        ],
+        "families": {
+          "n": 12,
+          "hit": 3,
+          "ordered": 2,
+          "lostIds": [
+            "P08"
+          ],
+          "failedExpressions": {
+            "P08": [
+              "P08b"
+            ]
+          }
+        }
+      },
+      "compose": {
+        "n": 36,
+        "hit": 9,
+        "ordered": 7,
+        "lostIds": [
+          "P08a",
+          "P08b"
+        ],
+        "steps": 85,
+        "firstFailures": [
+          {
+            "id": "P08a",
+            "family": "P08",
+            "step": 3,
+            "op": "submit",
+            "prefix": 3,
+            "expected": [
+              [
+                "민호",
+                4
+              ],
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ]
+            ],
+            "actual": [
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ],
+              [
+                "민호",
+                4
+              ]
+            ]
+          },
+          {
+            "id": "P08b",
+            "family": "P08",
+            "step": 3,
+            "op": "submit",
+            "prefix": 3,
+            "expected": [
+              [
+                "민호",
+                4
+              ],
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ]
+            ],
+            "actual": [
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ],
+              [
+                "민호",
+                4
+              ]
+            ]
+          }
+        ],
+        "extraFields": [],
+        "families": {
+          "n": 12,
+          "hit": 1,
+          "ordered": 0,
+          "lostIds": [
+            "P08"
+          ],
+          "failedExpressions": {
+            "P08": [
+              "P08a",
+              "P08b"
+            ]
+          }
+        }
+      },
+      "single": {
+        "n": 36,
+        "hit": 11,
+        "ordered": 9,
+        "lostIds": [
+          "P08a",
+          "P08c"
+        ],
+        "steps": 104,
+        "firstFailures": [
+          {
+            "id": "P08a",
+            "family": "P08",
+            "step": 3,
+            "op": "submit",
+            "prefix": 3,
+            "expected": [
+              [
+                "민호",
+                4
+              ],
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ]
+            ],
+            "actual": [
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ],
+              [
+                "민호",
+                4
+              ]
+            ]
+          },
+          {
+            "id": "P08c",
+            "family": "P08",
+            "step": 3,
+            "op": "submit",
+            "prefix": 3,
+            "expected": [
+              [
+                "민호",
+                4
+              ],
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ]
+            ],
+            "actual": [
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ],
+              [
+                "민호",
+                4
+              ]
+            ]
+          }
+        ],
+        "extraFields": [],
+        "families": {
+          "n": 12,
+          "hit": 1,
+          "ordered": 1,
+          "lostIds": [],
+          "failedExpressions": {}
+        }
+      },
+      "direct": {
+        "n": 36,
+        "hit": 5,
+        "ordered": 4,
+        "lostIds": [
+          "P08a"
+        ],
+        "steps": 47,
+        "firstFailures": [
+          {
+            "id": "P08a",
+            "family": "P08",
+            "step": 3,
+            "op": "submit",
+            "prefix": 3,
+            "expected": [
+              [
+                "민호",
+                4
+              ],
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ]
+            ],
+            "actual": [
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ],
+              [
+                "민호",
+                4
+              ]
+            ]
+          }
+        ],
+        "extraFields": [],
+        "families": {
+          "n": 12,
+          "hit": 0,
+          "ordered": 0,
+          "lostIds": [],
+          "failedExpressions": {}
+        }
+      },
+      "probe": {
+        "n": 36,
+        "hit": 10,
+        "ordered": 8,
+        "lostIds": [
+          "P08a",
+          "P08c"
+        ],
+        "steps": 95,
+        "firstFailures": [
+          {
+            "id": "P08a",
+            "family": "P08",
+            "step": 3,
+            "op": "submit",
+            "prefix": 3,
+            "expected": [
+              [
+                "민호",
+                4
+              ],
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ]
+            ],
+            "actual": [
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ],
+              [
+                "민호",
+                4
+              ]
+            ]
+          },
+          {
+            "id": "P08c",
+            "family": "P08",
+            "step": 3,
+            "op": "submit",
+            "prefix": 3,
+            "expected": [
+              [
+                "민호",
+                4
+              ],
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ]
+            ],
+            "actual": [
+              [
+                "윤아",
+                2
+              ],
+              [
+                "가은",
+                2
+              ],
+              [
+                "민호",
+                4
+              ]
+            ]
+          }
+        ],
+        "extraFields": [],
+        "families": {
+          "n": 12,
+          "hit": 1,
+          "ordered": 1,
+          "lostIds": [],
+          "failedExpressions": {}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "older": {
+    "n": 64,
+    "guard": 61,
+    "compose": 61,
+    "single": 61,
+    "direct": 59,
+    "probe": 61,
+    "won": [],
+    "lost": [],
+    "wonVsGuard": [],
+    "lostVsGuard": [],
+    "wonVsSingle": [],
+    "lostVsSingle": [],
+    "wonVsDirect": [
+      "851622f2e259c9758a80",
+      "8f7c5c30f9821b25dbdf"
+    ],
+    "lostVsDirect": []
+  },
+  "contrast": {
+    "n": 56,
+    "guard": 56,
+    "compose": 56,
+    "single": 56,
+    "direct": 56,
+    "probe": 56,
+    "won": [],
+    "lost": [],
+    "wonVsGuard": [],
+    "lostVsGuard": [],
+    "wonVsSingle": [],
+    "lostVsSingle": [],
+    "wonVsDirect": [],
+    "lostVsDirect": []
+  },
+  "held": {
+    "n": 30,
+    "guard": 12,
+    "compose": 21,
+    "single": 22,
+    "direct": 13,
+    "probe": 22,
+    "won": [
+      "H12"
+    ],
+    "lost": [],
+    "wonVsGuard": [
+      "H04",
+      "H06",
+      "H12",
+      "H14",
+      "H18",
+      "H19",
+      "H21",
+      "H22",
+      "H24",
+      "H30"
+    ],
+    "lostVsGuard": [],
+    "wonVsSingle": [],
+    "lostVsSingle": [],
+    "wonVsDirect": [
+      "H04",
+      "H06",
+      "H12",
+      "H14",
+      "H18",
+      "H19",
+      "H21",
+      "H22",
+      "H24"
+    ],
+    "lostVsDirect": []
+  },
+  "parallel": {
+    "n": 16,
+    "guard": 4,
+    "compose": 5,
+    "single": 2,
+    "direct": 1,
+    "probe": 2,
+    "won": [],
+    "lost": [
+      "R01",
+      "R05",
+      "R08"
+    ],
+    "wonVsGuard": [
+      "R07"
+    ],
+    "lostVsGuard": [
+      "R01",
+      "R03",
+      "R05"
+    ],
+    "wonVsSingle": [],
+    "lostVsSingle": [],
+    "wonVsDirect": [
+      "R07"
+    ],
+    "lostVsDirect": []
+  },
+  "execute": {
+    "n": 32,
+    "guard": 14,
+    "compose": 13,
+    "single": 13,
+    "direct": 10,
+    "probe": 13,
+    "won": [
+      "R08",
+      "R18",
+      "R20"
+    ],
+    "lost": [
+      "R01",
+      "R23",
+      "R27"
+    ],
+    "wonVsGuard": [
+      "R08",
+      "R20",
+      "R31"
+    ],
+    "lostVsGuard": [
+      "R01",
+      "R23",
+      "R27",
+      "R28"
+    ],
+    "wonVsSingle": [],
+    "lostVsSingle": [],
+    "wonVsDirect": [
+      "R11",
+      "R18",
+      "R20"
+    ],
+    "lostVsDirect": []
+  },
+  "guard": {
+    "n": 16,
+    "guard": 3,
+    "compose": 3,
+    "single": 3,
+    "direct": 3,
+    "probe": 3,
+    "won": [],
+    "lost": [],
+    "wonVsGuard": [],
+    "lostVsGuard": [],
+    "wonVsSingle": [],
+    "lostVsSingle": [],
+    "wonVsDirect": [],
+    "lostVsDirect": []
+  },
+  "semantic": {
+    "n": 16,
+    "guard": 3,
+    "compose": 4,
+    "single": 3,
+    "direct": 2,
+    "probe": 2,
+    "won": [],
+    "lost": [
+      "R01",
+      "R05"
+    ],
+    "wonVsGuard": [],
+    "lostVsGuard": [
+      "R01"
+    ],
+    "wonVsSingle": [],
+    "lostVsSingle": [
+      "R01"
+    ],
+    "wonVsDirect": [],
+    "lostVsDirect": []
+  },
+  "compose": {
+    "n": 16,
+    "guard": 0,
+    "compose": 0,
+    "single": 0,
+    "direct": 0,
+    "probe": 0,
+    "won": [],
+    "lost": [],
+    "wonVsGuard": [],
+    "lostVsGuard": [],
+    "wonVsSingle": [],
+    "lostVsSingle": [],
+    "wonVsDirect": [],
+    "lostVsDirect": []
+  }
+}

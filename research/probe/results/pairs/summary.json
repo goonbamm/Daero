@@ -1,0 +1,480 @@
+{
+  "n": 36,
+  "trials": 10,
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "uniqueOffers": 73,
+  "sha256": {
+    "requests": "d1940d4e3cb7848c77fa130cb474f14641ad750dc833274df6174718c6da5053",
+    "capture": "2b5e168d2f87203fd8a590800562d7b4fcbaf1c1d129edb5efbec041dc7c205d",
+    "records": "33c1e0b84b79adaf93f9d061f840ab3ecd2052c98993c2b0b7c8f90d6d164d63"
+  },
+  "methods": {
+    "guard": {
+      "n": 36,
+      "offered": 31,
+      "noOffer": 5,
+      "hit": 13,
+      "wrongOffers": 18,
+      "hitRate": 0.3611111111111111,
+      "precision": 0.41935483870967744,
+      "ms": {
+        "n": 360,
+        "p50": 2.209054,
+        "p95": 5.559626
+      },
+      "offeredMs": {
+        "n": 310,
+        "p50": 2.369905,
+        "p95": 5.807434
+      }
+    },
+    "compose": {
+      "n": 36,
+      "offered": 31,
+      "noOffer": 5,
+      "hit": 9,
+      "wrongOffers": 22,
+      "hitRate": 0.25,
+      "precision": 0.2903225806451613,
+      "ms": {
+        "n": 360,
+        "p50": 3.225964,
+        "p95": 7.503385
+      },
+      "offeredMs": {
+        "n": 310,
+        "p50": 3.381903,
+        "p95": 7.561225
+      }
+    },
+    "single": {
+      "n": 36,
+      "offered": 32,
+      "noOffer": 4,
+      "hit": 11,
+      "wrongOffers": 21,
+      "hitRate": 0.3055555555555556,
+      "precision": 0.34375,
+      "ms": {
+        "n": 360,
+        "p50": 1.392555,
+        "p95": 5.984118
+      },
+      "offeredMs": {
+        "n": 320,
+        "p50": 1.493878,
+        "p95": 5.994666
+      }
+    },
+    "direct": {
+      "n": 36,
+      "offered": 32,
+      "noOffer": 4,
+      "hit": 5,
+      "wrongOffers": 27,
+      "hitRate": 0.1388888888888889,
+      "precision": 0.15625,
+      "ms": {
+        "n": 360,
+        "p50": 0.740373,
+        "p95": 6.366639
+      },
+      "offeredMs": {
+        "n": 320,
+        "p50": 0.783502,
+        "p95": 6.399578
+      }
+    },
+    "probe": {
+      "n": 36,
+      "offered": 32,
+      "noOffer": 4,
+      "hit": 10,
+      "wrongOffers": 22,
+      "hitRate": 0.2777777777777778,
+      "precision": 0.3125,
+      "ms": {
+        "n": 360,
+        "p50": 1.458445,
+        "p95": 6.815581
+      },
+      "offeredMs": {
+        "n": 320,
+        "p50": 1.532445,
+        "p95": 7.115309
+      }
+    }
+  },
+  "paired": {
+    "guard": {
+      "n": 36,
+      "wins": 2,
+      "losses": 5,
+      "bothPass": 8,
+      "bothFail": 21,
+      "winIds": [
+        "P11a",
+        "P11b"
+      ],
+      "lossIds": [
+        "P01a",
+        "P01b",
+        "P01c",
+        "P05a",
+        "P08b"
+      ],
+      "sameOffer": 9,
+      "changedOffer": 22,
+      "neitherOffered": 4,
+      "probeAdded": [
+        "P02c"
+      ],
+      "probeWithheldCorrect": [],
+      "probeWithheldWrong": []
+    },
+    "compose": {
+      "n": 36,
+      "wins": 3,
+      "losses": 2,
+      "bothPass": 7,
+      "bothFail": 24,
+      "winIds": [
+        "P06a",
+        "P11a",
+        "P11b"
+      ],
+      "lossIds": [
+        "P01a",
+        "P08b"
+      ],
+      "sameOffer": 10,
+      "changedOffer": 21,
+      "neitherOffered": 4,
+      "probeAdded": [
+        "P02c"
+      ],
+      "probeWithheldCorrect": [],
+      "probeWithheldWrong": []
+    },
+    "single": {
+      "n": 36,
+      "wins": 0,
+      "losses": 1,
+      "bothPass": 10,
+      "bothFail": 25,
+      "winIds": [],
+      "lossIds": [
+        "P01a"
+      ],
+      "sameOffer": 30,
+      "changedOffer": 2,
+      "neitherOffered": 4,
+      "probeAdded": [],
+      "probeWithheldCorrect": [],
+      "probeWithheldWrong": []
+    },
+    "direct": {
+      "n": 36,
+      "wins": 5,
+      "losses": 0,
+      "bothPass": 5,
+      "bothFail": 26,
+      "winIds": [
+        "P06a",
+        "P06b",
+        "P08c",
+        "P11a",
+        "P11b"
+      ],
+      "lossIds": [],
+      "sameOffer": 22,
+      "changedOffer": 10,
+      "neitherOffered": 4,
+      "probeAdded": [],
+      "probeWithheldCorrect": [],
+      "probeWithheldWrong": []
+    }
+  },
+  "families": {
+    "n": 12,
+    "methods": {
+      "guard": {
+        "n": 12,
+        "hit": 3,
+        "hitRate": 0.25,
+        "histogram": [
+          6,
+          2,
+          1,
+          3
+        ]
+      },
+      "compose": {
+        "n": 12,
+        "hit": 1,
+        "hitRate": 0.08333333333333333,
+        "histogram": [
+          7,
+          2,
+          2,
+          1
+        ]
+      },
+      "single": {
+        "n": 12,
+        "hit": 1,
+        "hitRate": 0.08333333333333333,
+        "histogram": [
+          6,
+          2,
+          3,
+          1
+        ]
+      },
+      "direct": {
+        "n": 12,
+        "hit": 0,
+        "hitRate": 0,
+        "histogram": [
+          8,
+          3,
+          1,
+          0
+        ]
+      },
+      "probe": {
+        "n": 12,
+        "hit": 1,
+        "hitRate": 0.08333333333333333,
+        "histogram": [
+          7,
+          1,
+          3,
+          1
+        ]
+      }
+    },
+    "paired": {
+      "guard": {
+        "n": 12,
+        "wins": 0,
+        "losses": 2,
+        "winIds": [],
+        "lossIds": [
+          "P01",
+          "P08"
+        ]
+      },
+      "compose": {
+        "n": 12,
+        "wins": 1,
+        "losses": 1,
+        "winIds": [
+          "P06"
+        ],
+        "lossIds": [
+          "P08"
+        ]
+      },
+      "single": {
+        "n": 12,
+        "wins": 0,
+        "losses": 0,
+        "winIds": [],
+        "lossIds": []
+      },
+      "direct": {
+        "n": 12,
+        "wins": 1,
+        "losses": 0,
+        "winIds": [
+          "P06"
+        ],
+        "lossIds": []
+      }
+    },
+    "groups": [
+      {
+        "family": "P01",
+        "ids": [
+          "P01a",
+          "P01b",
+          "P01c"
+        ],
+        "hits": {
+          "guard": 3,
+          "compose": 1,
+          "single": 1,
+          "direct": 0,
+          "probe": 0
+        }
+      },
+      {
+        "family": "P02",
+        "ids": [
+          "P02a",
+          "P02b",
+          "P02c"
+        ],
+        "hits": {
+          "guard": 0,
+          "compose": 0,
+          "single": 0,
+          "direct": 0,
+          "probe": 0
+        }
+      },
+      {
+        "family": "P03",
+        "ids": [
+          "P03a",
+          "P03b",
+          "P03c"
+        ],
+        "hits": {
+          "guard": 2,
+          "compose": 2,
+          "single": 2,
+          "direct": 2,
+          "probe": 2
+        }
+      },
+      {
+        "family": "P04",
+        "ids": [
+          "P04a",
+          "P04b",
+          "P04c"
+        ],
+        "hits": {
+          "guard": 0,
+          "compose": 0,
+          "single": 0,
+          "direct": 0,
+          "probe": 0
+        }
+      },
+      {
+        "family": "P05",
+        "ids": [
+          "P05a",
+          "P05b",
+          "P05c"
+        ],
+        "hits": {
+          "guard": 1,
+          "compose": 0,
+          "single": 0,
+          "direct": 0,
+          "probe": 0
+        }
+      },
+      {
+        "family": "P06",
+        "ids": [
+          "P06a",
+          "P06b",
+          "P06c"
+        ],
+        "hits": {
+          "guard": 3,
+          "compose": 2,
+          "single": 3,
+          "direct": 1,
+          "probe": 3
+        }
+      },
+      {
+        "family": "P07",
+        "ids": [
+          "P07a",
+          "P07b",
+          "P07c"
+        ],
+        "hits": {
+          "guard": 0,
+          "compose": 0,
+          "single": 0,
+          "direct": 0,
+          "probe": 0
+        }
+      },
+      {
+        "family": "P08",
+        "ids": [
+          "P08a",
+          "P08b",
+          "P08c"
+        ],
+        "hits": {
+          "guard": 3,
+          "compose": 3,
+          "single": 2,
+          "direct": 1,
+          "probe": 2
+        }
+      },
+      {
+        "family": "P09",
+        "ids": [
+          "P09a",
+          "P09b",
+          "P09c"
+        ],
+        "hits": {
+          "guard": 0,
+          "compose": 0,
+          "single": 0,
+          "direct": 0,
+          "probe": 0
+        }
+      },
+      {
+        "family": "P10",
+        "ids": [
+          "P10a",
+          "P10b",
+          "P10c"
+        ],
+        "hits": {
+          "guard": 1,
+          "compose": 1,
+          "single": 1,
+          "direct": 1,
+          "probe": 1
+        }
+      },
+      {
+        "family": "P11",
+        "ids": [
+          "P11a",
+          "P11b",
+          "P11c"
+        ],
+        "hits": {
+          "guard": 0,
+          "compose": 0,
+          "single": 2,
+          "direct": 0,
+          "probe": 2
+        }
+      },
+      {
+        "family": "P12",
+        "ids": [
+          "P12a",
+          "P12b",
+          "P12c"
+        ],
+        "hits": {
+          "guard": 0,
+          "compose": 0,
+          "single": 0,
+          "direct": 0,
+          "probe": 0
+        }
+      }
+    ]
+  }
+}

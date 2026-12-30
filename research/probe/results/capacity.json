@@ -1,0 +1,288 @@
+{
+  "records": {
+    "n": 16,
+    "solved": 10,
+    "groups": {
+      "R01": {
+        "spec": {
+          "mode": "record",
+          "key": "no",
+          "group": "no",
+          "write": "append",
+          "flag": "no",
+          "map": "x",
+          "reduce": "sum",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 9
+      },
+      "R02": {
+        "spec": {
+          "mode": "record",
+          "key": "yes",
+          "group": "no",
+          "write": "append",
+          "flag": "negative",
+          "map": "x",
+          "reduce": "count",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 9
+      },
+      "R03": {
+        "spec": {
+          "mode": "record",
+          "key": "no",
+          "group": "no",
+          "write": "append",
+          "flag": "no",
+          "map": "x",
+          "reduce": "low",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 9
+      },
+      "R04": {
+        "spec": {
+          "mode": "record",
+          "key": "yes",
+          "group": "no",
+          "write": "append",
+          "flag": "yes",
+          "map": "x",
+          "reduce": "raw",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 9
+      },
+      "R05": {
+        "spec": {
+          "mode": "record",
+          "key": "no",
+          "group": "no",
+          "write": "append",
+          "flag": "no",
+          "map": "mul",
+          "reduce": "sum",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 9
+      },
+      "R06": {
+        "spec": {
+          "mode": "record",
+          "key": "no",
+          "group": "no",
+          "write": "append",
+          "flag": "negative",
+          "map": "x",
+          "reduce": "mean",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 10
+      },
+      "R07": {
+        "spec": {
+          "mode": "record",
+          "key": "yes",
+          "group": "no",
+          "write": "upsert",
+          "flag": "no",
+          "map": "x",
+          "reduce": "count",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 10
+      },
+      "R08": {
+        "spec": {
+          "mode": "record",
+          "key": "yes",
+          "group": "yes",
+          "write": "append",
+          "flag": "no",
+          "map": "x",
+          "reduce": "count",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 10
+      },
+      "R09": {
+        "unsupported": "checkbox-controlled sign"
+      },
+      "R10": {
+        "spec": {
+          "mode": "record",
+          "key": "no",
+          "group": "no",
+          "write": "append",
+          "flag": "no",
+          "map": "x",
+          "reduce": "sum",
+          "where": "any",
+          "window": "last",
+          "n": 3
+        },
+        "steps": 10
+      },
+      "R11": {
+        "unsupported": "longest run"
+      },
+      "R12": {
+        "spec": {
+          "mode": "record",
+          "key": "yes",
+          "group": "no",
+          "write": "upsert",
+          "flag": "negative",
+          "map": "x",
+          "reduce": "distinct",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 11
+      },
+      "R13": {
+        "unsupported": "bracket and ceiling"
+      },
+      "R14": {
+        "unsupported": "sorted top k"
+      },
+      "R15": {
+        "unsupported": "sum of per-key floor divisions"
+      },
+      "R16": {
+        "unsupported": "sorted list"
+      }
+    }
+  },
+  "pairs": {
+    "n": 12,
+    "solved": 7,
+    "groups": {
+      "P01": {
+        "spec": {
+          "mode": "record",
+          "key": "no",
+          "group": "no",
+          "write": "append",
+          "flag": "no",
+          "map": "x",
+          "reduce": "sum",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 9
+      },
+      "P02": {
+        "unsupported": "clamped remaining amount"
+      },
+      "P03": {
+        "spec": {
+          "mode": "record",
+          "key": "yes",
+          "group": "no",
+          "write": "append",
+          "flag": "negative",
+          "map": "x",
+          "reduce": "raw",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 9
+      },
+      "P04": {
+        "spec": {
+          "mode": "record",
+          "key": "no",
+          "group": "no",
+          "write": "append",
+          "flag": "no",
+          "map": "x",
+          "reduce": "count",
+          "where": "ge",
+          "window": "all",
+          "limit": 8000
+        },
+        "steps": 10
+      },
+      "P05": {
+        "spec": {
+          "mode": "record",
+          "key": "no",
+          "group": "no",
+          "write": "append",
+          "flag": "no",
+          "map": "mul",
+          "reduce": "sum",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 8
+      },
+      "P06": {
+        "spec": {
+          "mode": "record",
+          "key": "no",
+          "group": "no",
+          "write": "append",
+          "flag": "no",
+          "map": "x",
+          "reduce": "low",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 9
+      },
+      "P07": {
+        "unsupported": "sorted projection"
+      },
+      "P08": {
+        "unsupported": "sorted groups"
+      },
+      "P09": {
+        "unsupported": "current run"
+      },
+      "P10": {
+        "spec": {
+          "mode": "record",
+          "key": "yes",
+          "group": "no",
+          "write": "append",
+          "flag": "yes",
+          "map": "x",
+          "reduce": "distinct",
+          "where": "any",
+          "window": "all"
+        },
+        "steps": 10
+      },
+      "P11": {
+        "spec": {
+          "mode": "record",
+          "key": "no",
+          "group": "no",
+          "write": "append",
+          "flag": "no",
+          "map": "x",
+          "reduce": "mean",
+          "where": "any",
+          "window": "last",
+          "n": 3
+        },
+        "steps": 10
+      },
+      "P12": {
+        "unsupported": "bracket, ceiling and conditional discount"
+      }
+    }
+  }
+}
