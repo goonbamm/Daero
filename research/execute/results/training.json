@@ -1,0 +1,26 @@
+{
+  "rows": 2192,
+  "torch": "2.8.0+cpu",
+  "inputSha256": "ef22785c5e73b2e04db6c35a65c5bf7ad13286181ac3e8f443358b380dd74cd5",
+  "models": [
+    {
+      "variant": "A",
+      "parameters": 64449,
+      "active": 63519,
+      "sha256": "b31a5d6870d4f98075c1ebea66d7f3e01a07a74f133c12e0c90cf633bd47ed1c"
+    },
+    {
+      "variant": "B",
+      "parameters": 64449,
+      "active": 63755,
+      "sha256": "dd2517429d0463c0620339c99b6c97e8bc9c1144ca733e96e5787871d3fca341"
+    },
+    {
+      "variant": "C",
+      "parameters": 64449,
+      "active": 63755,
+      "sha256": "9280a54c435838a580a7e27482478eed3abce86eec351e8db4b4e1c7efb2e9e5"
+    }
+  ],
+  "seconds": 4.675
+}
