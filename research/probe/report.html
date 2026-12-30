@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+    />
+    <title>Daero · 표현 학습과 가상 실행의 CPU 비교</title>
+    <style>
+      :root {
+        --blue: #3157e5;
+        --ink: #152341;
+        --dim: #546480;
+        --line: #dce4f0;
+        --mist: #eff4ff;
+        --pass: #086149;
+        --fail: #a53e21;
+        font:
+          16px/1.65 system-ui,
+          'Apple SD Gothic Neo',
+          'Malgun Gothic',
+          sans-serif;
+        color: var(--ink);
+        background: #f5f7fb;
+        font-variant-numeric: tabular-nums;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      blockquote,
+      pre {
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .wrap,
+      main {
+        width: min(1110px, 92%);
+        margin: auto;
+      }
+      .wrap,
+      .row,
+      .controls,
+      button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .wrap {
+        height: 70px;
+      }
+      .wrap b {
+        font-size: 24px;
+        letter-spacing: -0.8px;
+      }
+      .wrap span {
+        font-size: 14px;
+        color: var(--dim);
+        padding-left: 15px;
+        border-left: 1px solid var(--line);
+      }
+      .wrap span:last-child {
+        margin-left: auto;
+        border: none;
+        font-family: monospace;
+      }
+      h1,
+      h2,
+      h3,
+      blockquote {
+        line-height: 1.4;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 41px);
+        margin: 36px 0 12px;
+      }
+      h2 {
+        font-size: 23px;
+      }
+      h3 {
+        font-size: 18px;
+      }
+      p {
+        color: var(--dim);
+        max-width: 86ch;
+      }
+      strong {
+        color: var(--ink);
+      }
+      .panel,
+      .metrics {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: 0 4px 12px #183b7005;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 21px 0;
+        margin: 22px 0 30px;
+      }
+      .metrics div {
+        padding: 0 10%;
+        color: var(--dim);
+        font-size: 14px;
+        border-left: 1px solid var(--line);
+      }
+      .metrics div:first-child {
+        border: none;
+      }
+      .metrics b {
+        display: block;
+        font-size: clamp(25px, 3vw, 35px);
+        letter-spacing: -0.04em;
+        color: var(--ink);
+      }
+      .metrics small {
+        font-size: 13px;
+      }
+      .metrics .over {
+        color: var(--fail);
+      }
+      .panel {
+        margin: 15px 0 28px;
+        padding: 24px;
+      }
+      .row,
+      .controls {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      button,
+      select,
+      summary {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button,
+      select {
+        min-height: 38px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 6px 12px;
+        justify-content: center;
+        font-size: 14px;
+      }
+      button:hover,
+      summary:hover {
+        color: var(--blue);
+        border-color: var(--blue);
+      }
+      button[aria-pressed='true'] {
+        background: var(--blue);
+        color: white;
+        border-color: var(--blue);
+      }
+      button:focus-visible,
+      summary:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #dc7f31;
+        outline-offset: 2px;
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+      }
+      .note,
+      footer,
+      small {
+        color: var(--dim);
+        font-size: 14px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        text-align: right;
+        font-size: 15px;
+      }
+      th,
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-size: 13px;
+        color: var(--dim);
+      }
+      tr > :first-child {
+        text-align: left;
+      }
+      td button {
+        border: none;
+        background: none;
+        min-height: 30px;
+        padding: 4px 8px;
+      }
+      td button[aria-pressed='true'] {
+        background: transparent;
+        color: var(--blue);
+      }
+      .active {
+        background: var(--mist);
+      }
+      .bar {
+        height: 6px;
+        width: clamp(50px, 8vw, 96px);
+        border-radius: 8px;
+        background: #e0e7f2;
+        display: inline-block;
+        margin-right: 10px;
+        vertical-align: middle;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        background: #7587ad;
+        height: 100%;
+      }
+      .active i {
+        background: var(--blue);
+      }
+      #paired {
+        margin: 15px 0 4px;
+        font-size: 15px;
+      }
+      #families {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 6px;
+        margin-top: 12px;
+      }
+      #families button {
+        display: grid;
+        padding: 5px;
+        gap: 0;
+      }
+      #families button span {
+        font-size: 12px;
+      }
+      #insight {
+        padding: 15px 18px;
+        border-left: 3px solid var(--blue);
+        background: var(--mist);
+        margin-top: 18px;
+        font-size: 15px;
+      }
+      #insight p {
+        margin-top: 3px;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+      .controls select {
+        max-width: 100%;
+      }
+      #total {
+        margin-left: auto;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 6px;
+        margin: 15px 0;
+      }
+      #grid button {
+        padding: 4px 0;
+        font-size: 13px;
+        gap: 4px;
+      }
+      .good {
+        color: var(--pass);
+        background: #effaf5;
+        border-color: #b9e6d4;
+      }
+      .bad {
+        color: var(--fail);
+      }
+      .missing {
+        background: #f1f4f8;
+        color: var(--dim);
+      }
+      blockquote {
+        font-size: 21px;
+        font-weight: 650;
+        max-width: 76ch;
+      }
+      #case {
+        margin-top: 22px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+      #criterion {
+        margin: 8px 0 16px;
+      }
+      #switch {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #switch button {
+        flex: 1;
+        min-width: max-content;
+      }
+      #switch span {
+        font-weight: 500;
+        font-size: 13px;
+      }
+      #verdict {
+        margin: 18px 0 6px;
+      }
+      #detail {
+        color: var(--ink);
+      }
+      #route {
+        padding: 16px 20px;
+        background: #f6f8fc;
+        border-radius: 12px;
+        margin-top: 15px;
+      }
+      #route p {
+        font-size: 14px;
+        margin-top: 5px;
+      }
+      #route summary {
+        font-size: 14px;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+        padding-top: 12px;
+      }
+      summary {
+        font-size: 15px;
+        color: var(--blue);
+      }
+      details p {
+        margin: 8px 0;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        padding: 14px;
+        border-radius: 8px;
+        background: #172641;
+        color: #ebf2ff;
+        max-height: 350px;
+        overflow: auto;
+        line-height: 1.6;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      footer {
+        padding-bottom: 40px;
+      }
+      @media (max-width: 840px) {
+        .metrics {
+          grid-template-columns: repeat(2, 1fr);
+          row-gap: 18px;
+        }
+        .metrics div:nth-child(3) {
+          border: none;
+        }
+        #families,
+        #grid {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .panel {
+          padding: 17px;
+        }
+        .wrap span:last-child {
+          display: none;
+        }
+        .bar {
+          display: none;
+        }
+        td,
+        th {
+          padding: 8px;
+        }
+      }
+      @media (max-width: 550px) {
+        .wrap {
+          height: 58px;
+        }
+        h1 {
+          margin-top: 24px;
+        }
+        .panel {
+          padding: 14px;
+        }
+        nav {
+          width: 100%;
+        }
+        nav button {
+          padding: 5px;
+          flex: 1;
+        }
+        #grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        #families {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        #switch {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        #switch button {
+          padding: 6px;
+          gap: 6px;
+        }
+        #total {
+          margin-left: 0;
+        }
+        blockquote {
+          font-size: 18px;
+        }
+        .metrics {
+          margin-bottom: 24px;
+        }
+        .metrics div {
+          padding: 0 12px;
+        }
+        table {
+          font-size: 14px;
+        }
+        tr > :first-child {
+          position: sticky;
+          left: 0;
+          background: white;
+          box-shadow: 1px 0 var(--line);
+        }
+        .active td:first-child {
+          background: var(--mist);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <svg viewBox="0 0 40 40" width="30" height="30" fill="#3157e5" aria-hidden="true">
+          <path
+            d="M3 6a3 3 0 0 1 3-3h12a17 17 0 0 1 0 34H6a3 3 0 0 1-3-3v-4.5h14.5a9.5 9.5 0 0 0 0-19H3z"
+          />
+          <path d="M3 15h14a5 5 0 0 1 0 10H3l6-5z" /></svg
+        ><b>Daero</b><span>앱 설계 실험 보고서</span><span>CPU / KO · Probe</span>
+      </div>
+    </header>
+    <main>
+      <h1>다르게 말한 같은 목적을 해결했을까?</h1>
+      <p>
+        목적마다 네 가지 표현을 학습하고 가상 입력으로 앱을 검사했습니다.
+        <strong>새 자유 요청에서 첫 앱으로 해결한 건수는 직전 구절 모델과 같았습니다.</strong> 계산
+        문제는 한 건 줄었고 세 표현을 모두 해결한 목적은 12개 중 한 개였습니다. 자유 요청의 처리
+        시간은 목표를 넘었습니다.
+      </p>
+      <div class="metrics" id="metrics" aria-label="가상 실행 방식과 직전 구절 모델의 결과"></div>
+      <p class="note">
+        위 수치는 사전에 정한 채점 결과입니다. 표와 목록의 순서까지 맞춘 경우만 세면 직전 모델과 새
+        모델의 계산 성공은 각각 4건과 3건, 세 표현을 모두 맞힌 목적은 0개와 1개입니다. 같은 조건으로
+        두 번 더 잰 새 모델의 자유 요청 p95는 9.50ms와 9.54ms였습니다.
+      </p>
+      <div class="row">
+        <h2>다섯 방식 비교</h2>
+        <nav aria-label="평가 묶음">
+          <button id="free">자유 요청</button><button id="records">계산 문제</button
+          ><button id="pairs">표현 변형</button>
+        </nav>
+      </div>
+      <div class="panel">
+        <p id="explain"></p>
+        <div class="scroll">
+          <table aria-label="문항별 성공 수와 CPU 처리 시간">
+            <thead>
+              <tr>
+                <th>방식</th>
+                <th id="all-three">세 표현 성공</th>
+                <th>문항 성공</th>
+                <th>오답 제안</th>
+                <th>미제안</th>
+                <th>중앙값 (ms)</th>
+                <th>p95 (ms)</th>
+                <th>제안만 p95 (ms)</th>
+              </tr>
+            </thead>
+            <tbody id="summary"></tbody>
+          </table>
+        </div>
+        <p id="order" class="note"></p>
+        <p id="paired"></p>
+        <p class="note" id="latency"></p>
+        <div id="families" aria-label="선택한 방식의 목적별 성공 수"></div>
+        <div id="insight">
+          <strong>가상 실행을 통과해도 사용자의 목적과 다를 수 있습니다.</strong>
+          <p id="verification"></p>
+          <p>
+            가상 실행 없이 원문에서 읽은 조건을 바로 적용하는 방식도 사후에 검사했습니다. 84건 중
+            83건의 첫 앱이 가상 실행을 거친 결과와 같았습니다. 차이가 난 F05에서는 탭 속도에 맞춘
+            메트로놈 대신 최솟값 계산기가 나오는 것을 막았습니다. 이번 표본에서 가상 실행 자체가
+            추가로 해결한 요청은 없었습니다.
+          </p>
+        </div>
+        <details>
+          <summary>학습 방법과 비교 조건</summary>
+          <p id="training"></p>
+          <p>
+            ‘검증기’는 기존 구조 검증 방식이고 ‘구절 모델’은 직전 설계기입니다. ‘한 표현’은 목적당
+            한 문장으로 학습한 뒤 가상 실행을 적용했습니다. ‘검사 생략’은 네 표현으로 학습한 모델의
+            가상 실행을 껐고, ‘가상 실행’은 같은 모델로 검사 결과에 따라 후보를 다시 만들거나 기존
+            설계기를 사용합니다.
+          </p>
+          <p>
+            모델과 규칙은 같은 요청에서 단서를 가져옵니다. 원문에서 읽은 조건을 놓치면 기대 동작도
+            틀릴 수 있습니다. 가상 실행은 입력과 출력의 일부 사례만 검사합니다. 기존 설계기에 바로
+            넘기거나 기본 동작을 선택한 경우에는 이 검사를 생략합니다.
+          </p>
+        </details>
+      </div>
+      <details class="panel">
+        <summary>왜 실패했을까?</summary>
+        <p>
+          <b>P11a</b>에서는 사용자가 최근 3회 평균을 원했습니다. 시험 입력 8, 15, 3, 7을 넣자 전체
+          평균 8.25와 기대한 최근 평균 8.33이 달라 범위를 고쳤습니다. 같은 뜻의 P11c는 ‘최대
+          3건까지만 거슬러 올라가서’라는 표현을 놓쳤습니다.
+        </p>
+        <p>
+          <b>R01</b>에서는 층수를 매번 입력해 더해야 했습니다. 설계기와 검사기가 모두 한 번 누를 때
+          1씩 더하는 것으로 해석해 일곱 단계의 검사도 통과했습니다.
+        </p>
+        <p>
+          정답 설계를 사람이 지정하는 조건을 별도로 흉내 내면 계산 16개 중 10개, 표현 변형 12가지
+          목적 중 7개에서 같은 컴파일러로 입력 순서와 결과를 재현할 수 있었습니다. 이 수치는 자동
+          생성 성적에서 제외했습니다.
+        </p>
+        <p>
+          기존 합성 음성 128건을 재생한 결과, 수동 종료 신호 후 지연 추정치의 p95는 직전 97.67ms에서
+          91.38ms로, 성공 수는 63건에서 59건으로 바뀌었습니다. 자동 종료로 끝까지 받은 115건의 무음
+          대기 포함 p95는 1.74초였습니다. 실제 마이크 실측은 포함하지 않았습니다.
+        </p>
+      </details>
+      <h2>첫 앱과 판정 근거</h2>
+      <div class="panel">
+        <div class="controls">
+          <select id="mode" aria-label="설계 방식"></select>
+          <select id="filter" aria-label="결과 필터">
+            <option value="all">전체 문항</option>
+            <option value="hit">성공</option>
+            <option value="wrong">오답 제안</option>
+            <option value="missing">미제안</option>
+            <option id="orderFilter" value="lost">순서 검사에서 탈락</option>
+            <option value="mismatch">가상 실행 통과 후 오답</option>
+            <option value="diff">구절 모델과 결과가 다른 문항</option>
+          </select>
+          <span id="total" role="status" class="note"></span>
+        </div>
+        <div id="grid" aria-label="문항 선택"></div>
+        <p class="note">✓ 성공　× 오답 제안　– 미제안</p>
+        <article id="case">
+          <blockquote id="prompt"></blockquote>
+          <p id="criterion"></p>
+          <div id="switch" aria-label="같은 요청에 대한 다른 방식의 결과"></div>
+          <div aria-live="polite">
+            <h3 id="verdict"></h3>
+            <p id="detail"></p>
+            <p class="bad" id="lost"></p>
+            <p id="clock" class="note"></p>
+          </div>
+          <div id="route">
+            <strong id="path"></strong>
+            <p id="plan"></p>
+            <p id="tests"></p>
+            <details>
+              <summary>모델 예측과 검사 기록 원문</summary>
+              <pre id="diagnostic"></pre>
+            </details>
+          </div>
+          <details id="review">
+            <summary>평가자 두 명의 개별 판정</summary>
+            <p id="first"></p>
+            <p id="second"></p>
+          </details>
+          <details id="history">
+            <summary>순서대로 입력한 값과 기대 결과</summary>
+            <pre id="trace"></pre>
+          </details>
+          <details id="code">
+            <summary>처음 제안한 앱 정의 보기</summary>
+            <pre id="source"></pre>
+          </details>
+        </article>
+      </div>
+      <h2>측정 범위와 한계</h2>
+      <div class="panel">
+        <p>
+          구현과 채점 기준을 고정한 뒤 AI 작성자가 만든 한국어 요청을 사용했습니다. 실제 사용자
+          표본으로 볼 수 없으며, 세 묶음의 점수를 합산하지 않습니다. 각 요청의 첫 제안만 채점했고
+          미제안도 실패로 셌습니다.
+        </p>
+        <p id="timing"></p>
+        <p>
+          <strong>텍스트 지연에는 음성 인식, 최초 모델 로딩, 화면 표시가 포함되지 않습니다.</strong>
+          p95는 측정값을 작은 순서로 놓았을 때 95% 지점입니다. 미제안은 빠를 수 있어 앱을 제안한
+          경우의 p95도 함께 표시했습니다.
+        </p>
+        <details>
+          <summary>과거 시험과 개발 자료의 성공 수</summary>
+          <div class="scroll">
+            <table aria-label="개발 자료 재평가">
+              <thead>
+                <tr>
+                  <th>자료</th>
+                  <th>검증기</th>
+                  <th>구절 모델</th>
+                  <th>한 표현</th>
+                  <th>검사 생략</th>
+                  <th>가상 실행</th>
+                </tr>
+              </thead>
+              <tbody id="regression"></tbody>
+            </table>
+          </div>
+          <p>개발 중 확인한 자료입니다. 처음 보는 요청에서의 성공률로 해석할 수 없습니다.</p>
+        </details>
+      </div>
+      <footer>
+        Daero · Probe / 한국어 CPU 비교 실험　모든 판정과 앱 정의는 이 파일에 들어 있습니다. 생성된
+        코드는 실행하지 않습니다.
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      __RESULTS__
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id)
+      const data = JSON.parse($('data').textContent)
+      const names = {
+        guard: '검증기',
+        compose: '구절 모델',
+        single: '한 표현',
+        direct: '검사 생략',
+        probe: '가상 실행',
+      }
+      const keys = Object.keys(names)
+      const { free, records, pairs } = data.summary
+      const why = {
+        'no offer': '앱을 제안하지 않았습니다.',
+        input: '필요한 입력 구성이 맞지 않습니다.',
+        display: '필요한 출력 형식이 없습니다.',
+        match: '원 채점에서 모든 입력과 취소·재입력 결과가 일치했습니다.',
+        'value-or-control': '첫 계산 또는 저장에 실패했습니다.',
+        'value-or-state': '계산 결과 또는 저장 상태가 달랐습니다.',
+        'no-program': '검사 가능한 단일 프로그램이 없습니다.',
+        'no-submit': '저장 버튼이 없습니다.',
+        'missing-input': '필수 입력이 없습니다.',
+      }
+      const verdict = (g) => (g.hit ? '성공' : g.offered ? '오답 제안' : '미제안')
+      const status = (g) => (g.hit ? 'good' : g.offered ? 'bad' : 'missing')
+      const fixed = (n) => n.toFixed(2)
+      const fmt = (x) => JSON.stringify(x)
+      const str = (id, value) => ($(id).textContent = value)
+      const node = (tag, text) => {
+        const el = document.createElement(tag)
+        el.textContent = text
+        return el
+      }
+      function button(title, pressed, act) {
+        const b = node('button', title)
+        b.setAttribute('aria-pressed', pressed)
+        b.onclick = act
+        return b
+      }
+      const ratio = (x) => x.hit + ' / ' + x.n
+      for (const [label, stats] of [
+        ['자유 요청', free],
+        ['계산 문제', records],
+        ['세 표현 모두 성공', pairs.families],
+        ['자유 요청 p95', null],
+      ]) {
+        const card = node('div', label)
+        const number = node(
+          'b',
+          stats ? ratio(stats.methods.probe) : fixed(free.methods.probe.ms.p95) + ' ms'
+        )
+        if (!stats) number.className = 'over'
+        card.append(
+          number,
+          node('small', stats ? '구절 모델 ' + ratio(stats.methods.compose) : '목표 10 ms 이내')
+        )
+        $('metrics').append(card)
+      }
+      const family = data.training.family
+      str(
+        'training',
+        '두 모델은 목적 ' +
+          family.families.toLocaleString('ko-KR') +
+          '개에 대해 각각 ' +
+          family.steps +
+          '회 파라미터를 갱신했습니다. 문자 조각을 이용해 연산과 조건 등 아홉 항목을 예측합니다. 네 표현 모델은 문장 ' +
+          family.train.toLocaleString('ko-KR') +
+          '개로 학습했고 파라미터는 ' +
+          family.parameters.toLocaleString('ko-KR') +
+          '개입니다. 한 표현 모델과 학습 문장 수, 연산량은 다릅니다.'
+      )
+      str(
+        'timing',
+        free.cpu +
+          ' · Node.js ' +
+          free.node +
+          '. 한 번 예열한 후 문항과 방식 순서를 바꿔 ' +
+          free.trials +
+          '회씩 측정했습니다. 빈 세션 생성부터 첫 확정까지 걸린 CPU 시간으로 모델 추론과 설계기의 가상 실행을 포함합니다.'
+      )
+      for (const [key, label] of Object.entries({
+        older: '기존 개발',
+        contrast: '대조 개발',
+        held: '조합 개발',
+        parallel: '병렬',
+        execute: '실행',
+        guard: '검증',
+        semantic: 'E5',
+        compose: '구절',
+      })) {
+        const tr = $('regression').insertRow(),
+          stats = data.regression[key]
+        tr.insertCell().textContent = label
+        for (const k of keys) tr.insertCell().textContent = stats[k] + ' / ' + stats.n
+      }
+      let track = 'free',
+        mode = 'probe',
+        selected = 'F01'
+      for (const k of keys) $('mode').add(new Option(names[k], k))
+      function selectMode(k, preserve = false) {
+        mode = k
+        if (preserve) $('filter').value = 'all'
+        draw()
+      }
+      $('mode').onchange = () => selectMode($('mode').value)
+      $('filter').onchange = () => {
+        if ($('filter').value === 'mismatch') mode = 'probe'
+        draw()
+      }
+      for (const k of ['free', 'records', 'pairs'])
+        $(k).onclick = () => {
+          track = k
+          selected = data[k][0].id
+          $('filter').value = 'all'
+          draw()
+        }
+      function draw() {
+        const summary = data.summary[track],
+          list = data[track],
+          grouped = track === 'pairs',
+          audit = data.order[track]
+        const checked = list.filter(({ id }) => data.decisions[id].tests.length)
+        const passed = checked.filter(({ id }) => data.decisions[id].tests.some((t) => t.ok))
+        const wrong = passed.filter(({ id }) => !data.grades[id].probe.hit)
+        const corrected = passed.filter(({ id }) => data.decisions[id].path === 'corrected')
+        $('mode').value = mode
+        for (const name of ['free', 'records', 'pairs'])
+          $(name).setAttribute('aria-pressed', name === track)
+        $('all-three').hidden = !grouped
+        $('summary').replaceChildren()
+        for (const k of keys) {
+          const tr = $('summary').insertRow(),
+            s = summary.methods[k],
+            order = audit?.methods[k]
+          if (mode === k) tr.classList.add('active')
+          const pick = button(names[k], mode === k, () => {
+            selectMode(k)
+            $('summary').querySelector('.active button').focus({ preventScroll: true })
+          })
+          tr.insertCell().append(pick)
+          function score(stats, ordered) {
+            const td = tr.insertCell()
+            const bar = node('span', '')
+            bar.className = 'bar'
+            const fill = node('i', '')
+            fill.style.width = 100 * stats.hitRate + '%'
+            bar.append(fill)
+            td.append(
+              bar,
+              ordered ? stats.hit + ' → ' + ordered.ordered + ' / ' + stats.n : ratio(stats)
+            )
+          }
+          if (grouped) score(summary.families.methods[k], order.families)
+          score(s, order)
+          for (const value of [
+            s.wrongOffers,
+            s.noOffer,
+            fixed(s.ms.p50),
+            fixed(s.ms.p95),
+            s.offeredMs ? fixed(s.offeredMs.p95) : '—',
+          ])
+            tr.insertCell().textContent = value
+        }
+        str(
+          'explain',
+          track === 'free'
+            ? '자유 요청 ' +
+                summary.n +
+                '건의 최소 요구를 기준으로 평가했습니다. 같은 요청의 중복 앱을 합친 ' +
+                summary.uniqueOffers +
+                '개 제안을 두 AI 평가자가 방식 이름을 가린 상태로 검토했습니다.'
+            : grouped
+              ? '같은 목적을 세 문장으로 바꿔 각각 독립적으로 평가했습니다. 세 문장이 모두 맞아야 목적 한 개를 해결한 것으로 셉니다.'
+              : '연속 입력, 마지막 입력 취소와 재입력까지 결과를 확인했습니다. 입력 이름과 단위는 별도로 채점하지 않았습니다.'
+        )
+        $('orderFilter').hidden = !audit
+        $('order').hidden = !audit
+        if (audit) {
+          const m = audit.methods[mode]
+          str(
+            'order',
+            '화살표는 원 채점 → 출력 순서까지 확인한 사후 검사입니다. 원 채점은 표와 목록의 순서를 무시했습니다. 기존 입력 연결을 그대로 사용했을 때 ' +
+              names[mode] +
+              '에서 탈락한 문항은 ' +
+              m.lostIds.join(', ') +
+              '입니다.' +
+              (m.families?.lostIds.length
+                ? ' 세 표현 동시 성공에서 ' + m.families.lostIds.join(', ') + '도 빠졌습니다.'
+                : '')
+          )
+        }
+        const base = mode === 'probe' ? 'compose' : mode,
+          pair = summary.paired[base]
+        str(
+          'paired',
+          '원 채점에서 가상 실행만 성공 ' +
+            pair.wins +
+            '건, ' +
+            names[base] +
+            '만 성공 ' +
+            pair.losses +
+            '건, 둘 다 성공 ' +
+            pair.bothPass +
+            '건, 둘 다 실패 ' +
+            pair.bothFail +
+            '건입니다.'
+        )
+        str(
+          'latency',
+          names[mode] +
+            '의 문항 ' +
+            summary.n +
+            '건 중 앱을 제안한 건수는 ' +
+            summary.methods[mode].offered +
+            '건입니다. p95는 음성 인식과 화면 표시를 제외한 텍스트 처리 시간입니다.'
+        )
+        str(
+          'verification',
+          list.length +
+            '건 중 ' +
+            checked.length +
+            '건에서 후보를 검사했고 ' +
+            passed.length +
+            '건이 통과했습니다. 이 중 ' +
+            corrected.length +
+            '건은 후보를 고쳐 다시 검사했습니다. 검사를 통과하고도 원 채점에서 실패한 문항은 ' +
+            wrong.length +
+            '건입니다.'
+        )
+        $('families').hidden = !grouped
+        $('families').replaceChildren()
+        const filter = $('filter').value
+        const shown = list.filter(({ id }) => {
+          const g = data.grades[id][mode]
+          return {
+            all: true,
+            hit: g.hit,
+            wrong: g.offered && !g.hit,
+            missing: !g.offered,
+            lost: audit?.methods[mode].lostIds.includes(id),
+            mismatch: wrong.some((x) => x.id === id),
+            diff: g.hit !== data.grades[id].compose.hit,
+          }[filter]
+        })
+        const item = shown.find((r) => r.id === selected) ?? shown[0]
+        selected = item?.id
+        if (grouped)
+          for (const { ids, hits, family } of summary.families.groups) {
+            const b = button(family, ids.includes(selected), () => {
+              $('filter').value = 'all'
+              selected = ids[0]
+              draw()
+              $('grid').querySelector('[aria-pressed=true]').focus()
+            })
+            b.append(node('span', hits[mode] + ' / 3'))
+            if (hits[mode] === 3) b.className = 'good'
+            $('families').append(b)
+          }
+        str('total', '원 채점 기준 · ' + shown.length + ' / ' + list.length + '건')
+        $('grid').replaceChildren()
+        for (const { id } of shown) {
+          const g = data.grades[id][mode]
+          const mark = g.hit ? '✓' : g.offered ? '×' : '–'
+          const b = button(id + ' ' + mark, id === selected, () => {
+            selected = id
+            draw()
+            $('grid').querySelector('[aria-pressed=true]').focus({ preventScroll: true })
+          })
+          b.setAttribute('aria-label', id + ' ' + verdict(g))
+          b.className = status(g)
+          $('grid').append(b)
+        }
+        $('case').hidden = !item
+        if (item) show(item)
+      }
+      function show(item) {
+        const { id, text, rows, expected, fields, success } = item
+        const grade = data.grades[id],
+          g = grade[mode],
+          route = data.decisions[id]
+        const answers = data.answers[id][mode]
+        str('prompt', id + '　“' + text + '”')
+        str(
+          'criterion',
+          success ? '성공 기준 · ' + success : '필수 입력 · ' + fields.map((f) => f[1]).join(', ')
+        )
+        $('switch').replaceChildren()
+        for (const k of keys) {
+          const b = button(names[k], mode === k, () => {
+            selectMode(k, true)
+            $('switch').querySelector('[aria-pressed=true]').focus({ preventScroll: true })
+          })
+          b.append(node('span', verdict(grade[k])))
+          b.className = status(grade[k])
+          $('switch').append(b)
+        }
+        str('verdict', names[mode] + ' · ' + verdict(g))
+        str(
+          'detail',
+          (why[g.reason] || g.reason) +
+            (g.example
+              ? ' ' +
+                g.example.step +
+                '번째 단계의 기대값은 ' +
+                fmt(g.example.expected) +
+                ', 실제 값은 ' +
+                fmt(g.example.observed) +
+                '입니다.'
+              : '')
+        )
+        const failure = data.order[track]?.methods[mode].firstFailures.find((x) => x.id === id)
+        $('lost').hidden = !failure
+        if (failure)
+          str(
+            'lost',
+            '출력 순서 검사에서 탈락했습니다. ' +
+              failure.step +
+              '번째 단계의 기대 순서는 ' +
+              fmt(failure.expected) +
+              ', 실제 순서는 ' +
+              fmt(failure.actual) +
+              '입니다.'
+          )
+        str(
+          'clock',
+          'CPU 중앙값 ' +
+            fixed(g.ms.p50) +
+            ' ms · p95 ' +
+            fixed(g.ms.p95) +
+            ' ms (' +
+            g.ms.n +
+            '회 중 최댓값)'
+        )
+        $('route').hidden = mode !== 'probe'
+        const paths = {
+          record: '기록과 집계',
+          step: '누적 버튼',
+          action: '기본 동작',
+          corrected: '후보를 수정한 뒤 다시 검사',
+          blocked: '요청 보류',
+        }
+        str(
+          'path',
+          '설계 과정 · ' + (paths[route.path] || '기존 설계기에 전달') + ' (' + route.path + ')'
+        )
+        const p = route.path === 'corrected' ? route.reference : route.plan
+        const map = { x: '입력값', add: '더하기', sub: '빼기', mul: '곱하기', div: '나누기' }
+        const op = { ge: '이상', gt: '초과', le: '이하', lt: '미만' }
+        const reduce = {
+          mean: '평균',
+          sum: '합계',
+          high: '최댓값',
+          low: '최솟값',
+          count: '건수',
+          raw: '목록',
+          distinct: '중복 제거',
+        }
+        str(
+          'plan',
+          p?.mode === 'step'
+            ? '후보 동작 · 횟수 × ' +
+                p.step +
+                (p.unit || '회') +
+                (p.goal ? ' · 목표 ' + p.goal : '')
+            : p?.mode === 'record'
+              ? [
+                  '후보 동작',
+                  p.write === 'upsert' ? '같은 항목 갱신' : '계속 추가',
+                  p.window === 'last' && '최근 ' + p.n + '건',
+                  p.map !== 'x' && map[p.map],
+                  p.flag !== 'no' &&
+                    (p.labels?.flag || '체크') + (p.flag === 'yes' ? ' 표시' : ' 미표시'),
+                  p.where !== 'any' && p.limit + ' ' + op[p.where],
+                  p.group === 'yes' && (p.labels?.key || '항목') + '별',
+                  reduce[p.reduce],
+                ]
+                  .filter(Boolean)
+                  .join(' · ')
+              : ''
+        )
+        str(
+          'tests',
+          route.tests.length
+            ? route.tests
+                .map(
+                  (t, i) =>
+                    '후보 ' +
+                    (i + 1) +
+                    ' · ' +
+                    t.steps +
+                    '단계 · ' +
+                    (t.ok ? '통과' : '실패 (' + t.reason + ')')
+                )
+                .join(' / ')
+            : '이 요청에는 후보 가상 실행을 적용하지 않았습니다.'
+        )
+        str('diagnostic', JSON.stringify(route, null, 2))
+        $('review').hidden = !success || !g.offered
+        if (success && g.offered)
+          for (const key of ['first', 'second']) {
+            const r = data.reviews[key][g.key]
+            str(
+              key,
+              (key === 'first' ? '평가자 1' : '평가자 2') +
+                ' · ' +
+                (r.pass ? '성공' : '실패') +
+                '　' +
+                r.reason
+            )
+          }
+        $('history').hidden = !rows
+        str(
+          'trace',
+          rows?.map((r, i) => i + 1 + '　' + fmt(r) + ' → ' + fmt(expected[i])).join('\n') || ''
+        )
+        $('code').hidden = !answers.length
+        str(
+          'source',
+          (answers.length === 1 && answers[0].source) || JSON.stringify(answers, null, 2)
+        )
+      }
+      draw()
+    </script>
+  </body>
+</html>

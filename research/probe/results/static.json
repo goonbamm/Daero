@@ -1,0 +1,32 @@
+{
+  "free": {
+    "n": 32,
+    "changedFromDirect": 2,
+    "identicalToProbe": 31,
+    "differences": [
+      {
+        "id": "F05",
+        "same": false,
+        "changed": false,
+        "candidate": [
+          {
+            "type": "program",
+            "source": "app 속도 최솟값\nnum 속도 = 0\nstate _rows = repeat(\"append:num 속도 = 0\",0)\nstate _slot = len(repeat(\"append:num 속도 = 0\",0))-1\nbutton 추가 if (_slot>=0||len(_rows)<256) => _rows = _slot<0?append(_rows,[속도]):set(_rows,_slot,[속도]); _slot=-1\nalert len(_rows)>=256 => \"기록 한도에 도달했어요.\"\nlet _selected = _rows\nshow 최솟값 = (len(_selected)?min(map(_selected,it[0])):0)\nlist 수정 = _rows => _slot=i; 속도=it[0]\nlist 삭제 = _rows => _rows=remove(_rows,i); _slot=_slot==i?-1:(_slot>i?_slot-1:_slot)"
+          }
+        ]
+      }
+    ]
+  },
+  "records": {
+    "n": 16,
+    "changedFromDirect": 3,
+    "identicalToProbe": 16,
+    "differences": []
+  },
+  "pairs": {
+    "n": 36,
+    "changedFromDirect": 10,
+    "identicalToProbe": 36,
+    "differences": []
+  }
+}

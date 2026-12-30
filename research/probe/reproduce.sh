@@ -79,5 +79,7 @@ JS
 done
 node "$d/audit.mjs" "$out/decisions.jsonl"
 cmp "$out/decisions.jsonl" "$r/decisions.jsonl"
+node "$d/static.mjs" "$out/static.json"
+cmp "$out/static.json" "$r/static.json"
 node "$d/report.mjs" "$out/report.html"
 echo "Verified first outputs, labels, regression, decisions and streaming replay."
