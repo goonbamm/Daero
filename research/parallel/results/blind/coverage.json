@@ -1,0 +1,818 @@
+{
+  "trainCores": 219,
+  "devCores": 67,
+  "rows": [
+    {
+      "id": "R01",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "dd280e0b0143d96aed848f7a8492815eca073e69725941f49498a72c9af201f3",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "16146b192e23dc6732c1fd47fe4ea98d20c17e96b7d14459ea0a540a4d01969e",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "16146b192e23dc6732c1fd47fe4ea98d20c17e96b7d14459ea0a540a4d01969e",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "45bdb2d80413ab6d7c13343e688cfc8e02062e98289c20555490b3ad7cd1c212",
+          "ambiguous": false,
+          "train": true,
+          "dev": false
+        },
+        {
+          "core": "66860c2a13585d91eba49adb816dd984d5fcf82b271f47e1606e9495ff9b1199",
+          "ambiguous": false,
+          "train": true,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "475dd65cd714b58c6eaa716e49941aa8288a7d448c73f4822a4fdd14387d0e66",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "475dd65cd714b58c6eaa716e49941aa8288a7d448c73f4822a4fdd14387d0e66",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "0482168fd331caa811494ceb79b5d50a6c856840bc5ab07f144a7a86f1ccfccb",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        },
+        {
+          "core": "ee298a6e49f41d3f156f4f9629655a3466938852e7476f0cd21bef7817497f8a",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": true,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "f515ab304efcc94a10f550d154d7cac4780a16eacf6f68f65b05197031024192",
+          "ambiguous": false,
+          "train": true,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": true,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "f515ab304efcc94a10f550d154d7cac4780a16eacf6f68f65b05197031024192",
+          "ambiguous": false,
+          "train": true,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "mode": "network",
+      "origin": "network",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "b1ea1b60749908b3756396926dde275ccf37e5237516d948806eb4cf584931c9",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        },
+        {
+          "core": "4d7f0b0598c9e9a757747b63f842a977b9c12000f8655a5c723377a1dbd838f1",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "b1ea1b60749908b3756396926dde275ccf37e5237516d948806eb4cf584931c9",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        },
+        {
+          "core": "2de83fffd1a656065bc451ca2a3f6c6b18dce91a071aeb299bfa7b38a016c79a",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "0879f9ad5ed126c9711ce5bb04dc8cffcdb4ed12e81461e602c43d81e42a130e",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "0879f9ad5ed126c9711ce5bb04dc8cffcdb4ed12e81461e602c43d81e42a130e",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "096ec1e74afbcbf3959bbafb1a2fd5f1ebfaeb13a80139696a4015ed5b2e4b7a",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "096ec1e74afbcbf3959bbafb1a2fd5f1ebfaeb13a80139696a4015ed5b2e4b7a",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "ebddcc1b397f8bb828c22464de1875ad1f570ee8479bb68efa7de547f16e37bf",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": true,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "8df62408d812d7ea88fb3ff3cc5caa8a18144cd441eb76ab7d30ce3af1bb4461",
+          "ambiguous": false,
+          "train": true,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": true,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "8df62408d812d7ea88fb3ff3cc5caa8a18144cd441eb76ab7d30ce3af1bb4461",
+          "ambiguous": false,
+          "train": true,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "b1ea1b60749908b3756396926dde275ccf37e5237516d948806eb4cf584931c9",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        },
+        {
+          "core": "b0a754b8828c6e9db68ba302a838997557efe7511f563e2f92388790deb6909e",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "b1ea1b60749908b3756396926dde275ccf37e5237516d948806eb4cf584931c9",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        },
+        {
+          "core": "ad7419e7a45f1f50e804216149d047778efe5cc4b9ff39346ef41efe884c0c18",
+          "ambiguous": false,
+          "train": false,
+          "dev": true
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "b1ea1b60749908b3756396926dde275ccf37e5237516d948806eb4cf584931c9",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        },
+        {
+          "core": "ad7419e7a45f1f50e804216149d047778efe5cc4b9ff39346ef41efe884c0c18",
+          "ambiguous": false,
+          "train": false,
+          "dev": true
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": true,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "0482168fd331caa811494ceb79b5d50a6c856840bc5ab07f144a7a86f1ccfccb",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        },
+        {
+          "core": "99e00efba3fcfb1176c8653362bb812f59805854e96a727468cc0eeaaef43ad7",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "45bdb2d80413ab6d7c13343e688cfc8e02062e98289c20555490b3ad7cd1c212",
+          "ambiguous": false,
+          "train": true,
+          "dev": false
+        },
+        {
+          "core": "db3c34a73eb616bd9796a9f40671ce027daf482c46631600c3c66a7f312c84ac",
+          "ambiguous": false,
+          "train": true,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "795599c8d210227668d2bcfd8b29c0fb43efde1c2b9aebd29f63207d48dd0187",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "0482168fd331caa811494ceb79b5d50a6c856840bc5ab07f144a7a86f1ccfccb",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        },
+        {
+          "core": "7d84705efe0df14c1e063488af62ef1ac6575bbb72f6faf3c1d2833b17edfd95",
+          "ambiguous": false,
+          "train": false,
+          "dev": true
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "0482168fd331caa811494ceb79b5d50a6c856840bc5ab07f144a7a86f1ccfccb",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        },
+        {
+          "core": "b083eea55463648ef70cebaab606f36ce700378e1e2eceff93213f98a49446df",
+          "ambiguous": false,
+          "train": true,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "0482168fd331caa811494ceb79b5d50a6c856840bc5ab07f144a7a86f1ccfccb",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        },
+        {
+          "core": "99e00efba3fcfb1176c8653362bb812f59805854e96a727468cc0eeaaef43ad7",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "0482168fd331caa811494ceb79b5d50a6c856840bc5ab07f144a7a86f1ccfccb",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        },
+        {
+          "core": "99e00efba3fcfb1176c8653362bb812f59805854e96a727468cc0eeaaef43ad7",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "b1ea1b60749908b3756396926dde275ccf37e5237516d948806eb4cf584931c9",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        },
+        {
+          "core": "c376a7439c4935cd5856343cc2d47fdd61975c9acc03a67ca5f355ee78a6d704",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "5a8796d233f56e51cdb6d79566135ab70d7697fae66b162dd77777570bc7402e",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        },
+        {
+          "core": "2f64f7559e17e9cb99c9e005995b99eedcdc0193341c7745c96c2347c54aec10",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "5a8796d233f56e51cdb6d79566135ab70d7697fae66b162dd77777570bc7402e",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        },
+        {
+          "core": "2f64f7559e17e9cb99c9e005995b99eedcdc0193341c7745c96c2347c54aec10",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "48097bd964b6fe337e56cf04d935b1acda6e02b5efd099672e1b7c5ed50e29e3",
+          "ambiguous": false,
+          "train": true,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "2ca5c828792c22dc7f0f299aeea58f00aec4c3b1286c4923b8e752c347242b6e",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "2ca5c828792c22dc7f0f299aeea58f00aec4c3b1286c4923b8e752c347242b6e",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "42bba094aa09fec81cf0076ac9667eff2f126e9ed968bc4500eb2a5b5c5f55cb",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        },
+        {
+          "core": "f85db1b296e7067affda0c3594bb94a3bfbfb4a7375f4a6e41eb08fd44f9e68f",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "36f3ab8bcfd88e2c655382d7a37de1376f90741f6d85a707b44d950ae946081c",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "36f3ab8bcfd88e2c655382d7a37de1376f90741f6d85a707b44d950ae946081c",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "4338d283e1a6d8d28fa4fa1e245f5b20ccd538f62fc65df3d40a81487c4ffb24",
+          "ambiguous": false,
+          "train": true,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "096ec1e74afbcbf3959bbafb1a2fd5f1ebfaeb13a80139696a4015ed5b2e4b7a",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "096ec1e74afbcbf3959bbafb1a2fd5f1ebfaeb13a80139696a4015ed5b2e4b7a",
+          "ambiguous": false,
+          "train": true,
+          "dev": true
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "377a0b78c9480cee2c93e8b4db46730b8cdaf9c70507987657c4b0aae42321ea",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "mode": "typed",
+      "origin": "typed",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "802fc53a75557d2155fd0723863b245eba79e32f9bfb848d46fa36f346a663d7",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        },
+        {
+          "core": "ffae5a21549657e66faa5b84ef301c11aa5d84076f8b7f795c54f20fa6b0abb0",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "mode": "grammar",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "ea4ef65db00f4faa93017a095cfa0a89a2775d0841097ad8621e0facb4c1989f",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "mode": "parallel",
+      "origin": "grammar",
+      "hit": false,
+      "outside": false,
+      "outsideBoth": false,
+      "projections": [
+        {
+          "core": "ea4ef65db00f4faa93017a095cfa0a89a2775d0841097ad8621e0facb4c1989f",
+          "ambiguous": false,
+          "train": false,
+          "dev": false
+        }
+      ]
+    }
+  ]
+}

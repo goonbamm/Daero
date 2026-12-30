@@ -1,0 +1,540 @@
+{
+  "dataset": "intent-data/dev",
+  "timing": {
+    "text": "CPU 실측. 빈 세션 생성부터 원문 확정까지.",
+    "speech": "혼합 추정. 저장된 80ms ASR 패킷별 실측과 이번 CPU 설계 실측을 직렬 대기열에서 합산.",
+    "latencyMs": "음성은 종료 신호부터 확정까지. 기기 수음, 전송, 화면 렌더링, 모델 로딩은 제외."
+  },
+  "text": {
+    "n": 64,
+    "release": {
+      "n": 64,
+      "offered": 50,
+      "latencyMs": {
+        "n": 64,
+        "min": 1.212,
+        "p50": 2.796,
+        "p95": 10.179,
+        "max": 15.546
+      },
+      "plannerMs": {
+        "n": 64,
+        "min": 1.212,
+        "p50": 2.796,
+        "p95": 10.179,
+        "max": 15.546
+      },
+      "commitMs": {
+        "n": 64,
+        "min": 1.188,
+        "p50": 2.787,
+        "p95": 10.167,
+        "max": 15.512
+      },
+      "hit": 4,
+      "partial": 1
+    },
+    "research": {
+      "n": 64,
+      "offered": 57,
+      "latencyMs": {
+        "n": 64,
+        "min": 0.69,
+        "p50": 2.234,
+        "p95": 4.236,
+        "max": 11.573
+      },
+      "plannerMs": {
+        "n": 64,
+        "min": 0.69,
+        "p50": 2.234,
+        "p95": 4.236,
+        "max": 11.573
+      },
+      "commitMs": {
+        "n": 64,
+        "min": 0.677,
+        "p50": 2.213,
+        "p95": 4.226,
+        "max": 11.546
+      },
+      "hit": 9,
+      "partial": 2
+    },
+    "parallel": {
+      "n": 64,
+      "offered": 60,
+      "latencyMs": {
+        "n": 64,
+        "min": 0.691,
+        "p50": 2.411,
+        "p95": 4.55,
+        "max": 5.846
+      },
+      "plannerMs": {
+        "n": 64,
+        "min": 0.691,
+        "p50": 2.411,
+        "p95": 4.55,
+        "max": 5.846
+      },
+      "commitMs": {
+        "n": 64,
+        "min": 0.681,
+        "p50": 2.403,
+        "p95": 4.534,
+        "max": 5.831
+      },
+      "hit": 58,
+      "partial": 0
+    }
+  },
+  "textAll": {
+    "n": 96,
+    "release": {
+      "n": 96,
+      "offered": 75,
+      "latencyMs": {
+        "n": 96,
+        "min": 0.023,
+        "p50": 2.91,
+        "p95": 11.165,
+        "max": 15.546
+      },
+      "plannerMs": {
+        "n": 96,
+        "min": 0.023,
+        "p50": 2.91,
+        "p95": 11.165,
+        "max": 15.546
+      },
+      "commitMs": {
+        "n": 96,
+        "min": 0.019,
+        "p50": 2.906,
+        "p95": 11.151,
+        "max": 15.512
+      },
+      "askOffered": 14,
+      "limitOffered": 11
+    },
+    "research": {
+      "n": 96,
+      "offered": 79,
+      "latencyMs": {
+        "n": 96,
+        "min": 0.023,
+        "p50": 1.361,
+        "p95": 4.236,
+        "max": 11.573
+      },
+      "plannerMs": {
+        "n": 96,
+        "min": 0.023,
+        "p50": 1.361,
+        "p95": 4.236,
+        "max": 11.573
+      },
+      "commitMs": {
+        "n": 96,
+        "min": 0.011,
+        "p50": 1.349,
+        "p95": 4.226,
+        "max": 11.546
+      },
+      "askOffered": 13,
+      "limitOffered": 9
+    },
+    "parallel": {
+      "n": 96,
+      "offered": 75,
+      "latencyMs": {
+        "n": 96,
+        "min": 0.016,
+        "p50": 2.217,
+        "p95": 3.721,
+        "max": 5.846
+      },
+      "plannerMs": {
+        "n": 96,
+        "min": 0.016,
+        "p50": 2.217,
+        "p95": 3.721,
+        "max": 5.846
+      },
+      "commitMs": {
+        "n": 96,
+        "min": 0.011,
+        "p50": 2.209,
+        "p95": 3.711,
+        "max": 5.831
+      },
+      "askOffered": 11,
+      "limitOffered": 4
+    }
+  },
+  "full": {
+    "n": 128,
+    "exact": 10,
+    "changes": 2603,
+    "clipped": 0,
+    "waitMsIfComplete": {
+      "n": 128,
+      "min": 0.125,
+      "p50": 41.688,
+      "p95": 75.875,
+      "max": 79.563
+    },
+    "release": {
+      "n": 128,
+      "offered": 95,
+      "latencyMs": {
+        "n": 128,
+        "min": 53.034,
+        "p50": 65.643,
+        "p95": 94.586,
+        "max": 217.692
+      },
+      "plannerMs": {
+        "n": 128,
+        "min": 5.262,
+        "p50": 29.698,
+        "p95": 70.567,
+        "max": 168.747
+      },
+      "commitMs": {
+        "n": 128,
+        "min": 0.042,
+        "p50": 2.133,
+        "p95": 8.939,
+        "max": 19.499
+      },
+      "hit": 4,
+      "partial": 0,
+      "early": 4,
+      "leadMs": {
+        "n": 4,
+        "min": 658.905,
+        "p50": 1987.829,
+        "p95": 3223.697,
+        "max": 3223.697
+      },
+      "wrongPreview": 104,
+      "lastPacketLagMs": {
+        "n": 128,
+        "min": 0.126,
+        "p50": 0.259,
+        "p95": 36.958,
+        "max": 48.567
+      },
+      "processingPercent": 11,
+      "endAfterFileMsIfComplete": {
+        "n": 128,
+        "min": 56.821,
+        "p50": 109.795,
+        "p95": 147.704,
+        "max": 234.192
+      }
+    },
+    "research": {
+      "n": 128,
+      "offered": 107,
+      "latencyMs": {
+        "n": 128,
+        "min": 53.056,
+        "p50": 64.328,
+        "p95": 90.658,
+        "max": 217.894
+      },
+      "plannerMs": {
+        "n": 128,
+        "min": 4.605,
+        "p50": 20.368,
+        "p95": 67.999,
+        "max": 120.651
+      },
+      "commitMs": {
+        "n": 128,
+        "min": 0.071,
+        "p50": 1.156,
+        "p95": 4.31,
+        "max": 10.398
+      },
+      "hit": 8,
+      "partial": 3,
+      "early": 5,
+      "leadMs": {
+        "n": 5,
+        "min": 446.949,
+        "p50": 658.45,
+        "p95": 2452.516,
+        "max": 2452.516
+      },
+      "wrongPreview": 101,
+      "lastPacketLagMs": {
+        "n": 128,
+        "min": 0.126,
+        "p50": 0.259,
+        "p95": 37.078,
+        "max": 49.383
+      },
+      "processingPercent": 10.919,
+      "endAfterFileMsIfComplete": {
+        "n": 128,
+        "min": 54.681,
+        "p50": 107.556,
+        "p95": 147.956,
+        "max": 234.394
+      }
+    },
+    "parallel": {
+      "n": 128,
+      "offered": 118,
+      "latencyMs": {
+        "n": 128,
+        "min": 51.949,
+        "p50": 65.367,
+        "p95": 92.126,
+        "max": 218.21
+      },
+      "plannerMs": {
+        "n": 128,
+        "min": 9.216,
+        "p50": 38.182,
+        "p95": 60.064,
+        "max": 70.999
+      },
+      "commitMs": {
+        "n": 128,
+        "min": 0.33,
+        "p50": 2.049,
+        "p95": 3.392,
+        "max": 10.49
+      },
+      "hit": 61,
+      "partial": 1,
+      "early": 0,
+      "leadMs": null,
+      "wrongPreview": 15,
+      "lastPacketLagMs": {
+        "n": 128,
+        "min": 0.126,
+        "p50": 0.259,
+        "p95": 36.656,
+        "max": 47.923
+      },
+      "processingPercent": 11.025,
+      "endAfterFileMsIfComplete": {
+        "n": 128,
+        "min": 56.998,
+        "p50": 108.008,
+        "p95": 148.884,
+        "max": 234.71
+      }
+    }
+  },
+  "auto": {
+    "n": 128,
+    "exact": 10,
+    "changes": 2702,
+    "clipped": 13,
+    "waitMsIfComplete": {
+      "n": 115,
+      "min": 287.5,
+      "p50": 1626.5,
+      "p95": 1667.063,
+      "max": 1672.688
+    },
+    "release": {
+      "n": 128,
+      "offered": 96,
+      "latencyMs": {
+        "n": 128,
+        "min": 53.965,
+        "p50": 63.998,
+        "p95": 99.923,
+        "max": 142.006
+      },
+      "plannerMs": {
+        "n": 128,
+        "min": 4.81,
+        "p50": 32.643,
+        "p95": 83.682,
+        "max": 176.627
+      },
+      "commitMs": {
+        "n": 128,
+        "min": 0.036,
+        "p50": 2.016,
+        "p95": 6.279,
+        "max": 14.492
+      },
+      "hit": 4,
+      "partial": 0,
+      "early": 4,
+      "leadMs": {
+        "n": 4,
+        "min": 651.228,
+        "p50": 1982.524,
+        "p95": 3226.377,
+        "max": 3226.377
+      },
+      "wrongPreview": 102,
+      "lastPacketLagMs": {
+        "n": 128,
+        "min": 0.123,
+        "p50": 0.261,
+        "p95": 32.044,
+        "max": 98.907
+      },
+      "processingPercent": 11.016,
+      "endAfterFileMsIfComplete": {
+        "n": 115,
+        "min": 366.117,
+        "p50": 1693.641,
+        "p95": 1743.98,
+        "max": 1778.103
+      },
+      "lost": 0,
+      "gained": 0
+    },
+    "research": {
+      "n": 128,
+      "offered": 107,
+      "latencyMs": {
+        "n": 128,
+        "min": 52.695,
+        "p50": 62.961,
+        "p95": 99.898,
+        "max": 139.784
+      },
+      "plannerMs": {
+        "n": 128,
+        "min": 4.237,
+        "p50": 20.489,
+        "p95": 64.389,
+        "max": 122.363
+      },
+      "commitMs": {
+        "n": 128,
+        "min": 0.066,
+        "p50": 0.271,
+        "p95": 3.493,
+        "max": 10.254
+      },
+      "hit": 8,
+      "partial": 3,
+      "early": 5,
+      "leadMs": {
+        "n": 5,
+        "min": 450.23,
+        "p50": 650.019,
+        "p95": 2470.041,
+        "max": 2470.041
+      },
+      "wrongPreview": 99,
+      "lastPacketLagMs": {
+        "n": 128,
+        "min": 0.123,
+        "p50": 0.261,
+        "p95": 32.044,
+        "max": 98.907
+      },
+      "processingPercent": 10.917,
+      "endAfterFileMsIfComplete": {
+        "n": 115,
+        "min": 364.588,
+        "p50": 1693.068,
+        "p95": 1744.152,
+        "max": 1776.745
+      },
+      "lost": 0,
+      "gained": 0
+    },
+    "parallel": {
+      "n": 128,
+      "offered": 118,
+      "latencyMs": {
+        "n": 128,
+        "min": 55.039,
+        "p50": 63.405,
+        "p95": 101.775,
+        "max": 141.39
+      },
+      "plannerMs": {
+        "n": 128,
+        "min": 7.648,
+        "p50": 40.827,
+        "p95": 63.077,
+        "max": 86.458
+      },
+      "commitMs": {
+        "n": 128,
+        "min": 0.227,
+        "p50": 2.024,
+        "p95": 3.462,
+        "max": 12.359
+      },
+      "hit": 61,
+      "partial": 1,
+      "early": 0,
+      "leadMs": null,
+      "wrongPreview": 15,
+      "lastPacketLagMs": {
+        "n": 128,
+        "min": 0.123,
+        "p50": 0.261,
+        "p95": 32.044,
+        "max": 98.907
+      },
+      "processingPercent": 11.03,
+      "endAfterFileMsIfComplete": {
+        "n": 115,
+        "min": 366.11,
+        "p50": 1693.524,
+        "p95": 1745.947,
+        "max": 1779.004
+      },
+      "lost": 1,
+      "gained": 1
+    }
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "plannerSha256": "9438cd7e858842a61ba0832f72cfe210100c01beaced622c528baf8c9347244b",
+    "modelSha256": "0d587b023c55dc2d4877bf0bd36e581fc40e8b587df40483c854e40eb3cac95e",
+    "captureSha256": "6b9b119ce59d3abcd187ba30e2a0683718762884411a7af2b4f511e2296bb395"
+  },
+  "asr": {
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "modules": {
+      "numpy": "2.5.5",
+      "onnxruntime": "1.32.0",
+      "kaldi-native-fbank": "1.22.3"
+    },
+    "model": {
+      "decoder-epoch-99-avg-1.int8.onnx": "68ea197936aabd249f38b53a87c775422bca64428ad4427d0e6e8092593e71fb",
+      "encoder-epoch-99-avg-1.int8.onnx": "8d0b1aa24fbedd4e3948564ab7facd151b8ce9b0c48fc987c541de2de3af5697",
+      "joiner-epoch-99-avg-1.int8.onnx": "128b80a66a1f718488af8560f9d15895109b99ff3e573f0a0130e03774ef1ced",
+      "tokens.txt": "016bdf0965029263b7ad01b742366ee542ef0bef38261510e8176ff6f2e9e668"
+    },
+    "script": "c963b11e4ba0b61a5888d94a942b5a71310f332718992a608e1b0270a4884972",
+    "limits": "f993b6d37b4cdbfa2848f101cd0074165a0797222de304bc46864bfa8bc41316"
+  },
+  "sha256": {
+    "requests.jsonl": "74d96295e51979bb9d85e547e45dbeb1d20aaa4db28e2013f15047a8c85bb6e1",
+    "targets.jsonl": "0da84b8e493a82371806a7290a4bc274ff6799ac97dbe4bae8223c57d4a7922c",
+    "cases.jsonl": "79db87cb5bd7785574739491c6b8fd19748836196e0e96ebcaae1322b066d3ab",
+    "observations.jsonl": "19f1ae924b130a49b396f72442f40d633b25bb89a29970e65e49df47634bd387",
+    "timed.jsonl": "a4464f6271c579c8d37d87214179ee3383f1f58b63c9c7139e184b46f1efb0b3",
+    "limits.jsonl": "f993b6d37b4cdbfa2848f101cd0074165a0797222de304bc46864bfa8bc41316",
+    "plan-times.jsonl": "0a8b57e9ccfff85920a02c9312e6bbe2d9278ec8ebb2d876f26de42c3735e35c",
+    "timed-env.json": "32832db4676644f48ae29389621cddc229dafac7da3a201ee469d79abe743f96",
+    "timings.jsonl": "445908f1e069a403c037bb4b2891721fa4eacca1986e046079edb94202b76e16",
+    "details.jsonl": "0def0bb2e8512bd360984da44c25beeaea4f07dbd308d75a0580a50e2eb03aa5"
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "free": {
+    "release": {
+      "n": 24,
+      "offered": 13,
+      "hit": 0,
+      "betterThanResearch": 0,
+      "worseThanResearch": 0,
+      "ms": {
+        "p50": 3.849,
+        "p95": 7.875,
+        "n": 168
+      },
+      "offeredMs": {
+        "p50": 4.011,
+        "p95": 8.77,
+        "n": 91
+      }
+    },
+    "research": {
+      "n": 24,
+      "offered": 13,
+      "hit": 0,
+      "betterThanResearch": 0,
+      "worseThanResearch": 0,
+      "ms": {
+        "p50": 3.21,
+        "p95": 6.413,
+        "n": 168
+      },
+      "offeredMs": {
+        "p50": 3.24,
+        "p95": 6.446,
+        "n": 91
+      }
+    },
+    "network": {
+      "n": 24,
+      "offered": 0,
+      "hit": 0,
+      "betterThanResearch": 0,
+      "worseThanResearch": 0,
+      "ms": {
+        "p50": 0.586,
+        "p95": 2.042,
+        "n": 168
+      },
+      "offeredMs": null
+    },
+    "typed": {
+      "n": 24,
+      "offered": 9,
+      "hit": 0,
+      "betterThanResearch": 0,
+      "worseThanResearch": 0,
+      "ms": {
+        "p50": 0.537,
+        "p95": 4.551,
+        "n": 168
+      },
+      "offeredMs": {
+        "p50": 3.444,
+        "p95": 5.225,
+        "n": 63
+      }
+    },
+    "grammar": {
+      "n": 24,
+      "offered": 13,
+      "hit": 1,
+      "betterThanResearch": 1,
+      "worseThanResearch": 0,
+      "ms": {
+        "p50": 1.901,
+        "p95": 6.309,
+        "n": 168
+      },
+      "offeredMs": {
+        "p50": 1.176,
+        "p95": 5.47,
+        "n": 91
+      }
+    },
+    "parallel": {
+      "n": 24,
+      "offered": 11,
+      "hit": 1,
+      "betterThanResearch": 1,
+      "worseThanResearch": 0,
+      "ms": {
+        "p50": 2.973,
+        "p95": 7.693,
+        "n": 168
+      },
+      "offeredMs": {
+        "p50": 3.362,
+        "p95": 8.511,
+        "n": 77
+      }
+    }
+  },
+  "records": {
+    "release": {
+      "n": 16,
+      "offered": 12,
+      "hit": 1,
+      "betterThanResearch": 0,
+      "worseThanResearch": 1,
+      "ms": {
+        "p50": 4.69,
+        "p95": 13.186,
+        "n": 112
+      },
+      "offeredMs": {
+        "p50": 4.82,
+        "p95": 11.822,
+        "n": 84
+      }
+    },
+    "research": {
+      "n": 16,
+      "offered": 13,
+      "hit": 2,
+      "betterThanResearch": 0,
+      "worseThanResearch": 0,
+      "ms": {
+        "p50": 2.871,
+        "p95": 13.945,
+        "n": 112
+      },
+      "offeredMs": {
+        "p50": 1.832,
+        "p95": 9.601,
+        "n": 91
+      }
+    },
+    "network": {
+      "n": 16,
+      "offered": 1,
+      "hit": 0,
+      "betterThanResearch": 0,
+      "worseThanResearch": 2,
+      "ms": {
+        "p50": 1.184,
+        "p95": 2.855,
+        "n": 112
+      },
+      "offeredMs": {
+        "p50": 1.753,
+        "p95": 8.184,
+        "n": 7
+      }
+    },
+    "typed": {
+      "n": 16,
+      "offered": 13,
+      "hit": 0,
+      "betterThanResearch": 0,
+      "worseThanResearch": 2,
+      "ms": {
+        "p50": 3.239,
+        "p95": 5.417,
+        "n": 112
+      },
+      "offeredMs": {
+        "p50": 3.364,
+        "p95": 5.72,
+        "n": 91
+      }
+    },
+    "grammar": {
+      "n": 16,
+      "offered": 16,
+      "hit": 3,
+      "betterThanResearch": 1,
+      "worseThanResearch": 0,
+      "ms": {
+        "p50": 1.015,
+        "p95": 3.286,
+        "n": 112
+      },
+      "offeredMs": {
+        "p50": 1.015,
+        "p95": 3.286,
+        "n": 112
+      }
+    },
+    "parallel": {
+      "n": 16,
+      "offered": 14,
+      "hit": 2,
+      "betterThanResearch": 1,
+      "worseThanResearch": 1,
+      "ms": {
+        "p50": 2.496,
+        "p95": 6.196,
+        "n": 112
+      },
+      "offeredMs": {
+        "p50": 2.682,
+        "p95": 8.232,
+        "n": 98
+      }
+    }
+  }
+}

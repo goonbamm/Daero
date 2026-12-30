@@ -1,0 +1,166 @@
+{
+  "demo": "Daero-parallel.html",
+  "bytes": 5135639,
+  "sha256": "17de41fd911ada80360b29f98c1efab49d50e9f668248698f41875c0d5785900",
+  "node": "v24.22.3",
+  "planner": "research/parallel/planner.mjs createParallel()",
+  "inputSource": "research/parallel/grammar/grammar.test.mjs",
+  "inputs": [
+    [
+      "가",
+      "2"
+    ],
+    [
+      "나",
+      "8"
+    ],
+    [
+      "다",
+      "8"
+    ]
+  ],
+  "request": "최종 등록한 팀별 점수의 순위를 매겨 줘.",
+  "program": "app 팀 집계표\ntext 팀 = \"\"\nnum 점수 = 0\nstate _v2 = slice([\"upsert\",\"text 팀\",\"num 점수\"],0,0)\nbutton 저장 if (trim(팀)!=\"\") => _v2 = ((find(_v2,(it[0]==팀))<0)?append(_v2,[팀,점수]):set(_v2,find(_v2,(it[0]==팀)),[팀,점수]))\nlet _v3 = reduce(orderBy(_v2,1,true),[],append(acc,(it+[(((len(acc)>0)&&(it[1]==acc[-1][1]))?acc[-1][2]:(i+1))])))\ntable 결과 = [\"팀\",\"점수\",\"순위\"],map(_v3,[it[0],it[1],it[2]])\nlist 삭제 = _v2 => _v2 = remove(_v2,i)",
+  "sourceHashes": {
+    "research/parallel/planner.mjs": "9438cd7e858842a61ba0832f72cfe210100c01beaced622c528baf8c9347244b",
+    "research/parallel/model.json": "0d587b023c55dc2d4877bf0bd36e581fc40e8b587df40483c854e40eb3cac95e",
+    "public/app.js": "d995845c938d68b64873cd42e0e3bd9103921f990b023e64acd2171e91f32e90",
+    "public/widgets.js": "d8b07c89e444712de79b5e9f868405c12e5bf28b90b65114cc0c40ac58926f79",
+    "public/program-view.js": "d48e98064a4085c77801bf1ddc0a9ce2225ede6eaae329c60a5bd340469d0230",
+    "public/widgets.css": "68e397a0957c13fc2fd3c9bbe91be7f41e171092ac5df760a2b85e2d158ad89a",
+    "public/style.css": "de6d42ad3e216067d3dbaf0207243190ed8bc267af4575bbd139a714fd66317f"
+  },
+  "checks": [
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "layout": {
+        "pageWidth": 1440,
+        "pageHeight": 960,
+        "surfaceWidth": 907,
+        "surfaceScrollWidth": 907
+      },
+      "offline": true,
+      "load": "page.setContent",
+      "programMatchesPlanner": true,
+      "blankSaveDisabled": true,
+      "ranked": [
+        [
+          "나",
+          "8",
+          "1"
+        ],
+        [
+          "다",
+          "8",
+          "1"
+        ],
+        [
+          "가",
+          "2",
+          "3"
+        ]
+      ],
+      "afterDelete": [
+        [
+          "다",
+          "8",
+          "1"
+        ],
+        [
+          "가",
+          "2",
+          "2"
+        ]
+      ],
+      "afterUndo": [
+        [
+          "나",
+          "8",
+          "1"
+        ],
+        [
+          "다",
+          "8",
+          "1"
+        ],
+        [
+          "가",
+          "2",
+          "3"
+        ]
+      ],
+      "externalRequests": [],
+      "errors": []
+    },
+    {
+      "device": "narrow",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "layout": {
+        "pageWidth": 390,
+        "pageHeight": 1220,
+        "surfaceWidth": 359,
+        "surfaceScrollWidth": 359
+      },
+      "offline": true,
+      "load": "page.setContent",
+      "programMatchesPlanner": true,
+      "blankSaveDisabled": true,
+      "ranked": [
+        [
+          "나",
+          "8",
+          "1"
+        ],
+        [
+          "다",
+          "8",
+          "1"
+        ],
+        [
+          "가",
+          "2",
+          "3"
+        ]
+      ],
+      "afterDelete": [
+        [
+          "다",
+          "8",
+          "1"
+        ],
+        [
+          "가",
+          "2",
+          "2"
+        ]
+      ],
+      "afterUndo": [
+        [
+          "나",
+          "8",
+          "1"
+        ],
+        [
+          "다",
+          "8",
+          "1"
+        ],
+        [
+          "가",
+          "2",
+          "3"
+        ]
+      ],
+      "externalRequests": [],
+      "errors": []
+    }
+  ],
+  "chromium": "156.0.8078.79"
+}
