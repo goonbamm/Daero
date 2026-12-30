@@ -1,0 +1,171 @@
+{
+  "demo": "Daero-Compose.html",
+  "bytes": 5898802,
+  "sha256": "5d88abcfc83136de3e1c615d3faeba2097451d5daed82104e9e37e55a7829adb",
+  "node": "v24.22.3",
+  "planner": "research/compose/planner.mjs createCompose()",
+  "inputSource": "research/compose/planner.test.mjs",
+  "inputId": "group-high",
+  "decision": {
+    "path": "record",
+    "checks": [
+      {
+        "candidate": "program",
+        "issues": []
+      }
+    ],
+    "contract": {
+      "scope": "record",
+      "key": true,
+      "group": true,
+      "groupName": "학생",
+      "write": "append",
+      "numbers": 1,
+      "flag": null,
+      "polarity": null,
+      "operands": [
+        "거리"
+      ],
+      "map": "x",
+      "reduce": "high",
+      "bound": [],
+      "logic": "and"
+    }
+  },
+  "inputs": [
+    [
+      "서현",
+      "130"
+    ],
+    [
+      "윤호",
+      "122"
+    ],
+    [
+      "윤호",
+      "148"
+    ],
+    [
+      "서현",
+      "135"
+    ]
+  ],
+  "request": "학생 이름과 거리를 적을게. 학생마다 가장 멀리 뛴 기록이 궁금해.",
+  "program": "app 학생 최댓값\ntext 학생 = \"\"\nnum 거리 = 0\nstate _v2 = slice([\"append\",\"text 학생\",\"num 거리\"],0,0)\nstate _e2 = (len(slice([\"append\",\"text 학생\",\"num 거리\"],0,0))-1)\nbutton 추가 if (trim(학생)!=\"\") => _v2 = ((_e2<0)?append(_v2,[학생,거리]):set(_v2,_e2,[학생,거리])); _e2 = -1\nlet _v3 = map(groupBy(map(_v2,[it[0],it[1]]),1),[it[0][0],(len(map(it,it[1]))?max(map(it,it[1])):0)])\ntable 결과 = [\"학생\",\"거리\"],map(_v3,[it[0],it[1]])\nlist 수정 = _v2 => _e2 = i; 학생 = it[0]; 거리 = it[1]\nlist 삭제 = _v2 => _v2 = remove(_v2,i); _e2 = ((_e2==i)?-1:((_e2>i)?(_e2-1):_e2))",
+  "sourceHashes": {
+    "research/compose/planner.mjs": "59f34ff66a8d65274934a029a526d7c6eddf51d9a64e60c7e7902438bdcf8672",
+    "research/compose/network.json": "a5064d4357f73f5a0c17cdeab1b1bf4f7c7a1781d68132a5c9ac07f999cad9cd",
+    "research/compose/tag.mjs": "5be2cb8b0e42bc124f1939b0c8acbd060a36f80090f2a2062511ecb3525268b1",
+    "research/compose/evidence.mjs": "f2f99e285dec57c78b972b3c09bc00eb4d148508fab5006db8767cab4c8d073d",
+    "research/compose/interactive.mjs": "06a033471964a6107e8d5cc7acae5736e8667ca519ad4e9491773121fb80254d",
+    "research/execute/weights.json": "dd2517429d0463c0620339c99b6c97e8bc9c1144ca733e96e5787871d3fca341",
+    "public/app.js": "d995845c938d68b64873cd42e0e3bd9103921f990b023e64acd2171e91f32e90",
+    "public/widgets.js": "d8b07c89e444712de79b5e9f868405c12e5bf28b90b65114cc0c40ac58926f79",
+    "public/program-view.js": "d48e98064a4085c77801bf1ddc0a9ce2225ede6eaae329c60a5bd340469d0230",
+    "public/widgets.css": "68e397a0957c13fc2fd3c9bbe91be7f41e171092ac5df760a2b85e2d158ad89a",
+    "public/style.css": "de6d42ad3e216067d3dbaf0207243190ed8bc267af4575bbd139a714fd66317f"
+  },
+  "checks": [
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "layout": {
+        "pageWidth": 1440,
+        "pageHeight": 960,
+        "surfaceWidth": 907,
+        "surfaceScrollWidth": 907
+      },
+      "offline": true,
+      "load": "page.setContent",
+      "evidence": "선택한 방식 · record\n모델이 찾은 구절\n“학생” → 이름\n“거리” → 수치\n“학생” → 이름\n“마다” → 그룹\n“가장 멀리” → 최댓값\n입력 · 학생, 거리\n조건 · 모든 행\n저장 · 계속 추가\n결과 · 학생별 최댓값\n원문에서 인식한 범위만 검사합니다.\nprogram · 검사 통과",
+      "programMatchesPlanner": true,
+      "blankSaveDisabled": true,
+      "counts": [
+        [
+          "서현",
+          "135"
+        ],
+        [
+          "윤호",
+          "148"
+        ]
+      ],
+      "afterDelete": [
+        [
+          "서현",
+          "130"
+        ],
+        [
+          "윤호",
+          "148"
+        ]
+      ],
+      "afterUndo": [
+        [
+          "서현",
+          "135"
+        ],
+        [
+          "윤호",
+          "148"
+        ]
+      ],
+      "externalRequests": [],
+      "errors": []
+    },
+    {
+      "device": "narrow",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "layout": {
+        "pageWidth": 390,
+        "pageHeight": 1496,
+        "surfaceWidth": 359,
+        "surfaceScrollWidth": 359
+      },
+      "offline": true,
+      "load": "page.setContent",
+      "evidence": "선택한 방식 · record\n모델이 찾은 구절\n“학생” → 이름\n“거리” → 수치\n“학생” → 이름\n“마다” → 그룹\n“가장 멀리” → 최댓값\n입력 · 학생, 거리\n조건 · 모든 행\n저장 · 계속 추가\n결과 · 학생별 최댓값\n원문에서 인식한 범위만 검사합니다.\nprogram · 검사 통과",
+      "programMatchesPlanner": true,
+      "blankSaveDisabled": true,
+      "counts": [
+        [
+          "서현",
+          "135"
+        ],
+        [
+          "윤호",
+          "148"
+        ]
+      ],
+      "afterDelete": [
+        [
+          "서현",
+          "130"
+        ],
+        [
+          "윤호",
+          "148"
+        ]
+      ],
+      "afterUndo": [
+        [
+          "서현",
+          "135"
+        ],
+        [
+          "윤호",
+          "148"
+        ]
+      ],
+      "externalRequests": [],
+      "errors": []
+    }
+  ],
+  "chromium": "156.0.8078.79"
+}

@@ -1,0 +1,94 @@
+{
+  "older": {
+    "n": 64,
+    "parallel": 58,
+    "unchecked": 57,
+    "compose": 61,
+    "guard": 61,
+    "won": [],
+    "lost": [],
+    "lostVsUnchecked": []
+  },
+  "contrast": {
+    "n": 56,
+    "parallel": 7,
+    "unchecked": 56,
+    "compose": 56,
+    "guard": 56,
+    "won": [],
+    "lost": [],
+    "lostVsUnchecked": []
+  },
+  "held": {
+    "n": 30,
+    "parallel": 3,
+    "unchecked": 21,
+    "compose": 21,
+    "guard": 12,
+    "won": [
+      "H04",
+      "H06",
+      "H14",
+      "H18",
+      "H19",
+      "H21",
+      "H22",
+      "H24",
+      "H30"
+    ],
+    "lost": [],
+    "lostVsUnchecked": []
+  },
+  "parallel": {
+    "n": 16,
+    "parallel": 2,
+    "unchecked": 5,
+    "compose": 5,
+    "guard": 4,
+    "won": [
+      "R07",
+      "R08"
+    ],
+    "lost": [
+      "R03"
+    ],
+    "lostVsUnchecked": []
+  },
+  "execute": {
+    "n": 32,
+    "parallel": 8,
+    "unchecked": 12,
+    "compose": 13,
+    "guard": 14,
+    "won": [
+      "R31"
+    ],
+    "lost": [
+      "R18",
+      "R28"
+    ],
+    "lostVsUnchecked": []
+  },
+  "guard": {
+    "n": 16,
+    "parallel": 2,
+    "unchecked": 3,
+    "compose": 3,
+    "guard": 3,
+    "won": [],
+    "lost": [],
+    "lostVsUnchecked": []
+  },
+  "semantic": {
+    "n": 16,
+    "parallel": 2,
+    "unchecked": 4,
+    "compose": 4,
+    "guard": 3,
+    "won": [
+      "R05"
+    ],
+    "lost": [],
+    "lostVsUnchecked": []
+  }
+}

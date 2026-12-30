@@ -1,0 +1,205 @@
+{
+  "n": 32,
+  "trials": 10,
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "uniqueOffers": 41,
+  "sha256": {
+    "requests": "7b570ea6934356a4936ccd9ada619110c54200e0412e76e291eb9a0078037fde",
+    "capture": "589a2fa0cc430b4ffafc1101093f40b1f0d0db1514a189185b49137f41e768e6",
+    "criteria": "1f67f1ff8354b3b0881a3b2cbf8dd48b87eed3a993f2d336ec1f5671592ee4db",
+    "review": "a2cff4de3430e06f34572b7b3849b31ec550a480d69bc7b8b4738a509debd737",
+    "reviews": "1c95a8bb0e156b53b6249fc5e405161e9fe02aeb440299ef72a3f112a4f644d1"
+  },
+  "methods": {
+    "release": {
+      "n": 32,
+      "offered": 19,
+      "noOffer": 13,
+      "hit": 1,
+      "wrongOffers": 18,
+      "hitRate": 0.03125,
+      "precision": 0.05263157894736842,
+      "ms": {
+        "n": 320,
+        "p50": 2.840664,
+        "p95": 9.348222
+      },
+      "offeredMs": {
+        "n": 190,
+        "p50": 3.236725,
+        "p95": 9.919122
+      }
+    },
+    "guard": {
+      "n": 32,
+      "offered": 21,
+      "noOffer": 11,
+      "hit": 1,
+      "wrongOffers": 20,
+      "hitRate": 0.03125,
+      "precision": 0.047619047619047616,
+      "ms": {
+        "n": 320,
+        "p50": 2.478671,
+        "p95": 7.775607
+      },
+      "offeredMs": {
+        "n": 210,
+        "p50": 2.979459,
+        "p95": 9.151
+      }
+    },
+    "semantic": {
+      "n": 32,
+      "offered": 21,
+      "noOffer": 11,
+      "hit": 0,
+      "wrongOffers": 21,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 320,
+        "p50": 5.205412,
+        "p95": 14.211712
+      },
+      "offeredMs": {
+        "n": 210,
+        "p50": 5.970769,
+        "p95": 14.546523
+      }
+    },
+    "unchecked": {
+      "n": 32,
+      "offered": 22,
+      "noOffer": 10,
+      "hit": 3,
+      "wrongOffers": 19,
+      "hitRate": 0.09375,
+      "precision": 0.13636363636363635,
+      "ms": {
+        "n": 320,
+        "p50": 3.650333,
+        "p95": 8.655582
+      },
+      "offeredMs": {
+        "n": 220,
+        "p50": 4.25154,
+        "p95": 8.662024
+      }
+    },
+    "compose": {
+      "n": 32,
+      "offered": 22,
+      "noOffer": 10,
+      "hit": 3,
+      "wrongOffers": 19,
+      "hitRate": 0.09375,
+      "precision": 0.13636363636363635,
+      "ms": {
+        "n": 320,
+        "p50": 3.879469,
+        "p95": 9.602891
+      },
+      "offeredMs": {
+        "n": 220,
+        "p50": 4.355799,
+        "p95": 10.181054
+      }
+    }
+  },
+  "paired": {
+    "release": {
+      "n": 32,
+      "wins": 2,
+      "losses": 0,
+      "bothPass": 1,
+      "bothFail": 29,
+      "winIds": [
+        "F01",
+        "F29"
+      ],
+      "lossIds": [],
+      "sameOffer": 11,
+      "changedOffer": 5,
+      "neitherOffered": 7,
+      "composeAdded": [
+        "F01",
+        "F05",
+        "F07",
+        "F24",
+        "F29",
+        "F31"
+      ],
+      "composeWithheldCorrect": [],
+      "composeWithheldWrong": [
+        "F10",
+        "F14",
+        "F28"
+      ]
+    },
+    "guard": {
+      "n": 32,
+      "wins": 2,
+      "losses": 0,
+      "bothPass": 1,
+      "bothFail": 29,
+      "winIds": [
+        "F01",
+        "F29"
+      ],
+      "lossIds": [],
+      "sameOffer": 18,
+      "changedOffer": 3,
+      "neitherOffered": 10,
+      "composeAdded": [
+        "F31"
+      ],
+      "composeWithheldCorrect": [],
+      "composeWithheldWrong": []
+    },
+    "semantic": {
+      "n": 32,
+      "wins": 3,
+      "losses": 0,
+      "bothPass": 0,
+      "bothFail": 29,
+      "winIds": [
+        "F01",
+        "F21",
+        "F29"
+      ],
+      "lossIds": [],
+      "sameOffer": 11,
+      "changedOffer": 7,
+      "neitherOffered": 7,
+      "composeAdded": [
+        "F16",
+        "F18",
+        "F30",
+        "F31"
+      ],
+      "composeWithheldCorrect": [],
+      "composeWithheldWrong": [
+        "F10",
+        "F11",
+        "F20"
+      ]
+    },
+    "unchecked": {
+      "n": 32,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 3,
+      "bothFail": 29,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 21,
+      "changedOffer": 1,
+      "neitherOffered": 10,
+      "composeAdded": [],
+      "composeWithheldCorrect": [],
+      "composeWithheldWrong": []
+    }
+  }
+}
