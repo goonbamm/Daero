@@ -1,0 +1,1018 @@
+{
+  "seed": 217,
+  "torch": "2.8.0+cpu",
+  "seconds": 21.257,
+  "train": 6298,
+  "raw": 6298,
+  "dev": 250,
+  "choice": 9,
+  "excluded": [
+    {
+      "tags": [
+        "GROUP",
+        "HIGH"
+      ],
+      "dropped": 0
+    },
+    {
+      "tags": [
+        "GROUP",
+        "MEAN",
+        "NEG"
+      ],
+      "dropped": 0
+    },
+    {
+      "tags": [
+        "LOW",
+        "MUL"
+      ],
+      "dropped": 0
+    },
+    {
+      "tags": [
+        "DISTINCT",
+        "UPSERT"
+      ],
+      "dropped": 0
+    }
+  ],
+  "hashes": [
+    "ac93102bfd9a179bafadb7d2f99f57c5da8862afab5ddb14808def5ee9285ced",
+    "c11ac9843c3869b51c1c2f65ed5125c95d6bfb0ae9e7e5eb9b00719a064066c0"
+  ],
+  "history": [
+    {
+      "chars": 8246,
+      "correct": 5780,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1647,
+        "matched": 199,
+        "f1": 0.162052,
+        "exact": 0
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 303,
+        "matched": 50,
+        "f1": 0.215054,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 169,
+          "matched": 19,
+          "f1": 0.157676,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 34,
+          "matched": 13,
+          "f1": 0.40625,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 62,
+          "matched": 14,
+          "f1": 0.304348,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 38,
+          "matched": 4,
+          "f1": 0.117647,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6303,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1584,
+        "matched": 298,
+        "f1": 0.24906,
+        "exact": 2
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 291,
+        "matched": 77,
+        "f1": 0.339956,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 155,
+          "matched": 30,
+          "f1": 0.264317,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 36,
+          "matched": 16,
+          "f1": 0.484848,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 52,
+          "matched": 20,
+          "f1": 0.487805,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 48,
+          "matched": 11,
+          "f1": 0.282051,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6460,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1294,
+        "matched": 290,
+        "f1": 0.275796,
+        "exact": 7
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 255,
+        "matched": 62,
+        "f1": 0.297362,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 139,
+          "matched": 23,
+          "f1": 0.218009,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 31,
+          "matched": 15,
+          "f1": 0.491803,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 41,
+          "matched": 18,
+          "f1": 0.507042,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 44,
+          "matched": 6,
+          "f1": 0.162162,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6484,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1305,
+        "matched": 315,
+        "f1": 0.298013,
+        "exact": 9
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 240,
+        "matched": 75,
+        "f1": 0.373134,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 133,
+          "matched": 29,
+          "f1": 0.282927,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 30,
+          "matched": 17,
+          "f1": 0.566667,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 40,
+          "matched": 22,
+          "f1": 0.628571,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 37,
+          "matched": 7,
+          "f1": 0.208955,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6565,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1302,
+        "matched": 318,
+        "f1": 0.301279,
+        "exact": 9
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 236,
+        "matched": 71,
+        "f1": 0.356784,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 116,
+          "matched": 27,
+          "f1": 0.287234,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 35,
+          "matched": 17,
+          "f1": 0.523077,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 41,
+          "matched": 22,
+          "f1": 0.619718,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 44,
+          "matched": 5,
+          "f1": 0.135135,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6531,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1230,
+        "matched": 296,
+        "f1": 0.290338,
+        "exact": 11
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 223,
+        "matched": 69,
+        "f1": 0.358442,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 108,
+          "matched": 26,
+          "f1": 0.288889,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 31,
+          "matched": 17,
+          "f1": 0.557377,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 39,
+          "matched": 22,
+          "f1": 0.637681,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 45,
+          "matched": 4,
+          "f1": 0.106667,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6535,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1316,
+        "matched": 308,
+        "f1": 0.289882,
+        "exact": 12
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 242,
+        "matched": 77,
+        "f1": 0.381188,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 123,
+          "matched": 27,
+          "f1": 0.276923,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 33,
+          "matched": 19,
+          "f1": 0.603175,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 40,
+          "matched": 23,
+          "f1": 0.657143,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 46,
+          "matched": 8,
+          "f1": 0.210526,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6583,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1326,
+        "matched": 331,
+        "f1": 0.31007,
+        "exact": 12
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 227,
+        "matched": 81,
+        "f1": 0.416452,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 113,
+          "matched": 29,
+          "f1": 0.313514,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 33,
+          "matched": 20,
+          "f1": 0.634921,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 42,
+          "matched": 23,
+          "f1": 0.638889,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 39,
+          "matched": 9,
+          "f1": 0.26087,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6531,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1320,
+        "matched": 338,
+        "f1": 0.31752,
+        "exact": 9
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 229,
+        "matched": 84,
+        "f1": 0.429668,
+        "exact": 2
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 114,
+          "matched": 35,
+          "f1": 0.376344,
+          "exact": 2
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 34,
+          "matched": 19,
+          "f1": 0.59375,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 42,
+          "matched": 23,
+          "f1": 0.638889,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 39,
+          "matched": 7,
+          "f1": 0.202899,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6557,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1307,
+        "matched": 320,
+        "f1": 0.302457,
+        "exact": 10
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 218,
+        "matched": 83,
+        "f1": 0.436842,
+        "exact": 2
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 110,
+          "matched": 35,
+          "f1": 0.384615,
+          "exact": 2
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 33,
+          "matched": 19,
+          "f1": 0.603175,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 42,
+          "matched": 22,
+          "f1": 0.611111,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 33,
+          "matched": 7,
+          "f1": 0.222222,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6565,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1247,
+        "matched": 313,
+        "f1": 0.304475,
+        "exact": 8
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 222,
+        "matched": 74,
+        "f1": 0.385417,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 111,
+          "matched": 30,
+          "f1": 0.327869,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 33,
+          "matched": 17,
+          "f1": 0.539683,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 40,
+          "matched": 22,
+          "f1": 0.628571,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 38,
+          "matched": 5,
+          "f1": 0.147059,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6583,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1264,
+        "matched": 324,
+        "f1": 0.31259,
+        "exact": 8
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 219,
+        "matched": 80,
+        "f1": 0.419948,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 110,
+          "matched": 32,
+          "f1": 0.351648,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 33,
+          "matched": 19,
+          "f1": 0.603175,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 41,
+          "matched": 22,
+          "f1": 0.619718,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 35,
+          "matched": 7,
+          "f1": 0.215385,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6567,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1333,
+        "matched": 327,
+        "f1": 0.305322,
+        "exact": 8
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 233,
+        "matched": 83,
+        "f1": 0.420253,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 120,
+          "matched": 32,
+          "f1": 0.333333,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 33,
+          "matched": 19,
+          "f1": 0.603175,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 41,
+          "matched": 23,
+          "f1": 0.647887,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 39,
+          "matched": 9,
+          "f1": 0.26087,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6556,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1277,
+        "matched": 322,
+        "f1": 0.308725,
+        "exact": 8
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 224,
+        "matched": 78,
+        "f1": 0.404145,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 114,
+          "matched": 29,
+          "f1": 0.311828,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 34,
+          "matched": 19,
+          "f1": 0.59375,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 40,
+          "matched": 23,
+          "f1": 0.657143,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 36,
+          "matched": 7,
+          "f1": 0.212121,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6569,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1273,
+        "matched": 323,
+        "f1": 0.310279,
+        "exact": 11
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 222,
+        "matched": 82,
+        "f1": 0.427083,
+        "exact": 3
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 111,
+          "matched": 34,
+          "f1": 0.371585,
+          "exact": 3
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 34,
+          "matched": 18,
+          "f1": 0.5625,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 41,
+          "matched": 23,
+          "f1": 0.647887,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 36,
+          "matched": 7,
+          "f1": 0.212121,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6582,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1301,
+        "matched": 326,
+        "f1": 0.309005,
+        "exact": 8
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 227,
+        "matched": 80,
+        "f1": 0.411311,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 115,
+          "matched": 30,
+          "f1": 0.320856,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 33,
+          "matched": 19,
+          "f1": 0.603175,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 40,
+          "matched": 22,
+          "f1": 0.628571,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 39,
+          "matched": 9,
+          "f1": 0.26087,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6568,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1283,
+        "matched": 320,
+        "f1": 0.305927,
+        "exact": 8
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 230,
+        "matched": 78,
+        "f1": 0.397959,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 118,
+          "matched": 29,
+          "f1": 0.305263,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 34,
+          "matched": 19,
+          "f1": 0.59375,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 39,
+          "matched": 22,
+          "f1": 0.637681,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 39,
+          "matched": 8,
+          "f1": 0.231884,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "chars": 8246,
+      "correct": 6578,
+      "all": {
+        "rows": 250,
+        "gold": 809,
+        "predicted": 1254,
+        "matched": 319,
+        "f1": 0.309258,
+        "exact": 8
+      },
+      "held": {
+        "rows": 30,
+        "gold": 162,
+        "predicted": 219,
+        "matched": 80,
+        "f1": 0.419948,
+        "exact": 0
+      },
+      "combos": [
+        {
+          "rows": 14,
+          "gold": 72,
+          "predicted": 112,
+          "matched": 31,
+          "f1": 0.336957,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 32,
+          "matched": 19,
+          "f1": 0.612903,
+          "exact": 0
+        },
+        {
+          "rows": 6,
+          "gold": 30,
+          "predicted": 39,
+          "matched": 22,
+          "f1": 0.637681,
+          "exact": 0
+        },
+        {
+          "rows": 5,
+          "gold": 30,
+          "predicted": 36,
+          "matched": 8,
+          "f1": 0.242424,
+          "exact": 0
+        }
+      ]
+    }
+  ]
+}
