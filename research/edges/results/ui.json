@@ -1,0 +1,289 @@
+{
+  "demo": "Daero-Edges.html",
+  "bytes": 6465326,
+  "sha256": "7066356fadc4d994442c3e3ef0970de080c16a842a8f23267f7d6178a7c77119",
+  "node": "v24.22.3",
+  "planner": "research/edges/planner.mjs createEdges()",
+  "inputSource": "edges/demo.mjs",
+  "decision": {
+    "path": "edges",
+    "graph": {
+      "title": "기록 비교",
+      "nodes": [
+        {
+          "id": "n0",
+          "op": "rows",
+          "args": []
+        },
+        {
+          "id": "n1",
+          "op": "input",
+          "args": [],
+          "type": "num",
+          "name": "점수"
+        },
+        {
+          "id": "n2",
+          "op": "recent",
+          "args": [
+            "n0"
+          ],
+          "size": 2
+        },
+        {
+          "id": "n3",
+          "op": "mean",
+          "args": [
+            "n2",
+            "n1"
+          ]
+        },
+        {
+          "id": "n4",
+          "op": "max",
+          "args": [
+            "n0",
+            "n1"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "show",
+          "refs": [
+            "n3"
+          ],
+          "label": "최근 2건 점수 평균"
+        },
+        {
+          "kind": "show",
+          "refs": [
+            "n4"
+          ],
+          "label": "전체 점수 최댓값"
+        }
+      ]
+    }
+  },
+  "inputs": [
+    "70",
+    "88",
+    "50",
+    "60"
+  ],
+  "request": "점수를 기록해서 최근 두 건 평균과 전체 최고점 보여줘",
+  "program": "app 기록 비교\nnum 점수 = 0\nstate _history = slice([\"[\\\"\\\",[{\\\"id\\\":\\\"n1\\\",\\\"op\\\":\\\"input\\\",\\\"args\\\":[],\\\"type\\\":\\\"num\\\",\\\"name\\\":\\\"점수\\\"}]]\"],0,0)\nstate _slot = -1\nbutton 추가 if (_slot>=0||len(_history)<128) => _history=_slot<0?append(_history,[점수]):set(_history,_slot,[점수]); _slot=-1\nalert len(_history)>=128 => \"기록 한도에 도달했습니다\"\nlet _g2 = slice(_history,-2)\nlet _g3 = mean(map(_g2,it[0]))\nlet _g4 = (len(_history)?max(map(_history,it[0])):0)\nshow 최근 2건 점수 평균 = _g3\nshow 전체 점수 최댓값 = _g4\nlist 수정 = map(_history,[it[0]]) => _slot=i; 점수=it[0]\nlist 삭제 = map(_history,[it[0]]) => _history=remove(_history,i); _slot=_slot==i?-1:(_slot>i?_slot-1:_slot)",
+  "sourceHashes": {
+    "research/compose/network.json": "a5064d4357f73f5a0c17cdeab1b1bf4f7c7a1781d68132a5c9ac07f999cad9cd",
+    "research/compose/tag.mjs": "5be2cb8b0e42bc124f1939b0c8acbd060a36f80090f2a2062511ecb3525268b1",
+    "public/formula.js": "78fde2a7d9a2c21437ae56dd5f660d44317a4edf1786352017ad3de6c9f395fd",
+    "public/schema.js": "cf34663466705775868bf80b59cc0ae5e7a4b626d6e68842a71a9964e609c8d5",
+    "public/numbers.js": "7e4af9d5fdc6c57a8ba2c8da55c0573fef1fc94b0abbedebf70fdd330b3eb17c",
+    "public/ground.js": "89e875a450f10f021fe28071525cba504fe0bf7e40a8d7e43aa75444077a05f9",
+    "research/execute/interactive.mjs": "12651cc46cd6ac64c1e9341d9e9dbfd21ffcff31bac18c35d9a61e658ac87f0f",
+    "research/compose/interactive.mjs": "06a033471964a6107e8d5cc7acae5736e8667ca519ad4e9491773121fb80254d",
+    "research/compose/evidence.mjs": "f2f99e285dec57c78b972b3c09bc00eb4d148508fab5006db8767cab4c8d073d",
+    "research/relations/codec.js": "2cfbdb960bd610b98cfa387afad1ee12c53e0a4c2a7596052e3bc2a146fa3b53",
+    "public/flow-compiler.js": "c672d0519e578a11fe5bdb844486c86c9caea0c1dc84b2a7f99fd7f8da20f0be",
+    "research/relations/scalars.js": "ee4f276f2efc1c9269ce5c143895d7b45cca190050b956ad45bf7f82b640d198",
+    "research/relations/lower.js": "65f50859170358f5d1fd5ee02e81d696d47f9c0615560cfd921010ef87bfb3d5",
+    "research/relations/model/selector.json": "2de30fd88e656bc9a62c7a2813e2f27b162a40c63eab57a9587bad175ba5d964",
+    "research/relations/compose.js": "c7d64b2214309653dab93fc544a45f5a96032678080c3b088493e152bd66c619",
+    "research/relations/features.js": "28b3f7ce5ea025c9ac912ac6db334f269d2e8ffc7b3c21823210d8938f3d794d",
+    "research/relations/score.js": "36b1dc0fdf7227929a8a904fab6408e473930adaca5553a76cebcf46d83bcd97",
+    "public/capabilities.js": "5f40abf0088725118192b36d4105fac929440b3fa2952a4060bb3ae45fbfde74",
+    "research/relations/scan.js": "e1ae3d69439c254ed3a171af910b193d0aa43a6d4f0354deed03aaf150ba9212",
+    "research/relations/arguments.js": "cbd3fcb5d4f67f72df2f5d1057e69e377f832afb94aa0c0245dc5f13b0606e09",
+    "research/relations/candidates.js": "cae40b16e2ff4cc3c236607da342c86d651cba04901f4995fcd4626b2ba0559c",
+    "research/relations/planner.js": "625320269d5c9d3c219a9519db2e1bbe4e4342ebfe68611ffa0f95e254e298fc",
+    "public/field-engine.js": "410ff46f4e7ac43f2579875aef1cfb93ba6055ea1b40a67fd085c18b3569aef5",
+    "public/phrases.js": "fffb8ae1c05fd47273db889dda3277f967949b193e757dab73db2361703f81a4",
+    "public/word-engine.js": "976ab0b0977b646f30bea756d3e1c62f7da8f7deda0fe3693a4521c16a4d5a70",
+    "public/outline.js": "7e8b1c85a966ba2dde8981bf63f54bb76c54667f4bed9f12e4f4c473add6a773",
+    "public/query.js": "a697325411db5d65255fd03f216c070ba210daef58822dce9a6d88488ae84f05",
+    "public/spatial.js": "38f44cf69c29c913ec05a602621a1b6c38a003b5abd283d4ef29f34e6dcb6c0d",
+    "public/relations.js": "b6205a8c3a82cf90d28214f2330326dc8b9c700905000f74f0235365a8576c16",
+    "public/induce.js": "105ffad4bd6e8d9b6fa563a5d279142a5ad50f3e41c96ea7a0052216e42c9677",
+    "public/synthesis.js": "fbe1c73032b2e9df05c94451feaed783cb3888d02a95bb5357933ab13afd3a6a",
+    "public/terms.js": "9df1ac4bf0abc134d7903c4a180b70614c9841cc643ef2bb3c81985db0a94c17",
+    "public/goal-weights.js": "f3d8bc06ea702697a7a9693231ca40b130ebcf6390e945e17972042f200562f6",
+    "public/measure-weights.js": "e4ac2d5f2400a1f3712be4bccd6e78a4add49b4a2c95f1148997c062303e96ca",
+    "public/intent.js": "b03b7460d51dd714193e4a4b2ede2eabad7826ade7d3758a13895ae982749d8a",
+    "public/equations.js": "ed07a25243b19e2a5a17c3bca071292cdf171a17e6b0148b4589267ee3d2f942",
+    "public/records.js": "ce7ff9fc7495744dc73b81669d6cc9a150e948e8f887d601034049fe1507081f",
+    "public/effect-weights.js": "56c167e05febb00c49f8d80a810ed271d3126b3b863e1ef073941caba6693c50",
+    "public/role-terms.js": "753c9a385ce400d5dc77c69d29a5104fb7e11a61ed8248beea74d20f8e646099",
+    "public/effect-roles.js": "511f18f560a1ba24088e96c6533d76d59fe8514ff835aff8e65023e03af71a35",
+    "public/effects.js": "74b81d39bf9a78100c6b24919665a2899fc52fa22fdff2800ec55302f313b019",
+    "public/units.js": "3d2d2fd9f5b276e3c03aa90e0876690b8151cfaf4f0543de082015f90a52e015",
+    "public/measures.js": "13d863f862d87c2fe22162d4ad2128a59847b9f69fbd987ba7e21d075361ab09",
+    "public/slots.js": "7244693283088074dd7162643eb2c303e381787bf290b1d35bd3f4a0d38c5db0",
+    "public/slot-weights.js": "8744739368f17ee40e3826519cde734da524392713475116c4abd2f20fdece4f",
+    "public/questions.js": "1f9f5ae5e38131626699c1ebf045ca968e164d907bc608dacdd72819e4f090f1",
+    "public/batches.js": "0c93fe0843ff547da61793134cb397ddaa0880910d7b6afd7465b021430f8158",
+    "public/durations.js": "8faa4c3aa41903d817dea8ae0c1960d59020adea8b3a5ba7963f05f8d35e78d7",
+    "public/charges.js": "72bb8629ded29d3dd08526a99faa4626f4ac0e136c664c52a9a99511be471bf2",
+    "public/money.js": "d9e7fe825f4a056ce3b4c409dbbb22174f0d351fc01d136da09e835a5702c939",
+    "public/spatial-rates.js": "f2fae16d3f94afa931f91b2199f7aae15a80e8898b39ee7a82f97eeb6145fbe4",
+    "public/geometry.js": "7c330d9274094b2965f1510d400d7a8ef6f42f816f9b2a90a899e88ae930de83",
+    "public/partition.js": "d0f0bf5334ef906706224eb2ae2bcc69d70a3d2f1f5564a3238a3d10d482ad6b",
+    "public/activity.js": "00fa003d7c9589ddd45a8c4949d8fdc24782b661c8b04c85d5d1c134f844a727",
+    "public/motion.js": "6c132a52e5d7e1840b407d15088f917255b0322b5a252e11619b0e86092e6e74",
+    "public/intensity.js": "c455e94e8311d507036d9353b1d9aa2df4f711547d66606734682f133b7a3e62",
+    "public/conversion.js": "c2a1a1c9c436823528afa6305443974deb264b154a05a030f40ef9bd3103d303",
+    "public/arithmetic.js": "099b70960fd906267a92bced94eb5f7828e4236461c1951d601610dae5ff11e1",
+    "public/signal-weights.js": "701f8ed82323739a4f2ce43932f4a2ec922b9edf67e26d652683c5d1f4c8c4f0",
+    "public/spans.js": "312aa334a3ba4805f16e2b9aaa50db78420a79440d7cbf259c090c08fd4ba93d",
+    "public/columns.js": "4a00683dd4e31d8632a616edd741743c4a89badf530d12f5f736eac61e62f005",
+    "public/objectives.js": "b4dfbba0eb6f4d5fbef2a14d257cb0a6b0647106df043130125b48764b0f2796",
+    "public/attributes.js": "bcfb32baee21e3006eab646a9b96096a4425e64a1e173e908092e7b6a8a71bf3",
+    "public/amounts.js": "60ecf0cb218a7b4052480e07c6ad4260e2263b4abc72fb79ae538bad02ab7336",
+    "public/observed-rates.js": "f969b73f5ef841cc48d0ae671b70aabf1ce227205cdadc1b7b448b86a48834ec",
+    "public/activities.js": "bf58422b71711cd0dc9b561d867551d1f04f4ed832139a375c21b4f087161354",
+    "public/purpose.js": "f1193cc2bc2763f4f54fb2ce1e5fde3ca50209753fe8904f2d5c453797269116",
+    "public/goals.js": "fc92c296396cebcdac74b1332f788d6126804619b4400e731b61654b363aebf1",
+    "public/lines.js": "6f16bcf9ddd1eb13ae29cc6799ff647ed0ee1ce09859ea1c5d7f76823c9082f6",
+    "public/recipes.js": "59e46ba41cb394df9fcb802adfc0a132ea0ba742b6d5b5b42351bf69610e4474",
+    "public/plan.js": "fc6ade6338e1328dae91ec8b1f3f8bcc4bf237fd7eab8cbcfe83c6fd2adfb0af",
+    "public/quantities.js": "49d040d066ab537213959c329f8dbdfc38269763f93a6f55fe12eaf0e7b7dcf6",
+    "public/notebooks.js": "7c6bfcd1c7667e9bf6e4dacdbe017e3e8e027faed780b938126c0f41400ed1f2",
+    "public/intent-record-weights.js": "9dbffe6752fc6be058104766df16174505bb52f8725f103ed018a66550da0d9b",
+    "public/intent-records.js": "1401ae58a1677a7b2d8cdb97a9022c4aecdcb0e94dbb8d612ef3e35072f83b9b",
+    "public/semantic-features.js": "6eb15e8233be8ada52fc29c043c171d58a6f6a75ad9b42726753eec29ab00df4",
+    "public/semantic-weights.js": "f2ca350eb2d894367847e498a44403ac7828369eaef791d156d0a826962ac5a1",
+    "public/semantic.js": "f817d6682aca5802073f0741880d27cbbd464e26ee21f9689da96cca07c6d6d6",
+    "public/intent-planner.js": "796d07dbccdf151f55dfe7b3c0d986dd8d2e42103c8419acf24f507437c7f2ec",
+    "public/icons.js": "945761b58c678f2518005689bb6878329b3ceb9c440d70abbd6517d1bfd7e4e2",
+    "public/landscape.js": "fc8fb148ba8ccf5b655057de9e1949fecf57f56170b44c9329a0406263756986",
+    "public/program-view.js": "d48e98064a4085c77801bf1ddc0a9ce2225ede6eaae329c60a5bd340469d0230",
+    "public/question-review.js": "3c3678d230fca262b511b77b88029d16e144667d80af1a5c56184db87f912280",
+    "public/widgets.js": "d8b07c89e444712de79b5e9f868405c12e5bf28b90b65114cc0c40ac58926f79",
+    "public/book.js": "75a64332ed1f73d0487aabb620ea50b9a41855af2d9c59f7b576aef3e4d4c921",
+    "research/parallel/model.json": "0d587b023c55dc2d4877bf0bd36e581fc40e8b587df40483c854e40eb3cac95e",
+    "research/parallel/features.mjs": "7c4fa2579f27c74de9d2fb9ad83b0c632fcd37aafac095355201e60332a842da",
+    "research/parallel/layouts.json": "b4c4c3c241d6f8b98988fd3656fcefa24508c1a633f73a3348af82f8b0979314",
+    "research/parallel/network.mjs": "72b69401d29a7140c2327ddf83cd10cea7196ef10caf5fafdc64b8372e5acb26",
+    "research/parallel/grammar/read.mjs": "978a7a0a2409d6c969a713de985e0ef159c2872a8d32ebfa5dbb896a2390934f",
+    "research/parallel/grammar/render.mjs": "7466df3a32c88ef78c567f9563ee3c283940422a1e024b5e551568dd00f93fc4",
+    "research/parallel/grammar/index.mjs": "6d83f6eab5caeb28aa4f04d1d4d880c1f17c2ebf0a84213e5dfa0f1be3c7a428",
+    "research/parallel/planner.mjs": "9438cd7e858842a61ba0832f72cfe210100c01beaced622c528baf8c9347244b",
+    "research/execute/signals.mjs": "99aed9bd8125d12a4835131f2b4893047022ac646989a5804b776a4cc507d1f2",
+    "research/execute/compile.mjs": "dc890d539001fe9232c615c8c4a6108047244d5d788dc7b357b8a5409191726b",
+    "research/execute/predict.mjs": "6429df3c6a7e4d274e83e5a8e7b1c899d447bdd742d048e6c43f7bfe7a6adc18",
+    "research/execute/planner.mjs": "6ba0526ca18e11f6d557f78ac7231b3a2872b77f21aee15b865a623c4164a139",
+    "research/execute/weights.json": "dd2517429d0463c0620339c99b6c97e8bc9c1144ca733e96e5787871d3fca341",
+    "research/guard/requirements.mjs": "0c1da8db9e6074f05cce21a32493dfff143c3d35fb2747953313fe53d2783b63",
+    "research/guard/verify.mjs": "f985197e3d13c619daa2a3a1691d435e47a3d8d1e999cba907de7f77ba71544a",
+    "research/guard/planner.mjs": "6937befb1f206ed60382b3580785188b0d9e2608207a23200dbdb3fb2dd64041",
+    "research/compose/planner.mjs": "59f34ff66a8d65274934a029a526d7c6eddf51d9a64e60c7e7902438bdcf8672",
+    "research/probe/compile.mjs": "45d937c962a863ed5c6a6ba4a47eb22fefe6df1fec4083492720f73d8c4a259f",
+    "research/probe/verify.mjs": "4e85949dd0169b7e499cb2f1991f9b6ca584fb2cf2e2567de0d14bec22c34f06",
+    "research/probe/contract.mjs": "9dd108367650eaef83fa840f80f9d2daaee3f6704764e7ec94bd8f1291ea9294",
+    "research/probe/ground.mjs": "83cda1b8b38f7232b17af7d8206c09a4b076d76c27bcc5e7249909fd219d6c59",
+    "research/probe/network.mjs": "31548e7ebf7c08410bd41427c2107b9985bf462b38d86e8a83f4a6d1722f4c1e",
+    "research/probe/family.json": "e2cc775840ff20b156085edb8efd574be0486c7652383167541dd578f0eec6e8",
+    "research/probe/planner.mjs": "2ca94a626c24869ff90ea18385fb1c86193d2755c83e82daf1c422ea88f8d315",
+    "research/contrast/review.json": "55b147ffa426cc1e8a44d6d3774332b73facea161b93370717e2c175aceb993c",
+    "research/contrast/reader.mjs": "bef67f627d9877f869c48256c7265227ee63a5932e41ce8c9d6bd585aef82a4d",
+    "research/contrast/paired.json": "907c5b96a7fbcd421416e09a158d999503a13d22ad5ce6c4c31521a7c6b7b9ce",
+    "research/contrast/planner.mjs": "e2524c149029559ba618bec518e2a6a2258392cea9cf673df07fe0967f96716f",
+    "research/graph/dag.mjs": "940fc13afa366d2791d67ab9aa1ec1a88b52b7c6c4fbd3f9f42f85d093ffb6dc",
+    "research/graph/planner.mjs": "d8e9b106607f7a5a72475b31de9ea881da0d45af6f0555dfdf37e7f64f43a5ab",
+    "research/edges/model.json": "ca951e7ed7af0ad23a69492290411ada7c77e82c1403a6b1d6022a929bb558c5",
+    "research/edges/network.mjs": "e2993cc3938fb166f296cc6711d476d03582eff3ef92287ea15183e305a5b352",
+    "research/edges/planner.mjs": "dc7800bd126bd6fc9433962d238ec14a1abf98090bd265b9efb3d3b435a2a3ab",
+    "public/expr.js": "c0410c35f6c28c9a7e4fece5acd8789f5e8dba82ff86ca4ed9f8cc50321888ab",
+    "public/program.js": "8beb03500edda73421d0c1dff8781879e47595a0a14e53dea134ee8f41986434",
+    "public/process-view.js": "f7ea2d2a1c7fd6484d75ca485f05e74e102e1a8f9ca01294ccc267796be12d03",
+    "public/program-stream.js": "ececbd180c6280a675aec4e6775dc10170b51ec95366476b7fb8d6a566ed3eb3",
+    "public/resident.js": "212becce51441231570b03f73291ebe3133f2cfc44f1efdf65c64e9af2c15538",
+    "public/portable.js": "03af136cdde9e87eaba4e2c331526b580dac692b5ea28088798b3a83fa1511f7",
+    "public/session.js": "0331f4ecde471105644a0029de82726984b491b823c1a322df9a61e87219ef81",
+    "public/browser.js": "bbcef9e7c617c7695661a9a59e4175fc7cd4e4a86d53ed17645a8ecc8bbb5644",
+    "public/traces.js": "86821e5a7416adb1704ecb82d314e86ba47c00af1f2eb52340ea6ae003a8c0b0",
+    "public/utterances.js": "ac5dcdee3fe2e89f6444910602342f08330f2e68b5f1fc2be7861c6334460ab9",
+    "public/validation.js": "e8ff55d3014801e2d8545080f26ca4e7568b1c8a547ebaedec6d8dd0f99dd367",
+    "public/judge.js": "cae02b7b2ee55b561f2f4cf53fd2a9cab5c04d5d93295a1bd34d0bd858023606",
+    "public/lab.js": "0284dabe039e32da64ed6ccba1fb96effe4c9599eb58ea8902ca477ab0c5ff1d",
+    "public/outline-review.js": "1dbeb5620e49fb16990c330c455a01d4006f3425367b0d30b2ccff134458319d",
+    "public/record-review.js": "674a105206a3f3a9215f2cb104d6ce6659992be9895290ed3d2e40c83690202a",
+    "public/prefill.js": "c584d3eee9cabff75370d35d390255c338fad9640ea6a9f80638aad81e1af807",
+    "public/anticipate-stream.js": "1b2120af982c1d22283d0b65f342bd7db67bb9e669b13b5a7e1cffa0cca01ebb",
+    "public/speech-clock.js": "2dd566a5b74592d4347b0d1ede39bf27c3fc5cd8cf2fab71b21f56d1723aecb0",
+    "public/app.js": "d995845c938d68b64873cd42e0e3bd9103921f990b023e64acd2171e91f32e90",
+    "research/edges/demo.mjs": "aa4805815865b693d92ca9220a450faada49e0a356b5f6ca455d1d5bf336fc47",
+    "public/index.html": "c9d8148c8ce287576580a69cf0d7d3cf49e0a46bbf957a2a2e69fc01ebc15c34",
+    "public/process.css": "cad67f568e878a248c57f83b2e37eef3b7eed5af46af1b38efc69854f7732e8c",
+    "public/widgets.css": "68e397a0957c13fc2fd3c9bbe91be7f41e171092ac5df760a2b85e2d158ad89a",
+    "public/style.css": "de6d42ad3e216067d3dbaf0207243190ed8bc267af4575bbd139a714fd66317f"
+  },
+  "checks": [
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "layout": {
+        "pageWidth": 1440,
+        "pageHeight": 960,
+        "surfaceWidth": 907,
+        "surfaceScrollWidth": 907
+      },
+      "offline": true,
+      "load": "page.setContent",
+      "evidence": "Daero · edges  /  기록 비교\n\n평균  ←  최근 2건  ·  점수\n최대  ←  전체  ·  점수\n\n실행 그래프\n#1   저장한 기록 \n#2   입력 점수\n#3   최근 2  ←  #1\n#4   평균   ←  #3, #2\n#5   최대   ←  #1, #2\n\n최근 2건 점수 평균  ←  #4\n전체 점수 최댓값  ←  #5",
+      "programMatchesPlanner": true,
+      "paraphrase": "매일 점수를 입력할래. 평균은 마지막 두 번, 최고는 지금까지 전체로 부탁해.",
+      "blankSaveDisabled": true,
+      "counts": [
+        "55",
+        "88"
+      ],
+      "afterDelete": [
+        "69",
+        "88"
+      ],
+      "afterUndo": [
+        "55",
+        "88"
+      ],
+      "externalRequests": [],
+      "errors": []
+    },
+    {
+      "device": "narrow",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "layout": {
+        "pageWidth": 390,
+        "pageHeight": 1412,
+        "surfaceWidth": 359,
+        "surfaceScrollWidth": 359
+      },
+      "offline": true,
+      "load": "page.setContent",
+      "evidence": "Daero · edges  /  기록 비교\n\n평균  ←  최근 2건  ·  점수\n최대  ←  전체  ·  점수\n\n실행 그래프\n#1   저장한 기록 \n#2   입력 점수\n#3   최근 2  ←  #1\n#4   평균   ←  #3, #2\n#5   최대   ←  #1, #2\n\n최근 2건 점수 평균  ←  #4\n전체 점수 최댓값  ←  #5",
+      "programMatchesPlanner": true,
+      "paraphrase": "매일 점수를 입력할래. 평균은 마지막 두 번, 최고는 지금까지 전체로 부탁해.",
+      "blankSaveDisabled": true,
+      "counts": [
+        "55",
+        "88"
+      ],
+      "afterDelete": [
+        "69",
+        "88"
+      ],
+      "afterUndo": [
+        "55",
+        "88"
+      ],
+      "externalRequests": [],
+      "errors": []
+    }
+  ],
+  "chromium": "156.0.8078.79"
+}
