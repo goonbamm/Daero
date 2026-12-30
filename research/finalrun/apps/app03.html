@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daero</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#192f2a; --muted:#586b65; --green:#10634d; --line:#dce5df;
+  --soft:#edf7f1; --red:#ac3431;
+  font: 16px/1.65 Pretendard, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+  color:var(--ink); background:#f5f7f3; accent-color:var(--green);
+}
+*,*::before,*::after { box-sizing:border-box }
+body { margin:0; word-break:keep-all; overflow-wrap:anywhere; letter-spacing:-.018em }
+.daero-shell { width:min(920px,92%); margin:auto; padding:clamp(20px,4vw,48px) 0 10vh }
+.daero-bar,.daero-brand,.daero-status { display:flex; align-items:center; gap:.55rem }
+.daero-bar { justify-content:space-between; padding-bottom:1.25rem; border-bottom:1px solid #cddad2 }
+.daero-brand { font:750 23px/1 system-ui,sans-serif; letter-spacing:-.055em; color:#103f32 }
+.daero-status { font-size:.8125rem; color:var(--muted); font-weight:600 }
+.daero-status::before { content:""; width:7px; height:7px; border-radius:50%; background:#378566; box-shadow:0 0 0 4px #e0ede4 }
+h1,h2,h3,h4 { line-height:1.35; letter-spacing:-.04em; text-wrap:balance }
+.daero-title { font-size:clamp(1.75rem,4vw,2.5rem); margin:clamp(1.6rem,4vw,2.6rem) 0 1.35rem }
+h2 { font-size:1.3rem }
+h3 { font-size:1.1rem }
+h2,h3,h4,p,ul,ol,dl { margin:0 0 1rem }
+.daero-app,.card { min-width:0; padding:clamp(18px,4vw,36px); border:1px solid var(--line); border-radius:20px; background:white; box-shadow:0 5px 20px #143c2d06 }
+.card,fieldset,.result { padding:clamp(14px,2.5vw,22px); border-radius:14px; margin:1rem 0 }
+fieldset { border:1px solid var(--line); min-width:0 }
+legend { font-weight:700; padding-inline:.4rem }
+.result,output { background:var(--soft); color:#144f3f; font-weight:600; font-variant-numeric:tabular-nums }
+output { display:block; padding:.8rem 1rem; border-radius:12px; margin-top:1rem }
+.result:empty,output:empty,[hidden] { display:none!important }
+form { margin:0 0 1.35rem }
+.row { display:flex; gap:.75rem; align-items:end; flex-wrap:wrap; margin-bottom:.9rem }
+.row > :where(div,label,input,select,textarea) { flex:1 1 12rem; min-width:0; margin-bottom:0 }
+label { display:block; font-weight:600; font-size:.93rem; margin-bottom:.42rem }
+input,textarea,button,select { font:inherit; letter-spacing:inherit; max-width:100%; color:inherit }
+input:not([type=checkbox],[type=radio],[type=submit],[type=button],[type=reset],[type=hidden],[type=range]),textarea,select {
+  display:block; width:100%; min-height:46px; padding:.62rem .85rem; margin-bottom:1rem;
+  background:#fcfdfc; border:1px solid #c3d1c9; border-radius:10px; font-size:1rem; font-weight:400;
+}
+label :is(input,select,textarea) { margin-top:.4rem }
+.row > :is(input,select,textarea),.row > label > :is(input,select,textarea) { margin-bottom:0!important }
+textarea { min-height:7rem; resize:vertical }
+input:is([type=checkbox],[type=radio]) { width:1.1rem; height:1.1rem; margin:0 .35rem 0 0; vertical-align:middle }
+input[type=range] { width:100% }
+::placeholder { color:#728179; opacity:1 }
+button,input:is([type=button],[type=submit],[type=reset]) {
+  cursor:pointer; background:var(--green); color:white; border:1px solid transparent;
+  font-weight:650; border-radius:10px; padding:.58rem 1.2rem; min-height:46px;
+  transition:filter .15s, transform .15s;
+}
+.secondary,input[type=reset] { color:#264b40; background:#edf2ef; border-color:var(--line) }
+.danger { color:var(--red); background:#fff1ef; border-color:#f5d7d4 }
+:where(button,input[type=button],input[type=submit],input[type=reset]):enabled:hover { filter:brightness(.94) }
+button:enabled:active { transform:translateY(1px) }
+:disabled { cursor:default; opacity:.55 }
+:focus-visible { outline:3px solid #69bc9d; outline-offset:2px }
+small,time { color:var(--muted) }
+a { color:var(--green); text-underline-offset:3px }
+hr { border:0; border-top:1px solid var(--line); margin:1.5rem 0 }
+table { display:block; width:100%; overflow-x:auto; border-collapse:collapse; font-size:.93rem; font-variant-numeric:tabular-nums; margin:1rem 0 }
+tbody,thead,tfoot { width:100% }
+td,th { padding:.75rem .9rem; border-bottom:1px solid var(--line); text-align:start; min-width:5rem; overflow-wrap:normal }
+th { background:#f0f5f1; color:#35564b; white-space:nowrap }
+td:last-child,th:last-child { width:100% }
+:is(li,td) button { min-height:36px; font-size:.875rem; padding:.3rem .8rem; white-space:nowrap }
+ul,ol { padding-left:1.35rem }
+li { padding:.45rem 0 }
+li::marker { color:var(--green); font-weight:600 }
+li+li { border-top:1px solid var(--line) }
+pre { overflow:auto }
+img,video,canvas,svg { max-width:100% }
+:where(.daero-app,.card,.result,form) > :first-child { margin-top:0 }
+:where(.daero-app,.card,.result,form) > :last-child { margin-bottom:0 }
+@media(max-width:540px) {
+  .daero-app { border-radius:16px }
+  .row > button { flex-grow:1 }
+  td,th { padding:.65rem }
+}
+</style>
+</head>
+<body>
+<div class="daero-shell">
+  <div class="daero-bar">
+    <div class="daero-brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#10634d"/>
+        <path d="M8 7h8a9 9 0 1 1 0 18H8v-5h8a4 4 0 1 0 0-8H8Z" fill="#fff"/>
+        <circle cx="10.5" cy="16" r="2.5" fill="#c8ed86"/>
+      </svg>
+      Daero
+    </div>
+    <span class="daero-status">오프라인</span>
+  </div>
+  <h1 class="daero-title">반려견 산책 기록 관리</h1>
+  <main class="daero-app">
+
+
+<div class="row">
+  <div class="card">
+    <label>날짜 (YYYY-MM-DD):</label>
+    <input type="date" id="dateInput" />
+  </div>
+  <div class="card">
+    <label>강아지 이름:</label>
+    <input type="text" id="dogNameInput" placeholder="예: 뽀로로" />
+  </div>
+  <div class="card">
+    <label>산책 횟수:</label>
+    <input type="number" id="walkCountInput" min="1" value="1" />
+  </div>
+  <button type="button" id="addWalkBtn">기록 추가</button>
+  <button type="button" id="calculateBtn">목표 달성 여부 계산</button>
+  <button type="button" id="clearBtn">초기화</button>
+</div>
+
+<div class="row">
+  <div class="card">
+    <h3>기록 목록</h3>
+    <table id="recordTable">
+      <thead>
+        <tr>
+          <th>날짜</th>
+          <th>강아지 이름</th>
+          <th>산책 횟수</th>
+          <th>목표 달성 여부</th>
+        </tr>
+      </thead>
+      <tbody id="recordBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card">
+    <h3>연속 달성 일수</h3>
+    <p id="consecutiveResult">선택한 날짜까지 연속 달성 일수: 0일</p>
+  </div>
+</div>
+
+<script>
+  const records = [];
+  const recordBody = document.getElementById("recordBody");
+  const dateInput = document.getElementById("dateInput");
+  const dogNameInput = document.getElementById("dogNameInput");
+  const walkCountInput = document.getElementById("walkCountInput");
+  const addWalkBtn = document.getElementById("addWalkBtn");
+  const calculateBtn = document.getElementById("calculateBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const consecutiveResult = document.getElementById("consecutiveResult");
+
+  // 기록 추가
+  addWalkBtn.addEventListener("click", () => {
+    const date = dateInput.value;
+    const name = dogNameInput.value.trim();
+    const count = Number(walkCountInput.value);
+
+    if (!date || !name || isNaN(count) || count <= 0) {
+      alert("날짜, 강아지 이름, 산책 횟수를 올바르게 입력하세요.");
+      return;
+    }
+
+    const existing = records.find(r => r.date === date && r.dogName === name);
+    if (existing) {
+      existing.count += count;
+    } else {
+      records.push({ date, dogName: name, count });
+    }
+
+    renderRecords();
+  });
+
+  // 목표 달성 여부 계산 (목표는 3회)
+  calculateBtn.addEventListener("click", () => {
+    const selectedDate = dateInput.value;
+    if (!selectedDate) {
+      alert("날짜를 선택하세요.");
+      return;
+    }
+
+    const dogName = dogNameInput.value.trim();
+    if (!dogName) {
+      alert("강아지 이름을 입력하세요.");
+      return;
+    }
+
+    const target = 3;
+    const dogRecords = records.filter(r => r.dogName === dogName && r.date <= selectedDate);
+    const completed = dogRecords.filter(r => r.count >= target);
+    const success = completed.length > 0;
+
+    const consecutive = calculateConsecutiveDays(dogName, selectedDate);
+    consecutiveResult.textContent = `선택한 날짜까지 연속 달성 일수: ${consecutive}일`;
+
+    // 목표 달성 여부 표시
+    const tbody = document.getElementById("recordBody");
+    tbody.innerHTML = "";
+    dogRecords.forEach(r => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${r.date}</td>
+        <td>${r.dogName}</td>
+        <td>${r.count}</td>
+        <td style="color: ${r.count >= target ? 'green' : 'red'};">
+          ${r.count >= target ? '달성' : '미달성'}
+        </td>
+      `;
+      tbody.appendChild(row);
+    });
+  });
+
+  // 연속 달성 일수 계산
+  function calculateConsecutiveDays(dogName, endDate) {
+    const recordsByDate = records
+      .filter(r => r.dogName === dogName && r.date <= endDate)
+      .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+    if (recordsByDate.length === 0) return 0;
+
+    let consecutive = 0;
+    let current = 0;
+
+    for (let i = 0; i < recordsByDate.length; i++) {
+      const record = recordsByDate[i];
+      if (record.count >= 3) {
+        current++;
+        consecutive = Math.max(consecutive, current);
+      } else {
+        current = 0;
+      }
+    }
+
+    return consecutive;
+  }
+
+  // 기록 목록 렌더링
+  function renderRecords() {
+    recordBody.innerHTML = "";
+    records.forEach(r => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${r.date}</td>
+        <td>${r.dogName}</td>
+        <td>${r.count}</td>
+        <td style="color: ${r.count >= 3 ? 'green' : 'red'};">
+          ${r.count >= 3 ? '달성' : '미달성'}
+        </td>
+      `;
+      recordBody.appendChild(row);
+    });
+  }
+
+  // 초기화
+  clearBtn.addEventListener("click", () => {
+    records.length = 0;
+    renderRecords();
+    consecutiveResult.textContent = "선택한 날짜까지 연속 달성 일수: 0일";
+    dateInput.value = "";
+    dogNameInput.value = "";
+    walkCountInput.value = "1";
+  });
+
+  // 초기 렌더링
+  renderRecords();
+</script>
+  </main>
+</div>
+</body>
+</html>

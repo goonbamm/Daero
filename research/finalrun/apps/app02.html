@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daero</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#192f2a; --muted:#586b65; --green:#10634d; --line:#dce5df;
+  --soft:#edf7f1; --red:#ac3431;
+  font: 16px/1.65 Pretendard, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+  color:var(--ink); background:#f5f7f3; accent-color:var(--green);
+}
+*,*::before,*::after { box-sizing:border-box }
+body { margin:0; word-break:keep-all; overflow-wrap:anywhere; letter-spacing:-.018em }
+.daero-shell { width:min(920px,92%); margin:auto; padding:clamp(20px,4vw,48px) 0 10vh }
+.daero-bar,.daero-brand,.daero-status { display:flex; align-items:center; gap:.55rem }
+.daero-bar { justify-content:space-between; padding-bottom:1.25rem; border-bottom:1px solid #cddad2 }
+.daero-brand { font:750 23px/1 system-ui,sans-serif; letter-spacing:-.055em; color:#103f32 }
+.daero-status { font-size:.8125rem; color:var(--muted); font-weight:600 }
+.daero-status::before { content:""; width:7px; height:7px; border-radius:50%; background:#378566; box-shadow:0 0 0 4px #e0ede4 }
+h1,h2,h3,h4 { line-height:1.35; letter-spacing:-.04em; text-wrap:balance }
+.daero-title { font-size:clamp(1.75rem,4vw,2.5rem); margin:clamp(1.6rem,4vw,2.6rem) 0 1.35rem }
+h2 { font-size:1.3rem }
+h3 { font-size:1.1rem }
+h2,h3,h4,p,ul,ol,dl { margin:0 0 1rem }
+.daero-app,.card { min-width:0; padding:clamp(18px,4vw,36px); border:1px solid var(--line); border-radius:20px; background:white; box-shadow:0 5px 20px #143c2d06 }
+.card,fieldset,.result { padding:clamp(14px,2.5vw,22px); border-radius:14px; margin:1rem 0 }
+fieldset { border:1px solid var(--line); min-width:0 }
+legend { font-weight:700; padding-inline:.4rem }
+.result,output { background:var(--soft); color:#144f3f; font-weight:600; font-variant-numeric:tabular-nums }
+output { display:block; padding:.8rem 1rem; border-radius:12px; margin-top:1rem }
+.result:empty,output:empty,[hidden] { display:none!important }
+form { margin:0 0 1.35rem }
+.row { display:flex; gap:.75rem; align-items:end; flex-wrap:wrap; margin-bottom:.9rem }
+.row > :where(div,label,input,select,textarea) { flex:1 1 12rem; min-width:0; margin-bottom:0 }
+label { display:block; font-weight:600; font-size:.93rem; margin-bottom:.42rem }
+input,textarea,button,select { font:inherit; letter-spacing:inherit; max-width:100%; color:inherit }
+input:not([type=checkbox],[type=radio],[type=submit],[type=button],[type=reset],[type=hidden],[type=range]),textarea,select {
+  display:block; width:100%; min-height:46px; padding:.62rem .85rem; margin-bottom:1rem;
+  background:#fcfdfc; border:1px solid #c3d1c9; border-radius:10px; font-size:1rem; font-weight:400;
+}
+label :is(input,select,textarea) { margin-top:.4rem }
+.row > :is(input,select,textarea),.row > label > :is(input,select,textarea) { margin-bottom:0!important }
+textarea { min-height:7rem; resize:vertical }
+input:is([type=checkbox],[type=radio]) { width:1.1rem; height:1.1rem; margin:0 .35rem 0 0; vertical-align:middle }
+input[type=range] { width:100% }
+::placeholder { color:#728179; opacity:1 }
+button,input:is([type=button],[type=submit],[type=reset]) {
+  cursor:pointer; background:var(--green); color:white; border:1px solid transparent;
+  font-weight:650; border-radius:10px; padding:.58rem 1.2rem; min-height:46px;
+  transition:filter .15s, transform .15s;
+}
+.secondary,input[type=reset] { color:#264b40; background:#edf2ef; border-color:var(--line) }
+.danger { color:var(--red); background:#fff1ef; border-color:#f5d7d4 }
+:where(button,input[type=button],input[type=submit],input[type=reset]):enabled:hover { filter:brightness(.94) }
+button:enabled:active { transform:translateY(1px) }
+:disabled { cursor:default; opacity:.55 }
+:focus-visible { outline:3px solid #69bc9d; outline-offset:2px }
+small,time { color:var(--muted) }
+a { color:var(--green); text-underline-offset:3px }
+hr { border:0; border-top:1px solid var(--line); margin:1.5rem 0 }
+table { display:block; width:100%; overflow-x:auto; border-collapse:collapse; font-size:.93rem; font-variant-numeric:tabular-nums; margin:1rem 0 }
+tbody,thead,tfoot { width:100% }
+td,th { padding:.75rem .9rem; border-bottom:1px solid var(--line); text-align:start; min-width:5rem; overflow-wrap:normal }
+th { background:#f0f5f1; color:#35564b; white-space:nowrap }
+td:last-child,th:last-child { width:100% }
+:is(li,td) button { min-height:36px; font-size:.875rem; padding:.3rem .8rem; white-space:nowrap }
+ul,ol { padding-left:1.35rem }
+li { padding:.45rem 0 }
+li::marker { color:var(--green); font-weight:600 }
+li+li { border-top:1px solid var(--line) }
+pre { overflow:auto }
+img,video,canvas,svg { max-width:100% }
+:where(.daero-app,.card,.result,form) > :first-child { margin-top:0 }
+:where(.daero-app,.card,.result,form) > :last-child { margin-bottom:0 }
+@media(max-width:540px) {
+  .daero-app { border-radius:16px }
+  .row > button { flex-grow:1 }
+  td,th { padding:.65rem }
+}
+</style>
+</head>
+<body>
+<div class="daero-shell">
+  <div class="daero-bar">
+    <div class="daero-brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#10634d"/>
+        <path d="M8 7h8a9 9 0 1 1 0 18H8v-5h8a4 4 0 1 0 0-8H8Z" fill="#fff"/>
+        <circle cx="10.5" cy="16" r="2.5" fill="#c8ed86"/>
+      </svg>
+      Daero
+    </div>
+    <span class="daero-status">오프라인</span>
+  </div>
+  <h1 class="daero-title">카페 원두 섞기 계산기</h1>
+  <main class="daero-app">
+
+
+<div class="row">
+  <label>목표 중량 (g):</label>
+  <input type="number" id="targetWeight" min="1" value="100" />
+</div>
+
+<div class="row">
+  <label>첫 원두 비율 (%):</label>
+  <input type="number" id="ratio1" min="0" max="100" value="50" />
+</div>
+
+<div class="row">
+  <label>두 원두 비율 (%):</label>
+  <input type="number" id="ratio2" min="0" max="100" value="50" />
+</div>
+
+<div class="row">
+  <label>첫 원두 가격 (kg당 원):</label>
+  <input type="number" id="price1" min="0" step="0.01" value="10000" />
+</div>
+
+<div class="row">
+  <label>두 원두 가격 (kg당 원):</label>
+  <input type="number" id="price2" min="0" step="0.01" value="15000" />
+</div>
+
+<div class="row">
+  <label>첫 원두 보유량 (kg):</label>
+  <input type="number" id="stock1" min="0" step="0.01" value="2" />
+</div>
+
+<div class="row">
+  <label>두 원두 보유량 (kg):</label>
+  <input type="number" id="stock2" min="0" step="0.01" value="3" />
+</div>
+
+<div class="row">
+  <button type="button" id="calculate">계산</button>
+  <button type="button" id="confirm">확정 배합</button>
+  <button type="button" id="cancel">취소</button>
+</div>
+
+<div class="result" id="result"></div>
+
+<div class="result" id="stockStatus"></div>
+
+<script>
+let records = [];
+let currentMix = null;
+
+document.getElementById("calculate").addEventListener("click", function () {
+  const target = Number(document.getElementById("targetWeight").value);
+  const ratio1 = Number(document.getElementById("ratio1").value) / 100;
+  const ratio2 = Number(document.getElementById("ratio2").value) / 100;
+  const price1 = Number(document.getElementById("price1").value);
+  const price2 = Number(document.getElementById("price2").value);
+  const stock1 = Number(document.getElementById("stock1").value);
+  const stock2 = Number(document.getElementById("stock2").value);
+
+  if (target <= 0 || isNaN(target)) {
+    document.getElementById("result").textContent = "목표 중량을 올바르게 입력하세요.";
+    return;
+  }
+
+  if (ratio1 < 0 || ratio1 > 1 || ratio2 < 0 || ratio2 > 1 || ratio1 + ratio2 !== 1) {
+    document.getElementById("result").textContent = "비율이 올바르지 않습니다. 합이 1이어야 합니다.";
+    return;
+  }
+
+  if (price1 < 0 || price2 < 0 || stock1 < 0 || stock2 < 0) {
+    document.getElementById("result").textContent = "가격 또는 보유량이 부정적입니다.";
+    return;
+  }
+
+  const weight1 = target * ratio1;
+  const weight2 = target * ratio2;
+
+  const kg1 = weight1 / 1000;
+  const kg2 = weight2 / 1000;
+
+  const cost1 = kg1 * price1;
+  const cost2 = kg2 * price2;
+  const totalCost = cost1 + cost2;
+
+  const stock1Available = stock1 >= kg1;
+  const stock2Available = stock2 >= kg2;
+
+  let message = `필요한 중량: ${weight1.toFixed(2)}g (첫 원두), ${weight2.toFixed(2)}g (두 원두)\n`;
+  message += `재료비: ${totalCost.toFixed(0)}원`;
+
+  if (stock1Available && stock2Available) {
+    message += "\n✅ 재고 충분. 배합 가능.";
+    currentMix = { target, ratio1, ratio2, price1, price2, stock1, stock2, kg1, kg2, cost1, cost2, totalCost };
+    document.getElementById("result").textContent = message;
+    document.getElementById("stockStatus").textContent = "";
+  } else {
+    message += "\n❌ 재고 부족. 배합 불가.";
+    document.getElementById("result").textContent = message;
+    document.getElementById("stockStatus").textContent = "재고 부족: 첫 원두는 " + (stock1 < kg1 ? `(${kg1.toFixed(2)}kg 필요)` : "") + ", 두 원두는 " + (stock2 < kg2 ? `(${kg2.toFixed(2)}kg 필요)` : "") + "입니다.";
+  }
+});
+
+document.getElementById("confirm").addEventListener("click", function () {
+  if (!currentMix) {
+    document.getElementById("result").textContent = "먼저 계산을 해주세요.";
+    return;
+  }
+
+  const mix = currentMix;
+  const kg1 = mix.kg1;
+  const kg2 = mix.kg2;
+
+  // 재고 차감
+  const newStock1 = mix.stock1 - kg1;
+  const newStock2 = mix.stock2 - kg2;
+
+  // 기록 저장
+  records.push({
+    date: new Date().toISOString(),
+    target: mix.target,
+    ratio1: mix.ratio1,
+    ratio2: mix.ratio2,
+    price1: mix.price1,
+    price2: mix.price2,
+    kg1: kg1,
+    kg2: kg2,
+    cost: mix.totalCost,
+    stock1: newStock1,
+    stock2: newStock2
+  });
+
+  // UI 업데이트
+  document.getElementById("result").textContent = `배합 완료! ${mix.target}g, 첫 원두 ${kg1.toFixed(2)}kg, 두 원두 ${kg2.toFixed(2)}kg`;
+  document.getElementById("stockStatus").textContent = `재고 업데이트: 첫 원두 ${newStock1.toFixed(2)}kg, 두 원두 ${newStock2.toFixed(2)}kg`;
+
+  // 현재 배합 초기화
+  currentMix = null;
+});
+
+document.getElementById("cancel").addEventListener("click", function () {
+  currentMix = null;
+  document.getElementById("result").textContent = "확정 취소됨.";
+  document.getElementById("stockStatus").textContent = "";
+});
+</script>
+  </main>
+</div>
+</body>
+</html>
