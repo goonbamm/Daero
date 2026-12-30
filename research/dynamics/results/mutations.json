@@ -1,0 +1,83 @@
+{
+  "topology": "one bounded inventory, two actions, one numeric input",
+  "configurations": 2500,
+  "mutationTemplates": 8,
+  "cases": 20000,
+  "smokeDetected": 10000,
+  "detected": 20000,
+  "missed": 0,
+  "detectionRate": 1,
+  "controlFalsePositiveRate": 0,
+  "rows": {
+    "control": {
+      "n": 2500,
+      "smokeRejected": 0,
+      "rejected": 0,
+      "firstMismatch": {}
+    },
+    "dropUpper": {
+      "n": 2500,
+      "smokeRejected": 0,
+      "rejected": 2500,
+      "firstMismatch": {
+        "overCap": 2500
+      }
+    },
+    "dropLower": {
+      "n": 2500,
+      "smokeRejected": 0,
+      "rejected": 2500,
+      "firstMismatch": {
+        "belowZero": 2500
+      }
+    },
+    "wrongIncrementSource": {
+      "n": 2500,
+      "smokeRejected": 2500,
+      "rejected": 2500,
+      "firstMismatch": {
+        "increment": 2500
+      }
+    },
+    "wrongDecrementSource": {
+      "n": 2500,
+      "smokeRejected": 2500,
+      "rejected": 2500,
+      "firstMismatch": {
+        "decrement": 2500
+      }
+    },
+    "capTooSmall": {
+      "n": 2500,
+      "smokeRejected": 0,
+      "rejected": 2500,
+      "firstMismatch": {
+        "atCap": 2500
+      }
+    },
+    "capTooLarge": {
+      "n": 2500,
+      "smokeRejected": 0,
+      "rejected": 2500,
+      "firstMismatch": {
+        "overCap": 2500
+      }
+    },
+    "wrongStart": {
+      "n": 2500,
+      "smokeRejected": 2500,
+      "rejected": 2500,
+      "firstMismatch": {
+        "start": 2500
+      }
+    },
+    "omittedStart": {
+      "n": 2500,
+      "smokeRejected": 2500,
+      "rejected": 2500,
+      "firstMismatch": {
+        "start": 2500
+      }
+    }
+  }
+}

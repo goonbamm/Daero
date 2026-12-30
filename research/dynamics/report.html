@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daero Dynamics · CPU 실험 노트</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.7 system-ui,sans-serif;letter-spacing:-.025em;color:#162331;background:#f6f7f9;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1000px;margin:auto;padding:28px 24px 64px}
+nav,header,.split,.filters,.stat{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{border-bottom:1px solid #cfd7df;padding-bottom:16px;font-size:14px}nav strong{font-size:20px;letter-spacing:-1px}
+small,footer,nav span,.note{color:#536679;font-size:14px}header{padding:36px 0 28px}header div{max-width:650px}header svg{width:230px;flex-shrink:0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.1vw,45px);line-height:1.24;letter-spacing:-.055em;margin:8px 0 16px}
+h2{font-size:23px;letter-spacing:-.04em;margin:34px 0 14px}h3{font-size:17px}b,small,code{font-variant-numeric:tabular-nums}
+.split{align-items:stretch}.split>*{flex:1;min-width:0}
+article,section{padding:23px;background:white;border:1px solid #dee4e9;border-radius:16px}
+.stat{font-size:14px;gap:10px;margin:14px 0}.stat span{width:76px}.stat b{text-align:right;width:55px}
+.bar{background:#eef1f5;border-radius:5px;flex:1;height:11px;overflow:hidden}
+.bar i{display:block;background:#91a3b7;height:100%}.dynamics,.yes{color:#006c5a}.dynamics i{background:#008975}
+.no{color:#b2442c}.filters{justify-content:flex-start;flex-wrap:wrap;margin-bottom:12px;gap:8px}
+button,select{font:inherit;font-size:14px;color:inherit;min-height:40px;border:1px solid #cfdae2;border-radius:10px;padding:6px 13px;background:white;cursor:pointer}
+button[aria-pressed=true]{background:#152e3b;color:white;border-color:#152e3b}
+#question{width:100%;text-align:left;font-size:16px;padding:10px;margin:6px 0 10px}
+#text{font-size:20px;font-weight:650;line-height:1.5;margin:8px 0}
+.case{padding:16px;border-radius:12px;background:#f6f8fa;margin:12px 0}
+summary{cursor:pointer;font-size:14px;font-weight:650;color:#245794;padding:6px 0}
+pre{font:13px/1.6 ui-monospace,monospace;background:#edf2f5;color:#23384e;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;padding:13px;border-radius:10px}
+footer{margin-top:26px}footer p+p{margin-top:8px}.case p{margin-top:8px;font-size:15px}
+@media(max-width:680px){main{padding:16px}.split{display:block}.split article+article{margin-top:12px}section,article{padding:16px}header{padding:22px 0}header svg{display:none}#text{font-size:17px}.stat{gap:6px}nav span{font-size:12px}}
+</style>
+<main>
+<nav><strong>Daero <span>/ Dynamics</span></strong><span>CPU 연구 노트 · Nodes × Dynamics</span></nav>
+<header><div><small>복합 요청을 받은 첫 번째 앱</small>
+<h1>어떤 조건에서<br>상태가 바뀌어야 할까?</h1>
+<p>입고할 때 재고가 늘고, 재고보다 많은 수량은 출고할 수 없습니다. 이런 조건을 포함한 앱을 처음부터 정확하게 만드는지 비교했습니다.</p></div>
+<svg viewBox="0 0 230 170" aria-label="출고 수량과 재고를 비교해 출고 여부 결정" role="img">
+<path d="M42 40V85H190V40M114 85V136H42M114 136H190" stroke="#7895a5" fill="none" stroke-width="2"/>
+<g fill="#deede9"><rect x="7" y="12" width="70" height="37" rx="12"/><rect x="155" y="12" width="70" height="37" rx="12"/></g>
+<g fill="#007d6e"><rect x="63" y="65" width="102" height="39" rx="12"/><rect x="1" y="118" width="90" height="38" rx="12"/><rect x="139" y="118" width="90" height="38" rx="12" fill="#536679"/></g>
+<g text-anchor="middle" font-size="15"><text x="42" y="36">수량</text><text x="190" y="36">재고</text><g fill="white"><text x="114" y="90">수량 ≤ 재고</text><text x="46" y="142">참 · 출고</text><text x="184" y="142">거짓 · 차단</text></g></g></svg></header>
+<div id="metrics" class="split"></div>
+<h2>문항별로 비교하기</h2>
+<section>
+<div class="filters"><button id="free">자유 요청</button><button id="state">상태 조작</button>
+<select id="filter" aria-label="결과 필터"><option value="all">모든 결과</option><option value="yes">Dynamics만 성공</option><option value="no">Dynamics 실패</option></select></div>
+<select id="question" aria-label="문항"></select>
+<div aria-live="polite"><p id="text"></p><p id="criterion" class="note"></p>
+<div id="panels" class="split"></div>
+<details id="plan"><summary>생성한 그래프</summary><pre></pre></details>
+</div></section>
+<h2>평가 조건</h2><section>
+<p>별도 에이전트가 요청과 최소 성공 기준을 만들었습니다. 구현을 동결한 뒤 첫 제안을 비교했습니다. 조건을 일부만 충족하거나 앱을 제안하지 못하면 실패입니다.</p><br>
+<p>상태 조작 평가는 특정 동작을 집중적으로 확인하므로 자유 요청과 합산하지 않습니다. 두 방식 모두 한 번 예열한 후 <span id="trials"></span>회씩 교대로 측정했습니다. 빈 세션부터 첫 앱 확정까지의 시간이며 모델 로딩과 음성 인식, 화면 그리기는 제외합니다. p95는 측정값의 95%가 이 시간 이내였다는 뜻입니다.</p></section>
+<footer id="env"></footer>
+</main>
+<script>
+const data=/*DATA*/
+const el=id=>document.getElementById(id)
+let mode='free'
+const names={nodes:'Nodes',dynamics:'Dynamics'}
+const reasons={'no offer':'앱을 제안하지 않음','input count':'입력 개수가 다름','input or output shape':'입력 또는 결과 형식이 다름','all prefixes, undo and replay':'모든 입력과 취소 및 재입력 통과'}
+el('trials').textContent=data.summary.free.trials
+el('env').textContent=data.summary.free.cpu+' · Node.js '+data.summary.free.node
+for(const id of ['free','state']){
+ const {methods,n}=data.summary[id]
+ el(id).textContent+=' '+n
+ const article=document.createElement('article')
+ article.innerHTML='<h3></h3>'
+ article.querySelector('h3').textContent=id==='free'?'복합 자유 요청':'조건부 상태 조작'
+ for(const [key,label] of Object.entries(names)){
+  const x=methods[key]
+  const item=document.createElement('div')
+  item.innerHTML='<div class="stat"><span></span><div class="bar"><i></i></div><b></b></div><p class="note"></p>'
+  item.firstChild.classList.add(key)
+  item.querySelector('span').textContent=label
+  item.querySelector('i').style.width=(x.hit/n*100)+'%'
+  item.querySelector('b').textContent=x.hit+' / '+n
+  item.querySelector('p').textContent='앱 제안 '+x.offered+'건 · 중앙값 '+x.ms.p50.toFixed(2)+' ms · p95 '+x.ms.p95.toFixed(2)+' ms'
+  article.append(item)
+ }
+ const direct=data[id].filter(r=>r.log?.path==='dynamics')
+ const sub=document.createElement('p')
+ sub.className='note'
+ sub.style.marginTop='16px'
+ sub.textContent='Dynamics 직접 처리 '+direct.length+'건 중 '+direct.filter(r=>r.dynamics.hit).length+'건 성공 · 기존 방식 위임 '+(n-direct.length)+'건'
+ article.append(sub)
+ el('metrics').append(article)
+}
+function show(){
+const r=data[mode].find(x=>x.id===el('question').value)
+el('plan').hidden=true
+el('panels').replaceChildren()
+el('criterion').textContent=''
+el('text').textContent=r?.text??'이 조건에 맞는 문항이 없습니다.'
+if(!r)return
+el('criterion').textContent=r.gold.success||'저장한 모든 시점과 실행 취소 및 재입력에서 동시에 일치해야 합니다.'
+el('panels').replaceChildren()
+for(const key of ['nodes','dynamics']){
+const card=document.createElement('div');card.className='case'
+card.innerHTML='<h3></h3><small></small><p></p><details><summary>첫 제안 보기</summary><pre></pre></details>'
+const x=r[key],h=card.querySelector('h3')
+h.textContent=names[key]+' · '+(x.hit?'성공':x.offered?'실패':'미제안')
+h.className=x.hit?'yes':'no'
+card.querySelector('small').textContent=(key==='dynamics'?(r.log?.path==='dynamics'?'그래프 생성':'기존 방식 위임'):'기준')+' · 중앙값 '+x.ms.p50.toFixed(2)+' ms'
+card.querySelector('p').textContent=reasons[x.reason]||x.reason.replace(/output mismatch at prefix (\d+)/,'$1번째 입력에서 결과 불일치')
+card.querySelector('pre').textContent=r.apps[key].map(x=>x.source||JSON.stringify(x,null,2)).join('\n')||'제안 없음'
+el('panels').append(card)}
+el('plan').hidden=!r.log?.graph
+el('plan').querySelector('pre').textContent=JSON.stringify(r.log?.graph,null,2)||''
+
+}
+function list(){
+for(const id of ['free','state'])el(id).setAttribute('aria-pressed',String(id===mode))
+const f=el('filter').value
+el('question').replaceChildren(...data[mode].filter(x=>f==='all'||(f==='yes'?x.dynamics.hit&&!x.nodes.hit:!x.dynamics.hit)).map(x=>new Option(x.id+'  ·  '+x.text.slice(0,32)+'…',x.id)))
+show()}
+for(const id of ['free','state'])el(id).onclick=()=>{mode=id;list()}
+el('filter').onchange=list
+el('question').onchange=show
+list()
+</script>
+</html>
