@@ -1,0 +1,690 @@
+{
+  "tokenizer": "Qwen3-0.6B-Q8_0.gguf",
+  "vocabulary": 151936,
+  "actionSpace": 60580,
+  "trainUnique": 442,
+  "phrases": 8186,
+  "dictionaryBytes": 107959,
+  "dictionaryZlib": 27549,
+  "bookSHA256": "055cbec261aee1876a5035fd010e277a3d761f997ddf77034d1ce490163c464b",
+  "train": {
+    "chars": {
+      "total": 164502,
+      "mean": 246.26,
+      "median": 192.0,
+      "p95": 663,
+      "max": 1156
+    },
+    "raw": {
+      "total": 207850,
+      "mean": 311.15,
+      "median": 249.0,
+      "p95": 770,
+      "max": 1220
+    },
+    "zlib": {
+      "total": 144918,
+      "mean": 216.94,
+      "median": 186.0,
+      "p95": 461,
+      "max": 657
+    },
+    "tokens": {
+      "total": 97342,
+      "mean": 145.72,
+      "median": 119.0,
+      "p95": 357,
+      "max": 697
+    },
+    "fixed": {
+      "total": 36584,
+      "mean": 54.77,
+      "median": 27.0,
+      "p95": 203,
+      "max": 388
+    },
+    "actions": {
+      "total": 31665,
+      "mean": 47.4,
+      "median": 25.0,
+      "p95": 171,
+      "max": 300
+    },
+    "packed": {
+      "total": 63330,
+      "mean": 94.81,
+      "median": 50.0,
+      "p95": 342,
+      "max": 600
+    },
+    "copiedPrompt": {
+      "total": 1541,
+      "mean": 2.31,
+      "median": 2.0,
+      "p95": 9,
+      "max": 20
+    },
+    "copiedHistory": {
+      "total": 3011,
+      "mean": 4.51,
+      "median": 1.0,
+      "p95": 25,
+      "max": 69
+    },
+    "encodeUs": {
+      "total": 5392465,
+      "mean": 8072.55,
+      "median": 4712.5,
+      "p95": 26666,
+      "max": 226532
+    },
+    "decodeUs": {
+      "total": 170226,
+      "mean": 254.83,
+      "median": 31.0,
+      "p95": 902,
+      "max": 23245
+    },
+    "n": 668,
+    "unique": 442,
+    "le100": 558,
+    "le40": 520,
+    "actionSavingsPct": 67.47,
+    "byteSavingsPct": 69.53
+  },
+  "dev": {
+    "chars": {
+      "total": 35471,
+      "mean": 233.36,
+      "median": 114.0,
+      "p95": 638,
+      "max": 958
+    },
+    "raw": {
+      "total": 45617,
+      "mean": 300.11,
+      "median": 174.0,
+      "p95": 778,
+      "max": 1056
+    },
+    "zlib": {
+      "total": 32154,
+      "mean": 211.54,
+      "median": 150.0,
+      "p95": 413,
+      "max": 570
+    },
+    "tokens": {
+      "total": 21314,
+      "mean": 140.22,
+      "median": 75.0,
+      "p95": 454,
+      "max": 603
+    },
+    "fixed": {
+      "total": 11130,
+      "mean": 73.22,
+      "median": 35.0,
+      "p95": 248,
+      "max": 333
+    },
+    "actions": {
+      "total": 8729,
+      "mean": 57.43,
+      "median": 29.0,
+      "p95": 168,
+      "max": 246
+    },
+    "packed": {
+      "total": 17458,
+      "mean": 114.86,
+      "median": 58.0,
+      "p95": 336,
+      "max": 492
+    },
+    "copiedPrompt": {
+      "total": 758,
+      "mean": 4.99,
+      "median": 5.0,
+      "p95": 10,
+      "max": 21
+    },
+    "copiedHistory": {
+      "total": 1008,
+      "mean": 6.63,
+      "median": 3.0,
+      "p95": 34,
+      "max": 53
+    },
+    "encodeUs": {
+      "total": 980788,
+      "mean": 6452.55,
+      "median": 3028.5,
+      "p95": 20363,
+      "max": 91709
+    },
+    "decodeUs": {
+      "total": 26144,
+      "mean": 172.0,
+      "median": 27.5,
+      "p95": 1107,
+      "max": 4909
+    },
+    "n": 152,
+    "unique": 77,
+    "le100": 126,
+    "le40": 90,
+    "actionSavingsPct": 59.05,
+    "byteSavingsPct": 61.73
+  },
+  "test": {
+    "chars": {
+      "total": 45755,
+      "mean": 233.44,
+      "median": 174.0,
+      "p95": 732,
+      "max": 1085
+    },
+    "raw": {
+      "total": 58379,
+      "mean": 297.85,
+      "median": 231.0,
+      "p95": 870,
+      "max": 1262
+    },
+    "zlib": {
+      "total": 41161,
+      "mean": 210.01,
+      "median": 167.0,
+      "p95": 490,
+      "max": 671
+    },
+    "tokens": {
+      "total": 28056,
+      "mean": 143.14,
+      "median": 114.0,
+      "p95": 418,
+      "max": 585
+    },
+    "fixed": {
+      "total": 13877,
+      "mean": 70.8,
+      "median": 47.0,
+      "p95": 224,
+      "max": 346
+    },
+    "actions": {
+      "total": 11152,
+      "mean": 56.9,
+      "median": 37.0,
+      "p95": 175,
+      "max": 273
+    },
+    "packed": {
+      "total": 22304,
+      "mean": 113.8,
+      "median": 74.0,
+      "p95": 350,
+      "max": 546
+    },
+    "copiedPrompt": {
+      "total": 1260,
+      "mean": 6.43,
+      "median": 6.0,
+      "p95": 10,
+      "max": 14
+    },
+    "copiedHistory": {
+      "total": 1057,
+      "mean": 5.39,
+      "median": 2.0,
+      "p95": 31,
+      "max": 61
+    },
+    "encodeUs": {
+      "total": 1144468,
+      "mean": 5839.12,
+      "median": 4473.5,
+      "p95": 15325,
+      "max": 59771
+    },
+    "decodeUs": {
+      "total": 38902,
+      "mean": 198.48,
+      "median": 33.5,
+      "p95": 1377,
+      "max": 4748
+    },
+    "n": 196,
+    "unique": 119,
+    "le100": 170,
+    "le40": 112,
+    "actionSavingsPct": 60.25,
+    "byteSavingsPct": 61.79
+  },
+  "devGPT": {
+    "chars": {
+      "total": 5868,
+      "mean": 293.4,
+      "median": 290.5,
+      "p95": 506,
+      "max": 531
+    },
+    "raw": {
+      "total": 9610,
+      "mean": 480.5,
+      "median": 477.0,
+      "p95": 807,
+      "max": 832
+    },
+    "zlib": {
+      "total": 5728,
+      "mean": 286.4,
+      "median": 286.0,
+      "p95": 412,
+      "max": 477
+    },
+    "tokens": {
+      "total": 4000,
+      "mean": 200.0,
+      "median": 192.0,
+      "p95": 329,
+      "max": 384
+    },
+    "fixed": {
+      "total": 3073,
+      "mean": 153.65,
+      "median": 144.0,
+      "p95": 236,
+      "max": 288
+    },
+    "actions": {
+      "total": 2188,
+      "mean": 109.4,
+      "median": 101.5,
+      "p95": 167,
+      "max": 208
+    },
+    "packed": {
+      "total": 4376,
+      "mean": 218.8,
+      "median": 203.0,
+      "p95": 334,
+      "max": 416
+    },
+    "copiedPrompt": {
+      "total": 127,
+      "mean": 6.35,
+      "median": 6.0,
+      "p95": 10,
+      "max": 15
+    },
+    "copiedHistory": {
+      "total": 511,
+      "mean": 25.55,
+      "median": 23.0,
+      "p95": 48,
+      "max": 57
+    },
+    "encodeUs": {
+      "total": 126591,
+      "mean": 6329.55,
+      "median": 6636.0,
+      "p95": 9729,
+      "max": 15587
+    },
+    "decodeUs": {
+      "total": 3732,
+      "mean": 186.6,
+      "median": 76.0,
+      "p95": 200,
+      "max": 2148
+    },
+    "n": 20,
+    "unique": 20,
+    "le100": 9,
+    "le40": 0,
+    "actionSavingsPct": 45.3,
+    "byteSavingsPct": 54.46
+  },
+  "blindGPT": {
+    "chars": {
+      "total": 7340,
+      "mean": 367.0,
+      "median": 324.5,
+      "p95": 587,
+      "max": 589
+    },
+    "raw": {
+      "total": 13329,
+      "mean": 666.45,
+      "median": 664.5,
+      "p95": 1019,
+      "max": 1059
+    },
+    "zlib": {
+      "total": 7042,
+      "mean": 352.1,
+      "median": 336.0,
+      "p95": 500,
+      "max": 524
+    },
+    "tokens": {
+      "total": 5327,
+      "mean": 266.35,
+      "median": 268.5,
+      "p95": 397,
+      "max": 407
+    },
+    "fixed": {
+      "total": 4276,
+      "mean": 213.8,
+      "median": 211.5,
+      "p95": 283,
+      "max": 319
+    },
+    "actions": {
+      "total": 2704,
+      "mean": 135.2,
+      "median": 127.0,
+      "p95": 196,
+      "max": 213
+    },
+    "packed": {
+      "total": 5408,
+      "mean": 270.4,
+      "median": 254.0,
+      "p95": 392,
+      "max": 426
+    },
+    "copiedPrompt": {
+      "total": 267,
+      "mean": 13.35,
+      "median": 12.0,
+      "p95": 24,
+      "max": 25
+    },
+    "copiedHistory": {
+      "total": 629,
+      "mean": 31.45,
+      "median": 27.0,
+      "p95": 47,
+      "max": 64
+    },
+    "encodeUs": {
+      "total": 153844,
+      "mean": 7692.2,
+      "median": 6455.5,
+      "p95": 15070,
+      "max": 16388
+    },
+    "decodeUs": {
+      "total": 1678,
+      "mean": 83.9,
+      "median": 79.5,
+      "p95": 122,
+      "max": 161
+    },
+    "n": 20,
+    "unique": 20,
+    "le100": 4,
+    "le40": 0,
+    "actionSavingsPct": 49.24,
+    "byteSavingsPct": 59.43
+  },
+  "pilot": {
+    "chars": {
+      "total": 245728,
+      "mean": 241.86,
+      "median": 181.0,
+      "p95": 663,
+      "max": 1156
+    },
+    "raw": {
+      "total": 311846,
+      "mean": 306.94,
+      "median": 239.0,
+      "p95": 776,
+      "max": 1262
+    },
+    "zlib": {
+      "total": 218233,
+      "mean": 214.8,
+      "median": 180.0,
+      "p95": 461,
+      "max": 671
+    },
+    "tokens": {
+      "total": 146712,
+      "mean": 144.4,
+      "median": 116.0,
+      "p95": 377,
+      "max": 697
+    },
+    "fixed": {
+      "total": 61591,
+      "mean": 60.62,
+      "median": 31.0,
+      "p95": 204,
+      "max": 388
+    },
+    "actions": {
+      "total": 51546,
+      "mean": 50.73,
+      "median": 26.0,
+      "p95": 171,
+      "max": 300
+    },
+    "packed": {
+      "total": 103092,
+      "mean": 101.47,
+      "median": 52.0,
+      "p95": 342,
+      "max": 600
+    },
+    "copiedPrompt": {
+      "total": 3559,
+      "mean": 3.5,
+      "median": 3.0,
+      "p95": 10,
+      "max": 21
+    },
+    "copiedHistory": {
+      "total": 5076,
+      "mean": 5.0,
+      "median": 2.0,
+      "p95": 26,
+      "max": 69
+    },
+    "encodeUs": {
+      "total": 7517721,
+      "mean": 7399.33,
+      "median": 4449.5,
+      "p95": 25164,
+      "max": 226532
+    },
+    "decodeUs": {
+      "total": 235272,
+      "mean": 231.57,
+      "median": 31.0,
+      "p95": 1008,
+      "max": 23245
+    },
+    "n": 1016,
+    "unique": 638,
+    "le100": 854,
+    "le40": 722,
+    "actionSavingsPct": 64.87,
+    "byteSavingsPct": 66.94
+  },
+  "gpt": {
+    "chars": {
+      "total": 13208,
+      "mean": 330.2,
+      "median": 324.5,
+      "p95": 567,
+      "max": 589
+    },
+    "raw": {
+      "total": 22939,
+      "mean": 573.48,
+      "median": 589.0,
+      "p95": 979,
+      "max": 1059
+    },
+    "zlib": {
+      "total": 12770,
+      "mean": 319.25,
+      "median": 323.5,
+      "p95": 478,
+      "max": 524
+    },
+    "tokens": {
+      "total": 9327,
+      "mean": 233.18,
+      "median": 242.0,
+      "p95": 384,
+      "max": 407
+    },
+    "fixed": {
+      "total": 7349,
+      "mean": 183.72,
+      "median": 187.0,
+      "p95": 283,
+      "max": 319
+    },
+    "actions": {
+      "total": 4892,
+      "mean": 122.3,
+      "median": 119.0,
+      "p95": 196,
+      "max": 213
+    },
+    "packed": {
+      "total": 9784,
+      "mean": 244.6,
+      "median": 238.0,
+      "p95": 392,
+      "max": 426
+    },
+    "copiedPrompt": {
+      "total": 394,
+      "mean": 9.85,
+      "median": 9.0,
+      "p95": 22,
+      "max": 25
+    },
+    "copiedHistory": {
+      "total": 1140,
+      "mean": 28.5,
+      "median": 26.0,
+      "p95": 48,
+      "max": 64
+    },
+    "encodeUs": {
+      "total": 280435,
+      "mean": 7010.88,
+      "median": 6488.5,
+      "p95": 15070,
+      "max": 16388
+    },
+    "decodeUs": {
+      "total": 5410,
+      "mean": 135.25,
+      "median": 79.0,
+      "p95": 195,
+      "max": 2148
+    },
+    "n": 40,
+    "unique": 40,
+    "le100": 13,
+    "le40": 0,
+    "actionSavingsPct": 47.55,
+    "byteSavingsPct": 57.35
+  },
+  "all": {
+    "chars": {
+      "total": 258936,
+      "mean": 245.2,
+      "median": 183.5,
+      "p95": 660,
+      "max": 1156
+    },
+    "raw": {
+      "total": 334785,
+      "mean": 317.03,
+      "median": 241.0,
+      "p95": 785,
+      "max": 1262
+    },
+    "zlib": {
+      "total": 231003,
+      "mean": 218.75,
+      "median": 183.0,
+      "p95": 462,
+      "max": 671
+    },
+    "tokens": {
+      "total": 156039,
+      "mean": 147.76,
+      "median": 117.0,
+      "p95": 381,
+      "max": 697
+    },
+    "fixed": {
+      "total": 68940,
+      "mean": 65.28,
+      "median": 31.0,
+      "p95": 218,
+      "max": 388
+    },
+    "actions": {
+      "total": 56438,
+      "mean": 53.45,
+      "median": 26.0,
+      "p95": 171,
+      "max": 300
+    },
+    "packed": {
+      "total": 112876,
+      "mean": 106.89,
+      "median": 52.0,
+      "p95": 342,
+      "max": 600
+    },
+    "copiedPrompt": {
+      "total": 3953,
+      "mean": 3.74,
+      "median": 3.0,
+      "p95": 10,
+      "max": 25
+    },
+    "copiedHistory": {
+      "total": 6216,
+      "mean": 5.89,
+      "median": 2.0,
+      "p95": 29,
+      "max": 69
+    },
+    "encodeUs": {
+      "total": 7798156,
+      "mean": 7384.62,
+      "median": 4613.5,
+      "p95": 24619,
+      "max": 226532
+    },
+    "decodeUs": {
+      "total": 240682,
+      "mean": 227.92,
+      "median": 32.0,
+      "p95": 906,
+      "max": 23245
+    },
+    "n": 1056,
+    "unique": 678,
+    "le100": 867,
+    "le40": 722,
+    "actionSavingsPct": 63.83,
+    "byteSavingsPct": 66.28
+  }
+}
