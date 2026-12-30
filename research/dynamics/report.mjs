@@ -8,7 +8,7 @@ const lines = (name) =>
     .map(JSON.parse)
 const logs = lines('decisions')
 const data = { summary: {} }
-for (const name of ['free', 'state']) {
+for (const name of ['free', 'state', 'numeric']) {
   data.summary[name] = JSON.parse(read('./results/' + name + '/summary.json'))
   const { answers } = JSON.parse(read('./results/' + name + '/capture.json'))
   const gold = lines('prompts/' + name)

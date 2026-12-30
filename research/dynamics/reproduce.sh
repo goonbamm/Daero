@@ -29,7 +29,7 @@ node "$d/confirm.mjs"
 "$py" "$d/independence.py" "$dev" "$out/parallel.jsonl" "$out/training.jsonl" "$out/compose-train.jsonl" "$out/compose-dev.jsonl" "$out/train.jsonl" "$out/dev.jsonl" "$r/prompts/"*-requests.jsonl
 node "$d/regression.mjs" "$dev" "$out/regression" --regress
 cmp "$out/regression.json" "$r/regression.json"
-for kind in free state; do
+for kind in free state numeric; do
   dst="$out/$kind"
   node "$d/blind/collect.mjs" "$r/prompts/$kind-requests.jsonl" "$dst"
   cmp "$dst/masked.jsonl" "$r/$kind/masked.jsonl"

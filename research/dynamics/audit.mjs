@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { createDynamics } from './planner.mjs'
 const p = createDynamics(),
   out = []
-for (const set of ['free', 'state']) {
+for (const set of ['free', 'state', 'numeric']) {
   const dir = fileURLToPath(new URL('./results/' + set, import.meta.url))
   const run = loadRun(dir)
   const grades = lines(read(dir + '/grades.jsonl'))

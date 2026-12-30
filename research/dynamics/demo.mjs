@@ -210,7 +210,7 @@ try {
     await press('실행 취소')
     assert((await values()).includes('4'))
     await page.locator('#guard-details summary').click()
-    assert((await page.locator('#guard-details div').innerText()).includes('Dynamics'))
+    await page.locator('#guard-details div').filter({hasText:'Dynamics'}).waitFor()
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
     await page.locator('[data-idea]').nth(1).click()
     for (let i = 0; i < 12; i++) await press('입장')

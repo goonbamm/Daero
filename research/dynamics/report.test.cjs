@@ -14,7 +14,7 @@ const fs = require('node:fs'),
       assert.deepEqual(errors, [])
       for (const [id, n] of [
         ['free', 24],
-        ['state', 12],
+        ['state', 12], ['numeric', 12],
       ]) {
         await page.click('#' + id)
         assert.equal(await page.locator('#question option').count(), n)
@@ -38,7 +38,7 @@ const fs = require('node:fs'),
         for (const value of ['yes', 'no', 'all']) await page.selectOption('#filter', value)
       }
       assert.deepEqual(errors, [])
-      console.log('verified 36 cases at', width)
+      console.log('verified 48 cases at', width)
       await page.close()
     }
   } finally {

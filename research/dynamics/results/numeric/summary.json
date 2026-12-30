@@ -1,0 +1,73 @@
+{
+  "n": 12,
+  "trials": 12,
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "uniqueOffers": 9,
+  "sha256": {
+    "requests": "8de2cb2a8e2de0a3e8ca3ca1a12ab21772f1312ce0baf6d2257277ea78c428cc",
+    "capture": "f7b478d684f73651451e5aa20ecf813cbec2e79bb53355531587e4f3fd0a41f0",
+    "criteria": "d56274c06188a2cdb03f4f041e0dea3fe279ff9df1b3c077ff5aea115e33c184",
+    "review": "df753c6c2a3d7d9680c6710a5a2f18bbd0b7098b04bae292939e35922a8fd8c4",
+    "reviews": "f8b9da3a07a144d4bf2c153453dc1312d9ea48d813f92fb698882257792ac377"
+  },
+  "methods": {
+    "nodes": {
+      "n": 12,
+      "offered": 7,
+      "noOffer": 5,
+      "hit": 0,
+      "wrongOffers": 7,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 144,
+        "p50": 1.044619,
+        "p95": 4.089333
+      },
+      "offeredMs": {
+        "n": 84,
+        "p50": 1.206413,
+        "p95": 4.852423
+      }
+    },
+    "dynamics": {
+      "n": 12,
+      "offered": 8,
+      "noOffer": 4,
+      "hit": 0,
+      "wrongOffers": 8,
+      "hitRate": 0,
+      "precision": 0,
+      "ms": {
+        "n": 144,
+        "p50": 0.838508,
+        "p95": 3.537715
+      },
+      "offeredMs": {
+        "n": 96,
+        "p50": 1.102326,
+        "p95": 3.697498
+      }
+    }
+  },
+  "paired": {
+    "nodes": {
+      "n": 12,
+      "wins": 0,
+      "losses": 0,
+      "bothPass": 0,
+      "bothFail": 12,
+      "winIds": [],
+      "lossIds": [],
+      "sameOffer": 6,
+      "changedOffer": 1,
+      "neitherOffered": 4,
+      "dynamicsAdded": [
+        "N09"
+      ],
+      "dynamicsWithheldCorrect": [],
+      "dynamicsWithheldWrong": []
+    }
+  }
+}

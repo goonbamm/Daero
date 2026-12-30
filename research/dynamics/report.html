@@ -24,13 +24,13 @@ button[aria-pressed=true]{background:#152e3b;color:white;border-color:#152e3b}
 summary{cursor:pointer;font-size:14px;font-weight:650;color:#245794;padding:6px 0}
 pre{font:13px/1.6 ui-monospace,monospace;background:#edf2f5;color:#23384e;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;padding:13px;border-radius:10px}
 footer{margin-top:26px}footer p+p{margin-top:8px}.case p{margin-top:8px;font-size:15px}
-@media(max-width:680px){main{padding:16px}.split{display:block}.split article+article{margin-top:12px}section,article{padding:16px}header{padding:22px 0}header svg{display:none}#text{font-size:17px}.stat{gap:6px}nav span{font-size:12px}}
+@media(max-width:860px){main{padding:16px}.split{display:block}.split article+article{margin-top:12px}section,article{padding:16px}header{padding:22px 0}header svg{display:none}#text{font-size:17px}.stat{gap:6px}nav span{font-size:12px}}
 </style>
 <main>
 <nav><strong>Daero <span>/ Dynamics</span></strong><span>CPU 연구 노트 · Nodes × Dynamics</span></nav>
 <header><div><small>복합 요청을 받은 첫 번째 앱</small>
 <h1>어떤 조건에서<br>상태가 바뀌어야 할까?</h1>
-<p>입고할 때 재고가 늘고, 재고보다 많은 수량은 출고할 수 없습니다. 이런 조건을 포함한 앱을 처음부터 정확하게 만드는지 비교했습니다.</p></div>
+<p>독립 평가 36건에서 새 경로를 사용한 요청은 없었습니다. 이후 별도 작성자가 만든 수치 진단은 적용 범위를 좁혀 확인한 추가 실험입니다.</p></div>
 <svg viewBox="0 0 230 170" aria-label="출고 수량과 재고를 비교해 출고 여부 결정" role="img">
 <path d="M42 40V85H190V40M114 85V136H42M114 136H190" stroke="#7895a5" fill="none" stroke-width="2"/>
 <g fill="#deede9"><rect x="7" y="12" width="70" height="37" rx="12"/><rect x="155" y="12" width="70" height="37" rx="12"/></g>
@@ -39,7 +39,7 @@ footer{margin-top:26px}footer p+p{margin-top:8px}.case p{margin-top:8px;font-siz
 <div id="metrics" class="split"></div>
 <h2>문항별로 비교하기</h2>
 <section>
-<div class="filters"><button id="free">자유 요청</button><button id="state">상태 조작</button>
+<div class="filters"><button id="free">자유 요청</button><button id="state">상태 조작</button><button id="numeric">추가 수치 진단</button>
 <select id="filter" aria-label="결과 필터"><option value="all">모든 결과</option><option value="yes">Dynamics만 성공</option><option value="no">Dynamics 실패</option></select></div>
 <select id="question" aria-label="문항"></select>
 <div aria-live="polite"><p id="text"></p><p id="criterion" class="note"></p>
@@ -59,12 +59,12 @@ const names={nodes:'Nodes',dynamics:'Dynamics'}
 const reasons={'no offer':'앱을 제안하지 않음','input count':'입력 개수가 다름','input or output shape':'입력 또는 결과 형식이 다름','all prefixes, undo and replay':'모든 입력과 취소 및 재입력 통과'}
 el('trials').textContent=data.summary.free.trials
 el('env').textContent=data.summary.free.cpu+' · Node.js '+data.summary.free.node
-for(const id of ['free','state']){
+for(const id of ['free','state','numeric']){
  const {methods,n}=data.summary[id]
  el(id).textContent+=' '+n
  const article=document.createElement('article')
  article.innerHTML='<h3></h3>'
- article.querySelector('h3').textContent=id==='free'?'복합 자유 요청':'조건부 상태 조작'
+ article.querySelector('h3').textContent=id==='free'?'복합 자유 요청':id==='state'?'조건부 상태 조작':'추가 수치 진단'
  for(const [key,label] of Object.entries(names)){
   const x=methods[key]
   const item=document.createElement('div')
@@ -108,11 +108,11 @@ el('plan').querySelector('pre').textContent=JSON.stringify(r.log?.graph,null,2)|
 
 }
 function list(){
-for(const id of ['free','state'])el(id).setAttribute('aria-pressed',String(id===mode))
+for(const id of ['free','state','numeric'])el(id).setAttribute('aria-pressed',String(id===mode))
 const f=el('filter').value
 el('question').replaceChildren(...data[mode].filter(x=>f==='all'||(f==='yes'?x.dynamics.hit&&!x.nodes.hit:!x.dynamics.hit)).map(x=>new Option(x.id+'  ·  '+x.text.slice(0,32)+'…',x.id)))
 show()}
-for(const id of ['free','state'])el(id).onclick=()=>{mode=id;list()}
+for(const id of ['free','state','numeric'])el(id).onclick=()=>{mode=id;list()}
 el('filter').onchange=list
 el('question').onchange=show
 list()
